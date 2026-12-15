@@ -1,0 +1,31 @@
+title = "Node-RED"
+kind = "Home"
+about = "Connects devices, services and the internet by drawing flows in the browser, for automations at home."
+note = "Its editor has no password at first. Set one in settings.js in its folder before others can reach the server."
+maker = "OpenJS Foundation"
+licence = "Apache-2.0"
+source = "https://github.com/node-red/node-red"
+docs = "https://nodered.org/docs/"
+help = "https://discourse.nodered.org"
+
+[app]
+image = "nodered/node-red:latest"
+web = "http://[IP]:[PORT:1880]/"
+options = "--user 99:100"
+[app.pages]
+project = "https://nodered.org"
+[[app.ports]]
+outside = 1880
+inside = 1880
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its flows and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

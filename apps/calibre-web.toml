@@ -1,0 +1,49 @@
+title = "Calibre-Web"
+kind = "Media"
+about = "Shows an e-book library of Calibre in the browser, to read, download, or send to an e-reader."
+note = "Its first user is admin with the password admin123. Change it at once."
+maker = "Calibre-Web"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/janeczku/calibre-web"
+docs = "https://github.com/janeczku/calibre-web/wiki"
+help = "https://github.com/janeczku/calibre-web/discussions"
+needs = ["A library of Calibre: the folder with metadata.db in it."]
+
+[app]
+image = "lscr.io/linuxserver/calibre-web:latest"
+web = "http://[IP]:[PORT:8083]/"
+[app.pages]
+project = "https://github.com/janeczku/calibre-web"
+[[app.ports]]
+outside = 8087
+inside = 8083
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Calibre library"
+help = "The folder with metadata.db in it."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

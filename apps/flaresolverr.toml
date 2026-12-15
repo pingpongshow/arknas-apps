@@ -1,0 +1,30 @@
+title = "FlareSolverr"
+kind = "Downloads"
+about = "Opens pages that ask a browser for a check first, on behalf of Prowlarr and others."
+note = "It has no page of its own. In Prowlarr, add it under Settings, Indexers, with the address http://the-server:8191."
+maker = "FlareSolverr"
+licence = "MIT"
+source = "https://github.com/FlareSolverr/FlareSolverr"
+docs = "https://github.com/FlareSolverr/FlareSolverr#readme"
+help = "https://github.com/FlareSolverr/FlareSolverr/issues"
+needs = ["Prowlarr, or another program that asks it."]
+
+[app]
+image = "ghcr.io/flaresolverr/flaresolverr:latest"
+[app.pages]
+project = "https://github.com/FlareSolverr/FlareSolverr"
+[[app.ports]]
+outside = 8191
+inside = 8191
+protocol = "tcp"
+title = "For other programs"
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "info"
+title = "How much it writes into its log"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

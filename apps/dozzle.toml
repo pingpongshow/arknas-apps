@@ -1,0 +1,32 @@
+title = "Dozzle"
+kind = "Server"
+about = "Shows the logs of all containers live in the browser, and lets you search them."
+note = "It reads Docker itself, so whoever opens its page sees the logs of every container, and could control Docker through it. ArkNAS shows the logs of each container too, at Docker."
+maker = "Dozzle"
+licence = "MIT"
+source = "https://github.com/amir20/dozzle"
+docs = "https://dozzle.dev/guide/what-is-dozzle"
+help = "https://github.com/amir20/dozzle/discussions"
+
+[app]
+image = "amir20/dozzle:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://dozzle.dev"
+[[app.ports]]
+outside = 8888
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "Where Docker is asked."
+read_only = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

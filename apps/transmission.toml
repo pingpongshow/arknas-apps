@@ -1,0 +1,81 @@
+title = "Transmission"
+kind = "Downloads"
+about = "Loads files with BitTorrent, with a simple web page."
+maker = "Transmission"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/transmission/transmission"
+docs = "https://github.com/transmission/transmission/tree/main/docs"
+help = "https://github.com/transmission/transmission/discussions"
+
+[app]
+image = "lscr.io/linuxserver/transmission:latest"
+web = "http://[IP]:[PORT:9091]/"
+[app.pages]
+project = "https://transmissionbt.com"
+[[app.ports]]
+outside = 9091
+inside = 9091
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 51413
+inside = 51413
+protocol = "tcp"
+title = "For other peers"
+advanced = true
+[[app.ports]]
+outside = 51413
+inside = 51413
+protocol = "udp"
+title = "For other peers"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = "{data}/watch"
+inside = "/watch"
+title = "Torrent files to start by themselves"
+help = "A .torrent file put here is loaded."
+advanced = true
+[[app.variables]]
+name = "USER"
+value = "transmission"
+title = "User name of its page"
+advanced = true
+[[app.variables]]
+name = "PASS"
+value = "{secret}"
+title = "Password of its page"
+help = "It was made up for you. Keep a copy."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+help = "Others in the group may change them too."
+advanced = true

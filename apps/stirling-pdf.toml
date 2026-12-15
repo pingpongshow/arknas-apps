@@ -1,0 +1,40 @@
+title = "Stirling-PDF"
+kind = "Files"
+about = "Works with PDF files in the browser: join, split, convert, sign, recognise text, and much more."
+note = "Files stay on the server while they are worked on, and are deleted afterwards."
+maker = "Stirling-Tools"
+licence = "MIT"
+source = "https://github.com/Stirling-Tools/Stirling-PDF"
+docs = "https://docs.stirlingpdf.com"
+help = "https://github.com/Stirling-Tools/Stirling-PDF/discussions"
+
+[app]
+image = "stirlingtools/stirling-pdf:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.stirlingpdf.com"
+[[app.ports]]
+outside = 8077
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/configs"
+inside = "/configs"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/tessdata"
+inside = "/usr/share/tessdata"
+title = "Languages for recognising text"
+advanced = true
+[[app.variables]]
+name = "LANGS"
+value = "en_GB"
+title = "Language of its page"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

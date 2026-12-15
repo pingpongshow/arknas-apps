@@ -1,0 +1,38 @@
+title = "Grafana"
+kind = "Server"
+about = "Shows measurements from many sources as graphs and dashboards, and warns when a value goes too far."
+maker = "Grafana Labs"
+licence = "AGPL-3.0"
+source = "https://github.com/grafana/grafana"
+docs = "https://grafana.com/docs/grafana/latest/"
+help = "https://community.grafana.com"
+needs = ["A source of measurements, such as Prometheus or InfluxDB."]
+
+[app]
+image = "grafana/grafana:latest"
+web = "http://[IP]:[PORT:3000]/"
+options = "--user 99:100"
+[app.pages]
+project = "https://grafana.com/oss/grafana/"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/grafana"
+title = "Its own settings and dashboards"
+advanced = true
+[[app.variables]]
+name = "GF_SECURITY_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Password of the user admin"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

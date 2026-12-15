@@ -1,0 +1,42 @@
+title = "Gitea"
+kind = "Server"
+about = "Keeps Git repositories, with issues, pull requests and a web page, like a small GitHub of your own."
+note = "The first visit to its page sets it up. SQLite is enough for a home; the database needs nothing else."
+maker = "Gitea"
+licence = "MIT"
+source = "https://github.com/go-gitea/gitea"
+docs = "https://docs.gitea.com"
+help = "https://forum.gitea.com"
+
+[app]
+image = "docker.gitea.com/gitea:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://about.gitea.com"
+[[app.ports]]
+outside = 3001
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 2222
+inside = 22
+protocol = "tcp"
+title = "Git over SSH"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its repositories and settings"
+advanced = true
+[[app.variables]]
+name = "USER_UID"
+value = "99"
+title = "Owner of its files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "USER_GID"
+value = "100"
+title = "Group of its files"
+advanced = true

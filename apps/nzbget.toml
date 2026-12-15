@@ -1,0 +1,65 @@
+title = "NZBGet"
+kind = "Downloads"
+about = "Loads files from Usenet, quickly and with little memory."
+maker = "NZBGet"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/nzbgetcom/nzbget"
+docs = "https://nzbget.com/documentation/"
+help = "https://github.com/nzbgetcom/nzbget/discussions"
+needs = ["An account at a Usenet provider."]
+
+[app]
+image = "lscr.io/linuxserver/nzbget:latest"
+web = "http://[IP]:[PORT:6789]/"
+[app.pages]
+project = "https://nzbget.com"
+[[app.ports]]
+outside = 6789
+inside = 6789
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Downloads"
+help = "The same folder as for Sonarr and Radarr, so that files are moved and not copied."
+required = true
+[[app.variables]]
+name = "NZBGET_USER"
+value = "nzbget"
+title = "User name of its page"
+advanced = true
+[[app.variables]]
+name = "NZBGET_PASS"
+value = "{secret}"
+title = "Password of its page"
+help = "It was made up for you. Keep a copy."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+help = "Others in the group may change them too."
+advanced = true

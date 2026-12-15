@@ -1,0 +1,46 @@
+title = "AdGuard Home"
+kind = "Server"
+about = "Blocks advertisements and trackers for every device at home, and can encrypt the questions for names."
+note = "In its setup, keep its web page at port 3000 inside, and the name server at 53. Give the server a fixed address first, on the page Network, and enter it as the name server in your router. Only one of AdGuard Home and Pi-hole can answer at port 53."
+maker = "AdGuard"
+licence = "GPL-3.0"
+source = "https://github.com/AdguardTeam/AdGuardHome"
+docs = "https://github.com/AdguardTeam/AdGuardHome/wiki"
+help = "https://github.com/AdguardTeam/AdGuardHome/discussions"
+needs = ["A fixed address of this server.", "A change in your router, so that devices ask it."]
+
+[app]
+image = "adguard/adguardhome:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://adguard.com/adguard-home/overview.html"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "tcp"
+title = "Name server"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "udp"
+title = "Name server"
+[[app.ports]]
+outside = 3002
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/work"
+inside = "/opt/adguardhome/work"
+title = "What it learns"
+advanced = true
+[[app.folders]]
+outside = "{data}/conf"
+inside = "/opt/adguardhome/conf"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

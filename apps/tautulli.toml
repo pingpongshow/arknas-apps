@@ -1,0 +1,42 @@
+title = "Tautulli"
+kind = "Media"
+about = "Shows who watches what on Plex, keeps a history of it, and sends messages about it."
+maker = "Tautulli"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/Tautulli/Tautulli"
+docs = "https://github.com/Tautulli/Tautulli/wiki"
+help = "https://tautulli.com/#support"
+needs = ["A Plex server."]
+
+[app]
+image = "lscr.io/linuxserver/tautulli:latest"
+web = "http://[IP]:[PORT:8181]/"
+[app.pages]
+project = "https://tautulli.com"
+[[app.ports]]
+outside = 8181
+inside = 8181
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

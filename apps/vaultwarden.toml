@@ -1,0 +1,42 @@
+title = "Vaultwarden"
+kind = "Server"
+about = "Keeps passwords for the Bitwarden apps on phones, computers and in browsers, on your own server."
+note = "Browsers open its page only with https://. Use it through the server's Tailscale address, or through a proxy with a certificate. Once your own account is made, switch sign-ups off."
+maker = "Vaultwarden"
+licence = "AGPL-3.0"
+source = "https://github.com/dani-garcia/vaultwarden"
+docs = "https://github.com/dani-garcia/vaultwarden/wiki"
+help = "https://vaultwarden.discourse.group"
+needs = ["An https:// address, such as through Tailscale."]
+
+[app]
+image = "vaultwarden/server:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/dani-garcia/vaultwarden"
+[[app.ports]]
+outside = 8222
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own settings and the passwords"
+advanced = true
+[[app.variables]]
+name = "SIGNUPS_ALLOWED"
+value = "true"
+title = "Anybody who reaches it can make an account"
+help = "Set it to false once your accounts are made."
+[[app.variables]]
+name = "DOMAIN"
+value = ""
+title = "Its https:// address"
+help = "Such as https://server.example.ts.net:8222. Links in its messages use it."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

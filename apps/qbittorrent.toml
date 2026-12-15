@@ -1,0 +1,77 @@
+title = "qBittorrent"
+kind = "Downloads"
+about = "Loads files with BitTorrent, with a web page that looks like the program on a computer."
+note = "Its first password is written into its log at the start: open the container's log, sign in as admin, and choose a password of your own under Options, Web UI."
+maker = "qBittorrent"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/qbittorrent/qBittorrent"
+docs = "https://github.com/qbittorrent/qBittorrent/wiki"
+help = "https://forum.qbittorrent.org"
+
+[app]
+image = "lscr.io/linuxserver/qbittorrent:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.qbittorrent.org"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 6881
+inside = 6881
+protocol = "tcp"
+title = "For other peers"
+advanced = true
+[[app.ports]]
+outside = 6881
+inside = 6881
+protocol = "udp"
+title = "For other peers"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+help = "The same folder as for Sonarr and Radarr, so that files are moved and not copied."
+required = true
+[[app.variables]]
+name = "WEBUI_PORT"
+value = "8080"
+title = "Port of the page inside"
+help = "Only change it together with the port inside."
+advanced = true
+[[app.variables]]
+name = "TORRENTING_PORT"
+value = "6881"
+title = "Port for other peers inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+help = "Others in the group may change them too."
+advanced = true

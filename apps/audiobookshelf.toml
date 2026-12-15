@@ -1,0 +1,40 @@
+title = "Audiobookshelf"
+kind = "Media"
+about = "Plays audiobooks and podcasts in the browser and in its apps, and remembers where you stopped."
+note = "The first visit to its page makes the administrator. Podcasts can go into the same folder as audiobooks."
+maker = "Audiobookshelf"
+licence = "GPL-3.0"
+source = "https://github.com/advplyr/audiobookshelf"
+docs = "https://www.audiobookshelf.org/docs"
+help = "https://github.com/advplyr/audiobookshelf/discussions"
+
+[app]
+image = "ghcr.io/advplyr/audiobookshelf:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://www.audiobookshelf.org"
+[[app.ports]]
+outside = 13378
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/metadata"
+inside = "/metadata"
+title = "Covers and its cache"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/audiobooks"
+title = "Audiobooks"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -21,6 +21,11 @@ owner agrees.
 Names are small letters, digits and `-`. A picture is a PNG of at most 1024 × 1024 points and
 512 kB; 256 × 256 is good.
 
+## Adding a program or a plugin
+
+See [CONTRIBUTING.md](CONTRIBUTING.md): how to write one, try it on your own server, and
+offer it here.
+
 ## Your own list
 
 Anybody can make a list in the same form: a repository on GitHub, or any `https://` address
@@ -84,8 +89,10 @@ advanced = true
 
 In values, `{data}` becomes the program's own folder, `{zone}` the server's time zone,
 `{host}` the server's address, and `{secret}` a password made up for each installation. An
-empty `outside` of a folder is chosen by the owner, so it has to be `required`. Ports that are
-taken are exchanged for free ones; in a group, the value `PORT` in `env` is.
+empty `outside` of a folder is chosen by the owner, so it has to be `required`. If a port is taken
+on a server, the owner is told who has it and which one is free, and it isn't installed before
+the port is changed. In a group, give the outside port as a value such as `PORT` in `env`, so
+that it can be changed without touching the Compose file.
 
 `title`, `help`, `required` and `advanced` can stand at each port, folder, variable and device.
 `advanced` ones are folded away.
@@ -134,8 +141,9 @@ The container finds a socket at the path in `ARKNAS_API`:
 
 ## Adding or changing an entry
 
-Open a pull request with the description and its picture. `python3 check.py` looks at
-everything the way a server does; it also runs by itself for each pull request.
+Open a pull request with the description and its picture; [CONTRIBUTING.md](CONTRIBUTING.md)
+says how, step by step. `python3 check.py` looks at everything the way a server does; it also
+runs by itself for each pull request.
 
 Each entry is looked at before it is taken: where the image comes from, that its makers look
 after it, and that it asks for no more than it needs.
@@ -148,6 +156,6 @@ their makers and have licences of their own.
 The pictures come from [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons), under
 the Apache License 2.0 (see `LICENSES/Apache-2.0.txt`), made smaller: 256 × 256, clear behind
 them. `marquee.png` comes from [Marquee](https://github.com/pingpongshow/marquee) itself.
-`ollama.png` and `nzbhydra2.png` got a white square behind them, so that they can be seen on
+`ollama.png`, `nzbhydra2.png` and `vaultwarden.png` got a white square behind them, so that they can be seen on
 dark pages. Names and logos belong to the projects they stand for, and only say which program
 is meant.

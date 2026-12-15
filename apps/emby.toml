@@ -1,0 +1,48 @@
+title = "Emby"
+kind = "Media"
+about = "Shows your films, series, music and photos, with covers, on televisions, phones and in the browser."
+note = "It isn't open source. Some parts, such as converting with the graphics card or the apps for televisions, need a paid Emby Premiere."
+maker = "Emby"
+packer = "LinuxServer.io"
+licence = "Proprietary, free to use"
+source = "https://github.com/MediaBrowser/Emby.Releases"
+docs = "https://emby.media/support/articles/Home.html"
+help = "https://emby.media/community/"
+
+[app]
+image = "lscr.io/linuxserver/emby:latest"
+web = "http://[IP]:[PORT:8096]/"
+[app.pages]
+project = "https://emby.media"
+[[app.ports]]
+outside = 8096
+inside = 8096
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Media"
+help = "The folder with your films, series and music."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

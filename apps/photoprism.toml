@@ -1,0 +1,61 @@
+title = "PhotoPrism"
+kind = "Media"
+about = "Shows your photos and videos, finds faces, places and things in them, and keeps them in albums."
+note = "Sign in as admin with the password in its settings. The first look at many photos takes hours."
+maker = "PhotoPrism"
+licence = "AGPL-3.0"
+source = "https://github.com/photoprism/photoprism"
+docs = "https://docs.photoprism.app"
+help = "https://github.com/photoprism/photoprism/discussions"
+needs = ["At least 3 GB of memory."]
+
+[app]
+image = "photoprism/photoprism:latest"
+web = "http://[IP]:[PORT:2342]/"
+options = "--user 99:100"
+[app.pages]
+project = "https://www.photoprism.app"
+[[app.ports]]
+outside = 2342
+inside = 2342
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/photoprism/originals"
+title = "Photos and videos"
+help = "Only read unless you allow it to import there."
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/photoprism/storage"
+title = "Its own settings, previews and database"
+advanced = true
+[[app.variables]]
+name = "PHOTOPRISM_ADMIN_USER"
+value = "admin"
+title = "User name of the administrator"
+advanced = true
+[[app.variables]]
+name = "PHOTOPRISM_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Password of the administrator"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "PHOTOPRISM_DATABASE_DRIVER"
+value = "sqlite"
+title = "Database"
+help = "sqlite needs nothing else. MariaDB is faster for very many photos."
+advanced = true
+[[app.variables]]
+name = "PHOTOPRISM_ORIGINALS_LIMIT"
+value = "5000"
+title = "Largest file in MB"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

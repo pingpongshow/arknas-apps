@@ -1,0 +1,38 @@
+title = "Navidrome"
+kind = "Media"
+about = "Plays your music in the browser and in many apps for phones, from your own collection."
+note = "The first visit to its page makes the administrator. Apps that speak Subsonic can use it too."
+maker = "Navidrome"
+licence = "GPL-3.0"
+source = "https://github.com/navidrome/navidrome"
+docs = "https://www.navidrome.org/docs/"
+help = "https://github.com/navidrome/navidrome/discussions"
+
+[app]
+image = "deluan/navidrome:latest"
+web = "http://[IP]:[PORT:4533]/"
+options = "--user 99:100"
+[app.pages]
+project = "https://www.navidrome.org"
+[[app.ports]]
+outside = 4533
+inside = 4533
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+help = "It only reads it."
+read_only = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
