@@ -10,7 +10,7 @@ web = "http://[IP]:[PORT:8081]/"
 [app.pages]
 project = "https://github.com/alexta69/metube"
 [[app.ports]]
-outside = 8083
+outside = 8081
 inside = 8081
 protocol = "tcp"
 title = "Web page"

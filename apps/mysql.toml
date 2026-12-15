@@ -12,7 +12,7 @@ image = "mysql:lts"
 [app.pages]
 project = "https://www.mysql.com"
 [[app.ports]]
-outside = 3307
+outside = 3306
 inside = 3306
 protocol = "tcp"
 title = "Database"

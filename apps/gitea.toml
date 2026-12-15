@@ -14,7 +14,7 @@ web = "http://[IP]:[PORT:3000]/"
 [app.pages]
 project = "https://about.gitea.com"
 [[app.ports]]
-outside = 3001
+outside = 3000
 inside = 3000
 protocol = "tcp"
 title = "Web page"

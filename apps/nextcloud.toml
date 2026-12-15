@@ -16,7 +16,7 @@ web = "https://[IP]:[PORT:443]/"
 [app.pages]
 project = "https://nextcloud.com"
 [[app.ports]]
-outside = 8443
+outside = 444
 inside = 443
 protocol = "tcp"
 title = "Web page"

@@ -13,7 +13,7 @@ web = "http://[IP]:[PORT:8080]/"
 [app.pages]
 project = "https://openwebui.com"
 [[app.ports]]
-outside = 3080
+outside = 3000
 inside = 8080
 protocol = "tcp"
 title = "Web page"

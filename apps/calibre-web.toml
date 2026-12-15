@@ -16,7 +16,7 @@ web = "http://[IP]:[PORT:8083]/"
 [app.pages]
 project = "https://github.com/janeczku/calibre-web"
 [[app.ports]]
-outside = 8087
+outside = 8083
 inside = 8083
 protocol = "tcp"
 title = "Web page"

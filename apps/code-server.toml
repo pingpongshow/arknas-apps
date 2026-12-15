@@ -15,7 +15,7 @@ web = "http://[IP]:[PORT:8443]/"
 [app.pages]
 project = "https://coder.com/docs/code-server"
 [[app.ports]]
-outside = 8445
+outside = 8443
 inside = 8443
 protocol = "tcp"
 title = "Web page"

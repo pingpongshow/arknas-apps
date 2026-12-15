@@ -14,7 +14,7 @@ web = "http://[IP]:[PORT:8080]/"
 [app.pages]
 project = "https://dozzle.dev"
 [[app.ports]]
-outside = 8888
+outside = 8080
 inside = 8080
 protocol = "tcp"
 title = "Web page"
