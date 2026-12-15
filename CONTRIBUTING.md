@@ -43,9 +43,11 @@ web = "http://[IP]:[PORT:4533]/"
 Then go through the template:
 
 - **Ports.** Keep the program's standard port outside, the one its manual and its apps expect,
-  such as 32400 for Plex or 53 for a name server. Only the server's own ports (22, 80, 443 and
-  those for shares) need another one; say so in `title`. If a port is taken on a server, the
-  owner is warned, offered a free one, and it isn't installed before the port is changed.
+  such as 32400 for Plex or 53 for a name server. A server never gives out its own ports: 22,
+  80, 443, 111, 137–139, 445, 2049, 3493, 3702, 5353, 5355, 5357, 8800, 514, 5900–5999,
+  20048–20050, 51820 UDP and 41641 UDP. If the standard port is one of those, choose another
+  and say so in `title`. If a port is taken on a server, the owner is warned, offered a free
+  one, and it isn't installed before the port is changed.
 - **Folders.** The program's own settings go to `{data}`, which becomes its folder in the
   appdata share, and are `advanced`. A folder the owner has to choose, such as their music,
   has an empty `outside` and is `required`. Mark folders it only reads `read_only`.
