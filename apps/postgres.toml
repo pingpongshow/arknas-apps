@@ -1,0 +1,35 @@
+title = "PostgreSQL"
+kind = "Server"
+about = "A database for other programs."
+note = "It stays at version 17, because a newer one can't read the files of an older one."
+maker = "PostgreSQL"
+licence = "PostgreSQL Licence"
+source = "https://github.com/postgres/postgres"
+docs = "https://www.postgresql.org/docs/"
+
+[app]
+image = "postgres:17"
+[app.pages]
+project = "https://www.postgresql.org"
+[[app.ports]]
+outside = 5432
+inside = 5432
+protocol = "tcp"
+title = "Database"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/postgresql/data"
+title = "Its files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "POSTGRES_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true

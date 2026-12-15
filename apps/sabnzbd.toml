@@ -1,0 +1,52 @@
+title = "SABnzbd"
+kind = "Downloads"
+about = "Loads files from Usenet."
+maker = "SABnzbd"
+licence = "GPL-2.0"
+source = "https://github.com/sabnzbd/sabnzbd"
+docs = "https://sabnzbd.org/wiki/"
+help = "https://forums.sabnzbd.org"
+needs = ["An account with a provider of Usenet."]
+
+[app]
+image = "lscr.io/linuxserver/sabnzbd:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://sabnzbd.org"
+[[app.ports]]
+outside = 8085
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+help = "Others in the group may change them too."
+advanced = true

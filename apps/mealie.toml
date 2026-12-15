@@ -1,0 +1,39 @@
+title = "Mealie"
+kind = "Home"
+about = "Collects recipes, also from web pages, and plans meals and shopping."
+maker = "Mealie"
+licence = "AGPL-3.0"
+source = "https://github.com/mealie-recipes/mealie"
+docs = "https://docs.mealie.io"
+good = true
+
+[app]
+image = "ghcr.io/mealie-recipes/mealie:latest"
+web = "http://[IP]:[PORT:9000]/"
+[app.pages]
+project = "https://mealie.io"
+[[app.ports]]
+outside = 9925
+inside = 9000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

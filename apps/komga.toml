@@ -1,0 +1,36 @@
+title = "Komga"
+kind = "Media"
+about = "Keeps comics, manga and books, and shows them in the browser and in reading programs."
+maker = "Komga"
+licence = "MIT"
+source = "https://github.com/gotson/komga"
+docs = "https://komga.org/docs/introduction"
+good = true
+
+[app]
+image = "gotson/komga:latest"
+web = "http://[IP]:[PORT:25600]/"
+options = "--user 99:100"
+[app.pages]
+project = "https://komga.org"
+[[app.ports]]
+outside = 25600
+inside = 25600
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Comics and books"
+help = "In Komga, the folder is called /data."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

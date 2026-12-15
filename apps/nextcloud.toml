@@ -1,0 +1,55 @@
+title = "Nextcloud"
+kind = "Files"
+about = "Files, calendars and contacts for the family, as with the large cloud services, but on your own server."
+note = "For more than a few people, it should use a database such as MariaDB, which is also in this list."
+maker = "Nextcloud"
+licence = "AGPL-3.0"
+source = "https://github.com/nextcloud/server"
+docs = "https://docs.nextcloud.com"
+help = "https://help.nextcloud.com"
+good = true
+needs = ["A database such as MariaDB, if more than a few people use it."]
+
+[app]
+image = "lscr.io/linuxserver/nextcloud:latest"
+web = "https://[IP]:[PORT:443]/"
+[app.pages]
+project = "https://nextcloud.com"
+[[app.ports]]
+outside = 8443
+inside = 443
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Files of the users"
+help = "A share for it alone."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+help = "Others in the group may change them too."
+advanced = true

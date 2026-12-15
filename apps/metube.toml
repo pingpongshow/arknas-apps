@@ -1,0 +1,58 @@
+title = "MeTube"
+kind = "Downloads"
+about = "Saves videos and music from YouTube and many other sites, from a link that you paste."
+licence = "AGPL-3.0"
+source = "https://github.com/alexta69/metube"
+
+[app]
+image = "ghcr.io/alexta69/metube:latest"
+web = "http://[IP]:[PORT:8081]/"
+[app.pages]
+project = "https://github.com/alexta69/metube"
+[[app.ports]]
+outside = 8083
+inside = 8081
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/state"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "STATE_DIR"
+value = "/state"
+title = "Where it keeps its list"
+advanced = true
+[[app.variables]]
+name = "CHOWN_DIRS"
+value = "false"
+title = "Change the owner of all files there at each start"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+help = "Others in the group may change them too."
+advanced = true

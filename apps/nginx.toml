@@ -1,0 +1,50 @@
+title = "Nginx"
+kind = "Server"
+about = "Shows your own web pages."
+maker = "Nginx"
+licence = "BSD-2-Clause"
+source = "https://github.com/nginx/nginx"
+docs = "https://nginx.org/en/docs/"
+
+[app]
+image = "lscr.io/linuxserver/nginx:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://nginx.org"
+[[app.ports]]
+outside = 8081
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8444
+inside = 443
+protocol = "tcp"
+title = "Web page with https"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and the pages"
+help = "Your pages go into www."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+help = "Others in the group may change them too."
+advanced = true

@@ -1,0 +1,52 @@
+title = "Bazarr"
+kind = "Downloads"
+about = "Finds subtitles for what Sonarr and Radarr know."
+maker = "Bazarr"
+licence = "GPL-3.0"
+source = "https://github.com/morpheus65535/bazarr"
+docs = "https://wiki.bazarr.media"
+needs = ["Sonarr or Radarr, whose films and series it looks at."]
+
+[app]
+image = "lscr.io/linuxserver/bazarr:latest"
+web = "http://[IP]:[PORT:6767]/"
+[app.pages]
+project = "https://www.bazarr.media"
+[[app.ports]]
+outside = 6767
+inside = 6767
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Media"
+help = "The same folder as for Sonarr and Radarr."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+help = "Others in the group may change them too."
+advanced = true

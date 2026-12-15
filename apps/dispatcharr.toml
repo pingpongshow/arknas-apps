@@ -1,0 +1,53 @@
+title = "Dispatcharr"
+kind = "Media"
+about = "Brings your own TV sources together: sorts channels, adds a programme guide, and passes them on to programs such as Marquee."
+note = "For faster conversion of streams, add the device /dev/dri if the server has a graphics chip."
+source = "https://github.com/Dispatcharr/Dispatcharr"
+needs = ["A graphics chip makes the conversion of streams faster. It works without one."]
+
+[app]
+image = "ghcr.io/dispatcharr/dispatcharr:latest"
+web = "http://[IP]:[PORT:9191]/"
+[app.pages]
+project = "https://github.com/Dispatcharr/Dispatcharr"
+[[app.ports]]
+outside = 9191
+inside = 9191
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "DISPATCHARR_ENV"
+value = "aio"
+title = "Everything in one container"
+advanced = true
+[[app.variables]]
+name = "REDIS_HOST"
+value = "localhost"
+title = "Its cache"
+advanced = true
+[[app.variables]]
+name = "CELERY_BROKER_URL"
+value = "redis://localhost:6379/0"
+title = "Its queue"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

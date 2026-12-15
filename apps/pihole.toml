@@ -1,0 +1,55 @@
+title = "Pi-hole"
+kind = "Server"
+about = "Blocks advertisements and trackers for every device at home, and can give names to devices."
+note = "Give the server a fixed address first, on the page Network. Then enter that address as the name server in your router. While this program or the storage is stopped, devices that use only this name server can't open pages."
+maker = "Pi-hole"
+licence = "EUPL-1.2"
+source = "https://github.com/pi-hole/pi-hole"
+docs = "https://docs.pi-hole.net"
+help = "https://discourse.pi-hole.net"
+good = true
+needs = ["A fixed address of this server.", "A change in your router, so that devices ask it."]
+
+[app]
+image = "pihole/pihole:latest"
+web = "http://[IP]:[PORT:80]/admin/"
+[app.pages]
+project = "https://pi-hole.net"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "tcp"
+title = "Name server"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "udp"
+title = "Name server"
+[[app.ports]]
+outside = 8053
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/pihole"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "FTLCONF_webserver_api_password"
+value = "{secret}"
+title = "Password of its page"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "FTLCONF_dns_listeningMode"
+value = "ALL"
+title = "Who is answered"
+help = "ALL is needed in a container. Never open port 53 to the internet."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,52 @@
+title = "Radarr"
+kind = "Downloads"
+about = "Keeps track of films and sorts them."
+maker = "Radarr"
+licence = "GPL-3.0"
+source = "https://github.com/Radarr/Radarr"
+docs = "https://wiki.servarr.com/radarr"
+needs = ["A program that loads files, such as SABnzbd, and Prowlarr, which knows where they are."]
+
+[app]
+image = "lscr.io/linuxserver/radarr:latest"
+web = "http://[IP]:[PORT:7878]/"
+[app.pages]
+project = "https://radarr.video"
+[[app.ports]]
+outside = 7878
+inside = 7878
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Media and downloads"
+help = "One folder with both in it. Then files are moved and not copied."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+help = "Others in the group may change them too."
+advanced = true

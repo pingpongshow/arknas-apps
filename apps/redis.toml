@@ -1,0 +1,27 @@
+title = "Redis"
+kind = "Server"
+about = "Remembers things for other programs in memory, so that they are faster."
+note = "It has no password, so only programs at home should reach it."
+maker = "Redis"
+source = "https://github.com/redis/redis"
+docs = "https://redis.io/docs/"
+
+[app]
+image = "redis:7"
+[app.pages]
+project = "https://redis.io"
+[[app.ports]]
+outside = 6379
+inside = 6379
+protocol = "tcp"
+title = "Database"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

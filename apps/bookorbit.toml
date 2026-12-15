@@ -1,0 +1,76 @@
+title = "BookOrbit"
+kind = "Media"
+about = "Keeps your books and audiobooks, for reading in the browser and on e-readers."
+note = "It is two containers that belong together. Its first page asks for SETUP_TOKEN, which is among its values. If you open it under another address later, change ADDRESS there."
+source = "https://github.com/bookorbit/bookorbit"
+
+[group]
+icons = { database = "postgres" }
+project = "https://github.com/bookorbit/bookorbit"
+env = '''
+PORT=3000
+ADDRESS=http://{host}
+BOOKS=/mnt/user/Books
+DATA={data}
+PASSWORD={secret}
+SIGNING_KEY={secret}{secret}
+SETUP_TOKEN={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: ghcr.io/bookorbit/bookorbit:latest
+    init: true
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    volumes:
+      - ${BOOKS}:/books
+      - ${DATA}/data:/data
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      POSTGRES_HOST: database
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: bookorbit
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: bookorbit
+      JWT_SECRET: ${SIGNING_KEY}
+      SETUP_BOOTSTRAP_TOKEN: ${SETUP_TOKEN}
+      APP_URL: ${ADDRESS}:${PORT}
+      CLIENT_URL: ${ADDRESS}:${PORT}
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+    depends_on:
+      database:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 30s
+    restart: unless-stopped
+  database:
+    image: pgvector/pgvector:pg18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: bookorbit
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: bookorbit
+      PGDATA: /var/lib/postgresql/data/pgdata
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookorbit -d bookorbit"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "BOOKS"
+title = "Your books"
+kind = "folder"

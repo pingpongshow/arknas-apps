@@ -1,0 +1,42 @@
+title = "Shelfmark"
+kind = "Downloads"
+about = "Searches for books and audiobooks in the sources that you choose, and loads them into your library."
+source = "https://github.com/calibrain/shelfmark"
+
+[app]
+image = "ghcr.io/calibrain/shelfmark:latest"
+web = "http://[IP]:[PORT:8084]/"
+[app.pages]
+project = "https://github.com/calibrain/shelfmark"
+[[app.ports]]
+outside = 8084
+inside = 8084
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Books"
+help = "New books are put there."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

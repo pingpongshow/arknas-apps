@@ -1,0 +1,58 @@
+title = "Marquee"
+kind = "Media"
+about = "Plays your films, series, music and live TV on televisions, phones and in the browser. Accounts stay on your server."
+note = "It is two containers that belong together: Marquee, and Soundprint, which listens to your music for mixes and for searches in plain words. Soundprint is large: more than 5 GB are loaded, and 1.5 GB more when it first starts. They use the server's own network, so that Marquee's programs on phones and televisions find it. The lines for a graphics chip are in its file, switched off."
+source = "https://github.com/pingpongshow/marquee"
+needs = ["Up to 8 GB of memory while it converts a film.", "A graphics chip makes that faster. It works without one."]
+
+[group]
+project = "https://github.com/pingpongshow/marquee"
+env = '''
+PORT=32500
+VIDEO=/mnt/user/Video
+MUSIC=/mnt/user/Music
+DATA={data}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: ghcr.io/pingpongshow/marquee:latest
+    user: "99:100"
+    network_mode: host
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      TZ: ${TZ}
+      MARQUEE_PORT: ${PORT}
+    volumes:
+      - ${DATA}/config:/config
+      - ${DATA}/recordings:/recordings
+      - ${VIDEO}:/media/video:ro
+      - ${MUSIC}:/media/music:ro
+    tmpfs:
+      - /transcode:size=8g,uid=99,gid=100,mode=0750
+    # For faster conversion with an Intel graphics chip, remove the # from these lines.
+    # The number is the group of /dev/dri/renderD128 on this server.
+    # devices: [/dev/dri:/dev/dri]
+    # group_add: ["109"]
+    restart: unless-stopped
+  soundprint:
+    image: ghcr.io/pingpongshow/marquee-soundprint:latest
+    user: "99:100"
+    network_mode: host
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/models:/models
+      - ${MUSIC}:/media/music:ro
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "VIDEO"
+title = "Your films and series"
+kind = "folder"
+[[group.asks]]
+name = "MUSIC"
+title = "Your music"
+kind = "folder"

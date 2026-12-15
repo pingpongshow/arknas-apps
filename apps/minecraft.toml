@@ -1,0 +1,49 @@
+title = "Minecraft server"
+kind = "Games"
+about = "A world for you and your friends."
+maker = "Mojang"
+packer = "itzg"
+licence = "Minecraft's own licence"
+source = "https://github.com/itzg/docker-minecraft-server"
+docs = "https://docker-minecraft-server.readthedocs.io"
+needs = ["About 2 GB of memory, and more for many players.", "An open port in your router, if people from outside should play too."]
+
+[app]
+image = "itzg/minecraft-server:latest"
+[app.pages]
+project = "https://docker-minecraft-server.readthedocs.io"
+[[app.ports]]
+outside = 25565
+inside = 25565
+protocol = "tcp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "The world"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "EULA"
+value = ""
+title = "Agree to Minecraft's licence"
+help = "Read it at aka.ms/MinecraftEULA, and write TRUE if you agree."
+required = true
+[[app.variables]]
+name = "MEMORY"
+value = "2G"
+title = "Memory"
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true

@@ -1,0 +1,48 @@
+title = "WordPress"
+kind = "Server"
+about = "Makes web pages and blogs."
+note = "It is two containers that belong together: the pages and their database."
+maker = "WordPress"
+licence = "GPL-2.0"
+source = "https://github.com/WordPress/WordPress"
+docs = "https://wordpress.org/documentation/"
+help = "https://wordpress.org/support/forums/"
+
+[group]
+icons = { database = "mariadb" }
+project = "https://wordpress.org"
+env = '''
+PORT=8086
+DATA={data}
+PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: wordpress:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    volumes:
+      - ${DATA}/pages:/var/www/html
+    environment:
+      TZ: ${TZ}
+      WORDPRESS_DB_HOST: database
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${PASSWORD}
+      WORDPRESS_DB_NAME: wordpress
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: mariadb:lts
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    restart: unless-stopped
+'''

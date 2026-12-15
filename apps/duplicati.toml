@@ -1,0 +1,72 @@
+title = "Duplicati"
+kind = "Files"
+about = "Encrypted backups of your files to another place or a cloud."
+maker = "Duplicati"
+licence = "MIT"
+source = "https://github.com/duplicati/duplicati"
+docs = "https://docs.duplicati.com"
+help = "https://forum.duplicati.com"
+
+[app]
+image = "lscr.io/linuxserver/duplicati:latest"
+web = "http://[IP]:[PORT:8200]/"
+[app.pages]
+project = "https://duplicati.com"
+[[app.ports]]
+outside = 8200
+inside = 8200
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/source"
+title = "What is saved"
+read_only = true
+required = true
+[[app.folders]]
+outside = ""
+inside = "/backups"
+title = "Where backups go"
+help = "If they stay on this server."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "SETTINGS_ENCRYPTION_KEY"
+value = "{secret}"
+title = "Key for its settings"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "DUPLICATI__WEBSERVICE_PASSWORD"
+value = "{secret}"
+title = "Password of its page"
+help = "It was made up for you. You can choose another."
+secret = true
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+help = "Others in the group may change them too."
+advanced = true

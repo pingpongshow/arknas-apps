@@ -1,0 +1,58 @@
+title = "Paperless"
+kind = "Files"
+about = "Keeps scanned letters and other papers, reads their text, and finds them again."
+note = "It is two containers that belong together. What you put in the folder inbox of your papers is read and sorted."
+maker = "Paperless-ngx"
+licence = "GPL-3.0"
+source = "https://github.com/paperless-ngx/paperless-ngx"
+docs = "https://docs.paperless-ngx.com"
+good = true
+
+[group]
+icons = { cache = "valkey" }
+project = "https://docs.paperless-ngx.com"
+env = '''
+PORT=8010
+PAPERS=/mnt/user/Papers
+DATA={data}
+LANGUAGE=eng
+SECRET={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    volumes:
+      - ${DATA}/data:/usr/src/paperless/data
+      - ${PAPERS}/media:/usr/src/paperless/media
+      - ${PAPERS}/export:/usr/src/paperless/export
+      - ${PAPERS}/inbox:/usr/src/paperless/consume
+    environment:
+      PAPERLESS_REDIS: redis://cache:6379
+      PAPERLESS_SECRET_KEY: ${SECRET}
+      PAPERLESS_TIME_ZONE: ${TZ}
+      PAPERLESS_OCR_LANGUAGE: ${LANGUAGE}
+      USERMAP_UID: 99
+      USERMAP_GID: 100
+    depends_on: [cache]
+    restart: unless-stopped
+  cache:
+    image: valkey/valkey:9
+    volumes:
+      - ${DATA}/cache:/data
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "PAPERS"
+title = "Your papers"
+help = "What it has read is kept there, in the order of its own."
+kind = "folder"
+[[group.asks]]
+name = "LANGUAGE"
+title = "Language of most papers"
+help = "Three letters, such as eng, deu or fra."
+kind = "text"

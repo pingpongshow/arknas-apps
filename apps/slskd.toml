@@ -1,0 +1,70 @@
+title = "slskd"
+kind = "Downloads"
+about = "Exchanges music with other people on the Soulseek network."
+note = "Nothing of yours is shared at first. To share music, add its folder as /music, and the variable SLSKD_SHARED_DIR with the value /music."
+licence = "AGPL-3.0"
+source = "https://github.com/slskd/slskd"
+needs = ["An account at Soulseek. A new name makes one."]
+
+[app]
+image = "slskd/slskd:latest"
+web = "http://[IP]:[PORT:5030]/"
+options = "--user 99:100"
+[app.pages]
+project = "https://github.com/slskd/slskd"
+[[app.ports]]
+outside = 5030
+inside = 5030
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 50300
+inside = 50300
+protocol = "tcp"
+title = "For other people"
+help = "Searches work better if your router passes it on."
+[[app.folders]]
+outside = "{data}"
+inside = "/app"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "SLSKD_SLSK_USERNAME"
+value = ""
+title = "Your name on Soulseek"
+[[app.variables]]
+name = "SLSKD_SLSK_PASSWORD"
+value = ""
+title = "Password for Soulseek"
+secret = true
+[[app.variables]]
+name = "SLSKD_USERNAME"
+value = "admin"
+title = "Name for its page"
+[[app.variables]]
+name = "SLSKD_PASSWORD"
+value = "{secret}"
+title = "Password of its page"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "SLSKD_DOWNLOADS_DIR"
+value = "/downloads"
+title = "Where finished files go"
+advanced = true
+[[app.variables]]
+name = "SLSKD_REMOTE_CONFIGURATION"
+value = "true"
+title = "Settings can be changed on its page"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

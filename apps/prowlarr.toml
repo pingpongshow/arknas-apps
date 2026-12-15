@@ -1,0 +1,45 @@
+title = "Prowlarr"
+kind = "Downloads"
+about = "Keeps the search services for Sonarr, Radarr and Lidarr in one place."
+maker = "Prowlarr"
+licence = "GPL-3.0"
+source = "https://github.com/Prowlarr/Prowlarr"
+docs = "https://wiki.servarr.com/prowlarr"
+
+[app]
+image = "lscr.io/linuxserver/prowlarr:latest"
+web = "http://[IP]:[PORT:9696]/"
+[app.pages]
+project = "https://prowlarr.com"
+[[app.ports]]
+outside = 9696
+inside = 9696
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+help = "Others in the group may change them too."
+advanced = true

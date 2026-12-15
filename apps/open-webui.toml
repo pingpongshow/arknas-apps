@@ -1,0 +1,34 @@
+title = "Open WebUI"
+kind = "Server"
+about = "A page for talking with language models that run on your own server."
+note = "It needs Ollama, or another program that runs models. The first account that is made becomes the administrator."
+maker = "Open WebUI"
+source = "https://github.com/open-webui/open-webui"
+docs = "https://docs.openwebui.com"
+needs = ["Ollama, or another program that runs models."]
+
+[app]
+image = "ghcr.io/open-webui/open-webui:main"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://openwebui.com"
+[[app.ports]]
+outside = 3080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/backend/data"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "OLLAMA_BASE_URL"
+value = "http://{host}:11434"
+title = "Address of Ollama"
+help = "Install Ollama from this list too, or enter where it runs."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

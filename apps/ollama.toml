@@ -1,0 +1,29 @@
+title = "Ollama"
+kind = "Server"
+about = "Runs language models on your own server."
+note = "It has no page of its own. Other programs use it. Without a graphics card it's slow."
+maker = "Ollama"
+licence = "MIT"
+source = "https://github.com/ollama/ollama"
+docs = "https://docs.ollama.com"
+needs = ["About 8 GB of memory for small models, and much more for large ones.", "A graphics card. Without one it works, but slowly."]
+
+[app]
+image = "ollama/ollama:latest"
+[app.pages]
+project = "https://ollama.com"
+[[app.ports]]
+outside = 11434
+inside = 11434
+protocol = "tcp"
+title = "For other programs"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.ollama"
+title = "Models"
+help = "They can be large."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

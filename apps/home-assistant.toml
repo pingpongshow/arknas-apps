@@ -1,0 +1,27 @@
+title = "Home Assistant"
+kind = "Home"
+about = "Controls lights, heating and other devices at home, of nearly every maker."
+note = "It uses the server's own network, because it looks for devices at home."
+maker = "Open Home Foundation"
+licence = "Apache-2.0"
+source = "https://github.com/home-assistant/core"
+docs = "https://www.home-assistant.io/docs/"
+help = "https://community.home-assistant.io"
+good = true
+
+[app]
+image = "ghcr.io/home-assistant/home-assistant:stable"
+web = "http://[IP]:8123/"
+network = "host"
+[app.pages]
+project = "https://www.home-assistant.io"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

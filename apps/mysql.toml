@@ -1,0 +1,48 @@
+title = "MySQL"
+kind = "Server"
+about = "A database for other programs."
+note = "MariaDB does nearly the same. Take MySQL only if a program asks for it."
+maker = "Oracle"
+licence = "GPL-2.0"
+source = "https://github.com/mysql/mysql-server"
+docs = "https://dev.mysql.com/doc/"
+
+[app]
+image = "mysql:lts"
+[app.pages]
+project = "https://www.mysql.com"
+[[app.ports]]
+outside = 3307
+inside = 3306
+protocol = "tcp"
+title = "Database"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/mysql"
+title = "Its files"
+advanced = true
+[[app.variables]]
+name = "MYSQL_ROOT_PASSWORD"
+value = "{secret}"
+title = "Password of its administrator"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "MYSQL_DATABASE"
+value = ""
+title = "First database"
+[[app.variables]]
+name = "MYSQL_USER"
+value = ""
+title = "Its user"
+[[app.variables]]
+name = "MYSQL_PASSWORD"
+value = ""
+title = "Its password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
