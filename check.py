@@ -39,7 +39,7 @@ PLACEHOLDER = re.compile(r"\{[a-z][a-z0-9]*(?:[:#][A-Za-z0-9:#._-]*)?\}")
 HASH = re.compile(r"\{hash:([a-z0-9]+):([A-Za-z_][A-Za-z0-9_]*)\}")
 HASH_KINDS = ["bcrypt", "argon2id", "sha512crypt", "pbkdf2"]
 # Keys and the parts that are made from them; the secret itself is the private part.
-KEY_PARTS = {"rsa2048": ["public", "jwks", "publicjwks", "jwk64"], "rsa4096": ["public", "jwks", "publicjwks", "jwk64"], "ec256": ["public", "jwks", "publicjwks", "jwk64"],
+KEY_PARTS = {"rsa2048": ["public", "jwks", "publicjwks", "jwk64", "publicjwk64", "jwk64pad", "publicjwk64pad"], "rsa4096": ["public", "jwks", "publicjwks", "jwk64", "publicjwk64", "jwk64pad", "publicjwk64pad"], "ec256": ["public", "jwks", "publicjwks", "jwk64", "publicjwk64", "jwk64pad", "publicjwk64pad"],
              "cert": ["cert", "p12"], "vapid": ["public"], "wireguard": ["public"], "nacl": ["public"]}
 CERT_NAME = re.compile(r"^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$")
 SERVICE_LINE = re.compile(r"^  ([A-Za-z0-9._-]+):")

@@ -114,8 +114,8 @@ private key (PEM); a part after its name is made from it:
 
 | Mark | Is | Parts |
 |---|---|---|
-| `{secret:rsa2048#k}`, `{secret:rsa4096#k}` | RSA key | `.public` (PEM), `.jwks`, `.publicjwks`, `.jwk64` |
-| `{secret:ec256#k}` | EC P-256 key | `.public`, `.jwks`, `.publicjwks`, `.jwk64` |
+| `{secret:rsa2048#k}`, `{secret:rsa4096#k}` | RSA key | `.public` (PEM), `.jwks`, `.publicjwks`, `.jwk64`, `.publicjwk64`, `.jwk64pad`, `.publicjwk64pad` |
+| `{secret:ec256#k}` | EC P-256 key | `.public`, `.jwks`, `.publicjwks`, `.jwk64`, `.publicjwk64`, `.jwk64pad`, `.publicjwk64pad` |
 | `{secret:cert:NAME#k}` | P-256 key for a certificate of NAME (a name, an address or `{host}`), ten years | `.cert`, `.p12:PASS` |
 | `{secret:vapid#k}` | VAPID private key, base64url | `.public` |
 | `{secret:wireguard#k}` | WireGuard private key | `.public` |
@@ -123,7 +123,8 @@ private key (PEM); a part after its name is made from it:
 
 As in `{secret#k.public}`. PEM keys have several lines: put them into a starting file (`mode =
 "0600"`), not into a group's `env`. A part may stand among the values without its secret.
-`.jwk64` is the private key as one JWK, its JSON in base64url.
+`.jwk64` is the private key as one JWK, its JSON in base64url; `.publicjwk64` the same without
+the private key. The `pad` forms keep the `=` at the end, for programs that need it.
 `.p12:PASS` is a PKCS #12 file (in base64) of the certificate and its key, locked with the secret
 `#PASS`, which has to stand alone as one of its values, as in `PASS={secret:len24#PASS}`.
 
