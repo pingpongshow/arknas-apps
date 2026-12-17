@@ -1,0 +1,50 @@
+title = "Home Ops"
+kind = "Home"
+about = "A household manager: chores, a shared calendar, recipes and meal planning, groceries, contacts, notes and health records, in one private app."
+note = "Make the first account on its page."
+maker = "g0browns"
+licence = "MIT"
+source = "https://github.com/g0browns/Home-ops"
+docs = "https://github.com/g0browns/Home-ops#readme"
+
+[app]
+image = "ghcr.io/g0browns/home-ops:latest"
+web = "http://[IP]:[PORT:8249]/"
+[app.pages]
+project = "https://github.com/g0browns/Home-ops"
+[[app.ports]]
+outside = 8249
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and uploads"
+advanced = true
+[[app.variables]]
+name = "POSTGRES_PASSWORD"
+value = "{secret}"
+title = "Database password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "APP_HOSTS"
+value = "{host},localhost"
+title = "Addresses it answers to"
+advanced = true
+[[app.variables]]
+name = "RUN_MIGRATIONS"
+value = "true"
+title = "Update the database at start"
+advanced = true
+[[app.variables]]
+name = "PUBLIC_BASE_URL"
+value = ""
+title = "Public address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

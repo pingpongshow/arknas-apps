@@ -1,0 +1,50 @@
+title = "Tally"
+kind = "Home"
+about = "Personal finance for households: accounts, transactions, budgets, savings goals and debt, with roles for each family member."
+note = "The owner account below is made at the first start; change its password after signing in."
+show = ["FIRST_RUN_OWNER_PASSWORD"]
+maker = "jaydenroberts"
+licence = "MIT"
+source = "https://github.com/jaydenroberts/tally"
+docs = "https://github.com/jaydenroberts/tally#readme"
+
+[app]
+image = "jaydenroberts/tally:latest"
+web = "http://[IP]:[PORT:8091]/"
+[app.pages]
+project = "https://github.com/jaydenroberts/tally"
+[[app.ports]]
+outside = 8092
+inside = 8091
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "FIRST_RUN_OWNER_USERNAME"
+value = "admin"
+title = "Owner user"
+[[app.variables]]
+name = "FIRST_RUN_OWNER_PASSWORD"
+value = "{secret}"
+title = "Owner password"
+secret = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ACCESS_TOKEN_EXPIRE_DAYS"
+value = "30"
+title = "Days a sign-in lasts"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

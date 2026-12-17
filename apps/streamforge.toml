@@ -1,0 +1,31 @@
+title = "StreamForge"
+kind = "Media"
+about = "A control centre for a Jellyfin, Plex, Emby or Silo server and the apps around it: Sonarr, Radarr, Lidarr, Bazarr, Prowlarr, Seerr, Tdarr, Audiobookshelf and download clients, in one page."
+note = "Each install watches one media server, chosen on first run; sign in with that server's account."
+maker = "ashveebee"
+licence = "GPL-2.0"
+source = "https://github.com/ashveebee/streamforge"
+docs = "https://github.com/ashveebee/streamforge#readme"
+
+[app]
+image = "ghcr.io/ashveebee/streamforge:latest"
+web = "http://[IP]:[PORT:4000]/"
+[app.pages]
+project = "https://github.com/ashveebee/streamforge"
+[[app.ports]]
+outside = 4000
+inside = 4000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media share, for disk use"
+required = true
+advanced = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

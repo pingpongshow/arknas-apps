@@ -1,0 +1,38 @@
+title = "HomelabDash"
+kind = "Home"
+about = "A homelab dashboard set up in one YAML file: live tiles that can graph their values, alerts, scheduled jobs and plugins you can write and test yourself."
+note = "The first start writes a starter homelabdash.yaml in its folder; edit it and the page follows every save."
+maker = "xiaodoudou"
+licence = "Apache-2.0"
+source = "https://github.com/xiaodoudou/homelabdash"
+docs = "https://github.com/xiaodoudou/homelabdash#readme"
+
+[app]
+image = "xiaodoudoufr/homelabdash:latest"
+web = "http://[IP]:[PORT:3000]/"
+user = "99:100"
+[app.pages]
+project = "https://github.com/xiaodoudou/homelabdash"
+[[app.ports]]
+outside = 3048
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[owners]
+"config" = "99:100"
+"data" = "99:100"

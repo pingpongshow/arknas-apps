@@ -1,0 +1,56 @@
+title = "gPodder"
+kind = "Media"
+about = "The gPodder podcast app, shown as its own window in the browser: subscribe, download and listen to podcasts."
+note = "The page uses its own certificate. It has no password unless one is set below."
+maker = "gPodder"
+packer = "xthursdayx"
+licence = "GPL-3.0"
+source = "https://github.com/xthursdayx/gpodder-docker"
+docs = "https://github.com/xthursdayx/gpodder-docker#readme"
+
+[app]
+image = "xthursdayx/gpodder-docker:latest"
+web = "https://[IP]:[PORT:3001]/"
+[app.pages]
+project = "https://gpodder.github.io"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Podcasts"
+required = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = "abc"
+title = "Name to sign in with"
+advanced = true
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password for its page"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

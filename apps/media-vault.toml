@@ -1,0 +1,64 @@
+title = "media-vault"
+kind = "Media"
+about = "Catalogues a physical media collection (video games, films, vinyl and CDs) with covers, ratings and descriptions, and searches second-hand marketplaces for deals."
+note = "It is two containers that belong together: media-vault and Postgres. Change the login password after first sign-in."
+show = ["LOGIN_PASSWORD"]
+maker = "halvar20000"
+licence = "AGPL-3.0"
+source = "https://github.com/halvar20000/media-vault"
+docs = "https://github.com/halvar20000/media-vault#readme"
+
+[group]
+icons = { db = "postgres" }
+project = "https://github.com/halvar20000/media-vault"
+env = '''
+PORT=8080
+HOST={host}
+DATA={data}
+DB_PASSWORD={secret}
+LOGIN_EMAIL=admin@media-vault.local
+LOGIN_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  media-vault:
+    image: ghcr.io/halvar20000/media-vault:latest
+    ports: ["${PORT}:4000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:4000]/"
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: mediavault
+      POSTGRES_USER: mediavault
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      APP_ORIGIN: http://${HOST}:${PORT}
+      ALLOW_REGISTRATION: "false"
+      SEED_USER_EMAIL: ${LOGIN_EMAIL}
+      SEED_USER_PASSWORD: ${LOGIN_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/covers:/app/data/covers
+    depends_on: [db]
+    restart: unless-stopped
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mediavault
+      POSTGRES_USER: mediavault
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "LOGIN_EMAIL"
+title = "Login email"
+kind = "text"
+
+[[group.asks]]
+name = "LOGIN_PASSWORD"
+title = "Login password"
+kind = "secret"

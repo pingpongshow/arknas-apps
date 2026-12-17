@@ -1,0 +1,44 @@
+title = "Feishin"
+kind = "Media"
+about = "A music player in the browser for Jellyfin, Navidrome and other Subsonic servers, with queues, lyrics and playlists."
+note = "Its page asks for your music server; set it below to fix it."
+maker = "Feishin"
+licence = "GPL-3.0"
+source = "https://github.com/jeffvli/feishin"
+docs = "https://github.com/jeffvli/feishin#readme"
+
+[app]
+image = "ghcr.io/jeffvli/feishin:latest"
+web = "http://[IP]:[PORT:9180]/"
+[app.pages]
+project = "https://github.com/jeffvli/feishin"
+[[app.ports]]
+outside = 9180
+inside = 9180
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "SERVER_TYPE"
+value = "jellyfin"
+title = "Kind of server"
+choices = ["jellyfin", "navidrome", "subsonic"]
+[[app.variables]]
+name = "SERVER_URL"
+value = ""
+title = "Server address"
+help = "With its port, such as http://jellyfin.home:8096."
+[[app.variables]]
+name = "SERVER_NAME"
+value = ""
+title = "Server name"
+advanced = true
+[[app.variables]]
+name = "ANALYTICS_DISABLED"
+value = "true"
+title = "No analytics"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

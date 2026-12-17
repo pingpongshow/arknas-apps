@@ -1,0 +1,25 @@
+title = "Synapse Admin"
+kind = "Server"
+about = "A page to manage the people, rooms and media of a Synapse Matrix server."
+note = "Sign in with an administrator of your Synapse server and its address."
+maker = "Synapse Admin"
+licence = "Apache-2.0"
+source = "https://github.com/Awesome-Technologies/synapse-admin"
+docs = "https://github.com/Awesome-Technologies/synapse-admin#readme"
+needs = ["Synapse."]
+
+[app]
+image = "awesometechnologies/synapse-admin:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/Awesome-Technologies/synapse-admin"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

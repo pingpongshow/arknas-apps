@@ -1,0 +1,50 @@
+title = "fclones scheduler"
+kind = "Files"
+about = "Runs the fclones duplicate finder on a share on a schedule and can get back the space duplicate files take, by replacing extra copies with hard links or removing them."
+note = "Action group, the default, only lists duplicates; the other actions change files in the scanned folder. Scans every 3 hours."
+maker = "cplieger"
+licence = "Apache-2.0"
+source = "https://github.com/cplieger/docker-fclones-scheduler"
+docs = "https://github.com/cplieger/docker-fclones-scheduler#readme"
+
+[app]
+image = "cplieger/docker-fclones-scheduler:latest"
+user = "99:100"
+options = "--health-start-period=6h"
+[app.pages]
+project = "https://github.com/cplieger/docker-fclones-scheduler"
+[[app.folders]]
+outside = ""
+inside = "/scandir"
+title = "Folder to scan"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/cache"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "FCLONES_ACTION"
+value = "group"
+title = "Action"
+help = "group only lists duplicates; link, dedupe or remove change files."
+choices = ["group", "link", "dedupe", "remove"]
+[[app.variables]]
+name = "SCAN_INTERVAL"
+value = "3h"
+title = "Scan every"
+[[app.variables]]
+name = "FCLONES_SCAN_PATHS"
+value = "/scandir"
+title = "Paths inside"
+advanced = true
+[[app.variables]]
+name = "SCAN_TIMEOUT"
+value = "12h"
+title = "Longest scan"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

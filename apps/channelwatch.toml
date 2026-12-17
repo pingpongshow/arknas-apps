@@ -1,0 +1,40 @@
+title = "ChannelWatch"
+kind = "Media"
+about = "Watches Channels DVR: shows what is being watched and recorded on a web page, and sends notices for streams, recordings and disk space."
+note = "The first visit asks whether to use a password, then for your Channels DVR server."
+maker = "CoderLuii"
+licence = "MIT"
+source = "https://github.com/CoderLuii/ChannelWatch"
+docs = "https://github.com/CoderLuii/ChannelWatch#readme"
+
+[app]
+image = "coderluii/channelwatch:latest"
+web = "http://[IP]:[PORT:8501]/"
+[app.pages]
+project = "https://github.com/CoderLuii/ChannelWatch"
+[[app.ports]]
+outside = 8501
+inside = 8501
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and history"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

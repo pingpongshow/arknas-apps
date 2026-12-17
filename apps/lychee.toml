@@ -1,0 +1,62 @@
+title = "Lychee"
+kind = "Media"
+about = "A photo gallery with albums, sharing by link and a clean look, for your own photos."
+note = "The first visit to its page makes the administrator."
+maker = "Lychee"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://github.com/LycheeOrg/Lychee"
+docs = "https://lycheeorg.dev/docs/"
+
+[app]
+image = "lscr.io/linuxserver/lychee:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://lycheeorg.dev"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/pictures"
+title = "Photos"
+help = "Where uploaded photos are kept."
+required = true
+[[app.variables]]
+name = "DB_CONNECTION"
+value = "sqlite"
+title = "Kind of database"
+advanced = true
+[[app.variables]]
+name = "DB_DATABASE"
+value = "/config/database.sqlite"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "APP_URL"
+value = "http://{host}:8080"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

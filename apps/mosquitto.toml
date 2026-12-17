@@ -1,0 +1,44 @@
+title = "Mosquitto"
+kind = "Home"
+about = "Passes MQTT messages between devices and programs at home, such as sensors, Home Assistant and Zigbee2MQTT."
+note = "At first anyone at home may connect without a password. For passwords, put your own mosquitto.conf into a folder and add that folder at /mosquitto/config."
+maker = "Eclipse Foundation"
+licence = "EPL-2.0"
+source = "https://github.com/eclipse-mosquitto/mosquitto"
+docs = "https://mosquitto.org/documentation/"
+
+[app]
+image = "eclipse-mosquitto:2"
+[app.pages]
+project = "https://mosquitto.org"
+[[app.ports]]
+outside = 1883
+inside = 1883
+protocol = "tcp"
+title = "MQTT"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/mosquitto/data"
+title = "Kept messages"
+advanced = true
+[[app.folders]]
+outside = "{data}/log"
+inside = "/mosquitto/log"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,53 @@
+title = "ghorg"
+kind = "Files"
+about = "Clones every repository of a GitHub, GitLab, Gitea or Bitbucket organisation or user into one folder; this runs its reclone server, which starts the clone jobs on request or on a schedule."
+note = "Write the clone jobs (with your token) in reclone.yaml in its config folder, then restart."
+maker = "gabrie30"
+licence = "Apache-2.0"
+source = "https://github.com/gabrie30/ghorg"
+docs = "https://github.com/gabrie30/ghorg#reclone-server"
+
+[app]
+image = "ghcr.io/gabrie30/ghorg:latest"
+command = "reclone-server --port 8080"
+[app.pages]
+project = "https://github.com/gabrie30/ghorg"
+[[app.ports]]
+outside = 8248
+inside = 8080
+protocol = "tcp"
+title = "Reclone server"
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Cloned repositories"
+required = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "GHORG_ABSOLUTE_PATH_TO_CLONE_TO"
+value = "/data"
+title = "Clone to"
+advanced = true
+[[app.variables]]
+name = "GHORG_CONFIG"
+value = "/config/conf.yaml"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "GHORG_RECLONE_PATH"
+value = "/config/reclone.yaml"
+title = "Clone jobs file"
+advanced = true
+
+[[files]]
+path = "config/reclone.yaml"
+text = """
+# Clone jobs; see https://github.com/gabrie30/ghorg#reclone-command
+my-org:
+  cmd: "ghorg clone YOUR-ORG --token=YOUR-TOKEN"
+  description: "All repositories of YOUR-ORG on GitHub"
+"""

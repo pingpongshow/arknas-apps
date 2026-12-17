@@ -1,0 +1,72 @@
+title = "PlexWatch"
+kind = "Media"
+about = "A Discord bot with a live dashboard for your Plex server: active streams, SABnzbd downloads and server uptime from Uptime Kuma."
+note = "Needs your own Discord bot."
+maker = "nichtlegacy"
+licence = "MIT"
+source = "https://github.com/nichtlegacy/PlexWatch"
+docs = "https://github.com/nichtlegacy/PlexWatch#readme"
+
+[app]
+image = "ghcr.io/nichtlegacy/plexwatch:latest"
+[app.pages]
+project = "https://github.com/nichtlegacy/PlexWatch"
+[[app.variables]]
+name = "DISCORD_TOKEN"
+value = ""
+title = "Discord bot token"
+secret = true
+[[app.variables]]
+name = "DISCORD_AUTHORIZED_USERS"
+value = ""
+title = "Admin Discord user IDs"
+[[app.variables]]
+name = "CHANNEL_ID"
+value = ""
+title = "Discord channel ID"
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+[[app.variables]]
+name = "SABNZBD_URL"
+value = ""
+title = "SABnzbd address"
+advanced = true
+[[app.variables]]
+name = "SABNZBD_API_KEY"
+value = ""
+title = "SABnzbd API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "UPTIME_URL"
+value = ""
+title = "Uptime Kuma address"
+advanced = true
+[[app.variables]]
+name = "UPTIME_USERNAME"
+value = ""
+title = "Uptime Kuma user"
+advanced = true
+[[app.variables]]
+name = "UPTIME_PASSWORD"
+value = ""
+title = "Uptime Kuma password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "UPTIME_MONITOR_ID"
+value = ""
+title = "Uptime Kuma monitor ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

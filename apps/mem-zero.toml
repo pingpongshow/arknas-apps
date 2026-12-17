@@ -1,0 +1,61 @@
+title = "mem-zero"
+kind = "Server"
+about = "A memory server for AI coding assistants: store and search context across sessions over MCP and REST, with a web dashboard."
+note = "Needs an OpenAI-compatible API or Ollama."
+show = ["API_KEY", "DASHBOARD_PASS"]
+maker = "sworcery"
+licence = "AGPL-3.0"
+source = "https://github.com/sworcery/mem-zero"
+docs = "https://github.com/sworcery/mem-zero#readme"
+
+[app]
+image = "ghcr.io/sworcery/mem-zero:latest"
+web = "http://[IP]:[PORT:8765]/"
+options = "--stop-timeout=30"
+[app.pages]
+project = "https://github.com/sworcery/mem-zero"
+[[app.ports]]
+outside = 8765
+inside = 8765
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/mem-zero/storage"
+title = "Storage"
+advanced = true
+[[app.variables]]
+name = "OLLAMA_BASE_URL"
+value = ""
+title = "Ollama address"
+advanced = true
+[[app.variables]]
+name = "OPENAI_BASE_URL"
+value = "https://api.openai.com/v1"
+title = "OpenAI-compatible address"
+advanced = true
+[[app.variables]]
+name = "OPENAI_API_KEY"
+value = ""
+title = "OpenAI API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "API_KEY"
+value = "{secret}{secret}"
+title = "API key"
+secret = true
+[[app.variables]]
+name = "DASHBOARD_USER"
+value = "admin"
+title = "Dashboard user"
+[[app.variables]]
+name = "DASHBOARD_PASS"
+value = "{secret}"
+title = "Dashboard password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

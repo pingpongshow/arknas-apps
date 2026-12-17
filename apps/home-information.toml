@@ -1,0 +1,49 @@
+title = "Home Information"
+kind = "Home"
+about = "A visual hub for everything about your home: put manuals, warranties, notes and contacts on a floor plan where the items are."
+note = "Free for personal use; business use needs a paid licence."
+show = ["DJANGO_SUPERUSER_PASSWORD"]
+maker = "cassandra"
+licence = "MIT (non-commercial) or commercial"
+source = "https://github.com/cassandra/home-information"
+docs = "https://github.com/cassandra/home-information#readme"
+
+[app]
+image = "ghcr.io/cassandra/home-information:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/cassandra/home-information"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/database"
+inside = "/data/database"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/media"
+inside = "/data/media"
+title = "Uploads"
+advanced = true
+[[app.variables]]
+name = "DJANGO_SECRET_KEY"
+value = "{secret}{secret}"
+title = "Secret key"
+secret = true
+[[app.variables]]
+name = "DJANGO_SUPERUSER_EMAIL"
+value = ""
+title = "Admin email"
+[[app.variables]]
+name = "DJANGO_SUPERUSER_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

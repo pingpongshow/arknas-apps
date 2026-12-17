@@ -1,0 +1,92 @@
+title = "Rallly"
+kind = "Home"
+about = "Find a date for a meeting or event: make a poll of possible times, share the link, and see which time suits most people, without anyone needing an account."
+note = "It is two containers that belong together: Rallly and its database. Sign-in is by codes sent by email, so it needs a mail server; the administrator is the email address given here."
+maker = "Luke Vella"
+licence = "AGPL-3.0"
+source = "https://github.com/lukevella/rallly"
+docs = "https://support.rallly.co/self-hosting/introduction"
+needs = ["A mail server (SMTP) to send sign-in codes."]
+
+[group]
+icons = { rallly-db = "postgres" }
+project = "https://rallly.co"
+env = '''
+PORT=3025
+DATA={data}
+DB_PASSWORD={secret}
+SECRET_PASSWORD={secret}{secret}
+SMTP_PORT=587
+SMTP_SECURE=false
+HOST={host}
+ADMIN_EMAIL=
+SMTP_HOST=
+SMTP_USER=
+SMTP_PWD=
+TZ={zone}
+'''
+compose = '''
+services:
+  rallly:
+    image: lukevella/rallly:4
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      NEXT_PUBLIC_BASE_URL: http://${HOST}:${PORT}
+      DATABASE_URL: postgres://rallly:${DB_PASSWORD}@rallly-db:5432/rallly
+      SECRET_PASSWORD: ${SECRET_PASSWORD}
+      SUPPORT_EMAIL: ${ADMIN_EMAIL}
+      INITIAL_ADMIN_EMAIL: ${ADMIN_EMAIL}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PWD: ${SMTP_PWD}
+      SMTP_SECURE: ${SMTP_SECURE}
+    depends_on:
+      rallly-db:
+        condition: service_healthy
+    restart: unless-stopped
+  rallly-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: rallly
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: rallly
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rallly -d rallly"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "Administrator's email address"
+kind = "text"
+[[group.asks]]
+name = "SMTP_HOST"
+title = "Mail server"
+help = "Such as smtp.example.com."
+kind = "text"
+[[group.asks]]
+name = "SMTP_PORT"
+title = "Mail server port"
+help = "587 for STARTTLS, 465 for TLS."
+kind = "text"
+[[group.asks]]
+name = "SMTP_SECURE"
+title = "TLS from the start"
+help = "true for port 465, otherwise false."
+kind = "text"
+[[group.asks]]
+name = "SMTP_USER"
+title = "Mail user name"
+kind = "text"
+[[group.asks]]
+name = "SMTP_PWD"
+title = "Mail password"
+kind = "secret"

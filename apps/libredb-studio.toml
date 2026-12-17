@@ -1,0 +1,40 @@
+title = "LibreDB Studio"
+kind = "Server"
+about = "Works with databases in the browser: PostgreSQL, MySQL, SQLite, MongoDB, Redis and more, with a query editor, charts and schema views."
+note = "Sign in with the admin e-mail and password below."
+show = ["ADMIN_PASSWORD"]
+maker = "LibreDB"
+licence = "MIT"
+source = "https://github.com/libredb/libredb-studio"
+docs = "https://github.com/libredb/libredb-studio#readme"
+
+[app]
+image = "libredb/libredb-studio:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/libredb/libredb-studio"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Saved connections"
+advanced = true
+[[app.variables]]
+name = "ADMIN_EMAIL"
+value = "admin@libredb.org"
+title = "Admin e-mail"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+help = "It was made up for you. Keep a copy."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

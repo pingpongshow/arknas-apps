@@ -1,0 +1,55 @@
+title = "DDNet server"
+kind = "Games"
+about = "A server for DDraceNetwork, the cooperative Teeworlds racing mod where players help each other through maps."
+note = "The game files are downloaded at the first start and can be large; that start takes a while. Set the server name in its autoexec.cfg."
+maker = "DDNet"
+packer = "ich777"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-ddnet-server"
+docs = "https://github.com/ich777/docker-ddnet-server#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/ddnetserver:latest"
+[app.pages]
+project = "https://ddnet.org"
+[[app.ports]]
+outside = 8303
+inside = 8303
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 8303
+inside = 8303
+protocol = "tcp"
+title = "For players"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/serverdata/serverfiles"
+title = "Game files and settings"
+advanced = true
+[[app.variables]]
+name = "GAME_CONFIG"
+value = "autoexec.cfg"
+title = "Settings file"
+[[app.variables]]
+name = "GAME_PORT"
+value = "8303"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

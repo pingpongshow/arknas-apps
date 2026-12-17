@@ -1,0 +1,29 @@
+title = "MetaMagic"
+kind = "Media"
+about = "A Plex library manager with a full GUI: Kometa-style collections, overlays and metadata with per-item control and mass edits, no YAML needed."
+note = "Make the admin account on first open, then sign in to Plex."
+maker = "drxen00"
+licence = "MIT"
+source = "https://github.com/drxen00/metamagic"
+docs = "https://github.com/drxen00/metamagic#readme"
+
+[app]
+image = "ghcr.io/drxen00/metamagic:latest"
+web = "http://[IP]:[PORT:3800]/"
+[app.pages]
+project = "https://github.com/drxen00/metamagic"
+[[app.ports]]
+outside = 3800
+inside = 3800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and Plex sign-in"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

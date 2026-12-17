@@ -1,0 +1,37 @@
+title = "Bambu Controller"
+kind = "Home"
+about = "Monitors and controls Bambu Lab 3D printers in LAN-only mode with no cloud or account: live camera, print control, file library and timelapses."
+note = "Uses host networking, which its docs need to find printers; its page is on port 8080. Printers must be in LAN-only mode."
+maker = "mrquentin"
+licence = "MIT"
+source = "https://github.com/mrquentin/bambu-controller"
+docs = "https://github.com/mrquentin/bambu-controller#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:8080/"
+image = "ghcr.io/mrquentin/bambu-controller:latest"
+user = "99:100"
+options = "--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/mrquentin/bambu-controller"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and library"
+advanced = true
+[[app.variables]]
+name = "APP_SECRET"
+value = "{secret}{secret}"
+title = "App secret"
+secret = true
+[[app.variables]]
+name = "PORT"
+value = "8080"
+title = "Web port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

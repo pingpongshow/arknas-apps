@@ -1,0 +1,67 @@
+title = "LivePoster"
+kind = "Media"
+about = "Shows the poster of what is playing on Plex, Jellyfin or Kaleidescape on a screen, and a slideshow of your library when nothing plays."
+note = "It needs a TMDb API key and read token. Fill in only the systems you use."
+maker = "DrGonzo65"
+licence = "MIT"
+source = "https://github.com/DrGonzo65/liveposter"
+docs = "https://github.com/DrGonzo65/liveposter#readme"
+
+[app]
+image = "drgonzo65/liveposter:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/DrGonzo65/liveposter"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/.cache"
+title = "Poster cache"
+advanced = true
+[[app.variables]]
+name = "TMDB_API_KEY"
+value = ""
+title = "TMDb API key"
+secret = true
+[[app.variables]]
+name = "TMDB_READ_TOKEN"
+value = ""
+title = "TMDb read token"
+secret = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+[[app.variables]]
+name = "JELLYFIN_URL"
+value = ""
+title = "Jellyfin address"
+[[app.variables]]
+name = "JELLYFIN_API_KEY"
+value = ""
+title = "Jellyfin API key"
+secret = true
+[[app.variables]]
+name = "KALEIDESCAPE_PLAYER_HOST"
+value = ""
+title = "Kaleidescape player"
+advanced = true
+[[app.variables]]
+name = "KALEIDESCAPE_SERVER_HOST"
+value = ""
+title = "Kaleidescape server"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

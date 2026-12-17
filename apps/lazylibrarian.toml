@@ -1,0 +1,51 @@
+title = "LazyLibrarian"
+kind = "Downloads"
+about = "Keeps track of authors and books, finds new books and audiobooks, and sorts them into your library."
+maker = "LazyLibrarian"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://gitlab.com/LazyLibrarian/LazyLibrarian"
+docs = "https://lazylibrarian.gitlab.io"
+
+[app]
+image = "lscr.io/linuxserver/lazylibrarian:latest"
+web = "http://[IP]:[PORT:5299]/"
+[app.pages]
+project = "https://lazylibrarian.gitlab.io"
+[[app.ports]]
+outside = 5299
+inside = 5299
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+help = "Where the program that loads files puts them."
+required = true
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Books"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

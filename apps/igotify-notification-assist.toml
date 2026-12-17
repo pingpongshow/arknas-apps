@@ -1,0 +1,41 @@
+title = "iGotify Notification Assistant"
+kind = "Server"
+about = "Works with a Gotify server to send its messages to iPhones as push notifications through Apple's service, for the iGotify app."
+note = "Needs a Gotify server and the iGotify app on the iPhone."
+maker = "androidseb25"
+licence = "MIT"
+source = "https://github.com/androidseb25/iGotify-Notification-Assistent"
+docs = "https://github.com/androidseb25/iGotify-Notification-Assistent#readme"
+
+[app]
+image = "ghcr.io/androidseb25/igotify-notification-assist:latest"
+options = "--security-opt no-new-privileges:true"
+[app.pages]
+project = "https://github.com/androidseb25/iGotify-Notification-Assistent"
+[[app.ports]]
+outside = 8681
+inside = 8080
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "GOTIFY_URLS"
+value = ""
+title = "Gotify addresses"
+advanced = true
+[[app.variables]]
+name = "GOTIFY_CLIENT_TOKENS"
+value = ""
+title = "Gotify client tokens"
+secret = true
+advanced = true
+[[app.variables]]
+name = "SECNTFY_TOKENS"
+value = ""
+title = "SecNtfy tokens"
+secret = true
+advanced = true

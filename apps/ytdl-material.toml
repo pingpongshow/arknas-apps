@@ -1,0 +1,58 @@
+title = "YoutubeDL-Material"
+kind = "Downloads"
+about = "Downloads videos and music from YouTube and other sites with yt-dlp, with subscriptions to channels and playlists, a player, and users."
+maker = "voc0der"
+licence = "MIT"
+source = "https://github.com/voc0der/ytdl-material"
+docs = "https://voc0der.github.io/ytdl-material/"
+
+[app]
+image = "voc0der/ytdl-material:latest"
+web = "http://[IP]:[PORT:17442]/"
+[app.pages]
+project = "https://github.com/voc0der/ytdl-material"
+[[app.ports]]
+outside = 17442
+inside = 17442
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/appdata"
+inside = "/app/appdata"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/app/video"
+title = "Videos"
+required = true
+[[app.folders]]
+outside = "{data}/audio"
+inside = "/app/audio"
+title = "Music"
+advanced = true
+[[app.folders]]
+outside = "{data}/subscriptions"
+inside = "/app/subscriptions"
+title = "Subscriptions"
+advanced = true
+[[app.folders]]
+outside = "{data}/users"
+inside = "/app/users"
+title = "Users' files"
+advanced = true
+[[app.variables]]
+name = "ytdl_use_local_db"
+value = "true"
+title = "Built-in database"
+advanced = true
+[[app.variables]]
+name = "write_ytdl_config"
+value = "true"
+title = "Write settings to its file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

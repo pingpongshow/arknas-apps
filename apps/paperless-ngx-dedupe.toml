@@ -1,0 +1,57 @@
+title = "Paperless NGX Dedupe"
+kind = "Files"
+about = "Finds duplicate documents in Paperless-ngx by text similarity and lets you compare and resolve them side by side, with optional AI that suggests correspondents, document types and tags for review."
+note = "Needs Paperless-ngx's address and an API token. It has no sign-in, so keep it on the home network. Sync, then Analyze from its dashboard."
+maker = "rknightion"
+licence = "GPL-3.0"
+source = "https://github.com/rknightion/paperless-ngx-dedupe"
+docs = "https://m7kni.io/paperless-ngx-dedupe/getting-started/"
+
+[app]
+image = "ghcr.io/rknightion/paperless-ngx-dedupe:latest"
+web = "http://[IP]:[PORT:3000]/"
+options = "--stop-timeout 30"
+[app.pages]
+project = "https://m7kni.io/paperless-ngx-dedupe/"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "3000"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "PAPERLESS_URL"
+value = "http://{host}:8000"
+title = "Paperless-ngx address"
+required = true
+[[app.variables]]
+name = "PAPERLESS_API_TOKEN"
+value = ""
+title = "Paperless-ngx API token"
+secret = true
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

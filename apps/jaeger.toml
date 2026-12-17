@@ -1,0 +1,34 @@
+title = "Jaeger"
+kind = "Server"
+about = "Collects and shows traces from your own programs over OpenTelemetry, to see where requests spend their time."
+note = "This all-in-one keeps traces in memory only, so they are gone after a restart. Its page has no password."
+maker = "Jaeger"
+licence = "Apache-2.0"
+source = "https://github.com/jaegertracing/jaeger"
+docs = "https://www.jaegertracing.io/docs/"
+
+[app]
+image = "jaegertracing/jaeger:latest"
+web = "http://[IP]:[PORT:16686]/"
+[app.pages]
+project = "https://www.jaegertracing.io"
+[[app.ports]]
+outside = 16686
+inside = 16686
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 4317
+inside = 4317
+protocol = "tcp"
+title = "OTLP gRPC"
+[[app.ports]]
+outside = 4318
+inside = 4318
+protocol = "tcp"
+title = "OTLP HTTP"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

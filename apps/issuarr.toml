@@ -1,0 +1,48 @@
+title = "Issuarr"
+kind = "Downloads"
+about = "Finds, downloads, renames, tags and organises comic books from Usenet, torrents and GetComics. A successor to Mylar3 that can take over its settings and database."
+maker = "issuarr"
+licence = "GPL-3.0"
+source = "https://github.com/issuarr/issuarr"
+docs = "https://issuarr.github.io/issuarr/"
+
+[app]
+image = "ghcr.io/issuarr/issuarr:latest"
+web = "http://[IP]:[PORT:8090]/"
+[app.pages]
+project = "https://issuarr.github.io/issuarr/"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/comics"
+title = "Comics"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

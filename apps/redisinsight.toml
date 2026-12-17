@@ -1,0 +1,30 @@
+title = "Redis Insight"
+kind = "Server"
+about = "Looks into Redis and Valkey databases on a web page: browse and edit keys, run commands, and see memory use and slow commands."
+maker = "Redis"
+licence = "SSPL-1.0"
+source = "https://github.com/RedisInsight/RedisInsight"
+docs = "https://redis.io/docs/latest/operate/redisinsight/"
+
+[app]
+image = "redis/redisinsight:latest"
+web = "http://[IP]:[PORT:5540]/"
+[app.pages]
+project = "https://redis.io/insight/"
+[[app.ports]]
+outside = 5540
+inside = 5540
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[owners]
+"." = "1000:1000"

@@ -1,0 +1,41 @@
+title = "ngrok"
+kind = "Server"
+about = "Makes the web page of one of your programs reachable from the internet through an ngrok address, without opening ports in your router."
+note = "Signs in to your ngrok account; the free plan gives one address of its own. The page of the agent shows the requests that pass through."
+maker = "ngrok"
+licence = "Proprietary"
+source = "https://github.com/ngrok/docker-ngrok"
+docs = "https://ngrok.com/docs/using-ngrok-with/docker/"
+needs = ["An account at ngrok and its authtoken."]
+
+[group]
+project = "https://ngrok.com"
+env = '''
+PORT=4040
+NGROK_AUTHTOKEN=
+TARGET=
+TZ={zone}
+'''
+compose = '''
+services:
+  ngrok:
+    image: ngrok/ngrok:latest
+    command: ["http", "${TARGET}"]
+    ports: ["${PORT}:4040"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:4040]/"
+    environment:
+      TZ: ${TZ}
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "NGROK_AUTHTOKEN"
+title = "Authtoken"
+help = "From ngrok's dashboard, at Your Authtoken."
+kind = "secret"
+[[group.asks]]
+name = "TARGET"
+title = "Address to make reachable"
+help = "Such as 192.168.1.10:8080, the address and port of the program's page."
+kind = "text"

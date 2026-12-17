@@ -1,0 +1,63 @@
+title = "LiteLLM"
+kind = "Server"
+about = "One OpenAI-style gateway in front of 100+ AI model providers, local or hosted: virtual keys for each person or app, spend tracking and budgets, rate limits, fallbacks and an admin page."
+note = "It is two containers that belong together: LiteLLM and its database. Open /ui on its page and sign in as admin with the master key below as the password; add models and keys there. Keep the master key and salt key: the salt key encrypts stored provider keys and can't be changed later."
+maker = "BerriAI"
+licence = "MIT (enterprise folder excepted)"
+source = "https://github.com/BerriAI/litellm"
+docs = "https://docs.litellm.ai/docs/proxy/deploy"
+
+[group]
+icons = { db = "postgres" }
+project = "https://www.litellm.ai"
+env = '''
+PORT=4000
+DATA={data}
+PASSWORD={secret}
+MASTER_KEY=sk-{secret}{secret}
+SALT_KEY=sk-{secret}{secret}
+'''
+compose = '''
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    ports: ["${PORT}:4000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:4000]/ui"
+    environment:
+      LITELLM_MASTER_KEY: ${MASTER_KEY}
+      LITELLM_SALT_KEY: ${SALT_KEY}
+      LITELLM_MIGRATION_DIR: /tmp/litellm-migrations
+      DATABASE_URL: postgresql://llmproxy:${PASSWORD}@db:5432/litellm
+      STORE_MODEL_IN_DB: "True"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+      - /app/.cache:rw,noexec,nosuid,nodev,size=128m,mode=1777
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:16
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: litellm
+      POSTGRES_USER: llmproxy
+      POSTGRES_PASSWORD: ${PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d litellm -U llmproxy"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "MASTER_KEY"
+title = "Master key"
+help = "Starts with sk-. Also the admin password."
+kind = "secret"

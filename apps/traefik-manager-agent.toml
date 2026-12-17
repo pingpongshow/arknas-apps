@@ -1,0 +1,53 @@
+title = "Traefik Manager Agent"
+kind = "Server"
+about = "Puts this server's Traefik under a Traefik Manager you already run elsewhere: exposes its config, certificates, logs and CrowdSec to that hub over one authenticated port."
+note = "Needs a Traefik Manager hub; make the API key there under Settings. Takes a backup before every change."
+maker = "chr0nzz"
+licence = "GPL-3.0"
+source = "https://github.com/chr0nzz/traefik-manager"
+docs = "https://github.com/chr0nzz/traefik-manager#readme"
+
+[app]
+image = "ghcr.io/chr0nzz/traefik-manager-agent:latest"
+[app.pages]
+project = "https://github.com/chr0nzz/traefik-manager"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Agent"
+[[app.folders]]
+outside = ""
+inside = "/app/config"
+title = "Traefik dynamic config"
+required = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/app/backups"
+title = "Backups"
+advanced = true
+[[app.variables]]
+name = "TMA_API_KEY"
+value = ""
+title = "API key"
+secret = true
+[[app.variables]]
+name = "TRAEFIK_API_URL"
+value = "http://traefik:8080"
+title = "Traefik API address"
+[[app.variables]]
+name = "CROWDSEC_LAPI_URL"
+value = ""
+title = "CrowdSec API address"
+advanced = true
+[[app.variables]]
+name = "CROWDSEC_API_KEY"
+value = ""
+title = "CrowdSec bouncer key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

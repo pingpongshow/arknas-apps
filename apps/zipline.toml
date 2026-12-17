@@ -1,0 +1,54 @@
+title = "Zipline"
+kind = "Files"
+about = "Share files, screenshots and short links: upload from ShareX, Flameshot or the browser, with embeds, expiring files, folders, quotas and per-user settings."
+note = "It is two containers that belong together: Zipline and its database. Make the administrator at the first visit."
+maker = "diced"
+licence = "MIT"
+source = "https://github.com/diced/zipline"
+docs = "https://zipline.diced.sh/docs/get-started/docker"
+
+[group]
+icons = { zipline-db = "postgres" }
+project = "https://zipline.diced.sh"
+env = '''
+PORT=3036
+DATA={data}
+DB_PASSWORD={secret}
+CORE_SECRET={secret}{secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  zipline:
+    image: ghcr.io/diced/zipline:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      DATABASE_URL: postgres://zipline:${DB_PASSWORD}@zipline-db:5432/zipline
+      CORE_SECRET: ${CORE_SECRET}
+    volumes:
+      - ${DATA}/uploads:/zipline/uploads
+      - ${DATA}/public:/zipline/public
+      - ${DATA}/themes:/zipline/themes
+    depends_on:
+      zipline-db:
+        condition: service_healthy
+    restart: unless-stopped
+  zipline-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: zipline
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: zipline
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zipline -d zipline"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

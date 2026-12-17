@@ -1,0 +1,56 @@
+title = "Sonos Panel"
+kind = "Media"
+about = "A touch-screen page for controlling every Sonos speaker in the house, made for cheap tablets on the wall: rooms, groups, favourites, playlists, the queue and a music library of your own files."
+note = "Unofficial: not made by Sonos. It gets an address of its own at home, because it finds the speakers by multicast. Without a passcode its page is open to everyone at home; keep it on your own network."
+maker = "almulder"
+licence = "MIT"
+source = "https://github.com/almulder/Sonos_Panel"
+docs = "https://github.com/almulder/Sonos_Panel#readme"
+needs = ["A home network in Docker's settings.", "Sonos speakers."]
+
+[app]
+image = "ghcr.io/almulder/sonos_panel:latest"
+home = true
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/almulder/Sonos_Panel"
+[[app.ports]]
+outside = 80
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/music"
+inside = "/music"
+title = "Music for its library"
+help = "A folder of music files the speakers can play; change it to your music share."
+[[app.variables]]
+name = "PORT"
+value = "80"
+title = "Port of its page"
+advanced = true
+[[app.variables]]
+name = "MUSIC_DIR"
+value = "/music"
+title = "Music folder inside"
+advanced = true
+[[app.variables]]
+name = "SONOS_SYSTEM"
+value = "s2"
+title = "Sonos generation"
+help = "s2 or s1."
+[[app.variables]]
+name = "PASSCODE"
+value = ""
+title = "Passcode"
+help = "Four digits that lock its settings; empty leaves everything open."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

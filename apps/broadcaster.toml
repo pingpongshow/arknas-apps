@@ -1,0 +1,47 @@
+title = "Broadcaster"
+kind = "Media"
+about = "Makes round-the-clock TV channels from your own films and series, played in the browser through a retro CRT-style page with a programme guide."
+note = "Channels are written into channels.json in its folder; paths there start with /media. It encodes with the processor."
+maker = "Theodore Charles"
+licence = "GPL-3.0"
+source = "https://github.com/theodorecharles/Broadcaster"
+docs = "https://github.com/theodorecharles/Broadcaster/blob/master/DOCKER.md"
+
+[app]
+image = "tedcharles/broadcaster:latest"
+web = "http://[IP]:[PORT:12121]/"
+[app.pages]
+project = "https://github.com/theodorecharles/Broadcaster"
+[[app.ports]]
+outside = 12121
+inside = 12121
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Channels, guide and cached streams"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Films and series"
+required = true
+read_only = true
+[[app.variables]]
+name = "VIDEO_CODEC"
+value = "libx264"
+title = "Video encoder"
+help = "h264_nvenc only with an Nvidia card given to the container."
+advanced = true
+choices = ["libx264", "h264_nvenc"]
+[[app.variables]]
+name = "VIDEO_PRESET"
+value = "veryfast"
+title = "Encoder preset"
+help = "veryfast for libx264, p4 for h264_nvenc."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

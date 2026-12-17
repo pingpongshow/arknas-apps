@@ -1,0 +1,54 @@
+title = "Datadog Agent"
+kind = "Server"
+about = "Sends this server's metrics, container stats, traces and logs to Datadog, the hosted monitoring service."
+note = "It can see Docker on this server. Needs a Datadog account and API key. Runs without the system probe and runtime security, which would need privileged mode. Per-container cgroup figures may be incomplete, as it runs without the host cgroup namespace."
+maker = "Datadog"
+licence = "Apache-2.0"
+source = "https://github.com/DataDog/datadog-agent"
+docs = "https://docs.datadoghq.com/containers/docker/"
+
+[app]
+image = "datadog/agent:7"
+options = "--pid host"
+[app.pages]
+project = "https://www.datadoghq.com"
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "What it watches."
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/proc"
+inside = "/host/proc"
+title = "Host processes"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/sys/fs/cgroup"
+inside = "/host/sys/fs/cgroup"
+title = "Host cgroups"
+read_only = true
+advanced = true
+[[app.variables]]
+name = "DD_API_KEY"
+value = ""
+title = "Datadog API key"
+secret = true
+[[app.variables]]
+name = "DD_SITE"
+value = "datadoghq.com"
+title = "Datadog site"
+choices = ["datadoghq.com", "us3.datadoghq.com", "us5.datadoghq.com", "datadoghq.eu", "ap1.datadoghq.com", "ddog-gov.com"]
+[[app.variables]]
+name = "DD_APM_ENABLED"
+value = "true"
+title = "Traces (APM)"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

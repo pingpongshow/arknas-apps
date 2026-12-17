@@ -1,0 +1,39 @@
+title = "meshsimple"
+kind = "Home"
+about = "Monitors a Meshtastic mesh: a live map of nodes, a node list and channel 0 messages you can send and receive, over a TCP or Wi-Fi connection to your device."
+note = "Needs a Meshtastic device reachable over the network."
+maker = "Pross"
+licence = "MIT"
+source = "https://github.com/Pross/meshsimple"
+docs = "https://github.com/Pross/meshsimple#readme"
+
+[app]
+image = "ghcr.io/pross/meshsimple:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Pross/meshsimple"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "MESHTASTIC_HOST"
+value = ""
+title = "Device address"
+required = true
+[[app.variables]]
+name = "MESHTASTIC_PORT"
+value = "4403"
+title = "Device port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

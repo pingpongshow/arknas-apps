@@ -1,0 +1,77 @@
+title = "AI Shuffle"
+kind = "Server"
+about = "A workspace for running AI agents on your server with the AI accounts you already have: Claude, ChatGPT, Grok and others by subscription or API key, mixing models, with your projects as ordinary files."
+note = "Signs in to your AI accounts. Agents can run commands in its workspace. Set the owner password on the first start."
+maker = "HobbyCoders"
+licence = "AGPL-3.0"
+source = "https://github.com/HobbyCoders/ai-shuffle"
+docs = "https://github.com/HobbyCoders/ai-shuffle#readme"
+
+[app]
+image = "ghcr.io/hobbycoders/ai-shuffle-server:latest"
+web = "http://[IP]:[PORT:8000]/"
+options = "--shm-size 1g --stop-timeout 120"
+[app.pages]
+project = "https://hobbycoders.com/ai-shuffle"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/workspace"
+title = "Projects"
+required = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Database, chats and saved sign-ins"
+advanced = true
+[[app.folders]]
+outside = "{data}/fluid"
+inside = "/home/appuser/.fluid"
+title = "Settings, skills and plugins"
+advanced = true
+[[app.folders]]
+outside = "{data}/claude"
+inside = "/home/appuser/.claude"
+title = "Claude Code sign-in"
+advanced = true
+[[app.folders]]
+outside = "{data}/local"
+inside = "/home/appuser/.local"
+title = "Installed CLI programs"
+advanced = true
+[[app.folders]]
+outside = "{data}/gh"
+inside = "/home/appuser/.config/gh"
+title = "GitHub CLI sign-in"
+advanced = true
+[[app.folders]]
+outside = "{data}/chrome-profile"
+inside = "/home/appuser/chrome-profile"
+title = "Browser profile"
+advanced = true
+[[app.variables]]
+name = "OWNER_PASSWORD"
+value = ""
+title = "Owner password"
+help = "At least 12 characters. Used on the first start only."
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

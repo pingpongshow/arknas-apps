@@ -1,0 +1,40 @@
+title = "transfer.sh"
+kind = "Files"
+about = "Shares files from the command line or the browser: upload with curl and get a link to pass on."
+note = "Uploads are kept 14 days. Anyone who can reach it can upload; keep it on your own network or set a user and password."
+maker = "dutchcoders"
+licence = "MIT"
+source = "https://github.com/dutchcoders/transfer.sh"
+docs = "https://github.com/dutchcoders/transfer.sh#readme"
+
+[app]
+image = "dutchcoders/transfer.sh:latest"
+web = "http://[IP]:[PORT:8177]/"
+command = "--provider local --basedir /data --purge-days 14 --purge-interval 24"
+[app.pages]
+project = "https://github.com/dutchcoders/transfer.sh"
+[[app.ports]]
+outside = 8177
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Uploaded files"
+[[app.variables]]
+name = "HTTP_AUTH_USER"
+value = ""
+title = "User for uploads"
+advanced = true
+[[app.variables]]
+name = "HTTP_AUTH_PASS"
+value = ""
+title = "Password for uploads"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

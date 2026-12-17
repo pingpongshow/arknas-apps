@@ -1,0 +1,79 @@
+title = "get_iplayer"
+kind = "Downloads"
+about = "Records the BBC iPlayer TV and radio shows you list, by schedule, like a video recorder."
+note = "It has no page; shows are listed by name or programme id below. BBC iPlayer works only from the UK."
+maker = "get_iplayer"
+packer = "binhex"
+licence = "GPL-3.0"
+source = "https://github.com/binhex/arch-get-iplayer"
+docs = "https://github.com/binhex/arch-get-iplayer#readme"
+
+[app]
+image = "binhex/arch-get-iplayer:latest"
+[app.pages]
+project = "https://github.com/get-iplayer/get_iplayer"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Recordings"
+required = true
+[[app.variables]]
+name = "SCHEDULE"
+value = "12h"
+title = "Look every"
+help = "Such as 12h or 1d."
+[[app.variables]]
+name = "VIDEO_SHOWS_NAME"
+value = ""
+title = "TV shows by name"
+help = "Comma between several."
+[[app.variables]]
+name = "VIDEO_SHOWS_PID"
+value = ""
+title = "TV shows by programme id"
+advanced = true
+[[app.variables]]
+name = "AUDIO_SHOWS_NAME"
+value = ""
+title = "Radio shows by name"
+[[app.variables]]
+name = "AUDIO_SHOWS_PID"
+value = ""
+title = "Radio shows by programme id"
+advanced = true
+[[app.variables]]
+name = "INCOMPLETE_DOWNLOADS_PATH"
+value = "/data/incomplete/"
+title = "Unfinished folder inside"
+advanced = true
+[[app.variables]]
+name = "COMPLETED_DOWNLOADS_PATH"
+value = "/data/completed/"
+title = "Finished folder inside"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Umask"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

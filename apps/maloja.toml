@@ -1,0 +1,52 @@
+title = "Maloja"
+kind = "Media"
+about = "Keeps your own record of all the music you play, with charts, top lists and pulse, and takes scrobbles from players and multi-scrobbler."
+note = "Sign in to its admin pages with the password below."
+show = ["MALOJA_FORCE_PASSWORD"]
+maker = "Maloja"
+licence = "GPL-3.0"
+source = "https://github.com/krateng/maloja"
+docs = "https://github.com/krateng/maloja#readme"
+
+[app]
+image = "krateng/maloja:latest"
+web = "http://[IP]:[PORT:42010]/"
+[app.pages]
+project = "https://maloja.krateng.ch"
+[[app.ports]]
+outside = 42010
+inside = 42010
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/mljdata"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "MALOJA_DATA_DIRECTORY"
+value = "/mljdata"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "MALOJA_FORCE_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+help = "It was made up for you. Keep a copy."
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,34 @@
+title = "myTickrs"
+kind = "Home"
+about = "Tracks your investment portfolio: lots, cost basis, profit and loss, and returns, with market data from built-in and plugin providers."
+note = "Keep the data folder backed up; it holds the key for stored provider keys."
+maker = "myTickrs"
+licence = "AGPL-3.0"
+source = "https://github.com/myTickrs/myTickrs"
+docs = "https://github.com/myTickrs/myTickrs#readme"
+
+[app]
+image = "ghcr.io/mytickrs/mytickrs:latest"
+web = "http://[IP]:[PORT:5050]/"
+[app.pages]
+project = "https://github.com/myTickrs/myTickrs"
+[[app.ports]]
+outside = 5050
+inside = 5050
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and key"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "5050"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

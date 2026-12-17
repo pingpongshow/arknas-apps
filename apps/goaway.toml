@@ -1,0 +1,55 @@
+title = "GoAway"
+kind = "Server"
+about = "A DNS server for your network that blocks ads and trackers, with live statistics, block lists and per-client rules on its page."
+note = "Sign in as admin with the password shown once in its log at Docker at the first start. Point your router's DNS at this server to use it."
+maker = "pommee"
+licence = "MIT"
+source = "https://github.com/pommee/goaway"
+docs = "https://pommee.github.io/goaway/getting-started/"
+
+[app]
+image = "pommee/goaway:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--cap-add NET_BIND_SERVICE --cap-add NET_RAW"
+[app.pages]
+project = "https://pommee.github.io/goaway/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "udp"
+title = "DNS"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "tcp"
+title = "DNS"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "WEBSITE_PORT"
+value = "8080"
+title = "Page port inside"
+advanced = true
+[[app.variables]]
+name = "DNS_PORT"
+value = "53"
+title = "DNS port inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

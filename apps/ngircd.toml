@@ -1,0 +1,40 @@
+title = "ngIRCd"
+kind = "Server"
+about = "A small IRC server for your own chat network."
+note = "It has no page. Edit ngircd.conf in its settings folder after the first start, then restart it. Clients connect at port 6667."
+maker = "ngIRCd"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/ngircd/ngircd"
+docs = "https://docs.linuxserver.io/images/docker-ngircd"
+
+[app]
+image = "lscr.io/linuxserver/ngircd:latest"
+[app.pages]
+project = "https://ngircd.barton.de"
+[[app.ports]]
+outside = 6667
+inside = 6667
+protocol = "tcp"
+title = "IRC"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

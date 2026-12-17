@@ -1,0 +1,29 @@
+title = "ATEM Overseer"
+kind = "Media"
+about = "A fleet dashboard for Blackmagic ATEM switchers: status, health and restreaming for every switcher on the network."
+note = "Add switchers by address; automatic discovery needs host networking."
+maker = "Stoatworks Labs"
+licence = "MIT"
+source = "https://github.com/stoatworks-labs/atem-overseer"
+docs = "https://github.com/stoatworks-labs/atem-overseer#readme"
+
+[app]
+image = "ghcr.io/stoatworks-labs/atem-overseer:latest"
+web = "http://[IP]:[PORT:4700]/"
+[app.pages]
+project = "https://github.com/stoatworks-labs/atem-overseer"
+[[app.ports]]
+outside = 4700
+inside = 4700
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Config"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

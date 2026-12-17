@@ -1,0 +1,76 @@
+title = "Paperclip"
+kind = "Server"
+about = "Runs a team of AI agents like a company: an org chart of agents with roles, goals, budgets and tickets, which work on schedules through coding agents and model APIs."
+note = "Make the first account at the first visit. It keeps its own PostgreSQL in its folder. Agents need an API key of a model service."
+maker = "Paperclip"
+licence = "MIT"
+source = "https://github.com/paperclipai/paperclip"
+docs = "https://paperclip.ing/docs"
+
+[app]
+image = "ghcr.io/paperclipai/paperclip:latest"
+web = "http://[IP]:[PORT:3100]/"
+options = "--pids-limit 2048 --stop-timeout 90"
+[app.pages]
+project = "https://paperclip.ing"
+[[app.ports]]
+outside = 3101
+inside = 3100
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/paperclip"
+title = "Database, agents and settings"
+[[app.variables]]
+name = "HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "PAPERCLIP_HOME"
+value = "/paperclip"
+title = "Data folder"
+advanced = true
+[[app.variables]]
+name = "PAPERCLIP_DEPLOYMENT_MODE"
+value = "authenticated"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "PAPERCLIP_DEPLOYMENT_EXPOSURE"
+value = "private"
+title = "Exposure"
+advanced = true
+[[app.variables]]
+name = "PAPERCLIP_PUBLIC_URL"
+value = "http://{host}:3101"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "BETTER_AUTH_SECRET"
+value = "{secret:base64:32}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PAPERCLIP_TOOL_ACTION_SIGNING_SECRET"
+value = "{secret:hex64}"
+title = "Signing key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "OPENAI_API_KEY"
+value = ""
+title = "OpenAI API key"
+secret = true
+[[app.variables]]
+name = "ANTHROPIC_API_KEY"
+value = ""
+title = "Anthropic API key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

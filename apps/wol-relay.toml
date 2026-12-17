@@ -1,0 +1,55 @@
+title = "WoL relay"
+kind = "Home"
+about = "A small HTTP relay that sends a Wake-on-LAN magic packet when it gets an authenticated request, for example from Home Assistant."
+note = "Uses host networking, which its docs need so the broadcast reaches the network. Send POST /api/v1/wake to port 8229 with the token as a Bearer header."
+show = ["WOL_AUTH_TOKEN"]
+maker = "Tom-Joad"
+licence = "MIT"
+source = "https://github.com/Tom-Joad/wol-relay-container"
+docs = "https://github.com/Tom-Joad/wol-relay-container#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/tom-joad/wol-relay-container:latest"
+options = "--read-only --cap-drop ALL --cap-add SETUID --cap-add SETGID --security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/Tom-Joad/wol-relay-container"
+[[app.variables]]
+name = "WOL_AUTH_TOKEN"
+value = "{secret}"
+title = "Token"
+secret = true
+[[app.variables]]
+name = "WOL_TARGET_MAC"
+value = ""
+title = "Default MAC address"
+help = "Such as aa:bb:cc:dd:ee:ff"
+[[app.variables]]
+name = "WOL_LISTEN_PORT"
+value = "8229"
+title = "Port"
+[[app.variables]]
+name = "WOL_ALLOW_BODY_MAC"
+value = "true"
+title = "Allow a MAC address in the request"
+choices = ["true", "false"]
+[[app.variables]]
+name = "WOL_BROADCAST_ADDRESS"
+value = "255.255.255.255"
+title = "Broadcast address"
+advanced = true
+[[app.variables]]
+name = "WOL_PORT"
+value = "9"
+title = "Magic packet port"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group"
+advanced = true

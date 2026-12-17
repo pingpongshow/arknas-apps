@@ -1,0 +1,36 @@
+title = "Vector"
+kind = "Server"
+about = "Collects logs and measurements, changes them, and sends them on, such as to Loki or Elasticsearch."
+note = "It does nothing before you write its file vector.yaml into its folder. Ports on which it should receive data have to be added."
+maker = "Datadog"
+licence = "MPL-2.0"
+source = "https://github.com/vectordotdev/vector"
+docs = "https://vector.dev/docs/"
+help = "https://discussions.vector.dev"
+
+[app]
+image = "timberio/vector:latest-debian"
+[app.pages]
+project = "https://vector.dev"
+[[app.ports]]
+outside = 8686
+inside = 8686
+protocol = "tcp"
+title = "Its interface for other programs"
+help = "Only if api is on in vector.yaml."
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/vector"
+title = "Its settings"
+help = "Put vector.yaml here."
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/lib/vector"
+title = "What it has to remember"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

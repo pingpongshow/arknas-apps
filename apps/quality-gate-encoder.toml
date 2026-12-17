@@ -1,0 +1,43 @@
+title = "Quality Gate Encoder"
+kind = "Media"
+about = "Watches a Jellyfin library and adds a 720p copy beside each film and episode, so phones and remote viewers play the copy directly instead of transcoding."
+note = "The source folder must be writable: a link to each copy is written beside the original. Set the copies' path to the copies folder as Jellyfin sees it. Uses an Intel GPU given below."
+maker = "GeiserX"
+licence = "GPL-3.0"
+source = "https://github.com/GeiserX/quality-gate-encoder"
+docs = "https://geiserx.github.io/quality-gate-encoder/getting-started/"
+
+[app]
+image = "drumsergio/quality-gate-encoder:latest"
+[app.pages]
+project = "https://github.com/GeiserX/quality-gate-encoder"
+[[app.folders]]
+outside = ""
+inside = "/app/source"
+title = "Library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/app/destination"
+title = "720p copies"
+required = true
+[[app.variables]]
+name = "HW_ENCODING_TYPE"
+value = "intel"
+title = "Encoder"
+choices = ["intel", "nvidia"]
+[[app.variables]]
+name = "SYMLINK_TARGET_PREFIX"
+value = ""
+title = "Copies path as Jellyfin sees it"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel GPU"

@@ -1,0 +1,58 @@
+title = "Flarum"
+kind = "Server"
+about = "A modern forum for a community, simple and fast, with many extensions."
+note = "It is two containers that belong together: Flarum and its database. Sign in as flarum with the password flarum, then change it. Set Its address if you open it by another address."
+maker = "Flarum"
+packer = "docker-flarum"
+licence = "MIT"
+source = "https://github.com/crazy-max/docker-flarum"
+docs = "https://docs.flarum.org"
+
+[group]
+icons = { database = "mariadb" }
+project = "https://flarum.org"
+env = '''
+PORT=8000
+DATA={data}
+URL=http://{host}:8000
+PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: crazymax/flarum:latest
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    volumes:
+      - ${DATA}/data:/data
+    environment:
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+      FLARUM_BASE_URL: ${URL}
+      DB_HOST: database
+      DB_NAME: flarum
+      DB_USER: flarum
+      DB_PASSWORD: ${PASSWORD}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: mariadb:lts
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: flarum
+      MARIADB_USER: flarum
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

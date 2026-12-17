@@ -1,0 +1,24 @@
+title = "VERT"
+kind = "Files"
+about = "Converts images, audio and documents in your browser with WebAssembly, so files stay on your device: drag files in, pick a format, download the results."
+note = "Conversion happens in the browser. The prebuilt image has its settings fixed at build time: video conversion, if you choose it, goes to VERT's own server."
+maker = "VERT-sh"
+licence = "AGPL-3.0"
+source = "https://github.com/VERT-sh/VERT"
+docs = "https://github.com/VERT-sh/VERT/blob/main/docs/DOCKER.md"
+
+[app]
+image = "ghcr.io/vert-sh/vert:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://vert.sh/"
+[[app.ports]]
+outside = 3000
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

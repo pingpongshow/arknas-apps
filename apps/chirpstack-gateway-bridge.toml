@@ -1,0 +1,49 @@
+title = "ChirpStack Gateway Bridge"
+kind = "Home"
+about = "Takes the packets of LoRaWAN gateways and passes them to ChirpStack through an MQTT broker."
+note = "No web page. Point your gateways' packet forwarder at UDP port 1700 of the server. It needs an MQTT broker and ChirpStack."
+maker = "ChirpStack"
+licence = "MIT"
+source = "https://github.com/chirpstack/chirpstack-gateway-bridge"
+docs = "https://www.chirpstack.io/docs/chirpstack-gateway-bridge/"
+needs = ["An MQTT broker.", "ChirpStack."]
+
+[app]
+image = "chirpstack/chirpstack-gateway-bridge:4"
+[app.pages]
+project = "https://www.chirpstack.io"
+[[app.ports]]
+outside = 1700
+inside = 1700
+protocol = "udp"
+title = "Packet forwarder"
+[[app.variables]]
+name = "INTEGRATION__MQTT__AUTH__GENERIC__SERVERS"
+value = "tcp://192.168.1.10:1883"
+title = "MQTT broker"
+required = true
+[[app.variables]]
+name = "INTEGRATION__MQTT__AUTH__GENERIC__USERNAME"
+value = ""
+title = "MQTT user"
+[[app.variables]]
+name = "INTEGRATION__MQTT__AUTH__GENERIC__PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "INTEGRATION__MQTT__EVENT_TOPIC_TEMPLATE"
+value = "eu868/gateway/{{ .GatewayID }}/event/{{ .EventType }}"
+title = "Event topic"
+help = "Starts with your region, such as eu868 or us915."
+advanced = true
+[[app.variables]]
+name = "INTEGRATION__MQTT__COMMAND_TOPIC_TEMPLATE"
+value = "eu868/gateway/{{ .GatewayID }}/command/#"
+title = "Command topic"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

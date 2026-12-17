@@ -1,0 +1,60 @@
+title = "MeshCentral"
+kind = "Server"
+about = "Remote management for computers you own: install its agent on Windows, Linux or macOS machines, then use remote desktop, terminal, file transfer, power control and Intel AMT from the browser."
+note = "Open its page (https, with a certificate of its own, so the browser warns once) and create the first account, which becomes the administrator; then set New accounts to false. Agents connect back to this address, so Server name must be the address they reach it by."
+maker = "Ylian Saint-Hilaire"
+licence = "Apache-2.0"
+source = "https://github.com/Ylianst/MeshCentral"
+docs = "https://github.com/Ylianst/MeshCentral/blob/master/docker/README.md"
+
+[app]
+image = "ghcr.io/ylianst/meshcentral:latest"
+web = "https://[IP]:[PORT:8443]/"
+[app.pages]
+project = "https://meshcentral.com"
+[[app.ports]]
+outside = 8443
+inside = 8443
+protocol = "tcp"
+title = "Web page and agents"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/opt/meshcentral/meshcentral-data"
+title = "Settings and certificates"
+advanced = true
+[[app.folders]]
+outside = "{data}/files"
+inside = "/opt/meshcentral/meshcentral-files"
+title = "Files"
+advanced = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/opt/meshcentral/meshcentral-backups"
+title = "Backups"
+advanced = true
+[[app.variables]]
+name = "HOSTNAME"
+value = "{host}"
+title = "Server name"
+help = "The name or address agents use to reach it."
+[[app.variables]]
+name = "DYNAMIC_CONFIG"
+value = "true"
+title = "Apply these settings at each start"
+advanced = true
+[[app.variables]]
+name = "ALLOW_NEW_ACCOUNTS"
+value = "true"
+title = "New accounts"
+choices = ["true", "false"]
+[[app.variables]]
+name = "PORT"
+value = "8443"
+title = "Port inside"
+help = "Keep it the same as the outside port, so agents find it."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

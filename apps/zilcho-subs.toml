@@ -1,0 +1,51 @@
+title = "Zilcho Subs"
+kind = "Media"
+about = "Makes subtitles and song lyrics for your own media library: listens to the audio with a local Whisper model and writes subtitle files next to the media, with offline translation."
+note = "The one-time setup code for the Super Admin account is in its log. Passing /dev/dri speeds it up on Intel, AMD or NVIDIA graphics."
+maker = "zilcho-labs"
+licence = "GPL-3.0"
+source = "https://github.com/zilcho-labs/zilcho-subs"
+docs = "https://github.com/zilcho-labs/zilcho-subs#readme"
+
+[app]
+image = "ghcr.io/zilcho-labs/zilcho-subs:latest"
+web = "http://[IP]:[PORT:8765]/"
+options = "--init --memory 6g --security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/zilcho-labs/zilcho-subs"
+[[app.ports]]
+outside = 8765
+inside = 8765
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media library"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, accounts and models"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Graphics acceleration"
+advanced = true

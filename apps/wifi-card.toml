@@ -1,0 +1,24 @@
+title = "WiFi Card"
+kind = "Home"
+about = "Makes a printable card with a QR code that phones scan to join your Wi-Fi."
+note = "Nothing typed is sent anywhere; the card is made in the browser."
+maker = "WiFi Card"
+licence = "MIT"
+source = "https://github.com/bndw/wifi-card"
+docs = "https://github.com/bndw/wifi-card#readme"
+
+[app]
+image = "bndw/wifi-card:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://wificard.io"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

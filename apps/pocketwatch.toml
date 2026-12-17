@@ -1,0 +1,29 @@
+title = "pocketwatch"
+kind = "Home"
+about = "Minimal time tracking: a one-click timer per client and activity, history with search and periods, edits, and PDF or CSV reports ready to invoice."
+note = "Open its page. It has no sign-in, so keep it on the home network."
+maker = "winnicodes"
+licence = "MIT"
+source = "https://github.com/winnicodes/pocketwatch"
+docs = "https://github.com/winnicodes/pocketwatch#installation"
+
+[app]
+image = "ghcr.io/winnicodes/pocketwatch:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/winnicodes/pocketwatch"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/www/html/data"
+title = "Time records"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

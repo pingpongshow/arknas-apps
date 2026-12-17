@@ -1,0 +1,44 @@
+title = "MeshCore Web"
+kind = "Home"
+about = "Hosts the MeshCore web app on your own server: it downloads the app's latest version from its author and serves it, for talking to MeshCore radio nodes from a browser."
+note = "Browsers allow Bluetooth and USB serial only over HTTPS, so put it behind a reverse proxy for those. The MeshCore web app is downloaded from files.liamcottle.net. The project states no licence."
+maker = "drewzh (app by liamcottle)"
+licence = "No licence given"
+source = "https://github.com/drewzh/meshcore-web-docker"
+docs = "https://github.com/drewzh/meshcore-web-docker#readme"
+
+[app]
+image = "ghcr.io/drewzh/meshcore-web-docker:latest"
+web = "http://[IP]:[PORT:8273]/"
+[app.pages]
+project = "https://github.com/drewzh/meshcore-web-docker"
+[[app.ports]]
+outside = 8273
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/versions"
+title = "Downloaded versions"
+advanced = true
+[[app.variables]]
+name = "MESHCORE_BASE_URL"
+value = "https://files.liamcottle.net/MeshCore"
+title = "Download address"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

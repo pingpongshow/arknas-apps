@@ -1,0 +1,76 @@
+title = "Palworld server (Wine)"
+kind = "Games"
+about = "A Palworld dedicated server running the Windows server under Wine, with its REST API, backups and Workshop mods."
+note = "The game files download at first start."
+show = ["ADMIN_PASSWORD"]
+maker = "ripps818"
+licence = "MIT"
+source = "https://github.com/ripps818/docker-palworld-dedicated-server-wine"
+docs = "https://github.com/ripps818/docker-palworld-dedicated-server-wine#readme"
+
+[app]
+image = "ghcr.io/ripps818/docker-palworld-dedicated-server-wine:latest"
+[app.pages]
+project = "https://github.com/ripps818/docker-palworld-dedicated-server-wine"
+[[app.ports]]
+outside = 8211
+inside = 8211
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 27015
+inside = 27015
+protocol = "udp"
+title = "Steam query"
+[[app.folders]]
+outside = "{data}/palworld"
+inside = "/palworld"
+title = "Server, saves and backups"
+[[app.folders]]
+outside = "{data}/steam"
+inside = "/home/steam/Steam"
+title = "Steam login cache"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "SERVER_NAME"
+value = "ArkNAS Palworld"
+title = "Server name"
+[[app.variables]]
+name = "SERVER_PASSWORD"
+value = ""
+title = "Join password"
+secret = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "MAX_PLAYERS"
+value = "16"
+title = "Most players"
+[[app.variables]]
+name = "COMMUNITY_SERVER"
+value = "false"
+title = "List in community servers"
+choices = ["false", "true"]
+[[app.variables]]
+name = "RESTAPI_ENABLED"
+value = "true"
+title = "REST API"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

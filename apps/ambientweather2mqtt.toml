@@ -1,0 +1,55 @@
+title = "AmbientWeather2MQTT"
+kind = "Home"
+about = "Receives the local data of Ambient Weather stations (such as the WS-2902C) and sends it to MQTT, with Home Assistant discovery."
+note = "Set the station's custom server (in the awnet app) to this server's address and port 8243."
+maker = "neilenns"
+licence = "MIT"
+source = "https://github.com/neilenns/ambientweather2mqtt"
+docs = "https://github.com/neilenns/ambientweather2mqtt#readme"
+
+[app]
+image = "ghcr.io/neilenns/ambientweather2mqtt:latest"
+[app.pages]
+project = "https://github.com/neilenns/ambientweather2mqtt"
+[[app.ports]]
+outside = 8243
+inside = 8243
+protocol = "tcp"
+title = "Station data"
+[[app.variables]]
+name = "PORT"
+value = "8243"
+title = "Port"
+help = "Must be the same as the outside port."
+advanced = true
+[[app.variables]]
+name = "STATION_MAC_ADDRESS"
+value = ""
+title = "Station MAC address"
+required = true
+[[app.variables]]
+name = "MQTT_SERVER"
+value = ""
+title = "MQTT server"
+help = "Such as http://192.168.1.10:1883."
+required = true
+[[app.variables]]
+name = "MQTT_USERNAME"
+value = ""
+title = "MQTT username"
+[[app.variables]]
+name = "MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "MQTT_REJECT_UNAUTHORIZED"
+value = "false"
+title = "Reject untrusted certificates"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

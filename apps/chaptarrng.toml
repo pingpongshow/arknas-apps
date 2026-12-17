@@ -1,0 +1,45 @@
+title = "ChaptarrNG"
+kind = "Downloads"
+about = "An ebook and audiobook manager for the arr family, a Chaptarr fork that works with SeerrNG requests."
+maker = "snapetech"
+licence = "GPL-3.0"
+source = "https://github.com/snapetech-org/chaptarrng"
+docs = "https://github.com/snapetech-org/chaptarrng#readme"
+
+[app]
+image = "ghcr.io/snapetech-org/chaptarrng:latest"
+web = "http://[IP]:[PORT:8787]/"
+options = "--stop-timeout=60"
+[app.pages]
+project = "https://github.com/snapetech-org/chaptarrng"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Books"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/download"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "CHAPTARR_BOOKSHELF_COMPATIBILITY"
+value = "false"
+title = "Migrate from BookshelfNG"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

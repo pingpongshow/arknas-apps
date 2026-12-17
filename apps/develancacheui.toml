@@ -1,0 +1,44 @@
+title = "DeveLanCacheUI"
+kind = "Downloads"
+about = "Shows what Lancache has kept: Steam games by name and picture, other downloads, and statistics per computer and service."
+note = "It is two containers that belong together: the page and the part that reads Lancache's logs. Its page has no sign-in; keep it on your own network. If its log shows 401 errors for Steam manifests, Lancache DNS isn't used by the server."
+maker = "devedse"
+licence = "MIT"
+source = "https://github.com/devedse/DeveLanCacheUI_Backend"
+docs = "https://github.com/devedse/DeveLanCacheUI_Backend#how-to-run-this"
+needs = ["Lancache, and its logs folder."]
+
+[group]
+project = "https://github.com/devedse/DeveLanCacheUI_Backend"
+asks = [{ name = "LOGS", title = "Lancache's logs folder", kind = "folder", help = "The folder Lancache writes access.log into." }]
+env = '''
+PORT=7302
+BACKEND_PORT=7301
+DATA={data}
+LOGS=
+TZ={zone}
+BACKENDURL=http://{host}:7301
+'''
+compose = '''
+services:
+  backend:
+    image: devedse/develancacheui_backend:latest
+    ports: ["${BACKEND_PORT}:80"]
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/backend:/var/develancacheuidata
+      - ${LOGS}:/var/develancacheui/lancachelogs:ro
+    restart: unless-stopped
+  frontend:
+    image: devedse/develancacheui_frontend:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      TZ: ${TZ}
+      BACKENDURL: ${BACKENDURL}
+      AllowedHosts: "*"
+    depends_on: [backend]
+    restart: unless-stopped
+'''

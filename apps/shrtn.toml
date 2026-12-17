@@ -1,0 +1,59 @@
+title = "Shrtn"
+kind = "Server"
+about = "A URL shortener: short links, with ones that expire after a while, and accounts that sign in by email."
+note = "Set its address to the one people open it by. Accounts sign in with a link by email, so set a mail server."
+maker = "cordlesswool"
+licence = "MIT"
+source = "https://github.com/cordlesswool/shrtn"
+docs = "https://shrtn.io/setup"
+
+[app]
+image = "cordlesswool/shrtn:latest"
+web = "http://[IP]:[PORT:3001]/"
+[app.pages]
+project = "https://shrtn.io"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "ORIGIN"
+value = "http://{host}:3001"
+title = "Its address"
+[[app.variables]]
+name = "MAIL_PROVIDER"
+value = "smtp"
+title = "Mail service"
+choices = ["smtp", "mailgun", "mailpit"]
+[[app.variables]]
+name = "MAIL_HOST"
+value = ""
+title = "Mail server"
+[[app.variables]]
+name = "MAIL_PORT"
+value = "465"
+title = "Mail port"
+[[app.variables]]
+name = "MAIL_USER"
+value = ""
+title = "Mail user"
+[[app.variables]]
+name = "MAIL_PASS"
+value = ""
+title = "Mail password"
+secret = true
+[[app.variables]]
+name = "MAIL_FROM"
+value = ""
+title = "Sender address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

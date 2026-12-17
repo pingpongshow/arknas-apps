@@ -1,0 +1,40 @@
+title = "Slip"
+kind = "Files"
+about = "A fast visual bookmark archive and reading space in the style of mymind: save links, images and notes, read them later, search everything, with optional AI tagging from your own provider."
+note = "The first account made on its page becomes the administrator, so make it right after installing. AI keys are stored encrypted. The project states no licence."
+maker = "akshaybhandare"
+licence = "No licence given"
+source = "https://github.com/akshaybhandare/slip"
+docs = "https://github.com/akshaybhandare/slip#readme"
+
+[app]
+image = "ghcr.io/akshaybhandare/slip:latest"
+web = "http://[IP]:[PORT:3114]/"
+[app.pages]
+project = "https://github.com/akshaybhandare/slip"
+[[app.ports]]
+outside = 3114
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Archive and database"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "COOKIE_SECURE"
+value = "false"
+title = "Secure cookies (behind HTTPS)"
+choices = ["false", "true"]
+advanced = true

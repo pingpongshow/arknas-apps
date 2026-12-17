@@ -1,0 +1,55 @@
+title = "OpenFAN Service"
+kind = "Server"
+about = "Automatic fan control for the OpenFAN USB controller: make fan curves on a web page and drive them from disk, CPU or other temperatures, with fail-safe behaviour."
+note = "Needs an OpenFAN controller on USB at /dev/ttyACM0. Add a Linux hwmon sensor source on its page for CPU, NVMe and disk temperatures. Sign in with the password in its settings. The project states no licence."
+show = ["OPENFAN_PASSWORD"]
+maker = "SasaKaranovic"
+licence = "No licence given"
+source = "https://github.com/SasaKaranovic/OpenFAN-Service"
+docs = "https://github.com/SasaKaranovic/OpenFAN-Service#readme"
+
+[app]
+image = "ghcr.io/sasakaranovic/openfan-service:latest"
+web = "http://[IP]:[PORT:5340]/"
+[app.pages]
+project = "https://github.com/SasaKaranovic/OpenFAN-Service"
+[[app.ports]]
+outside = 5340
+inside = 5340
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and plugins"
+advanced = true
+[[app.devices]]
+outside = "/dev/ttyACM0"
+inside = "/dev/ttyACM0"
+title = "OpenFAN controller"
+[[app.variables]]
+name = "OPENFAN_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "OPENFAN_SERIAL_PORT"
+value = "auto"
+title = "Controller serial port"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "OPENFAN_LOG_LEVEL"
+value = "info"
+title = "Log level"
+choices = ["info", "debug", "warning"]
+advanced = true

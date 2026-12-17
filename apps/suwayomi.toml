@@ -1,0 +1,52 @@
+title = "Suwayomi"
+kind = "Media"
+about = "A manga reader server compatible with Mihon and Tachiyomi extensions: browse and follow series from extension sources or your local library, download chapters and read in the browser or in apps that connect to it."
+note = "Install extensions from its Extensions page. Downloads go to the library folder."
+maker = "Suwayomi"
+licence = "MPL-2.0"
+source = "https://github.com/Suwayomi/Suwayomi-Server"
+docs = "https://github.com/Suwayomi/Suwayomi-Server-docker#readme"
+
+[app]
+image = "ghcr.io/suwayomi/suwayomi-server:stable"
+user = "99:100"
+web = "http://[IP]:[PORT:4567]/"
+[app.pages]
+project = "https://github.com/Suwayomi/Suwayomi-Server"
+[[app.ports]]
+outside = 4567
+inside = 4567
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/home/suwayomi/.local/share/Tachidesk/downloads"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/home/suwayomi/.local/share/Tachidesk"
+title = "Settings, extensions and database"
+advanced = true
+[[app.variables]]
+name = "BASIC_AUTH_ENABLED"
+value = "false"
+title = "Sign-in"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "BASIC_AUTH_USERNAME"
+value = ""
+title = "Name to sign in with"
+advanced = true
+[[app.variables]]
+name = "BASIC_AUTH_PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

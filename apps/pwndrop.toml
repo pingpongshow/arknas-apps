@@ -1,0 +1,46 @@
+title = "pwndrop"
+kind = "Files"
+about = "A small file host with a web admin page: upload files and share them at chosen paths, with optional download facades and redirects, over HTTP."
+note = "Its admin page is at /pwndrop unless you change Admin path; make an account on first open."
+maker = "kgretzky"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/kgretzky/pwndrop"
+docs = "https://docs.linuxserver.io/images/docker-pwndrop"
+
+[app]
+image = "lscr.io/linuxserver/pwndrop:latest"
+web = "http://[IP]:[PORT:8080]/pwndrop"
+[app.pages]
+project = "https://github.com/kgretzky/pwndrop"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Files and settings"
+advanced = true
+[[app.variables]]
+name = "SECRET_PATH"
+value = "/pwndrop"
+title = "Admin path"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

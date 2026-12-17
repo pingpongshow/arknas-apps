@@ -1,0 +1,28 @@
+title = "Ecowitt Share to MQTT"
+kind = "Home"
+about = "Bridges data from a shared Ecowitt weather station to MQTT, with Home Assistant MQTT discovery."
+maker = "kevlacross"
+licence = "MIT"
+source = "https://github.com/kevlacross/ecowitt-share-to-mqtt"
+docs = "https://github.com/kevlacross/ecowitt-share-to-mqtt#readme"
+
+[app]
+image = "ghcr.io/kevlacross/ecowitt-share-to-mqtt:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/kevlacross/ecowitt-share-to-mqtt"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

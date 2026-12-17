@@ -1,0 +1,28 @@
+title = "Cloudreve"
+kind = "Files"
+about = "A cloud drive for many users on top of local folders or cloud storage, with sharing, previews, WebDAV and offline downloads."
+note = "The first account made on its page is the administrator."
+maker = "Cloudreve"
+licence = "GPL-3.0"
+source = "https://github.com/cloudreve/cloudreve"
+docs = "https://docs.cloudreve.org"
+
+[app]
+image = "cloudreve/cloudreve:latest"
+web = "http://[IP]:[PORT:5212]/"
+[app.pages]
+project = "https://cloudreve.org"
+[[app.ports]]
+outside = 5212
+inside = 5212
+protocol = "tcp"
+title = "Web page and WebDAV"
+[[app.folders]]
+outside = "{data}"
+inside = "/cloudreve/data"
+title = "Its database and files"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

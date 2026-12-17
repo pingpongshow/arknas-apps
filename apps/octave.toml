@@ -1,0 +1,53 @@
+title = "Octave"
+kind = "Media"
+about = "Syncs Spotify playlists into Jellyfin, requests missing albums from Lidarr, and improves matching with ListenBrainz and Last.fm. Set up in the browser."
+show = ["AUTH_PASSWORD"]
+maker = "johagan94"
+licence = "MIT"
+source = "https://github.com/johagan94/octave"
+docs = "https://github.com/johagan94/octave#readme"
+
+[app]
+image = "ghcr.io/johagan94/octave:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/johagan94/octave"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Data and credentials"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Config"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "AUTH_USERNAME"
+value = "octave"
+title = "Web user"
+[[app.variables]]
+name = "AUTH_PASSWORD"
+value = "{secret}"
+title = "Web password"
+secret = true
+[[app.variables]]
+name = "SYNC_SCHEDULE"
+value = "0 2 * * *"
+title = "Sync schedule (cron)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

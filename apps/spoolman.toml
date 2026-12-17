@@ -1,0 +1,30 @@
+title = "Spoolman"
+kind = "Home"
+about = "Keeps track of your 3D-printer filament spools: what is left, where it is and what it cost, and links with Klipper and OctoPrint."
+note = "Its page has no password. Untested: user override."
+maker = "Spoolman"
+licence = "MIT"
+source = "https://github.com/Donkie/Spoolman"
+docs = "https://github.com/Donkie/Spoolman/wiki"
+
+[app]
+image = "ghcr.io/donkie/spoolman:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/Donkie/Spoolman"
+[[app.ports]]
+outside = 7912
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/app/.local/share/spoolman"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

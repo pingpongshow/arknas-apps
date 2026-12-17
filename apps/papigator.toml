@@ -1,0 +1,40 @@
+title = "Papigator"
+kind = "Files"
+about = "A document archive for families: upload or scan letters, invoices and contracts, and it runs OCR, makes them searchable and can suggest titles, tags and deadlines with a local AI."
+note = "Open /app and use the first-run setup link with the setup token to make the admin user. Its pages are in German and English."
+show = ["PAPIGATOR_TOKEN"]
+maker = "donsebby"
+licence = "AGPL-3.0"
+source = "https://github.com/donsebby/papigator-server"
+docs = "https://github.com/donsebby/papigator-server#readme"
+
+[app]
+image = "ghcr.io/donsebby/papigator:latest"
+web = "http://[IP]:[PORT:8000]/app"
+options = "--security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/donsebby/papigator-server"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, PDFs and inbox"
+advanced = true
+[[app.folders]]
+outside = "{data}/backup"
+inside = "/backup"
+title = "Nightly backups"
+[[app.variables]]
+name = "PAPIGATOR_TOKEN"
+value = "{secret}{secret}"
+title = "Setup token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

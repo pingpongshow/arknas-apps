@@ -1,0 +1,73 @@
+title = "AirDC++ Web Client"
+kind = "Downloads"
+about = "Shares and downloads files in Direct Connect (ADC and NMDC) hubs, run from a web page."
+note = "Sign in as admin with the password password, then change it. Open port 21248 in your router for active mode."
+maker = "AirDC++"
+packer = "gangefors"
+licence = "GPL-2.0"
+source = "https://github.com/airdcpp-web/airdcpp-webclient"
+docs = "https://airdcpp-web.github.io/docs/"
+
+[app]
+image = "gangefors/airdcpp-webclient:latest"
+web = "http://[IP]:[PORT:5600]/"
+[app.pages]
+project = "https://airdcpp-web.github.io"
+[[app.ports]]
+outside = 5600
+inside = 5600
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 21248
+inside = 21248
+protocol = "tcp"
+title = "Connections"
+[[app.ports]]
+outside = 21248
+inside = 21248
+protocol = "udp"
+title = "Searches"
+[[app.ports]]
+outside = 21249
+inside = 21249
+protocol = "tcp"
+title = "Encrypted connections"
+[[app.folders]]
+outside = "{data}"
+inside = "/.airdcpp"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/Downloads"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/Share"
+title = "Shared files"
+required = true
+read_only = true
+[[app.variables]]
+name = "PUID"
+value = "1000"
+title = "Owner of new files"
+help = "101 or more."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "1000"
+title = "Group of new files"
+help = "101 or more."
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "0002"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

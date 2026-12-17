@@ -1,0 +1,55 @@
+title = "PhotoMigrator"
+kind = "Media"
+about = "Moves photo libraries between services (Google Photos, Synology Photos, Immich, Nextcloud) and tidies Google Takeout exports: dates, albums and duplicates, from a web page."
+note = "Sign in as admin with the password below."
+show = ["PHOTOMIGRATOR_BOOTSTRAP_ADMIN_PASS"]
+maker = "Jaime Tur"
+licence = "GPL-3.0"
+source = "https://github.com/jaimetur/PhotoMigrator"
+docs = "https://github.com/jaimetur/PhotoMigrator/blob/main/help/docker-deployments/deploy-web-interface-from-docker.md"
+
+[app]
+image = "jaimetur/photomigrator:latest-stable"
+web = "http://[IP]:[PORT:6078]/"
+[app.pages]
+project = "https://github.com/jaimetur/PhotoMigrator"
+[[app.ports]]
+outside = 6078
+inside = 6078
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Work files"
+[[app.folders]]
+outside = ""
+inside = "/app/volumes"
+title = "Your photos"
+required = true
+[[app.variables]]
+name = "PHOTOMIGRATOR_BOOTSTRAP_ADMIN_USER"
+value = "admin"
+title = "Administrator's name"
+advanced = true
+[[app.variables]]
+name = "PHOTOMIGRATOR_BOOTSTRAP_ADMIN_PASS"
+value = "{secret}"
+title = "Password of the administrator"
+secret = true
+[[app.variables]]
+name = "PHOTOMIGRATOR_WEB_SECRET"
+value = "{secret}{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

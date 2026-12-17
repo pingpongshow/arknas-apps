@@ -1,0 +1,80 @@
+title = "MailFlow"
+kind = "Home"
+about = "A web mail client for several IMAP accounts at once: unified inbox, search, threads, rules, snoozing, templates and push notices, as an installable web app."
+note = "It is three containers that belong together: its web server, its back end and its database. Its page uses its own self-signed certificate; make the first user at the first visit."
+maker = "maathimself"
+licence = "AGPL-3.0"
+source = "https://github.com/maathimself/mailflow"
+docs = "https://github.com/maathimself/mailflow#readme"
+
+[group]
+icons = { backend = "mailflow", mailflow-db = "postgres" }
+project = "https://github.com/maathimself/mailflow"
+env = '''
+PORT=8454
+DATA={data}
+DB_PASSWORD={secret}
+SESSION_SECRET={secret:hex64}
+ENCRYPTION_KEY={secret:hex64}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  mailflow:
+    image: ghcr.io/maathimself/mailflow-frontend:latest
+    ports: ["${PORT}:443"]
+    labels:
+      org.arknas.webui: "https://[IP]:[PORT:443]/"
+    environment:
+      TZ: ${TZ}
+      TLS_MODE: self-signed
+    volumes:
+      - ${DATA}/certs:/etc/mailflow/certs
+      - ${DATA}/caddy:/data
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+  backend:
+    image: ghcr.io/maathimself/mailflow-backend:latest
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    environment:
+      TZ: ${TZ}
+      NODE_ENV: production
+      PORT: "3000"
+      SESSION_SECRET: ${SESSION_SECRET}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      APP_URL: https://${HOST}:${PORT}
+      FRONTEND_URL: https://${HOST}:${PORT}
+      DB_HOST: mailflow-db
+      DB_PORT: "5432"
+      DB_NAME: mailflow
+      DB_USER: mailflow
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      mailflow-db:
+        condition: service_healthy
+    restart: unless-stopped
+  mailflow-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mailflow
+      POSTGRES_USER: mailflow
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mailflow -d mailflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+'''

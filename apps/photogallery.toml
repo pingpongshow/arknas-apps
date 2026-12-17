@@ -1,0 +1,50 @@
+title = "PhotoGallery"
+kind = "Media"
+about = "Photo galleries from your folders: public, unlisted or password-protected galleries, share links with expiry, slideshows, full-size downloads, guest uploads and teams with rosters."
+note = "Galleries start protected. Choose the admin password the first time you sign in if it is left empty."
+maker = "darroll"
+licence = "MIT"
+source = "https://github.com/darroll/photogallery"
+docs = "https://github.com/darroll/photogallery#readme"
+
+[app]
+image = "ghcr.io/darroll/photogallery:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+options = "--security-opt no-new-privileges --cap-drop ALL --read-only --tmpfs /tmp"
+[app.pages]
+project = "https://github.com/darroll/photogallery"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/photos"
+title = "Photo library"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, cache and uploads"
+advanced = true
+[[app.variables]]
+name = "ADMIN_USERNAME"
+value = ""
+title = "Admin user"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "SITE_TITLE"
+value = "Photos"
+title = "Site name"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

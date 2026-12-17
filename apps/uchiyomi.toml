@@ -1,0 +1,81 @@
+title = "Uchiyomi"
+kind = "Media"
+about = "A comic and manga reader and library for the browser: reads your CBZ and CBR files, follows series from online sources and Mihon/Tachiyomi extensions, downloads new chapters, and keeps reading progress per user."
+note = "It is three containers that belong together: Uchiyomi with its own database, its extension engine, and FlareSolverr for sources behind Cloudflare. Make the administrator at the first visit. Add extension repositories under Admin, Sources."
+maker = "AngeloSha"
+licence = "MPL-2.0"
+source = "https://github.com/AngeloSha/uchiyomi"
+docs = "https://github.com/AngeloSha/uchiyomi/tree/main/docs"
+
+[group]
+icons = { uchiyomi-flaresolverr = "flaresolverr" }
+project = "https://github.com/AngeloSha/uchiyomi"
+env = '''
+PORT=8150
+DATA={data}
+LIBRARY=
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  uchiyomi:
+    image: ghcr.io/angelosha/uchiyomi:latest
+    ports: ["${PORT}:3000"]
+    stop_grace_period: 40s
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+      NODE_ENV: production
+      PORT: "3000"
+      LIBRARY_BACKEND: owned
+      PUBLIC_ORIGIN: http://${HOST}:${PORT}
+      FLARESOLVERR_URL: http://uchiyomi-flaresolverr:8191
+      SOURCES_DIR: /sources
+      CUSTOM_SITES_FILE: /config/sites.json
+      AUTH_MODE: local
+      SUWAYOMI_URL: http://uchiyomi-suwayomi:4567
+      EXTENSION_ENGINE: "1"
+      SUWAYOMI_AUTH_MODE: auto
+    volumes:
+      - ${LIBRARY}:/library
+      - ${DATA}/sources:/sources:ro
+      - ${DATA}/data:/data
+      - ${DATA}/downloads:/library-dl
+      - ${DATA}/config:/config
+      - ${DATA}/cache:/cache
+      - ${DATA}/backups:/backups
+    restart: unless-stopped
+  uchiyomi-flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    shm_size: 1gb
+    environment:
+      TZ: ${TZ}
+      LOG_LEVEL: warning
+    restart: unless-stopped
+  uchiyomi-suwayomi:
+    image: ghcr.io/angelosha/uchiyomi:engine-v2.4.2366
+    environment:
+      TZ: ${TZ}
+      JAVA_TOOL_OPTIONS: "-Xmx768m -XX:+UseSerialGC"
+      MALLOC_ARENA_MAX: "2"
+      AUTO_DOWNLOAD_CHAPTERS: "false"
+      DOWNLOAD_AS_CBZ: "true"
+      WEB_UI_ENABLED: "false"
+      FLARESOLVERR_ENABLED: "true"
+      FLARESOLVERR_URL: http://uchiyomi-flaresolverr:8191
+    volumes:
+      - ${DATA}/engine:/home/suwayomi/.local/share/Tachidesk
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "LIBRARY"
+title = "Comics folder"
+kind = "folder"
+
+[owners]
+"engine" = "1000:1000"

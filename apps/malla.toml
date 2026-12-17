@@ -1,0 +1,58 @@
+title = "Malla"
+kind = "Home"
+about = "A web analyser for Meshtastic mesh networks: it records packets from MQTT and shows nodes, traffic, maps and history."
+note = "It is two containers that belong together: one records from the MQTT broker, one shows the web page. Needs an MQTT broker that gets your mesh's packets."
+maker = "zenitraM"
+licence = "MIT"
+source = "https://github.com/zenitraM/malla"
+docs = "https://github.com/zenitraM/malla#readme"
+
+[group]
+project = "https://github.com/zenitraM/malla"
+env = '''
+PORT=5019
+TZ={zone}
+DATA={data}
+SECRET={secret}
+MQTT_HOST=
+MQTT_PORT=1883
+MQTT_USER=
+MQTT_PASS=
+'''
+asks = [
+  { name = "MQTT_HOST", title = "MQTT broker address", kind = "text" },
+  { name = "MQTT_USER", title = "MQTT user name", kind = "text", optional = true },
+  { name = "MQTT_PASS", title = "MQTT password", kind = "secret", optional = true },
+]
+compose = '''
+services:
+  malla-web:
+    image: ghcr.io/zenitram/malla:latest
+    command: ["/app/.venv/bin/malla-web-gunicorn"]
+    ports: ["${PORT}:5008"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:5019]/"
+    environment:
+      TZ: ${TZ}
+      MALLA_HOST: 0.0.0.0
+      MALLA_PORT: "5008"
+      MALLA_DATABASE_FILE: /app/data/meshtastic_history.db
+      MALLA_SECRET_KEY: ${SECRET}
+    volumes:
+      - ${DATA}:/app/data
+    depends_on: [malla-capture]
+    restart: unless-stopped
+  malla-capture:
+    image: ghcr.io/zenitram/malla:latest
+    command: ["/app/.venv/bin/malla-capture"]
+    environment:
+      TZ: ${TZ}
+      MALLA_DATABASE_FILE: /app/data/meshtastic_history.db
+      MALLA_MQTT_BROKER_ADDRESS: ${MQTT_HOST}
+      MALLA_MQTT_PORT: ${MQTT_PORT}
+      MALLA_MQTT_USERNAME: ${MQTT_USER}
+      MALLA_MQTT_PASSWORD: ${MQTT_PASS}
+    volumes:
+      - ${DATA}:/app/data
+    restart: unless-stopped
+'''

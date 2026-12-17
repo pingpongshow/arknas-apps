@@ -1,0 +1,36 @@
+title = "Tracefinity"
+kind = "Files"
+about = "Makes custom Gridfinity bins from photos of your tools: photograph tools on paper, let AI trace their outlines, arrange them in bins, and download STL or 3MF files to 3D print."
+note = "The first visit asks you to make the admin account. Tracing runs on a local model on the CPU unless you add a Gemini key; model files download on the first trace."
+maker = "tracefinity"
+licence = "MIT"
+source = "https://github.com/tracefinity/tracefinity"
+docs = "https://github.com/tracefinity/tracefinity#quick-start"
+
+[app]
+image = "ghcr.io/tracefinity/tracefinity:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/tracefinity/tracefinity"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/storage"
+title = "Tools, projects and models"
+advanced = true
+[[app.variables]]
+name = "GOOGLE_API_KEY"
+value = ""
+title = "Gemini API key"
+help = "Optional; uses Gemini instead of the local model."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

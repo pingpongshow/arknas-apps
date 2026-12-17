@@ -1,0 +1,56 @@
+title = "StoryScan"
+kind = "Files"
+about = "A visual disk analyser: interactive treemaps of your shares, search and filters, the largest files and folders, and history of how space was used."
+note = "It reads the chosen folder read-only and scans it every 6 hours. It has no sign-in; anyone on your network can see the file names, so keep it on your own network. The project states no licence."
+maker = "Unknowncall"
+licence = "No licence given"
+source = "https://github.com/Unknowncall/StoryScan"
+docs = "https://github.com/Unknowncall/StoryScan#readme"
+
+[app]
+image = "ghcr.io/unknowncall/storyscan:latest"
+web = "http://[IP]:[PORT:3455]/"
+[app.pages]
+project = "https://github.com/Unknowncall/StoryScan"
+[[app.ports]]
+outside = 3455
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/data/scan"
+title = "Folder to analyse"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "SCAN_DIRECTORIES"
+value = "/data/scan"
+title = "Folders to scan inside"
+advanced = true
+[[app.variables]]
+name = "SCAN_CRON_ENABLED"
+value = "true"
+title = "Scan on a schedule"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "SCAN_INTERVAL_HOURS"
+value = "6"
+title = "Scan every (hours)"
+[[app.variables]]
+name = "SCAN_ON_START"
+value = "true"
+title = "Scan at start"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "TREEMAP_MAX_NODES"
+value = "20000"
+title = "Most boxes in the treemap"
+advanced = true

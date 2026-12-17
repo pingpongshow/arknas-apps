@@ -1,0 +1,39 @@
+title = "Damselfly"
+kind = "Media"
+about = "Manages a big photo collection by keywords: fast search, tagging, face and object recognition, a basket for export, and writing tags back to the files."
+note = "The first scan of a large library takes a while."
+maker = "Webreaper"
+licence = "GPL-3.0"
+source = "https://github.com/Webreaper/Damselfly"
+docs = "https://github.com/Webreaper/Damselfly/blob/master/docs/Installation.md"
+
+[app]
+image = "webreaper/damselfly:latest"
+web = "http://[IP]:[PORT:6363]/"
+[app.pages]
+project = "https://damselfly.info"
+[[app.ports]]
+outside = 6363
+inside = 6363
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/thumbs"
+inside = "/thumbs"
+title = "Thumbnails"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/pictures"
+title = "Your photos"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

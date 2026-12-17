@@ -1,0 +1,54 @@
+title = "TS3MusicBot"
+kind = "Media"
+about = "Music bots for TeamSpeak and Discord that play music, radio and videos, run from a web page."
+note = "Needs an account at TS3MusicBot.net; bots beyond the free one need a paid licence. Sign in to its page as admin with the password made up for you."
+show = ["PASSWORD_ADMIN", "PASSWORD_USER"]
+maker = "TS3MusicBot.net"
+licence = "Proprietary"
+source = "https://hub.docker.com/r/ts3mb/ts3musicbot"
+docs = "https://www.ts3musicbot.net"
+
+[app]
+image = "ts3mb/ts3musicbot:latest"
+web = "http://[IP]:[PORT:8195]/"
+[app.pages]
+project = "https://www.ts3musicbot.net"
+[[app.ports]]
+outside = 8195
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/core"
+inside = "/app/ts3mb_core"
+title = "Its program and settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/tmp"
+inside = "/app/ts3mb_tmp"
+title = "Temporary files"
+advanced = true
+[[app.folders]]
+outside = "{data}/media"
+inside = "/ts3mb_media"
+title = "Music files"
+[[app.variables]]
+name = "ACCOUNT"
+value = ""
+title = "TS3MusicBot.net account"
+required = true
+[[app.variables]]
+name = "PASSWORD_ADMIN"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "PASSWORD_USER"
+value = "{secret:len12}"
+title = "User password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,28 @@
+title = "Keeper Automator"
+kind = "Server"
+about = "Approves new devices instantly after a successful single sign-on, for companies using Keeper with SSO, instead of waiting for an admin or another device."
+note = "Part of Keeper Enterprise with SSO, which is paid. Set it up with Keeper Commander, then point Keeper's SSO settings at it. It serves https only."
+maker = "Keeper Security"
+licence = "Proprietary, paid"
+source = "https://hub.docker.com/r/keeper/automator"
+docs = "https://docs.keeper.io/en/sso-connect-cloud/device-approvals/automator"
+
+[app]
+image = "keeper/automator:latest"
+[app.pages]
+project = "https://www.keepersecurity.com/"
+[[app.ports]]
+outside = 8089
+inside = 443
+protocol = "tcp"
+title = "Automator (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/usr/mybin/config"
+title = "Settings and certificate"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

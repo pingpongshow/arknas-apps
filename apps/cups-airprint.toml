@@ -1,0 +1,44 @@
+title = "CUPS with AirPrint"
+kind = "Home"
+about = "A print server that makes your network printers available to iPhones, iPads and Macs by AirPrint."
+note = "It uses the server's own network, because AirPrint discovery needs it (its docs require this). Add printers on its page at port 631 and mark them as shared. Anyone at home can print. It announces itself on the network next to the server's own discovery."
+show = ["CUPSPASSWORD"]
+maker = "CUPS"
+packer = "cups-avahi-airprint"
+licence = "GPL-3.0"
+source = "https://github.com/chuckcharlie/cups-avahi-airprint"
+docs = "https://github.com/chuckcharlie/cups-avahi-airprint#readme"
+needs = ["A printer on the network."]
+
+[app]
+image = "chuckcharlie/cups-avahi-airprint:latest"
+web = "https://[IP]:631/"
+network = "host"
+[app.pages]
+project = "https://openprinting.github.io/cups/"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Printers and certificate"
+advanced = true
+[[app.variables]]
+name = "CUPSADMIN"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "CUPSPASSWORD"
+value = "{secret}"
+title = "Admin password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "DEFAULT_PAPER_SIZE"
+value = "A4"
+title = "Paper size of new printers"
+choices = ["A4", "Letter", "Legal", "A5"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

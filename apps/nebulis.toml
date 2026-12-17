@@ -1,0 +1,33 @@
+title = "Nebulis"
+kind = "Media"
+about = "An image library, observation planner and sky forecast for smart telescopes, working with ZWO SeeStar and DWARFLAB scopes or any folder of images."
+maker = "nebulis-app"
+licence = "AGPL-3.0"
+source = "https://github.com/nebulis-app/nebulis"
+docs = "https://github.com/nebulis-app/nebulis#readme"
+
+[app]
+image = "ghcr.io/nebulis-app/nebulis:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/nebulis-app/nebulis"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 47890
+inside = 47890
+protocol = "udp"
+title = "App discovery"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database, settings and thumbnails"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

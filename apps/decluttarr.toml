@@ -1,0 +1,76 @@
+title = "Decluttarr"
+kind = "Downloads"
+about = "Cleans up the download queues of Sonarr, Radarr, Lidarr and Readarr: removes stalled, slow, failed and orphaned downloads, blocks bad releases and starts searches for missing items."
+note = "It starts in test mode, which only logs what it would remove; set test_run to false in config.yaml in its folder. Remove the Sonarr or Radarr entry there if you don't use it."
+maker = "ManiMatter"
+licence = "GPL-3.0"
+source = "https://github.com/ManiMatter/decluttarr"
+docs = "https://github.com/ManiMatter/decluttarr#readme"
+
+[app]
+image = "ghcr.io/manimatter/decluttarr:latest"
+[app.pages]
+project = "https://github.com/ManiMatter/decluttarr"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Settings"
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+help = "Such as http://192.168.1.10:8989"
+required = true
+[[app.variables]]
+name = "SONARR_KEY"
+value = ""
+title = "Sonarr API key"
+required = true
+secret = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+help = "Such as http://192.168.1.10:7878"
+required = true
+[[app.variables]]
+name = "RADARR_KEY"
+value = ""
+title = "Radarr API key"
+required = true
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yaml"
+text = """
+general:
+  log_level: INFO
+  test_run: true
+  timer: 10
+job_defaults:
+  max_strikes: 3
+  min_days_between_searches: 7
+  max_concurrent_searches: 3
+jobs:
+  remove_bad_files:
+  remove_failed_downloads:
+  remove_failed_imports:
+  remove_metadata_missing:
+  remove_missing_files:
+  remove_orphans:
+  remove_slow:
+  remove_stalled:
+  remove_unmonitored:
+instances:
+  sonarr:
+    - base_url: "{env:SONARR_URL}"
+      api_key: "{env:SONARR_KEY}"
+  radarr:
+    - base_url: "{env:RADARR_URL}"
+      api_key: "{env:RADARR_KEY}"
+"""

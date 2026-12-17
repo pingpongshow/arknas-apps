@@ -1,0 +1,53 @@
+title = "Epic Games free games"
+kind = "Games"
+about = "Claims the weekly free games on the Epic Games Store for your account by itself."
+note = "Signs in to your Epic Games account. When it needs you to sign in or solve a check, it sends a link to its page; set up a notifier in config.json5 to get it."
+maker = "claabs"
+licence = "MIT"
+source = "https://github.com/claabs/epicgames-freegames-node"
+docs = "https://github.com/claabs/epicgames-freegames-node#readme"
+needs = ["An Epic Games account."]
+
+[app]
+image = "ghcr.io/claabs/epicgames-freegames-node:latest"
+web = "http://[IP]:[PORT:3068]/"
+options = "--init --shm-size=1g"
+[app.pages]
+project = "https://github.com/claabs/epicgames-freegames-node"
+[[app.ports]]
+outside = 3068
+inside = 3000
+protocol = "tcp"
+title = "Sign-in page"
+[[app.folders]]
+outside = "{data}"
+inside = "/usr/app/config"
+title = "Its settings and browser"
+[[app.variables]]
+name = "EPIC_EMAIL"
+value = ""
+title = "Epic Games e-mail"
+required = true
+[[app.variables]]
+name = "BASE_URL"
+value = "http://{host}:3068"
+title = "Address of its page"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.json5"
+text = """
+{
+  runOnStartup: true,
+  cronSchedule: "0 0/6 * * *",
+  logLevel: "info",
+  webPortalConfig: { baseUrl: "{env:BASE_URL}" },
+  accounts: [ { email: "{env:EPIC_EMAIL}" } ],
+  // notifiers: [ { type: "discord", webhookUrl: "https://discord.com/api/webhooks/..." } ],
+}
+"""

@@ -1,0 +1,94 @@
+title = "Bitwarden Lite"
+kind = "Server"
+about = "Bitwarden's own single-container password manager server, with the web vault, apps and browser extensions, using SQLite by default."
+note = "Needs a free installation ID and key from bitwarden.com/host. It makes a self-signed certificate on first start. Turn off registration after creating your account."
+maker = "Bitwarden"
+licence = "AGPL-3.0 and Bitwarden License"
+source = "https://github.com/bitwarden/server"
+docs = "https://bitwarden.com/help/install-and-deploy-lite/"
+
+[app]
+image = "ghcr.io/bitwarden/lite:latest"
+web = "https://[IP]:[PORT:8443]/"
+[app.pages]
+project = "https://bitwarden.com"
+[[app.ports]]
+outside = 8443
+inside = 8443
+protocol = "tcp"
+title = "Web vault (HTTPS)"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/bitwarden"
+title = "Data and certificates"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/var/log/bitwarden"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "BW_DOMAIN"
+value = "{host}"
+title = "Address (no https://)"
+[[app.variables]]
+name = "BW_INSTALLATION_ID"
+value = ""
+title = "Installation ID"
+[[app.variables]]
+name = "BW_INSTALLATION_KEY"
+value = ""
+title = "Installation key"
+secret = true
+[[app.variables]]
+name = "BW_DB_PROVIDER"
+value = "sqlite"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "BW_ENABLE_SSL"
+value = "true"
+title = "HTTPS"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "globalSettings__disableUserRegistration"
+value = "false"
+title = "Disable registration"
+choices = ["false", "true"]
+[[app.variables]]
+name = "adminSettings__admins"
+value = ""
+title = "Admin portal emails"
+advanced = true
+[[app.variables]]
+name = "globalSettings__mail__smtp__host"
+value = ""
+title = "SMTP host"
+advanced = true
+[[app.variables]]
+name = "globalSettings__mail__smtp__port"
+value = "587"
+title = "SMTP port"
+advanced = true
+[[app.variables]]
+name = "globalSettings__mail__smtp__username"
+value = ""
+title = "SMTP user"
+advanced = true
+[[app.variables]]
+name = "globalSettings__mail__smtp__password"
+value = ""
+title = "SMTP password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "globalSettings__mail__replyToEmail"
+value = ""
+title = "Reply-to email"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

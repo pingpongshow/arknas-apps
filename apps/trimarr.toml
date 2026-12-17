@@ -1,0 +1,81 @@
+title = "trimarr"
+kind = "Media"
+about = "Removes unwanted audio and subtitle tracks from Matroska (MKV) video files with mkvmerge, on a schedule, keeping track of what it has done."
+note = "It starts in dry-run mode: check the log, then set Dry run to no."
+maker = "binhex"
+packer = "binhex"
+licence = "GPL-3.0"
+source = "https://github.com/binhex/arch-trimarr"
+docs = "https://github.com/binhex/arch-trimarr#readme"
+
+[app]
+image = "ghcr.io/binhex/arch-trimarr:latest"
+[app.pages]
+project = "https://github.com/binhex/arch-trimarr"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, database and logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Videos"
+required = true
+[[app.variables]]
+name = "TRIMARR_LANGUAGE"
+value = "en"
+title = "Languages to keep"
+help = "Language codes separated by commas, such as en,de."
+required = true
+[[app.variables]]
+name = "TRIMARR_MEDIA_PATH"
+value = "/media"
+title = "Media path inside"
+advanced = true
+[[app.variables]]
+name = "TRIMARR_SCHEDULE"
+value = ""
+title = "Schedule"
+help = "A cron schedule, such as 0 3 * * *."
+[[app.variables]]
+name = "TRIMARR_DRY_RUN"
+value = "yes"
+title = "Dry run"
+choices = ["yes", "no"]
+[[app.variables]]
+name = "TRIMARR_KEEP_SUBTITLES"
+value = "no"
+title = "Keep all subtitles"
+choices = ["no", "yes"]
+[[app.variables]]
+name = "TRIMARR_STRIP_COMMENTARY"
+value = "no"
+title = "Remove commentary tracks"
+choices = ["no", "yes"]
+[[app.variables]]
+name = "TRIMARR_NO_BACKUP"
+value = "no"
+title = "No backup copies"
+choices = ["no", "yes"]
+advanced = true
+[[app.variables]]
+name = "TRIMARR_RUN_ON_START"
+value = "no"
+title = "Run at start"
+choices = ["no", "yes"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true

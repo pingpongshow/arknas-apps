@@ -1,0 +1,23 @@
+title = "Ace Stream engine"
+kind = "Media"
+about = "The Ace Stream engine plays Ace Stream (peer-to-peer) video streams over an HTTP API, for players such as VLC or Kodi on the network."
+note = "The engine itself is closed source. Open streams as http://this-server:6878/ace/getstream?id=... in a player."
+maker = "Ace Stream"
+licence = "Proprietary, free"
+source = "https://github.com/vstavrinov/acestream-engine"
+docs = "https://wiki.acestream.media/Engine_HTTP_API"
+
+[app]
+image = "vstavrinov/acestream-engine:latest"
+[app.pages]
+project = "https://github.com/vstavrinov/acestream-engine"
+[[app.ports]]
+outside = 6878
+inside = 6878
+protocol = "tcp"
+title = "HTTP API"
+[[app.folders]]
+outside = "{data}"
+inside = "/srv/ace/.ACEStream"
+title = "Stream cache"
+advanced = true

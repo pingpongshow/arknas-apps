@@ -1,0 +1,60 @@
+title = "Ampcast"
+kind = "Media"
+about = "A music player inspired by Winamp, with visualisers, that plays from Spotify, Apple Music, Tidal, YouTube, Plex, Jellyfin, Navidrome and more."
+note = "Streaming services need your own developer keys."
+maker = "rekkyrosso"
+licence = "GPL-3.0"
+source = "https://github.com/rekkyrosso/ampcast"
+docs = "https://github.com/rekkyrosso/ampcast#readme"
+
+[app]
+image = "ghcr.io/rekkyrosso/ampcast:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/rekkyrosso/ampcast"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "SP_CLIENT_ID"
+value = ""
+title = "Spotify client ID"
+secret = true
+advanced = true
+[[app.variables]]
+name = "AM_DEV_TOKEN"
+value = ""
+title = "Apple Music developer token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TD_CLIENT_ID"
+value = ""
+title = "Tidal client ID"
+secret = true
+advanced = true
+[[app.variables]]
+name = "YT_CLIENT_ID"
+value = ""
+title = "YouTube API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "LF_API_KEY"
+value = ""
+title = "Last.fm API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "LF_API_SECRET"
+value = ""
+title = "Last.fm API secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

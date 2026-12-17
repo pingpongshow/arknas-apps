@@ -1,0 +1,46 @@
+title = "PASTA"
+kind = "Media"
+about = "Sets the audio and subtitle tracks for whole shows or seasons in Plex at once, and can keep doing it for new episodes."
+note = "The first sign-in with Plex makes you the owner of this server."
+maker = "PASTA"
+licence = "GPL-3.0"
+source = "https://github.com/cglatot/pasta"
+docs = "https://github.com/cglatot/pasta#readme"
+needs = ["Plex."]
+
+[app]
+image = "cglatot/pasta:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://www.pastatool.com"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and logs"
+advanced = true
+[[app.variables]]
+name = "PASTA_MODE"
+value = "server"
+title = "Mode"
+help = "server keeps working in the background; client is only the page."
+choices = ["server", "client"]
+[[app.variables]]
+name = "PORT"
+value = "80"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "PASTA_CONFIG_DIR"
+value = "/config"
+title = "Settings folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

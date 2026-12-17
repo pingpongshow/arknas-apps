@@ -1,0 +1,40 @@
+title = "Nexview"
+kind = "Media"
+about = "A page to discover and request films and series for Radarr and Sonarr or nexcrate, with Plex, Jellyfin, Emby or OpenID Connect sign-in, roles, approvals, quotas and child accounts with age limits."
+note = "The setup wizard on the first visit makes the owner account and connects your servers."
+maker = "DerKezorm"
+licence = "AGPL-3.0"
+source = "https://github.com/DerKezorm/nexview"
+docs = "https://github.com/DerKezorm/nexview#readme"
+
+[app]
+image = "ghcr.io/derkezorm/nexview:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/DerKezorm/nexview"
+[[app.ports]]
+outside = 5173
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Accounts, requests and settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

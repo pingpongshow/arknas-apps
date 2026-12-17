@@ -1,0 +1,60 @@
+title = "Roundcube"
+kind = "Server"
+about = "Reads and writes e-mail in the browser, for any mail account with IMAP."
+note = "Sign in with the name and password of your mail account."
+maker = "Roundcube"
+licence = "GPL-3.0"
+source = "https://github.com/roundcube/roundcubemail"
+docs = "https://github.com/roundcube/roundcubemail-docker"
+needs = ["A mail account with IMAP and SMTP."]
+
+[app]
+image = "roundcube/roundcubemail:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://roundcube.net"
+[[app.ports]]
+outside = 8000
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/var/roundcube/db"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/var/roundcube/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "ROUNDCUBEMAIL_DEFAULT_HOST"
+value = "ssl://"
+title = "Mail server (IMAP)"
+help = "Such as ssl://imap.example.org."
+required = true
+[[app.variables]]
+name = "ROUNDCUBEMAIL_DEFAULT_PORT"
+value = "993"
+title = "Port of IMAP"
+[[app.variables]]
+name = "ROUNDCUBEMAIL_SMTP_SERVER"
+value = "tls://"
+title = "Mail server for sending (SMTP)"
+help = "Such as tls://smtp.example.org."
+required = true
+[[app.variables]]
+name = "ROUNDCUBEMAIL_SMTP_PORT"
+value = "587"
+title = "Port of SMTP"
+[[app.variables]]
+name = "ROUNDCUBEMAIL_DB_TYPE"
+value = "sqlite"
+title = "Kind of database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

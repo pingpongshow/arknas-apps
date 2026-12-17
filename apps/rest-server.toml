@@ -1,0 +1,34 @@
+title = "restic REST Server"
+kind = "Files"
+about = "A place on this server where restic and Backrest on other computers keep their backups, over http."
+note = "Add a user in its console at Docker with create_user and a name; restic then uses rest:http://name:password@this-server:8000/name."
+maker = "restic"
+licence = "BSD-2-Clause"
+source = "https://github.com/restic/rest-server"
+docs = "https://github.com/restic/rest-server#readme"
+
+[app]
+image = "restic/rest-server:latest"
+[app.pages]
+project = "https://restic.net"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "For restic"
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Backups"
+required = true
+[[app.variables]]
+name = "OPTIONS"
+value = "--private-repos"
+title = "More options"
+help = "--private-repos keeps each user in their own folder; --append-only stops deleting."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

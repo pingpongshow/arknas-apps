@@ -1,0 +1,39 @@
+title = "PinePods"
+kind = "Media"
+about = "Podcasts for the whole house: subscribe, listen in the browser or its apps, download episodes and keep your place on every device."
+note = "The first visit to its page makes the administrator. This keeps its database inside its folder; the makers also describe a bigger setup with PostgreSQL."
+maker = "PinePods"
+licence = "GPL-3.0"
+source = "https://github.com/madeofpendletonwool/PinePods"
+docs = "https://www.pinepods.online/docs/intro"
+
+[app]
+image = "madeofpendletonwool/pinepods:latest"
+web = "http://[IP]:[PORT:8040]/"
+[app.pages]
+project = "https://www.pinepods.online"
+[[app.ports]]
+outside = 8040
+inside = 8040
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/opt/pinepods/data"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/opt/pinepods/downloads"
+title = "Downloaded episodes"
+required = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/opt/pinepods/backups"
+title = "Backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

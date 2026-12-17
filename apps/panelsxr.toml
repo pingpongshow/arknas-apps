@@ -1,0 +1,41 @@
+title = "PanelsXR"
+kind = "Media"
+about = "Reads your Komga comics in a Meta Quest 3 headset through its browser: covers as a floating wall, pages turned with the thumbstick, opening where you left off."
+note = "Give it Komga's address and a read-only Komga API key. Without a password anyone on the network can read the library."
+maker = "dervish666"
+licence = "MIT"
+source = "https://github.com/dervish666/PanelsXR"
+docs = "https://github.com/dervish666/PanelsXR#readme"
+
+[app]
+image = "dervish/panelsxr:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/dervish666/PanelsXR"
+[[app.ports]]
+outside = 8677
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "KOMGA_URL"
+value = ""
+title = "Komga address"
+help = "For example http://server:25600."
+required = true
+[[app.variables]]
+name = "KOMGA_API_KEY"
+value = ""
+title = "Komga API key"
+secret = true
+required = true
+[[app.variables]]
+name = "PANEL_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

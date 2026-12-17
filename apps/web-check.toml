@@ -1,0 +1,23 @@
+title = "Web-Check"
+kind = "Server"
+about = "Checks a website for everything at once: DNS, certificates, headers, servers, security and more, on one page."
+maker = "Web-Check"
+licence = "MIT"
+source = "https://github.com/Lissy93/web-check"
+docs = "https://github.com/Lissy93/web-check#readme"
+
+[app]
+image = "lissy93/web-check:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://web-check.xyz"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

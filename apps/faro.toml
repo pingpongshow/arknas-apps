@@ -1,0 +1,39 @@
+title = "Faro"
+kind = "Server"
+about = "A DNS server for your network built on CoreDNS, with local records, blocklists, caching, encrypted upstreams and a view of which device asked for what."
+note = "The first visit makes the administrator and offers recommended settings. Then set your router's DNS server to this server's address. Port 53 must be free."
+maker = "derek-diaz"
+licence = "Apache-2.0"
+source = "https://github.com/derek-diaz/Faro"
+docs = "https://github.com/derek-diaz/Faro#get-started"
+
+[app]
+image = "tabierto/faro:latest"
+web = "http://[IP]:[PORT:1787]/"
+[app.pages]
+project = "https://github.com/derek-diaz/Faro"
+[[app.ports]]
+outside = 1787
+inside = 1787
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "udp"
+title = "DNS"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "tcp"
+title = "DNS"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

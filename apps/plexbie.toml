@@ -1,0 +1,35 @@
+title = "Plexbie"
+kind = "Media"
+about = "Looks after a household Plex server from Discord, its own website and a phone app: requests for shows, films, audiobooks and ebooks, invites, who's watching and housekeeping."
+note = "Uses host networking, which its docs want so the webhook listener stays local; its page is on port 7979. The page first asks for the setup code in its log, then walks through the Discord bot, Plex sign-in and optional services."
+maker = "NovaOra"
+licence = "AGPL-3.0"
+source = "https://github.com/NovaOra/plexbie"
+docs = "https://github.com/NovaOra/plexbie#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/novaora/plexbie:latest"
+web = "http://[IP]:[PORT:7979]/"
+[app.pages]
+project = "https://github.com/NovaOra/plexbie"
+[[app.ports]]
+outside = 7979
+inside = 7979
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

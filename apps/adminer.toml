@@ -1,0 +1,24 @@
+title = "Adminer"
+kind = "Server"
+about = "Manages databases on a single web page: MySQL, MariaDB, PostgreSQL, SQLite and others."
+note = "Anyone who reaches its page can try to sign in to your databases. Only use it at home."
+maker = "Adminer"
+licence = "Apache-2.0"
+source = "https://github.com/vrana/adminer"
+docs = "https://www.adminer.org"
+
+[app]
+image = "adminer:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.adminer.org"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

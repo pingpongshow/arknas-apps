@@ -1,0 +1,47 @@
+title = "JellyHub"
+kind = "Media"
+about = "JellyHub indexes the films and shows of several Jellyfin servers and shows which item is on which server."
+note = "Make the first account at the first visit, then add your Jellyfin servers."
+maker = "Zigl3ur"
+licence = "AGPL-3.0"
+source = "https://github.com/Zigl3ur/jellyhub"
+docs = "https://github.com/Zigl3ur/jellyhub#readme"
+
+[app]
+image = "zigleur/jellyhub:latest"
+web = "http://[IP]:[PORT:3080]/"
+[app.pages]
+project = "https://github.com/Zigl3ur/jellyhub"
+[[app.ports]]
+outside = 3080
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "AUTH_SECRET"
+value = "{secret:base64:32}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret:base64:32}"
+title = "Encryption key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "APP_URL"
+value = "http://{host}:3080"
+title = "Its own address"
+advanced = true
+[[app.variables]]
+name = "ALLOW_SIGNUP"
+value = "false"
+title = "Others can make accounts"
+choices = ["false", "true"]
+advanced = true

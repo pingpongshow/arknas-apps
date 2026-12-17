@@ -1,0 +1,56 @@
+title = "AdGuard Home LanCache DNS"
+kind = "Server"
+about = "Keeps AdGuard Home's DNS rewrites in step with the LanCache domain lists, so game and update downloads on the network go to your LanCache server."
+note = "Signs in to your AdGuard Home; updates once a day by default."
+maker = "sq4ind"
+licence = "MIT"
+source = "https://github.com/sq4ind/adguardhome-lancache-dns"
+docs = "https://github.com/sq4ind/adguardhome-lancache-dns#readme"
+
+[app]
+image = "sq4ind/adguardhome-lancache-dns:latest"
+[app.pages]
+project = "https://github.com/sq4ind/adguardhome-lancache-dns"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/cache"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "ADGUARD_API"
+value = ""
+title = "AdGuard Home address"
+help = "Such as http://192.168.1.10:3000"
+required = true
+[[app.variables]]
+name = "ADGUARD_USERNAME"
+value = ""
+title = "AdGuard Home name"
+required = true
+[[app.variables]]
+name = "ADGUARD_PASSWORD"
+value = ""
+title = "AdGuard Home password"
+required = true
+secret = true
+[[app.variables]]
+name = "LANCACHE_SERVER"
+value = ""
+title = "LanCache server address"
+help = "Such as 192.168.1.20"
+required = true
+[[app.variables]]
+name = "ALL_SERVICES"
+value = "true"
+title = "All services"
+choices = ["true", "false"]
+[[app.variables]]
+name = "SERVICE_NAMES"
+value = ""
+title = "Services"
+help = "Only if not all, such as steam,epicgames."
+[[app.variables]]
+name = "CRON_SCHEDULE"
+value = "0 0 * * *"
+title = "Schedule (cron)"
+advanced = true

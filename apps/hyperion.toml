@@ -1,0 +1,54 @@
+title = "Hyperion"
+kind = "Home"
+about = "Ambient lighting: drives LED strips and smart lights from a video or screen grab, with effects and a web page to set it up."
+note = "Works with LED controllers and lights on the network. A USB capture card is not set up here."
+maker = "hyperion-project"
+packer = "foorschtbar"
+licence = "MIT"
+source = "https://github.com/foorschtbar/hyperion-docker"
+docs = "https://docs.hyperion-project.org"
+
+[app]
+image = "foorschtbar/hyperion:latest"
+web = "http://[IP]:[PORT:8090]/"
+[app.pages]
+project = "https://hyperion-project.org"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8092
+inside = 8092
+protocol = "tcp"
+title = "Secure web page"
+advanced = true
+[[app.ports]]
+outside = 19400
+inside = 19400
+protocol = "tcp"
+title = "Flatbuffers"
+advanced = true
+[[app.ports]]
+outside = 19444
+inside = 19444
+protocol = "tcp"
+title = "JSON API"
+advanced = true
+[[app.ports]]
+outside = 19445
+inside = 19445
+protocol = "tcp"
+title = "Protobuf"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.hyperion"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,64 @@
+title = "OpenClaw"
+kind = "Server"
+about = "A personal AI assistant that answers in Telegram, Discord, WhatsApp and other chats, using Claude or other models, with files, shell commands, web browsing and scheduled jobs."
+note = "It can run commands and change files in its workspace, and it keeps your model and chat accounts' keys. Its page signs in with the gateway token below. Plain http works at home; prefer HTTPS from outside."
+finish = "In its console run: node openclaw.mjs onboard, choose a model and its key, and add chats. Then open its page and paste the gateway token from its settings."
+maker = "OpenClaw"
+licence = "MIT"
+source = "https://github.com/openclaw/openclaw"
+docs = "https://docs.openclaw.ai/install/docker"
+needs = ["An account or key for a language model."]
+
+[app]
+image = "ghcr.io/openclaw/openclaw:latest"
+web = "http://[IP]:[PORT:18789]/"
+command = "node openclaw.mjs gateway --allow-unconfigured --bind lan --port 18789"
+options = "--init --cap-drop NET_RAW --cap-drop NET_ADMIN --security-opt no-new-privileges:true"
+[app.pages]
+project = "https://openclaw.ai"
+[[app.ports]]
+outside = 18789
+inside = 18789
+protocol = "tcp"
+title = "Web page and gateway"
+[[app.folders]]
+outside = "{data}/state"
+inside = "/home/node/.openclaw"
+title = "Its settings, sessions and workspace"
+advanced = true
+[[app.folders]]
+outside = "{data}/secrets"
+inside = "/home/node/.config/openclaw"
+title = "Its sign-in keys"
+advanced = true
+[[app.variables]]
+name = "OPENCLAW_GATEWAY_TOKEN"
+value = "{secret:hex64}"
+title = "Gateway token"
+help = "It was made up for you; paste it into its page to sign in."
+secret = true
+required = true
+[[app.variables]]
+name = "OPENCLAW_STATE_DIR"
+value = "/home/node/.openclaw"
+title = "State folder inside"
+advanced = true
+[[app.variables]]
+name = "OPENCLAW_CONFIG_PATH"
+value = "/home/node/.openclaw/openclaw.json"
+title = "Settings file inside"
+advanced = true
+[[app.variables]]
+name = "OPENCLAW_WORKSPACE_DIR"
+value = "/home/node/.openclaw/workspace"
+title = "Workspace inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[owners]
+"state" = "1000:1000"
+"secrets" = "1000:1000"

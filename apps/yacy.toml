@@ -1,0 +1,36 @@
+title = "YaCy"
+kind = "Server"
+about = "Your own search engine: crawls the sites you choose, or your intranet, and can share an index with other YaCy peers."
+note = "Sign in as admin with password yacy, and change it at /ConfigAccounts_p.html."
+maker = "YaCy"
+licence = "GPL-2.0"
+source = "https://github.com/yacy/yacy_search_server"
+docs = "https://yacy.net/docs/"
+
+[app]
+image = "yacy/yacy_search_server:latest"
+web = "http://[IP]:[PORT:8090]/"
+options = "--log-opt max-size=200m --log-opt max-file=2"
+[app.pages]
+project = "https://yacy.net"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8443
+inside = 8443
+protocol = "tcp"
+title = "Web page (https)"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/yacy_search_server/DATA"
+title = "Its index and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

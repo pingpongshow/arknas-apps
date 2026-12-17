@@ -1,0 +1,29 @@
+title = "CrossWatch"
+kind = "Media"
+about = "Keeps your watch history, ratings and watchlists the same across Plex, Jellyfin, Emby, Trakt and SIMKL."
+note = "Its page has no password; set up the services there."
+maker = "CrossWatch"
+licence = "AGPL-3.0"
+source = "https://github.com/cenodude/CrossWatch"
+docs = "https://github.com/cenodude/CrossWatch/wiki"
+
+[app]
+image = "cenodude/crosswatch:latest"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://github.com/cenodude/CrossWatch"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and state"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

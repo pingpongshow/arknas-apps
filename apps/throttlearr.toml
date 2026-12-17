@@ -1,0 +1,62 @@
+title = "Throttlearr"
+kind = "Downloads"
+about = "Sits between Sonarr, Radarr and SABnzbd or NZBGet: it holds grabs and feeds the download client a few at a time, with schedules, space and category limits, failover and request priority."
+note = "Sign in as admin with the password in web-login.txt in its folder, copy the API key under Connect your apps, then point the apps' SABnzbd client at Throttlearr. Try Dry run first."
+maker = "aon082910"
+licence = "MIT"
+source = "https://github.com/aon082910/throttlearr"
+docs = "https://github.com/aon082910/throttlearr#readme"
+
+[app]
+image = "allornothing/throttlearr:latest"
+web = "http://[IP]:[PORT:8085]/"
+[app.pages]
+project = "https://github.com/aon082910/throttlearr"
+[[app.ports]]
+outside = 8085
+inside = 8085
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and queue"
+advanced = true
+[[app.variables]]
+name = "UPSTREAM_URL"
+value = ""
+title = "Download client address"
+help = "For example http://server:8080."
+required = true
+[[app.variables]]
+name = "UPSTREAM_API_KEY"
+value = ""
+title = "Download client API key"
+secret = true
+required = true
+[[app.variables]]
+name = "UPSTREAM_TYPE"
+value = "sabnzbd"
+title = "Download client"
+choices = ["sabnzbd", "nzbget"]
+[[app.variables]]
+name = "MAX_ACTIVE"
+value = "3"
+title = "Jobs at once"
+help = "0 for no limit."
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

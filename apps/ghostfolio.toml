@@ -1,0 +1,62 @@
+title = "Ghostfolio"
+kind = "Home"
+about = "Keeps track of your stocks, funds and crypto across accounts, with performance, dividends and allocation."
+note = "It is three containers that belong together: Ghostfolio, its database and a cache. The first visit to its page makes the administrator account, and shows a security token: keep it, it is the only way to sign in."
+maker = "Ghostfolio"
+licence = "AGPL-3.0"
+source = "https://github.com/ghostfolio/ghostfolio"
+docs = "https://github.com/ghostfolio/ghostfolio#self-hosting"
+
+[group]
+icons = { database = "postgres", redis = "redis" }
+project = "https://ghostfol.io"
+env = '''
+PORT=3333
+DATA={data}
+PASSWORD={secret}
+REDIS_PASSWORD={secret}
+SALT={secret}
+JWT={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: ghostfolio/ghostfolio:latest
+    ports: ["${PORT}:3333"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3333]/"
+    environment:
+      TZ: ${TZ}
+      DATABASE_URL: postgresql://ghostfolio:${PASSWORD}@database:5432/ghostfolio?connect_timeout=300
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      ACCESS_TOKEN_SALT: ${SALT}
+      JWT_SECRET_KEY: ${JWT}
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+  database:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: ghostfolio
+      POSTGRES_USER: ghostfolio
+      POSTGRES_PASSWORD: ${PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghostfolio -d ghostfolio"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
+    restart: unless-stopped
+'''

@@ -1,0 +1,47 @@
+title = "Video Ware"
+kind = "Media"
+about = "A web video editor: upload media, cut clips and edit timelines, with several people working on one project at once."
+note = "Sign in with the admin email below and the generated password."
+show = ["POCKETBASE_ADMIN_PASSWORD"]
+maker = "make-ware"
+licence = "AGPL-3.0"
+source = "https://github.com/make-ware/video-ware"
+docs = "https://github.com/make-ware/video-ware#readme"
+
+[app]
+image = "dastron/video-ware:latest"
+web = "http://[IP]:[PORT:8903]/"
+[app.pages]
+project = "https://github.com/make-ware/video-ware"
+[[app.ports]]
+outside = 8903
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and media"
+[[app.variables]]
+name = "POCKETBASE_ADMIN_EMAIL"
+value = "admin@example.com"
+title = "Admin email"
+required = true
+[[app.variables]]
+name = "POCKETBASE_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "STORAGE_TYPE"
+value = "local"
+title = "Storage"
+choices = ["local", "s3"]
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "warn"
+title = "Log level"
+choices = ["error", "warn", "info", "debug", "verbose"]
+advanced = true

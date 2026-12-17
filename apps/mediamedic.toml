@@ -1,0 +1,29 @@
+title = "MediaMedic"
+kind = "Media"
+about = "A Discord-driven repair helper for Radarr and Sonarr: trusted users report a corrupt, wrong or poor-quality file in Discord, and it searches for a replacement and tracks the fix."
+note = "Open its page to connect Discord, Radarr and Sonarr."
+maker = "BMJ812"
+licence = "Zlib"
+source = "https://github.com/BMJ812/mediamedic"
+docs = "https://github.com/BMJ812/mediamedic#readme"
+
+[app]
+image = "ghcr.io/bmj812/mediamedic:latest"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://github.com/BMJ812/mediamedic"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and repair history"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

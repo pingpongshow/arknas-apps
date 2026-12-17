@@ -1,0 +1,50 @@
+title = "Reel Exporter"
+kind = "Media"
+about = "A browser video player for your media share: browse films and shows, play anything, grab full-quality screenshots and export trimmed clips."
+maker = "SuFxGIT"
+licence = "MIT"
+source = "https://github.com/SuFxGIT/reel-exporter"
+docs = "https://github.com/SuFxGIT/reel-exporter#readme"
+
+[app]
+image = "ghcr.io/sufxgit/reel-exporter:latest"
+web = "http://[IP]:[PORT:7727]/"
+[app.pages]
+project = "https://github.com/SuFxGIT/reel-exporter"
+[[app.ports]]
+outside = 7727
+inside = 7727
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/output"
+title = "Screenshots and clips"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Index and caches"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

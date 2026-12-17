@@ -1,0 +1,24 @@
+title = "legit"
+kind = "Server"
+about = "A small, fast web page for browsing git repositories: files, commits, diffs and branches, read-only."
+note = "Shows the bare git repositories in the folder you choose."
+maker = "icyphox"
+licence = "MIT"
+source = "https://github.com/icyphox/legit"
+docs = "https://github.com/icyphox/legit#readme"
+
+[app]
+image = "ghcr.io/icyphox/legit:latest"
+web = "http://[IP]:[PORT:5559]/"
+[app.pages]
+project = "https://git.icyphox.sh/legit"
+[[app.ports]]
+outside = 5559
+inside = 5555
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/var/www/git"
+title = "Git repositories"
+required = true

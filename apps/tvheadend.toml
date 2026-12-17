@@ -1,0 +1,53 @@
+title = "Tvheadend"
+kind = "Media"
+about = "Receives and records TV from tuners and IPTV lists, and streams it to Kodi, phones and browsers."
+note = "A TV tuner card or stick has to be added at Devices, such as /dev/dvb. Network tuners need nothing."
+maker = "Tvheadend"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/tvheadend/tvheadend"
+docs = "https://docs.tvheadend.org"
+help = "https://tvheadend.org/projects/tvheadend/boards"
+needs = ["A TV tuner, or an IPTV list."]
+
+[app]
+image = "lscr.io/linuxserver/tvheadend:latest"
+web = "http://[IP]:[PORT:9981]/"
+[app.pages]
+project = "https://tvheadend.org"
+[[app.ports]]
+outside = 9981
+inside = 9981
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 9982
+inside = 9982
+protocol = "tcp"
+title = "For Kodi and other players (HTSP)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/recordings"
+title = "Recordings"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

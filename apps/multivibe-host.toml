@@ -1,0 +1,34 @@
+title = "MultiVibe Host"
+kind = "Server"
+about = "An API proxy with a dashboard for AI provider accounts: connect several subscriptions or keys and share them out to your tools through one endpoint, with usage and limits."
+note = "Signs in to your AI provider accounts. Set Its address to how you open it."
+maker = "thibautrey"
+licence = "Apache-2.0"
+source = "https://github.com/thibautrey/multivibe"
+docs = "https://github.com/thibautrey/multivibe#readme"
+
+[app]
+image = "ghcr.io/thibautrey/multivibe-host:latest"
+web = "http://[IP]:[PORT:1455]/"
+options = "--init --read-only --tmpfs /tmp:rw,nosuid,nodev,noexec,mode=1777,size=512m --security-opt no-new-privileges:true --cap-drop ALL --cap-add CHOWN --cap-add FOWNER --cap-add SETGID --cap-add SETUID"
+[app.pages]
+project = "https://github.com/thibautrey/multivibe"
+[[app.ports]]
+outside = 1455
+inside = 1455
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Accounts, keys and database"
+advanced = true
+[[app.variables]]
+name = "MULTIVIBE_HOST_PUBLIC_URL"
+value = "http://{host}:1455"
+title = "Its address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

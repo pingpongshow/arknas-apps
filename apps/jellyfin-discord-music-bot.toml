@@ -1,0 +1,53 @@
+title = "Jellyfin Discord Music Bot"
+kind = "Media"
+about = "A light Discord bot that plays music from your Jellyfin server in voice channels, with search, queues and playlists."
+note = "Needs a Discord bot token and a Jellyfin user."
+maker = "manuel-rw"
+licence = "MIT"
+source = "https://github.com/manuel-rw/jellyfin-discord-music-bot"
+docs = "https://github.com/manuel-rw/jellyfin-discord-music-bot/wiki"
+
+[app]
+image = "ghcr.io/manuel-rw/jellyfin-discord-music-bot:latest"
+[app.pages]
+project = "https://github.com/manuel-rw/jellyfin-discord-music-bot"
+[[app.ports]]
+outside = 3097
+inside = 3000
+protocol = "tcp"
+title = "Health check"
+advanced = true
+[[app.variables]]
+name = "DISCORD_CLIENT_TOKEN"
+value = ""
+title = "Discord bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "JELLYFIN_SERVER_ADDRESS"
+value = ""
+title = "Jellyfin address"
+help = "Such as http://192.168.1.10:8096."
+required = true
+[[app.variables]]
+name = "JELLYFIN_AUTHENTICATION_USERNAME"
+value = ""
+title = "Jellyfin username"
+required = true
+[[app.variables]]
+name = "JELLYFIN_AUTHENTICATION_PASSWORD"
+value = ""
+title = "Jellyfin password"
+secret = true
+required = true
+[[app.variables]]
+name = "ALLOW_EVERYONE_FOR_DEFAULT_PERMS"
+value = "false"
+title = "Everyone may use it"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "LOG"
+title = "Log level"
+advanced = true

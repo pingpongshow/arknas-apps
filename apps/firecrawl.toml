@@ -1,0 +1,118 @@
+title = "Firecrawl"
+kind = "Server"
+about = "A web crawling and scraping API that turns websites into clean Markdown or structured data for AI tools, with JavaScript pages rendered in a headless browser."
+note = "It is five containers that belong together: the API, a browser service, Postgres, Redis and RabbitMQ. The API on port 3002 has no sign-in by default; keep it on your own network."
+maker = "Firecrawl"
+licence = "AGPL-3.0"
+source = "https://github.com/firecrawl/firecrawl"
+docs = "https://github.com/firecrawl/firecrawl/blob/main/SELF_HOST.md"
+
+[group]
+icons = { postgres = "postgres", redis = "redis", rabbitmq = "rabbitmq" }
+project = "https://www.firecrawl.dev"
+env = '''
+PORT=3002
+DATA={data}
+DB_PASSWORD={secret}
+BULL_AUTH_KEY={secret}
+OPENAI_API_KEY=
+OLLAMA_BASE_URL=
+TZ={zone}
+'''
+compose = '''
+x-env: &env
+  REDIS_URL: redis://redis:6379
+  REDIS_RATE_LIMIT_URL: redis://redis:6379
+  PLAYWRIGHT_MICROSERVICE_URL: http://playwright:3000/scrape
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: ${DB_PASSWORD}
+  POSTGRES_DB: postgres
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  NUM_WORKERS_PER_QUEUE: "8"
+  CRAWL_CONCURRENT_REQUESTS: "10"
+  MAX_CONCURRENT_JOBS: "5"
+  BROWSER_POOL_SIZE: "5"
+  OPENAI_API_KEY: ${OPENAI_API_KEY}
+  OLLAMA_BASE_URL: ${OLLAMA_BASE_URL}
+  BULL_AUTH_KEY: ${BULL_AUTH_KEY}
+  TZ: ${TZ}
+services:
+  api:
+    image: ghcr.io/firecrawl/firecrawl:latest
+    command: node dist/src/harness.js --start-docker
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    environment:
+      <<: *env
+      HOST: "0.0.0.0"
+      PORT: "3002"
+      WORKER_PORT: "3005"
+      NUQ_RABBITMQ_URL: amqp://rabbitmq:5672
+      HARNESS_STARTUP_TIMEOUT_MS: "60000"
+      ENV: local
+    ports: ["${PORT}:3002"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3002]/"
+    depends_on:
+      redis:
+        condition: service_started
+      playwright:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  playwright:
+    image: ghcr.io/firecrawl/playwright-service:latest
+    environment:
+      PORT: "3000"
+      MAX_CONCURRENT_PAGES: "10"
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    tmpfs:
+      - /tmp/.cache:noexec,nosuid,size=1g
+    restart: unless-stopped
+  redis:
+    image: redis:alpine
+    command: redis-server --bind 0.0.0.0
+    restart: unless-stopped
+  rabbitmq:
+    image: rabbitmq:3-management
+    command: rabbitmq-server
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+  postgres:
+    image: ghcr.io/firecrawl/nuq-postgres:latest
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "OPENAI_API_KEY"
+title = "OpenAI API key"
+kind = "secret"
+help = "Optional; for AI extraction."
+[[group.asks]]
+name = "OLLAMA_BASE_URL"
+title = "Ollama address"
+kind = "text"
+help = "Optional; a local model for AI extraction instead of OpenAI."

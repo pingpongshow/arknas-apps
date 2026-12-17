@@ -1,0 +1,28 @@
+title = "Plexmo"
+kind = "Media"
+about = "Watches one or more Plex servers in one place: who is watching what, statistics, history and rules, an alternative to Tautulli."
+maker = "thu3n"
+licence = "MIT"
+source = "https://github.com/thu3n/Plexmo"
+docs = "https://github.com/thu3n/Plexmo#readme"
+
+[app]
+image = "ghcr.io/thu3n/plexmo:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://plexmo.app"
+[[app.ports]]
+outside = 3008
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Database, settings and backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

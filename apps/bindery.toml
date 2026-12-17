@@ -1,0 +1,40 @@
+title = "Bindery"
+kind = "Downloads"
+about = "Follows the authors you read, finds their new ebooks and audiobooks through your Usenet and torrent indexers, checks them and files them for your reading apps."
+note = "The first visit makes the admin account; then add an indexer and a download client."
+maker = "vavallee"
+licence = "MIT"
+source = "https://github.com/vavallee/bindery"
+docs = "https://github.com/vavallee/bindery#readme"
+
+[app]
+image = "ghcr.io/vavallee/bindery:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://github.com/vavallee/bindery"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Books"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads, as the download client sees them"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

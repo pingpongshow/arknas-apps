@@ -1,0 +1,40 @@
+title = "Media Manager"
+kind = "Media"
+about = "Checks every finished download before Radarr or Sonarr import it: scans with ClamAV, confirms videos are real with ffprobe, blocks programs, scripts and archives, and quarantines the rest."
+note = "Needs a ClamAV server and Radarr or Sonarr, with their own importing turned off. The media folder must hold Downloads/Complete/Movies and Downloads/Complete/TV. The user name is admin."
+maker = "DotumZane"
+licence = "MIT"
+source = "https://github.com/DotumZane/media-manager"
+docs = "https://github.com/DotumZane/media-manager#readme"
+
+[app]
+image = "ghcr.io/dotumzane/media-manager:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/DotumZane/media-manager"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Media and downloads share"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/state"
+title = "Settings and history"
+advanced = true
+[[app.variables]]
+name = "WEB_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

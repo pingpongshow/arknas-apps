@@ -1,0 +1,140 @@
+title = "Arrmada"
+kind = "Downloads"
+about = "Finds, downloads and sorts films, series, books and audiobooks in one app, with household requests, subtitles, converting and Plex or Jellyfin watch statistics."
+note = "Includes qBittorrent and FlareSolverr; SABnzbd and Prowlarr can be switched on."
+maker = "tristenlammi"
+licence = "MIT"
+source = "https://github.com/tristenlammi/Arrmada"
+docs = "https://github.com/tristenlammi/Arrmada#readme"
+
+[app]
+image = "ghcr.io/tristenlammi/arrmada:stable-aio"
+web = "http://[IP]:[PORT:7878]/"
+options = "--cap-add=SYS_NICE --stop-timeout=30"
+[app.pages]
+project = "https://github.com/tristenlammi/Arrmada"
+[[app.ports]]
+outside = 7880
+inside = 7878
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 56881
+inside = 56881
+protocol = "tcp"
+title = "Torrents"
+[[app.ports]]
+outside = 56881
+inside = 56881
+protocol = "udp"
+title = "Torrents (UDP)"
+[[app.ports]]
+outside = 13379
+inside = 13378
+protocol = "tcp"
+title = "Audiobook server"
+advanced = true
+[[app.ports]]
+outside = 8103
+inside = 8080
+protocol = "tcp"
+title = "qBittorrent page"
+advanced = true
+[[app.ports]]
+outside = 8102
+inside = 8085
+protocol = "tcp"
+title = "SABnzbd page"
+advanced = true
+[[app.ports]]
+outside = 9698
+inside = 9696
+protocol = "tcp"
+title = "Prowlarr page"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, backups and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/storage"
+title = "Media and downloads"
+required = true
+[[app.variables]]
+name = "ARRMADA_BUNDLE_QBITTORRENT"
+value = "true"
+title = "Built-in qBittorrent"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "ARRMADA_BUNDLE_FLARESOLVERR"
+value = "true"
+title = "Built-in FlareSolverr"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "ARRMADA_BUNDLE_SABNZBD"
+value = "false"
+title = "Built-in SABnzbd"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "ARRMADA_BUNDLE_PROWLARR"
+value = "false"
+title = "Built-in Prowlarr"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "ARRMADA_QBIT_PORT"
+value = "56881"
+title = "Torrent port"
+help = "The same as the torrent port above."
+advanced = true
+[[app.variables]]
+name = "ARRMADA_QBIT_WEBUI_HOST_PORT"
+value = "8103"
+title = "qBittorrent page port outside"
+advanced = true
+[[app.variables]]
+name = "ARRMADA_SABNZBD_HOST_PORT"
+value = "8102"
+title = "SABnzbd page port outside"
+advanced = true
+[[app.variables]]
+name = "ARRMADA_PROWLARR_HOST_PORT"
+value = "9698"
+title = "Prowlarr page port outside"
+advanced = true
+[[app.variables]]
+name = "ARRMADA_AUDIOBOOK_HOST_PORT"
+value = "13379"
+title = "Audiobook server port outside"
+advanced = true
+[[app.variables]]
+name = "ARRMADA_LIBRARY_DIR"
+value = "/storage"
+title = "Starting library folder"
+advanced = true
+[[app.variables]]
+name = "ARRMADA_DOWNLOADS_DIR"
+value = "/storage/downloads"
+title = "Starting downloads folder"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

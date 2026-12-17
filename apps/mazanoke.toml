@@ -1,0 +1,24 @@
+title = "Mazanoke"
+kind = "Media"
+about = "Shrinks and converts pictures in the browser, such as to WebP or AVIF, without them leaving the browser."
+note = "Its page has no password."
+maker = "Mazanoke"
+licence = "GPL-3.0"
+source = "https://github.com/civilblur/mazanoke"
+docs = "https://github.com/civilblur/mazanoke#readme"
+
+[app]
+image = "ghcr.io/civilblur/mazanoke:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://mazanoke.com"
+[[app.ports]]
+outside = 3474
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

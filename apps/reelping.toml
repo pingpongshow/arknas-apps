@@ -1,0 +1,30 @@
+title = "ReelPing"
+kind = "Media"
+about = "Watches whether your Plex Media Server is up and reachable and posts to Discord when it goes down or comes back, with a status page and history."
+note = "Open its page to add your Plex server and Discord webhook."
+maker = "BGriffin63"
+licence = "MIT"
+source = "https://github.com/BGriffin63/ReelPing"
+docs = "https://github.com/BGriffin63/ReelPing#readme"
+
+[app]
+image = "ghcr.io/bgriffin63/reelping:latest"
+web = "http://[IP]:[PORT:8787]/"
+options = "--security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/BGriffin63/ReelPing"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

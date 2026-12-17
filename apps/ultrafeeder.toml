@@ -1,0 +1,106 @@
+title = "ADS-B Ultrafeeder"
+kind = "Home"
+about = "Receives aircraft positions with an RTL-SDR USB stick, shows them on a tar1090 map with graphs, and can feed many tracking sites at once."
+note = "It needs an RTL-SDR USB stick. Other feeders here, such as Flightradar24 and AirNav Radar, read from it at port 30005. The sites to feed are listed in the feeds variable, as in its docs."
+maker = "SDR Enthusiasts"
+licence = "GPL-3.0"
+source = "https://github.com/sdr-enthusiasts/docker-adsb-ultrafeeder"
+docs = "https://github.com/sdr-enthusiasts/docker-adsb-ultrafeeder#readme"
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-adsb-ultrafeeder:latest"
+web = "http://[IP]:[PORT:80]/"
+options = "--device-cgroup-rule 'c 189:* rwm' --tmpfs /run:exec,size=256M"
+[app.pages]
+project = "https://sdr-e.com"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Map, instead of 80"
+[[app.ports]]
+outside = 30005
+inside = 30005
+protocol = "tcp"
+title = "Beast output for feeders"
+[[app.ports]]
+outside = 30003
+inside = 30003
+protocol = "tcp"
+title = "SBS output"
+advanced = true
+[[app.ports]]
+outside = 9273
+inside = 9273
+protocol = "tcp"
+title = "Prometheus (telegraf)"
+advanced = true
+[[app.ports]]
+outside = 9274
+inside = 9274
+protocol = "tcp"
+title = "Prometheus (readsb)"
+advanced = true
+[[app.folders]]
+outside = "{data}/globe_history"
+inside = "/var/globe_history"
+title = "Flight history"
+advanced = true
+[[app.folders]]
+outside = "{data}/graphs1090"
+inside = "/var/lib/collectd"
+title = "Graphs"
+advanced = true
+[[app.variables]]
+name = "READSB_LAT"
+value = ""
+title = "Antenna latitude"
+required = true
+[[app.variables]]
+name = "READSB_LON"
+value = ""
+title = "Antenna longitude"
+required = true
+[[app.variables]]
+name = "READSB_ALT"
+value = ""
+title = "Antenna altitude"
+help = "Such as 15m or 45ft."
+required = true
+[[app.variables]]
+name = "READSB_DEVICE_TYPE"
+value = "rtlsdr"
+title = "Receiver kind"
+choices = ["rtlsdr", "modesbeast", "gnshulc"]
+[[app.variables]]
+name = "READSB_RTLSDR_DEVICE"
+value = ""
+title = "Stick serial number"
+advanced = true
+[[app.variables]]
+name = "READSB_GAIN"
+value = "auto"
+title = "Gain"
+advanced = true
+[[app.variables]]
+name = "ULTRAFEEDER_CONFIG"
+value = ""
+title = "Feeds"
+help = "adsb and mlat entries separated by ; as in its docs."
+[[app.variables]]
+name = "MLAT_USER"
+value = ""
+title = "Name shown at MLAT servers"
+[[app.variables]]
+name = "UUID"
+value = ""
+title = "Feeder UUID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/bus/usb"
+title = "USB, for the radio stick"

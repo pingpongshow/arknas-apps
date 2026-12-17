@@ -1,0 +1,28 @@
+title = "PiSyncHub"
+kind = "Server"
+about = "Keeps a cluster of Pi-hole v6 servers in sync, with backups and a combined statistics dashboard."
+maker = "meminiau"
+licence = "MIT"
+source = "https://github.com/meminiau/pisynchub-dev"
+docs = "https://github.com/meminiau/pisynchub-dev#readme"
+
+[app]
+image = "ghcr.io/meminiau/pisynchub-dev:latest"
+web = "http://[IP]:[PORT:8085]/"
+[app.pages]
+project = "https://github.com/meminiau/pisynchub-dev"
+[[app.ports]]
+outside = 8085
+inside = 8085
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config and backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

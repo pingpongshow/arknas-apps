@@ -1,0 +1,57 @@
+title = "Doorbell Map"
+kind = "Home"
+about = "An interactive map of your neighbourhood where each house is green, red or unmarked: who wants a visit at the door on St. Martin's Day, Halloween or another door-to-door event."
+note = "Make the first account at /beheer with the setup code in its settings. Sign in with a name and password on your own network; passkeys need HTTPS. The interface is in Dutch. The project states no licence."
+show = ["SETUP_TOKEN"]
+maker = "helmerzNL"
+licence = "No licence given"
+source = "https://github.com/helmerzNL/Doorbell-Map"
+docs = "https://github.com/helmerzNL/Doorbell-Map#readme"
+
+[app]
+image = "ghcr.io/helmerznl/doorbell-map:latest"
+web = "http://[IP]:[PORT:9888]/"
+[app.pages]
+project = "https://github.com/helmerzNL/Doorbell-Map"
+[[app.ports]]
+outside = 9888
+inside = 9888
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "App data"
+advanced = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "9888"
+title = "Inside port"
+advanced = true
+[[app.variables]]
+name = "SETUP_TOKEN"
+value = "{secret}"
+title = "Setup code"
+help = "Typed in when you make the first account. It was made up for you."
+secret = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret:hex64}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "SITE_TITLE"
+value = "Onze wijk"
+title = "Site title"
+[[app.variables]]
+name = "ORIGIN"
+value = ""
+title = "Public address"
+help = "Optional: the full address it is opened on, for example https://map.example.com"
+advanced = true

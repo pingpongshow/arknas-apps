@@ -1,0 +1,25 @@
+title = "Homebridge"
+kind = "Home"
+about = "Brings devices that Apple Home doesn't know into the Home app, through thousands of plugins."
+note = "It uses the server's own network, so that iPhones find it. Sign in to its page as admin with the password admin, then change it."
+maker = "Homebridge"
+licence = "Apache-2.0"
+source = "https://github.com/homebridge/docker-homebridge"
+docs = "https://github.com/homebridge/docker-homebridge/wiki"
+
+[app]
+image = "homebridge/homebridge:latest"
+web = "http://[IP]:8581/"
+network = "host"
+[app.pages]
+project = "https://homebridge.io"
+[[app.folders]]
+outside = "{data}"
+inside = "/homebridge"
+title = "Its settings and plugins"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

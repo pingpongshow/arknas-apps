@@ -1,0 +1,29 @@
+title = "Reaction Light"
+kind = "Home"
+about = "A reaction-role Discord bot: members get roles by reacting to a message, set up with slash commands."
+note = "Needs your own Discord bot token; see its docs for the bot's permissions."
+maker = "eibex"
+licence = "MIT"
+source = "https://github.com/eibex/reaction-light"
+docs = "https://github.com/eibex/reaction-light#readme"
+
+[app]
+image = "ghcr.io/eibex/reaction-light:latest"
+[app.pages]
+project = "https://github.com/eibex/reaction-light"
+[[app.folders]]
+outside = "{data}/files"
+inside = "/bot/files"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/bot/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "TOKEN"
+value = ""
+title = "Discord bot token"
+secret = true
+required = true

@@ -10,8 +10,8 @@ help = "https://github.com/navidrome/navidrome/discussions"
 
 [app]
 image = "deluan/navidrome:latest"
+user = "99:100"
 web = "http://[IP]:[PORT:4533]/"
-options = "--user 99:100"
 [app.pages]
 project = "https://www.navidrome.org"
 [[app.ports]]

@@ -1,0 +1,50 @@
+title = "IPFS Kubo"
+kind = "Files"
+about = "A node of IPFS, the network that shares files by their content, between many computers."
+note = "Its web page and interface on port 5001 control the node; only use them at home. Others reach the files through the gateway."
+maker = "IPFS"
+licence = "MIT and Apache-2.0"
+source = "https://github.com/ipfs/kubo"
+docs = "https://docs.ipfs.tech/install/run-ipfs-inside-docker/"
+
+[app]
+image = "ipfs/kubo:latest"
+web = "http://[IP]:[PORT:5001]/webui"
+[app.pages]
+project = "https://ipfs.tech"
+[[app.ports]]
+outside = 5001
+inside = 5001
+protocol = "tcp"
+title = "Web page and interface"
+[[app.ports]]
+outside = 4001
+inside = 4001
+protocol = "tcp"
+title = "Network"
+[[app.ports]]
+outside = 4001
+inside = 4001
+protocol = "udp"
+title = "Network"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Gateway"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data/ipfs"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/export"
+title = "Files to add"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,40 @@
+title = "FireSight"
+kind = "Server"
+about = "A firewall log analyser and syslog server for UniFi routers: receives their logs over syslog, adds country and threat data, and shows them in a searchable dashboard."
+note = "Uses host networking so log sources keep their real address; its page is on port 8095. Send the router's logs to UDP port 1514, since 514 is ArkNAS's own. First sign-in is admin / admin, and a new password is asked at once. Set the time zone to your router's."
+maker = "Tjindarr"
+licence = "MIT"
+source = "https://github.com/Tjindarr/unifi-insights-hub"
+docs = "https://github.com/Tjindarr/unifi-insights-hub#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/tjindarr/unifi-insights-hub:latest"
+web = "http://[IP]:[PORT:8095]/"
+[app.pages]
+project = "https://github.com/Tjindarr/unifi-insights-hub"
+[[app.ports]]
+outside = 8095
+inside = 8095
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 1514
+inside = 1514
+protocol = "udp"
+title = "Syslog"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "SYSLOG_UDP_PORT"
+value = "1514"
+title = "Syslog port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

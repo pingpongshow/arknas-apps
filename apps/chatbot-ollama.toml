@@ -1,0 +1,30 @@
+title = "Chatbot Ollama"
+kind = "Server"
+about = "An open-source chat page for Ollama, based on Chatbot UI."
+note = "Needs an Ollama server; set its address below."
+maker = "ivanfioravanti"
+licence = "MIT"
+source = "https://github.com/ivanfioravanti/chatbot-ollama"
+docs = "https://github.com/ivanfioravanti/chatbot-ollama#readme"
+
+[app]
+image = "ghcr.io/ivanfioravanti/chatbot-ollama:main"
+web = "http://[IP]:[PORT:3105]/"
+[app.pages]
+project = "https://github.com/ivanfioravanti/chatbot-ollama"
+[[app.ports]]
+outside = 3105
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "OLLAMA_HOST"
+value = ""
+title = "Ollama address"
+help = "Such as http://192.168.1.10:11434."
+required = true
+[[app.variables]]
+name = "DEFAULT_MODEL"
+value = ""
+title = "Default model"
+advanced = true

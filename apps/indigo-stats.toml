@@ -1,0 +1,46 @@
+title = "Indigo Stats"
+kind = "Home"
+about = "A private air-quality and weather dashboard for a PurpleAir sensor on your network: reads it every minute and keeps long-term history and snapshots."
+note = "Give the sensor a fixed address on your network."
+maker = "dbulnes"
+licence = "Unlicense"
+source = "https://github.com/dbulnes/indigo-stats"
+docs = "https://github.com/dbulnes/indigo-stats#readme"
+
+[app]
+image = "ghcr.io/dbulnes/indigo-stats:latest"
+web = "http://[IP]:[PORT:8000]/"
+options = "--init --read-only --tmpfs /tmp --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add SETUID --cap-add SETGID --security-opt no-new-privileges --stop-timeout 35"
+[app.pages]
+project = "https://github.com/dbulnes/indigo-stats"
+[[app.ports]]
+outside = 8765
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and snapshots"
+advanced = true
+[[app.variables]]
+name = "SENSOR_HOST"
+value = ""
+title = "PurpleAir sensor address"
+[[app.variables]]
+name = "PM_METHOD"
+value = "cf1"
+title = "PM2.5 method"
+advanced = true
+choices = ["cf1", "epa2021"]
+[[app.variables]]
+name = "ENVIRONMENT_MODE"
+value = "purpleair"
+title = "Temperature and humidity"
+advanced = true
+choices = ["purpleair", "raw"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

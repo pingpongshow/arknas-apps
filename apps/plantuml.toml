@@ -1,0 +1,23 @@
+title = "PlantUML"
+kind = "Server"
+about = "Draws diagrams from short text, for wikis and other programs, or on its own page."
+maker = "PlantUML"
+licence = "GPL-3.0"
+source = "https://github.com/plantuml/plantuml-server"
+docs = "https://plantuml.com"
+
+[app]
+image = "plantuml/plantuml-server:jetty"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://plantuml.com"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

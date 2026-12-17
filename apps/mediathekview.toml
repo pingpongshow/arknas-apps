@@ -1,0 +1,50 @@
+title = "MediathekView"
+kind = "Media"
+about = "Searches and downloads programmes from the media libraries of German, Austrian and Swiss public broadcasters, in a desktop shown in the browser."
+note = "Set the download folder in its settings to /output."
+maker = "MediathekView"
+packer = "michuelnik"
+licence = "GPL-3.0"
+source = "https://github.com/michuelnik/docker-mediathekview-web"
+docs = "https://github.com/michuelnik/docker-mediathekview-web#readme"
+
+[app]
+image = "michuelnik/mediathekview-web:latest"
+web = "http://[IP]:[PORT:5800]/"
+[app.pages]
+project = "https://mediathekview.de"
+[[app.ports]]
+outside = 5800
+inside = 5800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/output"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "KEEP_APP_RUNNING"
+value = "1"
+title = "Restart the app if closed"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

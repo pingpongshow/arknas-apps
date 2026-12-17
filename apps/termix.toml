@@ -1,0 +1,29 @@
+title = "Termix"
+kind = "Server"
+about = "SSH terminals, file transfers, tunnels and server stats for all your servers, in the browser."
+note = "The first account made on its page is the administrator."
+maker = "Termix"
+licence = "Apache-2.0"
+source = "https://github.com/Termix-SSH/Termix"
+docs = "https://docs.termix.site"
+
+[app]
+image = "ghcr.io/termix-ssh/termix:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Termix-SSH/Termix"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its hosts and keys"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,42 @@
+title = "Meilisearch"
+kind = "Server"
+about = "A fast search engine for other programs, which finds results while you type, also with typing errors."
+note = "Programs sign in with the master key below."
+maker = "Meili"
+licence = "MIT, some parts BUSL-1.1"
+source = "https://github.com/meilisearch/meilisearch"
+docs = "https://www.meilisearch.com/docs"
+
+[app]
+image = "getmeili/meilisearch:latest"
+web = "http://[IP]:[PORT:7700]/"
+[app.pages]
+project = "https://www.meilisearch.com"
+[[app.ports]]
+outside = 7700
+inside = 7700
+protocol = "tcp"
+title = "For other programs"
+[[app.folders]]
+outside = "{data}"
+inside = "/meili_data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "MEILI_MASTER_KEY"
+value = "{secret}"
+title = "Master key"
+help = "It was made up for you."
+secret = true
+required = true
+[[app.variables]]
+name = "MEILI_ENV"
+value = "production"
+title = "Mode"
+choices = ["production", "development"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

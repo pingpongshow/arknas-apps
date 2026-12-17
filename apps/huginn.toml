@@ -1,0 +1,29 @@
+title = "Huginn"
+kind = "Server"
+about = "Agents that watch the web, read feeds and mails, and act for you, like a self-hosted IFTTT."
+note = "Sign in as admin with the password password, then change it. This image keeps its own MySQL inside."
+maker = "Huginn"
+licence = "MIT"
+source = "https://github.com/huginn/huginn"
+docs = "https://github.com/huginn/huginn/wiki"
+
+[app]
+image = "huginn/huginn:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/huginn/huginn"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/mysql"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

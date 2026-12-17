@@ -1,0 +1,103 @@
+title = "ROMarr"
+kind = "Games"
+about = "A Sonarr-style manager for game ROMs: searches your indexers through Prowlarr, sends releases to qBittorrent or a Usenet client, verifies them against No-Intro and Redump DATs and files them into RomM, Gaseous, Retrom or a folder."
+note = "Give it Prowlarr and a download client. Mount the download client's finished folder at the same path it uses. Library kind folder needs no library server."
+maker = "BlizzHacker"
+licence = "MIT"
+source = "https://github.com/BlizzHacker/romarr"
+docs = "https://github.com/BlizzHacker/romarr#readme"
+
+[app]
+image = "ghcr.io/blizzhacker/romarr:latest"
+web = "http://[IP]:[PORT:6868]/"
+[app.pages]
+project = "https://github.com/BlizzHacker/romarr"
+[[app.ports]]
+outside = 6868
+inside = 6868
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/roms"
+title = "ROM library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Finished downloads"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and history"
+advanced = true
+[[app.variables]]
+name = "PROWLARR_URL"
+value = "http://{host}:9696"
+title = "Prowlarr address"
+[[app.variables]]
+name = "PROWLARR_API_KEY"
+value = ""
+title = "Prowlarr API key"
+secret = true
+[[app.variables]]
+name = "QBITTORRENT_URL"
+value = ""
+title = "qBittorrent address"
+[[app.variables]]
+name = "QBITTORRENT_USER"
+value = ""
+title = "qBittorrent user"
+[[app.variables]]
+name = "QBITTORRENT_PASS"
+value = ""
+title = "qBittorrent password"
+secret = true
+[[app.variables]]
+name = "LIBRARY_KIND"
+value = "folder"
+title = "Library kind"
+choices = ["folder", "romm", "jellyemu", "gaseous", "retrom"]
+[[app.variables]]
+name = "LIBRARY_URL"
+value = ""
+title = "Library address"
+advanced = true
+[[app.variables]]
+name = "LIBRARY_PATH"
+value = "/roms"
+title = "Library inside"
+advanced = true
+[[app.variables]]
+name = "LIBRARY_USERNAME"
+value = ""
+title = "Library user"
+advanced = true
+[[app.variables]]
+name = "LIBRARY_PASSWORD"
+value = ""
+title = "Library password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

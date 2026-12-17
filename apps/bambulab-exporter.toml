@@ -1,0 +1,35 @@
+title = "Bambu Lab Metrics Exporter"
+kind = "Home"
+about = "A Prometheus exporter for Bambu Lab 3D printers over the local network or Bambu Cloud: temperatures, progress, fans and errors on /metrics, plus a status page."
+note = "Connect the printer on its /auth page."
+maker = "TheBlackBush"
+licence = "GPL-3.0"
+source = "https://github.com/TheBlackBush/bambulab_metrics_exporter"
+docs = "https://github.com/TheBlackBush/bambulab_metrics_exporter/wiki"
+
+[app]
+image = "ghcr.io/theblackbush/bambulab_metrics_exporter:latest"
+web = "http://[IP]:[PORT:9109]/"
+[app.pages]
+project = "https://github.com/TheBlackBush/bambulab_metrics_exporter"
+[[app.ports]]
+outside = 9109
+inside = 9109
+protocol = "tcp"
+title = "Web page and metrics"
+[[app.folders]]
+outside = "{data}"
+inside = "/config/bambulab-metrics-exporter"
+title = "Saved settings"
+advanced = true
+[[app.variables]]
+name = "BAMBULAB_SECRET_KEY"
+value = "{secret}{secret}"
+title = "Encryption key for saved settings"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

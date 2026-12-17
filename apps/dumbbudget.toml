@@ -1,0 +1,50 @@
+title = "DumbBudget"
+kind = "Home"
+about = "A very simple budget: income and expenses by category and month, with totals, behind a PIN."
+note = "Set a PIN below unless only people at home can reach it."
+maker = "DumbWare"
+licence = "GPL-3.0"
+source = "https://github.com/DumbWareio/DumbBudget"
+docs = "https://github.com/DumbWareio/DumbBudget#readme"
+
+[app]
+image = "dumbwareio/dumbbudget:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/DumbWareio/DumbBudget"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "DUMBBUDGET_PIN"
+value = ""
+title = "PIN"
+help = "4 to 10 digits; empty needs none."
+secret = true
+[[app.variables]]
+name = "CURRENCY"
+value = "USD"
+title = "Currency"
+help = "A code such as EUR or GBP."
+[[app.variables]]
+name = "BASE_URL"
+value = "http://{host}:3000"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "SITE_TITLE"
+value = "DumbBudget"
+title = "Title"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

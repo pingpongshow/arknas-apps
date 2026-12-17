@@ -1,0 +1,35 @@
+title = "Baikal"
+kind = "Home"
+about = "A light CalDAV and CardDAV server for your calendars and contacts, for phones, Thunderbird and other programs."
+note = "The first visit to its page runs the setup; choose SQLite."
+maker = "Baikal"
+packer = "baikal-docker"
+licence = "GPL-3.0"
+source = "https://github.com/sabre-io/Baikal"
+docs = "https://sabre.io/baikal/"
+
+[app]
+image = "ckulka/baikal:nginx"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://sabre.io/baikal/"
+[[app.ports]]
+outside = 8226
+inside = 80
+protocol = "tcp"
+title = "Web page and DAV, instead of 80"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/var/www/baikal/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/specific"
+inside = "/var/www/baikal/Specific"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

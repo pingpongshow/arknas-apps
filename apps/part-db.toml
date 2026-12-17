@@ -1,0 +1,79 @@
+title = "Part-DB"
+kind = "Home"
+about = "Keeps track of electronic parts: where they are, how many, datasheets, suppliers and prices, with barcode labels."
+note = "Sign in as admin with the password shown once in its log at Docker after the first start."
+maker = "Part-DB"
+licence = "AGPL-3.0"
+source = "https://github.com/Part-DB/Part-DB-server"
+docs = "https://docs.part-db.de"
+
+[app]
+image = "jbtronics/part-db1:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/Part-DB/Part-DB-server"
+[[app.ports]]
+outside = 8198
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/var/www/html/uploads"
+title = "Attachments"
+advanced = true
+[[app.folders]]
+outside = "{data}/media"
+inside = "/var/www/html/public/media"
+title = "Pictures"
+advanced = true
+[[app.folders]]
+outside = "{data}/db"
+inside = "/var/www/html/var/db"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = "sqlite:///%kernel.project_dir%/var/db/app.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "DATABASE_SQLITE_ENFORCE_FOREIGN_KEYS"
+value = "1"
+title = "Check links in the database"
+advanced = true
+[[app.variables]]
+name = "APP_ENV"
+value = "docker"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "APP_SECRET"
+value = "{secret}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DB_AUTOMIGRATE"
+value = "true"
+title = "Update the database by itself"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "DEFAULT_LANG"
+value = "en"
+title = "Language"
+[[app.variables]]
+name = "DEFAULT_TIMEZONE"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "BASE_CURRENCY"
+value = "EUR"
+title = "Currency"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

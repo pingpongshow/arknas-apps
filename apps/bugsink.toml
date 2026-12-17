@@ -1,0 +1,64 @@
+title = "Bugsink"
+kind = "Server"
+about = "Collects the errors of your programs through Sentry's client libraries, groups them into issues, and shows stack traces and alerts, on your own server."
+note = "It is two containers that belong together: Bugsink and its database. Sign in with the email address and password given here. Point the Sentry SDK of your programs at the address of a project."
+show = ["ADMIN_PASSWORD"]
+maker = "Bugsink"
+licence = "PolyForm Shield 1.0.0"
+source = "https://github.com/bugsink/bugsink"
+docs = "https://www.bugsink.com/docs/docker-install/"
+
+[group]
+icons = { bugsink-db = "postgres" }
+project = "https://www.bugsink.com"
+env = '''
+PORT=8012
+DATA={data}
+DB_PASSWORD={secret}
+SECRET_KEY={secret}{secret}
+ADMIN_PASSWORD={secret}
+HOST={host}
+ADMIN_EMAIL=
+TZ={zone}
+'''
+compose = '''
+services:
+  bugsink:
+    image: bugsink/bugsink:2
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      TZ: ${TZ}
+      SECRET_KEY: ${SECRET_KEY}
+      PORT: "8000"
+      BASE_URL: http://${HOST}:${PORT}
+      DATABASE_URL: postgresql://bugsink:${DB_PASSWORD}@bugsink-db:5432/bugsink
+      CREATE_SUPERUSER: ${ADMIN_EMAIL}:${ADMIN_PASSWORD}
+    depends_on:
+      bugsink-db:
+        condition: service_healthy
+    restart: unless-stopped
+  bugsink-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: bugsink
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: bugsink
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bugsink -d bugsink"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "Administrator's email address"
+kind = "text"
+[[group.asks]]
+name = "ADMIN_PASSWORD"
+title = "Administrator's password"
+kind = "secret"

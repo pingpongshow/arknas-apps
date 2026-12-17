@@ -1,0 +1,55 @@
+title = "SerpBear"
+kind = "Server"
+about = "Tracks where your websites rank in Google for the keywords you choose, with daily checks, history graphs, email reports and Search Console data."
+note = "Sign in as admin with the password from the settings. Ranking checks go through a scraping service of your choice (some have free plans), set on its settings page."
+show = ["PASSWORD", "APIKEY"]
+maker = "Towfiq I."
+licence = "MIT"
+source = "https://github.com/towfiqi/serpbear"
+docs = "https://docs.serpbear.com"
+
+[app]
+image = "towfiqi/serpbear:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/towfiqi/serpbear"
+[[app.ports]]
+outside = 3029
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database"
+[[app.variables]]
+name = "USER_NAME"
+value = "admin"
+title = "User name"
+[[app.variables]]
+name = "PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "SECRET"
+value = "{secret}{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "APIKEY"
+value = "{secret}"
+title = "API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "NEXT_PUBLIC_APP_URL"
+value = "http://{host}:3029"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

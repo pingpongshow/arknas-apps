@@ -1,0 +1,49 @@
+title = "Moonshine STT (Wyoming)"
+kind = "Home"
+about = "Local speech-to-text for Home Assistant with Moonshine models, through the Wyoming protocol; runs on the processor, German by default and other languages too."
+note = "Add it in Home Assistant's Wyoming integration with this server's address and port 10302. The model downloads at first start."
+maker = "marco-taylor"
+licence = "Apache-2.0"
+source = "https://github.com/marco-taylor/moonshine-stt-wyoming"
+docs = "https://github.com/marco-taylor/moonshine-stt-wyoming#readme"
+
+[app]
+image = "ghcr.io/marco-taylor/moonshine-stt-wyoming:latest"
+user = "99:100"
+options = "--read-only --cap-drop=ALL --security-opt=no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,size=16m"
+[app.pages]
+project = "https://github.com/marco-taylor/moonshine-stt-wyoming"
+[[app.ports]]
+outside = 10302
+inside = 10300
+protocol = "tcp"
+title = "Wyoming"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/models"
+title = "Models"
+advanced = true
+[[app.variables]]
+name = "MOONSHINE_MODEL"
+value = "small-streaming-de"
+title = "Model"
+[[app.variables]]
+name = "MOONSHINE_LANGUAGE"
+value = "de"
+title = "Language"
+[[app.variables]]
+name = "MOONSHINE_AUTO_DOWNLOAD"
+value = "1"
+title = "Download a missing model"
+choices = ["1", "0"]
+advanced = true
+[[app.variables]]
+name = "MOONSHINE_THREADS"
+value = "1"
+title = "Threads"
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "INFO"
+title = "Log level"
+advanced = true

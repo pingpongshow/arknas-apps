@@ -1,0 +1,34 @@
+title = "Linktrace"
+kind = "Server"
+about = "Cable tracing for network admins: record sites, rooms and racks, the devices in them and every port-to-port cable, and trace a link end to end."
+note = "Open its page to make the first account."
+maker = "007darkmatter5"
+licence = "MIT"
+source = "https://github.com/007darkmatter5/linktrace"
+docs = "https://github.com/007darkmatter5/linktrace#readme"
+
+[app]
+image = "ghcr.io/007darkmatter5/linktrace:production"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/007darkmatter5/linktrace"
+[[app.ports]]
+outside = 5010
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/keys"
+inside = "/keys"
+title = "Sign-in keys"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,152 @@
+title = "Sim"
+kind = "Server"
+about = "Builds and runs AI agent workflows on a visual canvas: connects language models, tools, knowledge bases and many services, with chat, API and schedule triggers."
+note = "It is seven containers that belong together: Sim, its live-editing server, a scheduler, the database with pgvector, a cache and two one-time setup steps. Make your account at the first visit. AI models need keys of their own (OpenAI, Anthropic and others) or a local Ollama, entered in Sim. It needs a lot of memory."
+maker = "Sim Studio"
+licence = "Apache-2.0"
+source = "https://github.com/simstudioai/sim"
+docs = "https://docs.sim.ai/self-hosting/docker"
+
+[group]
+icons = { sim_db = "postgres", sim_redis = "redis" }
+project = "https://www.sim.ai"
+env = '''
+PORT=3056
+REALTIME_PORT=3057
+HOST={host}
+DATA={data}
+DB_PASSWORD={secret:hex24}
+BETTER_AUTH_SECRET={secret:hex32}
+ENCRYPTION_KEY={secret:hex32}
+INTERNAL_API_SECRET={secret:hex32}
+API_ENCRYPTION_KEY={secret:hex32}
+CRON_SECRET={secret:hex32}
+TZ={zone}
+'''
+compose = '''
+services:
+  sim:
+    image: ghcr.io/simstudioai/simstudio:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    mem_limit: 8g
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@sim_db:5432/simstudio
+      NEXT_PUBLIC_APP_URL: http://${HOST}:${PORT}
+      BETTER_AUTH_URL: http://${HOST}:${PORT}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET}
+      API_ENCRYPTION_KEY: ${API_ENCRYPTION_KEY}
+      CRON_SECRET: ${CRON_SECRET}
+      REDIS_URL: redis://sim_redis:6379
+      SOCKET_SERVER_URL: http://sim_realtime:3002
+      NEXT_PUBLIC_SOCKET_URL: http://${HOST}:${REALTIME_PORT}
+      TZ: ${TZ}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ${DATA}/uploads:/app/apps/sim/uploads
+    depends_on:
+      sim_uploads_init:
+        condition: service_completed_successfully
+      sim_db:
+        condition: service_healthy
+      sim_redis:
+        condition: service_healthy
+      sim_migrations:
+        condition: service_completed_successfully
+      sim_realtime:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+  sim_realtime:
+    image: ghcr.io/simstudioai/realtime:latest
+    ports: ["${REALTIME_PORT}:3002"]
+    mem_limit: 1g
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@sim_db:5432/simstudio
+      NEXT_PUBLIC_APP_URL: http://${HOST}:${PORT}
+      BETTER_AUTH_URL: http://${HOST}:${PORT}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET}
+      REDIS_URL: redis://sim_redis:6379
+      TZ: ${TZ}
+    depends_on:
+      sim_db:
+        condition: service_healthy
+      sim_redis:
+        condition: service_healthy
+      sim_migrations:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3002/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+  sim_uploads_init:
+    image: ghcr.io/simstudioai/simstudio:latest
+    user: "0:0"
+    entrypoint: ["chown", "nextjs:nodejs", "/app/apps/sim/uploads"]
+    volumes:
+      - ${DATA}/uploads:/app/apps/sim/uploads
+    restart: "no"
+  sim_migrations:
+    image: ghcr.io/simstudioai/migrations:latest
+    working_dir: /app/packages/db
+    environment:
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@sim_db:5432/simstudio
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      TZ: ${TZ}
+    depends_on:
+      sim_db:
+        condition: service_healthy
+    command: ["bun", "run", "db:migrate"]
+    restart: "no"
+  sim_cron:
+    image: ghcr.io/simstudioai/cron:latest
+    environment:
+      SIM_URL: http://sim:3000
+      CRON_SECRET: ${CRON_SECRET}
+      TZ: ${TZ}
+    depends_on:
+      sim:
+        condition: service_healthy
+    restart: on-failure
+  sim_redis:
+    image: redis:7-alpine
+    volumes:
+      - ${DATA}/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  sim_db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: simstudio
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d simstudio"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''

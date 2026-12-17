@@ -1,0 +1,30 @@
+title = "Seawise Agent"
+kind = "Server"
+about = "Shares your apps, such as Jellyfin, Immich or Home Assistant, with family and friends through the Seawise service, without port forwarding."
+note = "Needs a Seawise account. Pair it on its page."
+maker = "Seawise"
+licence = "MIT"
+source = "https://github.com/seawise-io/seawise-client"
+docs = "https://seawise.io"
+
+[app]
+image = "ghcr.io/seawise-io/seawise-client:latest"
+web = "http://[IP]:[PORT:8082]/"
+options = "--read-only --cap-drop ALL --cap-add CHOWN --cap-add SETUID --cap-add SETGID --security-opt no-new-privileges"
+[app.pages]
+project = "https://seawise.io"
+[[app.ports]]
+outside = 8082
+inside = 8082
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and pairing"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

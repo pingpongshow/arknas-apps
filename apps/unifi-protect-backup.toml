@@ -1,0 +1,74 @@
+title = "UniFi Protect Backup"
+kind = "Files"
+about = "Backs up UniFi Protect event clips as they happen, to a local folder or any cloud storage rclone supports, and prunes old ones."
+note = "Needs a local UniFi Protect user. For cloud storage, put an rclone.conf in its rclone folder and set the destination."
+maker = "ep1cman"
+licence = "MIT"
+source = "https://github.com/ep1cman/unifi-protect-backup"
+docs = "https://github.com/ep1cman/unifi-protect-backup#readme"
+
+[app]
+image = "ghcr.io/ep1cman/unifi-protect-backup:latest"
+[app.pages]
+project = "https://github.com/ep1cman/unifi-protect-backup"
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Clips"
+required = true
+[[app.folders]]
+outside = "{data}/rclone"
+inside = "/config/rclone"
+title = "rclone settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/database"
+inside = "/config/database"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "UFP_ADDRESS"
+value = ""
+title = "UniFi Protect address"
+required = true
+[[app.variables]]
+name = "UFP_USERNAME"
+value = ""
+title = "UniFi Protect username"
+required = true
+[[app.variables]]
+name = "UFP_PASSWORD"
+value = ""
+title = "UniFi Protect password"
+secret = true
+required = true
+[[app.variables]]
+name = "UFP_PORT"
+value = "443"
+title = "UniFi Protect port"
+advanced = true
+[[app.variables]]
+name = "UFP_SSL_VERIFY"
+value = "false"
+title = "Check its certificate"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "RCLONE_DESTINATION"
+value = "local:/data"
+title = "rclone destination"
+advanced = true
+[[app.variables]]
+name = "RCLONE_RETENTION"
+value = "7d"
+title = "Keep clips for"
+[[app.variables]]
+name = "IGNORE_CAMERAS"
+value = ""
+title = "Cameras to skip (IDs)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

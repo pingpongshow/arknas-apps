@@ -1,0 +1,46 @@
+title = "QuakeJS"
+kind = "Games"
+about = "A Quake III Arena server that people play in the browser, with a lobby page and a console for maps, bots, kicks and bans."
+note = "The console is at /admin/, with the password below. Upload your own pak0.pk3 in the console for the full game."
+show = ["ADMIN_PASSWORD"]
+maker = "treyyoder"
+licence = "The game's own licence"
+source = "https://github.com/treyyoder/quakejs-docker"
+docs = "https://github.com/treyyoder/quakejs-docker#readme"
+
+[app]
+image = "treyyoder/quakejs:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/treyyoder/quakejs-docker"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page and game"
+[[app.folders]]
+outside = "{data}/assets"
+inside = "/var/www/html/assets"
+title = "Maps and paks"
+advanced = true
+[[app.folders]]
+outside = "{data}/state"
+inside = "/var/lib/quakejs"
+title = "Settings, bans and backups"
+advanced = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Console password"
+secret = true
+[[app.variables]]
+name = "TRUSTED_PROXIES"
+value = ""
+title = "Reverse proxies in front"
+help = "So that bans hit the player's own address."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

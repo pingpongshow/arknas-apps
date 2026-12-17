@@ -1,0 +1,40 @@
+title = "EPlusTV"
+kind = "Media"
+about = "Turns sports streaming services you subscribe to into live TV channels, with an M3U channel list and an XMLTV guide for Plex, Jellyfin, Channels DVR and other TV apps."
+note = "Sign in to your providers on its page, then add /channels.m3u and /xmltv.xml to your TV app. Uses your own accounts."
+maker = "m0ngr31"
+licence = "MIT"
+source = "https://github.com/m0ngr31/EPlusTV"
+docs = "https://github.com/m0ngr31/EPlusTV#readme"
+
+[app]
+image = "tonywagner/eplustv:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/m0ngr31/EPlusTV"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page and channel lists"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Database and sign-ins"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

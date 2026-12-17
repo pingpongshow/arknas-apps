@@ -1,0 +1,47 @@
+title = "Microsoft SQL Server"
+kind = "Server"
+about = "Microsoft's SQL Server database engine on Linux, from Microsoft's official image."
+note = "Free Developer edition by default; other editions need a licence. Write Y to accept Microsoft's licence before it will start. Sign in as sa with the password set here."
+show = ["MSSQL_SA_PASSWORD"]
+maker = "Microsoft"
+licence = "Proprietary"
+source = "https://hub.docker.com/r/microsoft/mssql-server"
+docs = "https://learn.microsoft.com/sql/linux/quickstart-install-connect-docker"
+
+[app]
+image = "mcr.microsoft.com/mssql/server:2022-latest"
+[app.pages]
+project = "https://www.microsoft.com/sql-server"
+[[app.ports]]
+outside = 1433
+inside = 1433
+protocol = "tcp"
+title = "Database"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/opt/mssql"
+title = "Databases"
+advanced = true
+[[app.variables]]
+name = "ACCEPT_EULA"
+value = ""
+title = "Agree to Microsoft's licence"
+help = "Read it at go.microsoft.com/fwlink/?LinkId=746388, and write Y if you agree."
+required = true
+[[app.variables]]
+name = "MSSQL_SA_PASSWORD"
+value = "{secret}a!"
+title = "sa password"
+help = "At least 8 characters, with upper and lower case, digits and symbols."
+secret = true
+[[app.variables]]
+name = "MSSQL_PID"
+value = "Developer"
+title = "Edition"
+choices = ["Developer", "Express", "Standard", "Enterprise", "EnterpriseCore"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

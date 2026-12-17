@@ -1,0 +1,29 @@
+title = "Lademonitor"
+kind = "Home"
+about = "Tracks charging sessions of electric cars, for example through Home Assistant's MySkoda integration, in the spirit of Spritmonitor: costs, energy and statistics."
+note = "Its pages are in German. Postgres runs inside the container."
+maker = "iDomi94"
+licence = "AGPL-3.0"
+source = "https://github.com/iDomi94/Lademonitor-Server"
+docs = "https://github.com/iDomi94/Lademonitor-Server#readme"
+
+[app]
+image = "ghcr.io/idomi94/lademonitor-server:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/iDomi94/Lademonitor-Server"
+[[app.ports]]
+outside = 8111
+inside = 8000
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

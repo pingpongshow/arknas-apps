@@ -1,0 +1,88 @@
+title = "Obsidian Sync Station"
+kind = "Files"
+about = "Keeps an Obsidian vault synced on your server through Obsidian Sync, headless, with scheduled snapshots, an optional mirror and restic off-site backups."
+note = "Needs an Obsidian Sync subscription. Set a page password on first open, then sign in to Obsidian and pick your vault. Keep it on your home network."
+maker = "benjaminmue"
+licence = "MIT"
+source = "https://github.com/benjaminmue/obsidian-sync-station"
+docs = "https://github.com/benjaminmue/obsidian-sync-station#readme"
+
+[app]
+image = "ghcr.io/benjaminmue/obsidian-sync-station:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/benjaminmue/obsidian-sync-station"
+[[app.ports]]
+outside = 8494
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and login"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/vault"
+title = "Vault"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/backup"
+title = "Snapshots"
+required = true
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/mirror"
+title = "Second snapshot copy"
+required = true
+advanced = true
+[[app.variables]]
+name = "BACKUP"
+value = "false"
+title = "Backups"
+choices = ["false", "true"]
+[[app.variables]]
+name = "DEVICE_NAME"
+value = "arknas-sync-station"
+title = "Device name"
+[[app.variables]]
+name = "MIRROR"
+value = "false"
+title = "Mirror snapshots"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "RESTIC_REPOSITORY"
+value = ""
+title = "restic repository"
+advanced = true
+[[app.variables]]
+name = "RESTIC_PASSWORD"
+value = ""
+title = "restic password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "NTFY_URL"
+value = ""
+title = "ntfy URL"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

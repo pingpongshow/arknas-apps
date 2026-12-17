@@ -1,0 +1,61 @@
+title = "listmonk"
+kind = "Server"
+about = "Sends newsletters and mailings to large lists, with templates, campaigns and statistics."
+note = "It is two containers that belong together: listmonk and its database. Sign in as admin with the password from this group's settings (ADMIN_PASSWORD). Sending needs a mail server or provider, set at Settings, SMTP."
+show = ["ADMIN_PASSWORD"]
+maker = "listmonk"
+licence = "AGPL-3.0"
+source = "https://github.com/knadh/listmonk"
+docs = "https://listmonk.app/docs/"
+
+[group]
+icons = { database = "postgres" }
+project = "https://listmonk.app"
+env = '''
+PORT=9000
+DATA={data}
+PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: listmonk/listmonk:latest
+    command: [sh, -c, "./listmonk --install --idempotent --yes --config '' && ./listmonk --upgrade --yes --config '' && ./listmonk --config ''"]
+    ports: ["${PORT}:9000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:9000]/admin/"
+    volumes:
+      - ${DATA}/uploads:/listmonk/uploads
+    environment:
+      TZ: ${TZ}
+      LISTMONK_app__address: 0.0.0.0:9000
+      LISTMONK_db__host: database
+      LISTMONK_db__port: "5432"
+      LISTMONK_db__user: listmonk
+      LISTMONK_db__password: ${PASSWORD}
+      LISTMONK_db__database: listmonk
+      LISTMONK_db__ssl_mode: disable
+      LISTMONK_ADMIN_USER: admin
+      LISTMONK_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+  database:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: listmonk
+      POSTGRES_USER: listmonk
+      POSTGRES_PASSWORD: ${PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U listmonk"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+'''

@@ -1,0 +1,29 @@
+title = "HomeDash"
+kind = "Home"
+about = "A dense Home Assistant dashboard for wall-mounted screens: live entity states, a layout you arrange, chores, photos, and views for kids and phones."
+note = "Open its page, press the gear, and enter Home Assistant's address and a long-lived access token. Home Assistant must allow this page's address in cors_allowed_origins."
+maker = "tjindarr"
+licence = "MIT"
+source = "https://github.com/tjindarr/family-hub-display"
+docs = "https://github.com/tjindarr/family-hub-display#docker-recommended"
+
+[app]
+image = "ghcr.io/tjindarr/family-hub-display:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/tjindarr/family-hub-display"
+[[app.ports]]
+outside = 8087
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings, chores and photos"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

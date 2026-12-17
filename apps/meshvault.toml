@@ -1,0 +1,55 @@
+title = "MeshVault"
+kind = "Files"
+about = "A catalogue for a 3D printing model collection: indexes your model folders where they are, with search, tags, previews and print notes."
+note = "Files are never moved or renamed unless you allow it."
+maker = "007darkmatter5"
+licence = "MIT"
+source = "https://github.com/007darkmatter5/meshvault"
+docs = "https://github.com/007darkmatter5/meshvault#readme"
+
+[app]
+image = "ghcr.io/007darkmatter5/meshvault:latest"
+web = "http://[IP]:[PORT:8260]/"
+[app.pages]
+project = "https://github.com/007darkmatter5/meshvault"
+[[app.ports]]
+outside = 8260
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/models"
+title = "Model library"
+required = true
+read_only = true
+[[app.variables]]
+name = "MeshVault__Libraries__0__Name"
+value = "Models"
+title = "Library name"
+[[app.variables]]
+name = "MeshVault__Libraries__0__Path"
+value = "/models"
+title = "Library path"
+advanced = true
+[[app.variables]]
+name = "MeshVault__Libraries__0__AllowOrganize"
+value = "false"
+title = "Allow organising files"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "MeshVault__RescanIntervalHours"
+value = "12"
+title = "Rescan every (hours)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,40 @@
+title = "CouchElephant"
+kind = "Media"
+about = "A DVR server that doesn't need Plex: records live TV from an HDHomeRun, a tuner emulator such as Threadfin or Dispatcharr, or an M3U playlist, with series rules, a guide and apps."
+note = "Uses host networking, which its docs need so the apps and tuners find it; its page is on port 8710. The welcome page asks whether you use Plex."
+maker = "beamflash"
+licence = "MIT"
+source = "https://github.com/beamflash/couchelephant"
+docs = "https://github.com/beamflash/couchelephant#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/beamflash/couchelephant:latest"
+web = "http://[IP]:[PORT:8710]/"
+[app.pages]
+project = "https://github.com/beamflash/couchelephant"
+[[app.ports]]
+outside = 8710
+inside = 8710
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, artwork and snapshots"
+advanced = true
+[[app.folders]]
+outside = "{data}/recordings"
+inside = "/recordings"
+title = "Recordings"
+[[app.folders]]
+outside = ""
+inside = "/library"
+title = "Plex library (Plex houses only)"
+required = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

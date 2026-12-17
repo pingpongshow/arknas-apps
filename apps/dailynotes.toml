@@ -1,0 +1,45 @@
+title = "DailyNotes"
+kind = "Files"
+about = "A note and task page for each day, written in Markdown, with search, tags, a calendar and your calendar events shown beside them."
+note = "Sign up on its page; set the option below to stop further sign-ups afterwards. Its keys are made at the first start and kept in its folder."
+maker = "m0ngr31"
+licence = "MIT"
+source = "https://github.com/m0ngr31/DailyNotes"
+docs = "https://github.com/m0ngr31/DailyNotes#running"
+
+[app]
+image = "xhenxhe/dailynotes:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/m0ngr31/DailyNotes"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Its database and keys"
+advanced = true
+[[app.variables]]
+name = "PREVENT_SIGNUPS"
+value = ""
+title = "Stop sign-ups"
+help = "Any value stops them."
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

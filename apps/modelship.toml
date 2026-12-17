@@ -1,0 +1,46 @@
+title = "Modelship"
+kind = "Server"
+about = "OpenAI-compatible inference for your whole AI stack: language models with tool calling, embeddings, speech-to-text, text-to-speech and images, on CPU."
+note = "Put a models.yaml in its config folder to choose models."
+maker = "modelship-ai"
+licence = "Apache-2.0"
+source = "https://github.com/modelship-ai/modelship"
+docs = "https://github.com/modelship-ai/modelship#readme"
+
+[app]
+command = "start"
+image = "ghcr.io/modelship-ai/modelship:latest-cpu"
+options = "--shm-size 8g"
+[app.pages]
+project = "https://github.com/modelship-ai/modelship"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "API"
+[[app.ports]]
+outside = 8079
+inside = 8079
+protocol = "tcp"
+title = "Metrics"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/modelship/config"
+title = "Config"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/.cache"
+title = "Model cache"
+advanced = true
+[[app.variables]]
+name = "HF_TOKEN"
+value = ""
+title = "Hugging Face token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,52 @@
+title = "Mylar3"
+kind = "Downloads"
+about = "Follows your comic series and fetches new issues through Usenet or torrents, then sorts and names them."
+maker = "Mylar"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/mylar3/mylar3"
+docs = "https://mylarcomics.com/docs/"
+needs = ["A download program, such as SABnzbd or qBittorrent."]
+
+[app]
+image = "lscr.io/linuxserver/mylar3:latest"
+web = "http://[IP]:[PORT:8090]/"
+[app.pages]
+project = "https://mylarcomics.com"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/comics"
+title = "Comics"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+help = "Where the download program puts finished files."
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

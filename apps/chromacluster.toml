@@ -1,0 +1,45 @@
+title = "ChromaCluster"
+kind = "Media"
+about = "Suggests Immich albums by grouping photos into trips and events by place and time, then splitting them by colour tone; you review, rename, merge and split before syncing to Immich."
+note = "Needs Immich and an API key with asset and album rights."
+maker = "NishantJh"
+licence = "MIT"
+source = "https://github.com/NishantJh/immich_autoalbums"
+docs = "https://github.com/NishantJh/immich_autoalbums#readme"
+
+[app]
+image = "ghcr.io/nishantjh/immich_autoalbums:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/NishantJh/immich_autoalbums"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Feature cache and thumbnails"
+advanced = true
+[[app.variables]]
+name = "IMMICH_URL"
+value = ""
+title = "Immich address"
+help = "Such as http://this-server:2283."
+required = true
+[[app.variables]]
+name = "IMMICH_API_KEY"
+value = ""
+title = "Immich API key"
+secret = true
+required = true
+[[app.variables]]
+name = "SCAN_INTERVAL_HOURS"
+value = "6"
+title = "Scan every (hours)"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

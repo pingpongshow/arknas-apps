@@ -1,0 +1,24 @@
+title = "Networking Toolbox"
+kind = "Server"
+about = "Over a hundred network tools on one page: subnet and CIDR calculators, DNS, TLS and HTTP checks, and lookups."
+note = "Its page has no password."
+maker = "Networking Toolbox"
+licence = "MIT"
+source = "https://github.com/Lissy93/networking-toolbox"
+docs = "https://github.com/Lissy93/networking-toolbox#readme"
+
+[app]
+image = "lissy93/networking-toolbox:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://networking-toolbox.as93.net"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

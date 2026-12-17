@@ -1,0 +1,30 @@
+title = "vnStat"
+kind = "Server"
+about = "vnStat keeps a record of the server's network traffic per hour, day and month, read from the kernel's counters, with a page of graphs."
+note = "Uses host networking, which its docs need for seeing the server's own network ports; its page is on port 8685."
+maker = "vergoh"
+licence = "GPL-2.0"
+source = "https://github.com/vergoh/vnstat-docker"
+docs = "https://github.com/vergoh/vnstat-docker#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:8685/"
+image = "vergoh/vnstat:latest"
+[app.pages]
+project = "https://humdi.net/vnstat/"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/vnstat"
+title = "Traffic records"
+advanced = true
+[[app.variables]]
+name = "HTTP_PORT"
+value = "8685"
+title = "Page port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

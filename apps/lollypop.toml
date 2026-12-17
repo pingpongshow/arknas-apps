@@ -1,0 +1,51 @@
+title = "Lollypop"
+kind = "Media"
+about = "Lollypop, a music player for your collection with albums, artists and radio, in a window in the browser."
+note = "Its page is at https, with its own certificate, and has no password unless set below."
+maker = "Lollypop"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://gitlab.gnome.org/World/lollypop"
+docs = "https://docs.linuxserver.io/images/docker-lollypop"
+
+[app]
+image = "lscr.io/linuxserver/lollypop:latest"
+web = "https://[IP]:[PORT:3001]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://wiki.gnome.org/Apps/Lollypop"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and home folder"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

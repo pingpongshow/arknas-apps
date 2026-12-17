@@ -1,0 +1,29 @@
+title = "Plauna"
+kind = "Home"
+about = "Sorts your email into your own categories by learning from examples, reading from IMAP mailboxes or mbox files and moving new mail into folders."
+note = "Its page has no password. It keeps your mail's text and headers in its folder, not attachments."
+maker = "ozangulle"
+licence = "EUPL-1.2"
+source = "https://github.com/ozangulle/plauna"
+docs = "https://github.com/ozangulle/plauna#how-to-use"
+
+[app]
+image = "ozangulle/plauna:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/ozangulle/plauna"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/plauna"
+title = "Its database and training files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

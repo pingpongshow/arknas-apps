@@ -1,0 +1,94 @@
+title = "Sure"
+kind = "Home"
+about = "Personal finance for a household: accounts, transactions, budgets, investments and net worth over time, with imports, rules, reports and an optional AI assistant."
+note = "It is four containers that belong together: Sure, its background worker, its database and a cache. Open its page and choose create your account; that account runs the household."
+maker = "we-promise"
+licence = "AGPL-3.0"
+source = "https://github.com/we-promise/sure"
+docs = "https://github.com/we-promise/sure/blob/main/docs/hosting/docker.md"
+
+[group]
+icons = { worker = "sure", db = "postgres", redis = "redis" }
+project = "https://github.com/we-promise/sure"
+env = '''
+PORT=3000
+DATA={data}
+PASSWORD={secret}
+SECRET_KEY_BASE={secret}{secret}{secret}{secret}{secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: ghcr.io/we-promise/sure:stable
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    volumes:
+      - ${DATA}/storage:/rails/storage
+    environment:
+      TZ: ${TZ}
+      POSTGRES_USER: sure_user
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: sure_production
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      SELF_HOSTED: "true"
+      RAILS_FORCE_SSL: "false"
+      RAILS_ASSUME_SSL: "false"
+      DB_HOST: db
+      DB_PORT: "5432"
+      REDIS_URL: redis://redis:6379/1
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+  worker:
+    image: ghcr.io/we-promise/sure:stable
+    command: bundle exec sidekiq
+    volumes:
+      - ${DATA}/storage:/rails/storage
+    environment:
+      TZ: ${TZ}
+      POSTGRES_USER: sure_user
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: sure_production
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      SELF_HOSTED: "true"
+      RAILS_FORCE_SSL: "false"
+      RAILS_ASSUME_SSL: "false"
+      DB_HOST: db
+      DB_PORT: "5432"
+      REDIS_URL: redis://redis:6379/1
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      POSTGRES_USER: sure_user
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: sure_production
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sure_user -d sure_production"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  redis:
+    image: redis:7
+    volumes:
+      - ${DATA}/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''

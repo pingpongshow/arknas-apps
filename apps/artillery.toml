@@ -1,0 +1,49 @@
+title = "Artillery"
+kind = "Downloads"
+about = "A web page for gallery-dl: make image and gallery download tasks from many sites, schedule them and watch them run."
+maker = "ObviousViking"
+licence = "MIT"
+source = "https://github.com/ObviousViking/Artillery"
+docs = "https://github.com/ObviousViking/Artillery#readme"
+
+[app]
+image = "obviousviking/artillery:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/ObviousViking/Artillery"
+[[app.ports]]
+outside = 8088
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/tasks"
+inside = "/tasks"
+title = "Tasks"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

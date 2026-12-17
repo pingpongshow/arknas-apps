@@ -1,0 +1,32 @@
+title = "Sshwifty"
+kind = "Server"
+about = "An SSH and Telnet client in the browser, to reach your servers from anywhere."
+note = "Anyone with the password below can use it to reach any computer it can reach."
+show = ["SSHWIFTY_SHAREDKEY"]
+maker = "Sshwifty"
+licence = "AGPL-3.0"
+source = "https://github.com/nirui/sshwifty"
+docs = "https://github.com/nirui/sshwifty#readme"
+
+[app]
+image = "niruix/sshwifty:latest"
+web = "http://[IP]:[PORT:8182]/"
+[app.pages]
+project = "https://github.com/nirui/sshwifty"
+[[app.ports]]
+outside = 8182
+inside = 8182
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "SSHWIFTY_SHAREDKEY"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

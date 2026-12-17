@@ -1,0 +1,25 @@
+title = "Orb"
+kind = "Home"
+about = "An Orb sensor for your network: measures responsiveness, reliability and speed of your internet and home network all the time, with scores and history in the Orb apps."
+note = "Uses host networking, which its docs need to measure the network. Link it from the Orb app on a phone or computer on the same network; it needs an Orb account."
+maker = "Orb Forge"
+licence = "Proprietary, free"
+source = "https://hub.docker.com/r/orbforge/orb"
+docs = "https://orb.net/docs/setup-sensor/docker"
+
+[app]
+network = "host"
+image = "orbforge/orb:latest"
+options = "--memory 512m"
+[app.pages]
+project = "https://orb.net/"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.config/orb"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

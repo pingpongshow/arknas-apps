@@ -1,0 +1,30 @@
+title = "HaspelSync"
+kind = "Home"
+about = "Keeps Spoolman in step with your Bambu Lab printers: which spool sits in which AMS slot, and how much filament each print really uses."
+note = "Needs Spoolman. Add your printers on its page."
+maker = "Rdiger-36"
+licence = "GPL-3.0"
+source = "https://github.com/Rdiger-36/HaspelSync"
+docs = "https://github.com/Rdiger-36/HaspelSync#readme"
+
+[app]
+image = "ghcr.io/rdiger-36/haspelsync:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:4000]/"
+[app.pages]
+project = "https://github.com/Rdiger-36/HaspelSync"
+[[app.ports]]
+outside = 4000
+inside = 4000
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/printers"
+title = "Printers and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

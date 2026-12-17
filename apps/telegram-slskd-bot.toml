@@ -1,0 +1,79 @@
+title = "telegram-slskd-local-bot"
+kind = "Media"
+about = "A Telegram bot for music: send it a song or album, it finds the details on Spotify, searches Soulseek through slskd for FLAC files, then renames and files them in your library."
+note = "No web page. Needs slskd, a Telegram bot token from BotFather and a Spotify developer app. List your Telegram user ID in Allowed users, or anyone can use it."
+maker = "GeiserX"
+licence = "GPL-3.0"
+source = "https://github.com/GeiserX/telegram-slskd-local-bot"
+docs = "https://github.com/GeiserX/telegram-slskd-local-bot#readme"
+
+[app]
+image = "drumsergio/telegram-slskd-local-bot:latest"
+user = "99:100"
+[app.pages]
+project = "https://github.com/GeiserX/telegram-slskd-local-bot"
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "slskd finished downloads"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music library"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "State"
+advanced = true
+[[app.variables]]
+name = "TELEGRAM_BOT_TOKEN"
+value = ""
+title = "Telegram bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "TELEGRAM_ALLOWED_USERS"
+value = ""
+title = "Allowed users"
+help = "Telegram user IDs, comma-separated."
+[[app.variables]]
+name = "SPOTIFY_CLIENT_ID"
+value = ""
+title = "Spotify client ID"
+[[app.variables]]
+name = "SPOTIFY_CLIENT_SECRET"
+value = ""
+title = "Spotify client secret"
+secret = true
+[[app.variables]]
+name = "SLSKD_HOST"
+value = "http://{host}:5030"
+title = "slskd address"
+[[app.variables]]
+name = "SLSKD_API_KEY"
+value = ""
+title = "slskd API key"
+secret = true
+[[app.variables]]
+name = "DOWNLOAD_DIR"
+value = "/downloads"
+title = "Downloads inside"
+advanced = true
+[[app.variables]]
+name = "OUTPUT_DIR"
+value = "/music"
+title = "Music inside"
+advanced = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/data"
+title = "State inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

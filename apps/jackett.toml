@@ -1,0 +1,47 @@
+title = "Jackett"
+kind = "Downloads"
+about = "Searches many torrent trackers at once, for Sonarr, Radarr and other programs."
+note = "Prowlarr does the same and more, and is in this list too."
+maker = "Jackett"
+licence = "GPL-2.0"
+source = "https://github.com/Jackett/Jackett"
+docs = "https://github.com/Jackett/Jackett/wiki"
+
+[app]
+image = "lscr.io/linuxserver/jackett:latest"
+web = "http://[IP]:[PORT:9117]/"
+[app.pages]
+project = "https://github.com/Jackett/Jackett"
+[[app.ports]]
+outside = 9117
+inside = 9117
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Torrent files"
+help = "Where it puts .torrent files that are chosen by hand."
+required = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

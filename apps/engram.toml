@@ -1,0 +1,69 @@
+title = "Engram"
+kind = "Media"
+about = "Rips DVDs and Blu-rays with MakeMKV, identifies films and TV episodes, matches episodes by subtitles and files them into your library, with a live web dashboard."
+note = "Needs an optical drive; set the drive below (usually /dev/sr0). Its docs run it privileged for full drive control; this uses only the drive, so eject may not work. MakeMKV needs a licence key or the free beta key."
+maker = "jsakkos"
+licence = "AGPL-3.0"
+source = "https://github.com/jsakkos/engram"
+docs = "https://github.com/jsakkos/engram/blob/main/docs/deployment/docker.md"
+
+[app]
+image = "ghcr.io/jsakkos/engram:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/jsakkos/engram"
+[[app.ports]]
+outside = 8965
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media/movies"
+title = "Films"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/media/tv"
+title = "TV shows"
+required = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Database, settings and MakeMKV"
+advanced = true
+[[app.folders]]
+outside = "{data}/staging"
+inside = "/staging"
+title = "Rips in progress"
+advanced = true
+[[app.variables]]
+name = "MAKEMKV_APP_KEY"
+value = ""
+title = "MakeMKV key"
+secret = true
+[[app.variables]]
+name = "MAKEMKV_VERSION"
+value = "latest"
+title = "MakeMKV version"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/sr0"
+inside = "/dev/sr0"
+title = "Optical drive"

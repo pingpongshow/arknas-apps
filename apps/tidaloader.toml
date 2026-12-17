@@ -1,0 +1,49 @@
+title = "Tidaloader"
+kind = "Media"
+about = "A web app that downloads music from Tidal with tags, lyrics and cover art, and makes playlists from ListenBrainz suggestions."
+note = "Sign in with the user name and password below."
+show = ["AUTH_PASSWORD"]
+maker = "RayZ3R0"
+licence = "MIT"
+source = "https://github.com/RayZ3R0/tidaloader"
+docs = "https://github.com/RayZ3R0/tidaloader#readme"
+
+[app]
+image = "ghcr.io/rayz3r0/tidaloader:latest"
+web = "http://[IP]:[PORT:8042]/"
+[app.pages]
+project = "https://github.com/RayZ3R0/tidaloader"
+[[app.ports]]
+outside = 8042
+inside = 8001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+required = true
+[[app.variables]]
+name = "AUTH_USERNAME"
+value = "admin"
+title = "User name"
+[[app.variables]]
+name = "AUTH_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "MAX_CONCURRENT_DOWNLOADS"
+value = "3"
+title = "Downloads at once"
+advanced = true
+[[app.variables]]
+name = "USER_UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "USER_GID"
+value = "100"
+title = "Group of new files"
+advanced = true

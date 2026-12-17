@@ -1,0 +1,34 @@
+title = "TasmoFleet"
+kind = "Home"
+about = "Backs up, checks and updates your Tasmota devices from one place: device list, policies, firmware updates and optional firmware builds of your own."
+note = "Its page is https with its own certificate. The first sign-in uses the setup link in its log, which changes at each start until the admin password is set. Devices fetch firmware from the second port; set that address in its System settings."
+maker = "hellwand"
+licence = "AGPL-3.0"
+source = "https://github.com/hellwand/tasmofleet"
+docs = "https://github.com/hellwand/tasmofleet#readme"
+
+[app]
+image = "nofuturekid/tasmofleet:latest"
+web = "https://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://hellwand.github.io/tasmofleet/"
+[[app.ports]]
+outside = 8443
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8081
+inside = 80
+protocol = "tcp"
+title = "Firmware for devices, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, backups and firmware"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

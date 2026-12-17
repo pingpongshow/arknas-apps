@@ -1,0 +1,43 @@
+title = "SpoolmanSync"
+kind = "Home"
+about = "Links Bambu Lab and Creality printers to Spoolman: tracks filament use per print, matches spools to trays, and warns before a spool runs out."
+note = "It is two containers that belong together: SpoolmanSync and its own Home Assistant with the printer connectors. Enter your Spoolman address and add your printers in its settings."
+maker = "gibz104"
+licence = "MIT"
+source = "https://github.com/gibz104/SpoolmanSync"
+docs = "https://github.com/gibz104/SpoolmanSync#readme"
+needs = ["Spoolman.", "A Bambu Lab or Creality printer on the network."]
+
+[group]
+icons = { homeassistant = "home-assistant" }
+project = "https://github.com/gibz104/SpoolmanSync"
+env = '''
+PORT=3060
+HA_PORT=8157
+DATA={data}
+TZ={zone}
+'''
+compose = '''
+services:
+  app:
+    image: ghcr.io/gibz104/spoolmansync:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      HA_MODE: embedded
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/app:/data
+      - ${DATA}/homeassistant:/ha-config
+    depends_on: [homeassistant]
+    restart: unless-stopped
+  homeassistant:
+    image: ghcr.io/gibz104/spoolmansync-homeassistant:latest
+    ports: ["${HA_PORT}:8123"]
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/homeassistant:/config
+    restart: unless-stopped
+'''

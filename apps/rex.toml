@@ -1,0 +1,34 @@
+title = "rex"
+kind = "Media"
+about = "A media server that owns no files and shows up as a Plex server: your debrid library, Usenet or Stremio add-ons appear as Movies and TV libraries in every Plex app, played straight from the source."
+note = "Free for non-commercial use. Uses host networking, which its docs need for Plex app discovery; it answers on port 32400, so it can't run beside Plex Media Server without changing ports. Claim it with a code from plex.tv/claim in Claim code, then start it within five minutes. Sources such as zurg or rex-stremio register with it at http://this-server:32400."
+maker = "debridmediamanager"
+licence = "PolyForm Noncommercial 1.0.0"
+source = "https://github.com/debridmediamanager/rex"
+docs = "https://github.com/debridmediamanager/rex/blob/main/docs/setup.md"
+
+[app]
+network = "host"
+image = "ghcr.io/debridmediamanager/rex:nightly"
+[app.pages]
+project = "https://rex.debridmediamanager.com/"
+[[app.ports]]
+outside = 32400
+inside = 32400
+protocol = "tcp"
+title = "Plex-compatible server"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, cache and certificates"
+advanced = true
+[[app.variables]]
+name = "REX_CLAIM"
+value = ""
+title = "Claim code"
+help = "From plex.tv/claim; used once."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

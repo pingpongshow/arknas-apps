@@ -1,0 +1,29 @@
+title = "Valkey"
+kind = "Server"
+about = "A fast store of keys and values in memory, for other programs. It can take the place of Redis."
+note = "It has no password, so only programs at home should reach it."
+maker = "Linux Foundation"
+licence = "BSD-3-Clause"
+source = "https://github.com/valkey-io/valkey"
+docs = "https://valkey.io/docs/"
+help = "https://github.com/valkey-io/valkey/discussions"
+
+[app]
+image = "valkey/valkey:9"
+[app.pages]
+project = "https://valkey.io"
+[[app.ports]]
+outside = 6379
+inside = 6379
+protocol = "tcp"
+title = "For other programs"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

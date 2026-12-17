@@ -1,0 +1,34 @@
+title = "Deduplarr"
+kind = "Media"
+about = "Finds films and episodes that are in Plex more than once and lets you review the versions in an arr-style page before choosing which to keep."
+maker = "Network-28"
+licence = "MIT"
+source = "https://github.com/Network-28/Deduplarr"
+docs = "https://github.com/Network-28/Deduplarr#readme"
+
+[app]
+image = "ghcr.io/network-28/deduplarr:latest"
+web = "http://[IP]:[PORT:7889]/"
+[app.pages]
+project = "https://github.com/Network-28/Deduplarr"
+[[app.ports]]
+outside = 7890
+inside = 7889
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret}{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

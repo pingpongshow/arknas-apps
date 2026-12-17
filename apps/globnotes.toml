@@ -1,0 +1,39 @@
+title = "globnotes"
+kind = "Files"
+about = "Reads and edits Obsidian vaults and other Markdown folders in the browser; notes stay plain files usable in other editors."
+note = "The first visit sets up the login; choose what everybody else may do there, as the default lets them view. The notes folder's owner is the account it runs as."
+maker = "alexindigo"
+licence = "LGPL-3.0"
+source = "https://github.com/alexindigo/globnotes"
+docs = "https://github.com/alexindigo/globnotes#getting-started"
+
+[app]
+image = "alexindigo/globnotes:3"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/alexindigo/globnotes"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/data/globnotes"
+title = "Notes"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/state"
+title = "Accounts and settings"
+advanced = true
+[[app.variables]]
+name = "GLOBNOTES__METADATA_PATH"
+value = "/state"
+title = "Settings folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

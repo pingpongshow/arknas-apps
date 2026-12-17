@@ -1,0 +1,35 @@
+title = "OpenTodo"
+kind = "Home"
+about = "A local-first to-do app that works offline and syncs every device: projects, sections and boards, recurring tasks, reminders, shared lists for family or team, and phone and desktop apps."
+note = "The first visit makes the owner account."
+maker = "OpenTodo"
+licence = "AGPL-3.0"
+source = "https://github.com/OpenTodoApp/OpenTodo"
+docs = "https://open-todo.app/docs/"
+
+[app]
+image = "ghcr.io/opentodoapp/opentodo:stable"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://open-todo.app"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, attachments and backups"
+advanced = true
+[[app.variables]]
+name = "OPENTODO_ALLOW_SIGNUP"
+value = "false"
+title = "Open sign-up"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

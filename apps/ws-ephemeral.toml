@@ -1,0 +1,76 @@
+title = "ws-ephemeral"
+kind = "Downloads"
+about = "Opens an ephemeral port on Windscribe VPN every week and sets it as qBittorrent's listening port, so peers can reach it through the VPN."
+note = "Signs in to your Windscribe account."
+maker = "dhruvinsh"
+licence = "GPL-3.0"
+source = "https://github.com/dhruvinsh/ws-ephemeral"
+docs = "https://github.com/dhruvinsh/ws-ephemeral#readme"
+
+[app]
+image = "dhruvinsh/ws-ephemeral:latest"
+[app.pages]
+project = "https://github.com/dhruvinsh/ws-ephemeral"
+[[app.folders]]
+outside = "{data}"
+inside = "/cookie"
+title = "Sign-in cookie"
+advanced = true
+[[app.variables]]
+name = "WS_USERNAME"
+value = ""
+title = "Windscribe name"
+required = true
+[[app.variables]]
+name = "WS_PASSWORD"
+value = ""
+title = "Windscribe password"
+required = true
+secret = true
+[[app.variables]]
+name = "WS_TOTP"
+value = ""
+title = "Windscribe two-factor secret"
+help = "Only if two-factor sign-in is on."
+secret = true
+[[app.variables]]
+name = "QBIT_HOST"
+value = ""
+title = "qBittorrent address"
+help = "Such as http://192.168.1.10"
+required = true
+[[app.variables]]
+name = "QBIT_PORT"
+value = "8080"
+title = "qBittorrent page port"
+[[app.variables]]
+name = "QBIT_USERNAME"
+value = ""
+title = "qBittorrent name"
+[[app.variables]]
+name = "QBIT_PASSWORD"
+value = ""
+title = "qBittorrent password"
+secret = true
+[[app.variables]]
+name = "QBIT_PRIVATE_TRACKER"
+value = "false"
+title = "Private trackers"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "WS_COOKIE_PATH"
+value = "/cookie"
+title = "Cookie path"
+advanced = true
+[[app.variables]]
+name = "RUN_ON_START"
+value = "true"
+title = "Run at start"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

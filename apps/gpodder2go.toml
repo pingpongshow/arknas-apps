@@ -1,0 +1,50 @@
+title = "gpodder2go"
+kind = "Media"
+about = "Keeps podcast subscriptions and listened episodes in step between podcast apps such as AntennaPod and Kasts, in place of the gpodder.net service."
+note = "It has no web page of its own; podcast apps sign in with the name and password below. The gPodder desktop program can't sign in yet; it needs NO_AUTH, which leaves the subscriptions open to everyone at home."
+show = ["USER_PASSWORD"]
+maker = "oxtyped"
+licence = "AGPL-3.0"
+source = "https://github.com/oxtyped/gpodder2go"
+docs = "https://github.com/oxtyped/gpodder2go#readme"
+needs = ["A podcast app that syncs with gpodder.net."]
+
+[app]
+image = "ghcr.io/oxtyped/gpodder2go:latest"
+[app.pages]
+project = "https://github.com/oxtyped/gpodder2go"
+[[app.ports]]
+outside = 3119
+inside = 3005
+protocol = "tcp"
+title = "Sync service"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "USER_NAME"
+value = "podcasts"
+title = "User name"
+[[app.variables]]
+name = "USER_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy. Changing it here later doesn't change it in its database."
+secret = true
+required = true
+[[app.variables]]
+name = "NO_AUTH"
+value = "false"
+title = "Without sign-in"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[setup]]
+title = "Make the user"
+command = ["/gpodder2go", "accounts", "create", "{env:USER_NAME}", "--email=podcasts@example.com", "--name={env:USER_NAME}", "--password={env:USER_PASSWORD}"]

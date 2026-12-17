@@ -1,0 +1,32 @@
+title = "ClaudeClaw+"
+kind = "Server"
+about = "Runs Claude Code as an assistant that works around the clock: scheduled jobs, multi-step tasks, memory across sessions and chats in Telegram, Discord or Slack, with rules for what it may do."
+note = "Unofficial: not made by Anthropic. It signs in to your Claude account once in its console (below) and can run commands in its container. Its page needs the access token it makes at first start."
+finish = "In its console run: claude login and finish the sign-in in a browser. Then read the page's token with: cat /root/.claude/claudeclaw/web.token, and open its page once with ?token= and the token after the address."
+maker = "TerrysPOV"
+packer = "paulmeier"
+licence = "MIT"
+source = "https://github.com/paulmeier/claudeclaw-plus-container"
+docs = "https://github.com/paulmeier/claudeclaw-plus-container#readme"
+needs = ["A Claude subscription or account."]
+
+[app]
+image = "ghcr.io/paulmeier/claudeclaw-plus-container:latest"
+web = "http://[IP]:[PORT:4632]/"
+[app.pages]
+project = "https://github.com/TerrysPOV/ClaudeClaw-Plus"
+[[app.ports]]
+outside = 4632
+inside = 4632
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.claude"
+title = "Its sign-in, settings and memory"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

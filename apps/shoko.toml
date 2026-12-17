@@ -1,0 +1,46 @@
+title = "Shoko Server"
+kind = "Media"
+about = "Recognises your anime files by their hashes on AniDB, and gives Plex, Jellyfin and Emby the right titles, episodes and pictures."
+note = "The first visit to its page runs the setup with your AniDB account."
+maker = "Shoko"
+licence = "MIT"
+source = "https://github.com/ShokoAnime/ShokoServer"
+docs = "https://docs.shokoanime.com"
+needs = ["An AniDB account."]
+
+[app]
+image = "shokoanime/server:latest"
+web = "http://[IP]:[PORT:8111]/"
+[app.pages]
+project = "https://shokoanime.com"
+[[app.ports]]
+outside = 8111
+inside = 8111
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/shoko/.shoko"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/mnt/anime"
+title = "Anime"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

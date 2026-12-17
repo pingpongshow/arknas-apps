@@ -1,0 +1,41 @@
+title = "Grist"
+kind = "Files"
+about = "Spreadsheets that are also databases, with formulas in Python, forms, charts and sharing."
+note = "It has one user, the e-mail address below, until you set up sign-in; its docs explain how."
+maker = "Grist Labs"
+licence = "Apache-2.0"
+source = "https://github.com/gristlabs/grist-core"
+docs = "https://support.getgrist.com/self-managed/"
+
+[app]
+image = "gristlabs/grist:latest"
+web = "http://[IP]:[PORT:8484]/"
+[app.pages]
+project = "https://www.getgrist.com"
+[[app.ports]]
+outside = 8484
+inside = 8484
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/persist"
+title = "Its documents"
+advanced = true
+[[app.variables]]
+name = "GRIST_DEFAULT_EMAIL"
+value = ""
+title = "Your e-mail address"
+required = true
+[[app.variables]]
+name = "GRIST_BOOT_KEY"
+value = "{secret}"
+title = "Key for its setup page"
+help = "Opens /admin before sign-in is set up."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

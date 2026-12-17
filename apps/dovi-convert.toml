@@ -1,0 +1,34 @@
+title = "DoVi Convert"
+kind = "Media"
+about = "Converts Dolby Vision Profile 7 MKV files to Profile 8.1 from a web page, so more players can show them, keeping backups of the originals."
+note = "Scan the media folder on its page and pick the files to convert."
+maker = "smidley"
+licence = "MIT"
+source = "https://github.com/smidley/dovi-convert-docker"
+docs = "https://github.com/smidley/dovi-convert-docker#readme"
+
+[app]
+image = "smidley/dovi-convert:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/smidley/dovi-convert-docker"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Films and series"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

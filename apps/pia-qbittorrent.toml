@@ -1,0 +1,73 @@
+title = "qBittorrent with PIA"
+kind = "Downloads"
+about = "qBittorrent that downloads only through a Private Internet Access VPN, over WireGuard or OpenVPN, with a kill switch, port forwarding and a tunnel that repairs itself."
+note = "Without the VPN it has no internet. qBittorrent's name is admin; until you set a password, a new one is in the log at each start."
+maker = "GeorgeAL78"
+licence = "GPL-3.0"
+source = "https://github.com/GeorgeAL78/pia-qbittorrent-docker"
+docs = "https://github.com/GeorgeAL78/pia-qbittorrent-docker#readme"
+needs = ["A Private Internet Access account."]
+
+[app]
+image = "gjergjk/pia-qbittorrent:latest"
+web = "http://[IP]:[PORT:8888]/"
+options = "--cap-add NET_ADMIN"
+[app.pages]
+project = "https://github.com/GeorgeAL78/pia-qbittorrent-docker"
+[[app.ports]]
+outside = 8893
+inside = 8888
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "qBittorrent settings"
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "PIA_USERNAME"
+value = ""
+title = "PIA name"
+required = true
+[[app.variables]]
+name = "PIA_PASSWORD"
+value = ""
+title = "PIA password"
+secret = true
+required = true
+[[app.variables]]
+name = "PIA_REGION"
+value = "netherlands"
+title = "Region"
+help = "Such as ca_montreal or us_new_york."
+[[app.variables]]
+name = "VPN_CLIENT"
+value = "wireguard"
+title = "VPN type"
+advanced = true
+choices = ["wireguard", "openvpn"]
+[[app.variables]]
+name = "PORT_FORWARDING"
+value = "true"
+title = "Port forwarding"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

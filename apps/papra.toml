@@ -1,0 +1,43 @@
+title = "Papra"
+kind = "Files"
+about = "A simple document archive: upload or mail in papers, then find them by full-text search and tags."
+note = "The first visit to its page lets you sign up."
+maker = "Papra"
+licence = "AGPL-3.0"
+source = "https://github.com/papra-hq/papra"
+docs = "https://docs.papra.app"
+
+[app]
+image = "ghcr.io/papra-hq/papra:latest"
+web = "http://[IP]:[PORT:1221]/"
+[app.pages]
+project = "https://papra.app"
+[[app.ports]]
+outside = 1221
+inside = 1221
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/app/app-data/db"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/documents"
+inside = "/app/app-data/documents"
+title = "Documents"
+[[app.variables]]
+name = "AUTH_SECRET"
+value = "{secret}arknas"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "APP_BASE_URL"
+value = "http://{host}:1221"
+title = "Its address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

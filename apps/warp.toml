@@ -1,0 +1,39 @@
+title = "WARP"
+kind = "Server"
+about = "Runs Cloudflare WARP and offers it as a SOCKS5 and HTTP proxy, so chosen programs reach the internet through Cloudflare."
+note = "It has no page. Point programs at port 1080 of this server as a SOCKS5 or HTTP proxy. A WARP+ key is optional."
+maker = "warp-docker"
+licence = "GPL-3.0"
+source = "https://github.com/cmj2002/warp-docker"
+docs = "https://github.com/cmj2002/warp-docker#readme"
+
+[app]
+image = "caomingjun/warp:latest"
+options = "--cap-add NET_ADMIN --cap-add MKNOD --cap-add AUDIT_WRITE --sysctl net.ipv6.conf.all.disable_ipv6=0 --sysctl net.ipv4.conf.all.src_valid_mark=1 --device-cgroup-rule 'c 10:200 rwm'"
+[app.pages]
+project = "https://github.com/cmj2002/warp-docker"
+[[app.ports]]
+outside = 1080
+inside = 1080
+protocol = "tcp"
+title = "Proxy"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/cloudflare-warp"
+title = "Its registration"
+advanced = true
+[[app.variables]]
+name = "WARP_SLEEP"
+value = "2"
+title = "Seconds to wait at start"
+advanced = true
+[[app.variables]]
+name = "WARP_LICENSE_KEY"
+value = ""
+title = "WARP+ key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

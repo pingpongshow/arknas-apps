@@ -1,0 +1,73 @@
+title = "Akaunting"
+kind = "Home"
+about = "Accounting for small businesses and freelancers in the browser: invoices, bills, payments, bank accounts, customers and reports."
+note = "It is two containers that belong together: Akaunting and its database. The first start sets up the company and the administrator from the answers here; sign in with that email address and password."
+show = ["ADMIN_PASSWORD"]
+maker = "Akaunting"
+licence = "BUSL-1.1"
+source = "https://github.com/akaunting/akaunting"
+docs = "https://github.com/akaunting/docker#readme"
+
+[group]
+icons = { mariadb = "mariadb" }
+project = "https://akaunting.com"
+env = '''
+PORT=8122
+DATA={data}
+DB_PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+HOST={host}
+COMPANY_NAME=
+ADMIN_EMAIL=
+TZ={zone}
+'''
+compose = '''
+services:
+  akaunting:
+    image: akaunting/akaunting:latest
+    entrypoint: ["/bin/bash", "-c", "cd /var/www/html && { [ -f storage/.env ] || cp .env storage/.env; } && ln -sf storage/.env .env && chown -R www-data:www-data storage && if grep -q '^APP_INSTALLED=true' storage/.env; then export AKAUNTING_SETUP=false; else export AKAUNTING_SETUP=true AKAUNTING_SETUP_TIMEOUT=300; fi; exec /usr/local/bin/akaunting.sh --start"]
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+      APP_URL: http://${HOST}:${PORT}
+      LOCALE: en-US
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_NAME: akaunting
+      DB_USERNAME: akaunting
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_PREFIX: ak_
+      COMPANY_NAME: ${COMPANY_NAME}
+      COMPANY_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    volumes:
+      - ${DATA}/storage:/var/www/html/storage
+    depends_on:
+      - mariadb
+    restart: unless-stopped
+  mariadb:
+    image: mariadb:11
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: akaunting
+      MARIADB_USER: akaunting
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "COMPANY_NAME"
+title = "Company name"
+kind = "text"
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "Administrator's email address"
+kind = "text"
+[[group.asks]]
+name = "ADMIN_PASSWORD"
+title = "Administrator's password"
+kind = "secret"

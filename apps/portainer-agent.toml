@@ -1,0 +1,35 @@
+title = "Portainer Agent"
+kind = "Server"
+about = "Lets Portainer on another server manage the containers of this one."
+note = "It can control Docker on this server. It controls Docker itself, and anyone who reaches its port can control the server. Only open it to the server where Portainer runs."
+maker = "Portainer"
+licence = "Zlib"
+source = "https://github.com/portainer/agent"
+docs = "https://docs.portainer.io"
+needs = ["Portainer on another server."]
+
+[app]
+image = "portainer/agent:lts"
+[app.pages]
+project = "https://www.portainer.io"
+[[app.ports]]
+outside = 9001
+inside = 9001
+protocol = "tcp"
+title = "For Portainer"
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "What it manages."
+advanced = true
+[[app.folders]]
+outside = "/var/lib/docker/volumes"
+inside = "/var/lib/docker/volumes"
+title = "Docker's volumes"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

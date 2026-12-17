@@ -1,0 +1,65 @@
+title = "OpenTTD server"
+kind = "Games"
+about = "A server for OpenTTD, the open transport game of trains, ships, planes and road vehicles, with a console page."
+note = "The game files are downloaded at the first start and can be large. Players join at port 3979."
+maker = "OpenTTD"
+packer = "docker-openttd-server"
+licence = "GPL-2.0"
+source = "https://github.com/ich777/docker-openttd-server"
+docs = "https://github.com/ich777/docker-openttd-server#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/openttdserver:latest"
+web = "http://[IP]:[PORT:3979]/"
+[app.pages]
+project = "https://www.openttd.org"
+[[app.ports]]
+outside = 3979
+inside = 3979
+protocol = "tcp"
+title = "For players"
+[[app.ports]]
+outside = 3979
+inside = 3979
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 9015
+inside = 8080
+protocol = "tcp"
+title = "Console page"
+[[app.folders]]
+outside = "{data}"
+inside = "/serverdata/serverfiles"
+title = "Game files and saves"
+advanced = true
+[[app.variables]]
+name = "GAME_VERSION"
+value = "latest"
+title = "Game version"
+[[app.variables]]
+name = "GFX_PK_V"
+value = "latest"
+title = "Graphics pack version"
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = ""
+title = "Start options"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

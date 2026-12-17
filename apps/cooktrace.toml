@@ -1,0 +1,51 @@
+title = "CookTrace"
+kind = "Home"
+about = "A recipe manager: import recipes from web pages, files, photos or Mealie, Paprika and Tandoor exports, and plan meals with a pantry and shopping list."
+note = "The first visit runs a setup wizard to turn on user management and make the admin account."
+maker = "TraceApps"
+licence = "AGPL-3.0"
+source = "https://github.com/TraceApps/cooktrace"
+docs = "https://github.com/TraceApps/cooktrace#install"
+
+[app]
+image = "ghcr.io/traceapps/cooktrace:latest"
+web = "http://[IP]:[PORT:3003]/"
+[app.pages]
+project = "https://github.com/TraceApps/cooktrace"
+[[app.ports]]
+outside = 3003
+inside = 3003
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/data/db"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/data/uploads"
+title = "Pictures and imports"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret}"
+title = "Sign-in secret"
+secret = true
+required = true
+advanced = true
+[[app.variables]]
+name = "DB_PATH"
+value = "/data/db/cooktrace.db"
+title = "Database file inside"
+advanced = true
+[[app.variables]]
+name = "UPLOADS_PATH"
+value = "/data/uploads"
+title = "Upload folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

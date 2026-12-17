@@ -1,0 +1,39 @@
+title = "Jotist"
+kind = "Media"
+about = "Turns audio and video into searchable transcripts with speaker labels and notes, plus optional summaries and chat, using local speech models."
+note = "Create the first account on first open. Models need several GB of space."
+maker = "jaysqvl"
+licence = "MIT"
+source = "https://github.com/jaysqvl/Jotist"
+docs = "https://github.com/jaysqvl/Jotist#readme"
+
+[app]
+image = "ghcr.io/jaysqvl/jotist:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/jaysqvl/Jotist"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database and recordings"
+advanced = true
+[[app.folders]]
+outside = "{data}/whisperx-env"
+inside = "/app/whisperx-env"
+title = "Runtimes and models"
+advanced = true
+[[app.folders]]
+outside = "{data}/home"
+inside = "/home/appuser"
+title = "Download caches"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

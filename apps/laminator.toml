@@ -1,0 +1,29 @@
+title = "Laminator"
+kind = "Media"
+about = "Draws a rating from MDBList on the posters of Emby and Jellyfin, and corrects titles, content ratings, tags and other details; all of it can be put back."
+note = "The first visit asks for a password and a setup code, which is in its log. Then add your server and an MDBList key under Settings."
+maker = "cj0r"
+licence = "GPL-3.0"
+source = "https://github.com/cj0r/laminator"
+docs = "https://github.com/cj0r/laminator#readme"
+
+[app]
+image = "cj0r/laminator:latest"
+web = "http://[IP]:[PORT:5264]/"
+[app.pages]
+project = "https://github.com/cj0r/laminator"
+[[app.ports]]
+outside = 5264
+inside = 5264
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and posters"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

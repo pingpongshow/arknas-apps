@@ -1,0 +1,46 @@
+title = "HA Bridge"
+kind = "Home"
+about = "Pretends to be a Philips Hue bridge, so Alexa and other voice assistants can switch devices of other home automation systems by voice."
+note = "Alexa looks for Hue bridges on port 80 of the server, which the server keeps; newer Echo devices may not find it."
+maker = "bwssytems"
+packer = "LinuxServer.io"
+licence = "Apache-2.0"
+source = "https://github.com/bwssytems/ha-bridge"
+docs = "https://docs.linuxserver.io/images/docker-habridge/"
+
+[app]
+image = "lscr.io/linuxserver/habridge:latest"
+web = "http://[IP]:[PORT:8187]/"
+[app.pages]
+project = "https://github.com/bwssytems/ha-bridge"
+[[app.ports]]
+outside = 8187
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "SEC_KEY"
+value = "{secret}"
+title = "Key for its settings"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

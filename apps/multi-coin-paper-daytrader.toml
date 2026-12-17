@@ -1,0 +1,71 @@
+title = "Multi-Coin Paper Day Trader"
+kind = "Server"
+about = "A paper-only crypto day-trading simulator for several coins: it tests a trend strategy with pretend money on demo data or read-only Bitpanda Fusion market data."
+note = "A public beta. It trades no real money; a Bitpanda key is read-only and optional."
+maker = "2CrAzYTV"
+licence = "MIT"
+source = "https://github.com/2CrAzYTV/multi-coin-paper-daytrader"
+docs = "https://github.com/2CrAzYTV/multi-coin-paper-daytrader#readme"
+
+[app]
+image = "ghcr.io/2crazytv/multi-coin-paper-daytrader:latest"
+web = "http://[IP]:[PORT:8796]/"
+user = "99:100"
+options = "--read-only --init --tmpfs=/tmp:size=64m,mode=1777 --security-opt=no-new-privileges:true --cap-drop=ALL"
+[app.pages]
+project = "https://github.com/2CrAzYTV/multi-coin-paper-daytrader"
+[[app.ports]]
+outside = 8796
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "APP_LANGUAGE"
+value = "en"
+title = "Language"
+choices = ["en", "de"]
+[[app.variables]]
+name = "DATA_SOURCE"
+value = "demo"
+title = "Market data"
+choices = ["demo", "fusion"]
+[[app.variables]]
+name = "FUSION_READ_API_KEY"
+value = ""
+title = "Bitpanda Fusion read-only key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "STARTING_CAPITAL"
+value = "1000"
+title = "Starting paper capital"
+[[app.variables]]
+name = "PAIRS"
+value = "BTC-EUR,ETH-EUR,SOL-EUR,XRP-EUR,ADA-EUR"
+title = "Trading pairs"
+advanced = true
+[[app.variables]]
+name = "PAPER_ONLY"
+value = "true"
+title = "Paper only"
+advanced = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/data"
+title = "Data folder"
+advanced = true
+[[app.variables]]
+name = "APP_TIMEZONE"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Container time zone"
+advanced = true

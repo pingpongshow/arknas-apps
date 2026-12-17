@@ -1,0 +1,36 @@
+title = "Barcode Buddy"
+kind = "Home"
+about = "Scans barcodes with a phone or USB scanner and adds or uses up the products in Grocy."
+note = "Its page asks for the Grocy address and API key at the first visit."
+maker = "Barcode Buddy"
+licence = "AGPL-3.0"
+source = "https://github.com/Forceu/barcodebuddy"
+docs = "https://barcodebuddy-documentation.readthedocs.io"
+needs = ["Grocy."]
+
+[app]
+image = "f0rc3/barcodebuddy:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/Forceu/barcodebuddy"
+[[app.ports]]
+outside = 8214
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.ports]]
+outside = 8452
+inside = 443
+protocol = "tcp"
+title = "https, instead of 443"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

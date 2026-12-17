@@ -1,0 +1,76 @@
+title = "Ganymede"
+kind = "Media"
+about = "Archives Twitch streams: past broadcasts and live streams with replayable chat and a rendered chat video, watched channels with filters, playlists and playback progress, saved as plain files."
+note = "It is two containers that belong together: Ganymede and its database. Sign in as admin with the password ganymede, then change it. Needs a Twitch app's client ID and secret."
+maker = "Zibbp"
+licence = "GPL-3.0"
+source = "https://github.com/Zibbp/ganymede"
+docs = "https://github.com/Zibbp/ganymede#installation"
+
+[group]
+icons = { ganymede-db = "postgres" }
+project = "https://github.com/Zibbp/ganymede"
+env = '''
+PORT=4800
+DATA={data}
+VIDEOS=
+PASSWORD={secret}
+TWITCH_CLIENT_ID=
+TWITCH_CLIENT_SECRET=
+TZ={zone}
+'''
+compose = '''
+services:
+  ganymede:
+    image: ghcr.io/zibbp/ganymede:latest
+    stop_grace_period: 90s
+    ports: ["${PORT}:4000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:4000]/"
+    environment:
+      TZ: ${TZ}
+      VIDEOS_DIR: /data/videos
+      TEMP_DIR: /data/temp
+      LOGS_DIR: /data/logs
+      CONFIG_DIR: /data/config
+      DB_HOST: ganymede-db
+      DB_PORT: "5432"
+      DB_USER: ganymede
+      DB_PASS: ${PASSWORD}
+      DB_NAME: ganymede-prd
+      DB_SSL: disable
+      TWITCH_CLIENT_ID: ${TWITCH_CLIENT_ID}
+      TWITCH_CLIENT_SECRET: ${TWITCH_CLIENT_SECRET}
+    volumes:
+      - ${VIDEOS}:/data/videos
+      - ${DATA}/temp:/data/temp
+      - ${DATA}/logs:/data/logs
+      - ${DATA}/config:/data/config
+    depends_on: [ganymede-db]
+    restart: unless-stopped
+  ganymede-db:
+    image: postgres:14
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: ganymede
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: ganymede-prd
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "VIDEOS"
+title = "Folder for archived streams"
+kind = "folder"
+
+[[group.asks]]
+name = "TWITCH_CLIENT_ID"
+title = "Twitch client ID"
+help = "From an app made at dev.twitch.tv."
+kind = "text"
+
+[[group.asks]]
+name = "TWITCH_CLIENT_SECRET"
+title = "Twitch client secret"
+kind = "secret"

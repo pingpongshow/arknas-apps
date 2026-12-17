@@ -1,0 +1,40 @@
+title = "Melodarr"
+kind = "Media"
+about = "A music discovery and request page for Lidarr: users find artists and albums, get recommendations and request music, and can share a jukebox room for Plex."
+note = "Connect Lidarr, and Plex if wanted, in its settings."
+maker = "slimjimserver"
+licence = "GPL-3.0"
+source = "https://github.com/slimjimserver/melodarr"
+docs = "https://github.com/slimjimserver/melodarr#readme"
+
+[app]
+image = "slimjimserver/melodarr:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:5056]/"
+[app.pages]
+project = "https://github.com/slimjimserver/melodarr"
+[[app.ports]]
+outside = 5056
+inside = 5056
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and cache"
+advanced = true
+[[app.variables]]
+name = "MELODARR_DATABASE"
+value = "/app/data/melodarr.db"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "MELODARR_CACHE_DATABASE"
+value = "/app/data/cache/metadata.db"
+title = "Cache file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

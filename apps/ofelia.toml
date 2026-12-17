@@ -1,0 +1,25 @@
+title = "Ofelia"
+kind = "Server"
+about = "Runs jobs on a schedule, like cron, inside other containers or in new ones, set by labels on those containers."
+note = "It can control Docker on this server. No web page. Jobs come from ofelia.* labels on the containers, such as ofelia.job-exec.backup.schedule."
+maker = "mcuadros"
+licence = "MIT"
+source = "https://github.com/mcuadros/ofelia"
+docs = "https://github.com/mcuadros/ofelia#readme"
+
+[app]
+image = "mcuadros/ofelia:latest"
+command = "daemon --docker"
+[app.pages]
+project = "https://github.com/mcuadros/ofelia"
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "Where Docker is asked."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

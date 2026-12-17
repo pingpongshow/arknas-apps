@@ -1,0 +1,48 @@
+title = "eink-hub"
+kind = "Home"
+about = "A control centre for e-ink photo frames such as BLOOMIN8, SwitchBot AI Art Frame, TRMNL and your own ESP32 or Raspberry Pi frames, with Immich albums."
+show = ["ADMIN_PASSWORD"]
+maker = "yayitazale"
+licence = "MIT"
+source = "https://github.com/yayitazale/eink-hub"
+docs = "https://github.com/yayitazale/eink-hub#readme"
+
+[app]
+image = "ghcr.io/yayitazale/eink-hub:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/yayitazale/eink-hub"
+[[app.ports]]
+outside = 8107
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, photos and cache"
+advanced = true
+[[app.variables]]
+name = "LOCAL_URL"
+value = "http://{host}:8107"
+title = "Its address at home"
+help = "Frames fetch pictures from here."
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "IMMICH_URL"
+value = ""
+title = "Immich address"
+[[app.variables]]
+name = "IMMICH_API_KEY"
+value = ""
+title = "Immich API key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

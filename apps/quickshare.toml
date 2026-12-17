@@ -1,0 +1,40 @@
+title = "Quickshare"
+kind = "Files"
+about = "Shares and syncs files in the browser for several users, with resumable uploads and share links."
+note = "Sign in with the admin name and password below."
+show = ["DEFAULTADMINPWD"]
+maker = "Quickshare"
+licence = "LGPL-3.0"
+source = "https://github.com/ihexxa/quickshare"
+docs = "https://github.com/ihexxa/quickshare#readme"
+
+[app]
+image = "hexxa/quickshare:latest"
+web = "http://[IP]:[PORT:8686]/"
+[app.pages]
+project = "https://github.com/ihexxa/quickshare"
+[[app.ports]]
+outside = 8686
+inside = 8686
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/quickshare/root"
+title = "Its files and settings"
+[[app.variables]]
+name = "DEFAULTADMIN"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "DEFAULTADMINPWD"
+value = "{secret}"
+title = "Admin password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

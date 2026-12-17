@@ -1,0 +1,40 @@
+title = "SynCiné"
+kind = "Media"
+about = "A film lover's companion: brings your streaming services and local cinemas together with your watchlist, ratings and recommendations, with family accounts."
+note = "Push notifications and the phone app need HTTPS through a reverse proxy."
+maker = "GauffrePierre"
+licence = "AGPL-3.0"
+source = "https://github.com/GauffrePierre/syncine"
+docs = "https://github.com/GauffrePierre/syncine/blob/main/README.en.md"
+
+[app]
+image = "ghcr.io/gauffrepierre/syncine:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/GauffrePierre/syncine"
+[[app.ports]]
+outside = 3000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "CINESYNC_MODE"
+value = "server"
+title = "Edition"
+help = "server: admin and family accounts with sign-in. personal: one person."
+choices = ["server", "personal"]
+[[app.variables]]
+name = "PUBLIC_URL"
+value = ""
+title = "Public HTTPS address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

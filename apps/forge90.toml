@@ -1,0 +1,70 @@
+title = "FORGE 90"
+kind = "Home"
+about = "A weight training and meal planner for several users: builds a 90-day programme, plans meals, logs workouts, and has a barcode scanner, pantry, recipes and groceries."
+note = "Sign in with the admin email and password below and change it. Invitations need an email account to send from."
+show = ["ADMIN_PASSWORD"]
+maker = "Oroshi-zz"
+licence = "AGPL-3.0"
+source = "https://github.com/Oroshi-zz/Forge_90"
+docs = "https://github.com/Oroshi-zz/Forge_90#readme"
+
+[app]
+image = "ghcr.io/oroshi-zz/forge_90:latest"
+web = "http://[IP]:[PORT:8090]/"
+[app.pages]
+project = "https://github.com/Oroshi-zz/Forge_90"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Accounts and plans"
+advanced = true
+[[app.variables]]
+name = "APP_URL"
+value = "http://{host}:8090"
+title = "Its address"
+[[app.variables]]
+name = "ADMIN_EMAIL"
+value = "admin@forge90.local"
+title = "Admin email"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "First admin password"
+secret = true
+[[app.variables]]
+name = "REQUIRE_HTTPS"
+value = "false"
+title = "Require HTTPS"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "SMTP_HOST"
+value = "smtp.gmail.com"
+title = "Mail server"
+advanced = true
+[[app.variables]]
+name = "SMTP_USER"
+value = ""
+title = "Mail user"
+advanced = true
+[[app.variables]]
+name = "SMTP_PASS"
+value = ""
+title = "Mail password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "MAIL_FROM"
+value = ""
+title = "From address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

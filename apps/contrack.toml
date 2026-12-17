@@ -1,0 +1,36 @@
+title = "Contrack"
+kind = "Home"
+about = "A personal contacts manager: imports contacts from your apps, merges duplicates, fills in details and tracks relationships, with a daily briefing of follow-ups and birthdays, a map, notes and optional AI questions over your own contacts."
+note = "Open its page; the first visit makes the admin profile, then invite others under Settings, Administration, Accounts. AI features are optional and set under Settings."
+maker = "arvarik"
+licence = "AGPL-3.0"
+source = "https://github.com/arvarik/contrack"
+docs = "https://github.com/arvarik/contrack#start-in-a-minute"
+
+[app]
+image = "ghcr.io/arvarik/contrack:latest"
+web = "http://[IP]:[PORT:3210]/"
+[app.pages]
+project = "https://github.com/arvarik/contrack"
+[[app.ports]]
+outside = 3210
+inside = 3210
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Contacts database and backups"
+advanced = true
+[[app.variables]]
+name = "AUTH_REQUIRED"
+value = "true"
+title = "Require sign-in"
+advanced = true
+choices = ["true", "false"]
+
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

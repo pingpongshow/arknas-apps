@@ -1,0 +1,45 @@
+title = "Photon"
+kind = "Server"
+about = "Finds places and addresses from OpenStreetMap as you type, and the address of a point, for apps like Dawarich, on your own server."
+note = "It has no page; apps ask it at port 2322. The index is downloaded at the first start and is large: about 60 GB for the whole world, less for a region. Unpacking can take hours."
+maker = "Photon"
+packer = "photon-docker"
+licence = "Apache-2.0"
+source = "https://github.com/rtuszik/photon-docker"
+docs = "https://github.com/rtuszik/photon-docker#readme"
+
+[app]
+image = "rtuszik/photon-docker:latest"
+[app.pages]
+project = "https://github.com/komoot/photon"
+[[app.ports]]
+outside = 2322
+inside = 2322
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/photon/data"
+title = "The index"
+advanced = true
+[[app.variables]]
+name = "REGION"
+value = ""
+title = "Region"
+help = "A continent or country, empty for the whole world."
+[[app.variables]]
+name = "UPDATE_STRATEGY"
+value = "PARALLEL"
+title = "How to update"
+advanced = true
+choices = ["PARALLEL", "SEQUENTIAL", "DISABLED"]
+[[app.variables]]
+name = "UPDATE_INTERVAL"
+value = "720h"
+title = "Look for a new index every"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

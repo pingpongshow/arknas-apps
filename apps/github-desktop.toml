@@ -1,0 +1,56 @@
+title = "GitHub Desktop"
+kind = "Files"
+about = "The GitHub Desktop program for Git, in a window in the browser, to clone, commit and push repositories kept on the server."
+note = "Its page is at https, with its own certificate, and has no password unless set below."
+maker = "GitHub"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://github.com/desktop/desktop"
+docs = "https://docs.github.com/desktop"
+
+[app]
+image = "lscr.io/linuxserver/github-desktop:latest"
+web = "https://[IP]:[PORT:3001]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://desktop.github.com"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and home folder"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/config/Repositories"
+title = "Repositories"
+required = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

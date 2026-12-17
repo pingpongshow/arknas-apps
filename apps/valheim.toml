@@ -1,0 +1,109 @@
+title = "Valheim server"
+kind = "Games"
+about = "A server for Valheim, the Viking survival game, with backups of the world."
+note = "The game files are downloaded at the first start and can be large; that start takes a while."
+show = ["SRV_PWD"]
+maker = "Iron Gate"
+packer = "docker-steamcmd-server"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-steamcmd-server/tree/valheim"
+docs = "https://github.com/ich777/docker-steamcmd-server/tree/valheim#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ghcr.io/ich777/steamcmd:valheim"
+[app.pages]
+project = "https://www.valheimgame.com"
+[[app.ports]]
+outside = 2456
+inside = 2456
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 2457
+inside = 2457
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 2458
+inside = 2458
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}/serverfiles"
+inside = "/serverdata/serverfiles"
+title = "Game files and worlds"
+advanced = true
+[[app.folders]]
+outside = "{data}/steamcmd"
+inside = "/serverdata/steamcmd"
+title = "SteamCMD"
+advanced = true
+[[app.variables]]
+name = "GAME_ID"
+value = "896660"
+title = "Steam app number"
+help = "Add -beta and a branch name for another version."
+advanced = true
+[[app.variables]]
+name = "SRV_NAME"
+value = "ArkNAS Valheim"
+title = "Server name"
+[[app.variables]]
+name = "WORLD_NAME"
+value = "Dedicated"
+title = "World name"
+[[app.variables]]
+name = "SRV_PWD"
+value = "{secret}"
+title = "Server password"
+help = "At least 6 characters. It was made up for you."
+secret = true
+required = true
+[[app.variables]]
+name = "PUBLIC"
+value = "1"
+title = "Show in the server list"
+help = "1 shows it, 0 hides it."
+[[app.variables]]
+name = "BACKUP_FILES"
+value = "true"
+title = "Backups"
+advanced = true
+[[app.variables]]
+name = "BACKUP_INTERVAL"
+value = "62"
+title = "Minutes between backups"
+advanced = true
+[[app.variables]]
+name = "BACKUP_TO_KEEP"
+value = "24"
+title = "Backups to keep"
+advanced = true
+[[app.variables]]
+name = "ENABLE_BEPINEX"
+value = ""
+title = "BepInEx for mods"
+help = "true to turn it on."
+advanced = true
+[[app.variables]]
+name = "ENABLE_VALHEIMPLUS"
+value = ""
+title = "ValheimPlus"
+help = "true to turn it on."
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

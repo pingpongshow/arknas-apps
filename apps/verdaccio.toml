@@ -1,0 +1,30 @@
+title = "Verdaccio"
+kind = "Server"
+about = "Keeps npm packages of your own, and copies of public ones, for faster and private installs."
+maker = "Verdaccio"
+licence = "MIT"
+source = "https://github.com/verdaccio/verdaccio"
+docs = "https://verdaccio.org/docs/what-is-verdaccio"
+help = "https://github.com/verdaccio/verdaccio/discussions"
+
+[app]
+image = "verdaccio/verdaccio:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:4873]/"
+[app.pages]
+project = "https://verdaccio.org"
+[[app.ports]]
+outside = 4873
+inside = 4873
+protocol = "tcp"
+title = "Web page and registry"
+[[app.folders]]
+outside = "{data}"
+inside = "/verdaccio/storage"
+title = "The packages"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

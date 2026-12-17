@@ -1,0 +1,31 @@
+title = "Pullbox Anna's Archive provider"
+kind = "Downloads"
+about = "An optional direct-download provider for Pullbox: searches Anna's Archive metadata and resolves member fast-download links."
+note = "Needs Pullbox and an Anna's Archive membership. Register it in Pullbox with the same token."
+show = ["PULLBOX_PROVIDER_TOKEN"]
+maker = "pullboxapp"
+licence = "GPL-3.0"
+source = "https://github.com/pullboxapp/pullbox-direct-providers"
+docs = "https://github.com/pullboxapp/pullbox-direct-providers#readme"
+
+[app]
+image = "ghcr.io/pullboxapp/pullbox-provider-annas-archive:latest"
+user = "65532:65532"
+options = "--read-only --cap-drop=ALL --security-opt=no-new-privileges"
+[app.pages]
+project = "https://pullbox.app"
+[[app.ports]]
+outside = 8780
+inside = 8780
+protocol = "tcp"
+title = "API"
+[[app.variables]]
+name = "PULLBOX_PROVIDER_TOKEN"
+value = "{secret}{secret}"
+title = "Provider token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

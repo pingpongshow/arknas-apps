@@ -1,0 +1,44 @@
+title = "Activepieces"
+kind = "Server"
+about = "Automates work between hundreds of services, like Zapier, with flows made on a page, and AI steps."
+note = "The first visit to its page makes the account. Set Its address if you open it by another address."
+maker = "Activepieces"
+licence = "MIT, some parts paid"
+source = "https://github.com/activepieces/activepieces"
+docs = "https://www.activepieces.com/docs/install/options/docker"
+
+[app]
+image = "activepieces/activepieces:latest"
+web = "http://[IP]:[PORT:80]/"
+options = "--stop-timeout 705"
+[app.pages]
+project = "https://www.activepieces.com"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.activepieces"
+title = "Its database and files"
+advanced = true
+[[app.variables]]
+name = "AP_DB_TYPE"
+value = "PGLITE"
+title = "Kind of database"
+advanced = true
+[[app.variables]]
+name = "AP_REDIS_TYPE"
+value = "MEMORY"
+title = "Kind of queue"
+advanced = true
+[[app.variables]]
+name = "AP_FRONTEND_URL"
+value = "http://{host}:8080"
+title = "Its address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

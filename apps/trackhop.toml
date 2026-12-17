@@ -1,0 +1,45 @@
+title = "Trackhop"
+kind = "Media"
+about = "Keeps playlists in sync between Spotify, YouTube, TIDAL, Navidrome and other Subsonic servers, Jellyfin and Plex, on a schedule."
+note = "Sign in with any name and the password below. For a household, set several users on and sign in as admin; the others are invited from Users."
+show = ["SONGPORT_PASSWORD"]
+maker = "xlollx"
+licence = "AGPL-3.0"
+source = "https://github.com/xlollx/Trackhop"
+docs = "https://trackhop.org/guide/docker"
+
+[app]
+image = "xlollx/trackhop:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://trackhop.org"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings and syncs"
+advanced = true
+[[app.variables]]
+name = "SONGPORT_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "SONGPORT_URL"
+value = "http://{host}:8080"
+title = "Its address"
+[[app.variables]]
+name = "SONGPORT_MULTIUSER"
+value = "false"
+title = "Several users"
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

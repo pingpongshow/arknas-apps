@@ -1,0 +1,49 @@
+title = "Rotatarr"
+kind = "Media"
+about = "Keeps the Plex home screen fresh: rotates and shuffles collection rows on a schedule, with seasonal collections and a web page."
+note = "Set a username and password below: anyone who can open its page can change what Plex shows."
+maker = "Ehnkode"
+licence = "MIT"
+source = "https://github.com/Ehnkode/rotatarr"
+docs = "https://github.com/Ehnkode/rotatarr#readme"
+
+[app]
+image = "ghcr.io/ehnkode/rotatarr:latest"
+web = "http://[IP]:[PORT:7373]/"
+[app.pages]
+project = "https://github.com/Ehnkode/rotatarr"
+[[app.ports]]
+outside = 7373
+inside = 7373
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "ROTATARR_USERNAME"
+value = ""
+title = "Username"
+[[app.variables]]
+name = "ROTATARR_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

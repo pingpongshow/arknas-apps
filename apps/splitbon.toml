@@ -1,0 +1,45 @@
+title = "Splitbon"
+kind = "Home"
+about = "A Splitwise-style app for sharing costs in groups, with AI receipt scanning. Postgres is bundled inside the one container."
+note = "Receipt scanning needs an OpenAI, Anthropic or Ollama key or address. Source-available under the Business Source License."
+maker = "cyborcc"
+licence = "BUSL-1.1"
+source = "https://github.com/cyborcc/splitbon"
+docs = "https://github.com/cyborcc/splitbon#readme"
+
+[group]
+project = "https://github.com/cyborcc/splitbon"
+env = '''
+PORT=3000
+HOST={host}
+DATA={data}
+AUTH_SECRET={secret}{secret}
+AI_PROVIDER_PRIORITY=openai
+OPENAI_API_KEY=
+ANTHROPIC_API_KEY=
+OLLAMA_BASE_URL=
+ADMIN_EMAIL=
+TZ={zone}
+'''
+compose = '''
+services:
+  splitbon:
+    image: ghcr.io/cyborcc/splitbon:stable
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      NEXTAUTH_URL: http://${HOST}:${PORT}
+      AUTH_SECRET: ${AUTH_SECRET}
+      NEXTAUTH_SECRET: ${AUTH_SECRET}
+      AI_PROVIDER_PRIORITY: ${AI_PROVIDER_PRIORITY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+      - ${DATA}/uploads:/app/uploads
+    restart: unless-stopped
+'''

@@ -1,0 +1,73 @@
+title = "SWAG"
+kind = "Server"
+about = "A web server and reverse proxy (Nginx) that gets and renews free certificates by itself, with ready-made settings for many programs and fail2ban."
+note = "The server keeps ports 80 and 443, so it takes 4480 and 4445; forward 80 and 443 from your router to these. Proxy settings for your programs go into its folder, below nginx/proxy-confs."
+maker = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/linuxserver/docker-swag"
+docs = "https://docs.linuxserver.io/general/swag/"
+help = "https://discord.gg/YWrKVTn"
+needs = ["A domain name of your own."]
+
+[app]
+image = "lscr.io/linuxserver/swag:latest"
+web = "https://[IP]:[PORT:4445]/"
+options = "--cap-add NET_ADMIN"
+[app.pages]
+project = "https://www.linuxserver.io"
+[[app.ports]]
+outside = 4445
+inside = 443
+protocol = "tcp"
+title = "https, instead of 443"
+[[app.ports]]
+outside = 4480
+inside = 80
+protocol = "tcp"
+title = "http, instead of 80"
+help = "For certificates of Let's Encrypt."
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and certificates"
+[[app.variables]]
+name = "URL"
+value = ""
+title = "Domain"
+help = "Such as example.com."
+required = true
+[[app.variables]]
+name = "SUBDOMAINS"
+value = "wildcard"
+title = "Subdomains"
+help = "Comma-separated, such as www,cloud; wildcard needs dns."
+[[app.variables]]
+name = "VALIDATION"
+value = "dns"
+title = "Proof of the domain"
+help = "http or dns. dns needs DNSPLUGIN and the provider's keys in dns-conf."
+[[app.variables]]
+name = "DNSPLUGIN"
+value = "cloudflare"
+title = "DNS provider"
+advanced = true
+[[app.variables]]
+name = "EMAIL"
+value = ""
+title = "E-mail for certificate notices"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

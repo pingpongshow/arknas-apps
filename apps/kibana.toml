@@ -1,0 +1,32 @@
+title = "Kibana"
+kind = "Server"
+about = "Searches and shows what Elasticsearch keeps, with dashboards, charts and a view of logs."
+note = "The first visit to its page asks for a token from Elasticsearch: open Elasticsearch's console and run bin/elasticsearch-create-enrollment-token -s kibana. Its image has no tag that moves with new versions; keep it at the same version as Elasticsearch."
+maker = "Elastic"
+licence = "AGPL-3.0"
+source = "https://github.com/elastic/kibana"
+docs = "https://www.elastic.co/docs/explore-analyze"
+help = "https://discuss.elastic.co"
+needs = ["Elasticsearch."]
+
+[app]
+image = "kibana:9.5.7"
+user = "99:0"
+web = "http://[IP]:[PORT:5601]/"
+[app.pages]
+project = "https://www.elastic.co/kibana"
+[[app.ports]]
+outside = 5601
+inside = 5601
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/usr/share/kibana/data"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

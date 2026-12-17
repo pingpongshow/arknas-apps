@@ -1,0 +1,41 @@
+title = "QuestDB"
+kind = "Server"
+about = "A fast database for time series, with SQL, a web console and the InfluxDB and PostgreSQL interfaces."
+note = "Its web console has no password; set one in server.conf in its folder before others can reach it."
+maker = "QuestDB"
+licence = "Apache-2.0"
+source = "https://github.com/questdb/questdb"
+docs = "https://questdb.com/docs/"
+
+[app]
+image = "questdb/questdb:latest"
+web = "http://[IP]:[PORT:9000]/"
+[app.pages]
+project = "https://questdb.com"
+[[app.ports]]
+outside = 9000
+inside = 9000
+protocol = "tcp"
+title = "Web console and interface"
+[[app.ports]]
+outside = 8812
+inside = 8812
+protocol = "tcp"
+title = "PostgreSQL interface"
+advanced = true
+[[app.ports]]
+outside = 9009
+inside = 9009
+protocol = "tcp"
+title = "InfluxDB line interface"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/questdb"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

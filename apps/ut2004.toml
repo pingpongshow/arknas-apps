@@ -1,0 +1,71 @@
+title = "Unreal Tournament 2004 server"
+kind = "Games"
+about = "A server for Unreal Tournament 2004, the classic arena shooter, with your own maps and mutators."
+note = "The game files are downloaded at the first start and can be large; that start takes a while. It needs a UT2004 server CD key, given below at the first start. Add maps and mutators in addons in its folder."
+maker = "Epic Games"
+packer = "PhasecoreX"
+licence = "The game's own licence"
+source = "https://github.com/PhasecoreX/docker-ut2004-server"
+docs = "https://github.com/PhasecoreX/docker-ut2004-server#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "phasecorex/ut2004-server:latest"
+[app.pages]
+project = "https://www.unrealtournament.com"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 7778
+inside = 7778
+protocol = "udp"
+title = "Server query"
+advanced = true
+[[app.ports]]
+outside = 7787
+inside = 7787
+protocol = "udp"
+title = "GameSpy query"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Game files, addons and settings"
+advanced = true
+[[app.variables]]
+name = "CD_KEY"
+value = ""
+title = "Server CD key"
+secret = true
+[[app.variables]]
+name = "MAP_NAME"
+value = "DM-Antalus"
+title = "First map"
+[[app.variables]]
+name = "GAME_TYPE"
+value = "xGame.xDeathMatch"
+title = "Game type"
+[[app.variables]]
+name = "MUTATORS"
+value = ""
+title = "Mutators"
+help = "Comma separated, no spaces."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

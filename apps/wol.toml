@@ -1,0 +1,39 @@
+title = "Wake-on-LAN"
+kind = "Server"
+about = "A small web page and command-line tool to wake the computers on your network with Wake-on-LAN, showing which ones are already on."
+note = "Uses host networking, which its docs need for sending wake-up packets on the home network; its page is on port 7780. List your machines' names, MAC addresses and IPs in config.yaml in its folder, then restart it."
+maker = "Trugamr"
+licence = "MIT"
+source = "https://github.com/Trugamr/wol"
+docs = "https://github.com/Trugamr/wol#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:7780/"
+image = "ghcr.io/trugamr/wol:latest"
+command = "serve"
+[app.pages]
+project = "https://github.com/Trugamr/wol"
+[[app.folders]]
+outside = "{data}/config.yaml"
+inside = "/etc/wol/config.yaml"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yaml"
+text = """
+machines:
+  - name: desktop
+    mac: "00:11:22:33:44:55"
+    ip: "192.168.1.100"
+server:
+  listen: ":7780"
+ping:
+  privileged: false
+"""

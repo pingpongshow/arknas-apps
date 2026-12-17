@@ -1,0 +1,61 @@
+title = "HedgeDoc"
+kind = "Files"
+about = "Write Markdown notes together in real time in the browser, with diagrams, math, slides and sharing by link."
+note = "It is two containers that belong together: HedgeDoc and its database. Make your account at the first visit."
+maker = "HedgeDoc"
+packer = "linuxserver"
+licence = "AGPL-3.0"
+source = "https://github.com/hedgedoc/hedgedoc"
+docs = "https://docs.linuxserver.io/images/docker-hedgedoc/"
+
+[group]
+icons = { hedgedoc-db = "mariadb" }
+project = "https://hedgedoc.org"
+env = '''
+PORT=3027
+DATA={data}
+DB_PASSWORD={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  hedgedoc:
+    image: lscr.io/linuxserver/hedgedoc:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+      DB_HOST: hedgedoc-db
+      DB_PORT: "3306"
+      DB_USER: hedgedoc
+      DB_PASS: ${DB_PASSWORD}
+      DB_NAME: hedgedoc
+      CMD_DOMAIN: ${HOST}:${PORT}
+      CMD_URL_ADDPORT: "false"
+      CMD_PROTOCOL_USESSL: "false"
+    volumes:
+      - ${DATA}/config:/config
+    depends_on:
+      hedgedoc-db:
+        condition: service_healthy
+    restart: unless-stopped
+  hedgedoc-db:
+    image: mariadb:11
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: hedgedoc
+      MARIADB_USER: hedgedoc
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+'''

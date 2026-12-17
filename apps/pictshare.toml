@@ -1,0 +1,28 @@
+title = "PictShare"
+kind = "Files"
+about = "PictShare hosts pictures, GIFs, videos and text for sharing by link, with resizing and filters given in the link."
+note = "Anyone who can reach the page can upload; set an upload code in its settings to limit that."
+maker = "HaschekSolutions"
+licence = "AGPL-3.0"
+source = "https://github.com/HaschekSolutions/pictshare"
+docs = "https://github.com/HaschekSolutions/pictshare/blob/master/rtfm/DOCKER.md"
+
+[app]
+image = "hascheksolutions/pictshare:latest"
+web = "http://[IP]:[PORT:8203]/"
+[app.pages]
+project = "https://www.pictshare.net"
+[[app.ports]]
+outside = 8203
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/www/data"
+title = "Uploads"
+[[app.variables]]
+name = "MAX_UPLOAD_SIZE"
+value = "50"
+title = "Largest upload (MB)"
+advanced = true

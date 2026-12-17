@@ -1,0 +1,37 @@
+title = "Printventory"
+kind = "Files"
+about = "A library for 3D print files (STL, 3MF, STEP) with previews, tags and collections, plus an inventory of filament and printed things."
+maker = "TechJeeper"
+licence = "MIT"
+source = "https://github.com/TechJeeper/Printventory"
+docs = "https://github.com/TechJeeper/Printventory#readme"
+
+[app]
+image = "printventory/printventory:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://printventory.com"
+[[app.ports]]
+outside = 5002
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.config/printventory"
+title = "Its settings and database"
+[[app.folders]]
+outside = ""
+inside = "/models"
+title = "Your 3D models"
+required = true
+[[app.variables]]
+name = "STL_HOME"
+value = "/models"
+title = "Models folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

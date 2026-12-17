@@ -1,0 +1,30 @@
+title = "FCaptcha"
+kind = "Server"
+about = "A self-hosted CAPTCHA service for forms: a browser widget, a demo page and a server-side endpoint that checks tokens."
+note = "The demo is at /demo/. Your own site's server checks tokens with the verification secret."
+maker = "WebDecoy"
+licence = "MIT"
+source = "https://github.com/WebDecoy/FCaptcha"
+docs = "https://github.com/WebDecoy/FCaptcha#readme"
+
+[app]
+image = "ghcr.io/webdecoy/fcaptcha:latest"
+web = "http://[IP]:[PORT:3086]/demo/"
+[app.pages]
+project = "https://webdecoy.com/product/fcaptcha/"
+[[app.ports]]
+outside = 3086
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "FCAPTCHA_SECRET"
+value = "{secret:hex64}"
+title = "Signing secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "FCAPTCHA_VERIFY_SECRET"
+value = "{secret:hex64}"
+title = "Verification secret"
+secret = true

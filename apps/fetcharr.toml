@@ -1,0 +1,68 @@
+title = "Fetcharr"
+kind = "Downloads"
+about = "Has Sonarr and Radarr search again for missing items and better versions, a few at a time on a schedule, so that old gaps get filled."
+note = "Add more arrs with _1, _2 and so on after the name, for example SONARR_1_URL."
+maker = "egg82"
+licence = "MIT"
+source = "https://github.com/egg82/fetcharr"
+docs = "https://github.com/egg82/fetcharr#readme"
+
+[app]
+image = "egg82/fetcharr:latest"
+[app.pages]
+project = "https://github.com/egg82/fetcharr"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/app/cache"
+title = "Cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/plugins"
+inside = "/app/plugins"
+title = "Plugins"
+advanced = true
+[[app.variables]]
+name = "SONARR_0_URL"
+value = ""
+title = "Sonarr address"
+help = "For example http://server:8989"
+[[app.variables]]
+name = "SONARR_0_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "RADARR_0_URL"
+value = ""
+title = "Radarr address"
+help = "For example http://server:7878"
+[[app.variables]]
+name = "RADARR_0_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true
+[[app.variables]]
+name = "SEARCH_AMOUNT"
+value = "5"
+title = "Items per search"
+advanced = true
+[[app.variables]]
+name = "SEARCH_INTERVAL"
+value = "1hour"
+title = "Time between searches"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

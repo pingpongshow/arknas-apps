@@ -1,0 +1,55 @@
+title = "Home Assistant Time Machine"
+kind = "Home"
+about = "A time machine for your Home Assistant configuration: it backs up the YAML of automations, scripts, dashboards, ESPHome files and packages, lets you browse and search old versions with a side-by-side diff, and restores single items."
+note = "Sign in as hatm with the password below. Mount Home Assistant's configuration folder and a folder for the backups. Address and token are optional here; you can enter them in its settings instead."
+maker = "saihgupr"
+licence = "MIT"
+source = "https://github.com/saihgupr/HomeAssistantTimeMachine"
+docs = "https://github.com/saihgupr/HomeAssistantTimeMachine#readme"
+
+[app]
+image = "ghcr.io/saihgupr/homeassistanttimemachine:latest"
+web = "http://[IP]:[PORT:54000]/"
+[app.pages]
+project = "https://github.com/saihgupr/HomeAssistantTimeMachine"
+[[app.ports]]
+outside = 54000
+inside = 54000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/config"
+title = "Home Assistant's configuration folder"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Backups"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "HATM_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "HOME_ASSISTANT_URL"
+value = ""
+title = "Home Assistant address"
+help = "For example http://this-server:8123."
+[[app.variables]]
+name = "LONG_LIVED_ACCESS_TOKEN"
+value = ""
+title = "Home Assistant token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

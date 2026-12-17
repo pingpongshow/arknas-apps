@@ -1,0 +1,26 @@
+title = "GPU Hot"
+kind = "Server"
+about = "Shows live use, temperature, power and memory of Nvidia graphics cards on a web page, with charts and the processes using each card."
+note = "Needs an Nvidia card and the Nvidia driver plugin."
+maker = "psalias2006"
+licence = "MIT"
+source = "https://github.com/psalias2006/gpu-hot"
+docs = "https://psalias2006.github.io/gpu-hot/"
+
+[app]
+image = "ghcr.io/psalias2006/gpu-hot:latest"
+web = "http://[IP]:[PORT:1312]/"
+options = "--gpus all"
+[app.pages]
+project = "https://psalias2006.github.io/gpu-hot/"
+[[app.ports]]
+outside = 1312
+inside = 1312
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "NVIDIA_SMI"
+value = "false"
+title = "Read through nvidia-smi"
+choices = ["false", "true"]
+advanced = true

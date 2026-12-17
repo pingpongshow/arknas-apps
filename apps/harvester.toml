@@ -1,0 +1,45 @@
+title = "Harvester"
+kind = "Media"
+about = "Compares your Plex library with the remote Plex servers shared with you and lists what you're missing, indexes FTP sources to fetch it automatically, and manages MKV audio tracks with MKVToolNix."
+note = "Open its page and sign in to Plex there. Mount the folder that holds your libraries and FTP inbox at /media, and use paths under /media in its settings."
+maker = "MisterK-Qc"
+licence = "MIT"
+source = "https://github.com/MisterK-Qc/harvester"
+docs = "https://github.com/MisterK-Qc/harvester#readme"
+
+[app]
+image = "misterkqc/harvester:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/MisterK-Qc/harvester"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, cache and logs"
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "HARVESTER_CONFIG_DIR"
+value = "/config"
+title = "Settings path inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

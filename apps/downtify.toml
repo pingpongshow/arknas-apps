@@ -1,0 +1,29 @@
+title = "Downtify"
+kind = "Downloads"
+about = "Downloads Spotify songs, albums and playlists you paste, by finding them on YouTube with spotDL, and tags them."
+note = "Its page has no password."
+maker = "Downtify"
+licence = "AGPL-3.0"
+source = "https://github.com/henriquesebastiao/downtify"
+docs = "https://github.com/henriquesebastiao/downtify#readme"
+
+[app]
+image = "henriquesebastiao/downtify:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/henriquesebastiao/downtify"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Music"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

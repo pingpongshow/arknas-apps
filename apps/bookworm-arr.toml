@@ -1,0 +1,54 @@
+title = "Bookworm"
+kind = "Media"
+about = "Downloads the Audible books you bought, with your own Audible sign-in, and converts them to M4B or MP3 with covers, chapters and series details."
+note = "Signs in to your Audible account."
+maker = "mottipython"
+licence = "AGPL-3.0"
+source = "https://github.com/mottipython/bookworm-arr"
+docs = "https://github.com/mottipython/bookworm-arr#readme"
+
+[app]
+image = "ghcr.io/mottipython/bookworm-arr:latest"
+web = "http://[IP]:[PORT:8486]/"
+[app.pages]
+project = "https://github.com/mottipython/bookworm-arr"
+[[app.ports]]
+outside = 8486
+inside = 8484
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/audiobooks"
+title = "Audiobooks"
+required = true
+[[app.folders]]
+outside = "{data}/downloads"
+inside = "/downloads"
+title = "Downloads"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "BOOKWORM_BASE_URL"
+value = ""
+title = "Public address"
+advanced = true

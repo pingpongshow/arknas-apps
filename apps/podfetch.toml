@@ -1,0 +1,44 @@
+title = "PodFetch"
+kind = "Media"
+about = "Downloads and plays your podcasts, finds new ones, and syncs with gPodder apps."
+note = "Its page has no password unless you set one in its variables. Untested: user override."
+maker = "PodFetch"
+licence = "Apache-2.0"
+source = "https://github.com/SamTV12345/PodFetch"
+docs = "https://samtv12345.github.io/PodFetch/"
+
+[app]
+image = "samuel19982/podfetch:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/SamTV12345/PodFetch"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/app/db"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/app/podcasts"
+title = "Podcasts"
+required = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = "sqlite:///app/db/podcast.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "POLLING_INTERVAL"
+value = "60"
+title = "Check for episodes every, minutes"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

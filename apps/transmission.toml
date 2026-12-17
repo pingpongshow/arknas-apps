@@ -1,6 +1,7 @@
 title = "Transmission"
 kind = "Downloads"
 about = "Loads files with BitTorrent, with a simple web page."
+show = ["PASS"]
 maker = "Transmission"
 packer = "LinuxServer.io"
 licence = "GPL-2.0"

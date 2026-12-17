@@ -1,0 +1,29 @@
+title = "Bifrost"
+kind = "Server"
+about = "An AI gateway: one OpenAI-compatible API in front of many AI providers, with routing, fallbacks, keys per user, budgets and a dashboard."
+note = "Anyone who can reach it can use your provider keys; keep it on your own network or turn on its sign-in."
+maker = "Maxim"
+licence = "Apache-2.0"
+source = "https://github.com/maximhq/bifrost"
+docs = "https://docs.getbifrost.ai"
+
+[app]
+image = "maximhq/bifrost:latest"
+web = "http://[IP]:[PORT:8196]/"
+[app.pages]
+project = "https://www.getmaxim.ai/bifrost"
+[[app.ports]]
+outside = 8196
+inside = 8080
+protocol = "tcp"
+title = "Dashboard and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

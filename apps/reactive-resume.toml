@@ -1,0 +1,57 @@
+title = "Reactive Resume"
+kind = "Home"
+about = "Write and design résumés in the browser with many templates, share them by link and download them as PDF, with optional AI help."
+note = "It is two containers that belong together: Reactive Resume and its database. Make your account at the first visit; turn off sign-ups afterwards if others can reach it."
+maker = "Amruth Pillai"
+licence = "MIT"
+source = "https://github.com/amruthpillai/reactive-resume"
+docs = "https://docs.rxresu.me"
+
+[group]
+icons = { postgres = "postgres" }
+project = "https://rxresu.me"
+env = '''
+PORT=3019
+DATA={data}
+DB_PASSWORD={secret}
+AUTH_SECRET={secret}{secret}
+ENCRYPTION_SECRET={secret}{secret}
+DISABLE_SIGNUPS=false
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  reactive-resume:
+    image: amruthpillai/reactive-resume:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      APP_URL: http://${HOST}:${PORT}
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@postgres:5432/postgres
+      AUTH_SECRET: ${AUTH_SECRET}
+      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET}
+      FLAG_DISABLE_SIGNUPS: ${DISABLE_SIGNUPS}
+    volumes:
+      - ${DATA}/data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "postgres"]
+      interval: 10s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+'''

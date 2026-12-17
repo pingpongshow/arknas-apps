@@ -1,0 +1,34 @@
+title = "Orbia"
+kind = "Server"
+about = "A fast link launcher: save your favourite links and open any of them in three keystrokes."
+note = "On the first visit, choose a password of at least 12 characters. The project states no licence."
+maker = "Ranitzky"
+licence = "No licence given"
+source = "https://github.com/Ranitzky/orbia"
+docs = "https://github.com/Ranitzky/orbia#readme"
+
+[app]
+image = "ghcr.io/ranitzky/orbia:latest"
+web = "http://[IP]:[PORT:8726]/"
+[app.pages]
+project = "https://github.com/Ranitzky/orbia"
+[[app.ports]]
+outside = 8726
+inside = 8726
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Links database"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true

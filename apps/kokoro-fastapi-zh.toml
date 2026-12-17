@@ -1,0 +1,37 @@
+title = "Kokoro FastAPI (Chinese)"
+kind = "Server"
+about = "An OpenAI-compatible text-to-speech API with a web page, using the Chinese Kokoro-82M v1.1 model, on CPU."
+maker = "hsiang-han"
+licence = "Apache-2.0"
+source = "https://github.com/hsiang-han/Kokoro-FastAPI-zh"
+docs = "https://github.com/hsiang-han/Kokoro-FastAPI-zh#readme"
+
+[app]
+image = "ghcr.io/hsiang-han/kokoro-fastapi-zh-cpu:latest"
+web = "http://[IP]:[PORT:8880]/web"
+[app.pages]
+project = "https://github.com/hsiang-han/Kokoro-FastAPI-zh"
+[[app.ports]]
+outside = 8880
+inside = 8880
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}/models"
+inside = "/app/api/src/models"
+title = "Models"
+advanced = true
+[[app.folders]]
+outside = "{data}/voices"
+inside = "/app/api/src/voices"
+title = "Voices"
+advanced = true
+[[app.variables]]
+name = "DEFAULT_VOICE"
+value = "zf_094"
+title = "Default voice"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

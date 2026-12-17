@@ -1,0 +1,39 @@
+title = "Apache Hop Web"
+kind = "Server"
+about = "Apache Hop's designer in the browser, to build and run data pipelines and workflows that move and transform data between databases, files and services."
+note = "No sign-in of its own; keep it off the internet or behind one. Save projects under /hop/projects."
+maker = "Apache Software Foundation"
+licence = "Apache-2.0"
+source = "https://github.com/apache/hop"
+docs = "https://hop.apache.org/manual/latest/hop-web-docker.html"
+
+[app]
+image = "apache/hop-web:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://hop.apache.org"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/hop"
+title = "Configuration, projects and audit data"
+advanced = true
+[[app.variables]]
+name = "HOP_CONFIG_FOLDER"
+value = "/hop/config"
+title = "Config folder"
+advanced = true
+[[app.variables]]
+name = "HOP_AUDIT_FOLDER"
+value = "/hop/audit"
+title = "Audit folder"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

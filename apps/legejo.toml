@@ -1,0 +1,39 @@
+title = "Legejo"
+kind = "Media"
+about = "An e-book library built around EPUB, with a web reader, Kobo and KOReader sync, OPDS, Send to Kindle, audiobooks as private podcasts and shared shelves."
+note = "The first visit makes the admin account, so open it straight away. Kobo sync and links in mail need its address, set on the Admin page."
+maker = "jularboolean"
+licence = "AGPL-3.0"
+source = "https://github.com/jularboolean/legejo"
+docs = "https://github.com/jularboolean/legejo#running-legejo"
+
+[app]
+image = "slurvdjur/legejo:1"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://legejo.se"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its library and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/import"
+inside = "/import"
+title = "Import folder"
+advanced = true
+[[app.variables]]
+name = "LEGEJO_IMPORT_DIR"
+value = "/import"
+title = "Import folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

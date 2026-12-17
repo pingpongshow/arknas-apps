@@ -1,0 +1,43 @@
+title = "Twingate Connector"
+kind = "Server"
+about = "Lets the people of your Twingate network reach programs at home, without opening ports."
+note = "It has no page. Make a connector in the Twingate admin page and copy its values here. ArkNAS has Tailscale built in for the same."
+maker = "Twingate"
+licence = "Proprietary, free for small use"
+source = "https://hub.docker.com/r/twingate/connector"
+docs = "https://www.twingate.com/docs/deploy-connector-with-docker-compose"
+needs = ["A Twingate account."]
+
+[app]
+image = "twingate/connector:1"
+options = "--sysctl 'net.ipv4.ping_group_range=0 2147483647'"
+[app.pages]
+project = "https://www.twingate.com"
+[[app.variables]]
+name = "TWINGATE_NETWORK"
+value = ""
+title = "Name of your network"
+help = "The part before .twingate.com."
+required = true
+[[app.variables]]
+name = "TWINGATE_ACCESS_TOKEN"
+value = ""
+title = "Access token"
+secret = true
+required = true
+[[app.variables]]
+name = "TWINGATE_REFRESH_TOKEN"
+value = ""
+title = "Refresh token"
+secret = true
+required = true
+[[app.variables]]
+name = "TWINGATE_LABEL_HOSTNAME"
+value = "arknas"
+title = "Name shown in Twingate"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

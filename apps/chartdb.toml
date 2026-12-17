@@ -1,0 +1,44 @@
+title = "ChartDB"
+kind = "Server"
+about = "Draws database diagrams from your schema: run one query on PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse and others, paste the result, then edit tables and relations and export SQL for another database, with optional AI help."
+note = "Diagrams are kept in your browser, not on the server. AI features need an OpenAI key, or the address and model name of a compatible server."
+maker = "ChartDB"
+licence = "AGPL-3.0"
+source = "https://github.com/chartdb/chartdb"
+docs = "https://github.com/chartdb/chartdb#getting-started"
+
+[app]
+image = "ghcr.io/chartdb/chartdb:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://chartdb.io/"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "DISABLE_ANALYTICS"
+value = "true"
+title = "Turn off usage analytics"
+choices = ["true", "false"]
+[[app.variables]]
+name = "OPENAI_API_KEY"
+value = ""
+title = "OpenAI key"
+secret = true
+[[app.variables]]
+name = "OPENAI_API_ENDPOINT"
+value = ""
+title = "Compatible AI server address"
+advanced = true
+[[app.variables]]
+name = "LLM_MODEL_NAME"
+value = ""
+title = "Model name for that server"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

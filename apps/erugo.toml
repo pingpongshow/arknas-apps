@@ -1,0 +1,28 @@
+title = "Erugo"
+kind = "Files"
+about = "Sends large files and folders to people by link, with passwords, expiry and reverse shares, like WeTransfer."
+note = "The first visit to its page makes the administrator."
+maker = "Erugo"
+licence = "MIT"
+source = "https://github.com/ErugoOSS/Erugo"
+docs = "https://github.com/ErugoOSS/Erugo#readme"
+
+[app]
+image = "wardy784/erugo:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://erugo.app"
+[[app.ports]]
+outside = 9998
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/www/html/storage"
+title = "Its database and shared files"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

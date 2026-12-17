@@ -1,0 +1,24 @@
+title = "Grafana Image Renderer"
+kind = "Server"
+about = "Lets Grafana make pictures and PDF files of its panels and dashboards."
+note = "It has no page of its own. In Grafana, set GF_RENDERING_SERVER_URL to http://<this server>:8081/render and GF_RENDERING_CALLBACK_URL to Grafana's own address."
+maker = "Grafana Labs"
+licence = "Apache-2.0"
+source = "https://github.com/grafana/grafana-image-renderer"
+docs = "https://grafana.com/docs/grafana/latest/setup-grafana/image-rendering/"
+needs = ["Grafana."]
+
+[app]
+image = "grafana/grafana-image-renderer:latest"
+[app.pages]
+project = "https://github.com/grafana/grafana-image-renderer"
+[[app.ports]]
+outside = 8081
+inside = 8081
+protocol = "tcp"
+title = "For Grafana"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

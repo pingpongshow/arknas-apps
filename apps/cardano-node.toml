@@ -1,0 +1,38 @@
+title = "Cardano node"
+kind = "Server"
+about = "A Cardano blockchain node with the Guild Operators' tools (gLiveView, CNTools), for running a relay or a stake pool."
+note = "The chain is large (well over 200 GB on mainnet); with Mithril on it starts from a verified snapshot instead of syncing from the start."
+maker = "Cardano Community Guild Operators"
+licence = "MIT"
+source = "https://github.com/cardano-community/guild-operators"
+docs = "https://cardano-community.github.io/guild-operators/docker/docker/"
+
+[app]
+image = "cardanocommunity/cardano-node:latest"
+[app.pages]
+project = "https://cardano-community.github.io/guild-operators"
+[[app.ports]]
+outside = 6000
+inside = 6000
+protocol = "tcp"
+title = "Peers"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/opt/cardano/cnode/db"
+title = "Chain data"
+[[app.folders]]
+outside = "{data}/priv"
+inside = "/opt/cardano/cnode/priv"
+title = "Keys and private files"
+advanced = true
+[[app.variables]]
+name = "NETWORK"
+value = "mainnet"
+title = "Network"
+choices = ["mainnet", "preprod", "preview", "guild"]
+[[app.variables]]
+name = "MITHRIL_DOWNLOAD"
+value = "Y"
+title = "Start from a Mithril snapshot"
+choices = ["Y", "N"]
+advanced = true

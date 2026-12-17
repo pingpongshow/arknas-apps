@@ -1,0 +1,28 @@
+title = "Marqius Kern"
+kind = "Files"
+about = "A PDF server that answers Gotenberg's API, so Paperless-ngx and other Gotenberg clients can convert HTML, Office files and Markdown to PDF and merge PDFs with it."
+note = "Free for personal and open-source use with a free Community key; business use needs a paid licence. No web page; point Gotenberg clients at http://this-server:3000."
+maker = "Marqius"
+licence = "Proprietary, free for personal use"
+source = "https://hub.docker.com/r/marqius/kern"
+docs = "https://marqius.com/gotenberg/"
+
+[app]
+image = "marqius/kern:latest"
+[app.pages]
+project = "https://marqius.com/gotenberg/"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "API"
+[[app.variables]]
+name = "MARQIUS_LICENCE"
+value = ""
+title = "Licence key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

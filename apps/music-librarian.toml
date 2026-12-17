@@ -1,0 +1,68 @@
+title = "Music Librarian"
+kind = "Media"
+about = "Fills a Navidrome and Soulbeet music library by your household's taste: seeds from what you play, finds similar music and downloads it in FLAC where it can, resuming where it left off."
+note = "Needs Soulbeet and Navidrome. Fill in the keys in config.env in its config folder after first start. Keep it on your home network only."
+maker = "asherflynt"
+licence = "MIT"
+source = "https://github.com/asherflynt/music-librarian"
+docs = "https://github.com/asherflynt/music-librarian#readme"
+
+[app]
+image = "ghcr.io/asherflynt/music-librarian:latest"
+web = "http://[IP]:[PORT:8730]/"
+[app.pages]
+project = "https://github.com/asherflynt/music-librarian"
+[[app.ports]]
+outside = 8730
+inside = 8730
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings and keys"
+advanced = true
+[[app.folders]]
+outside = "{data}/state"
+inside = "/data"
+title = "Progress database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music library"
+required = true
+read_only = true
+[[app.variables]]
+name = "SOULBEET_URL"
+value = ""
+title = "Soulbeet address"
+[[app.variables]]
+name = "NAVIDROME_URL"
+value = ""
+title = "Navidrome address"
+[[app.variables]]
+name = "TAUTULLI_URL"
+value = ""
+title = "Tautulli address"
+advanced = true
+[[app.variables]]
+name = "MUSIC_PATH"
+value = "/music"
+title = "Music path"
+advanced = true
+[[app.variables]]
+name = "FREE_SPACE_PATH"
+value = "/music"
+title = "Free-space path"
+advanced = true
+[[app.variables]]
+name = "TARGET_FOLDER"
+value = "/music"
+title = "Library path as Soulbeet sees it"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

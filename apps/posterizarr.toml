@@ -1,0 +1,50 @@
+title = "Posterizarr"
+kind = "Media"
+about = "Makes matching artwork for Plex, Jellyfin and Emby: posters, season art, backgrounds and title cards from TMDb, TheTVDB and Fanart.tv, with dynamic overlays and cleanup of unused Plex images."
+note = "Open its page and fill in the media server and artwork-source settings there. Set its schedule in the page's Scheduler."
+maker = "fscorrupt"
+licence = "GPL-3.0"
+source = "https://github.com/fscorrupt/posterizarr"
+docs = "https://fscorrupt.github.io/posterizarr/installation/"
+
+[app]
+image = "ghcr.io/fscorrupt/posterizarr:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://fscorrupt.github.io/posterizarr/"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/assets"
+inside = "/assets"
+title = "Made artwork"
+advanced = true
+[[app.folders]]
+outside = "{data}/assetsbackup"
+inside = "/assetsbackup"
+title = "Artwork backups"
+advanced = true
+[[app.folders]]
+outside = "{data}/manualassets"
+inside = "/manualassets"
+title = "Your own artwork"
+advanced = true
+[[app.variables]]
+name = "RUN_TIME"
+value = "disabled"
+title = "Run times"
+help = "Leave disabled when using the page's Scheduler."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

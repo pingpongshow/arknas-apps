@@ -1,0 +1,76 @@
+title = "llama.cpp (Nvidia)"
+kind = "Server"
+about = "llama.cpp's server for Nvidia cards in router mode: serves the GGUF models in a folder, loading and unloading them as asked, with an OpenAI-compatible API and a chat page."
+note = "Needs an Nvidia card and the Nvidia driver plugin."
+maker = "ggml"
+licence = "MIT"
+source = "https://github.com/ggml-org/llama.cpp"
+docs = "https://github.com/ggml-org/llama.cpp/tree/master/tools/server"
+
+[app]
+image = "ghcr.io/ggml-org/llama.cpp:server-cuda"
+web = "http://[IP]:[PORT:8080]/"
+options = "--gpus all"
+[app.pages]
+project = "https://github.com/ggml-org/llama.cpp"
+[[app.ports]]
+outside = 8093
+inside = 8080
+protocol = "tcp"
+title = "Chat page and API"
+[[app.folders]]
+outside = ""
+inside = "/models"
+title = "GGUF models"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.cache/llama.cpp"
+title = "Model cache"
+advanced = true
+[[app.variables]]
+name = "LLAMA_ARG_MODELS_DIR"
+value = "/models"
+title = "Model folder"
+advanced = true
+[[app.variables]]
+name = "LLAMA_ARG_MODELS_MAX"
+value = "1"
+title = "Models loaded at once"
+help = "0 means no limit."
+advanced = true
+[[app.variables]]
+name = "LLAMA_ARG_N_GPU_LAYERS"
+value = "99"
+title = "Layers on the graphics card"
+advanced = true
+[[app.variables]]
+name = "LLAMA_ARG_CTX_SIZE"
+value = "16384"
+title = "Context size (tokens)"
+advanced = true
+[[app.variables]]
+name = "LLAMA_ARG_HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "LLAMA_ARG_PORT"
+value = "8080"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "NVIDIA_VISIBLE_DEVICES"
+value = "all"
+title = "Nvidia cards"
+advanced = true
+[[app.variables]]
+name = "NVIDIA_DRIVER_CAPABILITIES"
+value = "compute,utility"
+title = "Nvidia driver features"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

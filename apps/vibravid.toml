@@ -1,0 +1,70 @@
+title = "VibraVid"
+kind = "Downloads"
+about = "Downloads films, series and anime from streaming sites and HLS or DASH streams, with a web page for searching, a queue, a watchlist and hooks for Sonarr and Radarr."
+note = "Sign in as admin with the password in its settings. Some sites need an account of yours; see its login guide."
+show = ["VIBRAVID_PASSWORD"]
+maker = "AstraeLabs"
+licence = "GPL-3.0"
+source = "https://github.com/AstraeLabs/VibraVid"
+docs = "https://astraelabs.github.io/VibraVid/docker/"
+
+[app]
+image = "ghcr.io/astraelabs/vibravid:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://astraelabs.github.io/VibraVid/"
+[[app.ports]]
+outside = 8026
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/app/Video"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = "{data}/conf"
+inside = "/app/Conf"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "VIBRAVID_USERNAME"
+value = "admin"
+title = "User name"
+[[app.variables]]
+name = "VIBRAVID_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "DJANGO_SECRET_KEY"
+value = "{secret:len50}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

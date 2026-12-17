@@ -1,0 +1,60 @@
+title = "Botdarr"
+kind = "Media"
+about = "Botdarr is a chat bot for Radarr, Sonarr and Lidarr: search and add films, shows and music, and see downloads, from Telegram, Discord, Matrix or Slack."
+note = "Set up here for Telegram and Radarr; Sonarr, Lidarr and other chats take more variables, as its docs say."
+maker = "shayaantx"
+licence = "GPL-3.0"
+source = "https://github.com/shayaantx/botdarr"
+docs = "https://github.com/shayaantx/botdarr#readme"
+
+[app]
+image = "shayaantx/botdarr:latest"
+[app.pages]
+project = "https://github.com/shayaantx/botdarr"
+[[app.folders]]
+outside = "{data}/database"
+inside = "/home/botdarr/database"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/home/botdarr/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "TELEGRAM_TOKEN"
+value = ""
+title = "Telegram bot token"
+required = true
+secret = true
+[[app.variables]]
+name = "TELEGRAM_PRIVATE_CHANNELS"
+value = ""
+title = "Telegram channels"
+help = "Such as name:id, as its docs say."
+required = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+help = "Such as http://192.168.1.10:7878"
+required = true
+[[app.variables]]
+name = "RADARR_TOKEN"
+value = ""
+title = "Radarr API key"
+required = true
+secret = true
+[[app.variables]]
+name = "RADARR_DEFAULT_PROFILE"
+value = "HD-1080p"
+title = "Radarr quality profile"
+[[app.variables]]
+name = "RADARR_PATH"
+value = "/media"
+title = "Radarr root folder"
+[[app.variables]]
+name = "COMMAND_PREFIX"
+value = "!"
+title = "Command prefix"
+advanced = true

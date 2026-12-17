@@ -1,0 +1,54 @@
+title = "Hermes Workspace"
+kind = "Server"
+about = "A browser workspace for the Hermes AI agent: chat, files, terminals, tools and the agent's dashboard in one place."
+note = "Needs a Hermes Agent; set its API address, and the API key it uses. Keep it on your home network."
+show = ["HERMES_PASSWORD"]
+maker = "outsourc-e"
+licence = "MIT"
+source = "https://github.com/outsourc-e/hermes-workspace"
+docs = "https://github.com/outsourc-e/hermes-workspace#readme"
+
+[app]
+image = "ghcr.io/outsourc-e/hermes-workspace:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/outsourc-e/hermes-workspace"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/.hermes"
+title = "Config"
+advanced = true
+[[app.folders]]
+outside = "{data}/workspace"
+inside = "/workspace"
+title = "Workspaces"
+[[app.variables]]
+name = "HERMES_API_URL"
+value = "http://{host}:8642"
+title = "Hermes Agent API address"
+[[app.variables]]
+name = "HERMES_API_TOKEN"
+value = ""
+title = "Hermes Agent API key"
+secret = true
+[[app.variables]]
+name = "HERMES_DASHBOARD_URL"
+value = ""
+title = "Hermes dashboard address"
+advanced = true
+[[app.variables]]
+name = "HERMES_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

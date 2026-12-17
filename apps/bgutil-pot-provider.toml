@@ -1,0 +1,24 @@
+title = "BgUtils POT provider"
+kind = "Downloads"
+about = "Makes proof-of-origin tokens for yt-dlp, so that its YouTube downloads work more reliably."
+note = "No web page. Install its yt-dlp plugin where yt-dlp runs and point it at port 4416 of the server."
+maker = "Brainicism"
+licence = "GPL-3.0"
+source = "https://github.com/Brainicism/bgutil-ytdlp-pot-provider"
+docs = "https://github.com/Brainicism/bgutil-ytdlp-pot-provider#readme"
+
+[app]
+image = "brainicism/bgutil-ytdlp-pot-provider:latest"
+options = "--init"
+[app.pages]
+project = "https://github.com/Brainicism/bgutil-ytdlp-pot-provider"
+[[app.ports]]
+outside = 4416
+inside = 4416
+protocol = "tcp"
+title = "For yt-dlp"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

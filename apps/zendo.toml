@@ -1,0 +1,34 @@
+title = "ZenDo"
+kind = "Home"
+about = "A minimal weekly task manager: assign tasks to days, jump to any week with a calendar or plain-language dates, tags and filters, progress, and three views."
+note = "Open its page. It has no sign-in, so keep it on the home network."
+maker = "rishikanthc"
+licence = "MIT"
+source = "https://github.com/rishikanthc/zendo"
+docs = "https://github.com/rishikanthc/zendo#installation"
+
+[app]
+image = "ghcr.io/rishikanthc/zendo:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/rishikanthc/zendo"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/storage"
+title = "Tasks database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

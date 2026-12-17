@@ -1,0 +1,69 @@
+title = "ZoneMinder"
+kind = "Home"
+about = "Video surveillance for IP and USB cameras: records, detects motion, keeps events and shows live views in the browser."
+note = "It is two containers that belong together: ZoneMinder and its database. Open it at /zm and finish its first-run setup. Turn on its own sign-in under Options; live views through go2rtc need no sign-in, so keep it at home."
+maker = "ZoneMinder"
+licence = "GPL-2.0"
+source = "https://github.com/ZoneMinder/zmdockerfiles"
+docs = "https://github.com/ZoneMinder/zmdockerfiles#readme"
+
+[group]
+icons = { database = "mariadb" }
+project = "https://zoneminder.com"
+env = '''
+PORT=8080
+DATA={data}
+PASSWORD={secret}
+ROOT={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  zoneminder:
+    image: zoneminder/zoneminder:latest
+    ports:
+      - "${PORT}:80"
+      - "8555:8555/tcp"
+      - "8555:8555/udp"
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/zm"
+    volumes:
+      - ${DATA}/events:/var/cache/zoneminder
+      - ${DATA}/logs:/var/log/zm
+      - ${DATA}/config:/config
+    environment:
+      TZ: ${TZ}
+      ZM_DB_HOST: db
+      ZM_DB_NAME: zm
+      ZM_DB_USER: zmuser
+      ZM_DB_PASS: ${PASSWORD}
+    shm_size: 1gb
+    tmpfs:
+      - /run:exec,mode=0755
+      - /tmp
+    stop_grace_period: 60s
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: mariadb:11.8
+    command:
+      - --transaction-isolation=READ-COMMITTED
+      - --skip-log-bin
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: zm
+      MARIADB_USER: zmuser
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${ROOT}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+    restart: unless-stopped
+'''

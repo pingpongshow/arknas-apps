@@ -1,0 +1,55 @@
+title = "filex"
+kind = "Files"
+about = "A file manager and sharing site in one small program: browse, preview and share files, users and storages, search, WebDAV and an office editor app, as an alternative to Nextcloud."
+note = "Its log shows the admin sign-in (admin@local and a password) on the first run; the admin panel is at /admin, and people you give accounts use /drive."
+maker = "BRF-Tech"
+licence = "MIT"
+source = "https://github.com/BRF-Tech/filex"
+docs = "https://github.com/BRF-Tech/filex/blob/main/docs/DOCKER.md"
+
+[app]
+image = "ghcr.io/brf-tech/filex:latest"
+web = "http://[IP]:[PORT:5212]/"
+[app.pages]
+project = "https://github.com/BRF-Tech/filex"
+[[app.ports]]
+outside = 5212
+inside = 5212
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, search index and thumbnails"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/srv/files"
+title = "Files"
+required = true
+[[app.variables]]
+name = "FILEX_DEFAULT_STORAGE_DRIVER"
+value = "local"
+title = "Storage type"
+advanced = true
+[[app.variables]]
+name = "FILEX_DEFAULT_STORAGE_PATH"
+value = "/srv/files"
+title = "Files inside"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

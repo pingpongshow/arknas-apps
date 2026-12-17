@@ -1,0 +1,41 @@
+title = "Paperless Telegram bot"
+kind = "Files"
+about = "A Telegram bot for Paperless-ngx: send a photo or file from your phone and it lands in your archive; search, tag and download documents from the chat."
+note = "Needs a Telegram bot token from BotFather, a Paperless API token and the Telegram user IDs allowed to use it."
+maker = "GeiserX"
+licence = "GPL-3.0"
+source = "https://github.com/GeiserX/paperless-telegram-bot"
+docs = "https://geiserx.github.io/paperless-telegram-bot/getting-started/"
+
+[app]
+image = "drumsergio/paperless-telegram-bot:latest"
+[app.pages]
+project = "https://geiserx.github.io/paperless-telegram-bot/"
+[[app.variables]]
+name = "TELEGRAM_BOT_TOKEN"
+value = ""
+title = "Telegram bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "PAPERLESS_URL"
+value = ""
+title = "Paperless address"
+required = true
+[[app.variables]]
+name = "PAPERLESS_TOKEN"
+value = ""
+title = "Paperless API token"
+secret = true
+required = true
+[[app.variables]]
+name = "TELEGRAM_ALLOWED_USERS"
+value = ""
+title = "Allowed Telegram user IDs"
+help = "Separated by commas."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

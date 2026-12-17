@@ -1,0 +1,40 @@
+title = "Mailpit"
+kind = "Server"
+about = "Catches mail that programs send and shows it on a web page, instead of sending it out. For trying programs."
+maker = "Mailpit"
+licence = "MIT"
+source = "https://github.com/axllent/mailpit"
+docs = "https://mailpit.axllent.org/docs/"
+help = "https://github.com/axllent/mailpit/discussions"
+
+[app]
+image = "axllent/mailpit:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8025]/"
+[app.pages]
+project = "https://mailpit.axllent.org"
+[[app.ports]]
+outside = 8025
+inside = 8025
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 1025
+inside = 1025
+protocol = "tcp"
+title = "Mail from programs (SMTP)"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "The caught mail"
+advanced = true
+[[app.variables]]
+name = "MP_DATABASE"
+value = "/data/mailpit.db"
+title = "Where it keeps the mail"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

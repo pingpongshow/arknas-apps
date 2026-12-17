@@ -1,0 +1,47 @@
+title = "ntfy"
+kind = "Server"
+about = "Sends messages from scripts and programs to your phone and browser, by a simple web request."
+note = "Anyone who reaches it can send and read topics; set users in server.yml in its folder, or only use it at home."
+maker = "ntfy"
+licence = "Apache-2.0 and GPL-2.0"
+source = "https://github.com/binwiederhier/ntfy"
+docs = "https://docs.ntfy.sh"
+
+[app]
+image = "binwiederhier/ntfy:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:80]/"
+command = "serve"
+[app.pages]
+project = "https://ntfy.sh"
+[[app.ports]]
+outside = 8113
+inside = 80
+protocol = "tcp"
+title = "Web page and interface, instead of 80"
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/var/cache/ntfy"
+title = "Its messages"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/ntfy"
+title = "Its settings"
+help = "server.yml is here."
+advanced = true
+[[app.variables]]
+name = "NTFY_BASE_URL"
+value = "http://{host}:8113"
+title = "Its address"
+help = "The address phones reach it by."
+[[app.variables]]
+name = "NTFY_CACHE_FILE"
+value = "/var/cache/ntfy/cache.db"
+title = "Where messages are kept"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

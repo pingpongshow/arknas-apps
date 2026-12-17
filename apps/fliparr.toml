@@ -1,0 +1,44 @@
+title = "Fliparr"
+kind = "Media"
+about = "Swipe through films and series suggested by Radarr and Seerr: right adds and searches for it, left excludes it for good, with trailers and a history to undo."
+note = "Give it Radarr's address and API key below; Seerr is connected on its page."
+maker = "Jamisonfitz"
+licence = "GPL-3.0"
+source = "https://github.com/Jamisonfitz/fliparr"
+docs = "https://github.com/Jamisonfitz/fliparr#readme"
+
+[app]
+image = "jamisonfitz/fliparr:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/Jamisonfitz/fliparr"
+[[app.ports]]
+outside = 7979
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and history"
+advanced = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+help = "For example http://server:7878."
+[[app.variables]]
+name = "RADARR_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/config"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,49 @@
+title = "Flipdesk"
+kind = "Server"
+about = "Inventory and accounting for eBay resellers: syncs with eBay, tracks real profit, inventory, relisting and repricing, and spots fee and label errors."
+note = "eBay sign-in needs an HTTPS public address set as PUBLIC_URL."
+maker = "Smith-Mountain-Lake-Resale"
+licence = "MIT"
+source = "https://github.com/Smith-Mountain-Lake-Resale/flipdesk"
+docs = "https://github.com/Smith-Mountain-Lake-Resale/flipdesk#readme"
+
+[app]
+image = "ghcr.io/smith-mountain-lake-resale/flipdesk:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Smith-Mountain-Lake-Resale/flipdesk"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Database, photos and backups"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings and key"
+advanced = true
+[[app.variables]]
+name = "PUBLIC_URL"
+value = ""
+title = "Public HTTPS address"
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

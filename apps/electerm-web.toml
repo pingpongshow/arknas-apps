@@ -1,0 +1,57 @@
+title = "electerm web"
+kind = "Server"
+about = "A terminal, SSH, SFTP, FTP, telnet, RDP and VNC client in the browser, with saved bookmarks, tabs and file transfer."
+note = "Sign in with the password below."
+show = ["SERVER_PASS"]
+maker = "electerm"
+licence = "MIT"
+source = "https://github.com/electerm/electerm-web"
+docs = "https://github.com/electerm/electerm-web-docker#readme"
+
+[app]
+image = "zxdong262/electerm-web:latest"
+web = "http://[IP]:[PORT:5577]/"
+options = "--init"
+[app.pages]
+project = "https://electerm.org"
+[[app.ports]]
+outside = 8082
+inside = 5577
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/electerm/data"
+title = "Its bookmarks and settings"
+advanced = true
+[[app.variables]]
+name = "ENABLE_AUTH"
+value = "1"
+title = "Ask for a password"
+choices = ["1", "0"]
+[[app.variables]]
+name = "SERVER_PASS"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "SERVER_SECRET"
+value = "{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DB_PATH"
+value = "/home/electerm/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

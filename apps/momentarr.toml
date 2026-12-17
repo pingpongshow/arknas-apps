@@ -1,0 +1,39 @@
+title = "Momentarr"
+kind = "Downloads"
+about = "A caching proxy in front of FlareSolverr-compatible Cloudflare solvers: Prowlarr and Jackett ask it instead, and repeat requests to a solved site reuse its cookies."
+note = "Needs a FlareSolverr-compatible solver; point Prowlarr or Jackett at port 8250."
+maker = "drumandbytes"
+licence = "MIT"
+source = "https://github.com/drumandbytes/momentarr"
+docs = "https://github.com/drumandbytes/momentarr#readme"
+
+[app]
+image = "ghcr.io/drumandbytes/momentarr:latest"
+[app.pages]
+project = "https://github.com/drumandbytes/momentarr"
+[[app.ports]]
+outside = 8250
+inside = 8191
+protocol = "tcp"
+title = "Proxy"
+[[app.variables]]
+name = "BACKEND_URL"
+value = ""
+title = "Solver address"
+help = "Such as http://192.168.1.10:8191."
+required = true
+[[app.variables]]
+name = "BACKEND_CONCURRENCY"
+value = "1"
+title = "Requests at once"
+advanced = true
+[[app.variables]]
+name = "COOKIE_TTL_HOURS"
+value = "720"
+title = "Keep cookies (hours)"
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "info"
+title = "Log level"
+advanced = true

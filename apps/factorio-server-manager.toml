@@ -1,0 +1,56 @@
+title = "Factorio Server Control"
+kind = "Games"
+about = "Runs and manages one Factorio dedicated server from a web page: installs the game version you pick, with saves, mods and mod packs, Space Age mode, server settings and RCON console."
+note = "The first admin password is in initial-admin-password.txt in its manager data folder; it is removed once you change it."
+maker = "Tricade"
+licence = "MIT"
+source = "https://github.com/Tricade/factorio-server-manager"
+docs = "https://github.com/Tricade/factorio-server-manager#readme"
+
+[app]
+image = "ghcr.io/tricade/factorio-server-manager:latest"
+web = "http://[IP]:[PORT:80]/"
+options = "--stop-timeout 180"
+[app.pages]
+project = "https://github.com/Tricade/factorio-server-manager"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 34197
+inside = 34197
+protocol = "udp"
+title = "Game"
+[[app.folders]]
+outside = "{data}/fsm-data"
+inside = "/opt/fsm-data"
+title = "Manager data"
+advanced = true
+[[app.folders]]
+outside = "{data}/factorio"
+inside = "/opt/factorio"
+title = "Game, saves and mods"
+advanced = true
+[[app.variables]]
+name = "FACTORIO_VERSION"
+value = "latest"
+title = "First Factorio version"
+help = "latest, stable or an exact version; used at first install."
+[[app.variables]]
+name = "FSM_COOKIE_SECURE"
+value = "false"
+title = "Secure cookies"
+help = "true only behind an HTTPS proxy."
+advanced = true
+[[app.variables]]
+name = "FSM_MAX_UPLOAD"
+value = "512"
+title = "Upload limit (MiB)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

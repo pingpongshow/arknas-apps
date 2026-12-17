@@ -1,0 +1,46 @@
+title = "XBackBone"
+kind = "Files"
+about = "Takes screenshots and files from ShareX and other upload tools and shares them by link, for several users."
+note = "The first visit to its page runs the setup."
+maker = "XBackBone"
+packer = "LinuxServer.io"
+licence = "AGPL-3.0"
+source = "https://github.com/SergiX44/XBackBone"
+docs = "https://xbackbone.app"
+
+[app]
+image = "lscr.io/linuxserver/xbackbone:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://xbackbone.app"
+[[app.ports]]
+outside = 8223
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.ports]]
+outside = 8453
+inside = 443
+protocol = "tcp"
+title = "https, instead of 443"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings, database and uploads"
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

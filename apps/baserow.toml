@@ -1,0 +1,33 @@
+title = "Baserow"
+kind = "Files"
+about = "Databases that work like spreadsheets, with forms, views, automations and an interface, made without code."
+note = "The first visit to its page makes the administrator. Set Its address if you open it by another address."
+maker = "Baserow"
+licence = "MIT, some parts paid"
+source = "https://github.com/baserow/baserow"
+docs = "https://baserow.io/docs/installation/install-with-docker"
+
+[app]
+image = "baserow/baserow:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://baserow.io"
+[[app.ports]]
+outside = 8169
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/baserow/data"
+title = "Its database and files"
+advanced = true
+[[app.variables]]
+name = "BASEROW_PUBLIC_URL"
+value = "http://{host}:8169"
+title = "Its address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

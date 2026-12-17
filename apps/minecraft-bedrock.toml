@@ -1,0 +1,89 @@
+title = "Minecraft Bedrock server"
+kind = "Games"
+about = "A dedicated server for Minecraft Bedrock Edition, for phones, consoles and Windows, with timed world backups and a console page."
+note = "The server files are downloaded at the first start. The console page asks for the user and password below."
+show = ["WEBUI_PASS"]
+maker = "Mojang"
+packer = "binhex"
+licence = "The game's own licence"
+source = "https://github.com/binhex/arch-minecraftbedrockserver"
+docs = "https://github.com/binhex/arch-minecraftbedrockserver#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "binhex/arch-minecraftbedrockserver:latest"
+web = "http://[IP]:[PORT:8222]/"
+[app.pages]
+project = "https://www.minecraft.net/en-us/download/server/bedrock"
+[[app.ports]]
+outside = 8222
+inside = 8222
+protocol = "tcp"
+title = "Console page"
+[[app.ports]]
+outside = 19132
+inside = 19132
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 19133
+inside = 19133
+protocol = "udp"
+title = "For players, IPv6"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Worlds, settings and backups"
+advanced = true
+[[app.variables]]
+name = "ENABLE_WEBUI_CONSOLE"
+value = "yes"
+title = "Console page"
+choices = ["yes", "no"]
+[[app.variables]]
+name = "ENABLE_WEBUI_AUTH"
+value = "yes"
+title = "Sign-in for console"
+advanced = true
+choices = ["yes", "no"]
+[[app.variables]]
+name = "WEBUI_USER"
+value = "admin"
+title = "Console user"
+[[app.variables]]
+name = "WEBUI_PASS"
+value = "{secret}"
+title = "Console password"
+secret = true
+[[app.variables]]
+name = "CREATE_BACKUP_HOURS"
+value = "12"
+title = "Hours between world backups"
+advanced = true
+[[app.variables]]
+name = "PURGE_BACKUP_DAYS"
+value = "14"
+title = "Days to keep backups"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Umask"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

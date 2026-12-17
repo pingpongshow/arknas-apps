@@ -1,0 +1,49 @@
+title = "ROMarrNG"
+kind = "Games"
+about = "Discovers and fetches retro and recent console games for your ROM library, a ROMarr fork with optional SeerrNG requests."
+maker = "snapetech"
+licence = "MIT"
+source = "https://github.com/snapetech-org/ROMarrNG"
+docs = "https://github.com/snapetech-org/ROMarrNG#readme"
+
+[app]
+image = "ghcr.io/snapetech-org/romarrng:latest"
+web = "http://[IP]:[PORT:6868]/"
+options = "--init"
+[app.pages]
+project = "https://github.com/snapetech-org/ROMarrNG"
+[[app.ports]]
+outside = 6868
+inside = 6868
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/roms"
+title = "ROM library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "LIBRARY_KIND"
+value = "folder"
+title = "Library kind"
+advanced = true
+[[app.variables]]
+name = "LIBRARY_PATH"
+value = "/roms"
+title = "Library path"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

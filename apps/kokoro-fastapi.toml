@@ -1,0 +1,24 @@
+title = "Kokoro FastAPI"
+kind = "Server"
+about = "Text to speech with the small Kokoro model behind an OpenAI-style API: many voices that can be mixed, streaming, word timings, and a web page for trying it. This is the CPU build."
+note = "Its web page is at /web; apps use http://this-server:8880/v1 as an OpenAI speech endpoint, with any API key."
+maker = "remsky"
+licence = "Apache-2.0"
+source = "https://github.com/remsky/Kokoro-FastAPI"
+docs = "https://github.com/remsky/Kokoro-FastAPI#get-started"
+
+[app]
+image = "ghcr.io/remsky/kokoro-fastapi-cpu:latest"
+web = "http://[IP]:[PORT:8880]/web"
+[app.pages]
+project = "https://github.com/remsky/Kokoro-FastAPI"
+[[app.ports]]
+outside = 8880
+inside = 8880
+protocol = "tcp"
+title = "API and web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

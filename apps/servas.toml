@@ -1,0 +1,48 @@
+title = "Servas"
+kind = "Files"
+about = "A bookmark manager: saves links with tags and groups, smart groups from rules, search, a browser add-on, and import and export."
+note = "Make your account at the first visit, then turn sign-up off with SERVAS_ENABLE_REGISTRATION=false in .env in its folder."
+maker = "beromir"
+licence = "GPL-3.0"
+source = "https://github.com/beromir/Servas"
+docs = "https://github.com/beromir/Servas#readme"
+
+[app]
+image = "beromir/servas:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/beromir/Servas"
+[[app.ports]]
+outside = 8148
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/.env"
+inside = "/app/.env"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = "{data}/sqlite"
+inside = "/app/database/sqlite"
+title = "Database"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = ".env"
+text = """
+APP_NAME=Servas
+APP_ENV=production
+APP_KEY=base64:{secret:base64:32}
+APP_DEBUG=false
+APP_URL=http://{host}:8148
+SERVAS_ENABLE_REGISTRATION=true
+SERVAS_SHOW_APP_VERSION=true
+DB_CONNECTION=sqlite
+DB_DATABASE=/app/database/sqlite/database.sqlite
+DB_FOREIGN_KEYS=true
+"""

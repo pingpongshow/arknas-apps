@@ -1,0 +1,42 @@
+title = "Qdrant"
+kind = "Server"
+about = "A vector database, which finds texts and pictures that are alike, for AI programs."
+note = "Its dashboard is at /dashboard. Programs sign in with the key below."
+show = ["QDRANT__SERVICE__API_KEY"]
+maker = "Qdrant"
+licence = "Apache-2.0"
+source = "https://github.com/qdrant/qdrant"
+docs = "https://qdrant.tech/documentation/"
+
+[app]
+image = "qdrant/qdrant:latest"
+web = "http://[IP]:[PORT:6333]/dashboard"
+[app.pages]
+project = "https://qdrant.tech"
+[[app.ports]]
+outside = 6333
+inside = 6333
+protocol = "tcp"
+title = "Web page and interface"
+[[app.ports]]
+outside = 6334
+inside = 6334
+protocol = "tcp"
+title = "gRPC"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/qdrant/storage"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "QDRANT__SERVICE__API_KEY"
+value = "{secret}"
+title = "Key"
+help = "It was made up for you."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

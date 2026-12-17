@@ -1,0 +1,70 @@
+title = "Langflow"
+kind = "Server"
+about = "Builds AI agents and flows by connecting blocks on a page, with many models, tools and vector stores, and runs them as an interface."
+note = "Sign in as langflow with the password below."
+show = ["LANGFLOW_SUPERUSER_PASSWORD"]
+maker = "Langflow"
+licence = "MIT"
+source = "https://github.com/langflow-ai/langflow"
+docs = "https://docs.langflow.org"
+needs = ["Ollama or an account at an AI provider."]
+
+[app]
+image = "langflowai/langflow:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:7860]/"
+[app.pages]
+project = "https://www.langflow.org"
+[[app.ports]]
+outside = 7860
+inside = 7860
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/langflow"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "LANGFLOW_CONFIG_DIR"
+value = "/app/langflow"
+title = "Data folder"
+advanced = true
+[[app.variables]]
+name = "LANGFLOW_HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "LANGFLOW_PORT"
+value = "7860"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "LANGFLOW_AUTO_LOGIN"
+value = "false"
+title = "Open without sign-in"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "LANGFLOW_SUPERUSER"
+value = "langflow"
+title = "Name of the administrator"
+[[app.variables]]
+name = "LANGFLOW_SUPERUSER_PASSWORD"
+value = "{secret}"
+title = "Password of the administrator"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "LANGFLOW_SECRET_KEY"
+value = "{secret}"
+title = "Key for stored secrets"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

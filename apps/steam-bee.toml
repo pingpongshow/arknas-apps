@@ -1,0 +1,46 @@
+title = "SteamBee"
+kind = "Games"
+about = "An operations console for your own Steam accounts: browser UI, several accounts, QR and mobile approval, and encrypted stored sessions."
+note = "The setup token is in its log on first start."
+maker = "ill-yes"
+licence = "AGPL-3.0"
+source = "https://github.com/ill-yes/steam-bee"
+docs = "https://github.com/ill-yes/steam-bee#readme"
+
+[app]
+image = "ghcr.io/ill-yes/steam-bee:latest"
+user = "0:0"
+web = "http://[IP]:[PORT:3000]/"
+options = "--pids-limit 256 --cap-drop ALL --cap-add CHOWN --cap-add DAC_READ_SEARCH --cap-add SETGID --cap-add SETPCAP --cap-add SETUID --security-opt no-new-privileges --read-only --tmpfs /tmp --stop-timeout 30"
+[app.pages]
+project = "https://github.com/ill-yes/steam-bee"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "STEAM_BEE_DATA_INIT"
+value = "true"
+title = "Set data folder owner"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

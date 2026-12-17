@@ -1,0 +1,39 @@
+title = "Gollum"
+kind = "Files"
+about = "A wiki kept in a Git repository: pages in Markdown and other formats, edited in the browser or with any text editor, with full history."
+note = "It has no sign-in; anyone who can open the page can edit. Its folder becomes a Git repository at the first start."
+maker = "Gollum"
+licence = "MIT"
+source = "https://github.com/gollum/gollum"
+docs = "https://github.com/gollum/gollum/wiki/Gollum-via-Docker"
+
+[app]
+image = "gollumwiki/gollum:master"
+web = "http://[IP]:[PORT:4567]/"
+user = "99:100"
+[app.pages]
+project = "https://github.com/gollum/gollum"
+[[app.ports]]
+outside = 4569
+inside = 4567
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/wiki"
+title = "Wiki repository"
+[[app.variables]]
+name = "GOLLUM_AUTHOR_USERNAME"
+value = "Gollum"
+title = "Author of changes"
+advanced = true
+[[app.variables]]
+name = "GOLLUM_AUTHOR_EMAIL"
+value = "gollum@localhost"
+title = "Author's email"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

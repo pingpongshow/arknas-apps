@@ -1,0 +1,44 @@
+title = "Make a Wrapped"
+kind = "Media"
+about = "Makes a year-in-music recap in the style of Spotify Wrapped from your ListenBrainz, Last.fm or Navidrome listening history."
+maker = "devmatei"
+licence = "AGPL-3.0"
+source = "https://github.com/devmatei/make-a-wrapped"
+docs = "https://github.com/devmatei/make-a-wrapped#readme"
+
+[app]
+image = "ghcr.io/devmatei/make-a-wrapped:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://wrapped.devmatei.com"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}{secret}"
+title = "Secret key"
+secret = true
+[[app.variables]]
+name = "APP_RATE_LIMIT_SALT"
+value = "{secret}"
+title = "Rate-limit salt"
+secret = true
+advanced = true
+[[app.variables]]
+name = "LASTFM_API_KEY"
+value = ""
+title = "Last.fm API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "WRAPPED_COUNT_SINCE"
+value = "2025-12-01"
+title = "Count listens since"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

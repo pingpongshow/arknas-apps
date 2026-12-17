@@ -1,0 +1,48 @@
+title = "Nyooom"
+kind = "Server"
+about = "A fast, light link shortener with QR codes, click statistics and a web dashboard."
+note = "It is two containers that belong together: Nyooom and its Valkey database. Create the password on the first visit to its page. The project states no licence."
+maker = "benjaminRoberts01375"
+licence = "No licence given"
+source = "https://github.com/benjaminRoberts01375/Nyooom"
+docs = "https://github.com/benjaminRoberts01375/Nyooom#readme"
+
+[group]
+icons = { nyooom-valkey = "valkey" }
+project = "https://github.com/benjaminRoberts01375/Nyooom"
+env = '''
+PORT=6978
+DATA={data}
+DB_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  nyooom:
+    image: ghcr.io/benjaminroberts01375/nyooom:latest
+    user: "1000:1000"
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      TZ: ${TZ}
+      ROLE: Backend
+      COLOR: blue
+      PORT: "8080"
+      DB_ADDRESS: nyooom-valkey
+      DB_PORT: "6379"
+      DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/app:/home/appuser/Nyooom
+    depends_on: [nyooom-valkey]
+    restart: unless-stopped
+  nyooom-valkey:
+    image: valkey/valkey:9.0-alpine
+    command: valkey-server --requirepass ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/valkey:/data
+    restart: unless-stopped
+'''
+
+[owners]
+"app" = "1000:1000"

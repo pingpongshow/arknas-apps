@@ -1,0 +1,35 @@
+title = "Libation"
+kind = "Media"
+about = "Downloads the audiobooks you own at Audible, removes the copy protection and keeps them as plain files."
+note = "It has no page. It signs in to your Audible account in its console once (below); the sign-in is kept in its own folder."
+finish = "In its console run: LibationCli login-external --libationFiles /config --locale us --account you@example.com (your address and country code), open the address it prints, sign in, and paste the final address back."
+maker = "Libation"
+licence = "GPL-3.0"
+source = "https://github.com/rmcrackan/Libation"
+docs = "https://getlibation.com/docs/installation/docker"
+
+[app]
+image = "rmcrackan/libation:latest"
+user = "99:100"
+[app.pages]
+project = "https://getlibation.com"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and accounts"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Audiobooks"
+required = true
+[[app.variables]]
+name = "SLEEP_TIME"
+value = "6h"
+title = "Look for new books every"
+help = "-1 looks once and stops."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

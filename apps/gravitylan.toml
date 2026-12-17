@@ -1,0 +1,41 @@
+title = "GravityLAN"
+kind = "Server"
+about = "A network radar and device inventory: finds devices, draws the network as an orbit map, plans racks and opens SSH sessions in the browser."
+note = "Make the admin account on the first visit. Scan only networks you own."
+maker = "SleeperXr"
+licence = "MIT"
+source = "https://github.com/SleeperXr/GravityLAN"
+docs = "https://github.com/SleeperXr/GravityLAN#readme"
+
+[app]
+image = "sleeperxr/gravitylan:latest"
+web = "http://[IP]:[PORT:8000]/"
+options = "--cap-add NET_RAW --cap-add NET_ADMIN --hostname gravitylan"
+[app.pages]
+project = "https://github.com/SleeperXr/GravityLAN"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

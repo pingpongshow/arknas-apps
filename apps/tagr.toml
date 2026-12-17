@@ -1,0 +1,82 @@
+title = "Tagr"
+kind = "Media"
+about = "Edits the tags of a music library in the browser: 40 and more fields, custom tags, album art and ratings, a full change history with undo, a built-in player with waveform, uploads, multiple users and ListenBrainz scrobbling."
+note = "Sign in with the admin name and password below; more users are added under Settings, Users. Usage reports to the project are turned off here."
+maker = "suitux"
+licence = "AGPL-3.0"
+source = "https://github.com/suitux/tagr"
+docs = "https://github.com/suitux/tagr#environment-variables"
+
+[app]
+image = "ghcr.io/suitux/tagr:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/suitux/tagr"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music library"
+required = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = "file:/data/tagr.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "AUTH_SECRET"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "AUTH_URL"
+value = "http://{host}:3000"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "AUTH_USER"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "AUTH_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "TAGR_INSIGHTS"
+value = "false"
+title = "Send usage reports"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

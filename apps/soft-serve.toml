@@ -1,0 +1,49 @@
+title = "Soft Serve"
+kind = "Server"
+about = "A small git server you use from the terminal: push and clone over SSH, HTTP or git, and browse repositories in a text interface over SSH."
+note = "It has no web page; connect with ssh -p 23231 to this server. Put your SSH public key below to be its administrator."
+maker = "Charm"
+licence = "MIT"
+source = "https://github.com/charmbracelet/soft-serve"
+docs = "https://github.com/charmbracelet/soft-serve/blob/main/docker.md"
+
+[app]
+image = "charmcli/soft-serve:latest"
+[app.pages]
+project = "https://charm.sh/soft-serve"
+[[app.ports]]
+outside = 23231
+inside = 23231
+protocol = "tcp"
+title = "SSH"
+[[app.ports]]
+outside = 23232
+inside = 23232
+protocol = "tcp"
+title = "Git over HTTP"
+[[app.ports]]
+outside = 9418
+inside = 9418
+protocol = "tcp"
+title = "Git protocol"
+[[app.ports]]
+outside = 23233
+inside = 23233
+protocol = "tcp"
+title = "Stats"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/soft-serve"
+title = "Its repositories and settings"
+advanced = true
+[[app.variables]]
+name = "SOFT_SERVE_INITIAL_ADMIN_KEYS"
+value = ""
+title = "Administrator SSH public key"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

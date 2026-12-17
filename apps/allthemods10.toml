@@ -1,0 +1,67 @@
+title = "All the Mods 10 server"
+kind = "Games"
+about = "A server for All the Mods 10, a large Minecraft modpack on NeoForge for Minecraft 1.21.1, which downloads and installs the newest server pack by itself."
+note = "The server pack is downloaded at the first start and can be large; that start takes a while. Players need the same modpack in their launcher."
+maker = "PaddyZockt"
+licence = "MIT"
+source = "https://github.com/PaddyZockt/docker-allthemods10"
+docs = "https://github.com/PaddyZockt/docker-allthemods10#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "paddygametv/docker-allthemods10:latest"
+[app.pages]
+project = "https://github.com/PaddyZockt/docker-allthemods10"
+[[app.ports]]
+outside = 25565
+inside = 25565
+protocol = "tcp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Server files and worlds"
+advanced = true
+[[app.variables]]
+name = "EULA"
+value = ""
+title = "Agree to Minecraft's licence"
+help = "Read it at aka.ms/MinecraftEULA, and write true if you agree."
+required = true
+[[app.variables]]
+name = "CURSEFORGE_API_KEY"
+value = ""
+title = "CurseForge API key"
+help = "Only if the download from CurseForge fails without one."
+secret = true
+advanced = true
+[[app.variables]]
+name = "JVM_OPTS"
+value = "-Xms2500m -Xmx8192m"
+title = "Java memory"
+advanced = true
+[[app.variables]]
+name = "MOTD"
+value = "All the Mods 10 server"
+title = "Server message"
+[[app.variables]]
+name = "MAX_PLAYERS"
+value = "5"
+title = "Most players"
+[[app.variables]]
+name = "ONLINE_MODE"
+value = "true"
+title = "Check accounts"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "ALLOW_FLIGHT"
+value = "true"
+title = "Allow flight"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "OP_USERS"
+value = ""
+title = "Operators"
+help = "Player names, separated by commas."

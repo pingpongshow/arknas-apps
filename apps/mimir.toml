@@ -1,0 +1,39 @@
+title = "Grafana Mimir"
+kind = "Server"
+about = "Keeps measurements of Prometheus for a long time, and lets Grafana search them quickly."
+note = "It does nothing before you write its file mimir.yaml into its folder. It is made for many servers; for one home, Prometheus alone is often enough."
+maker = "Grafana Labs"
+licence = "AGPL-3.0"
+source = "https://github.com/grafana/mimir"
+docs = "https://grafana.com/docs/mimir/latest/"
+help = "https://community.grafana.com"
+needs = ["Prometheus or Alloy, which send it measurements."]
+
+[app]
+image = "grafana/mimir:latest"
+command = "-config.file=/etc/mimir/mimir.yaml"
+user = "99:100"
+[app.pages]
+project = "https://grafana.com/oss/mimir/"
+[[app.ports]]
+outside = 9010
+inside = 9009
+protocol = "tcp"
+title = "For other programs"
+help = "As set in mimir.yaml."
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/mimir"
+title = "Its settings"
+help = "Put mimir.yaml here."
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "The measurements"
+help = "Point its paths in mimir.yaml here."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,29 @@
+title = "ADBTuner"
+kind = "Media"
+about = "Turns Android TV and Google TV boxes into tuners for Channels DVR: it opens a streaming app's channel on the box over ADB, and an HDMI encoder sends the picture on."
+note = "Proprietary, from its maker. Turn on developer mode on the TV box and approve the connection on the TV when you add it."
+maker = "turtletank99"
+licence = "Proprietary"
+source = "https://hub.docker.com/r/turtletank99/adbtuner"
+docs = "https://adbtuner.github.io"
+
+[app]
+image = "turtletank99/adbtuner:stable"
+web = "http://[IP]:[PORT:5592]/"
+options = "--init"
+[app.pages]
+project = "https://adbtuner.github.io"
+[[app.ports]]
+outside = 5592
+inside = 5592
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/.config"
+title = "Its settings"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

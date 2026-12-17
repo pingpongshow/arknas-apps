@@ -1,0 +1,54 @@
+title = "RsyncWebUI"
+kind = "Files"
+about = "Runs rsync jobs from the browser: tasks with several sources, a file browser, schedules, dry runs, live logs and SSH destinations."
+note = "Sign in with the name and password below. Files to copy are in the Files folder; the SSH key goes in ssh in its folder."
+show = ["AUTH_PASS"]
+maker = "maschhoff"
+licence = "MIT"
+source = "https://github.com/maschhoff/RsyncWebUi"
+docs = "https://github.com/maschhoff/RsyncWebUi#configuration"
+
+[app]
+image = "knex666/rsyncwebui:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/maschhoff/RsyncWebUi"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its database and SSH keys"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Files"
+required = true
+[[app.variables]]
+name = "AUTH_USER"
+value = "admin"
+title = "Login name"
+[[app.variables]]
+name = "AUTH_PASS"
+value = "{secret}"
+title = "Login password"
+secret = true
+[[app.variables]]
+name = "BROWSE_ROOTS"
+value = "/data,/config"
+title = "Folders the browser may show"
+advanced = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/config"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

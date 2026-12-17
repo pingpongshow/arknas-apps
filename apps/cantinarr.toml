@@ -1,0 +1,39 @@
+title = "Cantinarr"
+kind = "Media"
+about = "A request app for the household: browse and request films, series, ebooks, audiobooks and music with approvals, limits and kids accounts, follow downloads, and manage libraries and download clients, with apps for phones."
+note = "Open its page and follow first setup. Phone push goes through the project's free relay; clear that option to turn push off."
+maker = "windoze95"
+licence = "AGPL-3.0"
+source = "https://github.com/windoze95/cantinarr"
+docs = "https://docs.cantinarr.com/install/docker/"
+
+[app]
+image = "ghcr.io/windoze95/cantinarr:latest"
+web = "http://[IP]:[PORT:8585]/"
+[app.pages]
+project = "https://docs.cantinarr.com"
+[[app.ports]]
+outside = 8585
+inside = 8585
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "CANTINARR_SERVER_NAME"
+value = "Our library"
+title = "Server name"
+[[app.variables]]
+name = "CANTINARR_PUSH_GATEWAY_URL"
+value = "https://push.cantinarr.com"
+title = "Push relay"
+help = "Clear to turn phone push off."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

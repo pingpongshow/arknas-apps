@@ -1,0 +1,49 @@
+title = "ThingsBoard"
+kind = "Home"
+about = "An IoT platform: collects data from devices over MQTT, HTTP and CoAP, shows it on dashboards, runs rules and alarms, and manages devices, customers and users."
+note = "Sign in as sysadmin@thingsboard.org / sysadmin or tenant@thingsboard.org / tenant, and change both passwords. It has its own PostgreSQL inside."
+maker = "ThingsBoard"
+licence = "Apache-2.0"
+source = "https://github.com/thingsboard/thingsboard"
+docs = "https://thingsboard.io/docs/user-guide/install/docker/"
+
+[app]
+image = "thingsboard/tb-postgres:latest"
+port_ranges = [{ first = 5683, last = 5688, protocol = "udp", title = "CoAP and LwM2M" }]
+web = "http://[IP]:[PORT:9090]/"
+[app.pages]
+project = "https://thingsboard.io"
+[[app.ports]]
+outside = 9096
+inside = 9090
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 1884
+inside = 1883
+protocol = "tcp"
+title = "MQTT"
+[[app.ports]]
+outside = 7072
+inside = 7070
+protocol = "tcp"
+title = "Edge RPC"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Database and settings"
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/var/log/thingsboard"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[owners]
+"data" = "799:799"
+"logs" = "799:799"

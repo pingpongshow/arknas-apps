@@ -1,0 +1,77 @@
+title = "Musikat"
+kind = "Media"
+about = "Search Spotify's catalogue for songs and albums, download matching audio from YouTube with tags and covers, and add them to your Navidrome library."
+note = "Needs a Spotify developer app (client ID and secret) and Navidrome's admin sign-in. Mount Navidrome's music folder at /music."
+maker = "soggy8"
+licence = "MIT"
+source = "https://github.com/soggy8/musikat"
+docs = "https://github.com/soggy8/musikat#readme"
+
+[app]
+image = "ghcr.io/soggy8/musikat:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/soggy8/musikat"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Navidrome's music folder"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/app/downloads"
+title = "Temporary downloads"
+advanced = true
+[[app.variables]]
+name = "SPOTIFY_CLIENT_ID"
+value = ""
+title = "Spotify client ID"
+[[app.variables]]
+name = "SPOTIFY_CLIENT_SECRET"
+value = ""
+title = "Spotify client secret"
+secret = true
+[[app.variables]]
+name = "SPOTIFY_REDIRECT_URI"
+value = "http://{host}:8000/callback"
+title = "Spotify redirect address"
+advanced = true
+[[app.variables]]
+name = "NAVIDROME_API_URL"
+value = "http://{host}:4533"
+title = "Navidrome address"
+[[app.variables]]
+name = "NAVIDROME_USERNAME"
+value = ""
+title = "Navidrome admin user"
+[[app.variables]]
+name = "NAVIDROME_PASSWORD"
+value = ""
+title = "Navidrome admin password"
+secret = true
+[[app.variables]]
+name = "OUTPUT_FORMAT"
+value = "mp3"
+title = "Format"
+advanced = true
+choices = ["mp3", "flac", "m4a", "opus"]
+[[app.variables]]
+name = "AUDIO_QUALITY"
+value = "320"
+title = "Quality (kbps)"
+advanced = true
+[[app.variables]]
+name = "CORS_ORIGINS"
+value = "http://{host}:8000"
+title = "Allowed origins"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

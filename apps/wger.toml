@@ -1,0 +1,547 @@
+title = "wger"
+kind = "Home"
+about = "Tracks workouts, routines, weight and nutrition: plan training with a large exercise list, log sets, and count calories from a food database; with phone apps that work offline."
+note = "It is seven containers that belong together: wger, its job worker and scheduler, nginx, PowerSync for the phone apps' offline mode, Postgres and Redis. Sign in as admin with the password shown after install; the first start downloads exercises and foods and takes several minutes."
+show = ["ADMIN_PASSWORD"]
+maker = "wger project"
+licence = "AGPL-3.0"
+source = "https://github.com/wger-project/wger"
+docs = "https://wger.readthedocs.io/en/latest/installation/docker.html"
+
+[group]
+icons = { db = "postgres", cache = "redis", nginx = "nginx" }
+project = "https://wger.de"
+env = '''
+PORT=8340
+DATA={data}
+TZ={zone}
+SITE_URL=http://{host}:8340
+SECRET_KEY={secret:len50}
+DB_PASSWORD={secret}
+PS_STORAGE_PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+'''
+asks = [
+  { name = "SITE_URL", title = "Its address", kind = "text", help = "As people and the phone apps reach it, without a / at the end." },
+]
+compose = '''
+services:
+  web:
+    image: wger/server:latest
+    entrypoint: ["/bin/sh", "-c", "export JWT_PRIVATE_KEY=$$(python3 /keys/jwk.py private) JWT_PUBLIC_KEY=$$(python3 /keys/jwk.py public); exec /home/wger/entrypoint.sh"]
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      SITE_URL: ${SITE_URL}
+      CSRF_TRUSTED_ORIGINS: ${SITE_URL}
+      TIME_ZONE: ${TZ}
+      TZ: ${TZ}
+      PS_DATABASE_URI: postgres://wger:${DB_PASSWORD}@db:5432/wger
+      PS_STORAGE_PG_URI: postgres://powersync_storage:${PS_STORAGE_PASSWORD}@db:5432/wger
+      POWERSYNC_URL_PATH: ps
+      WGER_INSTANCE: https://wger.de
+      ALLOW_REGISTRATION: "True"
+      ALLOW_GUEST_USERS: "False"
+      ALLOW_UPLOAD_VIDEOS: "True"
+      MIN_ACCOUNT_AGE_TO_TRUST: "21"
+      SYNC_EXERCISES_CELERY: "True"
+      SYNC_EXERCISE_IMAGES_CELERY: "True"
+      SYNC_EXERCISE_VIDEOS_CELERY: "True"
+      SYNC_INGREDIENTS_CELERY: "True"
+      SYNC_INGREDIENTS_DUMP_URL: https://wger.de/media/ingredients/ingredients.jsonl.gz
+      DOWNLOAD_INGREDIENTS_FROM: WGER
+      CACHE_API_EXERCISES_CELERY: "True"
+      CACHE_API_EXERCISES_CELERY_FORCE_UPDATE: "True"
+      USE_CELERY: "True"
+      CELERY_BROKER: redis://cache:6379/2
+      CELERY_BACKEND: redis://cache:6379/2
+      CELERY_WORKER_CONCURRENCY: "4"
+      DJANGO_PERFORM_MIGRATIONS: "True"
+      DJANGO_CACHE_BACKEND: django_redis.cache.RedisCache
+      DJANGO_CACHE_LOCATION: redis://cache:6379/1
+      DJANGO_CACHE_TIMEOUT: "1296000"
+      DJANGO_CACHE_CLIENT_CLASS: django_redis.client.DefaultClient
+      AXES_ENABLED: "True"
+      AXES_FAILURE_LIMIT: "10"
+      AXES_COOLOFF_TIME: "30"
+      AXES_HANDLER: axes.handlers.cache.AxesCacheHandler
+      AXES_LOCKOUT_PARAMETERS: ip_address
+      AXES_IPWARE_PROXY_COUNT: "1"
+      AXES_IPWARE_META_PRECEDENCE_ORDER: HTTP_X_REAL_IP,REMOTE_ADDR
+      DJANGO_DEBUG: "False"
+      WGER_USE_GUNICORN: "True"
+      WGER_PORT: "8000"
+      CAPTCHA_PROVIDER: none
+      DJANGO_COLLECTSTATIC_ON_STARTUP: "True"
+      NUMBER_OF_PROXIES: "1"
+      GUNICORN_CMD_ARGS: --workers 3 --threads 2 --worker-class gthread --timeout 240
+    volumes:
+      - ${DATA}/keys:/keys:ro
+      - ${DATA}/static:/home/wger/static
+      - ${DATA}/media:/home/wger/media
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "-O", "/dev/null", "http://localhost:8000/api/v2/version/"]
+      interval: 10s
+      timeout: 5s
+      start_period: 300s
+      retries: 5
+    stop_grace_period: 60s
+    restart: unless-stopped
+  nginx:
+    image: nginx:stable
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${DATA}/static:/wger/static:ro
+      - ${DATA}/media:/wger/media:ro
+    depends_on:
+      - web
+      - powersync
+    restart: unless-stopped
+  powersync:
+    image: journeyapps/powersync-service:latest
+    command: ["start", "-r", "unified"]
+    environment:
+      POWERSYNC_CONFIG_PATH: /config/powersync.yaml
+      PS_JWKS_URL: http://web:8000/api/v2/powersync-keys
+      PS_DATABASE_URI: postgres://wger:${DB_PASSWORD}@db:5432/wger
+      PS_STORAGE_PG_URI: postgres://powersync_storage:${PS_STORAGE_PASSWORD}@db:5432/wger
+      PS_PORT: "8080"
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/powersync:/config:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:15-alpine
+    command: ["postgres", "-c", "wal_level=logical", "-c", "shared_buffers=256MB", "-c", "effective_cache_size=768MB", "-c", "work_mem=8MB", "-c", "random_page_cost=1.1", "-c", "max_connections=30"]
+    shm_size: 256mb
+    environment:
+      POSTGRES_USER: wger
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: wger
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U wger"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+  cache:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "3600 1 300 100 60 10000"]
+    volumes:
+      - ${DATA}/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+  celery_worker:
+    image: wger/server:latest
+    command: /start-worker
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      SITE_URL: ${SITE_URL}
+      CSRF_TRUSTED_ORIGINS: ${SITE_URL}
+      TIME_ZONE: ${TZ}
+      TZ: ${TZ}
+      PS_DATABASE_URI: postgres://wger:${DB_PASSWORD}@db:5432/wger
+      PS_STORAGE_PG_URI: postgres://powersync_storage:${PS_STORAGE_PASSWORD}@db:5432/wger
+      POWERSYNC_URL_PATH: ps
+      WGER_INSTANCE: https://wger.de
+      ALLOW_REGISTRATION: "True"
+      ALLOW_GUEST_USERS: "False"
+      ALLOW_UPLOAD_VIDEOS: "True"
+      MIN_ACCOUNT_AGE_TO_TRUST: "21"
+      SYNC_EXERCISES_CELERY: "True"
+      SYNC_EXERCISE_IMAGES_CELERY: "True"
+      SYNC_EXERCISE_VIDEOS_CELERY: "True"
+      SYNC_INGREDIENTS_CELERY: "True"
+      SYNC_INGREDIENTS_DUMP_URL: https://wger.de/media/ingredients/ingredients.jsonl.gz
+      DOWNLOAD_INGREDIENTS_FROM: WGER
+      CACHE_API_EXERCISES_CELERY: "True"
+      CACHE_API_EXERCISES_CELERY_FORCE_UPDATE: "True"
+      USE_CELERY: "True"
+      CELERY_BROKER: redis://cache:6379/2
+      CELERY_BACKEND: redis://cache:6379/2
+      CELERY_WORKER_CONCURRENCY: "4"
+      DJANGO_PERFORM_MIGRATIONS: "True"
+      DJANGO_CACHE_BACKEND: django_redis.cache.RedisCache
+      DJANGO_CACHE_LOCATION: redis://cache:6379/1
+      DJANGO_CACHE_TIMEOUT: "1296000"
+      DJANGO_CACHE_CLIENT_CLASS: django_redis.client.DefaultClient
+      AXES_ENABLED: "True"
+      AXES_FAILURE_LIMIT: "10"
+      AXES_COOLOFF_TIME: "30"
+      AXES_HANDLER: axes.handlers.cache.AxesCacheHandler
+      AXES_LOCKOUT_PARAMETERS: ip_address
+      AXES_IPWARE_PROXY_COUNT: "1"
+      AXES_IPWARE_META_PRECEDENCE_ORDER: HTTP_X_REAL_IP,REMOTE_ADDR
+      DJANGO_DEBUG: "False"
+      WGER_USE_GUNICORN: "True"
+      WGER_PORT: "8000"
+      CAPTCHA_PROVIDER: none
+      DJANGO_COLLECTSTATIC_ON_STARTUP: "True"
+      NUMBER_OF_PROXIES: "1"
+      GUNICORN_CMD_ARGS: --workers 3 --threads 2 --worker-class gthread --timeout 240
+    volumes:
+      - ${DATA}/static:/home/wger/static:ro
+      - ${DATA}/media:/home/wger/media
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "celery", "-A", "wger", "inspect", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+  celery_beat:
+    image: wger/server:latest
+    command: /start-beat
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      SITE_URL: ${SITE_URL}
+      CSRF_TRUSTED_ORIGINS: ${SITE_URL}
+      TIME_ZONE: ${TZ}
+      TZ: ${TZ}
+      PS_DATABASE_URI: postgres://wger:${DB_PASSWORD}@db:5432/wger
+      PS_STORAGE_PG_URI: postgres://powersync_storage:${PS_STORAGE_PASSWORD}@db:5432/wger
+      POWERSYNC_URL_PATH: ps
+      WGER_INSTANCE: https://wger.de
+      ALLOW_REGISTRATION: "True"
+      ALLOW_GUEST_USERS: "False"
+      ALLOW_UPLOAD_VIDEOS: "True"
+      MIN_ACCOUNT_AGE_TO_TRUST: "21"
+      SYNC_EXERCISES_CELERY: "True"
+      SYNC_EXERCISE_IMAGES_CELERY: "True"
+      SYNC_EXERCISE_VIDEOS_CELERY: "True"
+      SYNC_INGREDIENTS_CELERY: "True"
+      SYNC_INGREDIENTS_DUMP_URL: https://wger.de/media/ingredients/ingredients.jsonl.gz
+      DOWNLOAD_INGREDIENTS_FROM: WGER
+      CACHE_API_EXERCISES_CELERY: "True"
+      CACHE_API_EXERCISES_CELERY_FORCE_UPDATE: "True"
+      USE_CELERY: "True"
+      CELERY_BROKER: redis://cache:6379/2
+      CELERY_BACKEND: redis://cache:6379/2
+      CELERY_WORKER_CONCURRENCY: "4"
+      DJANGO_PERFORM_MIGRATIONS: "True"
+      DJANGO_CACHE_BACKEND: django_redis.cache.RedisCache
+      DJANGO_CACHE_LOCATION: redis://cache:6379/1
+      DJANGO_CACHE_TIMEOUT: "1296000"
+      DJANGO_CACHE_CLIENT_CLASS: django_redis.client.DefaultClient
+      AXES_ENABLED: "True"
+      AXES_FAILURE_LIMIT: "10"
+      AXES_COOLOFF_TIME: "30"
+      AXES_HANDLER: axes.handlers.cache.AxesCacheHandler
+      AXES_LOCKOUT_PARAMETERS: ip_address
+      AXES_IPWARE_PROXY_COUNT: "1"
+      AXES_IPWARE_META_PRECEDENCE_ORDER: HTTP_X_REAL_IP,REMOTE_ADDR
+      DJANGO_DEBUG: "False"
+      WGER_USE_GUNICORN: "True"
+      WGER_PORT: "8000"
+      CAPTCHA_PROVIDER: none
+      DJANGO_COLLECTSTATIC_ON_STARTUP: "True"
+      NUMBER_OF_PROXIES: "1"
+      GUNICORN_CMD_ARGS: --workers 3 --threads 2 --worker-class gthread --timeout 240
+    volumes:
+      - ${DATA}/beat:/home/wger/beat
+    depends_on:
+      celery_worker:
+        condition: service_healthy
+    restart: unless-stopped
+'''
+
+[owners]
+"static" = "1000:1000"
+"media" = "1000:1000"
+"beat" = "1000:1000"
+
+[[files]]
+path = "keys/jwt.pem"
+mode = "0600"
+owner = "1000:1000"
+text = "{secret:rsa2048#jwt}"
+
+[[files]]
+path = "keys/jwk.py"
+text = '''
+import json, sys
+from base64 import urlsafe_b64encode
+from cryptography.hazmat.primitives import serialization
+from jwt.algorithms import RSAAlgorithm
+key = serialization.load_pem_private_key(open("/keys/jwt.pem", "rb").read(), None)
+k = json.loads(RSAAlgorithm.to_jwk(key))
+k["alg"], k["kid"] = "RS256", "arknas"
+if sys.argv[1] == "public":
+    k = {n: k[n] for n in ("kty", "n", "e", "alg", "kid")}
+print(urlsafe_b64encode(json.dumps(k).encode()).decode())
+'''
+
+[[files]]
+path = "keys/setpw.py"
+text = '''
+import os
+from django.contrib.auth.models import User
+u = User.objects.get(username="admin")
+u.set_password(os.environ["ADMIN_PW"])
+u.save()
+'''
+
+[[files]]
+path = "nginx.conf"
+text = '''
+upstream wger {
+    server web:8000;
+}
+upstream powersync {
+    server powersync:8080;
+}
+server {
+    listen 80;
+    location / {
+        proxy_pass http://wger;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $http_host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_redirect off;
+        proxy_http_version 1.1;
+        proxy_read_timeout 86400s;
+        proxy_send_timeout 86400s;
+    }
+    location /ps/ {
+        proxy_pass http://powersync/;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_buffering off;
+        proxy_read_timeout 1d;
+        proxy_send_timeout 1d;
+        add_header X-Accel-Buffering no always;
+    }
+    location /static/ {
+        root /wger;
+    }
+    location /media/ {
+        alias /wger/media/;
+    }
+    client_max_body_size 100M;
+}
+'''
+
+[[files]]
+path = "powersync/powersync.yaml"
+text = '''
+telemetry:
+  disable_telemetry_sharing: true
+  prometheus_port: 9090
+replication:
+  connections:
+    - type: postgresql
+      uri: !env PS_DATABASE_URI
+      sslmode: disable
+storage:
+  type: postgresql
+  uri: !env PS_STORAGE_PG_URI
+  sslmode: disable
+port: !env PS_PORT
+api:
+  parameters:
+    max_parameter_query_results: 10000
+sync_rules:
+  path: sync_rules.yaml
+client_auth:
+  allow_local_jwks: true
+  jwks_uri: !env PS_JWKS_URL
+  audience: ["powersync"]
+'''
+
+[[files]]
+path = "powersync/sync_rules.yaml"
+text = '''
+# Note that changes to this file are not watched.
+# The service needs to be restarted for changes to take effect.
+#
+# A column added server-side does not reach rows already in bucket storage:
+# the queries below (SELECT * included) only run when a row is replicated, and
+# an AddField emits no WAL. After such a migration either run a backfill that
+# touches the rows, or bump the version line below so the changed file forces
+# a reprocess
+#
+# Sync rules version: 1
+
+# Every table referenced here must be part of the "powersync" publication, which
+# lists its tables explicitly (see the server's core migration 0027). Reading from
+# a table that was not synced before also needs
+# `ALTER PUBLICATION powersync ADD TABLE <table>;`
+
+# Warning: a user may have at most 1000 buckets, i.e. parameter-query results
+# summed across all streams. This counts the *parameter* rows, not the data
+# rows inside a bucket (a single bucket can hold any number of rows). For a
+# stream with a `with:` CTE the count is the number of rows the CTE returns,
+# so for `user_ingredients` below that is the number of distinct ingredients
+# a user has ever referenced. Exceeding the limit is a hard error
+# (PSYNC_S2305 "Too many parameter query results").
+# See https://docs.powersync.com/sync/rules/parameter-queries
+#
+# Streams are split by update frequency (cold / medium / hot) so that
+# bucket compaction can collapse the head of hot buckets without being
+# blocked by long-lived rows from cold tables.
+#
+# For details, see the documentation:
+# https://docs.powersync.com/sync/streams/overview
+# https://docs.powersync.com/maintenance-ops/compacting-buckets
+
+config:
+  edition: 3
+
+streams:
+  # Global reference data, shared by all users, changes rarely enough
+  core:
+    auto_subscribe: true
+    queries:
+      - SELECT * FROM core_language
+      - SELECT * FROM core_license
+      - SELECT * FROM core_repetitionunit
+      - SELECT * FROM core_weightunit
+      - SELECT * FROM exercises_exercise
+      - SELECT * FROM exercises_translation
+      - SELECT * FROM exercises_alias
+      - SELECT * FROM exercises_exercisecomment
+      - SELECT * FROM exercises_muscle
+      - SELECT * FROM exercises_exercise_muscles
+      - SELECT * FROM exercises_exercise_muscles_secondary
+      - SELECT * FROM exercises_equipment
+      - SELECT * FROM exercises_exercise_equipment
+      - SELECT * FROM exercises_exercisecategory
+      - SELECT * FROM exercises_exerciseimage
+      - SELECT * FROM exercises_exercisevideo
+
+  # COLD, per-user data that almost never changes after creation.
+  user_profile:
+    auto_subscribe: true
+    queries:
+      - SELECT * FROM core_userprofile WHERE CAST(user_id AS TEXT) = auth.user_id()
+      - SELECT * FROM gallery_image WHERE CAST(user_id AS TEXT) = auth.user_id()
+
+  # COLD but potentially large, only the per-user *filter set* changes when the user logs new foods
+  user_ingredients:
+    auto_subscribe: true
+    with:
+      user_ingredients: |
+        SELECT DISTINCT nutrition_synced_ingredient.id
+        FROM nutrition_synced_ingredient
+        WHERE nutrition_synced_ingredient.id IN (
+                SELECT nutrition_logitem.ingredient_id FROM nutrition_logitem
+                JOIN nutrition_nutritionplan ON nutrition_logitem.plan_id = nutrition_nutritionplan.id
+                WHERE CAST(nutrition_nutritionplan.user_id AS TEXT) = auth.user_id())
+           OR nutrition_synced_ingredient.id IN (
+                SELECT nutrition_mealitem.ingredient_id FROM nutrition_mealitem
+                JOIN nutrition_meal ON nutrition_mealitem.meal_id = nutrition_meal.id
+                JOIN nutrition_nutritionplan ON nutrition_meal.plan_id = nutrition_nutritionplan.id
+                WHERE CAST(nutrition_nutritionplan.user_id AS TEXT) = auth.user_id())
+    queries:
+      - SELECT * FROM nutrition_synced_ingredient AS nutrition_ingredient WHERE id IN user_ingredients
+      - |
+        SELECT nutrition_image.* FROM nutrition_image
+        WHERE nutrition_image.ingredient_id IN user_ingredients
+      - |
+        SELECT nutrition_ingredientweightunit.* FROM nutrition_ingredientweightunit
+        WHERE nutrition_ingredientweightunit.ingredient_id IN user_ingredients
+
+  # MEDIUM. Edited e.g. when the user builds or edits their routine or nutrition plan,
+  # but not on every workout.
+  user_planning:
+    auto_subscribe: true
+    queries:
+      # Routines (templates excluded)
+      - SELECT * FROM manager_routine WHERE CAST(user_id AS TEXT) = auth.user_id() AND is_template = FALSE
+
+      # Measurement categories (the measurements themselves are HOT, see below)
+      - SELECT * FROM measurements_category WHERE CAST(user_id AS TEXT) = auth.user_id()
+
+      # Nutrition plan structure (not the log items)
+      - SELECT * FROM nutrition_nutritionplan WHERE CAST(user_id AS TEXT) = auth.user_id()
+      - |
+        SELECT nutrition_meal.*
+        FROM nutrition_meal
+        JOIN nutrition_nutritionplan
+          ON nutrition_meal.plan_id = nutrition_nutritionplan.id
+        WHERE CAST(nutrition_nutritionplan.user_id AS TEXT) = auth.user_id()
+      - |
+        SELECT nutrition_mealitem.*
+        FROM nutrition_mealitem
+        JOIN nutrition_meal
+          ON nutrition_mealitem.meal_id = nutrition_meal.id
+        JOIN nutrition_nutritionplan
+          ON nutrition_meal.plan_id = nutrition_nutritionplan.id
+        WHERE CAST(nutrition_nutritionplan.user_id AS TEXT) = auth.user_id()
+
+
+  # HOT. Generates  one or more new rows per workout / meal. Compaction has the
+  # biggest impact here, so it must stay isolated from the other streams above
+  user_activity:
+    auto_subscribe: true
+    queries:
+      # Measurements, including body weight entries, so typically one or more new rows per day
+      - |
+        SELECT measurements_measurement.*
+        FROM measurements_measurement
+        INNER JOIN measurements_category
+          ON measurements_measurement.category_id = measurements_category.id
+        WHERE CAST(measurements_category.user_id AS TEXT) = auth.user_id()
+
+      # Workout sessions and per-set logs
+      - SELECT * FROM manager_workoutsession WHERE CAST(user_id AS TEXT) = auth.user_id()
+      - SELECT * FROM manager_workoutlog WHERE CAST(user_id AS TEXT) = auth.user_id()
+
+      # Nutrition log entries
+      - |
+        SELECT nutrition_logitem.*
+        FROM nutrition_logitem
+        JOIN nutrition_nutritionplan
+          ON nutrition_logitem.plan_id = nutrition_nutritionplan.id
+        WHERE CAST(nutrition_nutritionplan.user_id AS TEXT) = auth.user_id()
+'''
+
+[[setup]]
+title = "Set the administrator's password"
+command = ["sh", "-c", "ADMIN_PW=\"$0\" python3 manage.py shell < /keys/setpw.py", "{env:ADMIN_PASSWORD}"]
+service = "web"
+timeout = 300
+wait_port = 8000
+wait_path = "/api/v2/version/"
+wait_time = 1800
+
+[[setup]]
+title = "Make PowerSync's storage"
+command = ["python3", "manage.py", "setup-powersync-storage"]
+service = "web"
+timeout = 600

@@ -1,0 +1,34 @@
+title = "MoneyThistle"
+kind = "Home"
+about = "A personal money manager for a household: accounts and registers, bills and deposits, paychecks, loans, budgets, reports and a year-end tax report, with no bank connection."
+maker = "MoneyThistle"
+licence = "AGPL-3.0"
+source = "https://github.com/MoneyThistle/MoneyThistle"
+docs = "https://github.com/MoneyThistle/MoneyThistle#readme"
+
+[app]
+image = "ghcr.io/moneythistle/moneythistle:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--stop-timeout 60"
+[app.pages]
+project = "https://github.com/MoneyThistle/MoneyThistle"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Money file and settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/backups"
+title = "Backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

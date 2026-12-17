@@ -1,0 +1,30 @@
+title = "Requestrr"
+kind = "Media"
+about = "A chat bot for Discord that lets friends ask for films and series, and passes the requests to Sonarr, Radarr or Overseerr."
+note = "The first visit to its page makes the admin account."
+maker = "Requestrr"
+licence = "MIT"
+source = "https://github.com/thomst08/requestrr"
+docs = "https://github.com/thomst08/requestrr/wiki"
+needs = ["A Discord bot.", "Sonarr, Radarr or Overseerr."]
+
+[app]
+image = "thomst08/requestrr:latest"
+web = "http://[IP]:[PORT:4545]/"
+[app.pages]
+project = "https://github.com/thomst08/requestrr"
+[[app.ports]]
+outside = 4545
+inside = 4545
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

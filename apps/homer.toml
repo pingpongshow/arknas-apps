@@ -1,0 +1,35 @@
+title = "Homer"
+kind = "Server"
+about = "A simple start page with links to your programs, set with one file."
+note = "Write the links into config.yml in its folder; an example is put there at the first start."
+maker = "Homer"
+licence = "Apache-2.0"
+source = "https://github.com/bastienwirtz/homer"
+docs = "https://github.com/bastienwirtz/homer/blob/main/docs/configuration.md"
+
+[app]
+image = "b4bz/homer:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/bastienwirtz/homer"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/www/assets"
+title = "Its settings"
+help = "config.yml is here."
+[[app.variables]]
+name = "INIT_ASSETS"
+value = "1"
+title = "Put an example in its folder"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

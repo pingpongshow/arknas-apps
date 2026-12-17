@@ -1,0 +1,35 @@
+title = "auditorr"
+kind = "Downloads"
+about = "Audits a hardlinked media library run with qBittorrent or qui, Sonarr and Radarr in the TRaSH Guides folder layout: a health score, a map of disk use, per-tracker stats, and workflows to backfill, clean up orphaned files and triage problem torrents."
+note = "Open its page and connect qBittorrent or qui, Sonarr and Radarr. Give it the shared data folder that holds both the media and torrents folders; it only reads it and writes delete scripts for you to review."
+maker = "thrill-burn"
+licence = "MIT"
+source = "https://github.com/thrill-burn/auditorr"
+docs = "https://github.com/thrill-burn/auditorr#docker-compose"
+
+[app]
+image = "ghcr.io/thrill-burn/auditorr:latest"
+web = "http://[IP]:[PORT:8677]/"
+[app.pages]
+project = "https://github.com/thrill-burn/auditorr"
+[[app.ports]]
+outside = 8677
+inside = 8677
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Settings, history and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Shared data folder (media and torrents)"
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

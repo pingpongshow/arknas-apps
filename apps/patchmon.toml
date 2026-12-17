@@ -1,0 +1,100 @@
+title = "PatchMon"
+kind = "Server"
+about = "Keeps track of package updates on your Linux servers: a small agent on each one reports pending and security updates, repositories and Docker containers to one dashboard, with remote shell access in the browser."
+note = "It is four containers that belong together: PatchMon, its database, a cache and a remote-desktop helper. Make the first admin at the first visit, then add hosts; each gets an install command for its agent, which needs to reach this server's port."
+maker = "PatchMon"
+licence = "AGPL-3.0"
+source = "https://github.com/PatchMon/PatchMon"
+docs = "https://docs.patchmon.net"
+
+[group]
+icons = { patchmon_db = "postgres", patchmon_redis = "redis" }
+project = "https://patchmon.net"
+env = '''
+PORT=3055
+HOST={host}
+DATA={data}
+DB_PASSWORD={secret:hex32}
+REDIS_PASSWORD={secret:hex32}
+JWT_SECRET={secret:hex64}
+SESSION_SECRET={secret:hex64}
+AI_ENCRYPTION_KEY={secret:hex64}
+TZ={zone}
+'''
+compose = '''
+services:
+  patchmon:
+    image: ghcr.io/patchmon/patchmon-server:latest
+    hostname: patchmon-server
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      CORS_ORIGIN: http://${HOST}:${PORT}
+      JWT_SECRET: ${JWT_SECRET}
+      SESSION_SECRET: ${SESSION_SECRET}
+      AI_ENCRYPTION_KEY: ${AI_ENCRYPTION_KEY}
+      POSTGRES_HOST: patchmon_db
+      POSTGRES_USER: patchmon_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: patchmon_db
+      DATABASE_URL: postgresql://patchmon_user:${DB_PASSWORD}@patchmon_db:5432/patchmon_db
+      REDIS_HOST: patchmon_redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_DB: "0"
+      GUACD_ADDRESS: "127.0.0.1:4822"
+      TZ: ${TZ}
+    depends_on:
+      patchmon_db:
+        condition: service_healthy
+      patchmon_redis:
+        condition: service_healthy
+    restart: unless-stopped
+  patchmon_db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: patchmon_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: patchmon_db
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U patchmon_user -d patchmon_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  patchmon_redis:
+    image: redis:7-alpine
+    command: redis-server --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - ${DATA}/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "--no-auth-warning", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  patchmon_guacd:
+    image: guacamole/guacd:1.6.0
+    network_mode: "service:patchmon"
+    depends_on: [patchmon]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        /opt/guacamole/entrypoint.sh -b 127.0.0.1 & pid=$$!
+        trap 'kill $$pid; wait $$pid; exit 0' TERM INT
+        while kill -0 $$pid 2>/dev/null && ls /sys/class/net | grep -q '^eth'; do sleep 5 & wait $$!; done
+        kill $$pid 2>/dev/null; exit 1
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+      - /home/guacd:size=16m,uid=1000,gid=1000
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+'''

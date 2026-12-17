@@ -1,0 +1,83 @@
+title = "Wyze Bridge"
+kind = "Home"
+about = "Makes Wyze cameras watchable over RTSP, RTMP, HLS and WebRTC on your own network, for Home Assistant, Frigate and other programs."
+note = "Signs in to your Wyze account; it needs an API ID and key from Wyze's developer page. Its page asks for the password made up for you."
+show = ["WB_PASSWORD"]
+maker = "mrlt8"
+licence = "AGPL-3.0"
+source = "https://github.com/mrlt8/docker-wyze-bridge"
+docs = "https://github.com/mrlt8/docker-wyze-bridge/wiki"
+needs = ["A Wyze account with an API key."]
+
+[app]
+image = "mrlt8/wyze-bridge:latest"
+web = "http://[IP]:[PORT:5015]/"
+[app.pages]
+project = "https://github.com/mrlt8/docker-wyze-bridge"
+[[app.ports]]
+outside = 5015
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8558
+inside = 8554
+protocol = "tcp"
+title = "RTSP"
+[[app.ports]]
+outside = 8902
+inside = 8888
+protocol = "tcp"
+title = "HLS"
+[[app.ports]]
+outside = 1939
+inside = 1935
+protocol = "tcp"
+title = "RTMP"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/tokens"
+title = "Its sign-in"
+advanced = true
+[[app.variables]]
+name = "WYZE_EMAIL"
+value = ""
+title = "Wyze e-mail"
+required = true
+[[app.variables]]
+name = "WYZE_PASSWORD"
+value = ""
+title = "Wyze password"
+secret = true
+required = true
+[[app.variables]]
+name = "API_ID"
+value = ""
+title = "API ID"
+required = true
+[[app.variables]]
+name = "API_KEY"
+value = ""
+title = "API key"
+secret = true
+required = true
+[[app.variables]]
+name = "WB_AUTH"
+value = "True"
+title = "Page and streams need sign-in"
+advanced = true
+[[app.variables]]
+name = "WB_USERNAME"
+value = "admin"
+title = "User for its page"
+[[app.variables]]
+name = "WB_PASSWORD"
+value = "{secret}"
+title = "Password for its page"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,83 @@
+title = "pia-tun"
+kind = "Downloads"
+about = "A WireGuard tunnel to Private Internet Access with a strict kill switch, port forwarding passed on to qBittorrent, Deluge or Transmission, and optional SOCKS5 and web proxies."
+note = "Other containers use it by setting their network to container:pia-tun; their ports are then given here. Without the VPN they have no internet."
+maker = "x0lie"
+licence = "MIT"
+source = "https://github.com/x0lie/pia-tun"
+docs = "https://github.com/x0lie/pia-tun/tree/main/docs"
+needs = ["A Private Internet Access account."]
+
+[app]
+image = "x0lie/pia-tun:latest"
+options = "--cap-add NET_ADMIN"
+[app.pages]
+project = "https://github.com/x0lie/pia-tun"
+[[app.ports]]
+outside = 9095
+inside = 9090
+protocol = "tcp"
+title = "Health and metrics"
+advanced = true
+[[app.ports]]
+outside = 1081
+inside = 1080
+protocol = "tcp"
+title = "SOCKS5 proxy"
+advanced = true
+[[app.ports]]
+outside = 8892
+inside = 8888
+protocol = "tcp"
+title = "Web proxy"
+advanced = true
+[[app.variables]]
+name = "PIA_USER"
+value = ""
+title = "PIA name"
+required = true
+[[app.variables]]
+name = "PIA_PASS"
+value = ""
+title = "PIA password"
+secret = true
+required = true
+[[app.variables]]
+name = "PIA_LOCATIONS"
+value = "all"
+title = "Locations"
+help = "Such as ca_ontario,ca_toronto; the fastest one is picked."
+[[app.variables]]
+name = "LOCAL_NETWORKS"
+value = "all"
+title = "Home networks"
+help = "Networks that reach the containers past the tunnel; all means every private range."
+advanced = true
+[[app.variables]]
+name = "PS_CLIENT"
+value = ""
+title = "Download program for port forwarding"
+help = "qbittorrent, transmission or deluge."
+advanced = true
+[[app.variables]]
+name = "SOCKS5_ENABLED"
+value = "false"
+title = "SOCKS5 proxy"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "HTTP_PROXY_ENABLED"
+value = "false"
+title = "Web proxy"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/net/tun"
+inside = "/dev/net/tun"
+title = "Tunnel device"
+advanced = true

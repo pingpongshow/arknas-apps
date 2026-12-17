@@ -1,0 +1,57 @@
+title = "Broadwave"
+kind = "Media"
+about = "Live TV and recordings from your antenna on every screen in the house: finds the HDHomeRun tuner, fills the guide and records the untouched broadcast."
+note = "Needs an HDHomeRun tuner. Uses host networking, which its docs need to find the tuner; its page is on port 8477."
+maker = "wolfebase"
+licence = "Apache-2.0"
+source = "https://github.com/wolfebase/broadwave"
+docs = "https://github.com/wolfebase/broadwave#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:8477/"
+image = "ghcr.io/wolfebase/broadwave:latest"
+[app.pages]
+project = "https://github.com/wolfebase/broadwave"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, guide and live buffer"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/config/work/recordings"
+title = "Recordings"
+required = true
+[[app.variables]]
+name = "HDHR_HOST"
+value = ""
+title = "Tuner address"
+help = "Only if the tuner is on another subnet."
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "022"
+title = "Mask for new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel or AMD GPU"
+advanced = true

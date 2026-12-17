@@ -1,0 +1,45 @@
+title = "Valhalla"
+kind = "Server"
+about = "A routing engine on OpenStreetMap data: routes for car, bike, foot and transit, travel-time areas, map matching and distance tables, through a web API."
+note = "Give the address of an OpenStreetMap extract (.osm.pbf, such as from download.geofabrik.de); the routing tiles are built from it at the first start, which takes from minutes to many hours. It has no web page of its own, only the API."
+maker = "Valhalla"
+licence = "MIT"
+source = "https://github.com/valhalla/valhalla"
+docs = "https://github.com/valhalla/valhalla/blob/master/docker/README.md"
+
+[app]
+image = "ghcr.io/valhalla/valhalla-scripted:latest"
+[app.pages]
+project = "https://valhalla.github.io/valhalla/"
+[[app.ports]]
+outside = 8014
+inside = 8002
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/custom_files"
+title = "Map data and tiles"
+[[app.variables]]
+name = "tile_urls"
+value = ""
+title = "Map extract address"
+help = "One or more .osm.pbf addresses, separated by spaces."
+required = true
+[[app.variables]]
+name = "build_elevation"
+value = "False"
+title = "Elevation data"
+advanced = true
+choices = ["False", "True"]
+[[app.variables]]
+name = "server_threads"
+value = "2"
+title = "Threads"
+help = "Lower it if building runs out of memory."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,36 @@
+title = "Grafana Alloy"
+kind = "Server"
+about = "Collects logs, measurements and traces, and sends them on, such as to Loki, Prometheus or Grafana Cloud."
+note = "It does nothing useful before you write its file config.alloy into its folder. Ports on which it should receive data have to be added."
+maker = "Grafana Labs"
+licence = "Apache-2.0"
+source = "https://github.com/grafana/alloy"
+docs = "https://grafana.com/docs/alloy/latest/"
+help = "https://community.grafana.com"
+
+[app]
+image = "grafana/alloy:latest"
+web = "http://[IP]:[PORT:12345]/"
+command = "run --server.http.listen-addr=0.0.0.0:12345 --storage.path=/var/lib/alloy/data /etc/alloy/config.alloy"
+[app.pages]
+project = "https://grafana.com/oss/alloy-opentelemetry-collector/"
+[[app.ports]]
+outside = 12345
+inside = 12345
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/alloy"
+title = "Its settings"
+help = "Put config.alloy here."
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/lib/alloy/data"
+title = "What it has to remember"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

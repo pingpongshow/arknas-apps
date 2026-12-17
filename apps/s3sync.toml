@@ -1,0 +1,60 @@
+title = "S3 Sync"
+kind = "Files"
+about = "Backs up a folder to an Amazon S3 path with aws s3 sync on a schedule."
+note = "Needs an S3 bucket and an IAM access key and secret key."
+maker = "jterpstra1"
+licence = "MIT"
+source = "https://github.com/jterpstra1/docker-s3sync"
+docs = "https://github.com/jterpstra1/docker-s3sync#readme"
+
+[app]
+image = "ghcr.io/jterpstra1/docker-s3sync:latest"
+[app.pages]
+project = "https://github.com/jterpstra1/docker-s3sync"
+[[app.folders]]
+outside = ""
+inside = "/data/backup"
+title = "Folder to back up"
+required = true
+read_only = true
+[[app.variables]]
+name = "ACCESS_KEY"
+value = ""
+title = "Access key"
+required = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = ""
+title = "Secret key"
+secret = true
+required = true
+[[app.variables]]
+name = "REGION"
+value = "eu-west-1"
+title = "Region"
+[[app.variables]]
+name = "S3PATH"
+value = ""
+title = "S3 path"
+help = "Such as s3://bucket-name/folder."
+required = true
+[[app.variables]]
+name = "CRON_SCHEDULE"
+value = "0 3 * * *"
+title = "Schedule (cron)"
+[[app.variables]]
+name = "S3SYNCPARAMS"
+value = ""
+title = "More aws s3 sync options"
+advanced = true
+[[app.variables]]
+name = "MAX_BANDWIDTH"
+value = ""
+title = "Upload speed limit"
+help = "Such as 10MB/s."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

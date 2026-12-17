@@ -1,0 +1,41 @@
+title = "App Store webhook proxy"
+kind = "Server"
+about = "Receives App Store Connect webhooks about an app's review status and passes them on to Microsoft Teams or Slack."
+note = "App Store Connect must reach it from the internet: put it behind a reverse proxy with a public address. The webhook path is /appstore-webhook. The project states no licence."
+maker = "yannisalexiou"
+source = "https://github.com/yannisalexiou/appstore-webhook-proxy"
+docs = "https://github.com/yannisalexiou/appstore-webhook-proxy#readme"
+
+[app]
+image = "yannisalexiou/appstore-webhook-proxy:latest"
+[app.pages]
+project = "https://github.com/yannisalexiou/appstore-webhook-proxy"
+[[app.ports]]
+outside = 3083
+inside = 3000
+protocol = "tcp"
+title = "Webhook"
+[[app.variables]]
+name = "SHARED_SECRET"
+value = "{secret}"
+title = "Shared secret"
+help = "The same secret goes in App Store Connect's webhook settings."
+secret = true
+required = true
+[[app.variables]]
+name = "TEAMS_WEBHOOK_URL"
+value = ""
+title = "Teams webhook address"
+[[app.variables]]
+name = "SLACK_WEBHOOK_URL"
+value = ""
+title = "Slack webhook address"
+[[app.variables]]
+name = "APP_STORE_URL"
+value = ""
+title = "The app's App Store address"
+[[app.variables]]
+name = "TIMEZONE"
+value = "{zone}"
+title = "Time zone"
+advanced = true

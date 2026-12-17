@@ -1,0 +1,67 @@
+title = "Linearr"
+kind = "Media"
+about = "A show sequencer for Plex, Jellyfin and Emby: rotates episodes round-robin and lines up crossovers in order, as a playlist that keeps itself up to date."
+maker = "gillberg1111"
+licence = "MIT"
+source = "https://github.com/gillberg1111/linearr"
+docs = "https://github.com/gillberg1111/linearr#readme"
+
+[app]
+image = "ghcr.io/gillberg1111/linearr:latest"
+web = "http://[IP]:[PORT:5022]/"
+[app.pages]
+project = "https://github.com/gillberg1111/linearr"
+[[app.ports]]
+outside = 5022
+inside = 5005
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+[[app.variables]]
+name = "JELLYFIN_URL"
+value = ""
+title = "Jellyfin address"
+[[app.variables]]
+name = "JELLYFIN_USERNAME"
+value = ""
+title = "Jellyfin username"
+[[app.variables]]
+name = "JELLYFIN_PASSWORD"
+value = ""
+title = "Jellyfin password"
+secret = true
+[[app.variables]]
+name = "EMBY_URL"
+value = ""
+title = "Emby address"
+advanced = true
+[[app.variables]]
+name = "EMBY_API_KEY"
+value = ""
+title = "Emby API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "EMBY_USERNAME"
+value = ""
+title = "Emby username"
+advanced = true
+[[app.variables]]
+name = "FLASK_SECRET"
+value = "{secret:hex64}"
+title = "Session key"
+secret = true
+advanced = true

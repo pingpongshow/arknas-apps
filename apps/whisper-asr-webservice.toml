@@ -1,0 +1,40 @@
+title = "Whisper ASR webservice"
+kind = "Media"
+about = "Turns speech in audio and video files into text, or translates it to English, with OpenAI Whisper, over a web API with a test page."
+note = "Runs on the processor; the first request downloads the model. Larger models need much memory."
+maker = "ahmetoner"
+licence = "MIT"
+source = "https://github.com/ahmetoner/whisper-asr-webservice"
+docs = "https://ahmetoner.github.io/whisper-asr-webservice"
+
+[app]
+image = "onerahmet/openai-whisper-asr-webservice:latest"
+web = "http://[IP]:[PORT:9008]/docs"
+[app.pages]
+project = "https://ahmetoner.github.io/whisper-asr-webservice"
+[[app.ports]]
+outside = 9008
+inside = 9000
+protocol = "tcp"
+title = "API and test page"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.cache"
+title = "Models"
+advanced = true
+[[app.variables]]
+name = "ASR_MODEL"
+value = "base"
+title = "Model"
+help = "tiny, base, small, medium, large-v3 or turbo."
+[[app.variables]]
+name = "ASR_ENGINE"
+value = "faster_whisper"
+title = "Engine"
+help = "openai_whisper, faster_whisper or whisperx."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

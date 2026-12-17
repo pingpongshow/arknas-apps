@@ -1,0 +1,47 @@
+title = "Immich Kiosk"
+kind = "Media"
+about = "Shows photos from Immich as a slideshow in a browser, for photo frames and wall screens, with clocks, weather and many layouts."
+note = "Needs an Immich API key. Settings can also go in the address of the page."
+maker = "damongolding"
+licence = "AGPL-3.0"
+source = "https://github.com/damongolding/immich-kiosk"
+docs = "https://docs.immichkiosk.app/installation/"
+
+[app]
+image = "ghcr.io/damongolding/immich-kiosk:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/damongolding/immich-kiosk"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "config.yaml"
+advanced = true
+[[app.variables]]
+name = "KIOSK_IMMICH_URL"
+value = ""
+title = "Immich address"
+help = "For example http://server:2283"
+required = true
+[[app.variables]]
+name = "KIOSK_IMMICH_API_KEY"
+value = ""
+title = "Immich API key"
+secret = true
+required = true
+[[app.variables]]
+name = "KIOSK_PASSWORD"
+value = ""
+title = "Password for the page"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

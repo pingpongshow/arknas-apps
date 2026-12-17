@@ -1,0 +1,41 @@
+title = "FiloQ Spoolman"
+kind = "Home"
+about = "Tracks 3D printing filament: vendors, filaments and spools with remaining weight, locations, NFC tags and printable QR labels, with users, permissions and API keys."
+note = "The first person to open it creates the owner account."
+maker = "TobiasLeuschner"
+licence = "MIT"
+source = "https://github.com/TobiasLeuschner/FiloQ-Spoolman"
+docs = "https://github.com/TobiasLeuschner/FiloQ-Spoolman#readme"
+
+[app]
+image = "ghcr.io/tobiasleuschner/filoq-spoolman:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://www.filoq.de"
+[[app.ports]]
+outside = 7912
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/app/.local/share/spoolman"
+title = "Database, backups and key"
+advanced = true
+[[app.variables]]
+name = "SPOOLMAN_AUTH_ENABLED"
+value = "TRUE"
+title = "Sign-in"
+advanced = true
+choices = ["TRUE", "FALSE"]
+[[app.variables]]
+name = "SPOOLMAN_AUTOMATIC_BACKUP"
+value = "TRUE"
+title = "Nightly backup"
+advanced = true
+choices = ["TRUE", "FALSE"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

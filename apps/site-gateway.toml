@@ -1,0 +1,54 @@
+title = "Site Gateway"
+kind = "Server"
+about = "A reverse proxy and site manager built on Caddy, with a web page for proxy hosts, redirects, static sites and automatic certificates."
+note = "The server keeps ports 80 and 443, so it takes 8000 and 8443; forward 80 and 443 from your router to these. Sign in with the admin user and password set here."
+show = ["ADMIN_PASSWORD"]
+maker = "mfwadejr"
+licence = "MIT"
+source = "https://github.com/mfwadejr/site-gateway"
+docs = "https://github.com/mfwadejr/site-gateway#readme"
+
+[app]
+image = "ghcr.io/mfwadejr/site-gateway:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/mfwadejr/site-gateway"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Admin page"
+[[app.ports]]
+outside = 8000
+inside = 80
+protocol = "tcp"
+title = "HTTP"
+[[app.ports]]
+outside = 8443
+inside = 443
+protocol = "tcp"
+title = "HTTPS"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, sites and certificates"
+advanced = true
+[[app.variables]]
+name = "ADMIN_USERNAME"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

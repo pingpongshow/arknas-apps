@@ -1,0 +1,35 @@
+title = "Kavita"
+kind = "Media"
+about = "Reads manga, comics and e-books in the browser, with libraries, reading lists and progress for each person."
+note = "The first visit to its page makes the administrator."
+maker = "Kavita"
+licence = "GPL-3.0"
+source = "https://github.com/Kareadita/Kavita"
+docs = "https://wiki.kavitareader.com"
+
+[app]
+image = "jvmilazz0/kavita:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://www.kavitareader.com"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/kavita/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/library"
+title = "Books"
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,69 @@
+title = "Hikvision UniFi Fire Bridge"
+kind = "Home"
+about = "Passes a Hikvision thermal camera's fire and temperature alarms to a UniFi Protect Alarm Manager webhook, so a camera fire alarm can set off Protect's alarms."
+note = "Needs the camera's address and login, and a Protect webhook ID and API key."
+maker = "Pacman-Clyde"
+licence = "AGPL-3.0"
+source = "https://github.com/Pacman-Clyde/hikvision-unifi-fire-bridge"
+docs = "https://github.com/Pacman-Clyde/hikvision-unifi-fire-bridge#readme"
+
+[app]
+image = "ghcr.io/pacman-clyde/hikvision-unifi-fire-bridge:latest"
+options = "--read-only --tmpfs /tmp:rw,noexec,nosuid,size=16m --cap-drop ALL --security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/Pacman-Clyde/hikvision-unifi-fire-bridge"
+[[app.ports]]
+outside = 8241
+inside = 8080
+protocol = "tcp"
+title = "Health check"
+advanced = true
+[[app.variables]]
+name = "HIKVISION_HOST"
+value = ""
+title = "Camera address"
+required = true
+[[app.variables]]
+name = "HIKVISION_USER"
+value = ""
+title = "Camera username"
+required = true
+[[app.variables]]
+name = "HIKVISION_PASS"
+value = ""
+title = "Camera password"
+secret = true
+required = true
+[[app.variables]]
+name = "HIKVISION_SCHEME"
+value = "http"
+title = "Camera scheme"
+choices = ["http", "https"]
+advanced = true
+[[app.variables]]
+name = "PROTECT_BASE_URL"
+value = ""
+title = "Protect address"
+help = "Such as https://192.168.1.1."
+required = true
+[[app.variables]]
+name = "PROTECT_WEBHOOK_ID"
+value = ""
+title = "Protect webhook ID"
+required = true
+[[app.variables]]
+name = "PROTECT_API_KEY"
+value = ""
+title = "Protect API key"
+secret = true
+required = true
+[[app.variables]]
+name = "FIRE_COOLDOWN_SECONDS"
+value = "60"
+title = "Cooldown (seconds)"
+advanced = true
+[[app.variables]]
+name = "RUST_LOG"
+value = "info"
+title = "Log level"
+advanced = true

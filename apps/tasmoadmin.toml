@@ -1,0 +1,29 @@
+title = "TasmoAdmin"
+kind = "Home"
+about = "Manages devices flashed with Tasmota in one place: finds them on the network or over MQTT, shows their state, sends commands, backs up settings and updates their firmware in bulk."
+note = "Its page asks for a username and password on the first visit."
+maker = "TasmoAdmin"
+licence = "GPL-3.0"
+source = "https://github.com/TasmoAdmin/TasmoAdmin"
+docs = "https://github.com/TasmoAdmin/TasmoAdmin/wiki/Guide-for-TasmoAdmin-on-Docker"
+
+[app]
+image = "ghcr.io/tasmoadmin/tasmoadmin:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/TasmoAdmin/TasmoAdmin"
+[[app.ports]]
+outside = 5555
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Devices and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

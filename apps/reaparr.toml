@@ -1,0 +1,72 @@
+title = "Reaparr"
+kind = "Downloads"
+about = "Downloads films, shows and music from Plex servers your Plex account can reach into your own library, with a queue, parallel downloads and automatic sorting into folders."
+note = "Open its page, make an account and sign in to Plex there; the servers shared with you appear. Finished files go to the Movies and TV folders."
+maker = "Reaparr"
+licence = "GPL-3.0"
+source = "https://github.com/Reaparr/Reaparr"
+docs = "https://reaparr.rocks/"
+
+[app]
+image = "reaparr/reaparr:latest"
+web = "http://[IP]:[PORT:7000]/"
+[app.pages]
+project = "https://reaparr.rocks/"
+[[app.ports]]
+outside = 7000
+inside = 7000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/Movies"
+title = "Films"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/TvShows"
+title = "TV shows"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/Music"
+title = "Music"
+required = true
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/Downloads"
+title = "Downloads in progress"
+required = true
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/Config"
+title = "Settings, database and logs"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "INFORMATION"
+title = "Log level"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

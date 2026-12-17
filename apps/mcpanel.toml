@@ -1,0 +1,24 @@
+title = "McPanel"
+kind = "Games"
+about = "Runs Minecraft servers (Paper, Vanilla, Fabric and Bedrock) from one web panel: it downloads the server software and the right Java, with backups."
+note = "The first-time setup code is in the log; enter it on the panel to make your login. Servers use ports 25565-25575 (Java) and 19132-19141 (Bedrock)."
+maker = "Revise0592"
+licence = "MIT"
+source = "https://github.com/Revise0592/McPanel"
+docs = "https://github.com/Revise0592/McPanel#readme"
+
+[app]
+image = "ghcr.io/revise0592/mcpanel:latest"
+web = "http://[IP]:[PORT:8233]/"
+port_ranges = [{ first = 25565, last = 25575, protocol = "tcp", title = "Java servers" }, { first = 19132, last = 19141, protocol = "udp", title = "Bedrock servers" }, { first = 19132, last = 19141, protocol = "tcp", title = "Bedrock on Paper" }]
+[app.pages]
+project = "https://github.com/Revise0592/McPanel"
+[[app.ports]]
+outside = 8233
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Servers, backups and settings"

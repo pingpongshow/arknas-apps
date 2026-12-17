@@ -1,0 +1,41 @@
+title = "Nightlight"
+kind = "Home"
+about = "A baby monitor for the cameras you already own: low-delay live video and audio from RTSP or ONVIF cameras, sleep tracking and alerts, as a web app for the phone."
+note = "It uses the server's own network, as its docs require for live video (WebRTC); its page is on the port below. Make the administrator at the first visit. It is not a safety or medical device."
+maker = "sauso"
+licence = "MIT"
+source = "https://github.com/sauso/nightlight"
+docs = "https://github.com/sauso/nightlight/tree/main/docs"
+
+[app]
+network = "host"
+web = "http://[IP]:4004/"
+image = "sauso/nightlight:latest"
+[app.pages]
+project = "https://nightlightbaby.app"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Settings and recordings"
+[[app.variables]]
+name = "PORT"
+value = "4004"
+title = "Web port"
+help = "The page's port on the server."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

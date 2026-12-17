@@ -1,0 +1,60 @@
+title = "Cypht"
+kind = "Home"
+about = "Webmail that reads many accounts at once: IMAP, JMAP, SMTP and feeds, with combined views of all your inboxes, and many modules."
+note = "It is two containers that belong together: Cypht and its database. Sign in as admin with the password from the settings (ADMIN_PASSWORD), then add your mail accounts."
+show = ["ADMIN_PASSWORD"]
+maker = "Cypht"
+licence = "LGPL-2.1"
+source = "https://github.com/cypht-org/cypht"
+docs = "https://cypht.org/install/"
+
+[group]
+icons = { cypht-db = "mariadb" }
+project = "https://www.cypht.org"
+env = '''
+PORT=8131
+DATA={data}
+DB_PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  cypht:
+    image: cypht/cypht:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+      AUTH_USERNAME: admin
+      AUTH_PASSWORD: ${ADMIN_PASSWORD}
+      DB_CONNECTION_TYPE: host
+      DB_DRIVER: mysql
+      DB_HOST: cypht-db
+      DB_NAME: cypht
+      DB_USER: cypht
+      DB_PASS: ${DB_PASSWORD}
+      SESSION_TYPE: DB
+      USER_CONFIG_TYPE: DB
+    depends_on:
+      cypht-db:
+        condition: service_healthy
+    restart: unless-stopped
+  cypht-db:
+    image: mariadb:11
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: cypht
+      MARIADB_USER: cypht
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+'''

@@ -1,0 +1,24 @@
+title = "Super Productivity"
+kind = "Home"
+about = "A to-do list with time tracking, focus timers and links to Jira, GitHub and GitLab, in the browser."
+note = "Tasks are kept in the browser; to keep them on the server, set up WebDAV sync in its settings."
+maker = "Super Productivity"
+licence = "MIT"
+source = "https://github.com/johannesjo/super-productivity"
+docs = "https://github.com/johannesjo/super-productivity/wiki"
+
+[app]
+image = "johannesjo/super-productivity:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://super-productivity.com"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

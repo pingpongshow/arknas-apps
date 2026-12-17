@@ -1,0 +1,55 @@
+title = "HoYo Code Sender Bot"
+kind = "Games"
+about = "A Discord bot that checks for and posts redemption codes for Genshin Impact, Honkai: Star Rail and Zenless Zone Zero, with livestream tracking."
+note = "Needs your own Discord bot and a MongoDB database."
+maker = "chiraitori"
+packer = "BomberPilot1"
+licence = "GPL-3.0"
+source = "https://github.com/BomberPilot1/HoYo_Code_Sender_Discord_Bot"
+docs = "https://github.com/BomberPilot1/HoYo_Code_Sender_Discord_Bot#readme"
+
+[app]
+image = "ghcr.io/bomberpilot1/hoyo-bot:latest"
+[app.pages]
+project = "https://hoyo-code.chiraitori.me"
+[[app.ports]]
+outside = 3109
+inside = 3000
+protocol = "tcp"
+title = "Web and API"
+advanced = true
+[[app.variables]]
+name = "DISCORD_TOKEN"
+value = ""
+title = "Discord bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "CLIENT_ID"
+value = ""
+title = "Discord application ID"
+required = true
+[[app.variables]]
+name = "MONGODB_URI"
+value = ""
+title = "MongoDB address"
+help = "Such as mongodb://192.168.1.10:27017/hoyo."
+secret = true
+required = true
+[[app.variables]]
+name = "OWNER_ID"
+value = ""
+title = "Your Discord user ID"
+advanced = true
+[[app.variables]]
+name = "YOUTUBE_API_KEY"
+value = ""
+title = "YouTube API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "LIVESTREAM_TRACKING_ENABLED"
+value = "true"
+title = "Livestream tracking"
+choices = ["true", "false"]
+advanced = true

@@ -1,0 +1,24 @@
+title = "SketchForge 3D"
+kind = "Home"
+about = "A local-first 3D design editor in your browser: build shapes, cut holes, group parts, import STL files and export models, with no account or cloud."
+note = "Projects stay in each browser's own storage."
+maker = "formsmith746"
+licence = "AGPL-3.0"
+source = "https://github.com/formsmith746/sketchforge-3d"
+docs = "https://github.com/formsmith746/sketchforge-3d#readme"
+
+[app]
+image = "ghcr.io/formsmith746/sketchforge-3d:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/formsmith746/sketchforge-3d"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

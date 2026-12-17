@@ -1,0 +1,58 @@
+title = "Huntorr"
+kind = "Downloads"
+about = "Searches public torrent sites from one page and adds the chosen result straight to qBittorrent, then asks Plex or Jellyfin to rescan."
+note = "Give it qBittorrent's address and sign-in. It has no sign-in of its own, so keep it on the home network."
+maker = "TheWicklowWolf"
+licence = "MIT"
+source = "https://github.com/TheWicklowWolf/Huntorr"
+docs = "https://thewicklowwolf.github.io/Huntorr"
+
+[app]
+image = "thewicklowwolf/huntorr:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://thewicklowwolf.github.io/Huntorr"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "torrenter_ip"
+value = "{host}"
+title = "qBittorrent address"
+[[app.variables]]
+name = "torrenter_port"
+value = "8080"
+title = "qBittorrent port"
+[[app.variables]]
+name = "torrenter_username"
+value = "admin"
+title = "qBittorrent user"
+[[app.variables]]
+name = "torrenter_password"
+value = ""
+title = "qBittorrent password"
+secret = true
+[[app.variables]]
+name = "media_server_addresses"
+value = ""
+title = "Media servers"
+help = "For example Jellyfin:http://this-server:8096"
+advanced = true
+[[app.variables]]
+name = "media_server_tokens"
+value = ""
+title = "Media server tokens"
+secret = true
+advanced = true
+[[app.variables]]
+name = "media_server_library_name"
+value = ""
+title = "Library to rescan"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

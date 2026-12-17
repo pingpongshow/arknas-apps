@@ -1,0 +1,36 @@
+title = "NetAlertX"
+kind = "Server"
+about = "Scans your home network for devices, tells you when new ones appear or known ones go away, and keeps their history."
+note = "It uses the server's own network, to scan it. Its page has no password until you set one in its settings."
+maker = "NetAlertX"
+licence = "GPL-3.0"
+source = "https://github.com/jokob-sk/NetAlertX"
+docs = "https://docs.netalertx.com"
+
+[app]
+image = "ghcr.io/netalertx/netalertx:latest"
+web = "http://[IP]:20211/"
+network = "host"
+options = "--cap-add NET_ADMIN --cap-add NET_RAW --cap-add NET_BIND_SERVICE --cap-add CHOWN --cap-add SETUID --cap-add SETGID --tmpfs /tmp"
+[app.pages]
+project = "https://netalertx.com"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "20211"
+title = "Port of its page"
+advanced = true
+[[app.variables]]
+name = "GRAPHQL_PORT"
+value = "20212"
+title = "Port of its interface"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

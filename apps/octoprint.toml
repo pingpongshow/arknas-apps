@@ -1,0 +1,31 @@
+title = "OctoPrint"
+kind = "Home"
+about = "Controls a 3D printer from the browser: sends prints, watches them by camera and stops them, with many plugins."
+note = "The printer's USB port has to be added at Devices, such as /dev/ttyACM0 or /dev/ttyUSB0. The first visit to its page sets it up."
+maker = "OctoPrint"
+licence = "AGPL-3.0"
+source = "https://github.com/OctoPrint/OctoPrint"
+docs = "https://docs.octoprint.org"
+help = "https://community.octoprint.org"
+needs = ["A 3D printer on USB."]
+
+[app]
+image = "octoprint/octoprint:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://octoprint.org"
+[[app.ports]]
+outside = 5003
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/octoprint"
+title = "Its settings and files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

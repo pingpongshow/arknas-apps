@@ -1,0 +1,31 @@
+title = "ntopng"
+kind = "Server"
+about = "Watches the traffic of your network in real time: hosts, flows, applications and protocols, with charts, alerts and history."
+note = "It uses the server's own network to see its traffic (its docs require this); its page is on port 3022. Sign in as admin with the password admin; it asks for a new one. Without a licence it runs as the free Community edition."
+maker = "ntop"
+licence = "GPL-3.0"
+source = "https://github.com/ntop/ntopng"
+docs = "https://www.ntop.org/guides/ntopng/"
+
+[app]
+network = "host"
+web = "http://[IP]:3022/"
+image = "ntop/ntopng:latest"
+command = "-w 3022"
+[app.pages]
+project = "https://www.ntop.org/products/traffic-analysis/ntopng/"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/ntopng"
+title = "Data"
+[[app.variables]]
+name = "NTOP_CONFIG"
+value = ""
+title = "More options"
+help = "Such as -i eth0, the network port to watch."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,66 @@
+title = "Ebook Convert Sidecar"
+kind = "Media"
+about = "Converts the books in your library folder to more formats with Calibre's ebook-convert and saves them next to the original, such as Title.epub to Title.azw3."
+note = "Starts in dry run; set Dry run to false to write files."
+maker = "jterpstra1"
+licence = "MIT"
+source = "https://github.com/jterpstra1/ebook-convert-sidecar"
+docs = "https://github.com/jterpstra1/ebook-convert-sidecar#readme"
+
+[app]
+image = "ghcr.io/jterpstra1/ebook-convert-sidecar:latest"
+[app.pages]
+project = "https://github.com/jterpstra1/ebook-convert-sidecar"
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Book library"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/plugins"
+inside = "/plugins"
+title = "Calibre plugins"
+read_only = true
+advanced = true
+[[app.variables]]
+name = "DRY_RUN"
+value = "true"
+title = "Dry run"
+choices = ["true", "false"]
+[[app.variables]]
+name = "SOURCE_FORMATS"
+value = "epub"
+title = "From formats"
+[[app.variables]]
+name = "TARGET_FORMATS"
+value = "azw3"
+title = "To formats"
+[[app.variables]]
+name = "INTERVAL_MINUTES"
+value = "60"
+title = "Run every (minutes)"
+[[app.variables]]
+name = "MAX_PER_RUN"
+value = "5"
+title = "Books per run"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

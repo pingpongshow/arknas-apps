@@ -1,0 +1,35 @@
+title = "Nexterm"
+kind = "Server"
+about = "Manages servers from the browser: SSH terminals, VNC and RDP desktops, file transfer, snippets and scripts, with users, two-factor sign-in and an optional AI helper."
+note = "Make the administrator at the first visit."
+maker = "Mathias Wagner"
+licence = "MIT"
+source = "https://github.com/gnmyt/Nexterm"
+docs = "https://docs.nexterm.dev/"
+
+[app]
+image = "germannewsmaker/nexterm:latest"
+web = "http://[IP]:[PORT:6989]/"
+[app.pages]
+project = "https://nexterm.dev"
+[[app.ports]]
+outside = 6989
+inside = 6989
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+[[app.variables]]
+name = "ENCRYPTION_KEY"
+value = "{secret:hex64}"
+title = "Encryption key"
+help = "Encrypts saved passwords and keys; keep it."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,28 @@
+title = "Enclosed"
+kind = "Files"
+about = "Sends notes and files that are encrypted in the browser, with expiry, passwords and self-destruct after reading."
+maker = "Enclosed"
+licence = "Apache-2.0"
+source = "https://github.com/CorentinTh/enclosed"
+docs = "https://docs.enclosed.cc"
+
+[app]
+image = "corentinth/enclosed:latest"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://enclosed.cc"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/.data"
+title = "Its encrypted notes"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

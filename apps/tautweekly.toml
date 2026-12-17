@@ -1,0 +1,97 @@
+title = "TautWeekly"
+kind = "Media"
+about = "Makes weekly newsletters of what was added to Plex and what was watched, from Tautulli's data, to preview and send by e-mail on a schedule."
+note = "Its Manager page is only at 127.0.0.1:8787 on the server, as its makers require (keep port 8787): reach it through an SSH tunnel (ssh -L 8787:127.0.0.1:8787 you@server) and open http://127.0.0.1:8787/. Pair with the one-time token shown at install, then make the administrator. Reads Tautulli and Plex with their keys."
+finish = "Enter the pairing token shown at install on the Manager page. For a new one, in its console run: /opt/tautweekly/bin/run-as-user.sh /opt/tautweekly/bin/tautweekly-manager access-bootstrap --data-dir /data/manager"
+maker = "sparkmoxie"
+licence = "MIT"
+source = "https://github.com/sparkmoxie/TautWeekly"
+docs = "https://github.com/sparkmoxie/TautWeekly/blob/main/docs/nas-docker/README.md"
+needs = ["Tautulli."]
+
+[app]
+image = "ghcr.io/sparkmoxie/tautweekly:latest"
+options = "--read-only --tmpfs /tmp:rw,noexec,nosuid,size=256m,mode=1777 --tmpfs /run:rw,noexec,nosuid,size=16m,mode=0755 --stop-timeout 1800 --security-opt no-new-privileges:true --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER --cap-add SETGID --cap-add SETUID"
+[app.pages]
+project = "https://github.com/sparkmoxie/TautWeekly"
+[[app.ports]]
+outside = 8787
+inside = 8080
+protocol = "tcp"
+title = "Manager page (127.0.0.1 only)"
+local = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its settings and newsletters"
+advanced = true
+[[app.folders]]
+outside = "{data}/tailscale"
+inside = "/var/lib/tautweekly-tailscale"
+title = "Tailscale state (for its optional public link)"
+advanced = true
+[[app.variables]]
+name = "TAUTWEEKLY_RUNTIME_PROFILE"
+value = "server"
+title = "Runtime profile"
+advanced = true
+[[app.variables]]
+name = "TAUTWEEKLY_PACKAGE_KIND"
+value = "container-compose"
+title = "Package kind"
+advanced = true
+[[app.variables]]
+name = "TAUTWEEKLY_HOST_ADAPTER_API"
+value = "4"
+title = "Host adapter API"
+advanced = true
+[[app.variables]]
+name = "TAUTWEEKLY_DATA_DIR"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "TAUTWEEKLY_CONFIG"
+value = "/data/config.json"
+title = "Config file inside"
+advanced = true
+[[app.variables]]
+name = "TAUTWEEKLY_FUNNEL_ADAPTER"
+value = "disabled"
+title = "Public Funnel adapter"
+advanced = true
+[[app.variables]]
+name = "TAUTWEEKLY_PREVIEW_BASE_URL"
+value = ""
+title = "Preview base address"
+advanced = true
+[[app.variables]]
+name = "TAUTWEEKLY_MANAGER_SECURE_COOKIES"
+value = "false"
+title = "Secure Manager cookies"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "077"
+title = "Umask"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[setup]]
+title = "Pairing token"
+command = ["/opt/tautweekly/bin/run-as-user.sh", "/opt/tautweekly/bin/tautweekly-manager", "access-bootstrap", "--data-dir", "/data/manager"]
+timeout = 60

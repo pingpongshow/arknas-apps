@@ -1,0 +1,62 @@
+title = "Sylo"
+kind = "Home"
+about = "A Discord bot with a web dashboard: moderation, tickets, appeals, applications, welcome messages, roles, birthdays, suggestions and more, set up per server."
+note = "Make a bot in the Discord Developer Portal, give its token, client id and client secret, and add the dashboard address plus /auth/discord/callback as a redirect there."
+maker = "Ferdinand99"
+licence = "MIT"
+source = "https://github.com/Ferdinand99/Sylo"
+docs = "https://github.com/Ferdinand99/Sylo#readme"
+needs = ["A Discord bot of your own."]
+
+[app]
+image = "iwgamin/sylo:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://sylobot.com"
+[[app.ports]]
+outside = 3062
+inside = 3000
+protocol = "tcp"
+title = "Dashboard"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "DISCORD_TOKEN"
+value = ""
+title = "Bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "DISCORD_CLIENT_ID"
+value = ""
+title = "Client id"
+required = true
+[[app.variables]]
+name = "DISCORD_CLIENT_SECRET"
+value = ""
+title = "Client secret"
+help = "Needed for signing in to the dashboard; without it the dashboard is open to anyone."
+secret = true
+required = true
+[[app.variables]]
+name = "OWNER_IDS"
+value = ""
+title = "Your Discord user id"
+[[app.variables]]
+name = "DASHBOARD_URL"
+value = "http://{host}:3062"
+title = "Dashboard address"
+advanced = true
+[[app.variables]]
+name = "WEB_PORT"
+value = "3000"
+title = "Inside port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

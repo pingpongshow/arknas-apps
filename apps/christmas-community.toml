@@ -1,0 +1,40 @@
+title = "Christmas Community"
+kind = "Home"
+about = "Wish lists for the family: everyone adds what they want, and others mark what they will buy without the owner seeing."
+note = "The first visit to its page makes the administrator."
+maker = "Christmas Community"
+licence = "AGPL-3.0"
+source = "https://github.com/Wingysam/Christmas-Community"
+docs = "https://github.com/Wingysam/Christmas-Community#readme"
+
+[app]
+image = "wingysam/christmas-community:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/Wingysam/Christmas-Community"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "TABLE"
+value = "true"
+title = "Show lists as tables"
+choices = ["true", "false"]
+[[app.variables]]
+name = "SINGLE_LIST"
+value = "false"
+title = "Only the administrator's list"
+help = "For weddings and birthdays."
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

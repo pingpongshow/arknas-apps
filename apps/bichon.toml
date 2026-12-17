@@ -1,0 +1,42 @@
+title = "Bichon"
+kind = "Files"
+about = "Keeps copies of your mail accounts over IMAP and makes them searchable in one page, with tags and export."
+note = "Sign in as admin with password admin@bichon; it asks for a new password."
+maker = "Bichon"
+licence = "AGPL-3.0"
+source = "https://github.com/rustmailer/bichon"
+docs = "https://bichon.rustmailer.com/docs/quick-start"
+
+[app]
+image = "rustmailer/bichon:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:15630]/"
+[app.pages]
+project = "https://bichon.rustmailer.com"
+[[app.ports]]
+outside = 15630
+inside = 15630
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its mail and index"
+advanced = true
+[[app.variables]]
+name = "BICHON_ROOT_DIR"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "BICHON_ENCRYPT_PASSWORD"
+value = "{secret}"
+title = "Key for stored passwords"
+help = "Keep it; without it saved account passwords can't be read."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

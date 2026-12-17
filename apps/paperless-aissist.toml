@@ -1,0 +1,40 @@
+title = "Paperless-AIssist"
+kind = "Files"
+about = "AI processing for Paperless-ngx, step by step: titles, correspondents, types, tags, dates, custom fields and vision OCR, run on the documents you tag."
+note = "Set Paperless and the AI models on its page. Local Ollama works, as do paid providers."
+maker = "nyxtron"
+licence = "MIT"
+source = "https://github.com/nyxtron/paperless-aissist"
+docs = "https://github.com/nyxtron/paperless-aissist#readme"
+
+[app]
+image = "nyxtronlab/paperless-aissist:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/nyxtron/paperless-aissist"
+[[app.ports]]
+outside = 8000
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,71 @@
+title = "ticketarr"
+kind = "Media"
+about = "Reads AMC A-List and Regal Unlimited ticket emails from your inbox and marks the film as watched in Trakt, Ryot or Yamtrack at the showtime; it can also request the film in Seerr or Ombi."
+note = "It has no page and works in the background. Fill in the mailbox, a TMDb key and one tracker below; the others are set the same way with the variables of its README."
+maker = "jivandabeast"
+licence = "GPL-3.0"
+source = "https://github.com/jivandabeast/ticketarr"
+docs = "https://github.com/jivandabeast/ticketarr#readme"
+
+[app]
+image = "jivandabeast/ticketarr:latest"
+[app.pages]
+project = "https://github.com/jivandabeast/ticketarr"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and state"
+advanced = true
+[[app.variables]]
+name = "IMAP_HOST"
+value = ""
+title = "Mail server"
+required = true
+[[app.variables]]
+name = "IMAP_PORT"
+value = "993"
+title = "Mail server port"
+advanced = true
+[[app.variables]]
+name = "IMAP_USERNAME"
+value = ""
+title = "Mail user"
+required = true
+[[app.variables]]
+name = "IMAP_PASSWORD"
+value = ""
+title = "Mail password"
+help = "An app password where the provider has them."
+secret = true
+required = true
+[[app.variables]]
+name = "TMDB_API_KEY"
+value = ""
+title = "TMDb API key"
+secret = true
+required = true
+[[app.variables]]
+name = "TRACKER_PROVIDER"
+value = "trakt"
+title = "Tracker"
+choices = ["trakt", "ryot", "yamtrack", "none"]
+[[app.variables]]
+name = "TRAKT_CLIENT_ID"
+value = ""
+title = "Trakt client ID"
+[[app.variables]]
+name = "TRAKT_CLIENT_SECRET"
+value = ""
+title = "Trakt client secret"
+secret = true
+[[app.variables]]
+name = "REQUESTER_PROVIDER"
+value = "none"
+title = "Request in"
+advanced = true
+choices = ["none", "seerr", "ombi"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

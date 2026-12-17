@@ -1,0 +1,49 @@
+title = "NuviraHub Pro Server"
+kind = "Server"
+about = "The NuviraHub Pro server for teams: the regular remote desktop server plus shared address books, accounts and roles, and a web console."
+note = "Paid; without a licence key only the regular server parts run. Forward port 21116 (UDP and TCP). If the admin password is empty, one is written to its log."
+maker = "nuvira-hub"
+licence = "Proprietary"
+source = "https://github.com/nuvira-hub/nuvira"
+docs = "https://nuvirahub.dev/en/pricing/"
+
+[app]
+image = "ghcr.io/nuvira-hub/nuvira-server-pro:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:21116]/console"
+[app.pages]
+project = "https://nuvirahub.dev"
+[[app.ports]]
+outside = 21116
+inside = 21116
+protocol = "tcp"
+title = "Web console and fallback"
+[[app.ports]]
+outside = 21116
+inside = 21116
+protocol = "udp"
+title = "Signalling and relay"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, certificate and keys"
+advanced = true
+[[app.variables]]
+name = "NUVIRA_LICENSE_KEY"
+value = ""
+title = "Licence key"
+secret = true
+[[app.variables]]
+name = "NUVIRA_ADMIN_USER"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "NUVIRA_ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

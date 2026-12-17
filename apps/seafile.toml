@@ -1,0 +1,91 @@
+title = "Seafile"
+kind = "Files"
+about = "Keeps files in step between computers and phones, and shares them, fast also with many files."
+note = "It is three containers that belong together: Seafile, its database and a cache. Sign in with the e-mail address you give and the password from this group's settings (ADMIN_PASSWORD). If you open it by another address than this server's, change Its address."
+show = ["ADMIN_PASSWORD"]
+maker = "Seafile"
+licence = "AGPL-3.0"
+source = "https://github.com/haiwen/seafile"
+docs = "https://manual.seafile.com"
+help = "https://forum.seafile.com"
+
+[group]
+icons = { database = "mariadb", redis = "redis" }
+project = "https://www.seafile.com"
+env = '''
+PORT=8135
+DATA={data}
+NAME={host}:8135
+EMAIL=
+PASSWORD={secret}
+ROOT_PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+KEY={secret}arknas
+TZ={zone}
+'''
+compose = '''
+services:
+  seafile:
+    image: seafileltd/seafile-mc:14.0-latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    volumes:
+      - ${DATA}/seafile:/shared
+    environment:
+      TIME_ZONE: ${TZ}
+      SEAFILE_MYSQL_DB_HOST: database
+      SEAFILE_MYSQL_DB_PORT: "3306"
+      SEAFILE_MYSQL_DB_USER: seafile
+      SEAFILE_MYSQL_DB_PASSWORD: ${PASSWORD}
+      INIT_SEAFILE_MYSQL_ROOT_PASSWORD: ${ROOT_PASSWORD}
+      SEAFILE_MYSQL_DB_CCNET_DB_NAME: ccnet_db
+      SEAFILE_MYSQL_DB_SEAFILE_DB_NAME: seafile_db
+      SEAFILE_MYSQL_DB_SEAHUB_DB_NAME: seahub_db
+      INIT_SEAFILE_ADMIN_EMAIL: ${EMAIL:?}
+      INIT_SEAFILE_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      SEAFILE_SERVER_HOSTNAME: ${NAME}
+      SEAFILE_SERVER_PROTOCOL: http
+      JWT_PRIVATE_KEY: ${KEY}
+      ENABLE_SEADOC: "false"
+      CACHE_PROVIDER: redis
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+  database:
+    image: mariadb:10.11
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ROOT_PASSWORD}
+      MYSQL_LOG_CONSOLE: "true"
+      MARIADB_AUTO_UPGRADE: "1"
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/healthcheck.sh", "--connect", "--mariadbupgrade", "--innodb_initialized"]
+      interval: 20s
+      start_period: 30s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  redis:
+    image: redis:7
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "EMAIL"
+title = "Your e-mail address"
+help = "To sign in with."
+kind = "text"
+
+[[group.asks]]
+name = "NAME"
+title = "Its address"
+help = "The name or address and port it is opened by, without http://."
+kind = "text"

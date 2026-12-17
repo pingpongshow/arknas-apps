@@ -1,0 +1,34 @@
+title = "droppy"
+kind = "Files"
+about = "A file server in the browser: upload folders by drag and drop, live updates, search, public download links, zip downloads, a text editor, and an image, video and audio player."
+note = "Open its page and make the first account when it asks."
+maker = "droppyjs"
+licence = "BSD-2-Clause"
+source = "https://github.com/droppyjs/droppy"
+docs = "https://github.com/droppyjs/droppy#docker-installation-whale"
+
+[app]
+image = "ghcr.io/droppyjs/droppy:v0.2.6"
+web = "http://[IP]:[PORT:8989]/"
+[app.pages]
+project = "https://github.com/droppyjs/droppy"
+[[app.ports]]
+outside = 8989
+inside = 8989
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and accounts"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/files"
+title = "Shared files"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

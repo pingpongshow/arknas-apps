@@ -1,0 +1,30 @@
+title = "Steel Browser"
+kind = "Server"
+about = "A browser API for AI agents and automation: starts headless Chrome sessions on request with cookies, proxies and fingerprint controls, and offers scraping, screenshots and PDFs over a REST API, with a session viewer."
+note = "Its session viewer is at /ui. Ports 3000 and 9223 have no sign-in; keep them on the home network."
+maker = "steel-dev"
+licence = "Apache-2.0"
+source = "https://github.com/steel-dev/steel-browser"
+docs = "https://github.com/steel-dev/steel-browser#readme"
+
+[app]
+image = "ghcr.io/steel-dev/steel-browser:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://steel.dev/"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "API and viewer"
+[[app.ports]]
+outside = 9223
+inside = 9223
+protocol = "tcp"
+title = "Chrome debugging"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

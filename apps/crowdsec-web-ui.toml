@@ -1,0 +1,46 @@
+title = "CrowdSec Web UI"
+kind = "Server"
+about = "A page for CrowdSec: alerts, decisions and blocked addresses, with charts, and adding or removing bans by hand."
+note = "The first visit to its page makes the administrator. Add a machine login for it in CrowdSec first."
+maker = "CrowdSec Web UI"
+licence = "AGPL-3.0"
+source = "https://github.com/TheDuffman85/crowdsec-web-ui"
+docs = "https://github.com/TheDuffman85/crowdsec-web-ui#readme"
+needs = ["CrowdSec."]
+
+[app]
+image = "ghcr.io/theduffman85/crowdsec-web-ui:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/TheDuffman85/crowdsec-web-ui"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "CONFIG_INSTANCE_LAPI_URL"
+value = "http://{host}:8080"
+title = "CrowdSec address"
+required = true
+[[app.variables]]
+name = "CONFIG_INSTANCE_LAPI_AUTH_USERNAME"
+value = "crowdsec-web-ui"
+title = "CrowdSec machine name"
+required = true
+[[app.variables]]
+name = "CONFIG_INSTANCE_LAPI_AUTH_PASSWORD"
+value = ""
+title = "CrowdSec machine password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

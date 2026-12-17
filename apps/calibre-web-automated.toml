@@ -1,0 +1,50 @@
+title = "Calibre-Web Automated"
+kind = "Media"
+about = "Calibre-Web with more: it takes in, converts and adds new books by itself, fixes covers and details, and keeps a Calibre library tidy."
+note = "Put new books in its ingest folder; they are added and the folder emptied. Sign in as admin with the password admin123 and change it."
+maker = "crocodilestick"
+licence = "GPL-3.0"
+source = "https://github.com/crocodilestick/Calibre-Web-Automated"
+docs = "https://github.com/crocodilestick/Calibre-Web-Automated#readme"
+
+[app]
+image = "crocodilestick/calibre-web-automated:latest"
+web = "http://[IP]:[PORT:8174]/"
+[app.pages]
+project = "https://github.com/crocodilestick/Calibre-Web-Automated"
+[[app.ports]]
+outside = 8174
+inside = 8083
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/calibre-library"
+title = "Calibre library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/cwa-book-ingest"
+title = "Books to add"
+help = "Files here are added to the library and then deleted."
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

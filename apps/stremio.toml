@@ -1,0 +1,40 @@
+title = "Stremio"
+kind = "Media"
+about = "The Stremio web player and streaming server together, to watch from add-ons in the browser."
+note = "Its page has no password."
+maker = "Stremio"
+packer = "stremio-docker"
+licence = "MIT"
+source = "https://github.com/tsaridas/stremio-docker"
+docs = "https://github.com/tsaridas/stremio-docker#readme"
+
+[app]
+image = "tsaridas/stremio-docker:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.stremio.com"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page and streaming"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.stremio-server"
+title = "Its settings and cache"
+advanced = true
+[[app.variables]]
+name = "NO_CORS"
+value = "1"
+title = "No CORS checks"
+advanced = true
+[[app.variables]]
+name = "AUTO_SERVER_URL"
+value = "1"
+title = "Find the streaming server by itself"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

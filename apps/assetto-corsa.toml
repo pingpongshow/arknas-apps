@@ -1,0 +1,95 @@
+title = "Assetto Corsa server"
+kind = "Games"
+about = "A server for Assetto Corsa, the racing simulator, optionally with stracker and Assetto Server Manager."
+note = "The game files are downloaded at the first start and can be large; that start takes a while."
+maker = "Kunos Simulazioni"
+packer = "docker-steamcmd-server"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-steamcmd-server/tree/assettocorsa"
+docs = "https://github.com/ich777/docker-steamcmd-server/tree/assettocorsa#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ghcr.io/ich777/steamcmd:assettocorsa"
+[app.pages]
+project = "https://www.assettocorsa.it"
+[[app.ports]]
+outside = 9600
+inside = 9600
+protocol = "tcp"
+title = "For players"
+[[app.ports]]
+outside = 9600
+inside = 9600
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 8081
+inside = 8081
+protocol = "tcp"
+title = "Server HTTP"
+[[app.ports]]
+outside = 50041
+inside = 50041
+protocol = "tcp"
+title = "stracker"
+[[app.ports]]
+outside = 8772
+inside = 8772
+protocol = "tcp"
+title = "Assetto Server Manager"
+[[app.folders]]
+outside = "{data}/serverfiles"
+inside = "/serverdata/serverfiles"
+title = "Game files and worlds"
+advanced = true
+[[app.folders]]
+outside = "{data}/steamcmd"
+inside = "/serverdata/steamcmd"
+title = "SteamCMD"
+advanced = true
+[[app.variables]]
+name = "GAME_ID"
+value = "302550"
+title = "Steam app number"
+help = "Add -beta and a branch name for another version."
+advanced = true
+[[app.variables]]
+name = "INSTALL_STRACKER"
+value = ""
+title = "Install stracker"
+help = "true installs it."
+advanced = true
+[[app.variables]]
+name = "INSTALL_ASSETTO_SERVER_MANAGER"
+value = ""
+title = "Install Assetto Server Manager"
+help = "true installs it."
+advanced = true
+[[app.variables]]
+name = "USERNAME"
+value = ""
+title = "Steam user"
+help = "This game server needs a Steam account that owns it."
+required = true
+[[app.variables]]
+name = "PASSWRD"
+value = ""
+title = "Steam password"
+secret = true
+required = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

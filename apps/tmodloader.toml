@@ -1,0 +1,60 @@
+title = "tModLoader server"
+kind = "Games"
+about = "A server for Terraria with mods from the Steam Workshop, such as Calamity, for you and your friends."
+note = "The game files and mods are downloaded at the first start and can be large. List mods by their Workshop numbers below."
+show = ["TMOD_PASS"]
+maker = "tModLoader"
+packer = "tmodloader1.4"
+licence = "The game's own licence"
+source = "https://github.com/JACOBSMILE/tmodloader1.4"
+docs = "https://github.com/JACOBSMILE/tmodloader1.4#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "jacobsmile/tmodloader1.4:latest"
+[app.pages]
+project = "https://tmodloader.net"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "tcp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Worlds, mods and settings"
+[[app.variables]]
+name = "TMOD_PASS"
+value = "{secret}"
+title = "Server password"
+help = "Players need it to join. Empty lets anyone in."
+secret = true
+[[app.variables]]
+name = "TMOD_WORLDNAME"
+value = "World"
+title = "World name"
+[[app.variables]]
+name = "TMOD_WORLDSIZE"
+value = "2"
+title = "World size"
+help = "1 small, 2 medium, 3 large."
+choices = ["1", "2", "3"]
+[[app.variables]]
+name = "TMOD_MAXPLAYERS"
+value = "8"
+title = "Most players"
+[[app.variables]]
+name = "TMOD_AUTODOWNLOAD"
+value = ""
+title = "Mods to download"
+help = "Workshop numbers, separated by commas."
+[[app.variables]]
+name = "TMOD_ENABLEDMODS"
+value = ""
+title = "Mods to turn on"
+help = "Workshop numbers, separated by commas."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

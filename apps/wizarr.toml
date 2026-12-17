@@ -1,0 +1,29 @@
+title = "Wizarr"
+kind = "Media"
+about = "Invites friends to your Plex, Jellyfin or Emby with a link, and walks them through setting up their apps."
+note = "The first visit to its page makes the administrator."
+maker = "Wizarr"
+licence = "MIT"
+source = "https://github.com/wizarrrr/wizarr"
+docs = "https://docs.wizarr.dev"
+
+[app]
+image = "ghcr.io/wizarrrr/wizarr:latest"
+web = "http://[IP]:[PORT:5690]/"
+[app.pages]
+project = "https://wizarr.dev"
+[[app.ports]]
+outside = 5690
+inside = 5690
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data/database"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

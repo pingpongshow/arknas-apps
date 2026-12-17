@@ -1,0 +1,69 @@
+title = "Soulbeet"
+kind = "Media"
+about = "Music downloader and manager: search Soulseek through slskd, download albums or tracks, and have beets tag and file them into your library, ready for Navidrome."
+note = "Needs slskd. Give it slskd's address and API key, and mount slskd's download folder at /downloads. Open its page to make the first user."
+maker = "terry90"
+licence = "MIT"
+source = "https://github.com/terry90/soulbeet"
+docs = "https://github.com/terry90/soulbeet#readme"
+
+[app]
+image = "docccccc/soulbeet:latest"
+web = "http://[IP]:[PORT:9765]/"
+[app.pages]
+project = "https://github.com/terry90/soulbeet"
+[[app.ports]]
+outside = 9765
+inside = 9765
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "slskd downloads"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "SLSKD_URL"
+value = "http://{host}:5030"
+title = "slskd address"
+[[app.variables]]
+name = "SLSKD_API_KEY"
+value = ""
+title = "slskd API key"
+secret = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "NAVIDROME_URL"
+value = ""
+title = "Navidrome address"
+advanced = true
+[[app.variables]]
+name = "DOWNLOAD_PATH"
+value = "/downloads"
+title = "Downloads inside"
+advanced = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = "sqlite:/data/soulbeet.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

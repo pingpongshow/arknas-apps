@@ -1,0 +1,60 @@
+title = "homescreen-hero"
+kind = "Media"
+about = "A companion for Plex: rotates and targets collections on users' home screens, shows server insights, and has tools such as watch-history cleanup and date-added editing."
+note = "The setup wizard walks through the rest at the first visit."
+maker = "trentferguson"
+licence = "MIT"
+source = "https://github.com/trentferguson/homescreen-hero"
+docs = "https://github.com/trentferguson/homescreen-hero#readme"
+
+[app]
+image = "trentferguson/homescreen-hero:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/trentferguson/homescreen-hero"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings, database and logs"
+advanced = true
+[[app.variables]]
+name = "HOMESCREEN_HERO_CONFIG"
+value = "/data/config.yaml"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "HOMESCREEN_HERO_DB"
+value = "sqlite:////data/homescreen_hero.sqlite"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "HOMESCREEN_HERO_LOG_DIR"
+value = "/data/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "HSH_PLEX_URL"
+value = ""
+title = "Plex address"
+help = "For example http://server:32400"
+[[app.variables]]
+name = "HSH_PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+[[app.variables]]
+name = "HSH_AUTH_SECRET_KEY"
+value = "{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

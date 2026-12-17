@@ -1,0 +1,88 @@
+title = "AdGuard Home Sync"
+kind = "Server"
+about = "Copies the settings of one AdGuard Home to others, so that several DNS filters stay the same."
+maker = "AdGuard Home Sync"
+packer = "LinuxServer.io"
+licence = "Apache-2.0"
+source = "https://github.com/bakito/adguardhome-sync"
+docs = "https://github.com/bakito/adguardhome-sync#readme"
+needs = ["Two or more AdGuard Home servers."]
+
+[app]
+image = "lscr.io/linuxserver/adguardhome-sync:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/bakito/adguardhome-sync"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Status page"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "ORIGIN_URL"
+value = ""
+title = "Main AdGuard Home"
+help = "Its address, with its port, such as http://adguard.home:3000."
+required = true
+[[app.variables]]
+name = "ORIGIN_USERNAME"
+value = ""
+title = "Main: name"
+required = true
+[[app.variables]]
+name = "ORIGIN_PASSWORD"
+value = ""
+title = "Main: password"
+secret = true
+required = true
+[[app.variables]]
+name = "REPLICA1_URL"
+value = ""
+title = "Copy to"
+help = "Address of the other AdGuard Home."
+required = true
+[[app.variables]]
+name = "REPLICA1_USERNAME"
+value = ""
+title = "Copy: name"
+required = true
+[[app.variables]]
+name = "REPLICA1_PASSWORD"
+value = ""
+title = "Copy: password"
+secret = true
+required = true
+[[app.variables]]
+name = "CRON"
+value = "0 */2 * * *"
+title = "When to copy"
+help = "Cron format."
+advanced = true
+[[app.variables]]
+name = "RUN_ON_START"
+value = "true"
+title = "Copy at start"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,70 @@
+title = "TeslaMate"
+kind = "Home"
+about = "Records the drives, charges and battery of your Tesla, and shows them in Grafana dashboards."
+note = "It is four containers that belong together: TeslaMate, its database, Grafana with its dashboards and an MQTT broker. Its page asks for your Tesla tokens. Grafana is at the second port; sign in as admin with the password admin."
+maker = "TeslaMate"
+licence = "AGPL-3.0"
+source = "https://github.com/teslamate-org/teslamate"
+docs = "https://docs.teslamate.org"
+needs = ["A Tesla account."]
+
+[group]
+icons = { database = "postgres", grafana = "grafana", mosquitto = "mosquitto" }
+project = "https://docs.teslamate.org"
+env = '''
+PORT=4000
+GRAFANA_PORT=3000
+DATA={data}
+PASSWORD={secret}
+KEY={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  teslamate:
+    image: teslamate/teslamate:latest
+    ports: ["${PORT}:4000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:4000]/"
+    volumes:
+      - ${DATA}/import:/opt/app/import
+    environment:
+      TZ: ${TZ}
+      ENCRYPTION_KEY: ${KEY}
+      DATABASE_USER: teslamate
+      DATABASE_PASS: ${PASSWORD}
+      DATABASE_NAME: teslamate
+      DATABASE_HOST: database
+      MQTT_HOST: mosquitto
+    cap_drop: [all]
+    depends_on: [database, mosquitto]
+    restart: unless-stopped
+  database:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      TZ: ${TZ}
+      POSTGRES_USER: teslamate
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: teslamate
+    restart: unless-stopped
+  grafana:
+    image: teslamate/grafana:latest
+    ports: ["${GRAFANA_PORT}:3000"]
+    volumes:
+      - ${DATA}/grafana:/var/lib/grafana
+    environment:
+      DATABASE_USER: teslamate
+      DATABASE_PASS: ${PASSWORD}
+      DATABASE_NAME: teslamate
+      DATABASE_HOST: database
+    depends_on: [database]
+    restart: unless-stopped
+  mosquitto:
+    image: eclipse-mosquitto:2
+    command: mosquitto -c /mosquitto-no-auth.conf
+    volumes:
+      - ${DATA}/mosquitto:/mosquitto/data
+    restart: unless-stopped
+'''

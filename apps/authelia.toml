@@ -1,0 +1,32 @@
+title = "Authelia"
+kind = "Server"
+about = "Puts one sign-in, with a second factor, in front of the web pages of your programs, together with a reverse proxy."
+note = "It does nothing before you write its file configuration.yml and a users file into its folder. It works together with a reverse proxy such as Traefik, Caddy or Nginx Proxy Manager."
+maker = "Authelia"
+licence = "Apache-2.0"
+source = "https://github.com/authelia/authelia"
+docs = "https://www.authelia.com/integration/prologue/get-started/"
+help = "https://github.com/authelia/authelia/discussions"
+needs = ["A reverse proxy.", "A domain name of your own."]
+
+[app]
+image = "authelia/authelia:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:9091]/"
+[app.pages]
+project = "https://www.authelia.com"
+[[app.ports]]
+outside = 9091
+inside = 9091
+protocol = "tcp"
+title = "Sign-in page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+help = "Put configuration.yml here."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

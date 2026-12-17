@@ -1,0 +1,50 @@
+title = "AdGuard Buddy"
+kind = "Server"
+about = "One dashboard for several AdGuard Home servers: status and protection toggles, a merged query log with one-click block and unblock, hourly statistics, and settings kept in sync from a master server on a schedule."
+note = "Open its page and add your AdGuard Home servers. Set the user and password below to require a sign-in."
+maker = "chrizzo84"
+licence = "MIT"
+source = "https://github.com/chrizzo84/adguard-buddy"
+docs = "https://github.com/chrizzo84/adguard-buddy#-installation"
+
+[app]
+image = "ghcr.io/chrizzo84/adguard-buddy:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/chrizzo84/adguard-buddy"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/.data"
+title = "Connections"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "ADGUARD_BUDDY_ENCRYPTION_KEY"
+value = "{secret}{secret}"
+title = "Encryption key"
+help = "Encrypts saved AdGuard Home passwords; keep a copy."
+secret = true
+advanced = true
+[[app.variables]]
+name = "ADGUARD_BUDDY_AUTH_USER"
+value = "admin"
+title = "User name"
+[[app.variables]]
+name = "ADGUARD_BUDDY_AUTH_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

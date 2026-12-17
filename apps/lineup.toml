@@ -1,0 +1,194 @@
+title = "Lineup"
+kind = "Media"
+about = "Brings HDHomeRun tuners and TV guides together: watch live TV in the browser, make XMLTV guides, and offer virtual tuners to Jellyfin and Plex."
+note = "The first visit asks for the HDHomeRun under Settings, Physical Devices, and its guide source. Ports 8600 to 8615 are for virtual tuner outputs. It doesn't supply broadcasts."
+maker = "am385"
+licence = "GPL-3.0"
+source = "https://github.com/am385/Lineup"
+docs = "https://github.com/am385/Lineup#installation"
+needs = ["An HDHomeRun tuner on your network."]
+
+[app]
+image = "am385/lineup:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/am385/Lineup"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8443
+inside = 8443
+protocol = "tcp"
+title = "Web page over https"
+advanced = true
+[[app.ports]]
+outside = 65001
+inside = 65001
+protocol = "udp"
+title = "HDHomeRun discovery"
+[[app.ports]]
+outside = 1900
+inside = 1900
+protocol = "udp"
+title = "SSDP discovery"
+[[app.ports]]
+outside = 8600
+inside = 8600
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8601
+inside = 8601
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8602
+inside = 8602
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8603
+inside = 8603
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8604
+inside = 8604
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8605
+inside = 8605
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8606
+inside = 8606
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8607
+inside = 8607
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8608
+inside = 8608
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8609
+inside = 8609
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8610
+inside = 8610
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8611
+inside = 8611
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8612
+inside = 8612
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8613
+inside = 8613
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8614
+inside = 8614
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.ports]]
+outside = 8615
+inside = 8615
+protocol = "tcp"
+title = "Virtual tuner output"
+advanced = true
+[[app.folders]]
+outside = "{data}/appdata"
+inside = "/appdata"
+title = "Settings and guide database"
+advanced = true
+[[app.folders]]
+outside = "{data}/guide"
+inside = "/guide"
+title = "Made XMLTV guide"
+advanced = true
+[[app.folders]]
+outside = "{data}/transient"
+inside = "/transient"
+title = "Stream pieces"
+advanced = true
+[[app.folders]]
+outside = "{data}/certs"
+inside = "/app/certs"
+title = "Certificate for https"
+advanced = true
+read_only = true
+[[app.variables]]
+name = "ASPNETCORE_ENVIRONMENT"
+value = "Production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "ASPNETCORE_HTTP_PORTS"
+value = ""
+title = "ASP.NET ports"
+advanced = true
+[[app.variables]]
+name = "Lineup__AppDataPath"
+value = "/appdata"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "Lineup__GuideOutputDir"
+value = "/guide"
+title = "Guide folder inside"
+advanced = true
+[[app.variables]]
+name = "Lineup__TransientPath"
+value = "/transient"
+title = "Stream folder inside"
+advanced = true
+[[app.variables]]
+name = "Lineup__Https__CertificatePath"
+value = "/app/certs/lineup.pfx"
+title = "Certificate file inside"
+advanced = true
+[[app.variables]]
+name = "Lineup__Https__CertificatePassword"
+value = ""
+title = "Certificate password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

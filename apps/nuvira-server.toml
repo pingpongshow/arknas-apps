@@ -1,0 +1,35 @@
+title = "NuviraHub Server"
+kind = "Server"
+about = "Your own server for NuviraHub, a remote desktop and remote support app for Windows, macOS and Linux: signalling, relay and app updates on one port."
+note = "Forward port 21116 (UDP and TCP) on your router. Its page shows the address to enter in the app. Back up its data folder; it holds the server identity."
+maker = "nuvira-hub"
+licence = "AGPL-3.0"
+source = "https://github.com/nuvira-hub/nuvira"
+docs = "https://github.com/nuvira-hub/nuvira/blob/main/deploy/README.md"
+
+[app]
+image = "ghcr.io/nuvira-hub/nuvira-server:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:21116]/"
+[app.pages]
+project = "https://nuvirahub.dev"
+[[app.ports]]
+outside = 21116
+inside = 21116
+protocol = "tcp"
+title = "Web page and fallback"
+[[app.ports]]
+outside = 21116
+inside = 21116
+protocol = "udp"
+title = "Signalling and relay"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, certificate and updates"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

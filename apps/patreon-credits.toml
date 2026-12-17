@@ -1,0 +1,49 @@
+title = "Patreon Credits"
+kind = "Media"
+about = "Makes scrolling end-credits videos of your Patreon supporters, with 35 fonts, CJK text and your own styling."
+note = "It needs a Patreon creator access token and campaign ID; with dummy data on it makes a sample. Videos land in its folder."
+maker = "mscrnt"
+licence = "MIT"
+source = "https://github.com/mscrnt/patreon-credits"
+docs = "https://github.com/mscrnt/patreon-credits#readme"
+
+[app]
+image = "mscrnt/patreon-credits:latest"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://github.com/mscrnt/patreon-credits"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/output"
+title = "Videos"
+advanced = true
+[[app.variables]]
+name = "PATREON_TOKEN"
+value = ""
+title = "Patreon access token"
+secret = true
+[[app.variables]]
+name = "PATREON_CAMPAIGN_ID"
+value = ""
+title = "Campaign ID"
+[[app.variables]]
+name = "USE_DUMMY_DATA"
+value = "false"
+title = "Dummy data"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "FLASK_HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

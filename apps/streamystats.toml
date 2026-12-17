@@ -1,0 +1,41 @@
+title = "Streamystats"
+kind = "Media"
+about = "Statistics for Jellyfin: watch history, users, libraries and playback, with charts and AI-assisted recommendations. This all-in-one image includes its database."
+note = "Sign in with a Jellyfin administrator account on the first visit and give your Jellyfin address. The project states no licence."
+maker = "fredrikburmester"
+licence = "No licence given"
+source = "https://github.com/fredrikburmester/streamystats"
+docs = "https://github.com/fredrikburmester/streamystats#readme"
+
+[app]
+image = "ghcr.io/fredrikburmester/streamystats-aio:latest"
+web = "http://[IP]:[PORT:3112]/"
+[app.pages]
+project = "https://github.com/fredrikburmester/streamystats"
+[[app.ports]]
+outside = 3112
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/postgresql/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret:hex64}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "POSTGRES_PASSWORD"
+value = "{secret}"
+title = "Database password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

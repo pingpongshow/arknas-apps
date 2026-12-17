@@ -1,0 +1,41 @@
+title = "SFTPGo"
+kind = "Files"
+about = "Shares folders over SFTP, FTP and WebDAV and on a web page, with its own users, rights and limits."
+note = "The first visit to its admin page at /web/admin makes the administrator. The server keeps port 22, so SFTP uses 2022."
+maker = "SFTPGo"
+licence = "AGPL-3.0"
+source = "https://github.com/drakkan/sftpgo"
+docs = "https://docs.sftpgo.com"
+
+[app]
+image = "drakkan/sftpgo:v2"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/web/admin"
+[app.pages]
+project = "https://sftpgo.com"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 2022
+inside = 2022
+protocol = "tcp"
+title = "SFTP"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/sftpgo"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/srv/sftpgo"
+title = "Files"
+help = "The users' folders are made here."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

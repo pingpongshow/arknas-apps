@@ -1,0 +1,83 @@
+title = "Photonix"
+kind = "Media"
+about = "A photo manager that sorts your library with machine learning: finds objects, faces, colours, styles and places, and lets you search and filter by them."
+note = "It is four containers that belong together: Photonix, its database, a cache and a setup step. Make the administrator at the first visit and add the photo folder as a library at /data/photos. Uses the edge image, which is the one still built; latest is from 2021."
+maker = "Photonix"
+licence = "AGPL-3.0"
+source = "https://github.com/photonixapp/photonix"
+docs = "https://github.com/photonixapp/photonix#readme"
+
+[group]
+icons = { photonix-db = "postgres", photonix-redis = "redis" }
+project = "https://photonix.org"
+env = '''
+PORT=8891
+DATA={data}
+DB_PASSWORD={secret}
+PHOTOS=/mnt/user/photos
+TZ={zone}
+'''
+compose = '''
+services:
+  photonix:
+    image: photonixapp/photonix:edge
+    user: "99:100"
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+      ENV: prd
+      POSTGRES_HOST: photonix-db
+      POSTGRES_DB: photonix
+      POSTGRES_USER: photonix
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      REDIS_HOST: photonix-redis
+      ALLOWED_HOSTS: "*"
+    volumes:
+      - ${PHOTOS}:/data/photos
+      - ${DATA}/raw-photos-processed:/data/raw-photos-processed
+      - ${DATA}/cache:/data/cache
+      - ${DATA}/models:/data/models
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      photonix-db:
+        condition: service_healthy
+      photonix-redis:
+        condition: service_healthy
+    restart: unless-stopped
+  setup:
+    image: busybox:latest
+    entrypoint: ["sh", "-c", "chown -R 99:100 /data/raw-photos-processed /data/cache /data/models"]
+    volumes:
+      - ${DATA}/raw-photos-processed:/data/raw-photos-processed
+      - ${DATA}/cache:/data/cache
+      - ${DATA}/models:/data/models
+  photonix-db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: photonix
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: photonix
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U photonix -d photonix"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  photonix-redis:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "PHOTOS"
+title = "Photo folder"
+kind = "folder"

@@ -1,0 +1,63 @@
+title = "Warracker"
+kind = "Home"
+about = "Keeps track of product warranties: purchase dates, expiry, receipts and manuals, serial numbers and tags, with a dashboard of what expires soon and reminders by email or Apprise."
+note = "It is two containers that belong together: Warracker and its database. Open its page and make an account; the first one is the admin."
+maker = "sassanix"
+licence = "AGPL-3.0"
+source = "https://github.com/sassanix/Warracker"
+docs = "https://github.com/sassanix/Warracker/wiki/Getting-Started"
+
+[group]
+icons = { warrackerdb = "postgres" }
+project = "https://github.com/sassanix/Warracker"
+env = '''
+PORT=8005
+DATA={data}
+PASSWORD={secret}
+SECRET_KEY={secret}{secret}
+URL=http://{host}:8005
+'''
+compose = '''
+services:
+  warracker:
+    image: ghcr.io/sassanix/warracker/main:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    volumes:
+      - ${DATA}/uploads:/data/uploads
+    environment:
+      DB_HOST: warrackerdb
+      DB_PORT: "5432"
+      DB_NAME: warranty_db
+      DB_USER: warranty_user
+      DB_PASSWORD: ${PASSWORD}
+      SECRET_KEY: ${SECRET_KEY}
+      FRONTEND_URL: ${URL}
+      APP_BASE_URL: ${URL}
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      warrackerdb:
+        condition: service_healthy
+    restart: unless-stopped
+  warrackerdb:
+    image: postgres:15-alpine
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: warranty_db
+      POSTGRES_USER: warranty_user
+      POSTGRES_PASSWORD: ${PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U warranty_user -d warranty_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Address you open it by"
+help = "Used in links it sends."
+kind = "text"

@@ -1,0 +1,59 @@
+title = "JellyPlex-Watched"
+kind = "Media"
+about = "Keeps what has been watched the same between Plex, Jellyfin and Emby servers, for each user, on a schedule."
+note = "It only reports what it would change until Dry run is set to false."
+maker = "luigi311"
+licence = "GPL-3.0"
+source = "https://github.com/luigi311/JellyPlex-Watched"
+docs = "https://github.com/luigi311/JellyPlex-Watched#readme"
+
+[app]
+image = "luigi311/jellyplex-watched:latest"
+[app.pages]
+project = "https://github.com/luigi311/JellyPlex-Watched"
+[[app.variables]]
+name = "DRYRUN"
+value = "true"
+title = "Dry run"
+choices = ["true", "false"]
+[[app.variables]]
+name = "PLEX_BASEURL"
+value = ""
+title = "Plex address"
+help = "For example http://server:32400"
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+[[app.variables]]
+name = "JELLYFIN_BASEURL"
+value = ""
+title = "Jellyfin address"
+help = "For example http://server:8096"
+[[app.variables]]
+name = "JELLYFIN_TOKEN"
+value = ""
+title = "Jellyfin API key"
+secret = true
+[[app.variables]]
+name = "EMBY_BASEURL"
+value = ""
+title = "Emby address"
+advanced = true
+[[app.variables]]
+name = "EMBY_TOKEN"
+value = ""
+title = "Emby API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "SLEEP_DURATION"
+value = "3600"
+title = "Seconds between runs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

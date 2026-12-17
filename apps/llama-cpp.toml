@@ -1,0 +1,54 @@
+title = "llama.cpp"
+kind = "Server"
+about = "Runs large language models in plain C/C++: llama-server gives an OpenAI-compatible API and a chat page, downloading GGUF models from Hugging Face."
+note = "Set the Hugging Face model to run; it is downloaded on first start. Runs on the CPU."
+maker = "ggml"
+licence = "MIT"
+source = "https://github.com/ggml-org/llama.cpp"
+docs = "https://github.com/ggml-org/llama.cpp/tree/master/tools/server"
+
+[app]
+image = "ghcr.io/ggml-org/llama.cpp:server"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/ggml-org/llama.cpp"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Chat page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.cache/llama.cpp"
+title = "Model cache"
+advanced = true
+[[app.variables]]
+name = "LLAMA_ARG_HF_REPO"
+value = "ggml-org/gemma-3-1b-it-GGUF"
+title = "Hugging Face model"
+[[app.variables]]
+name = "LLAMA_ARG_HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "LLAMA_ARG_PORT"
+value = "8080"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "LLAMA_ARG_CTX_SIZE"
+value = "4096"
+title = "Context size"
+advanced = true
+[[app.variables]]
+name = "HF_TOKEN"
+value = ""
+title = "Hugging Face token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

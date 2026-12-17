@@ -1,0 +1,34 @@
+title = "GlanceRiff"
+kind = "Server"
+about = "A lightweight system monitor in the style of Glances: a web page and JSON API for processor, memory, disks, network, temperatures and processes, with history graphs."
+note = "It uses the server's own network and sees all its programs, which its docs need for watching the server; its page is on port 61209. Sign in with the name and password in its settings. The project states no licence."
+show = ["GLANCERIFF_PASSWORD"]
+maker = "SolidProgramming"
+licence = "No licence given"
+source = "https://github.com/SolidProgramming/GlanceRiff"
+docs = "https://github.com/SolidProgramming/GlanceRiff#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:61209/"
+image = "ghcr.io/solidprogramming/glanceriff:latest"
+command = "--web --bind 0.0.0.0:61209"
+options = "--pid host --uts host"
+[app.pages]
+project = "https://github.com/SolidProgramming/GlanceRiff"
+[[app.variables]]
+name = "GLANCERIFF_USERNAME"
+value = "admin"
+title = "Username"
+[[app.variables]]
+name = "GLANCERIFF_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "GLANCERIFF_TOKEN"
+value = ""
+title = "API token"
+help = "For scripts, sent as a Bearer token."
+secret = true
+advanced = true

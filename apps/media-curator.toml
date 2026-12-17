@@ -1,0 +1,35 @@
+title = "media-curator"
+kind = "Media"
+about = "Audits a Radarr and Sonarr library for files whose size doesn't match their claimed quality, and frees disk space by replacing the biggest over-quality files with smaller releases."
+note = "Starts in dry-run; review the candidates before turning it off."
+maker = "asherflynt"
+licence = "MIT"
+source = "https://github.com/asherflynt/media-curator"
+docs = "https://github.com/asherflynt/media-curator#readme"
+
+[app]
+image = "ghcr.io/asherflynt/media-curator:latest"
+web = "http://[IP]:[PORT:8420]/"
+[app.pages]
+project = "https://github.com/asherflynt/media-curator"
+[[app.ports]]
+outside = 8420
+inside = 8420
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media share"
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

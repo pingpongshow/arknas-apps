@@ -1,0 +1,102 @@
+title = "Hytale Server Manager"
+kind = "Games"
+about = "A web panel for Hytale game servers: installs and runs servers, with backups, schedules, mods, player lists, logs and a console."
+note = "Make the administrator at the first visit. Give its game servers ports 5530 to 5539; game files download when a server is made."
+maker = "nebula-codes"
+licence = "MIT"
+source = "https://github.com/nebula-codes/hytale_server_manager"
+docs = "https://github.com/nebula-codes/hytale_server_manager#readme"
+
+[app]
+image = "ghcr.io/nebula-codes/hytale-server-manager:latest"
+web = "http://[IP]:[PORT:3001]/"
+port_ranges = [{ first = 5530, last = 5539, protocol = "udp", title = "Game servers" }]
+[app.pages]
+project = "https://github.com/nebula-codes/hytale_server_manager"
+[[app.ports]]
+outside = 3046
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/app/data/db"
+title = "Database"
+[[app.folders]]
+outside = "{data}/servers"
+inside = "/app/servers"
+title = "Game servers"
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/app/data/backups"
+title = "Backups"
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/certs"
+inside = "/app/data/certs"
+title = "Certificates"
+advanced = true
+[[app.folders]]
+outside = "{data}/hytale-downloader"
+inside = "/app/data/hytale-downloader"
+title = "Hytale downloader"
+advanced = true
+[[app.folders]]
+outside = "{data}/machine-id"
+inside = "/etc/machine-id"
+title = "Machine ID"
+advanced = true
+[[app.variables]]
+name = "SETTINGS_ENCRYPTION_KEY"
+value = "{secret:hex32}"
+title = "Settings key"
+help = "Keep it."
+secret = true
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret:len48}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "JWT_REFRESH_SECRET"
+value = "{secret:len48}"
+title = "Refresh key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "CORS_ORIGIN"
+value = "http://{host}:3046"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "INSECURE_COOKIES"
+value = "true"
+title = "Allow plain HTTP"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "machine-id"
+text = """
+{secret:hex32}
+"""

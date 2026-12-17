@@ -1,0 +1,25 @@
+title = "Crawl4AI"
+kind = "Server"
+about = "Crawls and scrapes web pages into clean Markdown and structured data for AI programs, with a playground page and an API."
+note = "Anyone who can reach it can use it; keep it on your own network."
+maker = "unclecode"
+licence = "Apache-2.0"
+source = "https://github.com/unclecode/crawl4ai"
+docs = "https://docs.crawl4ai.com/core/docker-deployment/"
+
+[app]
+image = "unclecode/crawl4ai:latest"
+web = "http://[IP]:[PORT:11235]/playground"
+options = "--shm-size=1g"
+[app.pages]
+project = "https://crawl4ai.com"
+[[app.ports]]
+outside = 11235
+inside = 11235
+protocol = "tcp"
+title = "Web page and API"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,24 @@
+title = "Meshtastic Web"
+kind = "Home"
+about = "The official browser client for Meshtastic mesh radios: messages, channels, nodes on a map and radio settings, connecting to a radio over its network address."
+note = "It connects to radios over their HTTP address. Connecting by USB or Bluetooth needs a Chromium browser and an HTTPS address, so put it behind a reverse proxy for that."
+maker = "Meshtastic"
+licence = "GPL-3.0"
+source = "https://github.com/meshtastic/web"
+docs = "https://meshtastic.org/docs/software/web-client/"
+
+[app]
+image = "ghcr.io/meshtastic/web:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://meshtastic.org"
+[[app.ports]]
+outside = 8086
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

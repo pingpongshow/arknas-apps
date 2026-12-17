@@ -1,0 +1,91 @@
+title = "buffarr"
+kind = "Downloads"
+about = "Two media helpers in one: prefetch asks Sonarr for the next episodes of what you're watching on Jellyfin, Emby, Plex or Tautulli, and unmonitor keeps Sonarr and Radarr from grabbing fake pre-release files."
+note = "No web page. Starts in dry-run mode, which only logs; set Dry run to 0 to act."
+maker = "Poag"
+licence = "MIT"
+source = "https://github.com/Poag/buffarr"
+docs = "https://github.com/Poag/buffarr#readme"
+
+[app]
+image = "ghcr.io/poag/buffarr:main"
+[app.pages]
+project = "https://github.com/Poag/buffarr"
+[[app.ports]]
+outside = 5099
+inside = 5099
+protocol = "tcp"
+title = "Webhooks and health"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config and logs"
+advanced = true
+[[app.variables]]
+name = "DRY_RUN"
+value = "1"
+title = "Dry run"
+choices = ["1", "0"]
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+[[app.variables]]
+name = "SONARR_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+[[app.variables]]
+name = "RADARR_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true
+[[app.variables]]
+name = "ENABLE_RADARR"
+value = "1"
+title = "Manage Radarr"
+advanced = true
+choices = ["1", "0"]
+[[app.variables]]
+name = "ENABLE_PREFETCH"
+value = "0"
+title = "Prefetch"
+choices = ["0", "1"]
+[[app.variables]]
+name = "MEDIA_SERVER_TYPE"
+value = "jellyfin"
+title = "Media server"
+advanced = true
+choices = ["jellyfin", "emby", "plex", "tautulli"]
+[[app.variables]]
+name = "MEDIA_SERVER_URL"
+value = ""
+title = "Media server address"
+advanced = true
+[[app.variables]]
+name = "MEDIA_SERVER_API_KEY"
+value = ""
+title = "Media server key or token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

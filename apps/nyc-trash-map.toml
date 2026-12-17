@@ -1,0 +1,34 @@
+title = "NYC Trash Map"
+kind = "Home"
+about = "An interactive map of New York City trash, recycling, organics and bulk collection schedules by street and day, refreshed from city data."
+note = "Start with an empty data folder."
+maker = "johnngone"
+licence = "MIT"
+source = "https://github.com/johnngone/nyc-trash-map"
+docs = "https://github.com/johnngone/nyc-trash-map#readme"
+
+[app]
+image = "ghcr.io/johnngone/nyc-trash-map:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/johnngone/nyc-trash-map"
+[[app.ports]]
+outside = 54711
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Map data"
+advanced = true
+[[app.variables]]
+name = "DATA_REFRESH_INTERVAL_DAYS"
+value = "14"
+title = "Refresh every (days)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

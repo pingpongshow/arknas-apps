@@ -1,0 +1,29 @@
+title = "IndexWatch"
+kind = "Downloads"
+about = "Finds out which Usenet indexers earn their keep: after each Radarr or Sonarr grab it searches again, records what every indexer offered and marks them decisive, redundant or unused."
+note = "Needs Radarr or Sonarr; their API keys are kept in plain text in its folder."
+maker = "electrobento"
+licence = "GPL-3.0"
+source = "https://github.com/electrobento/indexwatch"
+docs = "https://github.com/electrobento/indexwatch#readme"
+
+[app]
+image = "ghcr.io/electrobento/indexwatch:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/electrobento/indexwatch"
+[[app.ports]]
+outside = 8088
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

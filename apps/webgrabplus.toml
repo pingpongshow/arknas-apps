@@ -1,0 +1,37 @@
+title = "WebGrab+Plus"
+kind = "Media"
+about = "Collects TV guide data from TV guide web sites into an XMLTV file, for Plex, Jellyfin, Emby, TVHeadend and other TV programs."
+note = "No web page. Choose your channels in WebGrab++.config.xml in its config folder; it runs once a day."
+maker = "WebGrab+Plus"
+packer = "LinuxServer.io"
+licence = "Proprietary"
+source = "https://github.com/linuxserver/docker-webgrabplus"
+docs = "https://docs.linuxserver.io/images/docker-webgrabplus/"
+
+[app]
+image = "lscr.io/linuxserver/webgrabplus:latest"
+[app.pages]
+project = "https://www.webgrabplus.com"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its settings"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "The guide file"
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

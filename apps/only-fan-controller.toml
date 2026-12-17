@@ -1,0 +1,79 @@
+title = "Only Fan Controller"
+kind = "Server"
+about = "Quiet fan control for Dell PowerEdge servers over iDRAC: fans stay low and step up only past temperature thresholds, with a dashboard and Home Assistant support."
+note = "Needs IPMI over LAN turned on in iDRAC. The dashboard is at /dashboard/."
+show = ["API_TOKEN"]
+maker = "sethpjohnson"
+licence = "MIT"
+source = "https://github.com/sethpjohnson/only-fan-controller"
+docs = "https://github.com/sethpjohnson/only-fan-controller#readme"
+
+[app]
+image = "ghcr.io/sethpjohnson/only-fan-controller:latest"
+web = "http://[IP]:[PORT:8231]/dashboard/"
+[app.pages]
+project = "https://github.com/sethpjohnson/only-fan-controller"
+[[app.ports]]
+outside = 8231
+inside = 8086
+protocol = "tcp"
+title = "Web page and API"
+[[app.variables]]
+name = "IDRAC_HOST"
+value = ""
+title = "iDRAC address"
+required = true
+[[app.variables]]
+name = "IDRAC_USERNAME"
+value = "root"
+title = "iDRAC user name"
+[[app.variables]]
+name = "IDRAC_PASSWORD"
+value = ""
+title = "iDRAC password"
+required = true
+secret = true
+[[app.variables]]
+name = "API_TOKEN"
+value = "{secret}"
+title = "API token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "FAN_IDLE_SPEED"
+value = "20"
+title = "Idle fan speed (%)"
+[[app.variables]]
+name = "FAN_CPU_THRESHOLD"
+value = "65"
+title = "CPU threshold (°C)"
+[[app.variables]]
+name = "FAN_STEP_SIZE"
+value = "10"
+title = "Step per 5 °C over (%)"
+advanced = true
+[[app.variables]]
+name = "FAN_COOLDOWN_DELAY"
+value = "60"
+title = "Seconds before slowing down"
+advanced = true
+[[app.variables]]
+name = "MQTT_ENABLED"
+value = "false"
+title = "Home Assistant over MQTT"
+choices = ["false", "true"]
+[[app.variables]]
+name = "MQTT_BROKER"
+value = ""
+title = "MQTT broker"
+[[app.variables]]
+name = "MQTT_USERNAME"
+value = ""
+title = "MQTT user name"
+advanced = true
+[[app.variables]]
+name = "MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+advanced = true

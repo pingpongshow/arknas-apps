@@ -1,0 +1,70 @@
+title = "Deckle"
+kind = "Media"
+about = "A morning newspaper for your e-reader, made on your server: local news and weather, your RSS feeds and saved articles, set as a real paper with a front page, sections and a puzzle, and emailed to your Kindle."
+note = "Set the web password below; without it the page stays off and only the morning paper runs. A Kindle gets the paper by email; book conversion needs the desktop app."
+maker = "CasaVargas"
+licence = "GPL-3.0"
+source = "https://github.com/CasaVargas/deckle"
+docs = "https://github.com/CasaVargas/deckle/blob/main/docs/docker.md"
+
+[app]
+image = "ghcr.io/casavargas/deckle:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--stop-timeout 90"
+[app.pages]
+project = "https://github.com/CasaVargas/deckle"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 47219
+inside = 47219
+protocol = "tcp"
+title = "Bookmarklet"
+advanced = true
+[[app.ports]]
+outside = 47220
+inside = 47220
+protocol = "tcp"
+title = "Reader server"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings, papers and state"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "The Morgue, Inbox and exports"
+advanced = true
+[[app.variables]]
+name = "DECKLE_WEB_PASSWORD"
+value = ""
+title = "Web password"
+secret = true
+[[app.variables]]
+name = "DECKLE_SMTP_PASSWORD"
+value = ""
+title = "Mail password"
+help = "For emailing the paper to a Kindle."
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

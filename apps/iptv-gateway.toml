@@ -1,0 +1,41 @@
+title = "IPTV Gateway"
+kind = "Media"
+about = "Merges Xtream Codes and M3U IPTV sources into bouquets with their own logins, and serves them as Xtream, M3U, XMLTV and an HDHomeRun tuner for Plex to every box in the house."
+note = "Needs IPTV sources of your own. Set an admin password; without one the admin page is open."
+maker = "IPTV Gateway"
+licence = "MIT"
+source = "https://github.com/IPTVGateway/IPTVGateway"
+docs = "https://github.com/IPTVGateway/IPTVGateway#readme"
+
+[app]
+image = "ghcr.io/iptvgateway/iptvgateway:latest"
+web = "http://[IP]:[PORT:7777]/"
+[app.pages]
+project = "https://github.com/IPTVGateway/IPTVGateway"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "tcp"
+title = "Admin page and Xtream portal"
+[[app.ports]]
+outside = 7778
+inside = 7778
+protocol = "tcp"
+title = "Stream relay"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/iptvplay/data"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

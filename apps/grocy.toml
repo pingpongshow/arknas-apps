@@ -1,0 +1,41 @@
+title = "grocy"
+kind = "Home"
+about = "Keeps track of the food and things at home, with best-before dates, shopping lists, recipes and chores."
+note = "Sign in as admin with the password admin, then change it."
+maker = "grocy"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://github.com/grocy/grocy"
+docs = "https://grocy.info"
+
+[app]
+image = "lscr.io/linuxserver/grocy:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://grocy.info"
+[[app.ports]]
+outside = 9283
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings and data"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

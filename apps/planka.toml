@@ -1,0 +1,67 @@
+title = "Planka"
+kind = "Home"
+about = "Kanban boards for projects and teams, like Trello: lists, cards with tasks, labels, due dates, attachments and comments, updated live for everyone."
+note = "It is two containers that belong together: Planka and its database. Sign in as admin with the password from this group's settings (ADMIN_PASSWORD) and the email address you give."
+show = ["ADMIN_PASSWORD"]
+maker = "Planka"
+licence = "PLANKA Community License"
+source = "https://github.com/plankanban/planka"
+docs = "https://docs.linuxserver.io/images/docker-planka/"
+
+[group]
+icons = { planka-db = "postgres" }
+project = "https://planka.app"
+env = '''
+PORT=1338
+DATA={data}
+DB_PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+SECRET_KEY={secret}{secret}
+HOST={host}
+ADMIN_EMAIL=
+TZ={zone}
+'''
+compose = '''
+services:
+  planka:
+    image: lscr.io/linuxserver/planka:latest
+    ports: ["${PORT}:1337"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:1337]/"
+    environment:
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+      BASE_URL: http://${HOST}:${PORT}
+      DATABASE_URL: postgresql://planka:${DB_PASSWORD}@planka-db:5432/planka
+      DEFAULT_ADMIN_EMAIL: ${ADMIN_EMAIL}
+      DEFAULT_ADMIN_USERNAME: admin
+      DEFAULT_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DEFAULT_ADMIN_NAME: Admin
+      SECRET_KEY: ${SECRET_KEY}
+      TRUST_PROXY: "false"
+    volumes:
+      - ${DATA}/config:/config
+    depends_on:
+      planka-db:
+        condition: service_healthy
+    restart: unless-stopped
+  planka-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: planka
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: planka
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U planka -d planka"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "Administrator's email address"
+kind = "text"

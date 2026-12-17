@@ -1,0 +1,41 @@
+title = "Firefly III Data Importer"
+kind = "Home"
+about = "Brings bank statements from CSV files and banking services into Firefly III."
+note = "Make a personal access token in Firefly III at Options, Profile, OAuth, and give it here."
+maker = "Firefly III"
+licence = "AGPL-3.0"
+source = "https://github.com/firefly-iii/data-importer"
+docs = "https://docs.firefly-iii.org/how-to/data-importer/installation/docker/"
+needs = ["Firefly III."]
+
+[app]
+image = "fireflyiii/data-importer:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.firefly-iii.org"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "FIREFLY_III_URL"
+value = "http://{host}:8117"
+title = "Address of Firefly III"
+required = true
+[[app.variables]]
+name = "VANITY_URL"
+value = "http://{host}:8117"
+title = "Address of Firefly III in the browser"
+advanced = true
+[[app.variables]]
+name = "FIREFLY_III_ACCESS_TOKEN"
+value = ""
+title = "Access token"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,54 @@
+title = "Immaculaterr"
+kind = "Media"
+about = "A Plex autopilot: watches what each viewer watches and builds curated collections and recommendations for them, refreshed on a schedule."
+note = "The first visit makes the admin login; then add your Plex and TMDb keys and turn on Auto-Run in Task Manager. Free for personal use."
+maker = "ohmzi"
+licence = "Personal-use terms"
+source = "https://github.com/ohmzi/Immaculaterr"
+docs = "https://github.com/ohmzi/Immaculaterr/blob/master/doc/setupguide.md"
+
+[app]
+image = "ghcr.io/ohmzi/immaculaterr:latest"
+web = "http://[IP]:[PORT:5454]/"
+[app.pages]
+project = "https://github.com/ohmzi/Immaculaterr"
+[[app.ports]]
+outside = 5454
+inside = 5454
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "5454"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "TRUST_PROXY"
+value = "1"
+title = "Trust a reverse proxy"
+advanced = true
+[[app.variables]]
+name = "APP_DATA_DIR"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = "file:/data/tcp.sqlite"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,66 @@
+title = "Keyoxide"
+kind = "Server"
+about = "Your own Keyoxide site to create and verify decentralised online identities, linking accounts to a cryptographic key."
+note = "Verifying some services needs your own verifier accounts, set in the advanced settings."
+maker = "Keyoxide"
+licence = "AGPL-3.0"
+source = "https://codeberg.org/keyoxide/keyoxide-web"
+docs = "https://docs.keyoxide.org"
+
+[app]
+image = "codeberg.org/keyoxide/keyoxide-web:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://keyoxide.org"
+[[app.ports]]
+outside = 3001
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "DOMAIN"
+value = ""
+title = "Domain"
+[[app.variables]]
+name = "MATRIX_INSTANCE"
+value = ""
+title = "Matrix server"
+advanced = true
+[[app.variables]]
+name = "MATRIX_ACCESS_TOKEN"
+value = ""
+title = "Matrix access token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TELEGRAM_TOKEN"
+value = ""
+title = "Telegram bot token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "XMPP_SERVICE"
+value = ""
+title = "XMPP server"
+advanced = true
+[[app.variables]]
+name = "XMPP_USERNAME"
+value = ""
+title = "XMPP user"
+advanced = true
+[[app.variables]]
+name = "XMPP_PASSWORD"
+value = ""
+title = "XMPP password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "IRC_NICK"
+value = ""
+title = "IRC nick"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,29 @@
+title = "RetroAssembly"
+kind = "Games"
+about = "A cabinet for your retro games in the browser: NES, SNES, Mega Drive, Game Boy, arcade and more, with box art and save states."
+note = "Make the account after clicking Library, then upload your own game files."
+maker = "RetroAssembly"
+licence = "MIT"
+source = "https://github.com/arianrhodsandlot/retroassembly"
+docs = "https://hub.docker.com/r/arianrhodsandlot/retroassembly"
+
+[app]
+image = "arianrhodsandlot/retroassembly:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://retroassembly.com"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Games, saves and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

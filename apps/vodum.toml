@@ -1,0 +1,54 @@
+title = "VODUM"
+kind = "Media"
+about = "Manages users of several Plex and Jellyfin servers in one place: invitations, access by library, subscriptions and expiry, live sessions and reminder emails."
+note = "Open its page to make the admin account, then add your servers."
+maker = "Nexius2"
+licence = "MIT"
+source = "https://github.com/Nexius2/VODUM"
+docs = "https://github.com/Nexius2/VODUM#readme"
+
+[app]
+image = "nexius2/vodum:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/Nexius2/VODUM"
+[[app.ports]]
+outside = 8097
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/appdata"
+title = "Database, logs and backups"
+advanced = true
+[[app.variables]]
+name = "DATABASE_PATH"
+value = "/appdata/database.db"
+title = "Database inside"
+advanced = true
+[[app.variables]]
+name = "VODUM_LOG_DIR"
+value = "/appdata/logs"
+title = "Logs inside"
+advanced = true
+[[app.variables]]
+name = "VODUM_BACKUP_DIR"
+value = "/appdata/backups"
+title = "Backups inside"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

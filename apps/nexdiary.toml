@@ -1,0 +1,46 @@
+title = "nexdiary"
+kind = "Home"
+about = "A family diary: jot things down during the day, add photos and voice notes, and get a tidy entry for each day, with invitations for the family."
+note = "The first visit makes the operator account and asks for the setup code set below; then invite the others by link."
+show = ["NEXDIARY_SETUP_TOKEN"]
+maker = "DerKezorm"
+licence = "AGPL-3.0"
+source = "https://github.com/DerKezorm/nexdiary"
+docs = "https://github.com/DerKezorm/nexdiary#readme"
+
+[app]
+image = "ghcr.io/derkezorm/nexdiary:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/DerKezorm/nexdiary"
+[[app.ports]]
+outside = 8550
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Diary and settings"
+advanced = true
+[[app.variables]]
+name = "NEXDIARY_SETUP_TOKEN"
+value = "{secret}"
+title = "Setup code"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

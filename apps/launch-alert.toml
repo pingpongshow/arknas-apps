@@ -1,0 +1,54 @@
+title = "Launch Alert"
+kind = "Home"
+about = "Sends rocket launch reminders to your phones and computers through ntfy, about 30 minutes before launches that have a livestream, with a watch link."
+note = "Choose a private, hard-to-guess ntfy topic and subscribe to it in the ntfy app."
+maker = "hmallen"
+licence = "MIT"
+source = "https://github.com/hmallen/launch-alert"
+docs = "https://github.com/hmallen/launch-alert#readme"
+
+[app]
+image = "ghcr.io/hmallen/launch-alert:latest"
+user = "99:100"
+options = "--read-only --cap-drop=ALL --security-opt=no-new-privileges --tmpfs=/tmp:rw,noexec,nosuid,size=16m"
+[app.pages]
+project = "https://github.com/hmallen/launch-alert"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "NTFY_SERVER"
+value = "https://ntfy.sh"
+title = "ntfy server"
+[[app.variables]]
+name = "NTFY_TOPIC"
+value = ""
+title = "Private ntfy topic"
+required = true
+[[app.variables]]
+name = "NTFY_TOKEN"
+value = ""
+title = "ntfy access token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "LEAD_MINUTES"
+value = "30"
+title = "Remind before (minutes)"
+[[app.variables]]
+name = "DISPLAY_TIMEZONE"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "DB_PATH"
+value = "/config/launch-alert.sqlite3"
+title = "Database path"
+advanced = true
+[[app.variables]]
+name = "ENV_FILE"
+value = "/dev/null"
+title = "Settings file"
+advanced = true

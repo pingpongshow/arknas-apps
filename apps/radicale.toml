@@ -1,0 +1,46 @@
+title = "Radicale"
+kind = "Server"
+about = "Keeps calendars, tasks and contacts (CalDAV and CardDAV) for phones and computers."
+note = "It has no password until you put a config file with users into its settings folder; see its docs."
+maker = "Radicale"
+packer = "tomsquest"
+licence = "GPL-3.0"
+source = "https://github.com/tomsquest/docker-radicale"
+docs = "https://radicale.org/v3.html"
+
+[app]
+image = "tomsquest/docker-radicale:latest"
+web = "http://[IP]:[PORT:5232]/"
+[app.pages]
+project = "https://radicale.org"
+[[app.ports]]
+outside = 5232
+inside = 5232
+protocol = "tcp"
+title = "Web page and calendars"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Calendars and contacts"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its settings"
+help = "Put config and users here."
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

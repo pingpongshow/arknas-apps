@@ -1,0 +1,59 @@
+title = "JellyGlance"
+kind = "Media"
+about = "Keeps its own play history for Jellyfin or Emby: live sessions, a dashboard you arrange, statistics and recaps, requests through Jellyseerr or Overseerr, release calendar and download queues, notifications and newsletters."
+note = "It is two containers that belong together: JellyGlance and its database. Open its page and follow setup to connect Jellyfin or Emby."
+maker = "JellyGlance"
+licence = "MIT"
+source = "https://github.com/JellyGlance/server"
+docs = "https://github.com/JellyGlance/server#docker-compose"
+
+[group]
+icons = { jellyglance-db = "postgres" }
+project = "https://github.com/JellyGlance/server"
+env = '''
+PORT=3000
+DATA={data}
+DB_PASSWORD={secret}
+JWT_SECRET={secret}{secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  jellyglance:
+    image: ghcr.io/jellyglance/server:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_IP: jellyglance-db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: jellyglance
+      JWT_SECRET: ${JWT_SECRET}
+      TZ: ${TZ}
+      CONFIG_DIR: /app/config
+      BACKUP_DIR: /app/backups
+    volumes:
+      - ${DATA}/config:/app/config
+      - ${DATA}/backups:/app/backups
+    depends_on:
+      jellyglance-db:
+        condition: service_healthy
+    restart: unless-stopped
+  jellyglance-db:
+    image: postgres:18-alpine
+    shm_size: "1gb"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: jellyglance
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --dbname=jellyglance --username=postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''

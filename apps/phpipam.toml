@@ -1,0 +1,62 @@
+title = "phpIPAM"
+kind = "Server"
+about = "IP address management: subnets, addresses, VLANs, VRFs, devices and racks of your networks, with scans for which addresses are in use."
+note = "It is three containers that belong together: the web page, a scheduler for scans and a database. At the first visit choose the automatic database installation and give root with the database root password you chose; then sign in as admin with the password ipamadmin and change it at once."
+maker = "phpIPAM"
+licence = "GPL-3.0"
+source = "https://github.com/phpipam/phpipam"
+docs = "https://github.com/phpipam/phpipam-docker#readme"
+
+[group]
+icons = { phpipam-cron = "phpipam", mariadb = "mariadb" }
+project = "https://phpipam.net"
+env = '''
+PORT=8114
+DATA={data}
+DB_PASSWORD={secret}
+DB_ROOT_PASSWORD=
+TZ={zone}
+'''
+compose = '''
+services:
+  phpipam-web:
+    image: phpipam/phpipam-www:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+      IPAM_DATABASE_HOST: mariadb
+      IPAM_DATABASE_PASS: ${DB_PASSWORD}
+      IPAM_DATABASE_WEBHOST: "%"
+    volumes:
+      - ${DATA}/logo:/phpipam/css/images/logo
+      - ${DATA}/ca:/usr/local/share/ca-certificates:ro
+    depends_on:
+      - mariadb
+    restart: unless-stopped
+  phpipam-cron:
+    image: phpipam/phpipam-cron:latest
+    environment:
+      TZ: ${TZ}
+      IPAM_DATABASE_HOST: mariadb
+      IPAM_DATABASE_PASS: ${DB_PASSWORD}
+      SCAN_INTERVAL: 1h
+    volumes:
+      - ${DATA}/ca:/usr/local/share/ca-certificates:ro
+    depends_on:
+      - mariadb
+    restart: unless-stopped
+  mariadb:
+    image: mariadb:11
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "DB_ROOT_PASSWORD"
+title = "Database root password"
+help = "The installer asks for it once, at the first visit."
+kind = "secret"

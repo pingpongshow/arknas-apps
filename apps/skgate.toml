@@ -1,0 +1,46 @@
+title = "skgate"
+kind = "Server"
+about = "An MCP proxy with OAuth: give it a GitHub repo or a remote MCP server and it builds, runs and serves it as an MCP endpoint behind OAuth for AI assistants."
+note = "Needs an OpenID Connect provider for admin sign-in and a public HTTPS address."
+maker = "helv-io"
+licence = "MIT"
+source = "https://github.com/helv-io/skgate"
+docs = "https://github.com/helv-io/skgate#readme"
+
+[app]
+image = "ghcr.io/helv-io/skgate:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/helv-io/skgate"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page and MCP"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and keys"
+advanced = true
+[[app.variables]]
+name = "PUBLIC_URL"
+value = ""
+title = "Public HTTPS address"
+[[app.variables]]
+name = "OIDC_ISSUER"
+value = ""
+title = "OIDC issuer"
+[[app.variables]]
+name = "OIDC_CLIENT_ID"
+value = "skgate"
+title = "OIDC client ID"
+[[app.variables]]
+name = "OIDC_CLIENT_SECRET"
+value = ""
+title = "OIDC client secret"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

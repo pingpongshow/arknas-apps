@@ -1,0 +1,33 @@
+title = "Dockyard"
+kind = "Server"
+about = "A small tiled launcher page for your apps: add tiles with a name, address and icon, show or hide them, and set a background."
+maker = "RayMunro"
+licence = "GPL-3.0"
+source = "https://github.com/RayMunro/dockyard"
+docs = "https://github.com/RayMunro/dockyard#readme"
+
+[app]
+image = "ghcr.io/raymunro/dockyard:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/RayMunro/dockyard"
+[[app.ports]]
+outside = 8090
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Apps, icons and password"
+advanced = true
+[[app.variables]]
+name = "EDIT_PASSWORD"
+value = ""
+title = "Edit password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

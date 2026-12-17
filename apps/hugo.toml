@@ -1,0 +1,36 @@
+title = "Hugo"
+kind = "Server"
+about = "Builds and serves a website from Markdown files with Hugo, reloading the page as you edit, to preview a site before you publish it."
+note = "Put a Hugo site in the site folder before it starts; it serves drafts too. Not meant to publish a site on the internet."
+maker = "Hugo"
+packer = "HugoMods"
+licence = "Apache-2.0"
+source = "https://github.com/gohugoio/hugo"
+docs = "https://docker.hugomods.com/docs/development/docker-compose/"
+
+[app]
+image = "hugomods/hugo:exts"
+command = "server -D --baseURL / --appendPort=false"
+web = "http://[IP]:[PORT:1313]/"
+[app.pages]
+project = "https://gohugo.io"
+[[app.ports]]
+outside = 1313
+inside = 1313
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/src"
+title = "Site"
+required = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/tmp/hugo_cache"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

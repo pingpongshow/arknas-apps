@@ -1,0 +1,30 @@
+title = "Subtitlarr"
+kind = "Media"
+about = "Fills gaps in a Bazarr subtitle library by translating subtitles you already have into the languages you're missing, with local or online translation engines."
+note = "Needs Bazarr."
+maker = "GerardUmbert"
+licence = "AGPL-3.0"
+source = "https://github.com/GerardUmbert/Subtitlarr"
+docs = "https://github.com/GerardUmbert/Subtitlarr#readme"
+
+[app]
+image = "ghcr.io/gerardumbert/subtitlarr:latest"
+web = "http://[IP]:[PORT:7777]/"
+options = "--memory 2g --memory-swap 2g"
+[app.pages]
+project = "https://github.com/GerardUmbert/Subtitlarr"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

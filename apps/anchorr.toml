@@ -1,0 +1,29 @@
+title = "Anchorr"
+kind = "Media"
+about = "A Discord bot for your media server: members search and request films and series through Seerr, and it announces what arrives in Jellyfin."
+note = "Its page walks through Jellyfin, Seerr and the Discord bot token."
+maker = "openVESSL"
+licence = "Unlicense"
+source = "https://github.com/openVESSL/Anchorr"
+docs = "https://github.com/openVESSL/Anchorr#readme"
+
+[app]
+image = "nairdah/anchorr:latest"
+web = "http://[IP]:[PORT:8282]/"
+[app.pages]
+project = "https://github.com/openVESSL/Anchorr"
+[[app.ports]]
+outside = 8282
+inside = 8282
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/usr/src/app/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

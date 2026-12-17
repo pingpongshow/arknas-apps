@@ -1,0 +1,49 @@
+title = "Nextcloud sync"
+kind = "Files"
+about = "Keeps a local folder in sync with a Nextcloud account with Nextcloud's own command-line client, at a set interval or once."
+note = "Use an app password from Nextcloud's security settings."
+maker = "dkuhnke"
+licence = "MIT"
+source = "https://github.com/dkuhnke/nextcloud-sync"
+docs = "https://github.com/dkuhnke/nextcloud-sync#readme"
+
+[app]
+image = "ghcr.io/dkuhnke/nextcloud-sync:latest"
+[app.pages]
+project = "https://github.com/dkuhnke/nextcloud-sync"
+[[app.folders]]
+outside = ""
+inside = "/media/nextclouddata"
+title = "Folder to sync"
+required = true
+[[app.variables]]
+name = "NEXTCLOUD_URL"
+value = ""
+title = "Nextcloud address"
+required = true
+[[app.variables]]
+name = "NEXTCLOUD_USER"
+value = ""
+title = "User name"
+required = true
+[[app.variables]]
+name = "NEXTCLOUD_PASS"
+value = ""
+title = "App password"
+required = true
+secret = true
+[[app.variables]]
+name = "NEXTCLOUD_SLEEP"
+value = "300"
+title = "Seconds between syncs"
+[[app.variables]]
+name = "NEXTCLOUD_RUN_ONCE"
+value = "false"
+title = "Sync once and stop"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "NEXTCLOUD_SYNC_RETRIES"
+value = "4"
+title = "Retries"
+advanced = true

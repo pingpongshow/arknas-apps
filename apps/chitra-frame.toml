@@ -1,0 +1,53 @@
+title = "Chitra Frame"
+kind = "Home"
+about = "Shows art from chitra.art on a Samsung The Frame TV, around the clock, optionally mixed with your own photos."
+note = "Needs a Samsung The Frame on the same network and a chitra.art account. Uses host networking, which it needs to find the TV. Its setup page is on port 8099."
+show = ["CHITRA_FRAME_WEB_PASSWORD"]
+maker = "233 Solutions"
+licence = "MIT"
+source = "https://github.com/233-solutions-inc/chitra-frame"
+docs = "https://github.com/233-solutions-inc/chitra-frame#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/233-solutions-inc/chitra-frame:latest"
+web = "http://[IP]:[PORT:8099]/"
+options = "--tmpfs /tmp:rw,exec,nosuid,size=512m"
+[app.pages]
+project = "https://chitra.art"
+[[app.ports]]
+outside = 8099
+inside = 8099
+protocol = "tcp"
+title = "Setup page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, sign-in and TV pairing"
+advanced = true
+[[app.variables]]
+name = "CHITRA_FRAME_WEB_PASSWORD"
+value = "{secret}"
+title = "Setup page password"
+secret = true
+[[app.variables]]
+name = "CHITRA_FRAME_TV_HOST"
+value = ""
+title = "TV address"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,43 @@
+title = "Crema"
+kind = "Home"
+about = "A small LAN messenger for always-on displays: a phone web app sends messages to wall screens, with replies, read receipts, history and logs."
+note = "The displays (such as Raspberry Pis running Crema) connect to its message broker on port 4009. It has no sign-in; anyone on your network can send messages, so keep it on your own network. The project states no licence."
+maker = "Aurel-Charles"
+licence = "No licence given"
+source = "https://github.com/Aurel-Charles/crema"
+docs = "https://github.com/Aurel-Charles/crema#readme"
+
+[app]
+image = "lowess/crema:latest"
+web = "http://[IP]:[PORT:3111]/"
+[app.pages]
+project = "https://github.com/Aurel-Charles/crema"
+[[app.ports]]
+outside = 3111
+inside = 3000
+protocol = "tcp"
+title = "Web app"
+[[app.ports]]
+outside = 4009
+inside = 4000
+protocol = "tcp"
+title = "Message broker"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "History and settings"
+advanced = true
+[[app.variables]]
+name = "CREMA_OWNER"
+value = "Home"
+title = "Name of this sender"
+[[app.variables]]
+name = "CREMA_BROKER_TOKEN"
+value = ""
+title = "Broker token"
+help = "If set, displays must send the same token."
+secret = true
+advanced = true
+
+[owners]
+"." = "1000:1000"

@@ -1,0 +1,35 @@
+title = "MagicMirror²"
+kind = "Home"
+about = "A smart mirror page with modules for the clock, calendar, weather, news and many more, for a screen behind a mirror or a wall tablet."
+note = "Its modules and layout are set in config.js in its config folder."
+maker = "MagicMirrorOrg"
+packer = "khassel"
+licence = "MIT"
+source = "https://gitlab.com/khassel/magicmirror"
+docs = "https://khassel.gitlab.io/magicmirror/"
+
+[app]
+image = "karsten13/magicmirror:wolfi-server"
+web = "http://[IP]:[PORT:8197]/"
+user = "99:100"
+[app.pages]
+project = "https://magicmirror.builders"
+[[app.ports]]
+outside = 8197
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/opt/magic_mirror/config"
+title = "Its settings"
+[[app.folders]]
+outside = "{data}/modules"
+inside = "/opt/magic_mirror/modules"
+title = "Modules"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

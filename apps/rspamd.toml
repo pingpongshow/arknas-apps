@@ -1,0 +1,53 @@
+title = "Rspamd"
+kind = "Server"
+about = "A fast spam filter for a mail server: scores each message with rules, Bayes learning, DNS block lists and more, and talks to Postfix and others as a milter."
+note = "It is two containers that belong together: Rspamd and Redis for what it learns. Its page signs in with the password made up below. Point your mail server's milter at port 11332 of this server."
+show = ["CONTROLLER_PASSWORD"]
+maker = "Rspamd"
+licence = "Apache-2.0"
+source = "https://github.com/rspamd/rspamd"
+docs = "https://rspamd.com/doc/"
+needs = ["A mail server that uses a milter, such as Postfix."]
+
+[group]
+icons = { redis = "redis" }
+project = "https://rspamd.com"
+env = '''
+PORT=11335
+MILTER_PORT=11332
+DATA={data}
+TZ={zone}
+CONTROLLER_PASSWORD={secret}
+'''
+compose = '''
+services:
+  rspamd:
+    image: rspamd/rspamd:latest
+    ports: ["${PORT}:11334", "${MILTER_PORT}:11332"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      TZ: ${TZ}
+      RSPAMD_REDIS_SERVERS: redis:6379
+    volumes:
+      - ${DATA}/data:/var/lib/rspamd
+      - ${DATA}/local.d/worker-controller.inc:/etc/rspamd/local.d/worker-controller.inc:ro
+    depends_on: [redis]
+    restart: unless-stopped
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''
+
+[[files]]
+path = "local.d/worker-controller.inc"
+text = """
+password = "{env:CONTROLLER_PASSWORD}";
+enable_password = "{env:CONTROLLER_PASSWORD}";
+"""
+
+[owners]
+"data" = "11333:11333"

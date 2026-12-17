@@ -1,0 +1,62 @@
+title = "Tapo REST"
+kind = "Home"
+about = "A small REST API that reads the power use of your Tapo smart plugs and the readings of Tapo hub sensors in one response, for dashboard widgets such as Homepage."
+note = "Signs in with your Tapo account. List your plugs in config.json in its folder, then restart it. The power and sensor readings need no key; the routes that switch devices need the API key in its settings, so keep it on your own network. The project states no licence."
+show = ["TAPO_API_KEYS"]
+maker = "snarkbe"
+licence = "No licence given"
+source = "https://github.com/snarkbe/tapo-rest-sc"
+docs = "https://github.com/snarkbe/tapo-rest-sc#readme"
+
+[app]
+image = "ghcr.io/snarkbe/tapo-rest-sc:latest"
+web = "http://[IP]:[PORT:5110]/docs"
+[app.pages]
+project = "https://github.com/snarkbe/tapo-rest-sc"
+[[app.ports]]
+outside = 5110
+inside = 5000
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/app"
+title = "Config"
+advanced = true
+[[app.variables]]
+name = "TAPO_EMAIL"
+value = ""
+title = "Tapo account email"
+required = true
+[[app.variables]]
+name = "TAPO_PASSWORD"
+value = ""
+title = "Tapo account password"
+secret = true
+required = true
+[[app.variables]]
+name = "TAPO_API_KEYS"
+value = "{secret:hex64}"
+title = "API key"
+help = "For the routes that switch devices. It was made up for you."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.json"
+text = """
+{
+    "devices": [
+        {
+            "name": "Living room plug",
+            "device_type": "P110",
+            "ip_addr": "192.168.1.10"
+        }
+    ],
+    "hubs": []
+}
+"""

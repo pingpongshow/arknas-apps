@@ -1,0 +1,85 @@
+title = "Jellydash"
+kind = "Media"
+about = "A monitoring dashboard for Jellyfin, like Tautulli for Plex: who is watching and whether it transcodes, history, trending and statistics, Jellyseerr requests, SABnzbd downloads and alerts through Telegram, ntfy, Gotify and more."
+note = "Open its page and connect Jellyfin with its address and an API key from Jellyfin's Dashboard, API Keys. Sign-in is on with the admin name and password below."
+maker = "themartz90"
+licence = "MIT"
+source = "https://github.com/themartz90/jellydash"
+docs = "https://github.com/themartz90/jellydash#sqlite-optional-lighter-setup"
+
+[app]
+image = "ghcr.io/themartz90/jellydash:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/themartz90/jellydash"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/www/html/var/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/var/www/html/cache"
+title = "Cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/runtime-cache"
+inside = "/var/www/html/var/cache"
+title = "Runtime cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/var/www/html/var/log"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/sessions"
+inside = "/var/www/html/var/sessions"
+title = "Sessions"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/var/www/html/public/uploads"
+title = "Uploads"
+advanced = true
+[[app.variables]]
+name = "DB_DRIVER"
+value = "sqlite3"
+title = "Database type"
+advanced = true
+[[app.variables]]
+name = "DB_NAME"
+value = "/var/www/html/var/data/jellydash.sqlite"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "APP_TIMEZONE"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "AUTH_ENABLED"
+value = "true"
+title = "Require sign-in"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "AUTH_ADMIN_USER"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "AUTH_ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

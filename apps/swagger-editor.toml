@@ -1,0 +1,23 @@
+title = "Swagger Editor"
+kind = "Server"
+about = "Writes descriptions of interfaces (OpenAPI) in the browser, and shows and checks them as you type."
+maker = "SmartBear"
+licence = "Apache-2.0"
+source = "https://github.com/swagger-api/swagger-editor"
+docs = "https://swagger.io/docs/open-source-tools/swagger-editor/"
+
+[app]
+image = "swaggerapi/swagger-editor:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://swagger.io/tools/swagger-editor/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

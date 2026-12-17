@@ -1,0 +1,66 @@
+title = "Receipt Wrangler"
+kind = "Home"
+about = "Keep receipts and split shared costs: scan or upload receipts, read them with OCR or an AI model, sort them into groups, and track who owes whom."
+note = "It is three containers that belong together: Receipt Wrangler, a cache and its database. Make your account at the first visit. Reading receipts with AI needs a key for an AI service or a local model, set on its settings page."
+maker = "Receipt Wrangler"
+licence = "AGPL-3.0"
+source = "https://github.com/Receipt-Wrangler/receipt-wrangler"
+docs = "https://receiptwrangler.io/docs/configuration-examples/postgresql"
+
+[group]
+icons = { receipt-wrangler-db = "postgres", receipt-wrangler-redis = "redis" }
+project = "https://receiptwrangler.io"
+env = '''
+PORT=9082
+DATA={data}
+DB_PASSWORD={secret}
+ENC_KEY={secret}
+SECRET_KEY={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  receipt-wrangler:
+    image: noah231515/receipt-wrangler:latest
+    entrypoint: ./entrypoint.sh
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+      ENCRYPTION_KEY: ${ENC_KEY}
+      SECRET_KEY: ${SECRET_KEY}
+      DB_USER: receiptwrangler
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: receiptwrangler
+      DB_HOST: receipt-wrangler-db
+      DB_PORT: "5432"
+      DB_ENGINE: postgresql
+      REDIS_HOST: receipt-wrangler-redis
+      REDIS_PORT: "6379"
+    volumes:
+      - ${DATA}/data:/app/receipt-wrangler-api/data
+      - ${DATA}/logs:/app/receipt-wrangler-api/logs
+    depends_on:
+      receipt-wrangler-db:
+        condition: service_healthy
+    restart: unless-stopped
+  receipt-wrangler-redis:
+    image: redis:alpine
+    restart: unless-stopped
+  receipt-wrangler-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: receiptwrangler
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: receiptwrangler
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U receiptwrangler -d receiptwrangler"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

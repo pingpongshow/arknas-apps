@@ -1,0 +1,44 @@
+title = "FDM Monster"
+kind = "Home"
+about = "Runs a farm of 3D printers from one page: OctoPrint, Moonraker, PrusaLink and Bambu Lab printers, with batch printing and a printer floor plan."
+note = "The first visit walks through making the administrator."
+maker = "FDM Monster"
+licence = "AGPL-3.0"
+source = "https://github.com/fdm-monster/fdm-monster"
+docs = "https://docs.fdm-monster.net/docs/installing/docker_compose"
+
+[app]
+image = "fdmmonster/fdm-monster:2"
+web = "http://[IP]:[PORT:4000]/"
+[app.pages]
+project = "https://fdm-monster.net"
+[[app.ports]]
+outside = 4000
+inside = 4000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/media"
+inside = "/app/media"
+title = "Its files"
+advanced = true
+[[app.folders]]
+outside = "{data}/database"
+inside = "/app/database"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "SERVER_PORT"
+value = "4000"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

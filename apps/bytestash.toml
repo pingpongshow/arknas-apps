@@ -1,0 +1,39 @@
+title = "ByteStash"
+kind = "Files"
+about = "Keeps your code snippets with tags, search and syntax highlighting, and shares them by link."
+note = "The first visit to its page lets you sign up. To make an administrator, run node src/scripts/admin.js grant with the user name in its console at Docker."
+maker = "ByteStash"
+licence = "GPL-3.0"
+source = "https://github.com/jordan-dalby/ByteStash"
+docs = "https://github.com/jordan-dalby/ByteStash/wiki"
+
+[app]
+image = "ghcr.io/jordan-dalby/bytestash:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/jordan-dalby/ByteStash"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data/snippets"
+title = "Its snippets"
+advanced = true
+[[app.variables]]
+name = "ALLOW_NEW_ACCOUNTS"
+value = "true"
+title = "Allow sign-up"
+choices = ["true", "false"]
+[[app.variables]]
+name = "TOKEN_EXPIRY"
+value = "24h"
+title = "Stay signed in for"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

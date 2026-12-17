@@ -1,0 +1,44 @@
+title = "SceneWhisper"
+kind = "Media"
+about = "Processes local and JAV video libraries: scene detection, splitting, subtitle generation with Whisper and clean-up, library management and a task queue."
+note = "This setup runs on the processor."
+maker = "Master-Oogwayxxx"
+licence = "Apache-2.0"
+source = "https://github.com/Master-Oogwayxxx/SceneWhisper"
+docs = "https://github.com/Master-Oogwayxxx/SceneWhisper#readme"
+
+[app]
+image = "ghcr.io/master-oogwayxxx/scenewhisper:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/Master-Oogwayxxx/SceneWhisper"
+[[app.ports]]
+outside = 5175
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/videos"
+title = "Videos"
+required = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Database and logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/hf-cache"
+inside = "/root/.cache/huggingface"
+title = "Model cache"
+advanced = true
+[[app.variables]]
+name = "NVIDIA_VISIBLE_DEVICES"
+value = "void"
+title = "NVIDIA GPU"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

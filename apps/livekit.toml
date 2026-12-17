@@ -1,0 +1,53 @@
+title = "LiveKit"
+kind = "Server"
+about = "A WebRTC media server for live video, audio and data rooms, used as the back end of video-call and streaming apps."
+note = "It has no web page of its own; apps connect to it with the API key and secret in livekit.yaml in its folder. Its media ports must stay the same outside and inside."
+maker = "LiveKit"
+licence = "Apache-2.0"
+source = "https://github.com/livekit/livekit"
+docs = "https://docs.livekit.io/home/self-hosting/deployment/"
+
+[app]
+image = "livekit/livekit-server:latest"
+command = "--config /config/livekit.yaml"
+[app.pages]
+project = "https://livekit.io"
+[[app.ports]]
+outside = 7882
+inside = 7880
+protocol = "tcp"
+title = "API and signalling"
+[[app.ports]]
+outside = 7883
+inside = 7883
+protocol = "tcp"
+title = "Media (TCP)"
+[[app.ports]]
+outside = 7884
+inside = 7884
+protocol = "udp"
+title = "Media (UDP)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "livekit.yaml"
+text = """
+port: 7880
+rtc:
+  tcp_port: 7883
+  udp_port: 7884
+  use_external_ip: false
+  node_ip: {host}
+keys:
+  arknas: {secret:len48}
+logging:
+  level: info
+"""

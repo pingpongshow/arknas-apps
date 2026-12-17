@@ -1,0 +1,34 @@
+title = "TeamCity Agent"
+kind = "Server"
+about = "Does the builds of a TeamCity server."
+note = "It has no page. Allow it in TeamCity at Agents after the first start."
+maker = "JetBrains"
+licence = "Proprietary, free for small use"
+source = "https://hub.docker.com/r/jetbrains/teamcity-agent"
+docs = "https://www.jetbrains.com/help/teamcity/install-and-start-teamcity-agents.html"
+needs = ["TeamCity."]
+
+[app]
+image = "jetbrains/teamcity-agent:latest"
+user = "99:100"
+[app.pages]
+project = "https://www.jetbrains.com/teamcity/"
+[[app.folders]]
+outside = "{data}"
+inside = "/data/teamcity_agent/conf"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "SERVER_URL"
+value = "http://{host}:8111"
+title = "Address of TeamCity"
+required = true
+[[app.variables]]
+name = "AGENT_NAME"
+value = "arknas"
+title = "Name of the agent"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

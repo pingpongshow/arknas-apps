@@ -1,0 +1,51 @@
+title = "SFTPad"
+kind = "Files"
+about = "A touch-friendly web SFTP client in the style of FileZilla: local and remote panes, a server-side transfer queue with resume, and a site manager with encrypted logins and SSH keys."
+note = "The local side is the folder you give it on this server. Choose the password on first open."
+maker = "Yogui26"
+licence = "GPL-3.0"
+source = "https://github.com/Yogui26/sftpad"
+docs = "https://github.com/Yogui26/sftpad#readme"
+
+[app]
+image = "ghcr.io/yogui26/sftpad:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Yogui26/sftpad"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Sites, logins and queue"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Local files"
+required = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

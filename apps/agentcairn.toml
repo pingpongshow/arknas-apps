@@ -1,0 +1,38 @@
+title = "AgentCairn"
+kind = "Server"
+about = "Shared project memory for AI coding agents: agents record conventions, traps, decisions and handoffs in your own Neo4j over MCP, with a dashboard to browse them."
+note = "Needs a Neo4j database. The dashboard is at /ui/ and the MCP endpoint at /mcp."
+maker = "itsmemac"
+licence = "MIT"
+source = "https://github.com/itsmemac/AgentCairn"
+docs = "https://github.com/itsmemac/AgentCairn#readme"
+
+[app]
+image = "ghcr.io/itsmemac/agentcairn:latest"
+web = "http://[IP]:[PORT:8787]/ui/"
+options = "--hostname cairn"
+[app.pages]
+project = "https://github.com/itsmemac/AgentCairn"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Dashboard and MCP"
+[[app.variables]]
+name = "NEO4J_URI"
+value = "bolt://{host}:7687"
+title = "Neo4j address"
+[[app.variables]]
+name = "NEO4J_USER"
+value = "neo4j"
+title = "Neo4j user"
+[[app.variables]]
+name = "NEO4J_PASSWORD"
+value = ""
+title = "Neo4j password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

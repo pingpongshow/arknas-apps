@@ -1,0 +1,61 @@
+title = "Mattermost"
+kind = "Server"
+about = "Chat for teams, with channels, threads, calls and apps for phones and computers."
+note = "It is two containers that belong together: Mattermost and its database. The first visit to its page makes the first account. If you open it by another address than this server's, change Its address."
+maker = "Mattermost"
+licence = "MIT and AGPL-3.0"
+source = "https://github.com/mattermost/mattermost"
+docs = "https://docs.mattermost.com"
+help = "https://forum.mattermost.com"
+needs = ["At least 2 GB of memory."]
+
+[group]
+icons = { database = "postgres" }
+project = "https://mattermost.com"
+env = '''
+PORT=8065
+DATA={data}
+URL=http://{host}:8065
+PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: mattermost/mattermost-team-edition:latest
+    user: "99:100"
+    ports: ["${PORT}:8065"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8065]/"
+    volumes:
+      - ${DATA}/config:/mattermost/config
+      - ${DATA}/data:/mattermost/data
+      - ${DATA}/logs:/mattermost/logs
+      - ${DATA}/plugins:/mattermost/plugins
+      - ${DATA}/client-plugins:/mattermost/client/plugins
+      - ${DATA}/bleve:/mattermost/bleve-indexes
+    environment:
+      TZ: ${TZ}
+      MM_SQLSETTINGS_DRIVERNAME: postgres
+      MM_SQLSETTINGS_DATASOURCE: postgres://mattermost:${PASSWORD}@database:5432/mattermost?sslmode=disable&connect_timeout=10
+      MM_BLEVESETTINGS_INDEXDIR: /mattermost/bleve-indexes
+      MM_SERVICESETTINGS_SITEURL: ${URL}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: mattermost
+      POSTGRES_USER: mattermost
+      POSTGRES_PASSWORD: ${PASSWORD}
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

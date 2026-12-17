@@ -1,0 +1,52 @@
+title = "Medusa"
+kind = "Downloads"
+about = "Follows your TV series and fetches new episodes through Usenet or torrents, then sorts and names them."
+maker = "pyMedusa"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/pymedusa/Medusa"
+docs = "https://github.com/pymedusa/Medusa/wiki"
+needs = ["A download program, such as SABnzbd or qBittorrent."]
+
+[app]
+image = "lscr.io/linuxserver/medusa:latest"
+web = "http://[IP]:[PORT:8081]/"
+[app.pages]
+project = "https://pymedusa.com"
+[[app.ports]]
+outside = 8081
+inside = 8081
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+help = "Where the download program puts finished files."
+required = true
+[[app.folders]]
+outside = ""
+inside = "/tv"
+title = "TV series"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

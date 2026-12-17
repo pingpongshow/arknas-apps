@@ -1,0 +1,46 @@
+title = "RDT Client"
+kind = "Downloads"
+about = "Sends torrents to Real-Debrid, AllDebrid or Premiumize and downloads the results to the server, and acts as qBittorrent for Sonarr and Radarr."
+note = "The first visit to its page makes the account. Set the download folder to /data/downloads."
+maker = "RDT Client"
+licence = "MIT"
+source = "https://github.com/rogerfar/rdt-client"
+docs = "https://github.com/rogerfar/rdt-client#readme"
+needs = ["A paid account at Real-Debrid, AllDebrid or Premiumize."]
+
+[app]
+image = "rogerfar/rdtclient:latest"
+web = "http://[IP]:[PORT:6500]/"
+[app.pages]
+project = "https://github.com/rogerfar/rdt-client"
+[[app.ports]]
+outside = 6500
+inside = 6500
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data/db"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

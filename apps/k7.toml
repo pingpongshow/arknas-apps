@@ -1,0 +1,73 @@
+title = "K7"
+kind = "Media"
+about = "A media server for films, series and music: apps for web, Android, TV and Windows, transcoding, discovery and requests, playlists, stats, watching together, and federation with a friend's server."
+note = "It is two containers that belong together: K7 and its database. On first start its log prints a setup token; open its page, make the admin account with it, then add libraries under /media."
+maker = "kaybi-gh"
+licence = "AGPL-3.0"
+source = "https://github.com/kaybi-gh/k7"
+docs = "https://github.com/kaybi-gh/k7/blob/main/docs/admin/install.md"
+
+[group]
+icons = { postgres = "postgres" }
+project = "https://github.com/kaybi-gh/k7"
+env = '''
+PORT=7080
+DATA={data}
+MEDIA=
+DB_PASSWORD={secret}
+HASH_SECRET={secret}{secret}
+'''
+compose = '''
+services:
+  k7-server:
+    image: ghcr.io/kaybi-gh/k7:latest
+    ports: ["${PORT}:7080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:7080]/"
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      Database__Provider: Postgres
+      Database__UserID: postgres
+      Database__Password: ${DB_PASSWORD}
+      Database__Server: postgres
+      Database__Port: "5432"
+      Database__Name: K7
+      Security__ApiKeys__HashSecret: ${HASH_SECRET}
+      Paths__Config: /data/config
+      Paths__Metadatas: /data/metadatas
+      Paths__Logs: /data/logs
+      Paths__Transcoding: /data/transcoding
+      PUID: "99"
+      PGID: "100"
+      Security__ForceHttps: "false"
+    volumes:
+      - ${DATA}/data:/data
+      - ${MEDIA}:/media:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  postgres:
+    image: postgres:18-alpine
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: K7
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "MEDIA"
+title = "Media folder"
+help = "Shown inside as /media, read-only."
+kind = "folder"

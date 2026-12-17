@@ -1,0 +1,48 @@
+title = "bonob"
+kind = "Media"
+about = "Puts the music of a Subsonic server, such as Navidrome or Gonic, on Sonos speakers as a music service."
+note = "Sonos S2 needs its address to be a public HTTPS name. Add it as a service in the Sonos app afterwards."
+maker = "simojenki"
+licence = "GPL-3.0"
+source = "https://github.com/simojenki/bonob"
+docs = "https://github.com/simojenki/bonob#readme"
+
+[app]
+image = "simojenki/bonob:latest"
+web = "http://[IP]:[PORT:4534]/"
+[app.pages]
+project = "https://github.com/simojenki/bonob"
+[[app.ports]]
+outside = 4534
+inside = 4534
+protocol = "tcp"
+title = "For Sonos"
+[[app.variables]]
+name = "BNB_URL"
+value = ""
+title = "Its address"
+help = "As Sonos reaches it, for example https://bonob.example.com"
+required = true
+[[app.variables]]
+name = "BNB_SUBSONIC_URL"
+value = ""
+title = "Subsonic server address"
+help = "For example http://server:4533"
+required = true
+[[app.variables]]
+name = "BNB_SECRET"
+value = "{secret}"
+title = "Secret for stored sign-ins"
+secret = true
+advanced = true
+[[app.variables]]
+name = "BNB_SONOS_SEED_HOST"
+value = ""
+title = "A Sonos speaker's address"
+help = "If speakers are not found by themselves."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

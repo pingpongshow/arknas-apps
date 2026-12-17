@@ -1,0 +1,46 @@
+title = "RabbitMQ"
+kind = "Server"
+about = "Passes messages between programs, and keeps them until they are taken."
+maker = "Broadcom"
+licence = "MPL-2.0"
+source = "https://github.com/rabbitmq/rabbitmq-server"
+docs = "https://www.rabbitmq.com/docs"
+help = "https://github.com/rabbitmq/rabbitmq-server/discussions"
+
+[app]
+image = "rabbitmq:4-management"
+web = "http://[IP]:[PORT:15672]/"
+options = "--hostname rabbitmq"
+[app.pages]
+project = "https://www.rabbitmq.com"
+[[app.ports]]
+outside = 5672
+inside = 5672
+protocol = "tcp"
+title = "For other programs"
+[[app.ports]]
+outside = 15672
+inside = 15672
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/rabbitmq"
+title = "Its messages and settings"
+advanced = true
+[[app.variables]]
+name = "RABBITMQ_DEFAULT_USER"
+value = "admin"
+title = "Name of the administrator"
+[[app.variables]]
+name = "RABBITMQ_DEFAULT_PASS"
+value = "{secret}"
+title = "Password of the administrator"
+help = "It was made up for you. Keep a copy. It only counts at the first start."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

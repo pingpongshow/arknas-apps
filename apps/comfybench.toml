@@ -1,0 +1,35 @@
+title = "ComfyBench"
+kind = "Server"
+about = "Benchmarks image models in ComfyUI against a fixed prompt set, keeps every result in a permanent gallery and compares models side by side."
+note = "Needs a ComfyUI you run; set its address below."
+maker = "cyberschorsch"
+licence = "GPL-3.0"
+source = "https://github.com/cyberschorsch/comfybench"
+docs = "https://github.com/cyberschorsch/comfybench#readme"
+
+[app]
+image = "ghcr.io/cyberschorsch/comfybench:latest"
+web = "http://[IP]:[PORT:8765]/"
+[app.pages]
+project = "https://github.com/cyberschorsch/comfybench"
+[[app.ports]]
+outside = 8765
+inside = 8765
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Results and gallery"
+advanced = true
+[[app.variables]]
+name = "COMFYUI_URL"
+value = ""
+title = "ComfyUI address"
+help = "Such as http://this-server:8188."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

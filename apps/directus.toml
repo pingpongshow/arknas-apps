@@ -1,0 +1,70 @@
+title = "Directus"
+kind = "Server"
+about = "Turns a database into an interface and a page to edit it, for web sites and apps (a headless CMS)."
+note = "Sign in with the address and password below. It keeps its data in SQLite here; other databases can be set with variables. It is free for persons and companies with less than 5 million dollars a year."
+show = ["ADMIN_PASSWORD"]
+maker = "Monospace"
+licence = "BUSL-1.1"
+source = "https://github.com/directus/directus"
+docs = "https://directus.io/docs"
+
+[app]
+image = "directus/directus:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8055]/admin/"
+[app.pages]
+project = "https://directus.io"
+[[app.ports]]
+outside = 8055
+inside = 8055
+protocol = "tcp"
+title = "Web page and interface"
+[[app.folders]]
+outside = "{data}/database"
+inside = "/directus/database"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/directus/uploads"
+title = "Uploads"
+advanced = true
+[[app.folders]]
+outside = "{data}/extensions"
+inside = "/directus/extensions"
+title = "Extensions"
+advanced = true
+[[app.variables]]
+name = "ADMIN_EMAIL"
+value = ""
+title = "Your e-mail address"
+help = "To sign in with."
+required = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "SECRET"
+value = "{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DB_CLIENT"
+value = "sqlite3"
+title = "Kind of database"
+advanced = true
+[[app.variables]]
+name = "DB_FILENAME"
+value = "/directus/database/data.db"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

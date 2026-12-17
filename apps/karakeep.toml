@@ -1,0 +1,63 @@
+title = "Karakeep"
+kind = "Files"
+about = "A bookmark-everything app: keeps links, notes and images, saves full copies of pages, tags them automatically with AI if you want, and finds them with full-text search; with browser add-ons and phone apps."
+note = "It is three containers that belong together: Karakeep, a headless Chrome that fetches pages, and Meilisearch for search. Sign up at the first visit; the first account is the admin. AI tagging needs an OpenAI key."
+maker = "Karakeep"
+licence = "AGPL-3.0"
+source = "https://github.com/karakeep-app/karakeep"
+docs = "https://docs.karakeep.app"
+
+[group]
+icons = { meilisearch = "meilisearch" }
+project = "https://karakeep.app"
+env = '''
+PORT=3065
+DATA={data}
+NEXTAUTH_SECRET={secret:base64:36}
+MEILI_MASTER_KEY={secret:len48}
+NEXTAUTH_URL=http://{host}:3065
+TZ={zone}
+OPENAI_API_KEY=
+'''
+asks = [
+  { name = "OPENAI_API_KEY", title = "OpenAI API key", kind = "secret", help = "For AI tagging.", optional = true },
+]
+compose = '''
+services:
+  web:
+    image: ghcr.io/karakeep-app/karakeep:release
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      MEILI_ADDR: http://meilisearch:7700
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+      BROWSER_WEB_URL: http://chrome:9222
+      DATA_DIR: /data
+      NEXTAUTH_URL: ${NEXTAUTH_URL}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/data:/data
+    restart: unless-stopped
+  chrome:
+    image: ghcr.io/karakeep-app/karakeep-chrome:release
+    init: true
+    command:
+      - --disable-gpu
+      - --disable-dev-shm-usage
+      - --hide-scrollbars
+      - --disable-blink-features=AutomationControlled
+      - --window-size=1440,900
+    restart: unless-stopped
+  meilisearch:
+    image: getmeili/meilisearch:v1.55.0
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+      MEILI_NO_ANALYTICS: "true"
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/meilisearch:/meili_data
+    restart: unless-stopped
+'''

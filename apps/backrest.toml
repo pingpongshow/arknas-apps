@@ -1,0 +1,65 @@
+title = "Backrest"
+kind = "Files"
+about = "Backs up folders with restic, to disks, S3, B2, SFTP and more, by schedule, with a web page to browse and restore."
+note = "The first visit to its page sets the name of this server and its account."
+maker = "Backrest"
+licence = "GPL-3.0"
+source = "https://github.com/garethgeorge/backrest"
+docs = "https://garethgeorge.github.io/backrest/"
+
+[app]
+image = "garethgeorge/backrest:latest"
+web = "http://[IP]:[PORT:9898]/"
+[app.pages]
+project = "https://garethgeorge.github.io/backrest/"
+[[app.ports]]
+outside = 9898
+inside = 9898
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/cache"
+title = "Cache"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/userdata"
+title = "What to back up"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/repos"
+inside = "/repos"
+title = "Where backups go"
+help = "For a repository on this server. Better on another disk than what it backs up."
+[[app.variables]]
+name = "BACKREST_DATA"
+value = "/data"
+title = "Data folder"
+advanced = true
+[[app.variables]]
+name = "BACKREST_CONFIG"
+value = "/config/config.json"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "XDG_CACHE_HOME"
+value = "/cache"
+title = "Cache folder"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

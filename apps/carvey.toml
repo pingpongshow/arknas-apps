@@ -1,0 +1,28 @@
+title = "Carvey"
+kind = "Home"
+about = "A local-first car maintenance tracker: vehicles, repairs, servicing, MOTs, reminders and costs."
+maker = "Revise0592"
+licence = "MIT"
+source = "https://github.com/Revise0592/Carvey"
+docs = "https://github.com/Revise0592/Carvey#readme"
+
+[app]
+image = "ghcr.io/revise0592/carvey:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/Revise0592/Carvey"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

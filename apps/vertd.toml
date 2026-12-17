@@ -1,0 +1,35 @@
+title = "vertd"
+kind = "Media"
+about = "The video conversion server for VERT: converts videos with FFmpeg, using the graphics chip when there is one."
+note = "Set this server's address in VERT's settings to convert videos."
+show = ["ADMIN_PASSWORD"]
+maker = "VERT"
+licence = "GPL-3.0"
+source = "https://github.com/VERT-sh/vertd"
+docs = "https://github.com/VERT-sh/vertd/blob/main/docs/DOCKER_SETUP.md"
+
+[app]
+image = "ghcr.io/vert-sh/vertd:latest"
+[app.pages]
+project = "https://vert.sh"
+[[app.ports]]
+outside = 24153
+inside = 24153
+protocol = "tcp"
+title = "API"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Graphics chip"
+advanced = true

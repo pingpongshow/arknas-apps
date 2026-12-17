@@ -1,0 +1,50 @@
+title = "Velocity"
+kind = "Games"
+about = "A Minecraft proxy that joins several Java Edition servers into one network, so players move between them without leaving; BungeeCord and Waterfall too."
+note = "List your Minecraft servers in velocity.toml in its folder after the first start, and set them to accept the proxy."
+maker = "PaperMC"
+packer = "itzg"
+licence = "GPL-3.0"
+source = "https://github.com/itzg/docker-mc-proxy"
+docs = "https://github.com/itzg/docker-mc-proxy#readme"
+
+[app]
+image = "itzg/mc-proxy:latest"
+[app.pages]
+project = "https://papermc.io/software/velocity"
+[[app.ports]]
+outside = 25577
+inside = 25577
+protocol = "tcp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/server"
+title = "Proxy files, settings and plugins"
+advanced = true
+[[app.variables]]
+name = "TYPE"
+value = "VELOCITY"
+title = "Proxy"
+choices = ["VELOCITY", "BUNGEECORD", "WATERFALL"]
+[[app.variables]]
+name = "MEMORY"
+value = "512m"
+title = "Memory"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

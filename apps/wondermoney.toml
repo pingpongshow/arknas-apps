@@ -1,0 +1,82 @@
+title = "WonderMoney"
+kind = "Home"
+about = "Personal finance for you and your household: accounts and bank sync, budgets, investments and net worth, in one container with its own database."
+maker = "WonderMoney"
+licence = "AGPL-3.0"
+source = "https://github.com/wondermoney/wondermoney"
+docs = "https://github.com/wondermoney/wondermoney#readme"
+
+[app]
+image = "ghcr.io/wondermoney/wondermoney-aio:latest"
+web = "http://[IP]:[PORT:3000]/"
+options = "--stop-timeout=30"
+[app.pages]
+project = "https://wonder.money"
+[[app.ports]]
+outside = 3014
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, files and keys"
+advanced = true
+[[app.variables]]
+name = "APP_URL"
+value = "http://{host}:3014"
+title = "Its address"
+help = "Keep it in step with the port."
+[[app.variables]]
+name = "SIGNUP_MODE"
+value = "open"
+title = "Sign-up"
+help = "Switch to invite after making your account."
+choices = ["open", "invite"]
+[[app.variables]]
+name = "TRUSTED_PROXIES"
+value = ""
+title = "Trusted proxies"
+advanced = true
+[[app.variables]]
+name = "SMTP_HOST"
+value = ""
+title = "Mail server"
+advanced = true
+[[app.variables]]
+name = "SMTP_PORT"
+value = "587"
+title = "Mail server port"
+advanced = true
+[[app.variables]]
+name = "SMTP_USER"
+value = ""
+title = "Mail server user"
+advanced = true
+[[app.variables]]
+name = "SMTP_PASSWORD"
+value = ""
+title = "Mail server password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "EMAIL_FROM"
+value = ""
+title = "Sender address"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

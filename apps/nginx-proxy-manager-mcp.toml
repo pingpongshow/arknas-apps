@@ -1,0 +1,56 @@
+title = "Nginx Proxy Manager MCP"
+kind = "Server"
+about = "An MCP server for Nginx Proxy Manager: AI assistants can list and, if allowed, create and change proxy hosts, certificates and access lists."
+note = "It has no page. MCP clients connect to http://this-server:8037/mcp and send the token from its settings as a Bearer token. Changes are off until you allow them. Use an NPM user made for it. The project states no licence."
+show = ["NPM_MCP_AUTH_TOKEN"]
+maker = "b3nw"
+licence = "No licence given"
+source = "https://github.com/b3nw/nginx-proxy-manager-mcp"
+docs = "https://github.com/b3nw/nginx-proxy-manager-mcp#readme"
+
+[app]
+image = "ghcr.io/b3nw/nginx-proxy-manager-mcp:latest"
+[app.pages]
+project = "https://github.com/b3nw/nginx-proxy-manager-mcp"
+[[app.ports]]
+outside = 8037
+inside = 8000
+protocol = "tcp"
+title = "MCP"
+[[app.variables]]
+name = "NPM_API_URL"
+value = ""
+title = "Nginx Proxy Manager API address"
+help = "Such as http://192.168.1.10:81/api."
+required = true
+[[app.variables]]
+name = "NPM_IDENTITY"
+value = ""
+title = "NPM user email"
+required = true
+[[app.variables]]
+name = "NPM_SECRET"
+value = ""
+title = "NPM user password"
+secret = true
+required = true
+[[app.variables]]
+name = "NPM_MCP_AUTH_TOKEN"
+value = "{secret:hex64}"
+title = "MCP token"
+secret = true
+[[app.variables]]
+name = "NPM_MCP_ENABLE_DESTRUCTIVE_TOOLS"
+value = "false"
+title = "Allow changes"
+choices = ["false", "true"]
+[[app.variables]]
+name = "NPM_MCP_TRANSPORT"
+value = "http"
+title = "Transport"
+advanced = true
+[[app.variables]]
+name = "NPM_MCP_HOST"
+value = "0.0.0.0"
+title = "Listen on"
+advanced = true

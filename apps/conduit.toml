@@ -1,0 +1,79 @@
+title = "Conduit"
+kind = "Server"
+about = "A light Matrix chat server in Rust, for you and your friends, that can talk to the rest of Matrix."
+note = "The first account made becomes the administrator; turn registration off after making yours. Other Matrix servers reach it at port 8448, which needs a domain and https."
+maker = "Conduit"
+licence = "Apache-2.0"
+source = "https://gitlab.com/famedly/conduit"
+docs = "https://docs.conduit.rs"
+
+[app]
+image = "matrixconduit/matrix-conduit:latest"
+[app.pages]
+project = "https://conduit.rs"
+[[app.ports]]
+outside = 8448
+inside = 6167
+protocol = "tcp"
+title = "Matrix"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/matrix-conduit"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "CONDUIT_SERVER_NAME"
+value = ""
+title = "Server name"
+help = "Your domain; it can't be changed later."
+required = true
+[[app.variables]]
+name = "CONDUIT_ALLOW_REGISTRATION"
+value = "true"
+title = "Anyone may sign up"
+choices = ["true", "false"]
+[[app.variables]]
+name = "CONDUIT_ALLOW_FEDERATION"
+value = "true"
+title = "Talk to other servers"
+choices = ["true", "false"]
+[[app.variables]]
+name = "CONDUIT_DATABASE_PATH"
+value = "/var/lib/matrix-conduit/"
+title = "Database folder inside"
+advanced = true
+[[app.variables]]
+name = "CONDUIT_DATABASE_BACKEND"
+value = "rocksdb"
+title = "Database kind"
+advanced = true
+[[app.variables]]
+name = "CONDUIT_PORT"
+value = "6167"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "CONDUIT_ADDRESS"
+value = "0.0.0.0"
+title = "Address inside"
+advanced = true
+[[app.variables]]
+name = "CONDUIT_MAX_REQUEST_SIZE"
+value = "20000000"
+title = "Largest upload in bytes"
+advanced = true
+[[app.variables]]
+name = "CONDUIT_TRUSTED_SERVERS"
+value = '["matrix.org"]'
+title = "Trusted servers"
+advanced = true
+[[app.variables]]
+name = "CONDUIT_CONFIG"
+value = ""
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

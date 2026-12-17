@@ -1,0 +1,87 @@
+title = "Ferdium Server"
+kind = "Server"
+about = "Your own account server for Ferdium, the desktop app that puts all your chat and mail services in one window: it keeps your workspaces and settings in sync."
+note = "Sign up on its page, then point the Ferdium app at this server. Set the address below to how the apps reach it."
+maker = "Ferdium"
+licence = "MIT"
+source = "https://github.com/ferdium/ferdium-server"
+docs = "https://github.com/ferdium/ferdium-server#readme"
+
+[app]
+image = "ferdium/ferdium-server:latest"
+web = "http://[IP]:[PORT:3333]/"
+[app.pages]
+project = "https://ferdium.org"
+[[app.ports]]
+outside = 3333
+inside = 3333
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/recipes"
+inside = "/app/build/recipes"
+title = "Service recipes"
+advanced = true
+[[app.variables]]
+name = "APP_URL"
+value = "http://{host}:3333"
+title = "Its address"
+required = true
+[[app.variables]]
+name = "IS_REGISTRATION_ENABLED"
+value = "true"
+title = "Let people sign up"
+choices = ["true", "false"]
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "DB_CONNECTION"
+value = "sqlite"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "DB_DATABASE"
+value = "ferdium"
+title = "Database name"
+advanced = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "IS_CREATION_ENABLED"
+value = "true"
+title = "Let people make workspaces"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "IS_DASHBOARD_ENABLED"
+value = "true"
+title = "Show its account page"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "CONNECT_WITH_FRANZ"
+value = "false"
+title = "Import from Franz"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "JWT_USE_PEM"
+value = "true"
+title = "Sign tokens with a key file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

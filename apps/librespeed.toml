@@ -1,0 +1,40 @@
+title = "LibreSpeed"
+kind = "Server"
+about = "Tests the speed between your devices and the server in the browser: download, upload, ping and jitter."
+note = "The statistics page needs the password below."
+show = ["PASSWORD"]
+maker = "LibreSpeed"
+licence = "LGPL-3.0"
+source = "https://github.com/librespeed/speedtest"
+docs = "https://github.com/librespeed/speedtest/blob/master/doc_docker.md"
+
+[app]
+image = "ghcr.io/librespeed/speedtest:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://librespeed.org"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.variables]]
+name = "MODE"
+value = "standalone"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "TITLE"
+value = "LibreSpeed"
+title = "Title"
+[[app.variables]]
+name = "PASSWORD"
+value = "{secret}"
+title = "Statistics password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

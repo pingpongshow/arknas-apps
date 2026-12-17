@@ -1,0 +1,47 @@
+title = "Black Candy"
+kind = "Media"
+about = "A self-hosted music streaming server: browse and play your own music library in the browser or the iOS and Android apps, with playlists and favourites for several users."
+note = "Sign in with admin@admin.com and the password foobar, then change them at once."
+maker = "blackcandy-org"
+licence = "MIT"
+source = "https://github.com/blackcandy-org/blackcandy"
+docs = "https://github.com/blackcandy-org/blackcandy#configuration"
+
+[app]
+image = "ghcr.io/blackcandy-org/blackcandy:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://blackcandy.org"
+[[app.ports]]
+outside = 3000
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/rails/storage"
+title = "Database and caches"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media_data"
+title = "Music folder"
+required = true
+read_only = true
+[[app.variables]]
+name = "MEDIA_PATH"
+value = "/media_data"
+title = "Music path inside"
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY_BASE"
+value = "{secret}{secret}{secret}{secret}{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

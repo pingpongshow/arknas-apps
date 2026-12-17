@@ -1,0 +1,64 @@
+title = "Pi-Dash"
+kind = "Server"
+about = "A light dashboard for one or more Pi-hole servers: queries, blocked share, trends, top clients and devices at a glance on any screen."
+note = "Set the first Pi-hole's address and password in its settings. Add more Pi-holes in config.json in its folder, then restart it."
+maker = "Suraj Verma"
+licence = "MIT"
+source = "https://github.com/surajverma/pi-dash"
+docs = "https://github.com/surajverma/pi-dash#readme"
+
+[app]
+image = "ghcr.io/surajverma/pi-dash:latest"
+web = "http://[IP]:[PORT:5001]/"
+[app.pages]
+project = "https://github.com/surajverma/pi-dash"
+[[app.ports]]
+outside = 5013
+inside = 5001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config.json"
+inside = "/app/config.json"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "PIHOLE_ADDRESS"
+value = "http://{host}"
+title = "Pi-hole address"
+help = "Read once, when the settings file is first written."
+[[app.variables]]
+name = "PIHOLE_PRIMARY_PASSWORD"
+value = ""
+title = "Pi-hole password"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.json"
+text = """
+{
+  "base_path": "/",
+  "refresh_interval": 2000,
+  "queries_refresh_interval": 3000,
+  "cache_ttl": 1000,
+  "show_queries": false,
+  "show_network_summary": true,
+  "show_trends": true,
+  "show_network_insights": false,
+  "show_device_metrics": true,
+  "piholes": [
+    {
+      "name": "Primary",
+      "address": "{env:PIHOLE_ADDRESS}",
+      "password": "${PIHOLE_PRIMARY_PASSWORD}",
+      "enabled": true,
+      "link": true,
+      "verify_ssl": false
+    }
+  ]
+}
+"""

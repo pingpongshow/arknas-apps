@@ -1,0 +1,66 @@
+title = "Debian Mirror"
+kind = "Server"
+about = "A local mirror of Debian's package repositories, made with apt-mirror and served by Apache, so your machines install and update from your own network."
+note = "Choose the repositories in mirror.list in its settings folder, then restart it; it updates every night at 01:00. The first sync of stable main contrib non-free needs about 200 GB. Point apt at http://this-server:980/debian. The project states no licence."
+maker = "apt-mirror"
+packer = "ich777"
+licence = "No licence given"
+source = "https://github.com/ich777/docker-debian-mirror"
+docs = "https://github.com/ich777/docker-debian-mirror#readme"
+
+[app]
+image = "ghcr.io/ich777/debian-mirror:latest"
+web = "http://[IP]:[PORT:980]/"
+[app.pages]
+project = "https://github.com/ich777/docker-debian-mirror"
+[[app.ports]]
+outside = 980
+inside = 980
+protocol = "tcp"
+title = "Mirror"
+[[app.folders]]
+outside = ""
+inside = "/debian-mirror/data"
+title = "Mirror files"
+help = "A share with room for the mirror (hundreds of GB)."
+required = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/debian-mirror/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "CRON_SCHEDULE"
+value = "0 1 * * *"
+title = "Update schedule (cron)"
+[[app.variables]]
+name = "FORCE_UPDATE"
+value = "false"
+title = "Update at every start"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "APACHE2_PORT"
+value = "980"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "0000"
+title = "Umask"
+advanced = true
+[[app.variables]]
+name = "DATA_PERMS"
+value = "770"
+title = "Settings folder permissions"
+advanced = true

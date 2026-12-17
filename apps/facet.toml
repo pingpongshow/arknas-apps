@@ -1,0 +1,60 @@
+title = "Facet"
+kind = "Files"
+about = "A personal website you host: profile, work history, projects, writing and talks, with a different view for each audience behind share links or passwords, imports from GitHub and résumés, feeds, comments and a newsletter."
+note = "Sign in with the admin email below; the password is in the file .admin-credentials in its data folder. Only listed admin emails can sign in."
+maker = "jesposito"
+licence = "MIT"
+source = "https://github.com/jesposito/facet"
+docs = "https://github.com/jesposito/facet/blob/main/docs/SETUP.md"
+
+[app]
+image = "ghcr.io/jesposito/facet:3"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/jesposito/facet"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Database, settings and backups"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/uploads"
+title = "Uploads"
+advanced = true
+[[app.variables]]
+name = "APP_URL"
+value = "http://{host}:8080"
+title = "Its address"
+help = "No trailing slash."
+[[app.variables]]
+name = "ADMIN_EMAILS"
+value = ""
+title = "Admin email"
+help = "Becomes the first account."
+required = true
+[[app.variables]]
+name = "TRUST_PROXY"
+value = "true"
+title = "Trust proxy"
+advanced = true
+[[app.variables]]
+name = "TRUSTED_PROXIES"
+value = "127.0.0.1/32"
+title = "Trusted proxies"
+advanced = true
+[[app.variables]]
+name = "ADMIN_ENABLED"
+value = "false"
+title = "Database admin page"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

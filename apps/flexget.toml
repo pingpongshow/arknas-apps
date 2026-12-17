@@ -1,0 +1,62 @@
+title = "FlexGet"
+kind = "Downloads"
+about = "Fetches torrents, NZBs and files by rules from feeds and sites, and passes them to your download program."
+note = "Write its tasks in config.yml on its page, then sign in with the password below."
+show = ["FG_WEBUI_PASSWORD"]
+maker = "FlexGet"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://github.com/Flexget/Flexget"
+docs = "https://flexget.com"
+
+[app]
+image = "lscr.io/linuxserver/flexget:latest"
+web = "http://[IP]:[PORT:5050]/"
+[app.pages]
+project = "https://flexget.com"
+[[app.ports]]
+outside = 5050
+inside = 5050
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "FG_CONFIG_FILE"
+value = "/config/.flexget/config.yml"
+title = "Config file"
+advanced = true
+[[app.variables]]
+name = "FG_LOG_FILE"
+value = "/config/flexget.log"
+title = "Log file"
+advanced = true
+[[app.variables]]
+name = "FG_WEBUI_PASSWORD"
+value = "{secret}"
+title = "Password for its page"
+help = "It was made up for you. Keep a copy."
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

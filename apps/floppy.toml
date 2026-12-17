@@ -1,0 +1,45 @@
+title = "Floppy"
+kind = "Media"
+about = "One log for everything you watch, read, play and listen to: films, shows, music, podcasts, books, games, board games and comics, with play history from Plex, Jellyfin, Emby and Last.fm, recaps, lists and imports from many services."
+note = "It is two containers that belong together: Floppy and a cache. Open its page and make an account."
+maker = "dannyvfilms"
+licence = "AGPL-3.0"
+source = "https://github.com/dannyvfilms/Floppy"
+docs = "https://github.com/dannyvfilms/Floppy/blob/latest/docs/deployment.md"
+
+[group]
+icons = { redis = "redis" }
+project = "https://github.com/dannyvfilms/Floppy"
+env = '''
+PORT=8000
+DATA={data}
+SECRET={secret}{secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  floppy:
+    image: ghcr.io/dannyvfilms/floppy:latest
+    stop_grace_period: 150s
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      TZ: ${TZ}
+      SECRET: ${SECRET}
+      REDIS_URL: redis://redis:6379
+      ADMIN_ENABLED: "False"
+      DEMO_ACCOUNT_ENABLED: "False"
+      DEBUG: "False"
+    volumes:
+      - ${DATA}/db:/floppy/db
+      - ${DATA}/backups:/floppy/backups
+    depends_on: [redis]
+    restart: unless-stopped
+  redis:
+    image: redis:8-alpine
+    command: redis-server --appendonly yes --save "" --maxmemory 256mb --maxmemory-policy volatile-lru
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''

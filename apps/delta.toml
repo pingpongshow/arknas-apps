@@ -1,0 +1,46 @@
+title = "Delta"
+kind = "Home"
+about = "Personal finance that connects your banks, cards and brokerages through Plaid and shows spending, budgets, recurring charges, investments and net worth."
+note = "Needs a Plaid account of your own."
+maker = "zeapsu"
+licence = "AGPL-3.0"
+source = "https://github.com/zeapsu/Delta"
+docs = "https://github.com/zeapsu/Delta#readme"
+
+[app]
+image = "ghcr.io/zeapsu/delta:latest"
+user = "0:0"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/zeapsu/Delta"
+[[app.ports]]
+outside = 3015
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "DELTA_ALLOWED_NETWORKS"
+value = "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10"
+title = "Allowed networks"
+advanced = true
+[[app.variables]]
+name = "DELTA_URL"
+value = "http://{host}:3015"
+title = "Address for AI agents"
+advanced = true
+[[app.variables]]
+name = "DELTA_JOBS"
+value = "on"
+title = "Background sync and backups"
+advanced = true
+choices = ["on", "off"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

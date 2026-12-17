@@ -1,0 +1,34 @@
+title = "MediaRoulette"
+kind = "Media"
+about = "Can't decide what to watch? Randomly picks from your Plex films, shows or both, with filters for genre, rating and more."
+note = "Connect your Plex server on its page."
+maker = "KelTech-Services"
+licence = "MIT"
+source = "https://github.com/KelTech-Services/MediaRoulette"
+docs = "https://github.com/KelTech-Services/MediaRoulette#readme"
+
+[app]
+image = "ghcr.io/keltech-services/mediaroulette:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/KelTech-Services/MediaRoulette"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Config and watchlist"
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}{secret}"
+title = "Secret key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

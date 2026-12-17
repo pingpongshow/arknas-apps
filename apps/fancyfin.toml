@@ -1,0 +1,34 @@
+title = "Fancyfin"
+kind = "Media"
+about = "A cinematic web client for Jellyfin: browse and watch your library in a glass-style page with a banner of what is popular, subtitles and Radarr and Sonarr links."
+note = "Needs Jellyfin."
+maker = "zombifiedturkey"
+licence = "MIT"
+source = "https://github.com/zombifiedturkey/Fancyfin"
+docs = "https://github.com/zombifiedturkey/Fancyfin#readme"
+
+[app]
+image = "ghcr.io/zombifiedturkey/fancyfin:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/zombifiedturkey/Fancyfin"
+[[app.ports]]
+outside = 8283
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "JELLYFIN_URL"
+value = ""
+title = "Jellyfin address"
+help = "For example http://192.168.1.10:8096"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,46 @@
+title = "Orchestrarr"
+kind = "Media"
+about = "A control centre for Plex and arr media stacks: playback, requests, download queues and service health in one place, with approvals and actions."
+show = ["ORCHESTRARR_API_KEY"]
+maker = "xSpylon"
+licence = "AGPL-3.0"
+source = "https://github.com/xSpylon/orchestrarr"
+docs = "https://github.com/xSpylon/orchestrarr#readme"
+
+[app]
+image = "ghcr.io/xspylon/orchestrarr:latest"
+web = "http://[IP]:[PORT:4173]/"
+[app.pages]
+project = "https://orchestrarr.com"
+[[app.ports]]
+outside = 4174
+inside = 4173
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/.data"
+title = "Settings and keys"
+advanced = true
+[[app.variables]]
+name = "ORCHESTRARR_API_KEY"
+value = "{secret}{secret}"
+title = "API key to sign in with"
+secret = true
+[[app.variables]]
+name = "ORCHESTRARR_WEBHOOK_SECRET"
+value = "{secret}"
+title = "Webhook secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TRUST_PROXY"
+value = "false"
+title = "Behind a proxy"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

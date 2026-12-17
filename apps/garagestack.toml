@@ -1,0 +1,55 @@
+title = "GarageStack"
+kind = "Home"
+about = "A dashboard for MG and SAIC electric, plug-in hybrid and hybrid cars: charge and range, trips on a map, tyre pressures, alerts, remote climate and charging, and Home Assistant over MQTT."
+note = "Signs in to your MG iSmart account, which must be the car owner's. Set App URL to how you open it."
+maker = "joszz"
+licence = "MIT"
+source = "https://github.com/joszz/garagestack"
+docs = "https://github.com/joszz/garagestack#readme"
+
+[app]
+image = "ghcr.io/joszz/garagestack:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/joszz/garagestack"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, MQTT data and logs"
+advanced = true
+[[app.variables]]
+name = "SAIC_USER"
+value = ""
+title = "MG iSmart email"
+required = true
+[[app.variables]]
+name = "SAIC_PASSWORD"
+value = ""
+title = "MG iSmart password"
+secret = true
+required = true
+[[app.variables]]
+name = "SAIC_REGION"
+value = "eu"
+title = "Region"
+choices = ["eu", "au", "tr", "br"]
+[[app.variables]]
+name = "CORS_ORIGIN"
+value = "http://{host}:8080"
+title = "App URL"
+[[app.variables]]
+name = "POSTGRES_PASSWORD"
+value = "{secret}"
+title = "Database password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

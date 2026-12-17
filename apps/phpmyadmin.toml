@@ -1,0 +1,53 @@
+title = "phpMyAdmin"
+kind = "Server"
+about = "Manages MySQL and MariaDB databases in the browser: tables, queries, users, import and export."
+note = "Sign in with the address, name and password of a database server."
+maker = "phpMyAdmin"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/phpmyadmin/phpmyadmin"
+docs = "https://docs.phpmyadmin.net"
+
+[app]
+image = "lscr.io/linuxserver/phpmyadmin:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://www.phpmyadmin.net"
+[[app.ports]]
+outside = 8193
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "PMA_ARBITRARY"
+value = "1"
+title = "Any server"
+help = "1 lets you type the server's address at sign-in."
+choices = ["1", "0"]
+[[app.variables]]
+name = "PMA_HOST"
+value = ""
+title = "Database server"
+help = "Fixed server address, when Any server is 0."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

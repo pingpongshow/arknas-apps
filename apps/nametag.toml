@@ -1,0 +1,62 @@
+title = "Nametag"
+kind = "Home"
+about = "A personal address book for the people in your life: notes, birthdays and dates, groups, a journal, a graph of how people know each other, and reminders."
+note = "It is two containers that belong together: Nametag and its database. Make your account at the first visit."
+maker = "Matto Godoy"
+licence = "AGPL-3.0"
+source = "https://github.com/mattogodoy/nametag"
+docs = "https://nametag.one"
+
+[group]
+icons = { nametag-db = "postgres" }
+project = "https://nametag.one"
+env = '''
+PORT=3043
+DATA={data}
+DB_PASSWORD={secret}
+AUTH_SECRET={secret:base64:32}
+CRON_SECRET={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  nametag:
+    image: ghcr.io/mattogodoy/nametag:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      NEXTAUTH_URL: http://${HOST}:${PORT}
+      NEXTAUTH_SECRET: ${AUTH_SECRET}
+      CRON_SECRET: ${CRON_SECRET}
+      DB_HOST: nametag-db
+      DB_PORT: "5432"
+      DB_NAME: nametag
+      DB_USER: nametag
+      DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/photos:/app/data/photos
+    depends_on:
+      nametag-db:
+        condition: service_healthy
+    restart: unless-stopped
+  nametag-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: nametag
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: nametag
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nametag -d nametag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+
+[owners]
+"photos" = "1001:1001"

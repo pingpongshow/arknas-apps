@@ -1,0 +1,57 @@
+title = "ph-intercept"
+kind = "Server"
+about = "Shows the DNS queries of Pi-hole, AdGuard Home, Technitium or Blocky live as a space game, where an interceptor ship shoots down the blocked ones."
+note = "Give it your ad blocker's address and login below: for Pi-hole an app password, for AdGuard Home or Technitium the username and password. Blocky needs its query log folder instead."
+maker = "m00grin"
+licence = "MIT"
+source = "https://github.com/m00grin/ph-intercept"
+docs = "https://github.com/m00grin/ph-intercept#readme"
+
+[app]
+image = "ghcr.io/m00grin/ph-intercept:latest"
+web = "http://[IP]:[PORT:4653]/"
+[app.pages]
+project = "https://github.com/m00grin/ph-intercept"
+[[app.ports]]
+outside = 4653
+inside = 4653
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/bg"
+inside = "/app/static/bg"
+title = "Own background pictures"
+advanced = true
+[[app.variables]]
+name = "BLOCKER_URL"
+value = ""
+title = "Ad blocker's address"
+help = "The address you open to manage it, for example http://pihole."
+required = true
+[[app.variables]]
+name = "BLOCKER_USERNAME"
+value = ""
+title = "Username"
+help = "AdGuard Home and Technitium only."
+[[app.variables]]
+name = "BLOCKER_PASSWORD"
+value = ""
+title = "Password"
+help = "For Pi-hole an app password; empty for Blocky."
+secret = true
+[[app.variables]]
+name = "BLOCKER_VERIFY_SSL"
+value = "true"
+title = "Check its certificate"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

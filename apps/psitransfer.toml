@@ -1,0 +1,42 @@
+title = "PsiTransfer"
+kind = "Files"
+about = "Shares large files by link, like WeTransfer, with expiry, passwords and uploads that can resume."
+note = "Anyone who reaches its page may upload, unless Upload password is set."
+show = ["PSITRANSFER_UPLOAD_PASS", "PSITRANSFER_ADMIN_PASS"]
+maker = "PsiTransfer"
+licence = "BSD-2-Clause"
+source = "https://github.com/psi-4ward/psitransfer"
+docs = "https://github.com/psi-4ward/psitransfer#readme"
+
+[app]
+image = "psitrax/psitransfer:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/psi-4ward/psitransfer"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Shared files"
+[[app.variables]]
+name = "PSITRANSFER_UPLOAD_PASS"
+value = "{secret}"
+title = "Upload password"
+help = "Needed to upload. It was made up for you; empty lets anyone upload."
+secret = true
+[[app.variables]]
+name = "PSITRANSFER_ADMIN_PASS"
+value = "{secret}"
+title = "Admin password"
+help = "For the list of uploads at /admin."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

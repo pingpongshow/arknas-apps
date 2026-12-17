@@ -1,0 +1,45 @@
+title = "Note Mark"
+kind = "Files"
+about = "A fast Markdown notes app in the browser: notebooks and notes for each user, sharing, assets, a live preview and optional single sign-on."
+note = "Open its page and sign up; turn sign-ups off afterwards if you like. Set the address it is opened by, without a trailing slash."
+maker = "enchant97"
+licence = "AGPL-3.0"
+source = "https://github.com/enchant97/note-mark"
+docs = "https://notemark.docs.enchantedcode.co.uk/docs/setup/install/"
+
+[app]
+image = "ghcr.io/enchant97/note-mark:1"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/enchant97/note-mark"
+[[app.ports]]
+outside = 8090
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Notes and database"
+advanced = true
+[[app.variables]]
+name = "PUBLIC_URL"
+value = "http://{host}:8090"
+title = "Address you open it by"
+required = true
+[[app.variables]]
+name = "ENABLE_INTERNAL_SIGNUP"
+value = "true"
+title = "Allow sign-ups"
+choices = ["true", "false"]
+[[app.variables]]
+name = "AUTH_TOKEN__SECRET"
+value = "{secret}{secret}"
+title = "Token secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

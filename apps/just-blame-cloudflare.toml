@@ -1,0 +1,36 @@
+title = "Just Blame Cloudflare"
+kind = "Server"
+about = "A maintenance page for your sites that looks like a Cloudflare outage, with the browser and host working and Cloudflare at fault."
+maker = "theodorecharles"
+licence = "MIT"
+source = "https://github.com/theodorecharles/JustBlameCloudflare"
+docs = "https://github.com/theodorecharles/JustBlameCloudflare#readme"
+
+[app]
+image = "ghcr.io/theodorecharles/just-blame-cloudflare:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--read-only --cap-drop=ALL --security-opt=no-new-privileges:true"
+[app.pages]
+project = "https://github.com/theodorecharles/JustBlameCloudflare"
+[[app.ports]]
+outside = 18080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TRUST_PROXY"
+value = "false"
+title = "Behind a reverse proxy"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "FALLBACK_COLO"
+value = ""
+title = "Fallback location code"
+help = "For example IAD, shown for home network visitors."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

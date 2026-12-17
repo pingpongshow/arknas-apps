@@ -1,0 +1,84 @@
+title = "Mendil"
+kind = "Media"
+about = "A music bot for TeamSpeak 3 or 6: people ask for a song or a YouTube or Spotify link in the channel chat and it plays in the voice channel, with a queue and internet radio."
+show = ["PANEL_PASSWORD"]
+maker = "ulaski"
+licence = "GPL-3.0"
+source = "https://github.com/ulaski/mendil"
+docs = "https://ulaski.github.io/mendil/"
+
+[app]
+image = "ghcr.io/ulaski/mendil:native"
+user = "0:0"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://ulaski.github.io/mendil/"
+[[app.ports]]
+outside = 8100
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/node/.ts3client"
+title = "Identity, settings and queue"
+advanced = true
+[[app.variables]]
+name = "TS3_HOST"
+value = ""
+title = "TeamSpeak server"
+required = true
+[[app.variables]]
+name = "TS3_PORT"
+value = "9987"
+title = "TeamSpeak voice port"
+[[app.variables]]
+name = "TS3_SERVER_PASSWORD"
+value = ""
+title = "Server password"
+secret = true
+[[app.variables]]
+name = "TS3_CHANNEL"
+value = ""
+title = "Channel"
+[[app.variables]]
+name = "TS3_CHANNEL_PASSWORD"
+value = ""
+title = "Channel password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "BOT_NICKNAME"
+value = "Mendil"
+title = "Nickname"
+[[app.variables]]
+name = "BOT_LANGUAGE"
+value = "en"
+title = "Chat language"
+choices = ["en", "de", "es", "tr"]
+[[app.variables]]
+name = "ADMIN_UIDS"
+value = ""
+title = "Admin unique IDs"
+help = "Type !whoami in TeamSpeak to see yours."
+[[app.variables]]
+name = "PANEL_PASSWORD"
+value = "{secret}"
+title = "Web page password"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

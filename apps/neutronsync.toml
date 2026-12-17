@@ -1,0 +1,45 @@
+title = "NeutronSync"
+kind = "Files"
+about = "Two-way folder sync between your server and Proton Drive, with a browser interface for signing in to Proton and choosing folder pairs."
+note = "Enter the setup code from its log on first visit, then sign in to Proton from the page."
+maker = "WilhelmZA"
+licence = "MIT"
+source = "https://github.com/WilhelmZA/protondrive_linux_sync"
+docs = "https://github.com/WilhelmZA/protondrive_linux_sync#readme"
+
+[app]
+image = "ghcr.io/wilhelmza/neutronsync:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/WilhelmZA/protondrive_linux_sync"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, state and Proton session"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Folders to sync"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

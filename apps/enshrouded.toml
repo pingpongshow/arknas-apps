@@ -1,0 +1,62 @@
+title = "Enshrouded server"
+kind = "Games"
+about = "A dedicated server for Enshrouded, the survival and building game, so your world goes on without the host player."
+note = "The game files are downloaded at the first start and can be large; that start takes a while. Other settings are in enshrouded_server.json among its game files."
+maker = "Keen Games"
+packer = "indifferentbroccoli"
+licence = "The game's own licence"
+source = "https://github.com/indifferentbroccoli/enshrouded-server-docker"
+docs = "https://github.com/indifferentbroccoli/enshrouded-server-docker#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "indifferentbroccoli/enshrouded-server-docker:latest"
+options = "--stop-timeout 30"
+[app.pages]
+project = "https://www.enshrouded.com"
+[[app.ports]]
+outside = 15637
+inside = 15637
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/steam/enshrouded"
+title = "Game files, saves and settings"
+advanced = true
+[[app.variables]]
+name = "SERVER_NAME"
+value = "Enshrouded server"
+title = "Server name"
+[[app.variables]]
+name = "SERVER_PASSWORD"
+value = ""
+title = "Server password"
+help = "Empty for a public server."
+secret = true
+[[app.variables]]
+name = "MAX_PLAYERS"
+value = "12"
+title = "Most players"
+[[app.variables]]
+name = "UPDATE_ON_START"
+value = "true"
+title = "Update at each start"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

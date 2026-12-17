@@ -1,0 +1,35 @@
+title = "Headscale"
+kind = "Server"
+about = "Your own control server for Tailscale clients, so that your private network doesn't depend on Tailscale's."
+note = "It does nothing before you write config.yaml into its folder; its docs have an example. Clients need a public https address for it, usually through a reverse proxy. ArkNAS's own Tailscale can use it."
+maker = "Headscale"
+licence = "BSD-3-Clause"
+source = "https://github.com/juanfont/headscale"
+docs = "https://headscale.net/stable/"
+needs = ["A domain name and https."]
+
+[app]
+image = "headscale/headscale:stable"
+command = "serve"
+[app.pages]
+project = "https://headscale.net"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "For clients"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/headscale"
+title = "Its settings"
+help = "Put config.yaml here."
+[[app.folders]]
+outside = "{data}/lib"
+inside = "/var/lib/headscale"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

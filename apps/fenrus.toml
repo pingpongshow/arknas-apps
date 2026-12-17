@@ -1,0 +1,29 @@
+title = "Fenrus"
+kind = "Home"
+about = "A start page with your favourite links and live status of your programs, with groups, themes and several users."
+note = "The first visit to its page makes the administrator."
+maker = "Fenrus"
+licence = "MIT"
+source = "https://github.com/revenz/Fenrus"
+docs = "https://github.com/revenz/Fenrus#readme"
+
+[app]
+image = "revenz/fenrus:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/revenz/Fenrus"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

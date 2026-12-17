@@ -1,0 +1,73 @@
+title = "Fireshare"
+kind = "Media"
+about = "Shares your game clips and other videos by link, with a simple public page and its own player."
+note = "Sign in with the admin name and password below to choose what is public."
+show = ["ADMIN_PASSWORD"]
+maker = "Fireshare"
+licence = "GPL-3.0"
+source = "https://github.com/ShaneIsrael/fireshare"
+docs = "https://github.com/ShaneIsrael/fireshare#readme"
+
+[app]
+image = "shaneisrael/fireshare:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/ShaneIsrael/fireshare"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/processed"
+inside = "/processed"
+title = "Posters and metadata"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/videos"
+title = "Videos"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/images"
+title = "Pictures"
+required = true
+[[app.variables]]
+name = "ADMIN_USERNAME"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "DOMAIN"
+value = ""
+title = "Its public domain"
+help = "Such as clips.example.org, for link previews."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

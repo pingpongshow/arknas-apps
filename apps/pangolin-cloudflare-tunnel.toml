@@ -1,0 +1,87 @@
+title = "Pangolin Cloudflare Tunnel"
+kind = "Server"
+about = "Reads the routes of Pangolin or Traefik and keeps one or more Cloudflare tunnels and their DNS records in step, with a dashboard for routes, connector health and syncs."
+note = "Needs Pangolin or Traefik, a Cloudflare tunnel run by cloudflared (such as the Cloudflared app), and a Cloudflare API token with the permissions in its docs. Sign in to the dashboard with the password in its settings. The project states no licence."
+show = ["DASHBOARD_PASSWORD"]
+maker = "hhftechnology"
+licence = "No licence given"
+source = "https://github.com/hhftechnology/pangolin-cloudflare-tunnel"
+docs = "https://github.com/hhftechnology/pangolin-cloudflare-tunnel#readme"
+
+[app]
+image = "hhftechnology/pangolin-cloudflare-tunnel:latest"
+web = "http://[IP]:[PORT:8264]/"
+[app.pages]
+project = "https://github.com/hhftechnology/pangolin-cloudflare-tunnel"
+[[app.ports]]
+outside = 8264
+inside = 8080
+protocol = "tcp"
+title = "Dashboard"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Dashboard settings and history"
+advanced = true
+[[app.variables]]
+name = "DASHBOARD_PASSWORD"
+value = "{secret}"
+title = "Dashboard password"
+secret = true
+[[app.variables]]
+name = "CLOUDFLARE_API_TOKEN"
+value = ""
+title = "Cloudflare API token"
+secret = true
+required = true
+[[app.variables]]
+name = "CLOUDFLARE_ACCOUNT_ID"
+value = ""
+title = "Cloudflare account ID"
+required = true
+[[app.variables]]
+name = "CLOUDFLARE_TUNNEL_ID"
+value = ""
+title = "Cloudflare tunnel ID"
+required = true
+[[app.variables]]
+name = "CLOUDFLARE_ZONE_ID"
+value = ""
+title = "Cloudflare zone ID"
+required = true
+[[app.variables]]
+name = "TRAEFIK_SERVICE_ENDPOINT"
+value = ""
+title = "Traefik's HTTPS address"
+help = "Where cloudflared sends traffic, such as https://192.168.1.10:443."
+required = true
+[[app.variables]]
+name = "TRAEFIK_API_ENDPOINT"
+value = ""
+title = "Traefik's API address"
+help = "Such as http://192.168.1.10:8080."
+required = true
+[[app.variables]]
+name = "TRAEFIK_ENTRYPOINTS"
+value = "web,websecure"
+title = "Entrypoints to publish"
+[[app.variables]]
+name = "SKIP_TLS_ROUTES"
+value = "true"
+title = "Skip routers with TLS domains"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "POLL_INTERVAL"
+value = "10s"
+title = "Poll interval"
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "info"
+title = "Log level"
+choices = ["info", "debug", "warn", "error"]
+advanced = true
+
+[owners]
+"." = "65532:65532"

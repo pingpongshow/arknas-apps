@@ -1,0 +1,29 @@
+title = "An Otter Wiki"
+kind = "Files"
+about = "A small wiki written in Markdown and kept in git, with page history, attachments and a sidebar."
+note = "The first account made becomes the administrator."
+maker = "Ralph Thesen"
+licence = "MIT"
+source = "https://github.com/redimp/otterwiki"
+docs = "https://otterwiki.com/Installation"
+
+[app]
+image = "redimp/otterwiki:2"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://otterwiki.com"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app-data"
+title = "Its pages and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

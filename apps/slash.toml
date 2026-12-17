@@ -1,0 +1,28 @@
+title = "Slash"
+kind = "Home"
+about = "Short links for your bookmarks: give a long address a short name like s/wiki, share it, and open it from the browser's address bar."
+note = "Make your account at the first visit; the first one is the administrator. Uses a release candidate of 1.0, the newest image."
+maker = "yourselfhosted"
+licence = "AGPL-3.0"
+source = "https://github.com/yourselfhosted/slash"
+docs = "https://github.com/yourselfhosted/slash/blob/main/docs/install.md"
+
+[app]
+image = "yourselfhosted/slash:1.0.0-rc.3"
+web = "http://[IP]:[PORT:5231]/"
+[app.pages]
+project = "https://github.com/yourselfhosted/slash"
+[[app.ports]]
+outside = 5231
+inside = 5231
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/opt/slash"
+title = "Database"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

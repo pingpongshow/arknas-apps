@@ -1,0 +1,38 @@
+title = "Syncplay server"
+kind = "Media"
+about = "Keeps video playback in step between friends watching the same file in mpv, VLC or MPC, with chat."
+note = "Point the Syncplay player at this server's address and port 8999."
+show = ["PASSWORD"]
+maker = "Syncplay"
+packer = "syncplay-docker"
+licence = "MIT"
+source = "https://github.com/dnomd343/syncplay-docker"
+docs = "https://syncplay.pl/guide/"
+needs = ["The Syncplay program on each computer."]
+
+[app]
+image = "dnomd343/syncplay:latest"
+[app.pages]
+project = "https://syncplay.pl"
+[[app.ports]]
+outside = 8999
+inside = 8999
+protocol = "tcp"
+title = "Syncplay"
+[[app.variables]]
+name = "PASSWORD"
+value = "{secret}"
+title = "Server password"
+help = "Everyone needs it to join. Empty lets anyone in."
+secret = true
+[[app.variables]]
+name = "SALT"
+value = "{secret}"
+title = "Salt for room passwords"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

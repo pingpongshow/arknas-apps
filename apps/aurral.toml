@@ -1,0 +1,45 @@
+title = "Aurral"
+kind = "Media"
+about = "Discovers, downloads and plays music: artist suggestions from what you play, imported playlists, scheduled playlists that fetch their own tracks, a managed library with tagging, a built-in player and a Subsonic server."
+note = "Open its page and make a local admin account, or sign in with an optional aurral.org account. Download sources such as slskd, Usenet or qBittorrent are added in its settings."
+maker = "lklynet"
+licence = "MIT"
+source = "https://github.com/lklynet/aurral"
+docs = "https://docs.aurral.org/getting-started/docker/"
+
+[app]
+image = "ghcr.io/lklynet/aurral:latest"
+web = "http://[IP]:[PORT:3001]/"
+[app.pages]
+project = "https://aurral.org"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Music library"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

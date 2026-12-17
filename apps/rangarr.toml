@@ -1,0 +1,83 @@
+title = "Rangarr"
+kind = "Media"
+about = "Rangarr has Radarr and Sonarr search for missing and upgradable items in small batches on a schedule, so indexers aren't flooded."
+note = "Set up for one Radarr and one Sonarr; leave an API key empty to skip that one. More instances are RANGARR_INSTANCE_2_ and up variables."
+maker = "JudoChinX"
+licence = "MIT"
+source = "https://github.com/JudoChinX/rangarr"
+docs = "https://github.com/JudoChinX/rangarr#readme"
+
+[app]
+image = "judochinx/rangarr:latest"
+[app.pages]
+project = "https://github.com/JudoChinX/rangarr"
+[[app.variables]]
+name = "RANGARR_CONFIG_SOURCE"
+value = "env"
+title = "Settings from"
+advanced = true
+[[app.variables]]
+name = "RANGARR_INSTANCE_0_NAME"
+value = "Radarr"
+title = "Radarr name"
+advanced = true
+[[app.variables]]
+name = "RANGARR_INSTANCE_0_TYPE"
+value = "radarr"
+title = "Radarr type"
+advanced = true
+[[app.variables]]
+name = "RANGARR_INSTANCE_0_URL"
+value = ""
+title = "Radarr address"
+help = "Such as http://192.168.1.10:7878"
+[[app.variables]]
+name = "RANGARR_INSTANCE_0_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true
+[[app.variables]]
+name = "RANGARR_INSTANCE_1_NAME"
+value = "Sonarr"
+title = "Sonarr name"
+advanced = true
+[[app.variables]]
+name = "RANGARR_INSTANCE_1_TYPE"
+value = "sonarr"
+title = "Sonarr type"
+advanced = true
+[[app.variables]]
+name = "RANGARR_INSTANCE_1_URL"
+value = ""
+title = "Sonarr address"
+help = "Such as http://192.168.1.10:8989"
+[[app.variables]]
+name = "RANGARR_INSTANCE_1_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "RANGARR_GLOBAL_INTERVAL"
+value = "3600"
+title = "Run every N seconds"
+[[app.variables]]
+name = "RANGARR_GLOBAL_MISSING_BATCH_SIZE"
+value = "20"
+title = "Missing items per run"
+advanced = true
+[[app.variables]]
+name = "RANGARR_GLOBAL_UPGRADE_BATCH_SIZE"
+value = "10"
+title = "Upgrades per run"
+advanced = true
+[[app.variables]]
+name = "RANGARR_GLOBAL_DRY_RUN"
+value = "false"
+title = "Dry run"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,22 @@
+title = "chdman walker"
+kind = "Games"
+about = "Converts disc images (GDI, ISO, BIN and CUE) in a folder to CHD with MAME's chdman, skipping ones already done and leaving the originals as they are."
+note = "It converts the folder once, then stops; start it again for new files. The project states no licence."
+maker = "Lowess"
+source = "https://github.com/Lowess/chdman-walker"
+docs = "https://github.com/Lowess/chdman-walker#readme"
+
+[app]
+image = "lowess/chdman-walker:latest"
+[app.pages]
+project = "https://github.com/Lowess/chdman-walker"
+[[app.folders]]
+outside = ""
+inside = "/input"
+title = "Disc images"
+required = true
+[[app.variables]]
+name = "CHDMAN_MODE"
+value = "createcd"
+title = "Mode"
+choices = ["createcd", "createdvd", "extractcd", "extractdvd"]

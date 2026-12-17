@@ -1,0 +1,41 @@
+title = "webhook"
+kind = "Server"
+about = "A small server that runs commands when an address is called: each hook in hooks.yaml has an address, rules that the request must match, and the command it runs."
+note = "Hooks are in hooks.yaml in its folder; it reloads the file when it changes. The sample hook answers at /hooks/hello. Commands run inside the container, which has only a small shell."
+maker = "Adnan Hajdarević"
+packer = "Almir Dzinovic"
+licence = "MIT"
+source = "https://github.com/adnanh/webhook"
+docs = "https://github.com/adnanh/webhook/blob/master/docs/Hook-Definition.md"
+
+[app]
+image = "almir/webhook:latest"
+command = "-verbose -hotreload -hooks=/etc/webhook/hooks.yaml"
+user = "1000:1000"
+[app.pages]
+project = "https://github.com/adnanh/webhook"
+[[app.ports]]
+outside = 9003
+inside = 9000
+protocol = "tcp"
+title = "Hooks"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/webhook"
+title = "Hooks and scripts"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "hooks.yaml"
+text = """
+- id: hello
+  execute-command: /bin/echo
+  include-command-output-in-response: true
+  pass-arguments-to-command:
+    - source: string
+      name: hello
+"""

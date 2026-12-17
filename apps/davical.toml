@@ -1,0 +1,57 @@
+title = "DAViCal"
+kind = "Home"
+about = "A CalDAV and CardDAV server: share calendars and address books between phones, Thunderbird, Apple Calendar and other clients."
+note = "It is two containers that belong together: DAViCal and its database. It is two containers that belong together: DAViCal and its database. Sign in as admin with the password from this group's settings (ADMIN_PASSWORD) and add users and their calendars."
+show = ["ADMIN_PASSWORD"]
+maker = "DAViCal"
+packer = "fintechstudios"
+licence = "GPL-2.0"
+source = "https://gitlab.com/davical-project/davical"
+docs = "https://github.com/fintechstudios/davical-docker#readme"
+
+[group]
+icons = { davical-db = "postgres" }
+project = "https://davical.org"
+env = '''
+PORT=4081
+DATA={data}
+DB_PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  davical:
+    image: fintechstudios/davical:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+      PGHOST: davical-db
+      PGPASSWORD: ${DB_PASSWORD}
+      RUN_MIGRATIONS_AT_STARTUP: "true"
+      ROOT_PGUSER: postgres
+      ROOT_PGPASSWORD: ${DB_PASSWORD}
+      DAVICAL_ADMIN_PASS: ${ADMIN_PASSWORD}
+      HOST_NAME: ${HOST}
+    depends_on:
+      davical-db:
+        condition: service_healthy
+    restart: unless-stopped
+  davical-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

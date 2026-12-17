@@ -1,0 +1,83 @@
+title = "WebSSH"
+kind = "Server"
+about = "An SSH and SFTP workspace in the browser: saved connections, jump hosts and keys, split panes and tmux sessions, file transfers, commands and notes per server, scheduled automation, audit records and two-factor sign-in."
+note = "Open its page by the server's IP address and make the first account; it becomes the administrator. Saved passwords and automation need HTTPS through a reverse proxy."
+maker = "bifrost0x"
+licence = "Apache-2.0"
+source = "https://github.com/bifrost0x/webssh"
+docs = "https://github.com/bifrost0x/webssh/wiki/Docker-and-Docker-Compose"
+
+[app]
+image = "ghcr.io/bifrost0x/webssh:latest"
+web = "http://[IP]:[PORT:5000]/"
+options = "--stop-timeout 40"
+[app.pages]
+project = "https://github.com/bifrost0x/webssh"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Accounts, keys and settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/recovery"
+inside = "/app/recovery"
+title = "Backup workspace"
+advanced = true
+[[app.variables]]
+name = "DEPLOYMENT_PROFILE"
+value = "homelab"
+title = "Profile"
+advanced = true
+[[app.variables]]
+name = "CORS_ORIGINS"
+value = "*"
+title = "Allowed origins"
+advanced = true
+[[app.variables]]
+name = "ALLOW_CORS_WILDCARD"
+value = "true"
+title = "Allow any origin"
+advanced = true
+[[app.variables]]
+name = "TRUSTED_PROXIES"
+value = "0"
+title = "Trusted proxies"
+advanced = true
+[[app.variables]]
+name = "SESSION_COOKIE_SECURE"
+value = "false"
+title = "Secure cookies"
+help = "Set true behind HTTPS."
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TMUX_SESSION_PREFIX"
+value = "webssh"
+title = "tmux session prefix"
+advanced = true
+[[app.variables]]
+name = "TOTP_ENABLED"
+value = "true"
+title = "Two-factor codes"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "BACKUP_TEMP_DIR"
+value = "/app/recovery"
+title = "Backup path inside"
+advanced = true
+[[app.variables]]
+name = "BACKUP_RECOVERY_DURABLE"
+value = "true"
+title = "Durable backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

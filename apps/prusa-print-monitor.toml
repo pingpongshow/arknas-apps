@@ -1,0 +1,65 @@
+title = "Prusa Print Monitor"
+kind = "Home"
+about = "A PrusaLink status dashboard for your printer, with compact, mobile and across-the-room layouts, optional sound alerts and camera view."
+note = "Set the printer address and its PrusaLink key before starting."
+maker = "jbat66"
+licence = "MIT"
+source = "https://github.com/jbat66/Prusa-Print-Monitor"
+docs = "https://github.com/jbat66/Prusa-Print-Monitor#readme"
+
+[app]
+image = "ghcr.io/jbat66/prusa-print-monitor:latest"
+web = "http://[IP]:[PORT:8085]/"
+options = "--security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/jbat66/Prusa-Print-Monitor"
+[[app.ports]]
+outside = 8085
+inside = 8085
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/sounds"
+title = "Alert sounds"
+advanced = true
+[[app.variables]]
+name = "PRINTER_URL"
+value = "http://PRINTER-IP/api/v1/status"
+title = "Printer status address"
+[[app.variables]]
+name = "API_USER"
+value = "maker"
+title = "PrusaLink user"
+[[app.variables]]
+name = "API_KEY"
+value = ""
+title = "PrusaLink key"
+secret = true
+[[app.variables]]
+name = "DEFAULT_LAYOUT"
+value = "desktop"
+title = "Layout"
+choices = ["desktop", "compact", "mobile", "large"]
+[[app.variables]]
+name = "ALERT"
+value = "false"
+title = "Sound alerts"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "CAMERA"
+value = "false"
+title = "Camera"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "CAMERA_URL"
+value = ""
+title = "Camera stream address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

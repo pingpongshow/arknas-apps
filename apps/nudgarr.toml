@@ -1,0 +1,54 @@
+title = "Nudgarr"
+kind = "Downloads"
+about = "Keeps Radarr and Sonarr libraries improving: scheduled searches for cutoff-unmet items, the missing backlog and custom-format score upgrades, with history and stats."
+maker = "MMagTech"
+licence = "MIT"
+source = "https://github.com/MMagTech/nudgarr"
+docs = "https://github.com/MMagTech/nudgarr#readme"
+
+[app]
+image = "mmagtech/nudgarr:latest"
+web = "http://[IP]:[PORT:8085]/"
+[app.pages]
+project = "https://github.com/MMagTech/nudgarr"
+[[app.ports]]
+outside = 8085
+inside = 8085
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "8085"
+title = "Web page port"
+advanced = true
+[[app.variables]]
+name = "CONFIG_FILE"
+value = "/config/nudgarr-config.json"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "DB_FILE"
+value = "/config/nudgarr.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

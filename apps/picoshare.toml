@@ -1,0 +1,41 @@
+title = "PicoShare"
+kind = "Files"
+about = "Shares a file by link, of any size and type, without changing it, and lets guests upload to you by link."
+note = "Sign in with the password set below."
+show = ["PS_SHARED_SECRET"]
+maker = "PicoShare"
+licence = "AGPL-3.0"
+source = "https://codefloe.com/mtlynch/picoshare"
+docs = "https://codefloe.com/mtlynch/picoshare"
+
+[app]
+image = "mtlynch/picoshare:latest"
+web = "http://[IP]:[PORT:4001]/"
+[app.pages]
+project = "https://pico.rocks"
+[[app.ports]]
+outside = 4001
+inside = 4001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database with the files"
+advanced = true
+[[app.variables]]
+name = "PS_SHARED_SECRET"
+value = "{secret}"
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "PORT"
+value = "4001"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,55 @@
+title = "Joplin Server"
+kind = "Server"
+about = "Keeps the notes of the Joplin apps in step between your devices, and shares notebooks."
+note = "It is two containers that belong together: Joplin Server and its database. Sign in as admin@localhost with the password admin, then change both. Free for personal use. If you open it by another address than this server's, change Its address."
+maker = "Joplin"
+licence = "Joplin Server Personal Use License"
+source = "https://github.com/laurent22/joplin/tree/dev/packages/server"
+docs = "https://joplinapp.org/help/install/server"
+
+[group]
+icons = { database = "postgres" }
+project = "https://joplinapp.org"
+env = '''
+PORT=22300
+DATA={data}
+URL=http://{host}:22300
+PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: joplin/server:latest
+    ports: ["${PORT}:22300"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:22300]/"
+    environment:
+      TZ: ${TZ}
+      APP_PORT: "22300"
+      APP_BASE_URL: ${URL}
+      DB_CLIENT: pg
+      POSTGRES_HOST: database
+      POSTGRES_PORT: "5432"
+      POSTGRES_DATABASE: joplin
+      POSTGRES_USER: joplin
+      POSTGRES_PASSWORD: ${PASSWORD}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: joplin
+      POSTGRES_USER: joplin
+      POSTGRES_PASSWORD: ${PASSWORD}
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address the apps reach it by, with http:// and the port."
+kind = "text"

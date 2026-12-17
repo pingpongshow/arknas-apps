@@ -1,0 +1,35 @@
+title = "STL Quest"
+kind = "Home"
+about = "A private 3D-print request and production queue for resin and filament printers: take STL requests, order the work fairly and assign jobs to printers."
+note = "Create the super-admin account on its page on first open."
+maker = "richardsolomou"
+licence = "AGPL-3.0"
+source = "https://github.com/richardsolomou/stl.quest"
+docs = "https://github.com/richardsolomou/stl.quest#readme"
+
+[app]
+image = "ghcr.io/richardsolomou/stl.quest:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/richardsolomou/stl.quest"
+[[app.ports]]
+outside = 30455
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/prints"
+title = "Print files"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

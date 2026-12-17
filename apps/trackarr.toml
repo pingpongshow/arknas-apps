@@ -1,0 +1,40 @@
+title = "Trackarr"
+kind = "Downloads"
+about = "One view of the download queues of several Radarr and Sonarr servers: a health score for each download, removal of stuck ones, a paced search for missing films and episodes, and server uptime."
+note = "Add your Radarr and Sonarr servers with their API keys on its page."
+maker = "alexzeigler"
+licence = "MIT"
+source = "https://github.com/alexzeigler/Trackarr"
+docs = "https://github.com/alexzeigler/Trackarr#readme"
+
+[app]
+image = "confinedfish/trackarr:latest"
+web = "http://[IP]:[PORT:8585]/"
+[app.pages]
+project = "https://github.com/alexzeigler/Trackarr"
+[[app.ports]]
+outside = 8585
+inside = 8585
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and history"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

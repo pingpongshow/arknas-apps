@@ -1,0 +1,52 @@
+title = "beets"
+kind = "Media"
+about = "Orders a music collection: fixes names and tags from MusicBrainz, adds covers and lyrics, and finds songs on a web page."
+note = "Most of its work is done in its console at Docker, with the command beet import."
+maker = "beets"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://github.com/beetbox/beets"
+docs = "https://beets.readthedocs.io"
+
+[app]
+image = "lscr.io/linuxserver/beets:latest"
+web = "http://[IP]:[PORT:8337]/"
+[app.pages]
+project = "https://beets.io"
+[[app.ports]]
+outside = 8337
+inside = 8337
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "New music"
+help = "What it imports from."
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

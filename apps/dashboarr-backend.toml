@@ -1,0 +1,38 @@
+title = "Dashboarr backend"
+kind = "Media"
+about = "The companion server for the Dashboarr phone app: it watches your arr stack and sends notifications to your phone even when the app is closed."
+note = "Sends notifications through Expo's push service."
+maker = "RenzoBeux"
+licence = "GPL-3.0"
+source = "https://github.com/RenzoBeux/dashboarr"
+docs = "https://github.com/RenzoBeux/dashboarr/tree/main/backend/dashboarr-backend"
+
+[app]
+image = "ghcr.io/renzobeux/dashboarr-backend:latest"
+[app.pages]
+project = "https://github.com/RenzoBeux/dashboarr"
+[[app.ports]]
+outside = 4002
+inside = 4000
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "PUBLIC_URL"
+value = ""
+title = "Public address"
+help = "The address your phone uses to reach it."
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "info"
+title = "Log level"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

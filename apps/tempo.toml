@@ -1,0 +1,48 @@
+title = "Grafana Tempo"
+kind = "Server"
+about = "Keeps traces of requests through your programs, so that Grafana can show where time goes and errors start."
+note = "It does nothing before you write its file tempo.yaml into its folder. Programs send it traces over OpenTelemetry."
+maker = "Grafana Labs"
+licence = "AGPL-3.0"
+source = "https://github.com/grafana/tempo"
+docs = "https://grafana.com/docs/tempo/latest/"
+help = "https://community.grafana.com"
+needs = ["Grafana, to look at the traces."]
+
+[app]
+image = "grafana/tempo:latest"
+user = "99:100"
+command = "-config.file=/etc/tempo/tempo.yaml"
+[app.pages]
+project = "https://grafana.com/oss/tempo/"
+[[app.ports]]
+outside = 3200
+inside = 3200
+protocol = "tcp"
+title = "For Grafana"
+[[app.ports]]
+outside = 4317
+inside = 4317
+protocol = "tcp"
+title = "OpenTelemetry over gRPC"
+[[app.ports]]
+outside = 4318
+inside = 4318
+protocol = "tcp"
+title = "OpenTelemetry over http"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/tempo"
+title = "Its settings"
+help = "Put tempo.yaml here."
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/tempo"
+title = "The traces"
+help = "Point its paths in tempo.yaml here."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

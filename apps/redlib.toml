@@ -1,0 +1,24 @@
+title = "Redlib"
+kind = "Media"
+about = "A private front end for Reddit: read posts and comments without ads, tracking or the Reddit app."
+note = "Its page has no password."
+maker = "Redlib"
+licence = "AGPL-3.0"
+source = "https://github.com/redlib-org/redlib"
+docs = "https://github.com/redlib-org/redlib#readme"
+
+[app]
+image = "quay.io/redlib/redlib:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/redlib-org/redlib"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,46 @@
+title = "ManicTime Server"
+kind = "Server"
+about = "Collects the time records of ManicTime programs on the computers at home or in a team, and shows shared reports and timesheets on its page."
+note = "Proprietary; needs a paid licence after its free trial. The administrator is made at install with the address and password below."
+show = ["ADMIN_PASSWORD"]
+maker = "Finkit"
+licence = "Proprietary"
+source = "https://hub.docker.com/r/manictime/manictimeserver"
+docs = "https://www.manictime.com/teams/self-hosted"
+needs = ["ManicTime on the computers that report to it."]
+
+[app]
+image = "manictime/manictimeserver:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.manictime.com/teams/self-hosted"
+[[app.ports]]
+outside = 8281
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/Data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "ADMIN_EMAIL"
+value = "admin@example.com"
+title = "Administrator's sign-in name"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Administrator's password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[setup]]
+title = "Make the administrator"
+command = ["dotnet", "ManicTimeServer.dll", "addadmin", "-u", "{env:ADMIN_EMAIL}", "-p", "{env:ADMIN_PASSWORD}"]

@@ -1,0 +1,30 @@
+title = "HRConvert2"
+kind = "Files"
+about = "Converts files between over 530 formats, documents, pictures, audio, video, e-books and archives, and reads text from scans, in the browser."
+note = "It may change system settings inside its container to build a sandbox for each converter (its docs require this)."
+maker = "zelon88"
+licence = "GPL-3.0"
+source = "https://github.com/zelon88/HRConvert2"
+docs = "https://github.com/zelon88/HRConvert2#readme"
+
+[app]
+image = "zelon88/hrconvert2:latest"
+web = "http://[IP]:[PORT:80]/HRProprietary/HRConvert2/convertCore.php"
+options = "--cap-add SYS_ADMIN"
+[app.pages]
+project = "https://github.com/zelon88/HRConvert2"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/DATA/HRConvert2"
+title = "Its files and accounts"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

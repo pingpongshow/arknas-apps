@@ -1,0 +1,45 @@
+title = "Rewindarr"
+kind = "Media"
+about = "A yearly rewind for Plex and Jellyfin, in the style of Spotify Wrapped: viewing stories, a dashboard, live activity, history and emailed newsletters, using statistics from Tautulli or Tracearr and requests from Seerr."
+note = "Open its page and connect Tautulli or Tracearr; viewers sign in with their Plex or Jellyfin account. The first history read can take a while."
+maker = "RaunoT"
+licence = "GPL-3.0"
+source = "https://github.com/RaunoT/rewindarr"
+docs = "https://github.com/RaunoT/rewindarr#getting-started"
+
+[app]
+image = "ghcr.io/raunot/rewindarr:latest"
+web = "http://[IP]:[PORT:8383]/"
+[app.pages]
+project = "https://github.com/RaunoT/rewindarr"
+[[app.ports]]
+outside = 8383
+inside = 8383
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Settings and play history"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

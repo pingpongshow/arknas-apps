@@ -1,0 +1,38 @@
+title = "DOStalgia"
+kind = "Games"
+about = "A home for your old DOS games: upload them, fetch artwork and details from IGDB, and play them in the browser with js-dos."
+note = "Artwork needs a free Twitch developer app for IGDB; set its client ID and secret below."
+maker = "droideparanoico"
+licence = "MIT"
+source = "https://github.com/droideparanoico/dostalgia"
+docs = "https://github.com/droideparanoico/dostalgia#readme"
+
+[app]
+image = "droideparanoico/dostalgia:latest"
+web = "http://[IP]:[PORT:8765]/"
+[app.pages]
+project = "https://github.com/droideparanoico/dostalgia"
+[[app.ports]]
+outside = 8765
+inside = 8765
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Games and database"
+advanced = true
+[[app.variables]]
+name = "TWITCH_CLIENT_ID"
+value = ""
+title = "Twitch client ID"
+[[app.variables]]
+name = "TWITCH_CLIENT_SECRET"
+value = ""
+title = "Twitch client secret"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

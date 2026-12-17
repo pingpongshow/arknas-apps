@@ -1,0 +1,43 @@
+title = "Lavalink"
+kind = "Media"
+about = "Plays audio from many sources for Discord music bots, so the bots don't have to do it themselves."
+note = "No web page. Bots connect to port 2333 with the password made up for you. YouTube needs its plugin, added in its plugins folder or application.yml."
+show = ["LAVALINK_SERVER_PASSWORD"]
+maker = "Lavalink"
+licence = "MIT"
+source = "https://github.com/lavalink-devs/Lavalink"
+docs = "https://lavalink.dev"
+
+[app]
+image = "ghcr.io/lavalink-devs/lavalink:4"
+[app.pages]
+project = "https://lavalink.dev"
+[[app.ports]]
+outside = 2333
+inside = 2333
+protocol = "tcp"
+title = "For bots"
+[[app.folders]]
+outside = "{data}/plugins"
+inside = "/opt/Lavalink/plugins"
+title = "Plugins"
+advanced = true
+[[app.variables]]
+name = "LAVALINK_SERVER_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "Bots need it. It was made up for you."
+secret = true
+required = true
+[[app.variables]]
+name = "SERVER_ADDRESS"
+value = "0.0.0.0"
+title = "Address inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[owners]
+"plugins" = "322:322"

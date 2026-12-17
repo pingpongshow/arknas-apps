@@ -1,0 +1,41 @@
+title = "DbGate"
+kind = "Server"
+about = "Opens, edits and queries many kinds of databases in the browser: MySQL, PostgreSQL, SQL Server, MongoDB, Redis, SQLite and more."
+note = "Sign in as admin with the password below."
+show = ["PASSWORD"]
+maker = "DbGate"
+licence = "GPL-3.0"
+source = "https://github.com/dbgate/dbgate"
+docs = "https://docs.dbgate.io"
+
+[app]
+image = "dbgate/dbgate:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://dbgate.org"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.dbgate"
+title = "Its settings and connections"
+advanced = true
+[[app.variables]]
+name = "LOGIN"
+value = "admin"
+title = "Name to sign in with"
+[[app.variables]]
+name = "PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

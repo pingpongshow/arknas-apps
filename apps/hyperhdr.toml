@@ -1,0 +1,58 @@
+title = "HyperHDR"
+kind = "Home"
+about = "Ambient lighting with HDR tone mapping: captures video from a USB capture card and drives LED strips through USB or network controllers, with a web page to set it up."
+note = "Needs a USB capture card at /dev/video0; without one it doesn't start. The packer's repo states no licence."
+maker = "awawa-dev"
+packer = "ccmpbll"
+licence = "MIT"
+source = "https://github.com/ccmpbll/hyperhdr-docker"
+docs = "https://github.com/awawa-dev/HyperHDR/wiki"
+
+[app]
+image = "ccmpbll/hyperhdr:latest"
+web = "http://[IP]:[PORT:8268]/"
+[app.pages]
+project = "https://github.com/awawa-dev/HyperHDR"
+[[app.ports]]
+outside = 8268
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8269
+inside = 8092
+protocol = "tcp"
+title = "Secure web page"
+advanced = true
+[[app.ports]]
+outside = 19401
+inside = 19400
+protocol = "tcp"
+title = "Flatbuffers"
+advanced = true
+[[app.ports]]
+outside = 19446
+inside = 19444
+protocol = "tcp"
+title = "JSON API"
+advanced = true
+[[app.ports]]
+outside = 19447
+inside = 19445
+protocol = "tcp"
+title = "Protobuf"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.devices]]
+outside = "/dev/video0"
+inside = "/dev/video0"
+title = "Capture card"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

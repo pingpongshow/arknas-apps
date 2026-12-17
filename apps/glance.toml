@@ -1,0 +1,29 @@
+title = "Glance"
+kind = "Server"
+about = "A fast start page with feeds, weather, calendars, markets and the state of your programs, set in one file."
+note = "It does nothing before you write glance.yml into its folder; its docs have an example."
+maker = "Glance"
+licence = "AGPL-3.0"
+source = "https://github.com/glanceapp/glance"
+docs = "https://github.com/glanceapp/glance/blob/main/docs/configuration.md"
+
+[app]
+image = "glanceapp/glance:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/glanceapp/glance"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Its settings"
+help = "Put glance.yml here."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,39 @@
+title = "QuestarrNG"
+kind = "Games"
+about = "Discovers and fetches PC games through your indexers and download client, a Questarr fork with optional SeerrNG requests."
+maker = "snapetech"
+licence = "GPL-3.0"
+source = "https://github.com/snapetech-org/QuestarrNG"
+docs = "https://github.com/snapetech-org/QuestarrNG#readme"
+
+[app]
+image = "ghcr.io/snapetech-org/questarrng:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/snapetech-org/QuestarrNG"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Game library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

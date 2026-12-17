@@ -1,0 +1,61 @@
+title = "Unmanic Central Datastore"
+kind = "Media"
+about = "Collects, stores and serves the logs and metrics of your Unmanic installations in one place."
+note = "It is two containers that belong together: Unmanic Central Datastore and its database. In Unmanic, point the central datastore setting at its address with /unmanic with the name unmanic and the datastore password in its settings. Closed source; free for personal use under its own licence."
+show = ["DS_PASSWORD"]
+maker = "Unmanic (Streaming Tech LTD)"
+licence = "Proprietary"
+source = "https://github.com/Unmanic/unmanic-central-datastore"
+docs = "https://github.com/Unmanic/unmanic-central-datastore#readme"
+
+[group]
+icons = { unmanic-central-datastore-db = "postgres" }
+project = "https://github.com/Unmanic/unmanic-central-datastore"
+env = '''
+PORT=8904
+DATA={data}
+DB_PASSWORD={secret}
+DS_PASSWORD={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  unmanic-central-datastore:
+    image: ghcr.io/unmanic/unmanic-central-datastore:latest
+    user: "1000:1000"
+    ports: ["${PORT}:8889"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8889]/unmanic"
+    environment:
+      TZ: ${TZ}
+      UNMANIC_CENTRAL_NAME: Unmanic Central DB
+      UNMANIC_CENTRAL_PATH_PREFIX: /unmanic
+      UNMANIC_CENTRAL_DATASTORE_PASSWORD: ${DS_PASSWORD}
+      UNMANIC_CENTRAL_POSTGRES_USERNAME: unmanic
+      UNMANIC_CENTRAL_POSTGRES_PASSWORD: ${DB_PASSWORD}
+      UNMANIC_CENTRAL_POSTGRES_HOST: unmanic-central-datastore-db
+      UNMANIC_CENTRAL_POSTGRES_DB: unmanic
+    volumes:
+      - ${DATA}/config:/config
+    depends_on:
+      unmanic-central-datastore-db:
+        condition: service_healthy
+    restart: unless-stopped
+  unmanic-central-datastore-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: unmanic
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: unmanic
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unmanic -d unmanic"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+[owners]
+"config" = "1000:1000"

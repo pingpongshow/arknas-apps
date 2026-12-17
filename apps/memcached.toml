@@ -1,0 +1,23 @@
+title = "Memcached"
+kind = "Server"
+about = "Keeps small pieces of data in memory for other programs (database results, pages), so that they are faster."
+note = "It has no password, so only programs at home should reach it."
+maker = "Memcached"
+licence = "BSD-3-Clause"
+source = "https://github.com/memcached/memcached"
+docs = "https://github.com/memcached/memcached/wiki"
+
+[app]
+image = "memcached:latest"
+[app.pages]
+project = "https://memcached.org"
+[[app.ports]]
+outside = 11211
+inside = 11211
+protocol = "tcp"
+title = "Cache"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

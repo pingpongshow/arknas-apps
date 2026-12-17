@@ -1,0 +1,65 @@
+title = "FastAPI-DLS"
+kind = "Server"
+about = "A small licence server for NVIDIA vGPU guests, standing in for NVIDIA's Delegated License Service on your own network."
+note = "Unofficial: not made by NVIDIA. Its HTTPS certificate is made for this server's address at install. Guests get their client token from its page at /-/client-token. Using it may break NVIDIA's licence terms. The project states no licence."
+maker = "Oscar Krause"
+packer = "collinwebdesigns"
+licence = "No licence given"
+source = "https://git.collinwebdesigns.de/oscar.krause/fastapi-dls"
+docs = "https://git.collinwebdesigns.de/oscar.krause/fastapi-dls#docker"
+needs = ["NVIDIA vGPU guests with a supported driver."]
+
+[app]
+image = "collinwebdesigns/fastapi-dls:latest"
+web = "https://[IP]:[PORT:443]/"
+[app.pages]
+project = "https://git.collinwebdesigns.de/oscar.krause/fastapi-dls"
+[[app.ports]]
+outside = 4446
+inside = 443
+protocol = "tcp"
+title = "Licence service (HTTPS)"
+[[app.folders]]
+outside = "{data}/cert"
+inside = "/app/cert"
+title = "Its certificate and keys"
+advanced = true
+[[app.folders]]
+outside = "{data}/database"
+inside = "/app/database"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "DLS_URL"
+value = "{host}"
+title = "Address guests use"
+[[app.variables]]
+name = "DLS_PORT"
+value = "4446"
+title = "Port guests use"
+help = "The same as its outside port."
+[[app.variables]]
+name = "LEASE_EXPIRE_DAYS"
+value = "90"
+title = "Days a licence lasts"
+help = "90 at most."
+advanced = true
+[[app.variables]]
+name = "DATABASE"
+value = "sqlite:////app/database/db.sqlite"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+help = "Must match the guests' time zone."
+
+[[files]]
+path = "cert/webserver.key"
+mode = "0600"
+text = "{secret:cert:{host}#web}"
+
+[[files]]
+path = "cert/webserver.crt"
+text = "{secret#web.cert}"

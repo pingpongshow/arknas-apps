@@ -1,0 +1,54 @@
+title = "Pydio Cells"
+kind = "Files"
+about = "Share and sync files in a team: workspaces, sharing links, versions, comments, desktop sync clients, and fine-grained access rules."
+note = "It is two containers that belong together: Pydio Cells and its database. At the first visit, its installer asks for the database: host pydio-cells-db, port 3306, database cells, user cells and the DB_PASSWORD from this group's settings. Then make the administrator. The page uses a self-signed certificate."
+maker = "Abstrium"
+licence = "AGPL-3.0"
+source = "https://github.com/pydio/cells"
+docs = "https://docs.linuxserver.io/images/docker-pydio-cells/"
+
+[group]
+icons = { pydio-cells-db = "mariadb" }
+project = "https://pydio.com"
+env = '''
+PORT=8132
+DATA={data}
+DB_PASSWORD={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  pydio-cells:
+    image: lscr.io/linuxserver/pydio-cells:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "https://[IP]:[PORT:8080]/"
+    environment:
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+      EXTERNALURL: https://${HOST}:${PORT}
+      SERVER_IP: ${HOST}
+    volumes:
+      - ${DATA}/config:/config
+    depends_on:
+      pydio-cells-db:
+        condition: service_healthy
+    restart: unless-stopped
+  pydio-cells-db:
+    image: mariadb:11
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: cells
+      MARIADB_USER: cells
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+'''

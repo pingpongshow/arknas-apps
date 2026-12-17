@@ -1,0 +1,56 @@
+title = "Vikunja"
+kind = "Server"
+about = "Keeps to-do lists and projects, as lists, boards, tables or timelines, alone or shared."
+note = "Register the first account at its page. If you open it by another address than this server's, change Its address."
+maker = "Vikunja"
+licence = "AGPL-3.0"
+source = "https://github.com/go-vikunja/vikunja"
+docs = "https://vikunja.io/docs/"
+
+[app]
+image = "vikunja/vikunja:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3456]/"
+[app.pages]
+project = "https://vikunja.io"
+[[app.ports]]
+outside = 3456
+inside = 3456
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/files"
+inside = "/app/vikunja/files"
+title = "Attachments"
+advanced = true
+[[app.folders]]
+outside = "{data}/db"
+inside = "/db"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "VIKUNJA_SERVICE_PUBLICURL"
+value = "http://{host}:3456/"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+[[app.variables]]
+name = "VIKUNJA_SERVICE_JWTSECRET"
+value = "{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "VIKUNJA_DATABASE_TYPE"
+value = "sqlite"
+title = "Kind of database"
+advanced = true
+[[app.variables]]
+name = "VIKUNJA_DATABASE_PATH"
+value = "/db/vikunja.db"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

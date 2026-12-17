@@ -1,0 +1,55 @@
+title = "Advanced Automations"
+kind = "Home"
+about = "A local visual automation engine for Unfolded Circle Remote Two and Remote 3, with a web editor for triggers, conditions and sequences."
+note = "Uses host networking, which its docs need to reach the remote; its editor is on port 9201 and the integration on 9090."
+maker = "jstnjx"
+licence = "MIT"
+source = "https://github.com/jstnjx/uc-advanced-automations"
+docs = "https://github.com/jstnjx/uc-advanced-automations#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:9201/"
+image = "ghcr.io/jstnjx/uc-advanced-automations:latest"
+[app.pages]
+project = "https://github.com/jstnjx/uc-advanced-automations"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "UC_EXTERNAL"
+value = "true"
+title = "External mode"
+advanced = true
+[[app.variables]]
+name = "UC_RUNTIME_MODE"
+value = "external"
+title = "Runtime mode"
+advanced = true
+[[app.variables]]
+name = "UC_DISABLE_MDNS_PUBLISH"
+value = "true"
+title = "No mDNS publishing"
+advanced = true
+[[app.variables]]
+name = "UC_AUTOMATIONS_DATA_DIR"
+value = "/data"
+title = "Data path"
+advanced = true
+[[app.variables]]
+name = "UC_INTEGRATION_HTTP_PORT"
+value = "9090"
+title = "Integration port"
+advanced = true
+[[app.variables]]
+name = "UC_AUTOMATIONS_WEB_PORT"
+value = "9201"
+title = "Editor port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,94 @@
+title = "Open Archiver"
+kind = "Files"
+about = "Archives email from Google Workspace, Microsoft 365, IMAP accounts and PST or mbox files, with full-text search across messages and attachments, retention rules, legal holds and an audit log."
+note = "It is five containers that belong together: Open Archiver, its database, its search engine, its cache and a text extractor for attachments. Make the administrator at the first visit."
+maker = "LogicLabs"
+licence = "AGPL-3.0"
+source = "https://github.com/LogicLabs-OU/OpenArchiver"
+docs = "https://docs.openarchiver.com/"
+
+[group]
+icons = { open-archiver-db = "postgres", open-archiver-search = "meilisearch", open-archiver-valkey = "valkey" }
+project = "https://openarchiver.com"
+env = '''
+PORT=3041
+DATA={data}
+DB_PASSWORD={secret}
+REDIS_PASSWORD={secret}
+MEILI_KEY={secret}
+JWT_SECRET={secret}
+ENCRYPTION_KEY={secret:hex64}
+STORAGE_KEY={secret:hex64}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  open-archiver:
+    image: logiclabshq/open-archiver:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      NODE_ENV: production
+      PORT_BACKEND: "4000"
+      PORT_FRONTEND: "3000"
+      APP_URL: http://${HOST}:${PORT}
+      ORIGIN: http://${HOST}:${PORT}
+      DATABASE_URL: postgresql://archiver:${DB_PASSWORD}@open-archiver-db:5432/open_archive
+      MEILI_MASTER_KEY: ${MEILI_KEY}
+      MEILI_HOST: http://open-archiver-search:7700
+      REDIS_HOST: open-archiver-valkey
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_TLS_ENABLED: "false"
+      STORAGE_TYPE: local
+      STORAGE_LOCAL_ROOT_PATH: /var/data/open-archiver
+      STORAGE_ENCRYPTION_KEY: ${STORAGE_KEY}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: 7d
+      TIKA_URL: http://open-archiver-tika:9998
+    volumes:
+      - ${DATA}/archive:/var/data/open-archiver
+    depends_on:
+      open-archiver-db:
+        condition: service_healthy
+      open-archiver-valkey:
+        condition: service_started
+      open-archiver-search:
+        condition: service_started
+    restart: unless-stopped
+  open-archiver-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: archiver
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: open_archive
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U archiver -d open_archive"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  open-archiver-valkey:
+    image: valkey/valkey:8-alpine
+    command: valkey-server --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - ${DATA}/valkey:/data
+    restart: unless-stopped
+  open-archiver-search:
+    image: getmeili/meilisearch:v1.38
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_KEY}
+      MEILI_ENV: production
+    volumes:
+      - ${DATA}/meili:/meili_data
+    restart: unless-stopped
+  open-archiver-tika:
+    image: apache/tika:4.1.0-full
+    restart: unless-stopped
+'''

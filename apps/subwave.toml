@@ -1,0 +1,46 @@
+title = "SUB/WAVE"
+kind = "Media"
+about = "A personal internet radio station: one Icecast stream everyone hears at once, with an AI DJ that picks tracks from your own Navidrome, Jellyfin or other music server."
+note = "Sign in as admin with the password in its settings; connect your music server on its page."
+show = ["ADMIN_PASS"]
+maker = "perminder-klair"
+licence = "MIT"
+source = "https://github.com/perminder-klair/subwave"
+docs = "https://www.getsubwave.com"
+
+[app]
+image = "ghcr.io/perminder-klair/subwave-aio:latest"
+web = "http://[IP]:[PORT:7702]/"
+options = "--add-host host.docker.internal:host-gateway"
+[app.pages]
+project = "https://www.getsubwave.com"
+[[app.ports]]
+outside = 7702
+inside = 80
+protocol = "tcp"
+title = "Web page and stream"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/sub-wave"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "ADMIN_USER"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "ADMIN_PASS"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "SITE_URL"
+value = ""
+title = "Public address"
+help = "The address listeners open, if it's reached from outside."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

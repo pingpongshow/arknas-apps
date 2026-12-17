@@ -1,0 +1,63 @@
+title = "Your Spotify"
+kind = "Media"
+about = "Statistics of what you listen to on Spotify: top songs, artists and albums, listening time by day and hour, and the history of every play, also imported from your Spotify data export."
+note = "It is two containers that belong together: Your Spotify and its database. Signs in to your Spotify account. Make an app on the Spotify developer page with the redirect address https://this-server:port/api/oauth/spotify/callback and enter its ID and secret here. The page uses a self-signed certificate."
+maker = "Yooooomi"
+packer = "linuxserver"
+licence = "GPL-3.0"
+source = "https://github.com/Yooooomi/your_spotify"
+docs = "https://docs.linuxserver.io/images/docker-your_spotify/"
+needs = ["A Spotify developer app (free) for its ID and secret."]
+
+[group]
+icons = { your-spotify-db = "mongodb" }
+project = "https://github.com/Yooooomi/your_spotify"
+env = '''
+PORT=3444
+DATA={data}
+HOST={host}
+SPOTIFY_ID=
+SPOTIFY_SECRET=
+TZ={zone}
+'''
+compose = '''
+services:
+  your-spotify:
+    image: lscr.io/linuxserver/your_spotify:latest
+    ports: ["${PORT}:443"]
+    labels:
+      org.arknas.webui: "https://[IP]:[PORT:443]/"
+    environment:
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+      APP_URL: https://${HOST}:${PORT}
+      SPOTIFY_PUBLIC: ${SPOTIFY_ID}
+      SPOTIFY_SECRET: ${SPOTIFY_SECRET}
+      CORS: https://${HOST}:${PORT}
+      MONGO_ENDPOINT: mongodb://your-spotify-db:27017/your_spotify
+    depends_on:
+      your-spotify-db:
+        condition: service_healthy
+    restart: unless-stopped
+  your-spotify-db:
+    image: mongo:7
+    command: ["--quiet", "--logpath", "/dev/null"]
+    volumes:
+      - ${DATA}/db:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "SPOTIFY_ID"
+title = "Spotify app client ID"
+kind = "text"
+[[group.asks]]
+name = "SPOTIFY_SECRET"
+title = "Spotify app client secret"
+kind = "secret"

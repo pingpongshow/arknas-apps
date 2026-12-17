@@ -1,0 +1,69 @@
+title = "Lucia"
+kind = "Home"
+about = "A voice and chat assistant for Home Assistant run by AI agents: it controls lights, climate, music and timers, with a dashboard, traces of every request and a Wyoming voice server."
+note = "It is three containers that belong together: Lucia, its database and its cache. A setup wizard at the first visit connects an AI service (local or online) and Home Assistant, through Lucia's own Home Assistant integration."
+maker = "seiggy"
+licence = "MIT"
+source = "https://github.com/seiggy/lucia-dotnet"
+docs = "https://github.com/seiggy/lucia-dotnet#readme"
+needs = ["Home Assistant", "An AI service, local (Ollama, llama.cpp) or online"]
+
+[group]
+icons = { lucia-db = "postgres", lucia-redis = "redis" }
+project = "https://luciahome.net"
+env = '''
+PORT=7233
+WYOMING_PORT=10400
+DATA={data}
+DB_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  lucia:
+    image: seiggy/lucia-agenthost:latest
+    ports: ["${PORT}:8080", "${WYOMING_PORT}:10400"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      TZ: ${TZ}
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      Deployment__Mode: standalone
+      DataProvider__Store: PostgreSQL
+      DataProvider__Cache: Redis
+      ConnectionStrings__luciaconfig: Host=lucia-db;Port=5432;Database=luciaconfig;Username=lucia;Password=${DB_PASSWORD}
+      ConnectionStrings__luciatraces: Host=lucia-db;Port=5432;Database=luciatraces;Username=lucia;Password=${DB_PASSWORD}
+      ConnectionStrings__luciatasks: Host=lucia-db;Port=5432;Database=luciatasks;Username=lucia;Password=${DB_PASSWORD}
+      ConnectionStrings__redis: lucia-redis:6379
+      Observability__Mode: "Off"
+    volumes:
+      - ${DATA}/models:/app/models
+    depends_on:
+      lucia-db:
+        condition: service_healthy
+      lucia-redis:
+        condition: service_started
+    restart: unless-stopped
+  lucia-db:
+    image: postgres:17-alpine
+    entrypoint: ["sh", "-c", "mkdir -p /docker-entrypoint-initdb.d && printf 'CREATE DATABASE luciatraces;\\nCREATE DATABASE luciatasks;\\n' > /docker-entrypoint-initdb.d/01-databases.sql && exec docker-entrypoint.sh postgres"]
+    environment:
+      POSTGRES_USER: lucia
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: luciaconfig
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lucia -d luciaconfig"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  lucia-redis:
+    image: redis:8-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''

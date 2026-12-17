@@ -1,0 +1,48 @@
+title = "Recipe Buddy"
+kind = "Home"
+about = "Adds recipes to Grocy from recipe web pages: it reads the page's recipe data and makes the recipe and its ingredients in Grocy."
+note = "Needs a Grocy server and API key."
+maker = "georgegebbett"
+licence = "GPL-3.0"
+source = "https://github.com/georgegebbett/recipe-buddy"
+docs = "https://github.com/georgegebbett/recipe-buddy#readme"
+
+[app]
+image = "ghcr.io/georgegebbett/recipe-buddy:latest"
+web = "http://[IP]:[PORT:3106]/"
+[app.pages]
+project = "https://github.com/georgegebbett/recipe-buddy"
+[[app.ports]]
+outside = 3106
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/node/app/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "GROCY_BASE_URL"
+value = ""
+title = "Grocy address"
+help = "Such as http://192.168.1.10:9283."
+required = true
+[[app.variables]]
+name = "GROCY_API_KEY"
+value = ""
+title = "Grocy API key"
+secret = true
+required = true
+[[app.variables]]
+name = "NEXTAUTH_SECRET"
+value = "{secret:len32}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "NEXTAUTH_URL"
+value = "http://{host}:3106"
+title = "Its address"
+help = "The address its page is opened at."
+advanced = true

@@ -1,0 +1,35 @@
+title = "Sortify"
+kind = "Media"
+about = "A playlist assistant for Navidrome: scans your library, keeps its metadata locally and makes recommended playlists from Last.fm data and local audio analysis."
+note = "Needs Navidrome or another Subsonic server, and a Last.fm API key."
+maker = "lklynet"
+licence = "AGPL-3.0"
+source = "https://github.com/lklynet/sortify"
+docs = "https://github.com/lklynet/sortify#readme"
+
+[app]
+image = "ghcr.io/lklynet/sortify:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3001]/"
+[app.pages]
+project = "https://github.com/lklynet/sortify"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "SORTIFY_DB_PATH"
+value = "/data/sortify.db"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

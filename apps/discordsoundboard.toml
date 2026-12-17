@@ -1,0 +1,72 @@
+title = "DiscordSoundboard"
+kind = "Home"
+about = "A soundboard bot for Discord: plays sound files in a voice channel when called by a chat command or from its web page."
+note = "Needs a Discord bot token, and the app's client ID and secret for signing in to the web page."
+maker = "Darkside138"
+licence = "Apache-2.0"
+source = "https://github.com/Darkside138/DiscordSoundboard"
+docs = "https://github.com/Darkside138/DiscordSoundboard#readme"
+
+[app]
+image = "davefurrer/discordsoundboard:latest"
+web = "http://[IP]:[PORT:8216]/"
+[app.pages]
+project = "https://github.com/Darkside138/DiscordSoundboard"
+[[app.ports]]
+outside = 8216
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/etc/DiscordSoundboard/bin/sounds"
+title = "Sounds"
+required = true
+[[app.folders]]
+outside = "{data}/db"
+inside = "/discordDB"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/DiscordSoundboard/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "bottoken"
+value = ""
+title = "Bot token"
+required = true
+secret = true
+[[app.variables]]
+name = "username"
+value = ""
+title = "Your Discord name"
+required = true
+[[app.variables]]
+name = "discordclientid"
+value = ""
+title = "Discord client ID"
+required = true
+[[app.variables]]
+name = "discordclientsecret"
+value = ""
+title = "Discord client secret"
+required = true
+secret = true
+[[app.variables]]
+name = "jwtsecret"
+value = "{secret:hex64}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "commandcharacter"
+value = "?"
+title = "Command character"
+advanced = true
+[[app.variables]]
+name = "adminuserlist"
+value = ""
+title = "Administrator user IDs"
+advanced = true

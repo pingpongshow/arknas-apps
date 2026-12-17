@@ -1,0 +1,52 @@
+title = "pyLoad"
+kind = "Downloads"
+about = "Downloads files from hosters and links you paste, with queues, captcha help and Click'n'Load."
+note = "Default sign-in is pyload with password pyload; change it in its settings."
+maker = "pyLoad"
+packer = "LinuxServer.io"
+licence = "AGPL-3.0"
+source = "https://github.com/pyload/pyload"
+docs = "https://github.com/pyload/pyload/wiki"
+
+[app]
+image = "lscr.io/linuxserver/pyload-ng:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://pyload.net"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 9666
+inside = 9666
+protocol = "tcp"
+title = "Click'n'Load"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

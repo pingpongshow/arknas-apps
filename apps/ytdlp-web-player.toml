@@ -1,0 +1,40 @@
+title = "YT-DLP Web Player"
+kind = "Media"
+about = "Plays videos from YouTube and other sites in a clean player of your own through yt-dlp, with quality choice, SponsorBlock skips, downloads and background play."
+note = "Videos are kept only for a while after watching."
+maker = "Matszwe02"
+licence = "GPL-2.0"
+source = "https://github.com/Matszwe02/ytdlp_web_player"
+docs = "https://github.com/Matszwe02/ytdlp_web_player#readme"
+
+[app]
+image = "matszwe02/ytdlp_web_player:stable"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/Matszwe02/ytdlp_web_player"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "DEFAULT_QUALITY"
+value = "720"
+title = "Default quality"
+advanced = true
+[[app.variables]]
+name = "MAX_QUALITY"
+value = "2160"
+title = "Highest quality"
+advanced = true
+[[app.variables]]
+name = "AUTOSKIP_SB_SEGMENTS"
+value = ""
+title = "SponsorBlock parts to skip"
+help = "Such as sponsor,selfpromo,outro."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

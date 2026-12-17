@@ -1,0 +1,40 @@
+title = "TREK"
+kind = "Home"
+about = "Plans trips together in real time: maps, day plans, budgets, bookings, packing lists and files."
+note = "The first account made becomes the admin."
+maker = "liketrek"
+licence = "AGPL-3.0"
+source = "https://github.com/liketrek/TREK"
+docs = "https://github.com/liketrek/TREK#readme"
+
+[app]
+image = "mauriceboe/trek:latest"
+web = "http://[IP]:[PORT:3070]/"
+[app.pages]
+project = "https://github.com/liketrek/TREK"
+[[app.ports]]
+outside = 3070
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/app/uploads"
+title = "Uploaded files"
+advanced = true
+[[app.variables]]
+name = "ENCRYPTION_KEY"
+value = "{secret:hex64}"
+title = "Encryption key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

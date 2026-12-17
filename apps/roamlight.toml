@@ -1,0 +1,64 @@
+title = "Roamlight"
+kind = "Media"
+about = "A family photo album on your own server: reads your photo folder without changing it, sorts pictures into albums on a map, and lets you choose who in the family sees each album."
+show = ["FAMILY_SETUP_TOKEN"]
+maker = "Racoon80"
+licence = "AGPL-3.0"
+source = "https://github.com/Racoon80/roamlight"
+docs = "https://github.com/Racoon80/roamlight#readme"
+
+[app]
+image = "ghcr.io/racoon80/roamlight:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Racoon80/roamlight"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/originals"
+title = "Photos"
+required = true
+[[app.folders]]
+outside = "{data}/library"
+inside = "/library"
+title = "Web copies"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "FAMILY_SITE_URL"
+value = "http://{host}:8080"
+title = "Site address"
+[[app.variables]]
+name = "FAMILY_SITE_TITLE"
+value = "Roamlight"
+title = "Site title"
+[[app.variables]]
+name = "FAMILY_SETUP_TOKEN"
+value = "{secret}"
+title = "Setup token"
+help = "The first-start page opens only with ?t= and this token."
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

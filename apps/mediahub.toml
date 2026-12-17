@@ -1,0 +1,41 @@
+title = "MediaHub"
+kind = "Media"
+about = "One dashboard for Sonarr, Radarr, qBittorrent, Seerr, Plex and more: requests, bulk library edits, alerts, music and books, subtitles, Usenet and health checks."
+note = "Its first setup asks for the setup code set here."
+show = ["SETUP_TOKEN"]
+maker = "bdlnaredi"
+licence = "GPL-3.0"
+source = "https://github.com/bdlnaredi/mediahub"
+docs = "https://github.com/bdlnaredi/mediahub#readme"
+
+[app]
+image = "ghcr.io/bdlnaredi/mediahub:latest"
+web = "http://[IP]:[PORT:5084]/"
+options = "--security-opt=no-new-privileges:true"
+[app.pages]
+project = "https://github.com/bdlnaredi/mediahub"
+[[app.ports]]
+outside = 5084
+inside = 5080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "SETUP_TOKEN"
+value = "{secret}"
+title = "Setup code"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true

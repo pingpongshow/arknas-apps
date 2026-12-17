@@ -1,0 +1,44 @@
+title = "WebDataStudio"
+kind = "Server"
+about = "A database studio in the browser for PostgreSQL, MySQL and MariaDB, SQL Server, SQLite, Oracle, DuckDB, ClickHouse, MongoDB and Redis: schema explorer, SQL editor and data grids."
+show = ["WDS_PASSWORD"]
+maker = "fgilde"
+licence = "MIT"
+source = "https://github.com/fgilde/WebDataStudio"
+docs = "https://github.com/fgilde/WebDataStudio#readme"
+
+[app]
+image = "ghcr.io/fgilde/webdatastudio:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/fgilde/WebDataStudio"
+[[app.ports]]
+outside = 8095
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Connections and history"
+advanced = true
+[[app.variables]]
+name = "WDS_USER"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "WDS_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "WDS_READONLY"
+value = ""
+title = "Read-only connections"
+advanced = true
+choices = ["", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

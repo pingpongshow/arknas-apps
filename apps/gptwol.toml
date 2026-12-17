@@ -1,0 +1,50 @@
+title = "GPTWOL"
+kind = "Server"
+about = "Wakes computers with Wake-on-LAN from a page, shows which are on, and can put them to sleep or wake them on a schedule."
+note = "It uses the server's own network, because Wake-on-LAN packets need it (its docs require this). Its page is at port 5000 and has no password unless login is turned on below."
+show = ["PASSWORD"]
+maker = "Misterbabou"
+licence = "MIT"
+source = "https://github.com/Misterbabou/gptwol"
+docs = "https://github.com/Misterbabou/gptwol#readme"
+
+[app]
+image = "misterbabou/gptwol:latest"
+web = "http://[IP]:5000/"
+network = "host"
+[app.pages]
+project = "https://github.com/Misterbabou/gptwol"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/app/db"
+title = "Its list of computers"
+advanced = true
+[[app.folders]]
+outside = "{data}/cron"
+inside = "/etc/cron.d"
+title = "Its schedules"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "5000"
+title = "Port of its page"
+advanced = true
+[[app.variables]]
+name = "ENABLE_LOGIN"
+value = "false"
+title = "Ask for a password"
+choices = ["true", "false"]
+[[app.variables]]
+name = "USERNAME"
+value = "admin"
+title = "User name"
+[[app.variables]]
+name = "PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

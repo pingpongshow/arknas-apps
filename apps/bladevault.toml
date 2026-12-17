@@ -1,0 +1,29 @@
+title = "BladeVault"
+kind = "Home"
+about = "Keeps a catalogue of your knife collection with photos, specs and smart collections, a wishlist that watches shop prices, and optional AI chat."
+note = "Its page has no sign-in of its own, so only use it at home."
+maker = "dedkola"
+licence = "MIT"
+source = "https://github.com/dedkola/bladevault"
+docs = "https://github.com/dedkola/bladevault#readme"
+
+[app]
+image = "ghcr.io/dedkola/bladevault:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://www.bladevault.pro"
+[[app.ports]]
+outside = 5500
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database and photos"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

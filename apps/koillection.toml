@@ -1,0 +1,64 @@
+title = "Koillection"
+kind = "Home"
+about = "Keeps track of your collections of any kind, such as books, records, figures or stamps, with pictures, custom fields, tags and statistics."
+note = "It is two containers that belong together: Koillection and its database. Make the administrator at the first visit."
+maker = "Benjamin Jonard"
+licence = "MIT"
+source = "https://github.com/benjaminjonard/koillection"
+docs = "https://github.com/benjaminjonard/koillection/wiki"
+
+[group]
+icons = { koillection-db = "postgres" }
+project = "https://koillection.github.io"
+env = '''
+PORT=8013
+DATA={data}
+DB_PASSWORD={secret}
+APP_SECRET={secret}{secret}
+JWT_PASSPHRASE={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  koillection:
+    image: koillection/koillection:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+      APP_ENV: prod
+      APP_DEBUG: 0
+      APP_SECRET: ${APP_SECRET}
+      JWT_PASSPHRASE: ${JWT_PASSPHRASE}
+      DB_DRIVER: pdo_pgsql
+      DB_NAME: koillection
+      DB_HOST: koillection-db
+      DB_PORT: "5432"
+      DB_USER: koillection
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_VERSION: "18"
+      PHP_TZ: ${TZ}
+      HTTPS_ENABLED: "0"
+    volumes:
+      - ${DATA}/uploads:/uploads
+    depends_on:
+      koillection-db:
+        condition: service_healthy
+    restart: unless-stopped
+  koillection-db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: koillection
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: koillection
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U koillection -d koillection"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

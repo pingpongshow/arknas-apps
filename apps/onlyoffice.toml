@@ -1,0 +1,48 @@
+title = "ONLYOFFICE Docs"
+kind = "Files"
+about = "Edits documents, spreadsheets and presentations in the browser, together with others, inside Nextcloud and similar programs."
+note = "It has no page of its own; Nextcloud or another program opens it. Give that program the secret below."
+maker = "Ascensio System"
+licence = "AGPL-3.0"
+source = "https://github.com/ONLYOFFICE/DocumentServer"
+docs = "https://helpcenter.onlyoffice.com/docs/installation/docs-community-install-docker.aspx"
+help = "https://forum.onlyoffice.com"
+needs = ["Nextcloud, or another program that uses it.", "At least 2 GB of memory."]
+
+[app]
+image = "onlyoffice/documentserver:latest"
+web = "http://[IP]:[PORT:80]/welcome/"
+[app.pages]
+project = "https://www.onlyoffice.com/office-suite.aspx"
+[[app.ports]]
+outside = 8089
+inside = 80
+protocol = "tcp"
+title = "For Nextcloud and the browser, instead of 80"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/www/onlyoffice/Data"
+title = "Certificates and settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/lib"
+inside = "/var/lib/onlyoffice"
+title = "Cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/var/log/onlyoffice"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret}"
+title = "Secret shared with Nextcloud"
+help = "It was made up for you. Give the same in Nextcloud."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

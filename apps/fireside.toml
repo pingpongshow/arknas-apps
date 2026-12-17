@@ -1,0 +1,45 @@
+title = "fireside"
+kind = "Media"
+about = "Turns an EPUB or a story link into audio you can play, pause, resume and keep: each chapter is rendered before it plays, with local or online voices."
+note = "Make an account on its page; close sign-ups once your household has accounts. Voice keys are entered in the app."
+maker = "Magic Smoke Technologies"
+licence = "MIT"
+source = "https://github.com/magic-smoke-technologies-llc/fireside"
+docs = "https://github.com/magic-smoke-technologies-llc/fireside#readme"
+
+[app]
+image = "cstolworthy/fireside:latest"
+web = "http://[IP]:[PORT:8788]/"
+[app.pages]
+project = "https://github.com/magic-smoke-technologies-llc/fireside"
+[[app.ports]]
+outside = 8788
+inside = 8788
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Library and audio"
+advanced = true
+[[app.variables]]
+name = "FIRESIDE_DATA"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

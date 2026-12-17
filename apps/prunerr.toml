@@ -1,0 +1,57 @@
+title = "Prunerr"
+kind = "Media"
+about = "Cleans up a Plex, Jellyfin or Emby library by rules, such as films nobody has watched in months, through a queue you review, and removes them in Sonarr and Radarr too."
+note = "Connections can be set below or later on its page."
+maker = "helliott20"
+licence = "MIT"
+source = "https://github.com/helliott20/prunerr"
+docs = "https://github.com/helliott20/prunerr/wiki/Installation"
+
+[app]
+image = "helliott20/prunerr:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/helliott20/prunerr"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+help = "Such as http://server:32400"
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+[[app.variables]]
+name = "SONARR_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+[[app.variables]]
+name = "RADARR_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,44 @@
+title = "Hoodik"
+kind = "Files"
+about = "End-to-end encrypted file storage: files are encrypted in the browser before upload, with folders, search and sharing links."
+note = "The page uses its own certificate unless you give one."
+maker = "hudikhq"
+licence = "CC BY-NC 4.0"
+source = "https://github.com/hudikhq/hoodik"
+docs = "https://github.com/hudikhq/hoodik#readme"
+
+[app]
+image = "hudik/hoodik:latest"
+web = "https://[IP]:[PORT:5443]/"
+[app.pages]
+project = "https://github.com/hudikhq/hoodik"
+[[app.ports]]
+outside = 5443
+inside = 5443
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Encrypted files and database"
+advanced = true
+[[app.variables]]
+name = "APP_URL"
+value = "https://{host}:5443"
+title = "Its address"
+[[app.variables]]
+name = "DATA_DIR"
+value = "/data"
+title = "Data folder"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

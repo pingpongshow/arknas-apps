@@ -1,0 +1,50 @@
+title = "Phonon TTS"
+kind = "Home"
+about = "Local text-to-speech with Gradium's small Phonon models, served as an OpenAI-compatible speech API, so apps and Home Assistant can speak without a cloud service. Runs on the CPU."
+note = "Point apps at http://server:8880/v1 as an OpenAI speech service. It downloads the model on first use. The Phonon models are for non-commercial use only."
+maker = "Gradium"
+licence = "Apache-2.0"
+source = "https://github.com/gradium-ai/xn-ptts"
+docs = "https://github.com/gradium-ai/xn-ptts/blob/main/ptts-openai-server/README.md"
+
+[app]
+image = "ghcr.io/gradium-ai/ptts-openai-server:latest"
+[app.pages]
+project = "https://github.com/gradium-ai/xn-ptts"
+[[app.ports]]
+outside = 8880
+inside = 8880
+protocol = "tcp"
+title = "Speech API"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/phonon/.cache/huggingface"
+title = "Model cache"
+advanced = true
+[[app.variables]]
+name = "PTTS_LANG"
+value = "en"
+title = "Language"
+help = "Text normalisation language, such as en."
+required = true
+[[app.variables]]
+name = "PTTS_QUANT"
+value = "q8"
+title = "Quantisation"
+advanced = true
+[[app.variables]]
+name = "PTTS_MODEL"
+value = ""
+title = "Model"
+help = "Empty for the default model."
+advanced = true
+[[app.variables]]
+name = "HF_HOME"
+value = "/home/phonon/.cache/huggingface"
+title = "Cache inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

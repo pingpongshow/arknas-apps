@@ -1,0 +1,24 @@
+title = "Aquilon VPU Map"
+kind = "Media"
+about = "Shows how an Analog Way LivePremier has allocated its VPU mixers across screens, layers and slices, and what is left."
+note = "Keep it on the show network."
+maker = "Stoatworks Labs"
+licence = "MIT"
+source = "https://github.com/stoatworks-labs/aquilon-vpu-map"
+docs = "https://github.com/stoatworks-labs/aquilon-vpu-map#readme"
+
+[app]
+image = "ghcr.io/stoatworks-labs/aquilon-vpu-map:latest"
+web = "http://[IP]:[PORT:8531]/"
+[app.pages]
+project = "https://github.com/stoatworks-labs/aquilon-vpu-map"
+[[app.ports]]
+outside = 8531
+inside = 8531
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

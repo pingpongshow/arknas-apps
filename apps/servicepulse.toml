@@ -1,0 +1,122 @@
+title = "ServicePulse"
+kind = "Server"
+about = "Watches NServiceBus systems: failed messages to retry, endpoint heartbeats, queue lengths and throughput, with ServiceControl collecting the data behind it."
+note = "It is seven containers that belong together: ServicePulse, ServiceControl with its audit and monitoring instances, their RavenDB database, a RabbitMQ message broker and a setup step. Your endpoints use the broker at the port below, with the user servicecontrol and the broker password from the settings. Without a Particular licence it runs as a trial."
+maker = "Particular Software"
+licence = "RPL-1.5"
+source = "https://github.com/Particular/ServiceControl"
+docs = "https://docs.particular.net/servicecontrol/servicecontrol-instances/deployment/containers"
+
+[group]
+icons = { rabbitmq = "rabbitmq" }
+project = "https://particular.net/service-platform"
+env = '''
+PORT=9094
+MQ_PORT=5673
+MQ_PASSWORD={secret}
+DATA={data}
+LICENSE=
+TZ={zone}
+'''
+compose = '''
+services:
+  servicepulse:
+    image: particular/servicepulse:latest
+    ports: ["${PORT}:9090"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:9090]/"
+    environment:
+      TZ: ${TZ}
+      SERVICECONTROL_URL: http://servicecontrol:33333
+      MONITORING_URL: http://servicecontrol-monitoring:33633
+    depends_on:
+      servicecontrol:
+        condition: service_healthy
+      servicecontrol-monitoring:
+        condition: service_healthy
+    restart: unless-stopped
+  servicecontrol:
+    image: particular/servicecontrol:latest
+    command: --setup-and-run
+    environment:
+      TZ: ${TZ}
+      TRANSPORTTYPE: RabbitMQ.QuorumConventionalRouting
+      CONNECTIONSTRING: host=rabbitmq;username=servicecontrol;password=${MQ_PASSWORD}
+      PARTICULARSOFTWARE_LICENSE: ${LICENSE}
+      STORAGETYPE: RavenDB
+      RAVENDB_CONNECTIONSTRING: http://servicecontrol-db:8080
+      REMOTEINSTANCES: '[{"api_uri":"http://servicecontrol-audit:44444/api"}]'
+    depends_on:
+      servicecontrol-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  servicecontrol-audit:
+    image: particular/servicecontrol-audit:latest
+    command: --setup-and-run
+    environment:
+      TZ: ${TZ}
+      TRANSPORTTYPE: RabbitMQ.QuorumConventionalRouting
+      CONNECTIONSTRING: host=rabbitmq;username=servicecontrol;password=${MQ_PASSWORD}
+      PARTICULARSOFTWARE_LICENSE: ${LICENSE}
+      STORAGETYPE: RavenDB
+      RAVENDB_CONNECTIONSTRING: http://servicecontrol-db:8080
+      SERVICECONTROLQUEUEADDRESS: Particular.ServiceControl
+    depends_on:
+      servicecontrol-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  servicecontrol-monitoring:
+    image: particular/servicecontrol-monitoring:latest
+    command: --setup-and-run
+    environment:
+      TZ: ${TZ}
+      TRANSPORTTYPE: RabbitMQ.QuorumConventionalRouting
+      CONNECTIONSTRING: host=rabbitmq;username=servicecontrol;password=${MQ_PASSWORD}
+      PARTICULARSOFTWARE_LICENSE: ${LICENSE}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+  servicecontrol-db:
+    image: particular/servicecontrol-ravendb:latest
+    volumes:
+      - ${DATA}/ravendb/config:/var/lib/ravendb/config
+      - ${DATA}/ravendb/data:/var/lib/ravendb/data
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  setup:
+    image: particular/servicecontrol-ravendb:latest
+    user: "0"
+    entrypoint: ["sh", "-c", "chown -R ravendb:ravendb /var/lib/ravendb/config /var/lib/ravendb/data"]
+    volumes:
+      - ${DATA}/ravendb/config:/var/lib/ravendb/config
+      - ${DATA}/ravendb/data:/var/lib/ravendb/data
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: ["${MQ_PORT}:5672"]
+    environment:
+      RABBITMQ_DEFAULT_USER: servicecontrol
+      RABBITMQ_DEFAULT_PASS: ${MQ_PASSWORD}
+    volumes:
+      - ${DATA}/rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: rabbitmq-diagnostics check_port_connectivity
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      start_interval: 10s
+      retries: 3
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "LICENSE"
+title = "Particular licence"
+help = "The text of the licence file; leave empty for a trial."
+kind = "text"
+optional = true

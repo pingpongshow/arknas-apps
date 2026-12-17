@@ -1,0 +1,29 @@
+title = "Overlook"
+kind = "Server"
+about = "One status page for the homelab: gathers problems and health from Gatus, Uptime Kuma, Prometheus, Grafana, Proxmox, Immich, Syncthing, the arr apps and many more into a single view."
+note = "The first visit shows a setup page that asks for a code from its log. It builds overlook.yaml and .env; save both into its folder and restart it."
+maker = "bnlqn"
+licence = "MIT"
+source = "https://github.com/bnlqn/overlook"
+docs = "https://github.com/bnlqn/overlook#readme"
+
+[app]
+image = "ghcr.io/bnlqn/overlook:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--read-only --cap-drop=ALL --security-opt=no-new-privileges"
+[app.pages]
+project = "https://github.com/bnlqn/overlook"
+[[app.ports]]
+outside = 8151
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/overlook"
+title = "Settings"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

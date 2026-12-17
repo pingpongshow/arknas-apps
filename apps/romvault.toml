@@ -1,0 +1,77 @@
+title = "RomVault"
+kind = "Games"
+about = "Sorts and checks ROM collections against DAT files: it cleans your zip files to match the DATs, finds what is missing and files new ROMs in their place; the program is shown as a window in the browser."
+note = "Its page is at https, with its own certificate, and asks for the name and password set here. RomVault is free but closed source; the image's repo states no licence."
+maker = "RomVault"
+packer = "laromicas"
+licence = "Proprietary, free"
+source = "https://github.com/laromicas/docker-romvault"
+docs = "https://github.com/laromicas/docker-romvault#readme"
+
+[app]
+image = "laromicas/romvault:latest"
+web = "https://[IP]:[PORT:5806]/"
+[app.pages]
+project = "https://www.romvault.com"
+[[app.ports]]
+outside = 5806
+inside = 5800
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/config/RomRoot"
+title = "ROMs"
+required = true
+[[app.folders]]
+outside = "{data}/DatRoot"
+inside = "/config/DatRoot"
+title = "DAT files"
+[[app.folders]]
+outside = "{data}/ToSort"
+inside = "/config/ToSort"
+title = "To sort"
+[[app.variables]]
+name = "WEB_AUTHENTICATION"
+value = "1"
+title = "Sign-in"
+choices = ["1", "0"]
+advanced = true
+[[app.variables]]
+name = "SECURE_CONNECTION"
+value = "1"
+title = "Secure connection"
+choices = ["1", "0"]
+advanced = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_USERNAME"
+value = ""
+title = "Name to sign in with"
+required = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+required = true
+[[app.variables]]
+name = "DARK_MODE"
+value = "0"
+title = "Dark mode"
+choices = ["0", "1"]
+advanced = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true

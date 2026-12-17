@@ -1,0 +1,53 @@
+title = "Core Keeper server"
+kind = "Games"
+about = "A server for Core Keeper, the mining and crafting adventure for up to 8 players."
+note = "The game files are downloaded at the first start and can be large; that start takes a while. Players join with the Game ID it writes to its log and to GameID.txt in its game folder; no port needs to be opened."
+maker = "Pugstorm"
+packer = "escapingnetwork"
+licence = "The game's own licence"
+source = "https://github.com/escapingnetwork/core-keeper-dedicated"
+docs = "https://github.com/escapingnetwork/core-keeper-dedicated#readme"
+
+[app]
+image = "escaping/core-keeper-dedicated:latest"
+[app.pages]
+project = "https://store.steampowered.com/app/1621690/Core_Keeper/"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/home/steam/core-keeper-data"
+title = "Its worlds"
+advanced = true
+[[app.folders]]
+outside = "{data}/game"
+inside = "/home/steam/core-keeper-dedicated"
+title = "Game files"
+advanced = true
+[[app.variables]]
+name = "WORLD_NAME"
+value = "Core Keeper Server"
+title = "Server name"
+[[app.variables]]
+name = "MAX_PLAYERS"
+value = "8"
+title = "Most players"
+[[app.variables]]
+name = "WORLD_MODE"
+value = "0"
+title = "World mode"
+help = "0 normal, 1 hard, 2 creative, 4 casual."
+[[app.variables]]
+name = "GAME_ID"
+value = ""
+title = "Game ID"
+help = "15 to 28 letters and digits; blank makes one."
+advanced = true
+[[app.variables]]
+name = "WORLD_SEED"
+value = ""
+title = "World seed"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

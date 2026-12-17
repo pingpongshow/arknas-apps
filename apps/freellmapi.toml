@@ -1,0 +1,30 @@
+title = "FreeLLMAPI"
+kind = "Server"
+about = "One OpenAI-compatible API in front of the free tiers of over 30 AI providers, with routing, key rotation and a dashboard."
+note = "The first visit to its page creates the dashboard account."
+maker = "tashfeenahmed"
+licence = "MIT"
+source = "https://github.com/tashfeenahmed/freellmapi"
+docs = "https://github.com/tashfeenahmed/freellmapi#readme"
+
+[app]
+image = "ghcr.io/tashfeenahmed/freellmapi:latest"
+web = "http://[IP]:[PORT:3001]/"
+options = "--add-host=host.docker.internal:host-gateway"
+[app.pages]
+project = "https://github.com/tashfeenahmed/freellmapi"
+[[app.ports]]
+outside = 3011
+inside = 3001
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/server/data"
+title = "Database and keys"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

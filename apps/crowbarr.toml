@@ -1,0 +1,36 @@
+title = "Crowbarr"
+kind = "Media"
+about = "Keeps subtitles in time with the spoken dialogue for Sonarr and Radarr libraries: checks the timing of subtitles Bazarr finds against the audio, retimes drift and offsets while keeping the human text, and transcribes with Whisper when none exist."
+note = "Open its page, set the dashboard password, add Sonarr and Radarr under Settings, Media managers, and pick a Whisper model. Speech models download into its settings folder on first use."
+maker = "amanofvaly"
+licence = "MIT"
+source = "https://github.com/amanofvaly/crowbarr"
+docs = "https://github.com/amanofvaly/crowbarr/blob/main/docs/docker.md"
+
+[app]
+image = "ghcr.io/amanofvaly/crowbarr:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8449]/"
+options = "--init --stop-timeout 45"
+[app.pages]
+project = "https://github.com/amanofvaly/crowbarr"
+[[app.ports]]
+outside = 8449
+inside = 8449
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, queue and speech models"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media library, at the path Sonarr and Radarr use"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

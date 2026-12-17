@@ -1,0 +1,52 @@
+title = "Peptide Pitstop"
+kind = "Home"
+about = "A private tracker for peptide and GLP-1 doses: dose log, titration schedules, protocols, blood work and wellness numbers, for one user."
+note = "Make your account at the first visit."
+maker = "kavo91"
+licence = "AGPL-3.0"
+source = "https://github.com/kavo91/peptide-pitstop"
+docs = "https://github.com/kavo91/peptide-pitstop#readme"
+
+[app]
+image = "ghcr.io/kavo91/peptide-pitstop:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/kavo91/peptide-pitstop"
+[[app.ports]]
+outside = 3044
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+[[app.variables]]
+name = "PT_FIELD_KEY"
+value = "{secret:base64:32}"
+title = "Field key"
+help = "Encrypts the stored values; keep it."
+secret = true
+advanced = true
+[[app.variables]]
+name = "AUTH_SECRET"
+value = "{secret:base64:32}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = "file:/data/peptides.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "COOKIE_SECURE"
+value = "false"
+title = "Secure cookies"
+help = "true behind an HTTPS proxy."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

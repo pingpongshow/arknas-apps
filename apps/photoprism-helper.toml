@@ -1,0 +1,81 @@
+title = "PhotoPrism Helper"
+kind = "Media"
+about = "A companion for PhotoPrism: a small web page and API that start imports and indexing, on demand or on a schedule."
+note = "Needs a PhotoPrism server and its login. The project states no licence."
+show = ["APIKEY"]
+maker = "Aerilym"
+source = "https://github.com/Aerilym/photoprism-helper"
+docs = "https://github.com/Aerilym/photoprism-helper#readme"
+
+[app]
+image = "aerilym/photoprism-helper:master"
+web = "http://[IP]:[PORT:2343]/"
+[app.pages]
+project = "https://github.com/Aerilym/photoprism-helper"
+[[app.ports]]
+outside = 2343
+inside = 2343
+protocol = "tcp"
+title = "Web page and API"
+[[app.variables]]
+name = "PHOTOPRISM_SITE_URL"
+value = ""
+title = "PhotoPrism address"
+help = "Such as http://192.168.1.10:2342/"
+required = true
+[[app.variables]]
+name = "PHOTOPRISM_USERNAME"
+value = "admin"
+title = "PhotoPrism user name"
+[[app.variables]]
+name = "PHOTOPRISM_PASSWORD"
+value = ""
+title = "PhotoPrism password"
+required = true
+secret = true
+[[app.variables]]
+name = "APIKEY"
+value = "{secret}"
+title = "Helper API key"
+secret = true
+[[app.variables]]
+name = "HOSTPORT"
+value = "2343"
+title = "Inside port"
+advanced = true
+[[app.variables]]
+name = "TIMEZONE"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "AUTO_IMPORT"
+value = "false"
+title = "Import on a schedule"
+choices = ["false", "true"]
+[[app.variables]]
+name = "AUTO_IMPORT_CRON"
+value = "0 0 4 * * * *"
+title = "Import schedule"
+advanced = true
+[[app.variables]]
+name = "AUTO_INDEX"
+value = "false"
+title = "Index on a schedule"
+choices = ["false", "true"]
+[[app.variables]]
+name = "AUTO_INDEX_CRON"
+value = "0 0 6 * * * *"
+title = "Index schedule"
+advanced = true
+[[app.variables]]
+name = "ISDOCKER"
+value = "1"
+title = "Runs in Docker"
+advanced = true
+[[app.variables]]
+name = "SEND_ERRORS"
+value = "false"
+title = "Send errors to the developer"
+choices = ["false", "true"]
+advanced = true

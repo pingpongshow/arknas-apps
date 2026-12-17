@@ -1,0 +1,76 @@
+title = "SparkyFitness"
+kind = "Home"
+about = "Tracks food, exercise, water, body measurements and goals, with reports, an AI coach if you want, and sync from health apps."
+note = "It is three containers that belong together: the web page, its server and its database. Sign up at the first visit."
+maker = "CodeWithCJ"
+licence = "AGPL-3.0"
+source = "https://github.com/CodeWithCJ/SparkyFitness"
+docs = "https://codewithcj.github.io/SparkyFitness/"
+
+[group]
+icons = { sparkyfitness-db = "postgres" }
+project = "https://codewithcj.github.io/SparkyFitness/"
+env = '''
+PORT=3069
+DATA={data}
+DB_PASSWORD={secret}
+APP_DB_PASSWORD={secret:len32}
+API_KEY={secret:hex64}
+AUTH_SECRET={secret:base64:32}
+FRONTEND_URL=http://{host}:3069
+TZ={zone}
+'''
+compose = '''
+services:
+  sparkyfitness-db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: sparkyfitness_db
+      POSTGRES_USER: sparky
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sparky -d sparkyfitness_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  sparkyfitness-server:
+    image: codewithcj/sparkyfitness_server:latest
+    environment:
+      SPARKY_FITNESS_DB_HOST: sparkyfitness-db
+      SPARKY_FITNESS_DB_PORT: 5432
+      SPARKY_FITNESS_DB_NAME: sparkyfitness_db
+      SPARKY_FITNESS_DB_USER: sparky
+      SPARKY_FITNESS_DB_PASSWORD: ${DB_PASSWORD}
+      SPARKY_FITNESS_APP_DB_USER: sparky_app
+      SPARKY_FITNESS_APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      SPARKY_FITNESS_FRONTEND_URL: ${FRONTEND_URL}
+      SPARKY_FITNESS_API_ENCRYPTION_KEY: ${API_KEY}
+      BETTER_AUTH_SECRET: ${AUTH_SECRET}
+      NODE_ENV: production
+      SPARKY_FITNESS_SERVER_PORT: 3010
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/backup:/app/SparkyFitnessServer/backup
+      - ${DATA}/uploads:/app/SparkyFitnessServer/uploads
+    depends_on:
+      sparkyfitness-db:
+        condition: service_healthy
+    restart: unless-stopped
+  sparkyfitness-frontend:
+    image: codewithcj/sparkyfitness:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      SPARKY_FITNESS_FRONTEND_URL: ${FRONTEND_URL}
+      SPARKY_FITNESS_SERVER_HOST: sparkyfitness-server
+      SPARKY_FITNESS_SERVER_PORT: 3010
+      TZ: ${TZ}
+    depends_on:
+      - sparkyfitness-server
+    restart: unless-stopped
+'''

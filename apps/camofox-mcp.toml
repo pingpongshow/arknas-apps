@@ -1,0 +1,42 @@
+title = "Camofox MCP Adapter"
+kind = "Server"
+about = "Adds a Streamable HTTP /mcp endpoint in front of an existing Camofox Browser REST server, so MCP clients can drive the browser. It runs no browser itself."
+note = "It has no page. Needs a Camofox Browser server and its access key. MCP clients connect to http://this-server:9379/mcp and send the MCP key from its settings as a Bearer token. The project states no licence."
+show = ["CAMOFOX_HTTP_API_KEY"]
+maker = "MircoBlitz"
+licence = "No licence given"
+source = "https://github.com/MircoBlitz/camofox-mcp"
+docs = "https://github.com/MircoBlitz/camofox-mcp#readme"
+
+[app]
+image = "ghcr.io/mircoblitz/camofox-mcp:0.1.0"
+[app.pages]
+project = "https://github.com/MircoBlitz/camofox-mcp"
+[[app.ports]]
+outside = 9379
+inside = 8080
+protocol = "tcp"
+title = "MCP"
+[[app.variables]]
+name = "CAMOFOX_BASE_URL"
+value = ""
+title = "Camofox Browser address"
+help = "Such as http://192.168.1.10:9377."
+required = true
+[[app.variables]]
+name = "CAMOFOX_ACCESS_KEY"
+value = ""
+title = "Browser access key"
+secret = true
+required = true
+[[app.variables]]
+name = "CAMOFOX_HTTP_API_KEY"
+value = "{secret:hex64}"
+title = "MCP key"
+secret = true
+[[app.variables]]
+name = "CAMOFOX_API_KEY"
+value = ""
+title = "Browser cookie import key"
+secret = true
+advanced = true

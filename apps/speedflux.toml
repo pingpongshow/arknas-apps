@@ -1,0 +1,60 @@
+title = "SpeedFlux"
+kind = "Server"
+about = "Runs Ookla speed tests and pings on a schedule and writes the results to InfluxDB, for Grafana charts."
+note = "The image accepts Ookla's licence and privacy terms each time it runs; type yes in Accept terms to install it. Needs an InfluxDB 1.x server."
+maker = "breadlysm"
+licence = "MIT"
+source = "https://github.com/breadlysm/SpeedFlux"
+docs = "https://github.com/breadlysm/SpeedFlux#readme"
+
+[app]
+image = "ghcr.io/breadlysm/speedflux:latest"
+[app.pages]
+project = "https://github.com/breadlysm/SpeedFlux"
+[[app.variables]]
+name = "ACCEPT_OOKLA_TERMS"
+value = ""
+title = "Accept terms"
+help = "Type yes to accept Ookla's licence (speedtest.net/about/eula) and privacy terms (speedtest.net/about/privacy)."
+required = true
+[[app.variables]]
+name = "INFLUX_DB_ADDRESS"
+value = ""
+title = "InfluxDB address"
+required = true
+[[app.variables]]
+name = "INFLUX_DB_PORT"
+value = "8086"
+title = "InfluxDB port"
+[[app.variables]]
+name = "INFLUX_DB_USER"
+value = ""
+title = "InfluxDB user"
+[[app.variables]]
+name = "INFLUX_DB_PASSWORD"
+value = ""
+title = "InfluxDB password"
+secret = true
+[[app.variables]]
+name = "INFLUX_DB_DATABASE"
+value = "speedtest"
+title = "InfluxDB database"
+[[app.variables]]
+name = "SPEEDTEST_INTERVAL"
+value = "150"
+title = "Test every (minutes)"
+[[app.variables]]
+name = "PING_INTERVAL"
+value = "60"
+title = "Ping every (seconds)"
+advanced = true
+[[app.variables]]
+name = "PING_TARGETS"
+value = "1.1.1.1, 8.8.8.8"
+title = "Ping targets"
+advanced = true
+[[app.variables]]
+name = "SPEEDTEST_SERVER_ID"
+value = ""
+title = "Speed test server ID"
+advanced = true

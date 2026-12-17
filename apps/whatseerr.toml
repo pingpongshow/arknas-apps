@@ -1,0 +1,27 @@
+title = "Whatseerr"
+kind = "Media"
+about = "Request films and shows from Jellyseerr or Overseerr in WhatsApp, and get Seerr's notifications there, through a WAHA WhatsApp API server."
+note = "Needs a WAHA server with a linked WhatsApp account. At first start it writes config.example.json in its settings folder: rename it to config.json, fill it in and restart. Point WAHA's webhook at port 3089."
+maker = "SuFxGIT"
+licence = "MIT"
+source = "https://github.com/SuFxGIT/whatseerr"
+docs = "https://github.com/SuFxGIT/whatseerr#readme"
+
+[app]
+image = "ghcr.io/sufxgit/whatseerr:latest"
+[app.pages]
+project = "https://github.com/SuFxGIT/whatseerr"
+[[app.ports]]
+outside = 3089
+inside = 3006
+protocol = "tcp"
+title = "Webhooks"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+[[app.variables]]
+name = "WEBHOOK_EXTERNAL_PORT"
+value = "3089"
+title = "Outside webhook port"
+advanced = true

@@ -1,0 +1,39 @@
+title = "Capture"
+kind = "Server"
+about = "The hardware monitoring agent for Checkmate: reports CPU, memory, disk, temperature and drive SMART data from this server to a Checkmate install."
+note = "No web page. In Checkmate, add this server's address on port 59232 with the secret below."
+maker = "Bluewave Labs"
+licence = "AGPL-3.0"
+source = "https://github.com/bluewave-labs/capture"
+docs = "https://github.com/bluewave-labs/capture#readme"
+
+[app]
+image = "ghcr.io/bluewave-labs/capture:latest"
+[app.pages]
+project = "https://github.com/bluewave-labs/capture"
+[[app.ports]]
+outside = 59232
+inside = 59232
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "/etc/os-release"
+inside = "/etc/os-release"
+title = "System of the server"
+read_only = true
+advanced = true
+[[app.variables]]
+name = "API_SECRET"
+value = "{secret}{secret}"
+title = "Secret"
+secret = true
+[[app.variables]]
+name = "GIN_MODE"
+value = "release"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

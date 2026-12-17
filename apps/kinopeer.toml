@@ -1,0 +1,35 @@
+title = "Kinopeer"
+kind = "Downloads"
+about = "A qBittorrent web page for films and series: find a title, pick a release found by Prowlarr and follow the download, from phone or computer."
+show = ["KINOPEER_PASSWORD"]
+maker = "kinopeer"
+licence = "GPL-3.0"
+source = "https://github.com/kinopeer/kinopeer"
+docs = "https://github.com/kinopeer/kinopeer#readme"
+
+[app]
+image = "ghcr.io/kinopeer/kinopeer:1"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/kinopeer/kinopeer"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "KINOPEER_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

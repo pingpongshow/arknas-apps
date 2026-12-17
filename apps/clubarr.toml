@@ -1,0 +1,34 @@
+title = "Clubarr"
+kind = "Media"
+about = "Invitations, accounts and a member page for your Plex, Jellyfin, Emby and Silo servers: invite people by link, manage their access and expiry, and give them one page for their servers."
+note = "The setup token for the first start is in its log. Set Its address to how people open it."
+maker = "Clubarr"
+licence = "AGPL-3.0"
+source = "https://github.com/Clubarr/Clubarr"
+docs = "https://github.com/Clubarr/Clubarr#readme"
+
+[app]
+image = "ghcr.io/clubarr/clubarr:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--stop-timeout 30"
+[app.pages]
+project = "https://github.com/Clubarr/Clubarr"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, key and setup token"
+advanced = true
+[[app.variables]]
+name = "APP_URL"
+value = "http://{host}:8080"
+title = "Its address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

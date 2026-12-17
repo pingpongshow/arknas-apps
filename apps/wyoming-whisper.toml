@@ -1,0 +1,29 @@
+title = "Wyoming Whisper"
+kind = "Home"
+about = "Turns speech into text for Home Assistant's voice assistant, on your own server, with faster-whisper."
+note = "No web page. In Home Assistant add the Wyoming Protocol integration with the server's address and port 10300."
+maker = "Open Home Foundation"
+licence = "MIT"
+source = "https://github.com/OHF-Voice/wyoming-faster-whisper"
+docs = "https://github.com/OHF-Voice/wyoming-faster-whisper#readme"
+
+[app]
+image = "rhasspy/wyoming-whisper:latest"
+command = "--model tiny-int8 --language en"
+[app.pages]
+project = "https://github.com/OHF-Voice/wyoming-faster-whisper"
+[[app.ports]]
+outside = 10300
+inside = 10300
+protocol = "tcp"
+title = "Wyoming"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Speech models"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

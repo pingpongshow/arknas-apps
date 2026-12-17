@@ -1,0 +1,90 @@
+title = "Keila"
+kind = "Server"
+about = "Send newsletters: manage contacts and sign-up forms, write campaigns in a block editor or Markdown, and see opens and clicks."
+note = "It is two containers that belong together: Keila and its database. Sign in with the email address you give and the password from this group's settings (ADMIN_PASSWORD). Sending goes through your mail server."
+show = ["ADMIN_PASSWORD"]
+maker = "Pentacent"
+licence = "AGPL-3.0"
+source = "https://github.com/pentacent/keila"
+docs = "https://www.keila.io/docs/installation"
+needs = ["A mail server (SMTP) to send newsletters."]
+
+[group]
+icons = { keila-db = "postgres" }
+project = "https://www.keila.io"
+env = '''
+PORT=4003
+DATA={data}
+DB_PASSWORD={secret}
+SECRET={secret}{secret}{secret}
+ADMIN_PASSWORD={secret}
+SMTP_PORT=587
+HOST={host}
+ADMIN_EMAIL=
+SMTP_HOST=
+SMTP_USER=
+SMTP_PASSWORD=
+TZ={zone}
+'''
+compose = '''
+services:
+  keila:
+    image: pentacent/keila:latest
+    ports: ["${PORT}:4000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:4000]/"
+    environment:
+      TZ: ${TZ}
+      SECRET_KEY_BASE: ${SECRET}
+      DB_URL: postgres://keila:${DB_PASSWORD}@keila-db/keila
+      URL_HOST: ${HOST}
+      URL_PORT: ${PORT}
+      URL_SCHEMA: http
+      KEILA_USER: ${ADMIN_EMAIL}
+      KEILA_PASSWORD: ${ADMIN_PASSWORD}
+      MAILER_SMTP_HOST: ${SMTP_HOST}
+      MAILER_SMTP_PORT: ${SMTP_PORT}
+      MAILER_SMTP_USER: ${SMTP_USER}
+      MAILER_SMTP_PASSWORD: ${SMTP_PASSWORD}
+      MAILER_SMTP_FROM_EMAIL: ${ADMIN_EMAIL}
+    depends_on:
+      keila-db:
+        condition: service_healthy
+    restart: unless-stopped
+  keila-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: keila
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: keila
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keila -d keila"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "Administrator's email address"
+help = "Also the sender of system mail."
+kind = "text"
+[[group.asks]]
+name = "SMTP_HOST"
+title = "Mail server"
+help = "Such as smtp.example.com."
+kind = "text"
+[[group.asks]]
+name = "SMTP_PORT"
+title = "Mail server port"
+kind = "text"
+[[group.asks]]
+name = "SMTP_USER"
+title = "Mail user name"
+kind = "text"
+[[group.asks]]
+name = "SMTP_PASSWORD"
+title = "Mail password"
+kind = "secret"

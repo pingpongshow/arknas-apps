@@ -1,0 +1,56 @@
+title = "UHPPOTE Desk"
+kind = "Home"
+about = "Manages UHPPOTE UT0311 door access controllers in place of the Windows software: people, cards, permissions, time profiles, guest links, a phone app and Home Assistant over MQTT."
+note = "Uses host networking, which it needs to find the controllers; its page is on port 8080. If the admin password is empty, one is made and written to its log."
+maker = "alexbn71"
+licence = "AGPL-3.0"
+source = "https://github.com/alexbn71/uhppote-desk"
+docs = "https://github.com/alexbn71/uhppote-desk#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/alexbn71/uhppote-desk:1"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/alexbn71/uhppote-desk"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "HTTP_PORT"
+value = "8080"
+title = "Web port"
+advanced = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "MQTT_URL"
+value = ""
+title = "MQTT broker"
+advanced = true
+[[app.variables]]
+name = "MQTT_USERNAME"
+value = ""
+title = "MQTT user"
+advanced = true
+[[app.variables]]
+name = "MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

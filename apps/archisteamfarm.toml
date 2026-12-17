@@ -1,0 +1,34 @@
+title = "ArchiSteamFarm"
+kind = "Games"
+about = "Collects Steam trading cards for your accounts by idling games, and redeems keys, with a web page."
+note = "Put ASF.json and one file for each Steam account into its folder; set IPCPassword in ASF.json before you open its page from other devices."
+maker = "JustArchiNET"
+licence = "Apache-2.0"
+source = "https://github.com/JustArchiNET/ArchiSteamFarm"
+docs = "https://github.com/JustArchiNET/ArchiSteamFarm/wiki"
+needs = ["A Steam account."]
+
+[app]
+image = "justarchi/archisteamfarm:released"
+web = "http://[IP]:[PORT:1242]/"
+[app.pages]
+project = "https://github.com/JustArchiNET/ArchiSteamFarm"
+[[app.ports]]
+outside = 1242
+inside = 1242
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Its settings and accounts"
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

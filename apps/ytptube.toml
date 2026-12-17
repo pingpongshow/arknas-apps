@@ -1,0 +1,45 @@
+title = "YTPTube"
+kind = "Downloads"
+about = "A page for yt-dlp: downloads videos and audio from many sites, with queues, presets, schedules for channels and playlists, and a file browser."
+note = "It needs a local account to sign in; see its authentication docs. It runs as the user set in options; untested: user override."
+maker = "arabcoders"
+licence = "MIT"
+source = "https://github.com/arabcoders/ytptube"
+docs = "https://github.com/arabcoders/ytptube#readme"
+
+[app]
+image = "ghcr.io/arabcoders/ytptube:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8081]/"
+[app.pages]
+project = "https://github.com/arabcoders/ytptube"
+[[app.ports]]
+outside = 8081
+inside = 8081
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "YTP_DOWNLOAD_PATH"
+value = "/downloads/files"
+title = "Finished files inside"
+advanced = true
+[[app.variables]]
+name = "YTP_TEMP_PATH"
+value = "/downloads/tmp"
+title = "Unfinished files inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

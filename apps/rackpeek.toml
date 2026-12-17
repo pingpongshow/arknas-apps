@@ -1,0 +1,29 @@
+title = "RackPeek"
+kind = "Server"
+about = "Documents your home lab: servers, network gear, services and how they connect, kept in one YAML file."
+note = "Its page has no password."
+maker = "RackPeek"
+licence = "AGPL-3.0"
+source = "https://github.com/Timmoth/RackPeek"
+docs = "https://github.com/Timmoth/RackPeek#readme"
+
+[app]
+image = "aptacode/rackpeek:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Timmoth/RackPeek"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Its inventory"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

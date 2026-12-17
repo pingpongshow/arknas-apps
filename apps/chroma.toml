@@ -1,0 +1,28 @@
+title = "Chroma"
+kind = "Server"
+about = "A vector database for AI programs, which finds texts that are alike by their meaning."
+note = "It has no page; programs use its interface."
+maker = "Chroma"
+licence = "Apache-2.0"
+source = "https://github.com/chroma-core/chroma"
+docs = "https://docs.trychroma.com"
+
+[app]
+image = "chromadb/chroma:latest"
+[app.pages]
+project = "https://www.trychroma.com"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "For other programs"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

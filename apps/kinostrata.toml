@@ -1,0 +1,35 @@
+title = "Kinostrata"
+kind = "Media"
+about = "A richer browsing front end for a Plex, Emby or Jellyfin library, for NVIDIA Shield, Fire TV sticks, Zidoo players or a browser."
+note = "Free but closed source. Add your media server on first open."
+maker = "Kinostrata"
+licence = "Proprietary"
+source = "https://kinostrata.com"
+docs = "https://kinostrata.com"
+
+[app]
+image = "ghcr.io/cinedock/cinedock:latest"
+web = "http://[IP]:[PORT:8945]/"
+[app.pages]
+project = "https://kinostrata.com"
+[[app.ports]]
+outside = 8945
+inside = 8945
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Server connection and caches"
+advanced = true
+[[app.variables]]
+name = "TMDB_API_KEY"
+value = ""
+title = "TMDB API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

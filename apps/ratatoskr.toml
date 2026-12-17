@@ -1,0 +1,50 @@
+title = "Ratatoskr"
+kind = "Server"
+about = "Webmail for any IMAP and SMTP account in one container, with a unified inbox, several accounts per user and a local mail cache."
+note = "The first account created becomes the admin."
+maker = "magnuspihl"
+licence = "AGPL-3.0"
+source = "https://github.com/magnuspihl/Ratatoskr"
+docs = "https://github.com/magnuspihl/Ratatoskr#readme"
+
+[app]
+image = "ghcr.io/magnuspihl/ratatoskr:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/magnuspihl/Ratatoskr"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Users, settings and mail cache"
+advanced = true
+[[app.variables]]
+name = "RATATOSKR_BASE_URL"
+value = "http://{host}:8080"
+title = "Address in the browser"
+[[app.variables]]
+name = "RATATOSKR_SECRET_KEY"
+value = "{secret}{secret}"
+title = "Secret key"
+secret = true
+[[app.variables]]
+name = "RATATOSKR_TRUST_PROXY"
+value = "false"
+title = "Behind a reverse proxy"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "RATATOSKR_REGISTRATION"
+value = "first"
+title = "Registration"
+advanced = true
+choices = ["first", "open"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

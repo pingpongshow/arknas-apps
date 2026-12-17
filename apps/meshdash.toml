@@ -1,0 +1,29 @@
+title = "MeshDash"
+kind = "Home"
+about = "A dashboard for Meshtastic mesh radio networks: nodes on a map, messages, telemetry and plugins, connected to your radio over TCP, serial or MQTT."
+note = "It downloads and installs the newest MeshDash at every start, so it needs the internet. Finish the setup at /setup on its page."
+maker = "ruspea"
+licence = "GPL-3.0"
+source = "https://github.com/ruspea/MeshDash"
+docs = "https://github.com/ruspea/MeshDash#readme"
+needs = ["A Meshtastic radio."]
+
+[app]
+image = "rusjpmd/meshdash-runner:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://meshdash.co.uk"
+[[app.ports]]
+outside = 8020
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database, logs and settings"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

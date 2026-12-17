@@ -1,0 +1,38 @@
+title = "Gotify on Start"
+kind = "Server"
+about = "Sends a Gotify message when it starts, so you know a headless server has finished booting."
+note = "It sends one message and stops; it runs again at each server start. The project states no licence."
+maker = "ich777"
+licence = "No licence given"
+source = "https://github.com/ich777/docker-gotify-on-start"
+docs = "https://github.com/ich777/docker-gotify-on-start#readme"
+
+[app]
+image = "ghcr.io/ich777/gotify-on-start:latest"
+restart = "never"
+[app.pages]
+project = "https://github.com/ich777/docker-gotify-on-start"
+[[app.variables]]
+name = "GOTIFY_URL"
+value = ""
+title = "Gotify address"
+required = true
+[[app.variables]]
+name = "GOTIFY_TOKEN"
+value = ""
+title = "Gotify app token"
+secret = true
+required = true
+[[app.variables]]
+name = "GOTIFY_TITLE"
+value = "Startup Complete"
+title = "Title"
+[[app.variables]]
+name = "GOTIFY_MESSAGE"
+value = "Server is now Online!"
+title = "Message"
+[[app.variables]]
+name = "GOTIFY_PRIORITY"
+value = "5"
+title = "Priority"
+advanced = true

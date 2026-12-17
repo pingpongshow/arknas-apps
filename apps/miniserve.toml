@@ -1,0 +1,34 @@
+title = "miniserve"
+kind = "Files"
+about = "miniserve shares a folder over HTTP as a simple page to browse and download files, folders as archives too."
+note = "Its page has no password and shares the folder read-only; only use it at home."
+maker = "svenstaro"
+licence = "MIT"
+source = "https://github.com/svenstaro/miniserve"
+docs = "https://github.com/svenstaro/miniserve#readme"
+
+[app]
+image = "svenstaro/miniserve:alpine"
+web = "http://[IP]:[PORT:8202]/"
+[app.pages]
+project = "https://github.com/svenstaro/miniserve"
+[[app.ports]]
+outside = 8202
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/share"
+title = "Folder to share"
+required = true
+read_only = true
+[[app.variables]]
+name = "MINISERVE_PATH"
+value = "/share"
+title = "Path inside"
+advanced = true
+[[app.variables]]
+name = "MINISERVE_TITLE"
+value = "Files"
+title = "Page title"

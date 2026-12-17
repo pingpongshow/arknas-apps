@@ -1,0 +1,65 @@
+title = "ChannelTube"
+kind = "Downloads"
+about = "Downloads the newest videos or audio of chosen YouTube channels by schedule with yt-dlp, and clears old ones."
+note = "Its page has no password; channels are added there."
+maker = "ChannelTube"
+licence = "GPL-3.0"
+source = "https://github.com/TheWicklowWolf/ChannelTube"
+docs = "https://github.com/TheWicklowWolf/ChannelTube#readme"
+
+[app]
+image = "thewicklowwolf/channeltube:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/TheWicklowWolf/ChannelTube"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/channeltube/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/channeltube/downloads"
+title = "Videos"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/channeltube/audio_downloads"
+title = "Audio"
+required = true
+[[app.variables]]
+name = "subtitles"
+value = "none"
+title = "Subtitles"
+choices = ["none", "embed", "external"]
+[[app.variables]]
+name = "subtitle_languages"
+value = "en"
+title = "Subtitle languages"
+advanced = true
+[[app.variables]]
+name = "short_video_cutoff"
+value = "180"
+title = "Skip videos shorter than seconds"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

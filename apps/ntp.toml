@@ -1,0 +1,27 @@
+title = "NTP server"
+kind = "Server"
+about = "A time server (chrony) for the devices on your network, which takes its time from public NTP servers."
+note = "No web page. Point devices at the server's address for time."
+maker = "cturra"
+licence = "Apache-2.0"
+source = "https://github.com/cturra/docker-ntp"
+docs = "https://github.com/cturra/docker-ntp#readme"
+
+[app]
+image = "cturra/ntp:latest"
+[app.pages]
+project = "https://chrony-project.org"
+[[app.ports]]
+outside = 123
+inside = 123
+protocol = "udp"
+title = "Time"
+[[app.variables]]
+name = "NTP_SERVERS"
+value = "time.cloudflare.com,pool.ntp.org"
+title = "Where it takes the time from"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

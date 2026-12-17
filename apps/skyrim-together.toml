@@ -1,0 +1,39 @@
+title = "Skyrim Together Reborn server"
+kind = "Games"
+about = "A server for Skyrim Together Reborn, the mod that lets friends play Skyrim Special Edition together."
+note = "Change the server in config/STServer.ini, then restart it. Players need the mod."
+maker = "Tilted Phoques"
+licence = "GPL-3.0"
+source = "https://github.com/tiltedphoques/TiltedEvolution"
+docs = "https://wiki.tiltedphoques.com/tilted-online/"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "tiltedphoques/st-reborn-server:latest"
+[app.pages]
+project = "https://skyrim-together.com"
+[[app.ports]]
+outside = 10578
+inside = 10578
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/st-server/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/st-server/logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/Data"
+inside = "/st-server/Data"
+title = "Mods and data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,35 @@
+title = "Videola"
+kind = "Media"
+about = "A video editor in the browser: import, cut, keyframe, grade, mix and export, with its core in Rust compiled to WebAssembly."
+note = "The API token protects its API; keep it on your home network."
+show = ["VIDEOLA_TOKEN"]
+maker = "fgilde"
+licence = "GPL-3.0"
+source = "https://github.com/fgilde/videola"
+docs = "https://github.com/fgilde/videola#readme"
+
+[app]
+image = "ghcr.io/fgilde/videola:latest"
+web = "http://[IP]:[PORT:7331]/"
+[app.pages]
+project = "https://videola.app"
+[[app.ports]]
+outside = 7331
+inside = 7331
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Projects and media"
+advanced = true
+[[app.variables]]
+name = "VIDEOLA_TOKEN"
+value = "{secret}{secret}"
+title = "API token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

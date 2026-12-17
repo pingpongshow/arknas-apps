@@ -1,0 +1,48 @@
+title = "Hevy My Progress"
+kind = "Home"
+about = "A private dashboard for your Hevy workouts: progress, personal records, muscle heat maps, a training calendar and monthly reports, synced by API or imported from CSV."
+note = "Sync needs a Hevy API key from a Hevy Pro account; otherwise import a CSV export. Set a username and password to protect the page."
+maker = "Utgard21"
+licence = "MIT"
+source = "https://github.com/Utgard21/Hevy-sync"
+docs = "https://github.com/Utgard21/Hevy-sync#readme"
+
+[app]
+image = "ghcr.io/utgard21/hevy-sync:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Utgard21/Hevy-sync"
+[[app.ports]]
+outside = 8085
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "HEVY_API_KEY"
+value = ""
+title = "Hevy API key"
+secret = true
+[[app.variables]]
+name = "DASHBOARD_USERNAME"
+value = ""
+title = "Username"
+[[app.variables]]
+name = "DASHBOARD_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+[[app.variables]]
+name = "SYNC_INTERVAL"
+value = "3600"
+title = "Seconds between syncs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

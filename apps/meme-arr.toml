@@ -1,0 +1,40 @@
+title = "meme-arr"
+kind = "Media"
+about = "Turns any moment in a Plex or Jellyfin library into a meme: search dialogue, trim the clip, burn in subtitles or your own caption, and export WebP, MP4, WebM or GIF."
+note = "Map the media folder with the same files Plex or Jellyfin plays."
+maker = "meme-arr"
+licence = "MIT"
+source = "https://github.com/memearr/meme-arr"
+docs = "https://github.com/memearr/meme-arr#readme"
+
+[app]
+image = "ghcr.io/memearr/meme-arr:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/memearr/meme-arr"
+[[app.ports]]
+outside = 8089
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/output"
+inside = "/output"
+title = "Finished memes"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Settings and subtitle index"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

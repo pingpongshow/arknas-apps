@@ -1,0 +1,29 @@
+title = "Reubah"
+kind = "Files"
+about = "Converts files in the browser: images between JPG, PNG, WebP, GIF, BMP, HEIC and PDF, documents between PDF, DOCX, ODT, RTF and TXT, with image optimizing and batch jobs."
+note = "Open its page. It has no sign-in, so keep it on the home network."
+maker = "dendianugerah"
+licence = "MIT"
+source = "https://github.com/dendianugerah/reubah"
+docs = "https://github.com/dendianugerah/reubah#quick-start"
+
+[app]
+image = "ghcr.io/dendianugerah/reubah:latest"
+web = "http://[IP]:[PORT:8081]/"
+[app.pages]
+project = "https://github.com/dendianugerah/reubah"
+[[app.ports]]
+outside = 8081
+inside = 8081
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "PORT"
+value = "8081"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

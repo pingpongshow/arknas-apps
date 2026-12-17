@@ -1,0 +1,36 @@
+title = "Metabase"
+kind = "Server"
+about = "Asks questions of your databases and shows the answers as tables, charts and dashboards, without writing SQL."
+note = "The first visit to its page makes the administrator. Its own database is fine for a home; for more, give it PostgreSQL."
+maker = "Metabase"
+licence = "AGPL-3.0"
+source = "https://github.com/metabase/metabase"
+docs = "https://www.metabase.com/docs/latest/"
+help = "https://discourse.metabase.com"
+needs = ["At least 1 GB of memory."]
+
+[app]
+image = "metabase/metabase:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://www.metabase.com"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/metabase-data"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "MB_DB_FILE"
+value = "/metabase-data/metabase.db"
+title = "Where it keeps its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,28 @@
+title = "GasMoney"
+kind = "Home"
+about = "A one-screen calculator for the fuel cost of a trip, using your GasBuddy fill-up exports or synced data, with vehicles and saved trips."
+maker = "mmenanno"
+licence = "MIT"
+source = "https://github.com/mmenanno/gasmoney"
+docs = "https://github.com/mmenanno/gasmoney#readme"
+
+[app]
+image = "ghcr.io/mmenanno/gasmoney:latest"
+web = "http://[IP]:[PORT:9292]/"
+[app.pages]
+project = "https://github.com/mmenanno/gasmoney"
+[[app.ports]]
+outside = 9292
+inside = 9292
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/state"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

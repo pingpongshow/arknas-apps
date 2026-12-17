@@ -1,0 +1,51 @@
+title = "SkillGoblin"
+kind = "Media"
+about = "A learning platform for your own video courses: put course folders in place and watch lessons with saved positions, progress and favourites."
+note = "Sign in with the admin name and password below; change the password after the first sign-in. Courses go in the Courses folder."
+show = ["ADMIN_PASSWORD"]
+maker = "vladoportos"
+licence = "AGPL-3.0"
+source = "https://github.com/vladoportos/SkillGoblin"
+docs = "https://github.com/vladoportos/SkillGoblin#readme"
+
+[app]
+image = "vladoportos/skillgoblin:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://skillgoblin.com"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/database"
+inside = "/app/data/database"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/app/data/content"
+title = "Courses"
+required = true
+[[app.folders]]
+outside = "{data}/branding"
+inside = "/app/data/branding"
+title = "Branding"
+advanced = true
+[[app.variables]]
+name = "ADMIN_NAME"
+value = "admin"
+title = "Admin name"
+required = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

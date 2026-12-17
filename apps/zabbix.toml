@@ -1,0 +1,69 @@
+title = "Zabbix"
+kind = "Server"
+about = "Monitors servers, network devices, services and applications, with graphs, maps, triggers and alerts, through agents, SNMP and many templates."
+note = "It is four containers that belong together: the Zabbix server, its web page, its database and an agent. Sign in as Admin with the password zabbix and change it at once. To watch this server, set the interface of the host named Zabbix server to DNS zabbix-agent."
+maker = "Zabbix"
+licence = "AGPL-3.0"
+source = "https://github.com/zabbix/zabbix"
+docs = "https://www.zabbix.com/documentation/current/en/manual/installation/containers"
+
+[group]
+icons = { zabbix-server = "zabbix", zabbix-agent = "zabbix", postgres = "postgres" }
+project = "https://www.zabbix.com"
+env = '''
+PORT=8109
+SERVER_PORT=10051
+DATA={data}
+DB_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-7.4-latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      ZBX_SERVER_HOST: zabbix-server
+      DB_SERVER_HOST: postgres
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: zabbix
+      PHP_TZ: ${TZ}
+    depends_on:
+      - zabbix-server
+    restart: unless-stopped
+  zabbix-server:
+    image: zabbix/zabbix-server-pgsql:alpine-7.4-latest
+    ports: ["${SERVER_PORT}:10051"]
+    environment:
+      DB_SERVER_HOST: postgres
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: zabbix
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  zabbix-agent:
+    image: zabbix/zabbix-agent2:alpine-7.4-latest
+    environment:
+      ZBX_HOSTNAME: Zabbix server
+      ZBX_SERVER_HOST: zabbix-server
+    restart: unless-stopped
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: zabbix
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zabbix -d zabbix"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+'''

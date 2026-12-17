@@ -1,0 +1,60 @@
+title = "Firefly III"
+kind = "Home"
+about = "Keeps track of your own money: accounts, budgets, bills and reports, by hand or imported."
+note = "It is two containers that belong together: Firefly III and its database. The first visit to its page makes the first account. If you open it by another address than this server's, change Its address."
+maker = "Firefly III"
+licence = "AGPL-3.0"
+source = "https://github.com/firefly-iii/firefly-iii"
+docs = "https://docs.firefly-iii.org"
+
+[group]
+icons = { database = "mariadb" }
+project = "https://www.firefly-iii.org"
+env = '''
+PORT=8080
+DATA={data}
+URL=http://{host}:8080
+PASSWORD={secret}
+KEY={secret}arknas
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: fireflyiii/core:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    volumes:
+      - ${DATA}/upload:/var/www/html/storage/upload
+    environment:
+      TZ: ${TZ}
+      APP_KEY: ${KEY}
+      APP_URL: ${URL}
+      TRUSTED_PROXIES: "**"
+      DB_CONNECTION: mysql
+      DB_HOST: database
+      DB_PORT: "3306"
+      DB_DATABASE: firefly
+      DB_USERNAME: firefly
+      DB_PASSWORD: ${PASSWORD}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: mariadb:lts
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: firefly
+      MARIADB_USER: firefly
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

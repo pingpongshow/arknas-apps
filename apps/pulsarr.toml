@@ -1,0 +1,40 @@
+title = "Pulsarr"
+kind = "Media"
+about = "Turns Plex watchlists, yours and your friends', into requests in Sonarr and Radarr, with rules, approvals and notifications."
+maker = "Pulsarr"
+licence = "AGPL-3.0"
+source = "https://github.com/jamcalli/Pulsarr"
+docs = "https://jamcalli.github.io/Pulsarr/"
+needs = ["Plex.", "Sonarr or Radarr."]
+
+[app]
+image = "lakker/pulsarr:latest"
+web = "http://[IP]:[PORT:3003]/"
+[app.pages]
+project = "https://github.com/jamcalli/Pulsarr"
+[[app.ports]]
+outside = 3003
+inside = 3003
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

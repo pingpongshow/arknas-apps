@@ -1,0 +1,34 @@
+title = "ParleyPort"
+kind = "Server"
+about = "Your own relay for apps that pair their instances, such as its Obsidian plugin: instances on different networks meet there, and it passes on end-to-end encrypted messages and files it cannot read."
+note = "Put it behind a reverse proxy with HTTPS and WebSockets for /relay/connect, /relay/bridge and /relay/ygg, and set its public address below. It keeps no accounts and no database."
+maker = "junkerderprovinz"
+licence = "AGPL-3.0"
+source = "https://github.com/junkerderprovinz/parleyport"
+docs = "https://github.com/junkerderprovinz/parleyport#readme"
+
+[app]
+image = "junkerderprovinz/parleyport:latest"
+web = "http://[IP]:[PORT:8760]/"
+[app.pages]
+project = "https://github.com/junkerderprovinz/parleyport"
+[[app.ports]]
+outside = 8760
+inside = 8760
+protocol = "tcp"
+title = "Relay"
+[[app.ports]]
+outside = 8760
+inside = 8760
+protocol = "udp"
+title = "Relay, UDP"
+[[app.variables]]
+name = "PARLEYPORT_PUBLIC_URL"
+value = ""
+title = "Public address"
+help = "For example https://relay.example.org."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

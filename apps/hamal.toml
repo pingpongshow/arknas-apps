@@ -1,0 +1,29 @@
+title = "HAMAL"
+kind = "Files"
+about = "A fast, light file and text sharing server for the local network: send files, photos, documents and text between computers, phones and tablets from the browser."
+note = "Free to use, also in organisations; selling it or offering it as a service is not allowed."
+maker = "i1K3R Labs"
+licence = "HAMAL Source-Available Organizational Use License 1.0"
+source = "https://github.com/i1k3r/HAMAL"
+docs = "https://github.com/i1k3r/HAMAL#readme"
+
+[app]
+image = "ghcr.io/i1k3r/hamal:latest"
+web = "http://[IP]:[PORT:7703]/"
+options = "--read-only --tmpfs /tmp --security-opt no-new-privileges:true"
+[app.pages]
+project = "https://github.com/i1k3r/HAMAL"
+[[app.ports]]
+outside = 7703
+inside = 7700
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Shared files"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

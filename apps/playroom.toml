@@ -1,0 +1,36 @@
+title = "Playroom"
+kind = "Games"
+about = "Your whole video game collection in one place: Steam, PlayStation, Xbox, GOG, Epic, RomM and more, with covers, playtime, achievements and trophies, an activity calendar and the backlog you never started."
+note = "Open its page; setup asks for the setup code printed in its log, then a user name, a password and your platform API keys."
+maker = "HexGuardSec"
+licence = "AGPL-3.0"
+source = "https://github.com/HexGuardSec/playroom-selfhosted"
+docs = "https://github.com/HexGuardSec/playroom-selfhosted#readme"
+
+[app]
+image = "ghcr.io/hexguardsec/playroom-selfhosted:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+options = "--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true"
+[app.pages]
+project = "https://github.com/HexGuardSec/playroom-selfhosted"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Account, keys and history"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

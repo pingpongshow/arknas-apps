@@ -1,0 +1,70 @@
+title = "STUN and TURN server"
+kind = "Server"
+about = "A STUN and TURN server (coturn) for video calls through firewalls, such as Nextcloud Talk, which makes its own certificate and secret."
+note = "Enter this server's address with port 5349 and the secret below in Nextcloud Talk's settings; open port 5349 on the router for calls from outside."
+maker = "coturn"
+packer = "ich777"
+licence = "BSD-3-Clause"
+source = "https://github.com/ich777/docker-stun-turn-server"
+docs = "https://github.com/ich777/docker-stun-turn-server#readme"
+
+[app]
+image = "ghcr.io/ich777/stun-turn-server:latest"
+[app.pages]
+project = "https://github.com/coturn/coturn"
+[[app.ports]]
+outside = 5349
+inside = 5349
+protocol = "tcp"
+title = "TURN (TCP)"
+[[app.ports]]
+outside = 5349
+inside = 5349
+protocol = "udp"
+title = "TURN (UDP)"
+[[app.folders]]
+outside = "{data}"
+inside = "/stun-turn"
+title = "Certificates and settings"
+advanced = true
+[[app.variables]]
+name = "SECRET"
+value = "{secret:hex64}"
+title = "Shared secret"
+secret = true
+[[app.variables]]
+name = "REALM"
+value = ""
+title = "Realm"
+help = "Your domain name, if you have one."
+[[app.variables]]
+name = "PORT"
+value = "5349"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "DISPLAY_SECRETS"
+value = "false"
+title = "Show the secret in the log"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "TOTAL_QUOTA"
+value = "100"
+title = "Most sessions"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true

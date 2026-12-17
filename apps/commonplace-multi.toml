@@ -1,0 +1,47 @@
+title = "Commonplace Multi-User"
+kind = "Files"
+about = "A Readwise-style place to capture, browse, review and resurface your book and article highlights, for several users. Built on Commonplace."
+note = "A setup wizard makes the admin account on first open."
+maker = "cansas"
+licence = "MIT"
+source = "https://github.com/cansas/commonplace-multi"
+docs = "https://github.com/cansas/commonplace-multi#readme"
+
+[app]
+image = "ghcr.io/cansas/commonplace-multi:latest"
+web = "http://[IP]:[PORT:8765]/"
+[app.pages]
+project = "https://github.com/cansas/commonplace-multi"
+[[app.ports]]
+outside = 8765
+inside = 8765
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database, covers and backups"
+advanced = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "SESSION_HTTPS_ONLY"
+value = "false"
+title = "HTTPS-only cookies"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "HARDCOVER_API_KEY"
+value = ""
+title = "Hardcover API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

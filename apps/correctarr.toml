@@ -1,0 +1,59 @@
+title = "Correctarr"
+kind = "Downloads"
+about = "Finds and fixes what Radarr, Sonarr, SABnzbd and Prowlarr leave lying around: wrongly matched releases, broken or stuck downloads and leftover debris."
+note = "Mount finished downloads at the same path Radarr and Sonarr use. Set up the login on first open."
+maker = "flizzy27"
+licence = "MIT"
+source = "https://github.com/flizzy27/Correctarr"
+docs = "https://github.com/flizzy27/Correctarr#readme"
+
+[app]
+image = "ghcr.io/flizzy27/correctarr:latest"
+web = "http://[IP]:[PORT:8099]/"
+[app.pages]
+project = "https://github.com/flizzy27/Correctarr"
+[[app.ports]]
+outside = 8099
+inside = 8099
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, settings and history"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Finished downloads"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/incomplete"
+title = "Incomplete downloads"
+required = true
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/movies"
+title = "Movies"
+required = true
+advanced = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/series"
+title = "Series"
+required = true
+advanced = true
+read_only = true
+[[app.variables]]
+name = "AUTH"
+value = "on"
+title = "Login"
+choices = ["on", "off"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

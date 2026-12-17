@@ -1,0 +1,58 @@
+title = "OxiCloud"
+kind = "Files"
+about = "A light file cloud written in Rust: files and photos in the browser, sharing links, quotas, WebDAV, and calendars and contacts over CalDAV and CardDAV."
+note = "It is two containers that belong together: OxiCloud and its database. Make the administrator at the first visit."
+maker = "Atalaya Labs"
+licence = "MIT"
+source = "https://github.com/AtalayaLabs/OxiCloud"
+docs = "https://github.com/AtalayaLabs/OxiCloud#readme"
+
+[group]
+icons = { oxicloud-db = "postgres" }
+project = "https://github.com/AtalayaLabs/OxiCloud"
+env = '''
+PORT=8134
+DATA={data}
+DB_PASSWORD={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  oxicloud:
+    image: diocrafts/oxicloud:latest
+    ports: ["${PORT}:8086"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8086]/"
+    environment:
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+      OXICLOUD_SERVER_PORT: "8086"
+      OXICLOUD_SERVER_HOST: 0.0.0.0
+      OXICLOUD_STORAGE_PATH: /app/storage
+      OXICLOUD_DB_CONNECTION_STRING: postgres://oxicloud:${DB_PASSWORD}@oxicloud-db/oxicloud
+      DATABASE_URL: postgres://oxicloud:${DB_PASSWORD}@oxicloud-db:5432/oxicloud
+      OXICLOUD_BASE_URL: http://${HOST}:${PORT}
+      MIMALLOC_PURGE_DELAY: "0"
+    volumes:
+      - ${DATA}/storage:/app/storage
+    depends_on:
+      oxicloud-db:
+        condition: service_healthy
+    restart: unless-stopped
+  oxicloud-db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: oxicloud
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: oxicloud
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oxicloud -d oxicloud"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

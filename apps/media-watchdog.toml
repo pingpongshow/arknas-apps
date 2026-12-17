@@ -1,0 +1,35 @@
+title = "Media Watchdog"
+kind = "Media"
+about = "Shows each Emby user what they asked for in Overseerr or Jellyseerr and whether they watched it, and lets them flag it for removal; an admin deletes it from Radarr and Sonarr in one go."
+note = "The first start asks for the Emby and Seerr addresses and API keys, then for an Emby admin sign-in. It reads watch history from Emby's own settings folder, given below read-only. Radarr and Sonarr need file deletion turned on."
+maker = "overboardkiller"
+licence = "MIT"
+source = "https://github.com/overboardkiller/media-watchdog"
+docs = "https://github.com/overboardkiller/media-watchdog#readme"
+
+[app]
+image = "overboardkiller/media-watchdog:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/overboardkiller/media-watchdog"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/emby-appdata"
+title = "Emby's settings folder"
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

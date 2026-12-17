@@ -1,0 +1,30 @@
+title = "TileServer GL"
+kind = "Server"
+about = "Serves your own vector and raster map tiles, with map styles, for web maps, apps and GIS programs."
+note = "Put .mbtiles files in its folder; without one it downloads a small sample map at the first start."
+maker = "MapTiler"
+licence = "BSD-2-Clause"
+source = "https://github.com/maptiler/tileserver-gl"
+docs = "https://tileserver.readthedocs.io/en/latest/"
+
+[app]
+image = "maptiler/tileserver-gl:latest"
+web = "http://[IP]:[PORT:8178]/"
+[app.pages]
+project = "https://tileserver.readthedocs.io"
+[[app.ports]]
+outside = 8178
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Maps and styles"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[owners]
+"." = "1000:1000"

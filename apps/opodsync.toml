@@ -1,0 +1,30 @@
+title = "oPodSync"
+kind = "Media"
+about = "A small podcast sync server speaking the gPodder API: keeps subscriptions and played episodes the same across podcast apps like AntennaPod."
+note = "The first visit makes the first account; after that, sign-ups are off."
+maker = "KD2"
+packer = "ganeshlab"
+licence = "AGPL-3.0"
+source = "https://github.com/kd2org/opodsync"
+docs = "https://github.com/kd2org/opodsync#readme"
+
+[app]
+image = "ganeshlab/opodsync:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://fossil.kd2.org/opodsync/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/www/server/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

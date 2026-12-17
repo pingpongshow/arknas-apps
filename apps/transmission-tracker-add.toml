@@ -1,0 +1,29 @@
+title = "Transmission Tracker Add"
+kind = "Downloads"
+about = "Adds public trackers from a list to every torrent in Transmission, so torrents with few peers find more."
+note = "The project states no licence."
+maker = "AndrewMarchukov"
+licence = "No licence given"
+source = "https://github.com/AndrewMarchukov/tracker-add"
+docs = "https://github.com/AndrewMarchukov/tracker-add#readme"
+
+[app]
+image = "andrewmhub/transmission-tracker-add:latest"
+[app.pages]
+project = "https://github.com/AndrewMarchukov/tracker-add"
+[[app.variables]]
+name = "HOSTPORT"
+value = ""
+title = "Transmission address and port"
+help = "Such as 192.168.1.10:9091."
+required = true
+[[app.variables]]
+name = "TR_AUTH"
+value = ""
+title = "Transmission login (name:password)"
+secret = true
+[[app.variables]]
+name = "TORRENTLIST"
+value = "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all_ip.txt"
+title = "Tracker list address"
+advanced = true

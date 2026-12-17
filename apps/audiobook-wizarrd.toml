@@ -1,0 +1,67 @@
+title = "Audiobook Wizarrd"
+kind = "Media"
+about = "An audiobook companion for Audiobookshelf: keeps your series complete like Sonarr does for TV, with requests, statistics and its own player."
+note = "Needs Audiobookshelf. Set it up on its page on first open."
+maker = "moritzfrey95-beep"
+licence = "GPL-3.0"
+source = "https://github.com/moritzfrey95-beep/audiobook-wizarrd"
+docs = "https://github.com/moritzfrey95-beep/audiobook-wizarrd#readme"
+
+[app]
+image = "ghcr.io/moritzfrey95-beep/audiobook-wizarrd:latest"
+web = "http://[IP]:[PORT:8790]/"
+[app.pages]
+project = "https://github.com/moritzfrey95-beep/audiobook-wizarrd"
+[[app.ports]]
+outside = 8790
+inside = 8790
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, keys and caches"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/library-root"
+title = "Audiobook libraries"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/usenet-complete"
+title = "Usenet finished downloads"
+required = true
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/torrent-complete"
+title = "Torrent finished downloads"
+required = true
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/import"
+title = "Manual import folder"
+required = true
+advanced = true
+read_only = true
+[[app.variables]]
+name = "LIBRARY_EN_ROOT"
+value = "/library-root/audiobooks-en"
+title = "English library folder"
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

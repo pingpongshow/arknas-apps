@@ -1,0 +1,57 @@
+title = "PrintStash"
+kind = "Files"
+about = "A 3D printing workspace from model library to printer: organise models, search them, see thumbnails and send jobs to your printers."
+note = "Create the first account in its page."
+maker = "xiao-villamor"
+licence = "Elastic License 2.0"
+source = "https://github.com/xiao-villamor/PrintStash"
+docs = "https://github.com/xiao-villamor/PrintStash#readme"
+
+[app]
+image = "ghcr.io/xiao-villamor/printstash:latest"
+web = "http://[IP]:[PORT:3000]/"
+options = "--device-cgroup-rule='c 226:* rmw'"
+[app.pages]
+project = "https://www.printstash.org"
+[[app.ports]]
+outside = 3017
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, files and cache"
+advanced = true
+[[app.variables]]
+name = "VAULT_SETUP_MODE"
+value = "trusted_network"
+title = "First-run setup"
+help = "trusted_network creates the first admin in the browser from the home network."
+advanced = true
+[[app.variables]]
+name = "VAULT_COMPUTE_MODE"
+value = "auto"
+title = "GPU use"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel or AMD GPU"
+advanced = true

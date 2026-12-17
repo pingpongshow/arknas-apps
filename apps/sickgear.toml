@@ -1,0 +1,51 @@
+title = "SickGear"
+kind = "Media"
+about = "Follows your TV series, finds new episodes on indexers and sends them to your download program, then renames and sorts them."
+note = "Its page has no password until you set one in its settings."
+maker = "SickGear"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/SickGear/SickGear"
+docs = "https://github.com/SickGear/SickGear/wiki"
+
+[app]
+image = "lscr.io/linuxserver/sickgear:latest"
+web = "http://[IP]:[PORT:8081]/"
+[app.pages]
+project = "https://github.com/SickGear/SickGear"
+[[app.ports]]
+outside = 8081
+inside = 8081
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/tv"
+title = "Series"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Finished downloads"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

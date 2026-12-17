@@ -1,0 +1,74 @@
+title = "Scanbutler"
+kind = "Files"
+about = "Turns scanned paper into searchable PDFs, one per document, named by topic and date; splits large scans of a whole pile into separate documents and can hand them to Paperless-ngx."
+note = "Needs an API key from Anthropic, Mistral or an OpenAI-compatible server. Drop scans into the inbox folders it makes in its data folder."
+maker = "Tom-Joad"
+licence = "MIT"
+source = "https://github.com/Tom-Joad/scanbutler"
+docs = "https://github.com/Tom-Joad/scanbutler#readme"
+
+[app]
+image = "ghcr.io/tom-joad/scanbutler:latest"
+options = "--security-opt no-new-privileges --memory 4g"
+[app.pages]
+project = "https://github.com/Tom-Joad/scanbutler"
+[[app.ports]]
+outside = 8484
+inside = 8080
+protocol = "tcp"
+title = "API (when turned on)"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Scan folders"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Work files"
+advanced = true
+[[app.variables]]
+name = "ANTHROPIC_API_KEY"
+value = ""
+title = "Anthropic API key"
+secret = true
+[[app.variables]]
+name = "MISTRAL_API_KEY"
+value = ""
+title = "Mistral API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TITLE_LANGUAGE"
+value = ""
+title = "Title language"
+help = "For example English. Empty uses each document's own language."
+advanced = true
+[[app.variables]]
+name = "PAPERLESS_URL"
+value = ""
+title = "Paperless-ngx address"
+advanced = true
+[[app.variables]]
+name = "PAPERLESS_TOKEN"
+value = ""
+title = "Paperless-ngx API token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

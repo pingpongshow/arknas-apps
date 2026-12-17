@@ -1,0 +1,47 @@
+title = "Chhoto URL"
+kind = "Server"
+about = "A tiny link shortener: make short links, with expiry and hit counts, and a QR code for each."
+note = "Sign in with the password below to make links; the short links themselves work for everyone."
+show = ["CHHOTO_PASSWORD"]
+maker = "Chhoto URL"
+licence = "MIT"
+source = "https://github.com/SinTan1729/chhoto-url"
+docs = "https://github.com/SinTan1729/chhoto-url/blob/main/docs/INSTALLATION.md"
+
+[app]
+image = "sintan1729/chhoto-url:latest"
+web = "http://[IP]:[PORT:4567]/"
+[app.pages]
+project = "https://github.com/SinTan1729/chhoto-url"
+[[app.ports]]
+outside = 4567
+inside = 4567
+protocol = "tcp"
+title = "Web page and short links"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "CHHOTO_DB_URL"
+value = "/data/urls.sqlite"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "CHHOTO_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "CHHOTO_SITE_URL"
+value = ""
+title = "Its public address"
+help = "Used for copied links and QR codes."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

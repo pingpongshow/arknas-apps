@@ -1,0 +1,69 @@
+title = "slskdN"
+kind = "Downloads"
+about = "A Soulseek web client, a feature-rich fork of slskd: replaces stuck downloads, adds a mesh between users and more."
+note = "Forward port 50300 on your router for incoming connections. Change the default page password."
+show = ["SLSKD_PASSWORD"]
+maker = "snapetech"
+licence = "AGPL-3.0"
+source = "https://github.com/snapetech/slskdN"
+docs = "https://github.com/snapetech/slskdN#readme"
+
+[app]
+image = "ghcr.io/snapetech-org/slskdn:latest"
+web = "http://[IP]:[PORT:5030]/"
+[app.pages]
+project = "https://github.com/snapetech/slskdN"
+[[app.ports]]
+outside = 5030
+inside = 5030
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 50300
+inside = 50300
+protocol = "tcp"
+title = "Soulseek"
+[[app.folders]]
+outside = "{data}"
+inside = "/app"
+title = "Config and databases"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Shared music"
+required = true
+read_only = true
+[[app.variables]]
+name = "SLSKD_SLSK_USERNAME"
+value = ""
+title = "Soulseek user"
+[[app.variables]]
+name = "SLSKD_SLSK_PASSWORD"
+value = ""
+title = "Soulseek password"
+secret = true
+[[app.variables]]
+name = "SLSKD_USERNAME"
+value = "slskd"
+title = "Page user"
+[[app.variables]]
+name = "SLSKD_PASSWORD"
+value = "{secret}"
+title = "Page password"
+secret = true
+[[app.variables]]
+name = "SLSKD_SLSK_LISTEN_PORT"
+value = "50300"
+title = "Soulseek port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

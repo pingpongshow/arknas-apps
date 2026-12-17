@@ -1,0 +1,49 @@
+title = "Plex Auto Languages"
+kind = "Media"
+about = "Sets the audio and subtitle language of the next TV episodes in Plex to the ones picked for the episode being watched, for each user."
+note = "Signs in to your Plex server with its token."
+maker = "JourneyDocker"
+licence = "MIT"
+source = "https://github.com/JourneyDocker/Plex-Auto-Languages"
+docs = "https://github.com/JourneyDocker/Plex-Auto-Languages#readme"
+
+[app]
+image = "ghcr.io/journeydocker/plex-auto-languages:latest"
+[app.pages]
+project = "https://github.com/JourneyDocker/Plex-Auto-Languages"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+help = "Such as http://192.168.1.10:32400"
+required = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+required = true
+secret = true
+[[app.variables]]
+name = "UPDATE_LEVEL"
+value = "show"
+title = "Change"
+help = "show changes every later episode of the show; season only the season."
+choices = ["show", "season"]
+advanced = true
+[[app.variables]]
+name = "UPDATE_STRATEGY"
+value = "next"
+title = "Episodes"
+help = "next changes only later episodes; all changes every one."
+choices = ["next", "all"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,44 @@
+title = "journali"
+kind = "Server"
+about = "A product information management system in the browser: products and variants, attributes, translations, media with derived images, and a journal of every change."
+note = "It is two containers that belong together: journali and Postgres. The first visit creates the administrator. Its pages are in German."
+maker = "journalipim"
+licence = "AGPL-3.0"
+source = "https://github.com/journalipim/journali"
+docs = "https://github.com/journalipim/journali#readme"
+
+[group]
+icons = { db = "postgres" }
+project = "https://journali.de"
+env = '''
+PORT=8080
+DATA={data}
+DB_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  server:
+    image: ghcr.io/journalipim/journali:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      JOURNALI_DB: Host=db;Port=5432;Database=journali;Username=postgres;Password=${DB_PASSWORD}
+      JOURNALI_MEDIA: postgres
+      JOURNALI_JOBS: /data/jobs
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/media:/data/media
+      - ${DATA}/jobs:/data/jobs
+    depends_on: [db]
+    restart: unless-stopped
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_DB: journali
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql
+    restart: unless-stopped
+'''

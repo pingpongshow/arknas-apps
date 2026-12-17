@@ -1,0 +1,34 @@
+title = "Subs"
+kind = "Home"
+about = "A simple subscription cost tracker: list what you pay for, with billing cycles, currencies and totals per month and year."
+note = "Make your six-digit PIN with the setup token in its settings. The project states no licence."
+show = ["SUBS_SETUP_TOKEN"]
+maker = "ajnart"
+licence = "No licence given"
+source = "https://github.com/ajnart/subs"
+docs = "https://github.com/ajnart/subs#readme"
+
+[app]
+image = "ghcr.io/ajnart/subs:latest"
+web = "http://[IP]:[PORT:7574]/"
+[app.pages]
+project = "https://github.com/ajnart/subs"
+[[app.ports]]
+outside = 7574
+inside = 7574
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "App data"
+advanced = true
+[[app.variables]]
+name = "SUBS_SETUP_TOKEN"
+value = "{secret}"
+title = "Setup token"
+help = "Typed in when you choose the PIN. It was made up for you."
+secret = true
+
+[owners]
+"." = "1000:1000"

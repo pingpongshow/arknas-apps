@@ -1,0 +1,42 @@
+title = "MailRules"
+kind = "Home"
+about = "Sorts incoming email over IMAP in real time with rules you write in plain English or as conditions, optionally decided by an AI model."
+note = "Keep it on your home network."
+maker = "turtlebyte-in"
+licence = "AGPL-3.0"
+source = "https://github.com/turtlebyte-in/mailrules"
+docs = "https://mailrules.app"
+
+[app]
+image = "ghcr.io/turtlebyte-in/mailrules:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+options = "--read-only --tmpfs /tmp --cap-drop=ALL --security-opt no-new-privileges"
+[app.pages]
+project = "https://mailrules.app"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and key"
+advanced = true
+[[app.variables]]
+name = "MAILRULES_COOKIE_SECURE"
+value = "false"
+title = "Secure cookie"
+advanced = true
+choices = ["false", "true", "auto"]
+[[app.variables]]
+name = "OLLAMA_URL"
+value = ""
+title = "Ollama address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

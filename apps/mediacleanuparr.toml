@@ -1,0 +1,34 @@
+title = "Mediacleanuparr"
+kind = "Media"
+about = "Finds low-rated, oversized and empty films and series and removes them from the disk and from Radarr and Sonarr, to win back space."
+note = "It only reports what it would delete until dry run is turned off in its Setup tab. The media folder must be the same path Radarr and Sonarr use. Ratings come from TMDb, which needs your own API key."
+maker = "tophat17"
+licence = "MIT"
+source = "https://github.com/tophat17/Mediacleanuparr"
+docs = "https://github.com/tophat17/Mediacleanuparr#readme"
+
+[app]
+image = "tophat17/mediacleanuparr:latest"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://github.com/tophat17/Mediacleanuparr"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, logs and reports"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

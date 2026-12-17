@@ -1,0 +1,66 @@
+title = "Multi Theft Auto server"
+kind = "Games"
+about = "A server for Multi Theft Auto, the multiplayer mod for GTA: San Andreas, with its game modes and resources."
+note = "The first name is Docker MTA Server with password Docker; change them in mtaserver.conf among its game files, then restart it. The server is downloaded at the first start. Players need their own copy of GTA: San Andreas."
+maker = "Multi Theft Auto"
+packer = "ich777"
+licence = "GPL-3.0"
+source = "https://github.com/ich777/docker-mta-server"
+docs = "https://github.com/ich777/docker-mta-server#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/mtaserver:latest"
+[app.pages]
+project = "https://multitheftauto.com"
+[[app.ports]]
+outside = 22003
+inside = 22003
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 22126
+inside = 22126
+protocol = "udp"
+title = "Server list"
+[[app.ports]]
+outside = 22005
+inside = 22005
+protocol = "tcp"
+title = "Downloads for players"
+[[app.folders]]
+outside = "{data}"
+inside = "/serverdata/serverfiles"
+title = "Game files and settings"
+advanced = true
+[[app.variables]]
+name = "DOWNLOAD_RESOURCES"
+value = "true"
+title = "Download the standard resources"
+advanced = true
+choices = ["true", ""]
+[[app.variables]]
+name = "LOGFILE_DIR"
+value = "multitheftauto_linux_x64/mods/deathmatch/logs/server.log"
+title = "Log file"
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = ""
+title = "Extra start options"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

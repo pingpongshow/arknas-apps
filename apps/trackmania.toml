@@ -1,0 +1,60 @@
+title = "Trackmania server"
+kind = "Games"
+about = "A dedicated server for Trackmania (2020)."
+note = "Needs a dedicated server login and password, made at players.trackmania.com/server/dedicated."
+show = ["TM_AUTHORIZATION_SUPERADMIN_PASSWORD"]
+maker = "EvoEsports"
+licence = "Apache-2.0"
+source = "https://github.com/EvoEsports/docker-trackmania"
+docs = "https://github.com/EvoEsports/docker-trackmania#readme"
+
+[app]
+image = "evoesports/trackmania:latest"
+[app.pages]
+project = "https://github.com/EvoEsports/docker-trackmania"
+[[app.ports]]
+outside = 2350
+inside = 2350
+protocol = "tcp"
+title = "For players"
+[[app.ports]]
+outside = 2350
+inside = 2350
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/server/UserData"
+title = "Server data"
+[[app.variables]]
+name = "TM_MASTERSERVER_LOGIN"
+value = ""
+title = "Server login"
+required = true
+[[app.variables]]
+name = "TM_MASTERSERVER_PASSWORD"
+value = ""
+title = "Server password"
+required = true
+secret = true
+[[app.variables]]
+name = "TM_SERVER_NAME"
+value = "ArkNAS Trackmania"
+title = "Server name"
+[[app.variables]]
+name = "TM_SERVER_PASSWORD"
+value = ""
+title = "Join password"
+help = "Empty for an open server."
+secret = true
+[[app.variables]]
+name = "TM_SERVER_MAX_PLAYERS"
+value = "32"
+title = "Most players"
+advanced = true
+[[app.variables]]
+name = "TM_AUTHORIZATION_SUPERADMIN_PASSWORD"
+value = "{secret}"
+title = "Super admin password"
+secret = true
+advanced = true

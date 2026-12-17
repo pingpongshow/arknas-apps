@@ -1,0 +1,37 @@
+title = "Flame"
+kind = "Server"
+about = "A simple start page with your programs and bookmarks, set on the page itself."
+note = "Sign in with the password below to change it."
+show = ["PASSWORD"]
+maker = "Flame"
+licence = "MIT"
+source = "https://github.com/pawelmalak/flame"
+docs = "https://github.com/pawelmalak/flame/wiki"
+
+[app]
+image = "pawelmalak/flame:latest"
+web = "http://[IP]:[PORT:5005]/"
+[app.pages]
+project = "https://github.com/pawelmalak/flame"
+[[app.ports]]
+outside = 5005
+inside = 5005
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

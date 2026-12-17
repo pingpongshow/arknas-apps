@@ -1,0 +1,60 @@
+title = "Rclone"
+kind = "Files"
+about = "Copies and keeps folders in step with more than 70 kinds of cloud storage, with a web page."
+note = "Sign in to its page with the name and password below. Its page is fetched from rclone's site at the first start."
+show = ["RCLONE_RC_PASS"]
+maker = "Rclone"
+licence = "MIT"
+source = "https://github.com/rclone/rclone"
+docs = "https://rclone.org/docs/"
+help = "https://forum.rclone.org"
+
+[app]
+image = "rclone/rclone:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:5572]/"
+command = "rcd --rc-web-gui --rc-web-gui-no-open-browser --rc-addr :5572"
+[app.pages]
+project = "https://rclone.org"
+[[app.ports]]
+outside = 5572
+inside = 5572
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config/rclone"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/cache"
+title = "Its page"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Files"
+help = "The folder it copies from and to."
+required = true
+[[app.variables]]
+name = "RCLONE_RC_USER"
+value = "admin"
+title = "Name to sign in with"
+[[app.variables]]
+name = "RCLONE_RC_PASS"
+value = "{secret}"
+title = "Password to sign in with"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "XDG_CACHE_HOME"
+value = "/cache"
+title = "Where its page is kept"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

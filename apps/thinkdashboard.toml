@@ -1,0 +1,34 @@
+title = "ThinkDashboard"
+kind = "Home"
+about = "A light, text-based bookmark dashboard with keyboard shortcuts for each bookmark, categories, and dark and light themes you can customise."
+note = "Its page has no sign-in, so keep it on the home network."
+maker = "MatiasDesuu"
+licence = "MIT"
+source = "https://github.com/MatiasDesuu/ThinkDashboard"
+docs = "https://github.com/MatiasDesuu/ThinkDashboard#readme"
+
+[app]
+image = "ghcr.io/matiasdesuu/thinkdashboard:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/MatiasDesuu/ThinkDashboard"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Bookmarks and settings"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "8080"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

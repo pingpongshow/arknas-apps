@@ -1,0 +1,59 @@
+title = "Media Box"
+kind = "Media"
+about = "An all-in-one series and movie manager in place of Sonarr, Radarr and a request app: it watches your libraries, searches Torznab indexers, sends grabs to your download client, and has a player with transcoding."
+note = "Make the admin account on the first visit to its page. The movies, TV and downloads folders should be the ones your download client uses. The project states no licence."
+maker = "devblaze"
+licence = "No licence given"
+source = "https://github.com/devblaze/media-box"
+docs = "https://github.com/devblaze/media-box#readme"
+
+[app]
+image = "ghcr.io/devblaze/media-box:latest"
+web = "http://[IP]:[PORT:7879]/"
+[app.pages]
+project = "https://github.com/devblaze/media-box"
+[[app.ports]]
+outside = 7879
+inside = 7878
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/movies"
+title = "Movies"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/tv"
+title = "TV"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "022"
+title = "Umask"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

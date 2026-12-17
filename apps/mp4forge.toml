@@ -1,0 +1,39 @@
+title = "Mp4Forge"
+kind = "Media"
+about = "Muxes video, audio, subtitle and chapter tracks into MP4 files with MP4Box, from a web page: languages, titles, default and forced flags, audio delay, chapters, and a job queue."
+note = "Open its page; it has no sign-in, so keep it on the home network. Files are under /data."
+maker = "jessielw"
+licence = "MIT"
+source = "https://github.com/jessielw/mp4forge"
+docs = "https://github.com/jessielw/mp4forge#option-3-docker-web-interface"
+
+[app]
+image = "ghcr.io/jessielw/mp4forge:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/jessielw/mp4forge"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/runtime"
+title = "Settings and logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Media files"
+required = true
+[[app.variables]]
+name = "PYTHONUNBUFFERED"
+value = "1"
+title = "Unbuffered logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

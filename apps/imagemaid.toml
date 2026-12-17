@@ -1,0 +1,55 @@
+title = "ImageMaid"
+kind = "Media"
+about = "Cleans out old posters and backgrounds that Plex keeps but no longer uses, and can empty its photo transcoder cache."
+note = "It has no page. Start with mode report, which only lists; stop Plex tools such as Kometa while it runs. The Plex folder is the one with Metadata in it."
+maker = "Kometa"
+licence = "MIT"
+source = "https://github.com/Kometa-Team/ImageMaid"
+docs = "https://github.com/Kometa-Team/ImageMaid#readme"
+needs = ["Plex."]
+
+[app]
+image = "kometateam/imagemaid:latest"
+[app.pages]
+project = "https://kometa.wiki"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and reports"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/plex"
+title = "Plex's own data folder"
+required = true
+[[app.variables]]
+name = "PLEX_URL"
+value = "http://{host}:32400"
+title = "Plex address"
+required = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+required = true
+[[app.variables]]
+name = "PLEX_PATH"
+value = "/plex"
+title = "Plex folder inside"
+advanced = true
+[[app.variables]]
+name = "MODE"
+value = "report"
+title = "Mode"
+choices = ["report", "move", "remove", "restore", "clear", "nothing"]
+[[app.variables]]
+name = "SCHEDULE"
+value = ""
+title = "Schedule"
+help = "Such as 05:00|weekly(sunday); empty runs once."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

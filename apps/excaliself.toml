@@ -1,0 +1,57 @@
+title = "Excaliself"
+kind = "Files"
+about = "A shared whiteboard for a team: Excalidraw with accounts, folders, search, live drawing together and single sign-on."
+note = "It is two containers that belong together: Excaliself and its database. The first visitor makes the admin account; everyone else joins by invite link. Set the address it is opened by."
+maker = "maciekzygmunt"
+licence = "MIT"
+source = "https://github.com/maciekzygmunt/excaliself"
+docs = "https://excaliself.com/docs/"
+
+[group]
+icons = { db = "postgres" }
+project = "https://excaliself.com"
+env = '''
+PORT=3000
+DATA={data}
+PASSWORD={secret}
+AUTH_SECRET={secret}{secret}
+BASE_URL=http://{host}:3000
+TZ={zone}
+'''
+compose = '''
+services:
+  excaliself:
+    image: ghcr.io/maciekzygmunt/excaliself:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      DATABASE_URL: postgresql://excaliself:${PASSWORD}@db:5432/excaliself
+      BETTER_AUTH_SECRET: ${AUTH_SECRET}
+      BASE_URL: ${BASE_URL}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: excaliself
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: excaliself
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U excaliself -d excaliself"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "BASE_URL"
+title = "Address of its page"
+help = "The address people open, for example https://draw.example.com."
+kind = "text"

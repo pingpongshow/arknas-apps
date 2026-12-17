@@ -1,0 +1,29 @@
+title = "Dashy"
+kind = "Server"
+about = "A start page with links to your programs, with their state, widgets and themes, set on the page or in one file."
+maker = "Dashy"
+licence = "MIT"
+source = "https://github.com/lissy93/dashy"
+docs = "https://dashy.to/docs/"
+
+[app]
+image = "lissy93/dashy:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://dashy.to"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/user-data"
+title = "Its settings"
+help = "conf.yml is here."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

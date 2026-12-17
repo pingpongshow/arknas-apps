@@ -1,0 +1,41 @@
+title = "LibreTranslate"
+kind = "Server"
+about = "Translates text and documents between many languages on your own server, with a page and an interface."
+note = "It fetches its language models at the first start, which takes a while."
+maker = "LibreTranslate"
+licence = "AGPL-3.0"
+source = "https://github.com/LibreTranslate/LibreTranslate"
+docs = "https://docs.libretranslate.com"
+needs = ["At least 4 GB of memory."]
+
+[app]
+image = "libretranslate/libretranslate:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://libretranslate.com"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page and interface"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/libretranslate/.local"
+title = "Language models"
+advanced = true
+[[app.variables]]
+name = "LT_LOAD_ONLY"
+value = ""
+title = "Only these languages"
+help = "Such as en,de,fr. Empty loads all."
+[[app.variables]]
+name = "LT_UPDATE_MODELS"
+value = "true"
+title = "Update models"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

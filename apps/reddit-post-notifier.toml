@@ -1,0 +1,42 @@
+title = "Reddit Post Notifier"
+kind = "Home"
+about = "Sends a notification through Apprise (Discord, Slack, Telegram and many more) when new Reddit posts match your search rules."
+note = "Fill in config.yaml in its data folder (Reddit app ID and secret, Apprise addresses, subreddits and words), then restart."
+maker = "RafhaanShah"
+licence = "MIT"
+source = "https://github.com/RafhaanShah/Reddit-Post-Notifier"
+docs = "https://github.com/RafhaanShah/Reddit-Post-Notifier#readme"
+
+[app]
+image = "ghcr.io/rafhaanshah/reddit-post-notifier:latest"
+[app.pages]
+project = "https://github.com/RafhaanShah/Reddit-Post-Notifier"
+[[app.folders]]
+outside = "{data}/config.yaml"
+inside = "/app/config.yaml"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "RPN_LOGGING"
+value = "FALSE"
+title = "Logging"
+choices = ["FALSE", "TRUE"]
+advanced = true
+
+[[files]]
+path = "config.yaml"
+text = """
+apprise:
+  - discord://webhook_id/webhook_token
+
+reddit:
+  client: xxxxxxxxxx
+  secret: xxxxxxxxxxxxxxxxxxxx
+  agent: reddit-post-notifier (u/xxxxxx)
+  notification_title: "{SUBREDDIT} - {TITLE}"
+  notification_body: "{URL}"
+  subreddits:
+    - selfhosted:
+        title:
+          - "release"
+"""

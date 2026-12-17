@@ -1,0 +1,45 @@
+title = "VaulTLS"
+kind = "Server"
+about = "Runs your own certificate authority for mutual TLS: issue, download, renew and revoke client and server certificates and SSH certificates, with users, OIDC sign-in and revocation lists."
+note = "The first visit sets it up and creates the certificate authority. Plain HTTP is allowed here; set that to false once it is behind a reverse proxy with HTTPS."
+maker = "7ritn"
+licence = "GPL-3.0"
+source = "https://github.com/7ritn/vaultls"
+docs = "https://github.com/7ritn/vaultls#readme"
+
+[app]
+image = "ghcr.io/7ritn/vaultls:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/7ritn/vaultls"
+[[app.ports]]
+outside = 5173
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and certificates"
+advanced = true
+[[app.variables]]
+name = "VAULTLS_URL"
+value = "http://{host}:5173/"
+title = "Address you open it by"
+required = true
+[[app.variables]]
+name = "VAULTLS_INSECURE"
+value = "true"
+title = "Allow plain HTTP"
+choices = ["true", "false"]
+[[app.variables]]
+name = "VAULTLS_API_SECRET"
+value = "{secret}AAAAAAAAAAAAAAAAA="
+title = "API secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

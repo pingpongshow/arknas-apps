@@ -1,0 +1,70 @@
+title = "Shepherd"
+kind = "Home"
+about = "History, health and alerts for every Zigbee2MQTT device, and in beta ZHA, Matter, Z-Wave, Wi-Fi and Bluetooth: names and changes kept forever, offline, battery and signal checks, network map, floor plans, bindings and coordinator health."
+note = "Needs your MQTT broker, Home Assistant's address and a long-lived access token from your Home Assistant profile. Sign in with the page password below."
+maker = "tempus2016"
+licence = "MIT"
+source = "https://github.com/tempus2016/z2m-device-tracker"
+docs = "https://github.com/tempus2016/z2m-device-tracker#home-assistant-container-docker"
+
+[app]
+image = "ghcr.io/tempus2016/z2m-device-tracker:latest"
+web = "http://[IP]:[PORT:8099]/"
+[app.pages]
+project = "https://github.com/tempus2016/z2m-device-tracker"
+[[app.ports]]
+outside = 8099
+inside = 8099
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "History and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "MQTT_HOST"
+value = "{host}"
+title = "MQTT broker address"
+required = true
+[[app.variables]]
+name = "MQTT_PORT"
+value = "1883"
+title = "MQTT broker port"
+[[app.variables]]
+name = "MQTT_USER"
+value = ""
+title = "MQTT user"
+[[app.variables]]
+name = "MQTT_PASS"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "HA_URL"
+value = "http://{host}:8123"
+title = "Home Assistant address"
+required = true
+[[app.variables]]
+name = "HA_TOKEN"
+value = ""
+title = "Home Assistant token"
+secret = true
+required = true
+[[app.variables]]
+name = "UI_PASSWORD"
+value = ""
+title = "Page password"
+help = "8 characters or more."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

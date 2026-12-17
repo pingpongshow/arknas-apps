@@ -1,0 +1,54 @@
+title = "PiAware"
+kind = "Home"
+about = "Receives aircraft positions with an RTL-SDR USB stick and shares them with FlightAware, with a local map."
+note = "It needs an RTL-SDR USB stick. Start it once without a feeder id, find the id in its log at Docker, set it below, and claim it at flightaware.com/adsb/piaware/claim."
+maker = "SDR Enthusiasts"
+licence = "MIT"
+source = "https://github.com/sdr-enthusiasts/docker-piaware"
+docs = "https://github.com/sdr-enthusiasts/docker-piaware#readme"
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-piaware:latest"
+web = "http://[IP]:[PORT:80]/"
+options = "--tmpfs /run:exec,size=64M --tmpfs /var/log"
+[app.pages]
+project = "https://flightaware.com/adsb/piaware/"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Map, instead of 80"
+[[app.ports]]
+outside = 30005
+inside = 30005
+protocol = "tcp"
+title = "Beast output"
+advanced = true
+[[app.ports]]
+outside = 30003
+inside = 30003
+protocol = "tcp"
+title = "SBS output"
+advanced = true
+[[app.variables]]
+name = "FEEDER_ID"
+value = ""
+title = "FlightAware feeder id"
+[[app.variables]]
+name = "RECEIVER_TYPE"
+value = "rtlsdr"
+title = "Receiver kind"
+choices = ["rtlsdr", "relay", "bladerf", "sdrplay"]
+[[app.variables]]
+name = "DUMP1090_DEVICE"
+value = ""
+title = "Stick serial number"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/bus/usb"
+title = "USB, for the radio stick"

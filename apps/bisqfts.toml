@@ -1,0 +1,47 @@
+title = "Bisq"
+kind = "Server"
+about = "Bisq, the decentralised bitcoin exchange, as a window in the browser; the image installs the official Bisq release after checking its signature."
+note = "Bisq needs a lot of memory (up to 8 GB here)."
+maker = "Bisq"
+packer = "jaclas"
+licence = "MIT"
+source = "https://github.com/jaclas/bisqfts"
+docs = "https://bisq.wiki"
+
+[app]
+image = "ghcr.io/jaclas/bisqfts:latest"
+web = "http://[IP]:[PORT:5808]/"
+options = "--memory=8g"
+[app.pages]
+project = "https://bisq.network"
+[[app.ports]]
+outside = 5808
+inside = 5800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Wallet and settings"
+advanced = true
+[[app.variables]]
+name = "VNC_PASSWORD"
+value = ""
+title = "Password for the page"
+secret = true
+required = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "0077"
+title = "Umask"
+advanced = true

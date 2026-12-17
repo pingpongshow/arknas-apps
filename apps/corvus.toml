@@ -1,0 +1,39 @@
+title = "Corvus"
+kind = "Server"
+about = "A reverse proxy with free Let's Encrypt certificates, as easy as Nginx Proxy Manager, plus attack blocking (WAF rules, auto-bans, rate limits, a browser challenge), access queues and live traffic."
+note = "The admin console is HTTPS with its own certificate at first. The one-time setup token is in its log. Forward your router's ports 80 and 443 to the site ports."
+maker = "corvus-gateway"
+licence = "Apache-2.0"
+source = "https://github.com/corvus-gateway/corvus"
+docs = "https://corvusgateway.org/docs/"
+
+[app]
+image = "ghcr.io/corvus-gateway/gateway:latest"
+web = "https://[IP]:[PORT:9443]/"
+[app.pages]
+project = "https://corvusgateway.org"
+[[app.ports]]
+outside = 9443
+inside = 9443
+protocol = "tcp"
+title = "Admin console"
+[[app.ports]]
+outside = 1880
+inside = 80
+protocol = "tcp"
+title = "Sites (HTTP)"
+[[app.ports]]
+outside = 18443
+inside = 443
+protocol = "tcp"
+title = "Sites (HTTPS)"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, certificates and keys"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

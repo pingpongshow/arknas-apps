@@ -1,0 +1,56 @@
+title = "tofa"
+kind = "Media"
+about = "A media server for films and shows that runs everything, its database and backups included, in one container, for the web, Apple TV and phones."
+note = "It isn't open source. Signs in to your tofa account; free, with an optional paid Supporter tier."
+maker = "tofa"
+licence = "Proprietary, free to use"
+source = "https://tofa.tv/"
+docs = "https://tofa.tv/"
+
+[app]
+image = "ghcr.io/tofatv/tofa:latest"
+web = "http://[IP]:[PORT:33333]/"
+options = "--init --shm-size=512m --ulimit nofile=65536:65536 --stop-timeout=30"
+[app.pages]
+project = "https://tofa.tv/"
+[[app.ports]]
+outside = 33333
+inside = 33333
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, backups and transcode cache"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Films and shows"
+required = true
+[[app.variables]]
+name = "ADVERTISED_LAN_IP"
+value = "{host}"
+title = "Server address for apps at home"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "0022"
+title = "Mask for new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

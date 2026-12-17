@@ -1,0 +1,23 @@
+title = "TuxMate"
+kind = "Server"
+about = "A web tool that makes install scripts for Linux distributions: pick the apps you want, then copy one command or a full script."
+maker = "abusoww"
+licence = "GPL-3.0"
+source = "https://github.com/abusoww/tuxmate"
+docs = "https://github.com/abusoww/tuxmate#readme"
+
+[app]
+image = "ghcr.io/abusoww/tuxmate:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/abusoww/tuxmate"
+[[app.ports]]
+outside = 3000
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

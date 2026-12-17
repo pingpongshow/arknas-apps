@@ -1,0 +1,41 @@
+title = "LanLens"
+kind = "Server"
+about = "Finds the devices on your network by MAC and IP, keeps an inventory with notes, scans ports, and shows changes and the network's layout."
+note = "Uses the server's own network, as its docs require for finding devices. First sign-in is admin and admin; it asks for a new password. Scan only networks you own."
+maker = "AlexRosbach"
+licence = "MIT"
+source = "https://github.com/AlexRosbach/LanLens"
+docs = "https://github.com/AlexRosbach/LanLens#readme"
+
+[app]
+network = "host"
+image = "alexrosbach/lanlens:latest"
+web = "http://[IP]:[PORT:7765]/"
+options = "--cap-add NET_ADMIN --cap-add NET_RAW"
+[app.pages]
+project = "https://github.com/AlexRosbach/LanLens"
+[[app.ports]]
+outside = 7765
+inside = 7765
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "LANLENS_PORT"
+value = "7765"
+title = "Web page port"
+advanced = true
+[[app.variables]]
+name = "BACKEND_PORT"
+value = "17765"
+title = "Inner port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

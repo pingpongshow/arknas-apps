@@ -1,0 +1,24 @@
+title = "PassForge"
+kind = "Server"
+about = "Checks password strength with zxcvbn and entropy, checks passwords against known breaches privately, and makes strong passphrases."
+maker = "JPetovello"
+licence = "AGPL-3.0"
+source = "https://github.com/JPetovello/PassForge"
+docs = "https://github.com/JPetovello/PassForge#readme"
+
+[app]
+image = "ghcr.io/jpetovello/passforge:latest"
+web = "http://[IP]:[PORT:5150]/"
+options = "--read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777 --cap-drop=ALL --security-opt=no-new-privileges:true"
+[app.pages]
+project = "https://github.com/JPetovello/PassForge"
+[[app.ports]]
+outside = 5150
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "REDIS_URL"
+value = "memory://"
+title = "Rate-limit store"
+advanced = true

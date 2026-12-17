@@ -1,0 +1,65 @@
+title = "CUPS Label Crop"
+kind = "Server"
+about = "A CUPS print server with AirPrint and a Label Crop queue: print an A4 or Letter shipping label from a phone and it is cropped, turned and printed on a 4x6 label printer."
+note = "Uses host networking, which AirPrint needs. Uses port 631, so it can't run with CUPS AirPrint. Add your label printer on its page, then name it below."
+maker = "DyingMisery"
+licence = "GPL-3.0"
+source = "https://github.com/DyingMisery/cups-label-crop"
+docs = "https://github.com/DyingMisery/cups-label-crop#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/dyingmisery/cups-label-crop:latest"
+web = "http://[IP]:[PORT:631]/"
+[app.pages]
+project = "https://github.com/DyingMisery/cups-label-crop"
+[[app.ports]]
+outside = 631
+inside = 631
+protocol = "tcp"
+title = "Web page and printing"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Printers, drivers and settings"
+advanced = true
+[[app.variables]]
+name = "CUPSADMIN"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "CUPSPASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "TARGET_PRINTER"
+value = "Label_Printer"
+title = "Label printer queue"
+[[app.variables]]
+name = "LABEL_WIDTH_IN"
+value = "4"
+title = "Label width (inches)"
+advanced = true
+[[app.variables]]
+name = "LABEL_HEIGHT_IN"
+value = "6"
+title = "Label height (inches)"
+advanced = true
+[[app.variables]]
+name = "DEFAULT_SHEET"
+value = "A4"
+title = "Sheet size"
+advanced = true
+choices = ["A4", "Letter"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/bus/usb"
+inside = "/dev/bus/usb"
+title = "USB printers"
+advanced = true

@@ -1,0 +1,41 @@
+title = "Dirflux"
+kind = "Files"
+about = "A two-pane file manager in the browser with uploads, previews, editing and share links, limited to one folder."
+note = "Sign in with the first admin password set here."
+show = ["INITIAL_ADMIN_PASSWORD"]
+maker = "marcvandecoevering"
+licence = "BSD-2-Clause"
+source = "https://github.com/marcvandecoevering/Dirflux"
+docs = "https://github.com/marcvandecoevering/Dirflux#readme"
+
+[app]
+image = "ghcr.io/marcvandecoevering/dirflux:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--read-only --cap-drop ALL --cap-add CHOWN --cap-add FOWNER --cap-add DAC_OVERRIDE --cap-add SETUID --cap-add SETGID --security-opt no-new-privileges --tmpfs /tmp"
+[app.pages]
+project = "https://github.com/marcvandecoevering/Dirflux"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Accounts and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/files"
+title = "Files"
+required = true
+[[app.variables]]
+name = "INITIAL_ADMIN_PASSWORD"
+value = "{secret}"
+title = "First admin password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

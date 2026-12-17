@@ -1,0 +1,66 @@
+title = "UI Toolkit"
+kind = "Server"
+about = "A set of tools for UniFi networks: a dashboard, Wi-Fi Stalker to follow devices between access points, Threat Watch for IPS events, House Arrest for device rules, and Network Pulse."
+note = "In this local mode its page has no sign-in, so keep it on the home network. Connect it to your UniFi controller on its page or with the variables below."
+maker = "Crosstalk Solutions"
+licence = "MIT"
+source = "https://github.com/Crosstalk-Solutions/unifi-toolkit"
+docs = "https://github.com/Crosstalk-Solutions/unifi-toolkit#readme"
+
+[app]
+image = "ghcr.io/crosstalk-solutions/unifi-toolkit:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/Crosstalk-Solutions/unifi-toolkit"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "ENCRYPTION_KEY"
+value = "{secret}AAAAAAAAAAAAAAAAA="
+title = "Encryption key"
+help = "Keep a copy: it encrypts the stored controller sign-in."
+secret = true
+advanced = true
+[[app.variables]]
+name = "DEPLOYMENT_TYPE"
+value = "local"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "UNIFI_CONTROLLER_URL"
+value = ""
+title = "UniFi controller address"
+[[app.variables]]
+name = "UNIFI_API_KEY"
+value = ""
+title = "UniFi API key"
+secret = true
+[[app.variables]]
+name = "UNIFI_SITE_ID"
+value = "default"
+title = "Site"
+advanced = true
+[[app.variables]]
+name = "UNIFI_VERIFY_SSL"
+value = "false"
+title = "Check the controller's certificate"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "DATABASE_URL"
+value = "sqlite+aiosqlite:///./data/unifi_toolkit.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

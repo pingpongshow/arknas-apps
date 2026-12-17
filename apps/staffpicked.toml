@@ -1,0 +1,29 @@
+title = "StaffPicked"
+kind = "Media"
+about = "Builds collections and playlists on Emby and Jellyfin from MDBList, Trakt or your own Markdown lists, kept in sync on a schedule, with artwork from TMDB, fanart.tv or your own files."
+note = "The first visit runs a setup screen to connect your media server."
+maker = "cj0r"
+licence = "GPL-3.0"
+source = "https://github.com/cj0r/staffpicked"
+docs = "https://github.com/cj0r/staffpicked/blob/main/docs/README.md"
+
+[app]
+image = "cj0r/staffpicked:latest"
+web = "http://[IP]:[PORT:9343]/"
+[app.pages]
+project = "https://github.com/cj0r/staffpicked"
+[[app.ports]]
+outside = 9343
+inside = 9343
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and artwork"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

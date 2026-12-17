@@ -1,0 +1,54 @@
+title = "Synapse"
+kind = "Server"
+about = "A Matrix server for chat and calls, which Element and other Matrix apps connect to, and which can talk to other Matrix servers."
+note = "Its settings file is made at the first start, with SQLite as database; edit homeserver.yaml in its folder for more. Make the first account with register_new_matrix_user in its console at Docker."
+maker = "Element"
+licence = "AGPL-3.0"
+source = "https://github.com/element-hq/synapse"
+docs = "https://element-hq.github.io/synapse/latest/"
+help = "https://matrix.to/#/#synapse:matrix.org"
+needs = ["A domain name of your own, to talk to other servers."]
+
+[group]
+project = "https://matrix.org"
+env = '''
+PORT=8008
+DATA={data}
+NAME={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  setup:
+    image: matrixdotorg/synapse:latest
+    command: generate
+    volumes:
+      - ${DATA}:/data
+    environment:
+      SYNAPSE_SERVER_NAME: ${NAME}
+      SYNAPSE_REPORT_STATS: "no"
+      UID: "99"
+      GID: "100"
+    restart: "no"
+  synapse:
+    image: matrixdotorg/synapse:latest
+    ports: ["${PORT}:8008"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8008]/"
+    volumes:
+      - ${DATA}:/data
+    environment:
+      TZ: ${TZ}
+      UID: "99"
+      GID: "100"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "NAME"
+title = "Name of the server"
+help = "The domain in the users' names, such as example.org. It can't be changed later."
+kind = "text"

@@ -1,0 +1,32 @@
+title = "Alertmanager"
+kind = "Server"
+about = "Takes the warnings of Prometheus, groups them, and sends them by mail, chat or other ways."
+note = "At first it sends nothing anywhere. To choose where warnings go, put your own alertmanager.yml into a folder and add that folder at /etc/alertmanager."
+maker = "Prometheus"
+licence = "Apache-2.0"
+source = "https://github.com/prometheus/alertmanager"
+docs = "https://prometheus.io/docs/alerting/latest/alertmanager/"
+help = "https://prometheus.io/community/"
+needs = ["Prometheus."]
+
+[app]
+image = "prom/alertmanager:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:9093]/"
+[app.pages]
+project = "https://prometheus.io"
+[[app.ports]]
+outside = 9093
+inside = 9093
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/alertmanager"
+title = "Silences and state"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

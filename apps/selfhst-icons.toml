@@ -1,0 +1,39 @@
+title = "selfh.st icons"
+kind = "Server"
+about = "Serves the selfh.st collection of app logos and icons over HTTP for dashboards, fetched from its CDN or from your own folders, with colour variants."
+maker = "selfh.st"
+licence = "MIT"
+source = "https://github.com/selfhst/icons-server"
+docs = "https://github.com/selfhst/icons-server#readme"
+
+[app]
+image = "ghcr.io/selfhst/icons:latest"
+web = "http://[IP]:[PORT:4050]/"
+[app.pages]
+project = "https://selfh.st/icons"
+[[app.ports]]
+outside = 4050
+inside = 4050
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/custom"
+inside = "/app/icons/custom"
+title = "Your own icons"
+advanced = true
+[[app.variables]]
+name = "ICON_SOURCE"
+value = "remote"
+title = "Icon source"
+advanced = true
+choices = ["remote", "local", "hybrid"]
+[[app.variables]]
+name = "PRIMARY_COLOR"
+value = "0f60d9"
+title = "Primary colour (hex)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

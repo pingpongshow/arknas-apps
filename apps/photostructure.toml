@@ -1,0 +1,45 @@
+title = "PhotoStructure"
+kind = "Media"
+about = "Gathers your photos and videos from all your folders into one library by date, removes copies and makes them easy to browse."
+note = "It isn't open source; the free version has some limits. It asks on first start whether to install FFmpeg for videos."
+maker = "PhotoStructure"
+licence = "PhotoStructure's own licence"
+source = "https://github.com/photostructure/photostructure-for-servers"
+docs = "https://photostructure.com/server/photostructure-for-docker/"
+
+[app]
+image = "photostructure/server:stable"
+web = "http://[IP]:[PORT:1787]/"
+[app.pages]
+project = "https://photostructure.com"
+[[app.ports]]
+outside = 1787
+inside = 1787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/ps/library"
+title = "Library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/photos"
+title = "Photos to import"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

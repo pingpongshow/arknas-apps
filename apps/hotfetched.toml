@@ -1,0 +1,34 @@
+title = "HotFetched"
+kind = "Home"
+about = "A 3D-printer firmware workshop: pick a mainboard, import Marlin or Klipper source, change settings and build firmware in the browser."
+note = "The build tools take 1 to 2 GB on first use."
+maker = "pumpkinpieman"
+licence = "MIT"
+source = "https://github.com/pumpkinpieman/HotFetched"
+docs = "https://github.com/pumpkinpieman/HotFetched#readme"
+
+[app]
+image = "ghcr.io/pumpkinpieman/hotfetched:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/pumpkinpieman/HotFetched"
+[[app.ports]]
+outside = 16356
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/private"
+inside = "/var/www/html/private"
+title = "Database and projects"
+advanced = true
+[[app.folders]]
+outside = "{data}/platformio"
+inside = "/opt/platformio"
+title = "Build tools"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

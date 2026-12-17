@@ -1,0 +1,63 @@
+title = "Lancache Prefill"
+kind = "Downloads"
+about = "Fills Lancache ahead of time with the Steam, Epic and Battle.net games you pick, on a schedule, so they're already at home when someone installs them."
+note = "Sign in to Steam and pick the games in its console once (below). It reaches Lancache only when the server's name server sends the game shops to Lancache, as Lancache DNS does when it is the router's name server."
+finish = "In its console: su $USER, then cd ${DATA_DIR}/SteamPrefill and ./SteamPrefill select-apps; sign in to Steam and pick the games. For Epic or Battle.net, turn them on in its settings and do the same with EpicPrefill or BattleNetPrefill."
+maker = "tpill90"
+packer = "ich777"
+licence = "MIT"
+source = "https://github.com/tpill90/steam-lancache-prefill"
+docs = "https://github.com/ich777/docker-lancache-prefill#readme"
+needs = ["Lancache, and a name server at home that sends the game shops to it."]
+
+[app]
+image = "ghcr.io/ich777/lancache-prefill:latest"
+[app.pages]
+project = "https://tpill90.github.io/steam-lancache-prefill/"
+[[app.folders]]
+outside = "{data}"
+inside = "/lancacheprefill"
+title = "Its programs, sign-ins and settings"
+advanced = true
+[[app.variables]]
+name = "ENABLE_STEAM"
+value = "true"
+title = "Steam"
+[[app.variables]]
+name = "PREFILL_PARAMS_STEAM"
+value = "--recent"
+title = "SteamPrefill options"
+advanced = true
+[[app.variables]]
+name = "ENABLE_EPIC"
+value = "false"
+title = "Epic Games"
+[[app.variables]]
+name = "ENABLE_BN"
+value = "false"
+title = "Battle.net"
+[[app.variables]]
+name = "CRON_SCHED_GLOBAL"
+value = "0 2 * * *"
+title = "When it runs"
+help = "A cron schedule; every night at 2 by default."
+[[app.variables]]
+name = "UPDATES"
+value = "true"
+title = "Update the prefill programs at start"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

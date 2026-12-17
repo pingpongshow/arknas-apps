@@ -1,0 +1,35 @@
+title = "ddclient"
+kind = "Server"
+about = "Keeps a name at one of many dynamic DNS services pointing to your home, also when your provider changes its address."
+note = "It has no page. Write your service and name into ddclient.conf in its folder; it is made there at the first start."
+maker = "ddclient"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/ddclient/ddclient"
+docs = "https://ddclient.net"
+
+[app]
+image = "lscr.io/linuxserver/ddclient:latest"
+[app.pages]
+project = "https://ddclient.net"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+help = "ddclient.conf is here."
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

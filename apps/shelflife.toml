@@ -1,0 +1,89 @@
+title = "Shelflife"
+kind = "Media"
+about = "Finds the biggest, least-watched movies and shows in your Plex libraries from Tautulli's watch history, so you can reclaim the space, with optional deleting through Sonarr and Radarr."
+note = "Needs Tautulli."
+maker = "au12"
+licence = "MIT"
+source = "https://github.com/au12/shelflife"
+docs = "https://github.com/au12/shelflife#readme"
+
+[app]
+image = "ghcr.io/au12/shelflife:latest"
+web = "http://[IP]:[PORT:8585]/"
+[app.pages]
+project = "https://github.com/au12/shelflife"
+[[app.ports]]
+outside = 8585
+inside = 8585
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and poster cache"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/storage/Array"
+title = "Storage, for free space"
+required = true
+advanced = true
+read_only = true
+[[app.variables]]
+name = "TAUTULLI_URL"
+value = ""
+title = "Tautulli address"
+[[app.variables]]
+name = "TAUTULLI_API_KEY"
+value = ""
+title = "Tautulli API key"
+secret = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+advanced = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+advanced = true
+[[app.variables]]
+name = "SONARR_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+advanced = true
+[[app.variables]]
+name = "RADARR_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "AUTH_USER"
+value = ""
+title = "Login user"
+advanced = true
+[[app.variables]]
+name = "AUTH_PASS"
+value = ""
+title = "Login password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

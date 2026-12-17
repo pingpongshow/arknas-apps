@@ -1,0 +1,42 @@
+title = "Ultra Explorer"
+kind = "Files"
+about = "A file explorer for cloud storage and server folders, built on rclone: browse, copy, move and sync files between about 40 storage providers, with share links."
+note = "Closed source; a free version with paid Pro and Lifetime plans. Set the admin password here or in the browser."
+maker = "Sudo-Rahman"
+licence = "Proprietary"
+source = "https://ultra-explorer.app"
+docs = "https://ultra-explorer.app"
+
+[app]
+image = "ghcr.io/sudo-rahman/ultra-explorer:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:7373]/"
+options = "--read-only --tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777 --cap-drop ALL --security-opt no-new-privileges:true"
+[app.pages]
+project = "https://ultra-explorer.app"
+[[app.ports]]
+outside = 7373
+inside = 7373
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/mnt/local"
+title = "Local files"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and storage logins"
+advanced = true
+[[app.variables]]
+name = "ULTRA_ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+help = "At least 12 characters."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

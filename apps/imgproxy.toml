@@ -1,0 +1,34 @@
+title = "imgproxy"
+kind = "Media"
+about = "Resizes, crops and converts pictures on the fly for web sites, from addresses that name the picture and the changes."
+note = "Addresses must be signed with its key and salt; both were made up for you and are in its variables."
+maker = "imgproxy"
+licence = "MIT"
+source = "https://github.com/imgproxy/imgproxy"
+docs = "https://docs.imgproxy.net"
+
+[app]
+image = "darthsim/imgproxy:latest"
+web = "http://[IP]:[PORT:8165]/"
+[app.pages]
+project = "https://imgproxy.net"
+[[app.ports]]
+outside = 8165
+inside = 8080
+protocol = "tcp"
+title = "Pictures"
+[[app.variables]]
+name = "IMGPROXY_KEY"
+value = "{secret:hex64}"
+title = "Key"
+secret = true
+[[app.variables]]
+name = "IMGPROXY_SALT"
+value = "{secret:hex64}"
+title = "Salt"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

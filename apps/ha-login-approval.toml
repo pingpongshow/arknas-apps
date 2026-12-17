@@ -1,0 +1,70 @@
+title = "HA Login Approval"
+kind = "Home"
+about = "Passwordless sign-in approved from a Home Assistant push notification on your phone; works as an OIDC identity provider for ZITADEL, Keycloak, Authentik and others."
+note = "Needs Home Assistant with its phone app, a long-lived access token, and an identity provider reached over HTTPS."
+maker = "Nebur692"
+licence = "MIT"
+source = "https://github.com/Nebur692/ha-login-approval"
+docs = "https://github.com/Nebur692/ha-login-approval#readme"
+
+[app]
+image = "ghcr.io/nebur692/ha-login-approval:latest"
+web = "http://[IP]:[PORT:8000]/admin"
+[app.pages]
+project = "https://github.com/Nebur692/ha-login-approval"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Admin page and sign-in"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "HA_BASE_URL"
+value = ""
+title = "Home Assistant address"
+required = true
+[[app.variables]]
+name = "HA_TOKEN"
+value = ""
+title = "Home Assistant token"
+secret = true
+required = true
+[[app.variables]]
+name = "ADMIN_USERNAME"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "IDP_ISSUER_URL"
+value = ""
+title = "Identity provider HTTPS address"
+required = true
+[[app.variables]]
+name = "IDP_CLIENT_ID"
+value = ""
+title = "Client ID"
+required = true
+[[app.variables]]
+name = "IDP_CLIENT_SECRET"
+value = "{secret}{secret}"
+title = "Client secret"
+secret = true
+[[app.variables]]
+name = "IDP_CLIENT_REDIRECT_URI"
+value = ""
+title = "Redirect address"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

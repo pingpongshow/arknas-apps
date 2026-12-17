@@ -1,0 +1,67 @@
+title = "Navidrome Wrapped"
+kind = "Media"
+about = "A year-in-music recap from your ListenBrainz or Last.fm history and your Navidrome server, built per month and per year with a generated design."
+note = "Needs a ListenBrainz or Last.fm account."
+maker = "Quinta0"
+licence = "GPL-3.0"
+source = "https://github.com/Quinta0/navidrome-wrapped"
+docs = "https://github.com/Quinta0/navidrome-wrapped#readme"
+
+[app]
+image = "ghcr.io/quinta0/navidrome-wrapped:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Quinta0/navidrome-wrapped"
+[[app.ports]]
+outside = 8085
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Recaps and cache"
+advanced = true
+[[app.variables]]
+name = "LB_USER"
+value = ""
+title = "ListenBrainz user"
+[[app.variables]]
+name = "LB_TOKEN"
+value = ""
+title = "ListenBrainz token"
+secret = true
+[[app.variables]]
+name = "LASTFM_USER"
+value = ""
+title = "Last.fm user"
+[[app.variables]]
+name = "LASTFM_KEY"
+value = ""
+title = "Last.fm API key"
+secret = true
+[[app.variables]]
+name = "ND_URL"
+value = ""
+title = "Navidrome address"
+[[app.variables]]
+name = "ND_USER"
+value = ""
+title = "Navidrome user"
+[[app.variables]]
+name = "ND_PASS"
+value = ""
+title = "Navidrome password"
+secret = true
+[[app.variables]]
+name = "REFRESH"
+value = "both"
+title = "Recaps"
+advanced = true
+choices = ["both", "month", "year"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

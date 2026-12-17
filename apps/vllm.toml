@@ -1,0 +1,45 @@
+title = "vLLM"
+kind = "Server"
+about = "Runs a large language model from Hugging Face fast on NVIDIA cards, with an interface like OpenAI's."
+note = "It serves the one model named at Command; change it there. Models are fetched at the first start and kept here. Open WebUI and other programs can use it."
+show = ["VLLM_API_KEY"]
+maker = "vLLM"
+licence = "Apache-2.0"
+source = "https://github.com/vllm-project/vllm"
+docs = "https://docs.vllm.ai"
+needs = ["An NVIDIA graphics card with enough memory for the model."]
+
+[app]
+image = "vllm/vllm-openai:latest"
+web = "http://[IP]:[PORT:8000]/docs"
+command = "Qwen/Qwen3-0.6B"
+options = "--gpus all --ipc host"
+[app.pages]
+project = "https://docs.vllm.ai"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Interface"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.cache/huggingface"
+title = "Models"
+advanced = true
+[[app.variables]]
+name = "HF_TOKEN"
+value = ""
+title = "Hugging Face token"
+help = "For models that need an account."
+secret = true
+[[app.variables]]
+name = "VLLM_API_KEY"
+value = "{secret}"
+title = "Key"
+help = "Programs give it to use it. It was made up for you."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

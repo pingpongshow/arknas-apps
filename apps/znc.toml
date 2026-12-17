@@ -1,0 +1,41 @@
+title = "ZNC"
+kind = "Server"
+about = "Stays on IRC for you, keeps what was said while you were away, and lets several devices share one connection."
+note = "Sign in to its page as admin with the password admin, then change it."
+maker = "ZNC"
+packer = "LinuxServer.io"
+licence = "Apache-2.0"
+source = "https://github.com/znc/znc"
+docs = "https://wiki.znc.in"
+
+[app]
+image = "lscr.io/linuxserver/znc:latest"
+web = "http://[IP]:[PORT:6501]/"
+[app.pages]
+project = "https://znc.in"
+[[app.ports]]
+outside = 6501
+inside = 6501
+protocol = "tcp"
+title = "Web page and IRC"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings and logs"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

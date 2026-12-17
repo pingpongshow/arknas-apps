@@ -1,0 +1,51 @@
+title = "XPipe Webtop"
+kind = "Server"
+about = "XPipe, a hub for shell connections, remote files and terminals across all your servers, in a desktop in the browser."
+note = "Its page is at https, with its own certificate. Some features need a paid XPipe licence."
+show = ["PASSWORD"]
+maker = "XPipe"
+licence = "Apache-2.0, some parts paid"
+source = "https://github.com/xpipe-io/xpipe"
+docs = "https://github.com/xpipe-io/xpipe-webtop#readme"
+
+[app]
+image = "ghcr.io/xpipe-io/xpipe-webtop:latest"
+web = "https://[IP]:[PORT:3001]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://xpipe.io"
+[[app.ports]]
+outside = 3007
+inside = 3001
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and home folder"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = "abc"
+title = "Name to sign in with"
+[[app.variables]]
+name = "PASSWORD"
+value = "{secret}"
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

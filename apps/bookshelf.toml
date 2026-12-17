@@ -1,0 +1,50 @@
+title = "Bookshelf"
+kind = "Downloads"
+about = "A revival of Readarr: manages an ebook or audiobook collection for Usenet and BitTorrent users, follows authors' new books by RSS, and grabs, sorts and renames them. This build uses Hardcover for book data."
+note = "Open its page, then add a root folder, a download client and indexers. One instance handles one kind, ebooks or audiobooks."
+maker = "pennydreadful"
+licence = "GPL-3.0"
+source = "https://github.com/pennydreadful/bookshelf"
+docs = "https://github.com/pennydreadful/bookshelf#getting-started"
+
+[app]
+image = "ghcr.io/pennydreadful/bookshelf:hardcover"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://github.com/pennydreadful/bookshelf"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Books library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Download client's finished folder"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

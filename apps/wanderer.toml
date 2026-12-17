@@ -1,0 +1,83 @@
+title = "wanderer"
+kind = "Home"
+about = "Keep your hiking, cycling and running trails: upload GPX, FIT or KML tracks, plan routes on the map, log trips, and share lists with others."
+note = "It is three containers that belong together: wanderer, its database and its search. Make your account at the first visit. Route planning and place search use the public OpenStreetMap services by default."
+maker = "Flomp"
+licence = "AGPL-3.0"
+source = "https://github.com/Flomp/wanderer"
+docs = "https://wanderer.to/run/installation/docker"
+
+[group]
+icons = { wanderer-db = "wanderer", wanderer-search = "meilisearch" }
+project = "https://wanderer.to"
+env = '''
+PORT=3028
+DATA={data}
+MEILI_KEY={secret}
+ENCRYPTION_KEY={secret}wander
+PROXY_SECRET={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  wanderer:
+    image: flomp/wanderer-web:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      ORIGIN: http://${HOST}:${PORT}
+      MEILI_URL: http://wanderer-search:7700
+      MEILI_MASTER_KEY: ${MEILI_KEY}
+      POCKETBASE_ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      POCKETBASE_PROXY_SECRET: ${PROXY_SECRET}
+      PUBLIC_POCKETBASE_URL: http://wanderer-db:8090
+      UPLOAD_FOLDER: /app/uploads
+      BODY_SIZE_LIMIT: 2G
+    volumes:
+      - ${DATA}/uploads:/app/uploads
+    depends_on:
+      wanderer-search:
+        condition: service_healthy
+      wanderer-db:
+        condition: service_healthy
+    restart: unless-stopped
+  wanderer-db:
+    image: flomp/wanderer-db:latest
+    environment:
+      TZ: ${TZ}
+      ORIGIN: http://${HOST}:${PORT}
+      MEILI_URL: http://wanderer-search:7700
+      MEILI_MASTER_KEY: ${MEILI_KEY}
+      POCKETBASE_ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      POCKETBASE_PROXY_SECRET: ${PROXY_SECRET}
+    volumes:
+      - ${DATA}/pb_data:/pb_data
+      - ${DATA}/plugins:/data/plugins
+    depends_on:
+      wanderer-search:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/curl", "--fail", "http://localhost:8090/health"]
+      interval: 15s
+      retries: 10
+      start_period: 20s
+      timeout: 10s
+    restart: unless-stopped
+  wanderer-search:
+    image: getmeili/meilisearch:v1.36.0
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_KEY}
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - ${DATA}/search:/meili_data/data.ms
+    healthcheck:
+      test: curl --fail http://localhost:7700/health || exit 1
+      interval: 15s
+      retries: 10
+      start_period: 20s
+      timeout: 10s
+    restart: unless-stopped
+'''

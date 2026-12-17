@@ -1,0 +1,39 @@
+title = "SelfAuthenticator"
+kind = "Server"
+about = "A zero-knowledge vault for two-factor (TOTP) codes, end-to-end encrypted, as your own alternative to Authy."
+note = "Turn off registration after making your account."
+maker = "s3lfcod3r"
+licence = "Proprietary"
+source = "https://github.com/s3lfcod3r/selfauthenticator"
+docs = "https://github.com/s3lfcod3r/selfauthenticator#readme"
+
+[app]
+image = "ghcr.io/s3lfcod3r/selfauthenticator:latest"
+web = "http://[IP]:[PORT:8091]/"
+[app.pages]
+project = "https://github.com/s3lfcod3r/selfauthenticator"
+[[app.ports]]
+outside = 8091
+inside = 8091
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Encrypted vault"
+advanced = true
+[[app.variables]]
+name = "SELFAUTH_SECRET"
+value = "{secret}{secret}"
+title = "Master secret"
+secret = true
+[[app.variables]]
+name = "SELFAUTH_ALLOW_REGISTRATION"
+value = "true"
+title = "Allow registration"
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

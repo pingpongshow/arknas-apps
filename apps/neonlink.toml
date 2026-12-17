@@ -1,0 +1,34 @@
+title = "NeonLink"
+kind = "Home"
+about = "A bookmark page for your links, in groups, with tags, search and your own backgrounds."
+note = "Its page has no password."
+maker = "NeonLink"
+licence = "MIT"
+source = "https://github.com/AlexSciFier/neonlink"
+docs = "https://github.com/AlexSciFier/neonlink#readme"
+
+[app]
+image = "alexscifier/neonlink:latest"
+web = "http://[IP]:[PORT:3333]/"
+[app.pages]
+project = "https://github.com/AlexSciFier/neonlink"
+[[app.ports]]
+outside = 3333
+inside = 3333
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Its bookmarks"
+advanced = true
+[[app.folders]]
+outside = "{data}/backgrounds"
+inside = "/app/public/static/media/background"
+title = "Backgrounds"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

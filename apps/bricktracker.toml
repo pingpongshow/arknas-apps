@@ -1,0 +1,76 @@
+title = "BrickTracker"
+kind = "Home"
+about = "Organises and tracks LEGO sets, parts and minifigures using Rebrickable data, with missing and damaged pieces, wishlists and storage."
+note = "Needs a free Rebrickable API key."
+show = ["BK_AUTHENTICATION_KEY"]
+maker = "FrederikBaerentsen"
+licence = "MIT"
+source = "https://gitea.baerentsen.space/FrederikBaerentsen/BrickTracker"
+docs = "https://gitea.baerentsen.space/FrederikBaerentsen/BrickTracker"
+
+[app]
+image = "gitea.baerentsen.space/frederikbaerentsen/bricktracker:latest"
+web = "http://[IP]:[PORT:3333]/"
+[app.pages]
+project = "https://gitea.baerentsen.space/FrederikBaerentsen/BrickTracker"
+[[app.ports]]
+outside = 3333
+inside = 3333
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/parts"
+inside = "/app/static/parts"
+title = "Part images"
+advanced = true
+[[app.folders]]
+outside = "{data}/sets"
+inside = "/app/static/sets"
+title = "Set images"
+advanced = true
+[[app.folders]]
+outside = "{data}/minifigures"
+inside = "/app/static/minifigures"
+title = "Minifigure images"
+advanced = true
+[[app.folders]]
+outside = "{data}/instructions"
+inside = "/app/static/instructions"
+title = "Instructions"
+advanced = true
+[[app.variables]]
+name = "BK_REBRICKABLE_API_KEY"
+value = ""
+title = "Rebrickable API key"
+secret = true
+[[app.variables]]
+name = "BK_DOMAIN_NAME"
+value = "http://{host}:3333"
+title = "Address in the browser"
+[[app.variables]]
+name = "BK_AUTHENTICATION_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "BK_AUTHENTICATION_KEY"
+value = "{secret}{secret}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "BK_TIMEZONE"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

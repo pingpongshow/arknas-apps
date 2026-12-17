@@ -1,0 +1,51 @@
+title = "TimeTagger"
+kind = "Home"
+about = "Time tracking on an interactive timeline: record what you work on with #tags, see days, weeks and years at a glance, get reports per tag and export them, and keep using it offline."
+note = "Sign-in needs a line of the form name:hash; make one at timetagger.app/cred and paste it into Sign-in below. Several lines can be joined with commas."
+maker = "Almar Klein"
+licence = "GPL-3.0"
+source = "https://github.com/almarklein/timetagger"
+docs = "https://github.com/almarklein/timetagger#install-and-run"
+
+[app]
+image = "ghcr.io/almarklein/timetagger:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://timetagger.app/"
+[[app.ports]]
+outside = 8240
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/_timetagger"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TIMETAGGER_BIND"
+value = "0.0.0.0:80"
+title = "Listen address inside"
+advanced = true
+[[app.variables]]
+name = "TIMETAGGER_DATADIR"
+value = "/opt/_timetagger"
+title = "Data path inside"
+advanced = true
+[[app.variables]]
+name = "TIMETAGGER_LOG_LEVEL"
+value = "info"
+title = "Log level"
+advanced = true
+[[app.variables]]
+name = "TIMETAGGER_CREDENTIALS"
+value = ""
+title = "Sign-in"
+help = "name:hash from timetagger.app/cred"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

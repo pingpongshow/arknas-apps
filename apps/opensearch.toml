@@ -1,0 +1,49 @@
+title = "OpenSearch"
+kind = "Server"
+about = "Searches and analyses large amounts of text and logs, for other programs."
+note = "It has no page of its own; OpenSearch Dashboards shows it. It answers over https with a certificate of its own."
+maker = "OpenSearch Software Foundation"
+licence = "Apache-2.0"
+source = "https://github.com/opensearch-project/OpenSearch"
+docs = "https://docs.opensearch.org/latest/"
+help = "https://forum.opensearch.org"
+needs = ["At least 2 GB of memory."]
+
+[app]
+image = "opensearchproject/opensearch:3"
+user = "99:0"
+[app.pages]
+project = "https://opensearch.org"
+[[app.ports]]
+outside = 9200
+inside = 9200
+protocol = "tcp"
+title = "For other programs"
+[[app.folders]]
+outside = "{data}"
+inside = "/usr/share/opensearch/data"
+title = "Its index"
+advanced = true
+[[app.variables]]
+name = "discovery.type"
+value = "single-node"
+title = "One server only"
+advanced = true
+[[app.variables]]
+name = "OPENSEARCH_INITIAL_ADMIN_PASSWORD"
+value = "{secret}-x"
+title = "Password of the user admin"
+help = "It was made up for you. Keep a copy. It needs capitals, small letters, digits and a sign."
+secret = true
+required = true
+[[app.variables]]
+name = "OPENSEARCH_JAVA_OPTS"
+value = "-Xms1g -Xmx1g"
+title = "Memory"
+help = "Both values the same, at most half the memory it may use."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

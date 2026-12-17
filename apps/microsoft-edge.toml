@@ -1,0 +1,56 @@
+title = "Microsoft Edge"
+kind = "Home"
+about = "The Microsoft Edge browser, in a window in the browser, with its profile kept between starts."
+note = "Its page has no password; keep it on the home network. It updates Edge at each start when the version is latest."
+maker = "Microsoft"
+packer = "ich777"
+licence = "Proprietary, free"
+source = "https://github.com/ich777/docker-microsoft-edge"
+docs = "https://github.com/ich777/docker-microsoft-edge#readme"
+
+[app]
+image = "ghcr.io/ich777/microsoft-edge:latest"
+web = "http://[IP]:[PORT:8080]/vnc.html?autoconnect=true"
+options = "--shm-size 2g"
+[app.pages]
+project = "https://www.microsoft.com/edge"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/ms-edge"
+title = "Edge and its profile"
+advanced = true
+[[app.variables]]
+name = "MS_EDGE_V"
+value = "latest"
+title = "Edge version"
+advanced = true
+[[app.variables]]
+name = "EXTRA_PARAMETERS"
+value = ""
+title = "Start options"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "0000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

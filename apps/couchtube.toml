@@ -1,0 +1,24 @@
+title = "CouchTube"
+kind = "Media"
+about = "Plays YouTube videos as TV channels: it schedules playback from your channel lists so every channel feels like live television."
+maker = "ozencb"
+licence = "GPL-3.0"
+source = "https://github.com/ozencb/couchtube"
+docs = "https://github.com/ozencb/couchtube#readme"
+
+[app]
+image = "ghcr.io/ozencb/couchtube:latest"
+web = "http://[IP]:[PORT:8363]/"
+[app.pages]
+project = "https://github.com/ozencb/couchtube"
+[[app.ports]]
+outside = 8363
+inside = 8363
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "READONLY_MODE"
+value = "false"
+title = "Read-only mode"
+choices = ["false", "true"]
+advanced = true

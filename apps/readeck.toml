@@ -1,0 +1,29 @@
+title = "Readeck"
+kind = "Files"
+about = "Saves web pages to read later, with their text and pictures kept on the server, highlights, labels and e-book export."
+note = "The first visit to its page makes the administrator."
+maker = "Readeck"
+licence = "AGPL-3.0"
+source = "https://codeberg.org/readeck/readeck"
+docs = "https://readeck.org/en/docs/"
+
+[app]
+image = "codeberg.org/readeck/readeck:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://readeck.org"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/readeck"
+title = "Its database and saved pages"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

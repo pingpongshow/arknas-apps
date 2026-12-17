@@ -1,0 +1,82 @@
+title = "Domain Watchdog"
+kind = "Server"
+about = "Watches domain names through RDAP: their history, owners and expiry dates, with alerts by email or webhook and an optional order when a domain becomes free."
+note = "It is four containers that belong together: Domain Watchdog, its worker, its database and its message queue. Make your account at the first visit."
+maker = "Maël Gangloff"
+licence = "AGPL-3.0"
+source = "https://github.com/maelgangloff/domain-watchdog"
+docs = "https://domainwatchdog.eu/en/install-config/install/docker-compose/"
+
+[group]
+icons = { domain-watchdog-worker = "domain-watchdog", domain-watchdog-db = "postgres", domain-watchdog-valkey = "valkey" }
+project = "https://domainwatchdog.eu"
+env = '''
+PORT=8142
+DATA={data}
+DB_PASSWORD={secret}
+APP_SECRET={secret}
+JWT_PASSPHRASE={secret}{secret}
+TZ={zone}
+'''
+compose = '''
+x-env: &env
+  TZ: ${TZ}
+  APP_ENV: prod
+  APP_SECRET: ${APP_SECRET}
+  JWT_PASSPHRASE: ${JWT_PASSPHRASE}
+  DATABASE_URL: postgresql://watchdog:${DB_PASSWORD}@domain-watchdog-db:5432/watchdog?serverVersion=16&charset=utf8
+  LOCK_DSN: redis://domain-watchdog-valkey:6379
+  MESSENGER_ASYNC_TRANSPORT_DSN: redis://domain-watchdog-valkey:6379/messages
+  MESSENGER_RDAP_LOW_TRANSPORT_DSN: redis://domain-watchdog-valkey:6379/messages-rdap-low
+  MESSENGER_RDAP_HIGH_TRANSPORT_DSN: redis://domain-watchdog-valkey:6379/messages-rdap-high
+  MESSENGER_CONSUMER_NAME: worker
+  HTTP_SECURE_COOKIE: "false"
+  REGISTRATION_ENABLED: "true"
+  REGISTRATION_VERIFY_EMAIL: "false"
+services:
+  domain-watchdog:
+    image: maelgangloff/domain-watchdog:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      <<: *env
+      SERVER_NAME: ":80"
+    volumes:
+      - ${DATA}/caddy:/data
+      - ${DATA}/content:/app/public/content
+    depends_on:
+      domain-watchdog-db:
+        condition: service_healthy
+      domain-watchdog-valkey:
+        condition: service_started
+    restart: unless-stopped
+  domain-watchdog-worker:
+    image: maelgangloff/domain-watchdog:latest
+    command: php /app/bin/console messenger:consume --all --time-limit=3600
+    environment:
+      <<: *env
+    depends_on:
+      domain-watchdog:
+        condition: service_started
+    restart: unless-stopped
+  domain-watchdog-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: watchdog
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: watchdog
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U watchdog -d watchdog"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  domain-watchdog-valkey:
+    image: valkey/valkey:8
+    volumes:
+      - ${DATA}/valkey:/data
+    restart: unless-stopped
+'''

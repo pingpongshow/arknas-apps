@@ -1,0 +1,53 @@
+title = "rreading-glasses"
+kind = "Media"
+about = "rreading-glasses is a book and author metadata service for Readarr and its forks such as Bookshelf, in place of the retired Readarr metadata server."
+note = "It is two containers that belong together: rreading-glasses and its database. It has no page: set Readarr's metadata source to http://this-server:8788."
+maker = "blampe"
+licence = "GPL-3.0"
+source = "https://github.com/blampe/rreading-glasses"
+docs = "https://github.com/blampe/rreading-glasses#readme"
+
+[group]
+icons = { rreading-glasses-db = "postgres" }
+project = "https://github.com/blampe/rreading-glasses"
+no_page = true
+env = '''
+PORT=8788
+DATA={data}
+DB_PASSWORD={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  rreading-glasses:
+    image: blampe/rreading-glasses:latest
+    entrypoint: ["/main", "serve"]
+    command: ["--upstream=www.goodreads.com"]
+    mem_limit: 512m
+    ports: ["${PORT}:8788"]
+    environment:
+      TZ: ${TZ}
+      POSTGRES_HOST: rreading-glasses-db
+      POSTGRES_DATABASE: rreadingglasses
+      POSTGRES_USER: rreadingglasses
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      rreading-glasses-db:
+        condition: service_healthy
+    restart: unless-stopped
+  rreading-glasses-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: rreadingglasses
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: rreadingglasses
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rreadingglasses -d rreadingglasses"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

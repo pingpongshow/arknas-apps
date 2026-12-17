@@ -1,0 +1,28 @@
+title = "Wordly"
+kind = "Games"
+about = "Daily word games with shared leaderboards: guess the five or six letter word, make words from seven letters, chain words around a square, and more."
+maker = "jakeshake"
+licence = "MIT"
+source = "https://github.com/jakeshake/wordly"
+docs = "https://github.com/jakeshake/wordly#readme"
+
+[app]
+image = "ghcr.io/jakeshake/wordly:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/jakeshake/wordly"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Scores"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

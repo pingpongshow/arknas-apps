@@ -1,0 +1,57 @@
+title = "AI Marketplace Monitor"
+kind = "Home"
+about = "Watches Facebook Marketplace for the items you want, rates each new listing with an AI model, and tells you of good deals by email, phone or chat apps."
+note = "Signs in to your Facebook account in its own browser; if Facebook asks for a CAPTCHA or a code, use Open browser on its page. Its page signs in with the same Facebook name and password. Set the items and the AI service in its config editor."
+maker = "Bo Peng"
+licence = "AGPL-3.0"
+source = "https://github.com/BoPeng/ai-marketplace-monitor"
+docs = "https://github.com/BoPeng/ai-marketplace-monitor#readme"
+needs = ["A Facebook account.", "An AI service key, such as OpenAI, Anthropic or UnitySVC."]
+
+[app]
+image = "ghcr.io/bopeng/ai-marketplace-monitor:latest"
+web = "http://[IP]:[PORT:8467]/"
+[app.pages]
+project = "https://github.com/BoPeng/ai-marketplace-monitor"
+[[app.ports]]
+outside = 8467
+inside = 8467
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings, cache and logs"
+advanced = true
+[[app.variables]]
+name = "FACEBOOK_USERNAME"
+value = ""
+title = "Facebook user name"
+required = true
+[[app.variables]]
+name = "FACEBOOK_PASSWORD"
+value = ""
+title = "Facebook password"
+secret = true
+required = true
+[[app.variables]]
+name = "UNITYSVC_API_KEY"
+value = ""
+title = "UnitySVC key"
+help = "For the default settings; other AI services are set in its config editor."
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

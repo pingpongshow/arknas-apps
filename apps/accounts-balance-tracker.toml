@@ -1,0 +1,54 @@
+title = "Accounts Balance Tracker"
+kind = "Home"
+about = "Tracks your account balances over time: bank, savings, investments, pension, crypto, cash and loans, with totals across currencies and charts."
+note = "Set a login user and password unless it stays on a network you trust."
+show = ["AUTH_PASSWORD"]
+maker = "dodert"
+licence = "GPL-3.0"
+source = "https://github.com/dodert/accounts-balance-tracker"
+docs = "https://github.com/dodert/accounts-balance-tracker#readme"
+
+[app]
+image = "ghcr.io/dodert/accounts-balance-tracker:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/dodert/accounts-balance-tracker"
+[[app.ports]]
+outside = 8085
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "DEFAULT_CURRENCY"
+value = "EUR"
+title = "Default currency"
+[[app.variables]]
+name = "AUTH_USERNAME"
+value = "admin"
+title = "Login user"
+[[app.variables]]
+name = "AUTH_PASSWORD"
+value = "{secret}"
+title = "Login password"
+secret = true
+[[app.variables]]
+name = "AUTH_TOTP"
+value = "false"
+title = "One-time codes"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "BACKUP_KEEP"
+value = "7"
+title = "Daily backups kept"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,98 @@
+title = "Killing Floor server"
+kind = "Games"
+about = "A server for Killing Floor, the cooperative shooter against waves of monsters."
+note = "The game files are downloaded at the first start and can be large; that start takes a while."
+maker = "Tripwire Interactive"
+packer = "docker-steamcmd-server"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-steamcmd-server/tree/killingfloor"
+docs = "https://github.com/ich777/docker-steamcmd-server/tree/killingfloor#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ghcr.io/ich777/steamcmd:killingfloor"
+[app.pages]
+project = "https://www.killingfloorthegame.com"
+[[app.ports]]
+outside = 7707
+inside = 7707
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 7708
+inside = 7708
+protocol = "udp"
+title = "Query"
+[[app.ports]]
+outside = 7717
+inside = 7717
+protocol = "udp"
+title = "GameSpy query"
+[[app.ports]]
+outside = 28852
+inside = 28852
+protocol = "tcp"
+title = "Server browser"
+[[app.ports]]
+outside = 28852
+inside = 28852
+protocol = "udp"
+title = "Server browser"
+[[app.ports]]
+outside = 8075
+inside = 8075
+protocol = "tcp"
+title = "Web admin"
+[[app.ports]]
+outside = 20560
+inside = 20560
+protocol = "udp"
+title = "Steam"
+[[app.folders]]
+outside = "{data}/serverfiles"
+inside = "/serverdata/serverfiles"
+title = "Game files and worlds"
+advanced = true
+[[app.folders]]
+outside = "{data}/steamcmd"
+inside = "/serverdata/steamcmd"
+title = "SteamCMD"
+advanced = true
+[[app.variables]]
+name = "GAME_ID"
+value = "215360"
+title = "Steam app number"
+help = "Add -beta and a branch name for another version."
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = "KF-bioticslab.rom?game=KFmod.KFGameType?VACSecured=true?MaxPlayers=6"
+title = "Start options"
+advanced = true
+[[app.variables]]
+name = "USERNAME"
+value = ""
+title = "Steam user"
+help = "This game server needs a Steam account that owns it."
+required = true
+[[app.variables]]
+name = "PASSWRD"
+value = ""
+title = "Steam password"
+secret = true
+required = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

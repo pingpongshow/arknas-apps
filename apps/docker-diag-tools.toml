@@ -1,0 +1,13 @@
+title = "Diagnostic tools"
+kind = "Server"
+about = "A small Debian container with network troubleshooting tools: curl, ping, arping, iperf3, iproute2, dig, mtr, traceroute, tcpdump and more, used from its console."
+note = "It does nothing on its own; open its console to use the tools."
+maker = "ccmpbll"
+licence = "GPL-3.0"
+source = "https://github.com/ccmpbll/docker-diag-tools"
+docs = "https://github.com/ccmpbll/docker-diag-tools#readme"
+
+[app]
+image = "ccmpbll/docker-diag-tools:latest"
+[app.pages]
+project = "https://github.com/ccmpbll/docker-diag-tools"

@@ -1,0 +1,41 @@
+title = "degoog"
+kind = "Home"
+about = "A search engine that gathers results from many search engines at once, with a plugin and theme store to add sources, answers and looks."
+note = "Set a settings password below: without it anyone who can open its page can install extensions, which run code on the server."
+maker = "degoog-org"
+licence = "AGPL-3.0"
+source = "https://github.com/degoog-org/degoog"
+docs = "https://github.com/degoog-org/degoog#readme"
+
+[app]
+image = "ghcr.io/degoog-org/degoog:latest"
+web = "http://[IP]:[PORT:4444]/"
+[app.pages]
+project = "https://github.com/degoog-org/degoog"
+[[app.ports]]
+outside = 4444
+inside = 4444
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Settings and extensions"
+advanced = true
+[[app.variables]]
+name = "DEGOOG_SETTINGS_PASSWORDS"
+value = ""
+title = "Settings password"
+secret = true
+required = true
+[[app.variables]]
+name = "DEGOOG_BASE_URL"
+value = ""
+title = "Public address"
+help = "Set when it is reached through a reverse proxy."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

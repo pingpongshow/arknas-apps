@@ -1,0 +1,29 @@
+title = "SnapOtter"
+kind = "Files"
+about = "Over 200 tools for images, video, audio and PDFs in one page: shrink, convert, crop, merge and more, all on your own server."
+note = "Sign in as admin with password admin; it asks for a new password."
+maker = "SnapOtter"
+licence = "AGPL-3.0"
+source = "https://github.com/snapotter-hq/SnapOtter"
+docs = "https://docs.snapotter.com"
+
+[app]
+image = "snapotter/snapotter:latest"
+web = "http://[IP]:[PORT:1349]/"
+[app.pages]
+project = "https://snapotter.com"
+[[app.ports]]
+outside = 1349
+inside = 1349
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings and jobs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

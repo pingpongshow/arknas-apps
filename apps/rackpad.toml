@@ -1,0 +1,45 @@
+title = "Rackpad"
+kind = "Server"
+about = "Documents a home lab or server room: racks, devices, drives, cables and ports, VLANs, subnets and IP addresses, Wi-Fi, topology diagrams, discovery scans, monitoring and Proxmox imports."
+note = "Open its page and follow the first-run setup."
+maker = "kobii-git"
+licence = "MIT"
+source = "https://github.com/kobii-git/rackpad"
+docs = "https://github.com/kobii-git/rackpad#readme"
+
+[app]
+image = "ghcr.io/kobii-git/rackpad:latest"
+web = "http://[IP]:[PORT:3000]/"
+options = "--init"
+[app.pages]
+project = "https://github.com/kobii-git/rackpad"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "DATABASE_PATH"
+value = "/data/rackpad.db"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

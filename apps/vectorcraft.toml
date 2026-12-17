@@ -1,0 +1,61 @@
+title = "VectorCraft"
+kind = "Media"
+about = "Vector illustration with paths, type and SVG and PDF in and out, in a window in the browser."
+note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
+maker = "storytold"
+packer = "junkerderprovinz"
+licence = "Apache-2.0"
+source = "https://github.com/storytold/vectorcraft"
+docs = "https://github.com/junkerderprovinz/artcraft-apps#5-getting-started"
+
+[app]
+image = "junkerderprovinz/vectorcraft:latest"
+web = "https://[IP]:[PORT:3001]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://github.com/storytold/vectorcraft"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and home folder"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/storage"
+title = "Files"
+required = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "AUTO_UPDATE"
+value = "true"
+title = "Update the app by itself"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

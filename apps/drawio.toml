@@ -1,0 +1,23 @@
+title = "draw.io"
+kind = "Server"
+about = "Draws diagrams, flow charts and plans in the browser, kept on your own computer or server."
+maker = "JGraph"
+licence = "Apache-2.0"
+source = "https://github.com/jgraph/drawio"
+docs = "https://www.drawio.com/doc/"
+
+[app]
+image = "jgraph/drawio:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.drawio.com"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

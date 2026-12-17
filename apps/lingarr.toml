@@ -1,0 +1,54 @@
+title = "Lingarr"
+kind = "Media"
+about = "Lingarr translates subtitle files of films and shows into the languages you pick, with LibreTranslate, DeepL or an AI service, and can work through Radarr and Sonarr."
+note = "Pick the translation service and languages on its settings page."
+maker = "lingarr-translate"
+licence = "AGPL-3.0"
+source = "https://github.com/lingarr-translate/lingarr"
+docs = "https://github.com/lingarr-translate/lingarr#readme"
+
+[app]
+image = "lingarr/lingarr:latest"
+web = "http://[IP]:[PORT:8205]/"
+[app.pages]
+project = "https://github.com/lingarr-translate/lingarr"
+[[app.ports]]
+outside = 8205
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/movies"
+title = "Films"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/tv"
+title = "Shows"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "MAX_CONCURRENT_JOBS"
+value = "1"
+title = "Translations at once"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

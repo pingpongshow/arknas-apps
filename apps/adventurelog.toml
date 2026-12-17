@@ -1,0 +1,61 @@
+title = "AdventureLog"
+kind = "Home"
+about = "Plan trips and log your adventures: places on a map, visited countries and regions, itineraries, photos and collections to share with friends and family."
+note = "It is two containers that belong together: AdventureLog and Postgres with PostGIS. Sign in as admin with the password chosen here."
+show = ["ADMIN_PASSWORD"]
+maker = "seanmorley15"
+licence = "GPL-3.0"
+source = "https://github.com/seanmorley15/AdventureLog"
+docs = "https://adventurelog.app/docs/"
+
+[group]
+icons = { db = "postgres" }
+project = "https://adventurelog.app"
+env = '''
+PORT=8015
+HOST={host}
+DATA={data}
+DB_PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+ADMIN_EMAIL=admin@example.com
+TZ={zone}
+'''
+compose = '''
+services:
+  app:
+    image: ghcr.io/seanmorley15/adventurelog:latest
+    stop_grace_period: 70s
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      SITE_URL: http://${HOST}:${PORT}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      PGHOST: db
+      POSTGRES_DB: database
+      POSTGRES_USER: adventure
+      PORT: "3000"
+      DJANGO_ADMIN_USERNAME: admin
+      DJANGO_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DJANGO_ADMIN_EMAIL: ${ADMIN_EMAIL}
+      DISABLE_REGISTRATION: "False"
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/media:/code/media
+    depends_on: [db]
+    restart: unless-stopped
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: database
+      POSTGRES_USER: adventure
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "ADMIN_PASSWORD"
+title = "Admin password"
+kind = "secret"

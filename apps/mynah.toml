@@ -1,0 +1,24 @@
+title = "Mynah"
+kind = "Media"
+about = "A lighting-desk style command line for Analog Way LivePremier switchers."
+note = "Keep it on the show network; the switcher speaks plain HTTP only."
+maker = "Stoatworks Labs"
+licence = "MIT"
+source = "https://github.com/stoatworks-labs/mynah"
+docs = "https://github.com/stoatworks-labs/mynah#readme"
+
+[app]
+image = "ghcr.io/stoatworks-labs/mynah:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/stoatworks-labs/mynah"
+[[app.ports]]
+outside = 8534
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,55 @@
+title = "FanKarr"
+kind = "Downloads"
+about = "A download manager for the Fankai catalogue (Kai and Yabai fan edits), in the style of Radarr and Sonarr: sends releases to your torrent client in one click and sorts them into your library."
+note = "Make your account on its page at first start. The project states no licence."
+maker = "Masutayunikon"
+licence = "No licence given"
+source = "https://github.com/Masutayunikon/FanKarr"
+docs = "https://github.com/Masutayunikon/FanKarr#readme"
+
+[app]
+image = "masutayunikon/fankarr:latest"
+web = "http://[IP]:[PORT:9899]/"
+[app.pages]
+project = "https://github.com/Masutayunikon/FanKarr"
+[[app.ports]]
+outside = 9899
+inside = 9898
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret:hex64}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "9898"
+title = "Inside port"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

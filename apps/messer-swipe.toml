@@ -1,0 +1,48 @@
+title = "Messer Swipe"
+kind = "Media"
+about = "Swipe through your Jellyfin library with friends to pick what to watch: like a dating app for films, with matches when you agree."
+note = "Sign in with your Jellyfin account."
+maker = "jakobbjelver"
+licence = "MIT"
+source = "https://github.com/jakobbjelver/messer-swipe"
+docs = "https://github.com/jakobbjelver/messer-swipe#readme"
+
+[app]
+image = "ghcr.io/jakobbjelver/messer-swipe:latest"
+web = "http://[IP]:[PORT:4321]/"
+[app.pages]
+project = "https://github.com/jakobbjelver/messer-swipe"
+[[app.ports]]
+outside = 4321
+inside = 4321
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "PROVIDER"
+value = "jellyfin"
+title = "Media server"
+advanced = true
+[[app.variables]]
+name = "JELLYFIN_URL"
+value = "http://{host}:8096"
+title = "Jellyfin address"
+[[app.variables]]
+name = "JELLYFIN_PUBLIC_URL"
+value = ""
+title = "Jellyfin public address"
+advanced = true
+[[app.variables]]
+name = "ADMIN_USERNAME"
+value = ""
+title = "Admin Jellyfin user"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

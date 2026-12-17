@@ -1,0 +1,87 @@
+title = "Hermes Agent"
+kind = "Server"
+about = "An AI agent by Nous Research that remembers, learns skills and runs tasks, reachable from Telegram, Discord, Slack and other chats, with a web dashboard and an OpenAI-style API."
+note = "Sign in to the dashboard with the user name and password set here, and give it the API key of a model provider. Keep it on your home network: the agent can run commands in its container."
+show = ["HERMES_DASHBOARD_BASIC_AUTH_PASSWORD"]
+maker = "Nous Research"
+licence = "MIT"
+source = "https://github.com/NousResearch/hermes-agent"
+docs = "https://hermes-agent.nousresearch.com/docs/user-guide/docker"
+needs = ["An API key of a model provider, or a local model server."]
+
+[app]
+image = "nousresearch/hermes-agent:latest"
+web = "http://[IP]:[PORT:9119]/"
+command = "gateway run"
+[app.pages]
+project = "https://hermes-agent.nousresearch.com"
+[[app.ports]]
+outside = 9119
+inside = 9119
+protocol = "tcp"
+title = "Dashboard"
+[[app.ports]]
+outside = 8642
+inside = 8642
+protocol = "tcp"
+title = "API"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/data"
+title = "Settings, keys, memories and skills"
+[[app.variables]]
+name = "HERMES_DASHBOARD"
+value = "1"
+title = "Dashboard"
+advanced = true
+[[app.variables]]
+name = "HERMES_DASHBOARD_BASIC_AUTH_USERNAME"
+value = "admin"
+title = "User name"
+required = true
+[[app.variables]]
+name = "HERMES_DASHBOARD_BASIC_AUTH_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "HERMES_DASHBOARD_BASIC_AUTH_SECRET"
+value = "{secret}{secret}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "API_SERVER_ENABLED"
+value = "true"
+title = "API server"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "API_SERVER_HOST"
+value = "0.0.0.0"
+title = "API address in the container"
+advanced = true
+[[app.variables]]
+name = "API_SERVER_KEY"
+value = "{secret}"
+title = "API key"
+help = "Programs such as Hermes Workspace use it to talk to the agent."
+secret = true
+advanced = true
+[[app.variables]]
+name = "HERMES_UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "HERMES_GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,49 @@
+title = "Redmine"
+kind = "Server"
+about = "Plans projects with issues, time tracking, a wiki and forums, for many projects and people."
+note = "It is two containers that belong together: Redmine and its database. Sign in as admin with the password admin, which it asks to change."
+maker = "Redmine"
+licence = "GPL-2.0"
+source = "https://github.com/redmine/redmine"
+docs = "https://www.redmine.org/guide"
+help = "https://www.redmine.org/projects/redmine/boards"
+
+[group]
+icons = { database = "postgres" }
+project = "https://www.redmine.org"
+env = '''
+PORT=3000
+DATA={data}
+PASSWORD={secret}
+KEY={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: redmine:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    volumes:
+      - ${DATA}/files:/usr/src/redmine/files
+    environment:
+      TZ: ${TZ}
+      REDMINE_DB_POSTGRES: database
+      REDMINE_DB_USERNAME: redmine
+      REDMINE_DB_PASSWORD: ${PASSWORD}
+      REDMINE_DB_DATABASE: redmine
+      SECRET_KEY_BASE: ${KEY}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: redmine
+      POSTGRES_USER: redmine
+      POSTGRES_PASSWORD: ${PASSWORD}
+    restart: unless-stopped
+'''

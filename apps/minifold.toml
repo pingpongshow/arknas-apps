@@ -1,0 +1,46 @@
+title = "Minifold"
+kind = "Files"
+about = "A small file compressor: drop in images, PDFs, videos or other files, pick a level and download smaller files in the same format."
+note = "Sign in with the access token; the admin page at /admin uses the admin token."
+show = ["MINIFOLD_AUTH_TOKEN", "MINIFOLD_ADMIN_TOKEN"]
+maker = "a-mayur"
+licence = "MIT"
+source = "https://github.com/a-mayur/minifold"
+docs = "https://github.com/a-mayur/minifold#readme"
+
+[app]
+image = "ghcr.io/a-mayur/minifold:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/a-mayur/minifold"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Files being compressed"
+advanced = true
+[[app.variables]]
+name = "MINIFOLD_AUTH_TOKEN"
+value = "{secret}"
+title = "Access token"
+secret = true
+[[app.variables]]
+name = "MINIFOLD_ADMIN_TOKEN"
+value = "{secret}"
+title = "Admin token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

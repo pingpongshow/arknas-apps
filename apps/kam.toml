@@ -1,0 +1,50 @@
+title = "KAM"
+kind = "Media"
+about = "Kometa Asset Manager: shows every Plex movie, show and collection next to the artwork Kometa will use, and lets you upload, import and clean up the files in your Kometa asset folders."
+note = "Connects to your Plex server with its token. Sign in with the name and password you choose at install. The project states no licence."
+maker = "Network-28"
+licence = "No licence given"
+source = "https://github.com/Network-28/KAM"
+docs = "https://github.com/Network-28/KAM#readme"
+
+[app]
+image = "ghcr.io/network-28/kam:latest"
+web = "http://[IP]:[PORT:7172]/"
+[app.pages]
+project = "https://github.com/Network-28/KAM"
+[[app.ports]]
+outside = 7172
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/assets"
+title = "Kometa assets"
+required = true
+[[app.variables]]
+name = "KAM_AUTH_MODE"
+value = "builtin"
+title = "Sign-in mode"
+advanced = true
+[[app.variables]]
+name = "KAM_AUTH_USERNAME"
+value = "admin"
+title = "User name"
+required = true
+[[app.variables]]
+name = "KAM_AUTH_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

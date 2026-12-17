@@ -1,0 +1,56 @@
+title = "Kong"
+kind = "Server"
+about = "A gateway in front of your own interfaces, which passes requests on and adds keys, limits and logs."
+note = "It starts without a database and empty. Its routes are sent to its interface on port 8001, or read in Kong Manager. Never open 8001 to the internet."
+maker = "Kong"
+licence = "Apache-2.0"
+source = "https://github.com/Kong/kong"
+docs = "https://developer.konghq.com/gateway/"
+help = "https://github.com/Kong/kong/discussions"
+
+[app]
+image = "kong:latest"
+web = "http://[IP]:[PORT:8002]/"
+[app.pages]
+project = "https://konghq.com/products/kong-gateway"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Gateway, http"
+[[app.ports]]
+outside = 8443
+inside = 8443
+protocol = "tcp"
+title = "Gateway, https"
+[[app.ports]]
+outside = 8001
+inside = 8001
+protocol = "tcp"
+title = "Its interface for settings"
+[[app.ports]]
+outside = 8002
+inside = 8002
+protocol = "tcp"
+title = "Kong Manager"
+[[app.variables]]
+name = "KONG_DATABASE"
+value = "off"
+title = "Database"
+help = "off keeps its routes in memory only."
+advanced = true
+[[app.variables]]
+name = "KONG_ADMIN_LISTEN"
+value = "0.0.0.0:8001"
+title = "Where its interface answers"
+advanced = true
+[[app.variables]]
+name = "KONG_ADMIN_GUI_LISTEN"
+value = "0.0.0.0:8002"
+title = "Where Kong Manager answers"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

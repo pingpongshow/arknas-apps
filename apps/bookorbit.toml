@@ -4,6 +4,7 @@ about = "Keeps your books and audiobooks, for reading in the browser and on e-re
 note = "It is two containers that belong together. Its first page asks for SETUP_TOKEN, which is among its values. If you open it under another address later, change ADDRESS there."
 source = "https://github.com/bookorbit/bookorbit"
 
+show = ["SETUP_TOKEN"]
 [group]
 icons = { database = "postgres" }
 project = "https://github.com/bookorbit/bookorbit"

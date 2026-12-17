@@ -1,0 +1,63 @@
+title = "EverShop"
+kind = "Server"
+about = "An online shop: products, categories, cart, checkout, orders, customers and coupons, with an admin page and themes and extensions in React."
+note = "It is two containers that belong together: EverShop and its database. The administrator is made at install; sign in at /admin with the address and password below."
+show = ["ADMIN_PASSWORD"]
+maker = "EverShop"
+licence = "GPL-3.0"
+source = "https://github.com/evershopcommerce/evershop"
+docs = "https://evershop.io/docs/development/getting-started/installation-guide"
+
+[group]
+icons = { database = "postgres" }
+project = "https://evershop.io"
+asks = [{ name = "ADMIN_EMAIL", title = "Administrator's email address", kind = "text" }]
+env = '''
+PORT=3120
+DATA={data}
+TZ={zone}
+DB_PASSWORD={secret}
+ADMIN_EMAIL=
+ADMIN_PASSWORD={secret:len20}
+'''
+compose = '''
+services:
+  app:
+    image: evershop/evershop:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      TZ: ${TZ}
+      DB_HOST: database
+      DB_PORT: "5432"
+      DB_USER: evershop
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: evershop
+    volumes:
+      - ${DATA}/media:/app/media
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: evershop
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: evershop
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U evershop -d evershop"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+'''
+
+[[setup]]
+title = "Make the administrator"
+service = "app"
+command = ["npm", "run", "user:create", "--", "--email", "{env:ADMIN_EMAIL}", "--password", "{env:ADMIN_PASSWORD}", "--name", "Admin"]
+timeout = 300

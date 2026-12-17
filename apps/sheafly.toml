@@ -1,0 +1,51 @@
+title = "Sheafly"
+kind = "Files"
+about = "A Notion-style notes app with sync across your devices and instant full-text search, working offline on each device."
+note = "Its page is https with its own certificate authority: install tls-ca.crt from its folder on each device as a trusted root. Open it by the address set below. Close sign-ups once your accounts exist."
+maker = "AlexSwensen"
+licence = "Apache-2.0"
+source = "https://github.com/AlexSwensen/sheafly"
+docs = "https://github.com/AlexSwensen/sheafly#readme"
+
+[app]
+image = "alexswensen/sheafly:latest"
+web = "https://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/AlexSwensen/sheafly"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Notes database and certificates"
+advanced = true
+[[app.variables]]
+name = "TLS_HOST"
+value = "{host}"
+title = "HTTPS address"
+help = "The address or name you open it by."
+[[app.variables]]
+name = "HTTPS_ENABLED"
+value = "true"
+title = "Built-in HTTPS"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "ALLOW_SIGNUP"
+value = "true"
+title = "Allow sign-ups"
+choices = ["true", "false"]
+[[app.variables]]
+name = "TRUST_PROXY"
+value = "false"
+title = "Behind a proxy"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,57 @@
+title = "Lune"
+kind = "Media"
+about = "A media server for movies, TV shows and anime with its own web client, hardware transcoding, IMDb ratings, subtitles and built-in safe remote access."
+note = "Open its page to make the admin account and add libraries."
+maker = "Lune"
+licence = "AGPL-3.0"
+source = "https://github.com/LuneServer/lune"
+docs = "https://github.com/LuneServer/lune#readme"
+
+[app]
+image = "ghcr.io/luneserver/lune:latest"
+web = "http://[IP]:[PORT:5863]/"
+[app.pages]
+project = "https://github.com/LuneServer/lune"
+[[app.ports]]
+outside = 5863
+inside = 5863
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, artwork and transcodes"
+advanced = true
+[[app.variables]]
+name = "LUNE_EDGE_MODE"
+value = "local"
+title = "Access mode"
+advanced = true
+choices = ["local", "acme", "proxy", "tailscale"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel or AMD GPU"
+advanced = true

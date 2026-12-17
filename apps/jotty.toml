@@ -1,0 +1,44 @@
+title = "jotty"
+kind = "Home"
+about = "Notes and checklists in Markdown files, with Kanban boards, sharing and optional encryption, for several users."
+note = "The first visit to its page makes the administrator. Untested: user override."
+maker = "jotty"
+licence = "AGPL-3.0"
+source = "https://github.com/fccview/jotty"
+docs = "https://github.com/fccview/jotty/blob/main/howto/DOCKER.md"
+
+[app]
+image = "ghcr.io/fccview/jotty:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/fccview/jotty"
+[[app.ports]]
+outside = 1122
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Notes and checklists"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/app/.next/cache"
+title = "Its cache"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

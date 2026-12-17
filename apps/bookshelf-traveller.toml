@@ -1,0 +1,63 @@
+title = "Bookshelf Traveller"
+kind = "Media"
+about = "A Discord bot for Audiobookshelf: plays audiobooks in voice channels, searches the library and does admin tasks, with a small dashboard."
+note = "Needs a Discord bot of your own (token and client ID) and an Audiobookshelf API token."
+maker = "donkevlar"
+licence = "MIT"
+source = "https://github.com/donkevlar/Bookshelf-Traveller"
+docs = "https://github.com/donkevlar/Bookshelf-Traveller#readme"
+
+[app]
+image = "donkevlar/bookshelf-traveller:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/donkevlar/Bookshelf-Traveller"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Dashboard"
+[[app.folders]]
+outside = "{data}"
+inside = "/ABSBOT/db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "DISCORD_TOKEN"
+value = ""
+title = "Discord bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "CLIENT_ID"
+value = ""
+title = "Discord client ID"
+required = true
+[[app.variables]]
+name = "bookshelfURL"
+value = ""
+title = "Audiobookshelf address"
+required = true
+[[app.variables]]
+name = "bookshelfToken"
+value = ""
+title = "Audiobookshelf token"
+secret = true
+required = true
+[[app.variables]]
+name = "AUDIO_ENABLED"
+value = "True"
+title = "Play audio"
+advanced = true
+choices = ["True", "False"]
+[[app.variables]]
+name = "MULTI_USER"
+value = "true"
+title = "Several users"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

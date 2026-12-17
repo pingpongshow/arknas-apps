@@ -1,0 +1,50 @@
+title = "TasmoBackup-py"
+kind = "Home"
+about = "Backs up all your Tasmota and WLED devices from one web page: scheduled and on-demand backups, one-click restore and device discovery. A Python rewrite of TasmoBackup."
+note = "The admin user and password are only used on first start."
+show = ["TB_ADMIN_PASSWORD"]
+maker = "blacksheep8732"
+licence = "MIT"
+source = "https://github.com/blacksheep8732/tasmobackup-py"
+docs = "https://github.com/blacksheep8732/tasmobackup-py#readme"
+
+[app]
+image = "ghcr.io/blacksheep8732/tasmobackup-py:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/blacksheep8732/tasmobackup-py"
+[[app.ports]]
+outside = 8259
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "TB_ADMIN_USER"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "TB_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "TB_TASMOTA_USER"
+value = "admin"
+title = "Default Tasmota user"
+advanced = true
+[[app.variables]]
+name = "TB_TASMOTA_PASSWORD"
+value = ""
+title = "Default Tasmota password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

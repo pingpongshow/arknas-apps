@@ -1,0 +1,39 @@
+title = "cross-seed"
+kind = "Downloads"
+about = "Finds the same torrents on your other trackers and adds them to your torrent client, so finished downloads are seeded on more sites with no new download."
+note = "No web page. The first start writes config.js in its folder and stops; set your torrent client, Torznab indexers (from Prowlarr or Jackett) and folders in it, then start it again."
+maker = "cross-seed"
+licence = "Apache-2.0"
+source = "https://github.com/cross-seed/cross-seed"
+docs = "https://www.cross-seed.org/docs/basics/getting-started"
+
+[app]
+image = "ghcr.io/cross-seed/cross-seed:latest"
+command = "daemon"
+user = "99:100"
+[app.pages]
+project = "https://www.cross-seed.org"
+[[app.ports]]
+outside = 2468
+inside = 2468
+protocol = "tcp"
+title = "API"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Downloads"
+help = "The same folder your torrent client saves to, for linking."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[owners]
+"." = "99:100"

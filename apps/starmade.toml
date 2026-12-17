@@ -1,0 +1,74 @@
+title = "StarMade server"
+kind = "Games"
+about = "A server for StarMade, the space sandbox game of building ships and stations from blocks, exploring and fighting."
+note = "The game files are downloaded at the first start and can be large; that start takes a while. Its settings are in server.cfg in its folder."
+maker = "Schine"
+packer = "ich777"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-starmade"
+docs = "https://github.com/ich777/docker-starmade#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/starmade-server:latest"
+[app.pages]
+project = "https://www.star-made.org"
+[[app.ports]]
+outside = 4343
+inside = 4343
+protocol = "tcp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/starmade"
+title = "Game files and worlds"
+advanced = true
+[[app.variables]]
+name = "XMX_SIZE"
+value = "1024"
+title = "Most memory in MB"
+[[app.variables]]
+name = "XMS_SIZE"
+value = "1024"
+title = "Starting memory in MB"
+advanced = true
+[[app.variables]]
+name = "RUNTIME_NAME"
+value = "basicjre"
+title = "Java folder"
+advanced = true
+[[app.variables]]
+name = "STARTER_PARAMS"
+value = "-nogui"
+title = "Starter options"
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = ""
+title = "Start options"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "DATA_PERM"
+value = "770"
+title = "Rights of its folder"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

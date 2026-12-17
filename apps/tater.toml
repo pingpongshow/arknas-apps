@@ -1,0 +1,36 @@
+title = "Tater"
+kind = "Home"
+about = "A local AI assistant with tools for Home Assistant, HomeKit, Discord, Matrix, IRC and voice satellites, using your own language model."
+note = "Uses host networking, as its docs say, for voice and device discovery. Page on port 8501."
+maker = "TaterTotterson"
+licence = "AGPL-3.0"
+source = "https://github.com/TaterTotterson/Tater"
+docs = "https://github.com/TaterTotterson/Tater#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:8501/"
+image = "ghcr.io/tatertotterson/tater:latest"
+options = "--cap-add NET_BIND_SERVICE"
+[app.pages]
+project = "https://github.com/TaterTotterson/Tater"
+[[app.folders]]
+outside = "{data}/agent_lab"
+inside = "/app/agent_lab"
+title = "Models and data"
+advanced = true
+[[app.folders]]
+outside = "{data}/runtime"
+inside = "/app/.runtime"
+title = "Runtime"
+advanced = true
+[[app.variables]]
+name = "HTMLUI_PORT"
+value = "8501"
+title = "Page port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

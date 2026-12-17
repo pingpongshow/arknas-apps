@@ -1,0 +1,69 @@
+title = "LightNVR"
+kind = "Home"
+about = "A light network video recorder for IP cameras: finds cameras by ONVIF or takes an RTSP address, records, plays back, streams live over WebRTC, with motion and object detection zones and retention rules."
+note = "Sign in as admin with the password admin; it makes you change it at once. Until then anyone who can reach its page sees the cameras."
+maker = "opensensor"
+licence = "GPL-3.0"
+source = "https://github.com/opensensor/lightnvr"
+docs = "https://github.com/opensensor/lightnvr/tree/main/docs"
+
+[app]
+image = "ghcr.io/opensensor/lightnvr:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/opensensor/lightnvr"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8554
+inside = 8554
+protocol = "tcp"
+title = "RTSP"
+[[app.ports]]
+outside = 8555
+inside = 8555
+protocol = "tcp"
+title = "WebRTC"
+[[app.ports]]
+outside = 8555
+inside = 8555
+protocol = "udp"
+title = "WebRTC, UDP"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/lightnvr"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/database"
+inside = "/var/lib/lightnvr/data/database"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/models"
+inside = "/var/lib/lightnvr/data/models"
+title = "Detection models"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/var/lib/lightnvr/data/recordings"
+title = "Recordings"
+required = true
+[[app.variables]]
+name = "GO2RTC_CONFIG_PERSIST"
+value = "true"
+title = "Keep stream settings"
+advanced = true
+[[app.variables]]
+name = "LIGHTNVR_AUTO_INIT"
+value = "true"
+title = "Set up on first start"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

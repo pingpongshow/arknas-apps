@@ -1,0 +1,60 @@
+title = "Discodrome"
+kind = "Media"
+about = "A Discord music bot that plays music from your own Navidrome or other Subsonic-compatible server in voice channels."
+note = "Needs a Discord bot of your own and a user on your music server. Token sign-in to the music server is the safer choice."
+maker = "7eventy7"
+licence = "GPL-3.0"
+source = "https://github.com/7eventy7/discodrome"
+docs = "https://github.com/7eventy7/discodrome#readme"
+
+[app]
+image = "7eventy7/discodrome:latest"
+[app.pages]
+project = "https://github.com/7eventy7/discodrome"
+[[app.variables]]
+name = "SUBSONIC_SERVER"
+value = ""
+title = "Music server address"
+required = true
+[[app.variables]]
+name = "SUBSONIC_USER"
+value = ""
+title = "Music server user"
+required = true
+[[app.variables]]
+name = "SUBSONIC_PASSWORD"
+value = ""
+title = "Music server password"
+secret = true
+required = true
+[[app.variables]]
+name = "SUBSONIC_AUTH_MODE"
+value = "token"
+title = "Sign-in mode"
+choices = ["token", "plaintext"]
+[[app.variables]]
+name = "DISCORD_BOT_TOKEN"
+value = ""
+title = "Discord bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "DISCORD_OWNER_ID"
+value = ""
+title = "Your Discord user ID"
+required = true
+[[app.variables]]
+name = "BOT_STATUS"
+value = ""
+title = "Bot status"
+advanced = true
+[[app.variables]]
+name = "BOT_PREFIX"
+value = ""
+title = "Command prefix"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

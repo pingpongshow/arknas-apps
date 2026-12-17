@@ -1,0 +1,34 @@
+title = "OneDev"
+kind = "Server"
+about = "Git server with code search and review, issues and boards, packages and CI/CD pipelines, all in one program."
+note = "Make the administrator at the first visit. Build jobs need a OneDev agent; this runs without the Docker socket, so add an agent on another machine for CI."
+maker = "OneDev"
+licence = "MIT"
+source = "https://github.com/theonedev/onedev"
+docs = "https://docs.onedev.io"
+
+[app]
+image = "1dev/server:latest"
+web = "http://[IP]:[PORT:6610]/"
+[app.pages]
+project = "https://onedev.io"
+[[app.ports]]
+outside = 6610
+inside = 6610
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 6611
+inside = 6611
+protocol = "tcp"
+title = "SSH for Git"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/onedev"
+title = "Repositories and settings"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

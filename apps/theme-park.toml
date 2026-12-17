@@ -1,0 +1,39 @@
+title = "theme.park"
+kind = "Server"
+about = "Hosts theme.park's CSS themes for about 50 apps yourself, for use with reverse proxies or container mods."
+note = "Port 80 is moved to 8089."
+maker = "theme.park"
+licence = "MIT"
+source = "https://github.com/themepark-dev/theme.park"
+docs = "https://docs.theme-park.dev"
+
+[app]
+image = "ghcr.io/themepark-dev/theme.park:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://theme-park.dev"
+[[app.ports]]
+outside = 8089
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TP_DOMAIN"
+value = ""
+title = "Domain"
+advanced = true
+[[app.variables]]
+name = "TP_SCHEME"
+value = "http"
+title = "Scheme"
+advanced = true
+[[app.variables]]
+name = "TP_URLBASE"
+value = ""
+title = "URL base"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

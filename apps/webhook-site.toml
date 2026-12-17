@@ -1,0 +1,61 @@
+title = "Webhook.site"
+kind = "Server"
+about = "Webhook.site makes unique addresses that catch the web requests and e-mails sent to them, and shows each one live in the browser, for testing and debugging webhooks."
+note = "It is three containers that belong together: Webhook.site, its live-update server and a Redis cache."
+maker = "webhooksite"
+licence = "MIT"
+source = "https://github.com/webhooksite/webhook.site"
+docs = "https://docs.webhook.site"
+
+[group]
+icons = { webhook-site-redis = "redis" }
+project = "https://github.com/webhooksite/webhook.site"
+env = '''
+PORT=8207
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  webhook-site:
+    image: webhooksite/webhook.site:latest
+    command: php artisan queue:work --daemon --tries=3 --timeout=10
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: http://${HOST}:${PORT}
+      APP_LOG: errorlog
+      DB_CONNECTION: sqlite
+      REDIS_HOST: webhook-site-redis
+      BROADCAST_DRIVER: redis
+      CACHE_DRIVER: redis
+      QUEUE_DRIVER: redis
+      ECHO_HOST_MODE: path
+    depends_on:
+      - webhook-site-redis
+    restart: unless-stopped
+  laravel-echo-server:
+    image: webhooksite/laravel-echo-server:latest
+    command: ["exec", "laravel-echo-server", "start", "--force"]
+    environment:
+      LARAVEL_ECHO_SERVER_AUTH_HOST: http://webhook-site
+      LARAVEL_ECHO_SERVER_HOST: 0.0.0.0
+      LARAVEL_ECHO_SERVER_PORT: "6001"
+      ECHO_REDIS_PORT: "6379"
+      ECHO_REDIS_HOSTNAME: webhook-site-redis
+      ECHO_PROTOCOL: http
+      ECHO_ALLOW_CORS: "true"
+      ECHO_ALLOW_ORIGIN: "*"
+      ECHO_ALLOW_METHODS: "*"
+      ECHO_ALLOW_HEADERS: "*"
+    depends_on:
+      - webhook-site-redis
+    restart: unless-stopped
+  webhook-site-redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+'''

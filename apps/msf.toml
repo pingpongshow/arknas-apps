@@ -1,0 +1,65 @@
+title = "MSF"
+kind = "Server"
+about = "A name server and proxy gateway for the home network: runs MosDNS and Mihomo behind one web page, with rules, subscriptions, connections and logs."
+note = "It gets an address of its own at home, which devices use as their name server and gateway. Make its sign-in in the six-step wizard on its page right after installing. It brings no proxy servers or subscriptions of its own."
+maker = "scoltzero"
+licence = "GPL-3.0"
+source = "https://github.com/scoltzero/msf"
+docs = "https://github.com/scoltzero/msf/blob/main/docs/docker.md"
+needs = ["A home network in Docker's settings.", "Changes in your router (name server and routes) for the devices that should use it."]
+
+[app]
+image = "ghcr.io/scoltzero/msf:latest"
+home = true
+web = "http://[IP]:[PORT:7777]/"
+options = "--cap-add NET_ADMIN --cap-add NET_RAW --stop-timeout 30"
+[app.pages]
+project = "https://github.com/scoltzero/msf"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "udp"
+title = "Name server"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "tcp"
+title = "Name server"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/msf"
+title = "Its settings, components and logs"
+advanced = true
+[[app.devices]]
+outside = "/dev/net/tun"
+inside = "/dev/net/tun"
+[[app.variables]]
+name = "MSF_RUNTIME"
+value = "docker"
+title = "Runtime"
+advanced = true
+[[app.variables]]
+name = "MSF_DATA_DIR"
+value = "/opt/msf"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "MSF_DOCKER_NETWORK_MODE"
+value = "macvlan-tun"
+title = "Network mode"
+advanced = true
+[[app.variables]]
+name = "MSF_DOCKER_CLEANUP_NETWORK_ON_EXIT"
+value = "false"
+title = "Remove its network when it stops"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

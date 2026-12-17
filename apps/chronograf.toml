@@ -1,0 +1,30 @@
+title = "Chronograf"
+kind = "Server"
+about = "Shows and explores what InfluxDB 1 keeps, with dashboards and warnings."
+note = "It is made for InfluxDB 1. InfluxDB 2 has a page of its own."
+maker = "InfluxData"
+licence = "AGPL-3.0"
+source = "https://github.com/influxdata/chronograf"
+docs = "https://docs.influxdata.com/chronograf/v1/"
+needs = ["InfluxDB 1."]
+
+[app]
+image = "chronograf:latest"
+web = "http://[IP]:[PORT:8888]/"
+[app.pages]
+project = "https://www.influxdata.com/time-series-platform/chronograf/"
+[[app.ports]]
+outside = 8888
+inside = 8888
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/chronograf"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

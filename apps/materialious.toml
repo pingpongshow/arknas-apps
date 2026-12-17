@@ -1,0 +1,60 @@
+title = "Materialious"
+kind = "Media"
+about = "Watch YouTube in a clean Material Design page without ads or tracking: subscriptions, history, playlists, SponsorBlock, DeArrow and dislike counts, with its own accounts."
+note = "Make your account at the first visit, then set sign-ups off in the settings. It reaches YouTube through its own backend; an Invidious server is optional."
+maker = "Ward Pearce"
+licence = "AGPL-3.0"
+source = "https://github.com/Materialious/Materialious"
+docs = "https://github.com/Materialious/Materialious/blob/main/docs/DOCKER-FULL.md"
+
+[app]
+image = "wardpearce/materialious-full:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/Materialious/Materialious"
+[[app.ports]]
+outside = 3035
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/materialious-data"
+title = "Database"
+[[app.variables]]
+name = "PUBLIC_REGISTRATION_ALLOWED"
+value = "true"
+title = "Anyone can sign up"
+choices = ["true", "false"]
+[[app.variables]]
+name = "PUBLIC_ADMIN_USERNAMES"
+value = ""
+title = "Administrators"
+help = "User names with admin rights, separated by commas."
+[[app.variables]]
+name = "PUBLIC_DEFAULT_INVIDIOUS_INSTANCE"
+value = ""
+title = "Invidious server"
+help = "Optional address of an Invidious server."
+advanced = true
+[[app.variables]]
+name = "COOKIE_SECRET"
+value = "{secret}{secret}"
+title = "Cookie key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ORIGIN"
+value = "http://{host}:3035"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "DATABASE_CONNECTION_URI"
+value = "sqlite:///materialious-data/materialious.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

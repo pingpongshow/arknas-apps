@@ -1,0 +1,56 @@
+title = "Themerr"
+kind = "Media"
+about = "Adds theme music to the films, series and collections in Plex and Jellyfin, from the ThemerrDB list, on library updates or on a schedule."
+note = "Connect your Plex or Jellyfin server on its page; for Jellyfin it installs its own connector. Its sign-in tokens are encrypted with the key file in its folder; keep a copy of that file."
+maker = "LizardByte"
+licence = "AGPL-3.0"
+source = "https://github.com/LizardByte/Themerr"
+docs = "https://github.com/LizardByte/Themerr#readme"
+needs = ["Plex or Jellyfin."]
+
+[app]
+image = "lizardbyte/themerr:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:9494]/"
+[app.pages]
+project = "https://app.lizardbyte.dev"
+[[app.ports]]
+outside = 9494
+inside = 9494
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 9495
+inside = 9495
+protocol = "tcp"
+title = "Jellyfin connector"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/themerr-tokens.key"
+inside = "/run/secrets/themerr_token_key"
+title = "Token key file"
+advanced = true
+read_only = true
+[[app.variables]]
+name = "THEMERR_TOKEN_KEY_FILE"
+value = "/run/secrets/themerr_token_key"
+title = "Token key file path"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "themerr-tokens.key"
+owner = "99:100"
+text = "{secret:base64url:32}"
+
+[owners]
+"config" = "99:100"

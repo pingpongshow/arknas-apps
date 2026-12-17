@@ -1,0 +1,29 @@
+title = "Bots"
+kind = "Server"
+about = "Watches product prices and stock, websites and servers: price-drop and back-in-stock alerts, uptime, response time, DNS and TLS expiry, with history and alerts to Discord, Gotify, Pushover, Telegram, email or webhooks."
+note = "Its page has no login."
+maker = "DotumZane"
+licence = "MIT"
+source = "https://github.com/DotumZane/Bots"
+docs = "https://github.com/DotumZane/Bots#readme"
+
+[app]
+image = "ghcr.io/dotumzane/bots:latest"
+web = "http://[IP]:[PORT:3847]/"
+[app.pages]
+project = "https://github.com/DotumZane/Bots"
+[[app.ports]]
+outside = 3847
+inside = 3847
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and encryption key"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

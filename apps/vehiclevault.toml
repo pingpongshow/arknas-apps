@@ -1,0 +1,56 @@
+title = "VehicleVault"
+kind = "Home"
+about = "Keeps the records of your vehicles: fuel and charging, maintenance on distance and time intervals, tyres, trips, documents and the total cost of ownership, with receipt scanning by AI, Home Assistant sensors and several users and drivers."
+note = "Open its page and register; the first account becomes the administrator."
+maker = "TeeCodeDev"
+licence = "MIT"
+source = "https://github.com/TeeCodeDev/VehicleVault"
+docs = "https://github.com/TeeCodeDev/VehicleVault/blob/main/docs/wiki/Home.md"
+
+[app]
+image = "ghcr.io/teecodedev/vehiclevault:latest"
+web = "http://[IP]:[PORT:3084]/"
+[app.pages]
+project = "https://github.com/TeeCodeDev/VehicleVault"
+[[app.ports]]
+outside = 3084
+inside = 3084
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and documents"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "3084"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/data"
+title = "Data path inside"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret}{secret}"
+title = "Sign-in secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "JWT_REFRESH_SECRET"
+value = "{secret}{secret}"
+title = "Refresh secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

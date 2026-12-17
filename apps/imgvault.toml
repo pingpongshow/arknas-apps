@@ -1,0 +1,53 @@
+title = "ImgVault"
+kind = "Media"
+about = "A photo and video manager in one container: indexes your library, reads metadata, makes thumbnails and converts HEIC and odd video formats for the browser, with a trash that empties after 30 days."
+maker = "Tjindarr"
+licence = "MIT"
+source = "https://github.com/Tjindarr/ImgVault"
+docs = "https://github.com/Tjindarr/ImgVault#readme"
+
+[app]
+image = "ghcr.io/tjindarr/imgvault:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Tjindarr/ImgVault"
+[[app.ports]]
+outside = 8180
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/data/photos"
+title = "Photos and videos"
+required = true
+[[app.folders]]
+outside = "{data}/db"
+inside = "/data/db"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/thumbnails"
+inside = "/data/thumbnails"
+title = "Thumbnails"
+advanced = true
+[[app.folders]]
+outside = "{data}/transcoded"
+inside = "/data/transcoded"
+title = "Converted videos"
+advanced = true
+[[app.folders]]
+outside = "{data}/converted"
+inside = "/data/converted"
+title = "Converted images"
+advanced = true
+[[app.folders]]
+outside = "{data}/trash"
+inside = "/data/trash"
+title = "Trash"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

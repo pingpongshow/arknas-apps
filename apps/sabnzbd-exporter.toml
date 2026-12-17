@@ -1,0 +1,35 @@
+title = "SABnzbd exporter"
+kind = "Downloads"
+about = "Gives SABnzbd's statistics (queue, speed, downloads) to Prometheus."
+note = "No web page. Prometheus reads it at port 9387."
+maker = "msroest"
+licence = "MIT"
+source = "https://github.com/msroest/sabnzbd_exporter"
+docs = "https://github.com/msroest/sabnzbd_exporter#readme"
+
+[app]
+image = "msroest/sabnzbd_exporter:latest"
+[app.pages]
+project = "https://github.com/msroest/sabnzbd_exporter"
+[[app.ports]]
+outside = 9387
+inside = 9387
+protocol = "tcp"
+title = "Metrics"
+[[app.variables]]
+name = "SABNZBD_BASEURLS"
+value = ""
+title = "SABnzbd address"
+help = "Such as http://192.168.1.10:8080."
+required = true
+[[app.variables]]
+name = "SABNZBD_APIKEYS"
+value = ""
+title = "SABnzbd API key"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

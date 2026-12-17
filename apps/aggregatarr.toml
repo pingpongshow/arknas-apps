@@ -1,0 +1,30 @@
+title = "Aggregatarr"
+kind = "Downloads"
+about = "One dashboard for a home media stack: the live download queue across qBittorrent and SABnzbd matched to Sonarr, Radarr and Lidarr, with calendars and health."
+note = "Open its page to add your download and media tools."
+maker = "007darkmatter5"
+licence = "MIT"
+source = "https://github.com/007darkmatter5/aggregatarr"
+docs = "https://github.com/007darkmatter5/aggregatarr#readme"
+
+[app]
+image = "ghcr.io/007darkmatter5/aggregatarr:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/007darkmatter5/aggregatarr"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, credentials and keys"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

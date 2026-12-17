@@ -1,0 +1,53 @@
+title = "MySQL Workbench"
+kind = "Server"
+about = "Designs, queries and manages MySQL and MariaDB databases, the whole program shown as a window in the browser."
+note = "Its page has no password; set one with the variables below, or only use it at home."
+maker = "Oracle"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/mysql/mysql-workbench"
+docs = "https://dev.mysql.com/doc/workbench/en/"
+
+[app]
+image = "lscr.io/linuxserver/mysql-workbench:latest"
+web = "http://[IP]:[PORT:3000]/"
+options = "--shm-size 1g --cap-add IPC_LOCK"
+[app.pages]
+project = "https://www.mysql.com/products/workbench/"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings and files"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+advanced = true
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

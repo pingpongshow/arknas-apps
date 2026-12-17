@@ -1,0 +1,70 @@
+title = "JDownloader 2"
+kind = "Downloads"
+about = "Downloads files from file hosters and video sites, many at once, and unpacks them, shown as its own window in the browser."
+note = "Its page has no password; set one with the variables below, or only use it at home."
+maker = "AppWork"
+packer = "jlesage"
+licence = "Proprietary, free to use"
+source = "https://github.com/jlesage/docker-jdownloader-2"
+docs = "https://support.jdownloader.org"
+
+[app]
+image = "jlesage/jdownloader-2:latest"
+web = "http://[IP]:[PORT:5800]/"
+[app.pages]
+project = "https://jdownloader.org"
+[[app.ports]]
+outside = 5800
+inside = 5800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/output"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION"
+value = "0"
+title = "Sign-in"
+help = "1 asks for the name and password below. It needs https, so Secure connection is 1 too."
+choices = ["0", "1"]
+advanced = true
+[[app.variables]]
+name = "SECURE_CONNECTION"
+value = "0"
+title = "Secure connection"
+help = "1 serves the page over https, with its own certificate."
+choices = ["0", "1"]
+advanced = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_USERNAME"
+value = ""
+title = "Name to sign in with"
+advanced = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+advanced = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

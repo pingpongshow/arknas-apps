@@ -1,0 +1,72 @@
+title = "nightcrawler"
+kind = "Home"
+about = "Watches marketplaces and shops for new, used and refurbished products on a schedule, and filters listings by the real specs read from their text with Claude."
+note = "Uses Claude through your Claude subscription token or an Anthropic API key (set here or on its page)."
+show = ["NIGHTCRAWLER_PASSWORD"]
+maker = "hoody424"
+licence = "GPL-3.0"
+source = "https://github.com/hoody424/nightcrawler"
+docs = "https://github.com/hoody424/nightcrawler#readme"
+
+[app]
+image = "ghcr.io/hoody424/nightcrawler:latest"
+web = "http://[IP]:[PORT:8246]/"
+[app.pages]
+project = "https://github.com/hoody424/nightcrawler"
+[[app.ports]]
+outside = 8246
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "NIGHTCRAWLER_USERNAME"
+value = "admin"
+title = "Name to sign in with"
+[[app.variables]]
+name = "NIGHTCRAWLER_PASSWORD"
+value = "{secret}"
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "CLAUDE_CODE_OAUTH_TOKEN"
+value = ""
+title = "Claude subscription token"
+secret = true
+[[app.variables]]
+name = "ANTHROPIC_API_KEY"
+value = ""
+title = "Anthropic API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "EBAY_ENABLED"
+value = "false"
+title = "eBay"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "EBAY_CLIENT_ID"
+value = ""
+title = "eBay client ID"
+advanced = true
+[[app.variables]]
+name = "EBAY_CLIENT_SECRET"
+value = ""
+title = "eBay client secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true

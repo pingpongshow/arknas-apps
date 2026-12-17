@@ -1,0 +1,51 @@
+title = "ULDAS"
+kind = "Media"
+about = "Finds audio and subtitle tracks labelled as undefined in your films and series, detects their language with speech recognition, and sets the right label."
+note = "Mount each media folder; the schedule set here is only the first default and can be changed on its page."
+maker = "netplexflix"
+licence = "No licence given"
+source = "https://github.com/netplexflix/ULDAS"
+docs = "https://github.com/netplexflix/ULDAS#readme"
+
+[app]
+image = "netplexflix/uldas:latest"
+web = "http://[IP]:[PORT:2119]/"
+[app.pages]
+project = "https://github.com/netplexflix/ULDAS"
+[[app.ports]]
+outside = 2119
+inside = 2119
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/folder1"
+title = "Media"
+required = true
+[[app.variables]]
+name = "CRON_SCHEDULE"
+value = "0 5 * * 5"
+title = "Schedule"
+help = "In cron form; the default is Fridays at 5:00."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

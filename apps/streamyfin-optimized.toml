@@ -1,0 +1,39 @@
+title = "Streamyfin Optimized Versions"
+kind = "Media"
+about = "A transcoding server for the Streamyfin app: converts Jellyfin videos into single files that the app can download for watching offline."
+note = "Works best on the same server as Jellyfin. Set its address in Streamyfin's settings."
+maker = "Streamyfin"
+licence = "No licence given"
+source = "https://github.com/streamyfin/optimized-versions-server"
+docs = "https://github.com/streamyfin/optimized-versions-server#readme"
+
+[app]
+image = "fredrikburmester/streamyfin-optimized-versions-server:master"
+[app.pages]
+project = "https://streamyfin.app"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Transcoding server"
+[[app.folders]]
+outside = "{data}"
+inside = "/usr/src/app/cache"
+title = "Converted files"
+advanced = true
+[[app.variables]]
+name = "JELLYFIN_URL"
+value = ""
+title = "Jellyfin address"
+help = "For example http://server:8096"
+required = true
+[[app.variables]]
+name = "MAX_CONCURRENT_JOBS"
+value = "1"
+title = "Jobs at once"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

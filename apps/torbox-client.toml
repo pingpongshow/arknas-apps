@@ -1,0 +1,65 @@
+title = "TorBox Client"
+kind = "Downloads"
+about = "Lets Sonarr and Radarr use TorBox as a download client: it acts like qBittorrent, has TorBox fetch the release, then downloads the files to your server."
+note = "Needs a TorBox account and API key. In Sonarr and Radarr add it as a qBittorrent client with the name and password set here."
+show = ["QBIT_PASS"]
+maker = "devblaze"
+licence = "MIT"
+source = "https://github.com/devblaze/torbox-client"
+docs = "https://github.com/devblaze/torbox-client#readme"
+
+[app]
+image = "ghcr.io/devblaze/torbox-client:latest"
+web = "http://[IP]:[PORT:8251]/"
+[app.pages]
+project = "https://github.com/devblaze/torbox-client"
+[[app.ports]]
+outside = 8251
+inside = 8080
+protocol = "tcp"
+title = "Web page and qBittorrent API"
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "TORBOX_API_KEY"
+value = ""
+title = "TorBox API key"
+secret = true
+required = true
+[[app.variables]]
+name = "QBIT_USER"
+value = "admin"
+title = "Name to sign in with"
+[[app.variables]]
+name = "QBIT_PASS"
+value = "{secret}"
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "MAX_PARALLEL_DOWNLOADS"
+value = "4"
+title = "Downloads at once"
+advanced = true
+[[app.variables]]
+name = "MAX_DOWNLOAD_SPEED"
+value = "0"
+title = "Speed limit (0 for none)"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true

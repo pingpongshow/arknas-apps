@@ -1,0 +1,49 @@
+title = "ShelfBridge"
+kind = "Media"
+about = "Syncs audiobook listening progress from Audiobookshelf to Hardcover, on a schedule."
+note = "Needs an Audiobookshelf API token and a Hardcover API token (hardcover.app/account/api)."
+maker = "rohit-purandare"
+licence = "MIT"
+source = "https://github.com/rohit-purandare/ShelfBridge"
+docs = "https://github.com/rohit-purandare/ShelfBridge#readme"
+
+[app]
+image = "ghcr.io/rohit-purandare/shelfbridge:latest"
+[app.pages]
+project = "https://github.com/rohit-purandare/ShelfBridge"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Sync state"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "SHELFBRIDGE_USER_0_ID"
+value = "me"
+title = "Your name"
+[[app.variables]]
+name = "SHELFBRIDGE_USER_0_ABS_URL"
+value = ""
+title = "Audiobookshelf address"
+required = true
+[[app.variables]]
+name = "SHELFBRIDGE_USER_0_ABS_TOKEN"
+value = ""
+title = "Audiobookshelf API token"
+required = true
+secret = true
+[[app.variables]]
+name = "SHELFBRIDGE_USER_0_HARDCOVER_TOKEN"
+value = ""
+title = "Hardcover API token"
+required = true
+secret = true

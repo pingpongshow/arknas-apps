@@ -1,0 +1,28 @@
+title = "Wyoming openWakeWord"
+kind = "Home"
+about = "Listens for wake words such as \"ok nabu\" for Home Assistant's voice assistant, on your own server."
+note = "No web page. In Home Assistant add the Wyoming Protocol integration with the server's address and port 10401."
+maker = "Rhasspy"
+licence = "Apache-2.0"
+source = "https://github.com/rhasspy/wyoming-openwakeword"
+docs = "https://github.com/rhasspy/wyoming-openwakeword#readme"
+
+[app]
+image = "rhasspy/wyoming-openwakeword:latest"
+[app.pages]
+project = "https://github.com/rhasspy/wyoming-openwakeword"
+[[app.ports]]
+outside = 10401
+inside = 10400
+protocol = "tcp"
+title = "Wyoming"
+[[app.folders]]
+outside = "{data}"
+inside = "/custom"
+title = "Own wake word models"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

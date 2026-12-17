@@ -1,0 +1,36 @@
+title = "LDAP Auth"
+kind = "Server"
+about = "Lets Nginx check visitors' names and passwords against an LDAP server, such as Active Directory or OpenLDAP, before they reach a page."
+note = "No web page of its own; Nginx asks it at port 8895 (SWAG has ready-made settings for it)."
+maker = "NGINX"
+packer = "LinuxServer.io"
+licence = "BSD-2-Clause"
+source = "https://github.com/linuxserver/docker-ldap-auth"
+docs = "https://docs.linuxserver.io/images/docker-ldap-auth/"
+
+[app]
+image = "lscr.io/linuxserver/ldap-auth:latest"
+[app.pages]
+project = "https://github.com/nginxinc/nginx-ldap-auth"
+[[app.ports]]
+outside = 8895
+inside = 8888
+protocol = "tcp"
+title = "For Nginx"
+[[app.ports]]
+outside = 9005
+inside = 9000
+protocol = "tcp"
+title = "Sign-in form"
+advanced = true
+[[app.variables]]
+name = "FERNETKEY"
+value = "{secret:base64url:32}"
+title = "Key for passwords"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

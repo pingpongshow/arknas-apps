@@ -1,0 +1,60 @@
+title = "Model Hub"
+kind = "Files"
+about = "A library for 3D print files: sorts STL, 3MF, OBJ, STEP and FBX models, tags them with AI and estimates print time and material."
+note = "The first visit makes the admin account. AI tagging needs Ollama with a vision model, or an API key; set Ollama's address below."
+maker = "aon082910"
+licence = "MIT"
+source = "https://github.com/aon082910/model-hub"
+docs = "https://github.com/aon082910/model-hub#readme"
+
+[app]
+image = "allornothing/model-hub:latest"
+web = "http://[IP]:[PORT:8420]/"
+[app.pages]
+project = "https://github.com/aon082910/model-hub"
+[[app.ports]]
+outside = 8420
+inside = 8420
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Model files"
+required = true
+[[app.variables]]
+name = "LIBRARY_PATH"
+value = "/data"
+title = "Library inside"
+advanced = true
+[[app.variables]]
+name = "CONFIG_PATH"
+value = "/config"
+title = "Settings inside"
+advanced = true
+[[app.variables]]
+name = "OLLAMA_HOST"
+value = ""
+title = "Ollama address"
+help = "For example http://server:11434."
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,35 @@
+title = "DCCAtlas"
+kind = "Downloads"
+about = "An IRC file-server client with a web page: searches the file servers and search bots in IRC channels you choose, and fetches files over DCC carefully, one at a time."
+note = "Set its password at the first open."
+maker = "CaptainEpix"
+licence = "MIT"
+source = "https://github.com/CaptainEpix/DCCAtlas"
+docs = "https://github.com/CaptainEpix/DCCAtlas#readme"
+
+[app]
+image = "ghcr.io/captainepix/dccatlas:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--init --security-opt no-new-privileges:true"
+[app.pages]
+project = "https://github.com/CaptainEpix/DCCAtlas"
+[[app.ports]]
+outside = 7744
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, sources and file lists"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

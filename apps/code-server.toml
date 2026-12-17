@@ -2,6 +2,7 @@ title = "code-server"
 kind = "Server"
 about = "Visual Studio Code in the browser, with its terminal and extensions, running on the server."
 note = "Whoever signs in can run anything in the container and change every folder you give it."
+show = ["PASSWORD"]
 maker = "Coder"
 packer = "LinuxServer.io"
 licence = "MIT"

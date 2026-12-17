@@ -1,0 +1,45 @@
+title = "OpenObserve"
+kind = "Server"
+about = "Collects and searches logs, metrics and traces in one place, with dashboards, alerts and front-end monitoring, using far less storage than Elasticsearch."
+note = "Sign in with the email and password set below. It takes data over HTTP, OpenTelemetry and the Elasticsearch, Loki and Prometheus ways of sending."
+maker = "OpenObserve"
+licence = "AGPL-3.0"
+source = "https://github.com/openobserve/openobserve"
+docs = "https://openobserve.ai/docs/"
+
+[app]
+image = "public.ecr.aws/zinclabs/openobserve:latest"
+web = "http://[IP]:[PORT:5080]/"
+[app.pages]
+project = "https://openobserve.ai/"
+[[app.ports]]
+outside = 5080
+inside = 5080
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "ZO_ROOT_USER_EMAIL"
+value = ""
+title = "Admin email"
+required = true
+[[app.variables]]
+name = "ZO_ROOT_USER_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "ZO_DATA_DIR"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

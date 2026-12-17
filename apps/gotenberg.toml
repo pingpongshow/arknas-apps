@@ -1,0 +1,23 @@
+title = "Gotenberg"
+kind = "Server"
+about = "Turns web pages, Word and other office files into PDF, for other programs such as Paperless."
+note = "It has no page of its own. Other programs send it files."
+maker = "Gotenberg"
+licence = "MIT"
+source = "https://github.com/gotenberg/gotenberg"
+docs = "https://gotenberg.dev/docs/getting-started/introduction"
+
+[app]
+image = "gotenberg/gotenberg:8"
+[app.pages]
+project = "https://gotenberg.dev"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "For other programs"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

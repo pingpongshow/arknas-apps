@@ -1,0 +1,27 @@
+title = "Cloudflare Tunnel"
+kind = "Server"
+about = "Makes web pages of your programs reachable from the internet through Cloudflare, without opening ports in your router."
+note = "Make a tunnel in Cloudflare's dashboard first, and give its token here. There you also choose which page of which program is reached under which name."
+maker = "Cloudflare"
+licence = "Apache-2.0"
+source = "https://github.com/cloudflare/cloudflared"
+docs = "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/"
+needs = ["An account at Cloudflare, and a domain name there."]
+
+[app]
+image = "cloudflare/cloudflared:latest"
+command = "tunnel --no-autoupdate run"
+[app.pages]
+project = "https://www.cloudflare.com/products/tunnel/"
+[[app.variables]]
+name = "TUNNEL_TOKEN"
+value = ""
+title = "Token of the tunnel"
+help = "From Cloudflare's dashboard, at Networks, Tunnels."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

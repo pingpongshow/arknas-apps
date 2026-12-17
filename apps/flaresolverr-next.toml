@@ -1,0 +1,24 @@
+title = "FlareSolverr Next"
+kind = "Downloads"
+about = "A FlareSolverr build for Quasarr: passes site security checks in a real browser and adds script results and trusted clicks."
+note = "It has no page; Quasarr uses http://[IP]:8191/v1."
+maker = "rix1337"
+licence = "MIT"
+source = "https://github.com/rix1337/flaresolverr-next"
+docs = "https://github.com/rix1337/flaresolverr-next#readme"
+
+[app]
+image = "ghcr.io/rix1337/flaresolverr-next:latest"
+options = "--tmpfs /tmp:size=256M,mode=1777"
+[app.pages]
+project = "https://github.com/rix1337/flaresolverr-next"
+[[app.ports]]
+outside = 8191
+inside = 8191
+protocol = "tcp"
+title = "API"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

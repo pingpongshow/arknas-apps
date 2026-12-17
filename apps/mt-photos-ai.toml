@@ -1,0 +1,24 @@
+title = "MT Photos AI"
+kind = "Media"
+about = "MT Photos' recognition service: text recognition (OCR), picture content recognition and search by text, for MT Photos; this build runs on the processor."
+note = "In MT Photos, set the AI service to this server's address, port 8060 and the API key set here. Closed source, from its maker's own image."
+show = ["API_AUTH_KEY"]
+maker = "MT Photos"
+licence = "Proprietary"
+source = "https://hub.docker.com/r/mtphotos/mt-photos-ai"
+docs = "https://mtmt.tech/docs/advanced/ocr_api/"
+
+[app]
+image = "mtphotos/mt-photos-ai:onnx-latest"
+[app.pages]
+project = "https://mtmt.tech/docs/advanced/ocr_api/"
+[[app.ports]]
+outside = 8060
+inside = 8060
+protocol = "tcp"
+title = "API"
+[[app.variables]]
+name = "API_AUTH_KEY"
+value = "{secret}"
+title = "API key"
+secret = true

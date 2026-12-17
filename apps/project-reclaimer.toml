@@ -1,0 +1,79 @@
+title = "Project Reclaimer Server"
+kind = "Games"
+about = "Hosts dedicated servers for Project Reclaimer, a multiplayer mod of Halo 3, from your own copy of the game's files."
+note = "Needs Halo 3 files from your own copy of the Master Chief Collection. Choose maps and playlists in dedicated.toml in its server folder. The project states no licence."
+maker = "Project Reclaimer"
+licence = "Proprietary"
+source = "https://projectreclaimer.dev"
+docs = "https://projectreclaimer.dev"
+
+[app]
+image = "ghcr.io/projectreclaimer/project-reclaimer-dedicated:latest"
+options = "--stop-signal=SIGINT --stop-timeout=30 --security-opt=no-new-privileges:true"
+[app.pages]
+project = "https://projectreclaimer.dev"
+[[app.ports]]
+outside = 49175
+inside = 49175
+protocol = "tcp"
+title = "Master port (server browser)"
+[[app.ports]]
+outside = 49175
+inside = 49175
+protocol = "udp"
+title = "Master port (servers and players)"
+[[app.ports]]
+outside = 49176
+inside = 49176
+protocol = "udp"
+title = "Game port, server 1"
+[[app.ports]]
+outside = 49177
+inside = 49177
+protocol = "udp"
+title = "Game port, server 2"
+[[app.folders]]
+outside = "{data}/server"
+inside = "/server"
+title = "Server folder"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/server/game"
+title = "Halo 3 game files (your own MCC)"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/cache"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "RECLAIMER_DEDICATED_HOST_NAME"
+value = ""
+title = "Server name"
+[[app.variables]]
+name = "RECLAIMER_DEDICATED_PASSWORD"
+value = ""
+title = "Join password"
+secret = true
+[[app.variables]]
+name = "RECLAIMER_DEDICATED_PUBLIC_ADDRESS"
+value = ""
+title = "Public address"
+advanced = true
+[[app.variables]]
+name = "RECLAIMER_DEDICATED_MAX_PLAYERS"
+value = ""
+title = "Players per server"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true

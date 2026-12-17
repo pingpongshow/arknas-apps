@@ -1,0 +1,40 @@
+title = "Folder2Photos"
+kind = "Files"
+about = "Watches a folder and uploads new photos and videos to Google Photos, each file once and without duplicates, from a web page or an API."
+note = "Google needs your own OAuth client of the Desktop kind with the Photos Library API; its README lists the steps. Set a password below, or anyone on the network can use it."
+maker = "GeorgeAL78"
+licence = "MIT"
+source = "https://github.com/GeorgeAL78/folder2photos"
+docs = "https://github.com/GeorgeAL78/folder2photos#readme"
+
+[app]
+image = "gjergjk/folder2photos:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/GeorgeAL78/folder2photos"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, history and Google sign-in"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/photos"
+title = "Folder to upload"
+required = true
+read_only = true
+[[app.variables]]
+name = "WEB_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

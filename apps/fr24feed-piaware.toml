@@ -1,0 +1,69 @@
+title = "FR24 and FlightAware Feeder"
+kind = "Home"
+about = "Receives aircraft positions with an RTL-SDR USB stick, shows them on a map, and shares them with Flightradar24, FlightAware and other trackers."
+note = "It needs an RTL-SDR USB stick. Sharing needs each site's key; switch off the ones you don't use below. Feeder settings are at port 8754."
+maker = "docker-fr24feed-piaware-dump1090"
+licence = "MIT"
+source = "https://github.com/Thom-x/docker-fr24feed-piaware-dump1090"
+docs = "https://github.com/Thom-x/docker-fr24feed-piaware-dump1090#readme"
+
+[app]
+image = "thomx/fr24feed-piaware:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--tmpfs /run:exec,size=32M --tmpfs /planefinder/log:exec,size=32M --tmpfs /usr/lib/fr24/public_html/data:size=32M"
+[app.pages]
+project = "https://github.com/Thom-x/docker-fr24feed-piaware-dump1090"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Map"
+[[app.ports]]
+outside = 8754
+inside = 8754
+protocol = "tcp"
+title = "FR24 feeder settings"
+[[app.variables]]
+name = "FR24FEED_FR24KEY"
+value = ""
+title = "Flightradar24 sharing key"
+secret = true
+[[app.variables]]
+name = "PIAWARE_FEEDER_DASH_ID"
+value = ""
+title = "FlightAware feeder id"
+[[app.variables]]
+name = "SERVICE_ENABLE_FR24FEED"
+value = "true"
+title = "Share with Flightradar24"
+choices = ["true", "false"]
+[[app.variables]]
+name = "SERVICE_ENABLE_PIAWARE"
+value = "true"
+title = "Share with FlightAware"
+choices = ["true", "false"]
+[[app.variables]]
+name = "HTML_SITE_LAT"
+value = ""
+title = "Your latitude"
+[[app.variables]]
+name = "HTML_SITE_LON"
+value = ""
+title = "Your longitude"
+[[app.variables]]
+name = "HTML_SITE_ALT"
+value = ""
+title = "Your altitude in metres"
+[[app.variables]]
+name = "HTML_SITE_NAME"
+value = ""
+title = "Name of the place"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/bus/usb"
+title = "USB, for the radio stick"

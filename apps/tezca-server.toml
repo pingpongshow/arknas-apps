@@ -1,0 +1,50 @@
+title = "Tezca"
+kind = "Files"
+about = "A sync server for Obsidian: live, end-to-end encrypted sync between your devices, and shared folders you edit together in real time, with the Tezca plugin."
+note = "Install the Tezca plugin in Obsidian and point it at this server's address and port 8258."
+maker = "alexjsp"
+licence = "MIT"
+source = "https://github.com/alexjsp/tezca-obsidian-sync"
+docs = "https://github.com/alexjsp/tezca-obsidian-sync#readme"
+
+[app]
+image = "ghcr.io/alexjsp/tezca-server:latest"
+web = "http://[IP]:[PORT:8258]/"
+user = "0:0"
+[app.pages]
+project = "https://github.com/alexjsp/tezca-obsidian-sync"
+[[app.ports]]
+outside = 8258
+inside = 8080
+protocol = "tcp"
+title = "Web page and sync"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Vault data"
+advanced = true
+[[app.variables]]
+name = "TEZCA_PUBLIC_URL"
+value = ""
+title = "Public address"
+advanced = true
+[[app.variables]]
+name = "TEZCA_SERVER_NAME"
+value = "Tezca"
+title = "Server name"
+advanced = true
+[[app.variables]]
+name = "TEZCA_HISTORY_DAYS"
+value = "30"
+title = "Keep history (days)"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true

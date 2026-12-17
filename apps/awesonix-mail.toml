@@ -1,0 +1,62 @@
+title = "Awesonix Mail"
+kind = "Server"
+about = "A multi-user webmail that gathers all your mailboxes in one fast page and keeps a full local copy of every message, with search and optional AI summaries."
+note = "Needs a MySQL or MariaDB database. Make the first account with the setup code from its log. Its source isn't public."
+maker = "Awesonix"
+licence = "MIT"
+source = "https://github.com/awesonix-com/awesonix-mail"
+docs = "https://github.com/awesonix-com/awesonix-mail#readme"
+
+[app]
+image = "ghcr.io/awesonix-com/awesonix-mail:latest"
+web = "http://[IP]:[PORT:8254]/"
+[app.pages]
+project = "https://github.com/awesonix-com/awesonix-mail"
+[[app.ports]]
+outside = 8254
+inside = 8180
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/mail"
+inside = "/srv/mail"
+title = "Mail"
+advanced = true
+[[app.folders]]
+outside = "{data}/secrets"
+inside = "/srv/secrets"
+title = "Keys"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/srv/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "AWESONIX_MAIL_DATABASE_HOST"
+value = ""
+title = "Database address"
+required = true
+[[app.variables]]
+name = "AWESONIX_MAIL_DATABASE_PORT"
+value = "3306"
+title = "Database port"
+[[app.variables]]
+name = "AWESONIX_MAIL_DATABASE_NAME"
+value = "awesonix_mail"
+title = "Database name"
+[[app.variables]]
+name = "AWESONIX_MAIL_DATABASE_USER"
+value = "awesonix"
+title = "Database user"
+[[app.variables]]
+name = "AWESONIX_MAIL_DATABASE_PASSWORD"
+value = ""
+title = "Database password"
+secret = true
+required = true
+[[app.variables]]
+name = "AWESONIX_MAIL_ATTACHMENT_LIMIT_MIB"
+value = "20"
+title = "Attachment limit (MiB)"
+advanced = true

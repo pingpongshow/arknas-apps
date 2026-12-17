@@ -1,0 +1,34 @@
+title = "KOReader sync server"
+kind = "Files"
+about = "Keeps your reading place in step between KOReader devices."
+note = "It answers at https, with its own certificate. Set its address as the custom sync server in KOReader and make an account there."
+maker = "KOReader"
+licence = "AGPL-3.0"
+source = "https://github.com/koreader/koreader-sync-server"
+docs = "https://github.com/koreader/koreader-sync-server#readme"
+needs = ["KOReader on an e-reader, phone or tablet."]
+
+[app]
+image = "koreader/kosync:latest"
+[app.pages]
+project = "https://koreader.rocks"
+[[app.ports]]
+outside = 7200
+inside = 7200
+protocol = "tcp"
+title = "Sync (https)"
+[[app.folders]]
+outside = "{data}/redis"
+inside = "/var/lib/redis"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/koreader-sync-server/logs"
+title = "Its logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

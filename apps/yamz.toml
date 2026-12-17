@@ -1,0 +1,45 @@
+title = "YAMZ"
+kind = "Media"
+about = "A poster wall for your film and TV collection from Plex or Jellyfin, with ratings, cast, photos, lists and a gaps finder."
+maker = "zombifiedturkey"
+licence = "MIT"
+source = "https://github.com/zombifiedturkey/YAMZ"
+docs = "https://github.com/zombifiedturkey/YAMZ#readme"
+
+[app]
+image = "ghcr.io/zombifiedturkey/yamz:latest"
+web = "http://[IP]:[PORT:7979]/"
+[app.pages]
+project = "https://github.com/zombifiedturkey/YAMZ"
+[[app.ports]]
+outside = 7980
+inside = 7979
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, lists and cache"
+advanced = true
+[[app.variables]]
+name = "YAMZ_TRUST_PROXY"
+value = "false"
+title = "Behind a reverse proxy"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

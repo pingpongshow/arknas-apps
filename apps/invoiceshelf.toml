@@ -1,0 +1,69 @@
+title = "InvoiceShelf"
+kind = "Home"
+about = "Invoices, estimates, payments and expenses for a small business or freelancer, with customers, recurring invoices and PDFs."
+note = "Its first visit runs a setup that makes the administrator; choose SQLite there. The address below must be the one you open it with."
+maker = "InvoiceShelf"
+licence = "AGPL-3.0"
+source = "https://github.com/InvoiceShelf/InvoiceShelf"
+docs = "https://docs.invoiceshelf.com"
+
+[app]
+image = "invoiceshelf/invoiceshelf:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://invoiceshelf.com"
+[[app.ports]]
+outside = 8090
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/www/html/storage"
+title = "Its database and files"
+advanced = true
+[[app.variables]]
+name = "APP_URL"
+value = "http://{host}:8090"
+title = "Its address"
+required = true
+[[app.variables]]
+name = "SESSION_DOMAIN"
+value = "{host}"
+title = "Its name"
+required = true
+[[app.variables]]
+name = "SANCTUM_STATEFUL_DOMAINS"
+value = "{host}:8090"
+title = "Its name and port"
+required = true
+[[app.variables]]
+name = "DB_CONNECTION"
+value = "sqlite"
+title = "Database kind"
+advanced = true
+[[app.variables]]
+name = "DB_DATABASE"
+value = "/var/www/html/storage/app/database.sqlite"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "APP_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "CACHE_STORE"
+value = "file"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "SESSION_DRIVER"
+value = "file"
+title = "Sessions"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

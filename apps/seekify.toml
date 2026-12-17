@@ -1,0 +1,33 @@
+title = "Seekify"
+kind = "Media"
+about = "A music server: scans your library, streams audio, fetches tags and cover art from MusicBrainz, and downloads from YouTube or Soulseek."
+maker = "sadoway7"
+licence = "MIT"
+source = "https://github.com/sadoway7/seekify-musicplayer"
+docs = "https://github.com/sadoway7/seekify-musicplayer#readme"
+
+[app]
+image = "ghcr.io/sadoway7/seekify:latest"
+web = "http://[IP]:[PORT:8081]/"
+[app.pages]
+project = "https://github.com/sadoway7/seekify-musicplayer"
+[[app.ports]]
+outside = 8081
+inside = 8081
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and cache"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music library"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

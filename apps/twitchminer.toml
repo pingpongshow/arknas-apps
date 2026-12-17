@@ -1,0 +1,48 @@
+title = "TwitchMiner"
+kind = "Media"
+about = "Watches Twitch streams for you in the background to earn channel points, keep watch streaks, follow raids and claim drops."
+note = "It signs in to your Twitch account; the sign-in is kept in its own folder. It has no page. Watching by a program may be against Twitch's terms."
+finish = "Open its log: it shows a code. Go to twitch.tv/activate, sign in and enter the code. It goes on by itself once that is done."
+maker = "Poag"
+licence = "GPL-3.0"
+source = "https://github.com/Poag/TwitchMiner"
+docs = "https://github.com/Poag/TwitchMiner#readme"
+needs = ["A Twitch account."]
+
+[app]
+image = "ghcr.io/poag/twitchminer:latest"
+user = "99:100"
+[app.pages]
+project = "https://github.com/Poag/TwitchMiner"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its sign-in, drops and logs"
+advanced = true
+[[app.variables]]
+name = "TCPM_USERNAME"
+value = ""
+title = "Twitch user name"
+required = true
+[[app.variables]]
+name = "TCPM_STREAMERS"
+value = ""
+title = "Streamers to watch"
+help = "Names in order of priority, separated by commas."
+[[app.variables]]
+name = "TCPM_FOLLOWERS"
+value = "false"
+title = "Also watch every channel you follow"
+[[app.variables]]
+name = "TCPM_PRIORITY_GAMES"
+value = ""
+title = "Games to watch first for drops"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[owners]
+"." = "99:100"

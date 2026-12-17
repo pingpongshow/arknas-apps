@@ -1,0 +1,83 @@
+title = "Automatisch"
+kind = "Server"
+about = "Automate work between your apps, like Zapier: flows with triggers and actions across GitHub, Slack, Google Sheets, webhooks, email and many more."
+note = "It is four containers that belong together: Automatisch, its worker, its database and a cache. Sign in with user@automatisch.io and the password sample, and change both at once in the settings."
+maker = "Automatisch"
+licence = "AGPL-3.0, some parts Enterprise"
+source = "https://github.com/automatisch/automatisch"
+docs = "https://automatisch.io/docs"
+
+[group]
+icons = { automatisch-db = "postgres", automatisch-redis = "redis" }
+project = "https://automatisch.io"
+env = '''
+PORT=3037
+DATA={data}
+DB_PASSWORD={secret}
+ENCRYPTION_KEY={secret}{secret}
+WEBHOOK_SECRET_KEY={secret}{secret}
+APP_SECRET_KEY={secret}{secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  automatisch:
+    image: automatischio/automatisch:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment: &env
+      TZ: ${TZ}
+      HOST: ${HOST}
+      PROTOCOL: http
+      PORT: "3000"
+      WEB_APP_URL: http://${HOST}:${PORT}
+      WEBHOOK_URL: http://${HOST}:${PORT}
+      APP_ENV: production
+      REDIS_HOST: automatisch-redis
+      POSTGRES_HOST: automatisch-db
+      POSTGRES_DATABASE: automatisch
+      POSTGRES_USERNAME: automatisch
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      WEBHOOK_SECRET_KEY: ${WEBHOOK_SECRET_KEY}
+      APP_SECRET_KEY: ${APP_SECRET_KEY}
+    volumes:
+      - ${DATA}/storage:/automatisch/storage
+    depends_on:
+      automatisch-db:
+        condition: service_healthy
+      automatisch-redis:
+        condition: service_started
+    restart: unless-stopped
+  automatisch-worker:
+    image: automatischio/automatisch:latest
+    environment:
+      <<: *env
+      WORKER: "true"
+    volumes:
+      - ${DATA}/storage:/automatisch/storage
+    depends_on:
+      - automatisch
+    restart: unless-stopped
+  automatisch-db:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: automatisch
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: automatisch
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U automatisch -d automatisch"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  automatisch-redis:
+    image: redis:7
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''

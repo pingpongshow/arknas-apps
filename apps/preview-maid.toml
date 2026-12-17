@@ -1,0 +1,49 @@
+title = "Preview Maid"
+kind = "Media"
+about = "Finds items in a Plex library that lack preview thumbnails, and optionally intro, credits, ad markers or voice activity, and has Plex make them, on a schedule."
+note = "Signs in to your Plex server with its token."
+maker = "fletchto99"
+licence = "MIT"
+source = "https://github.com/fletchto99/preview-maid"
+docs = "https://github.com/fletchto99/preview-maid#readme"
+
+[app]
+image = "fletchto99/preview-maid:latest"
+[app.pages]
+project = "https://github.com/fletchto99/preview-maid"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+help = "Such as http://192.168.1.10:32400"
+required = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+required = true
+secret = true
+[[app.variables]]
+name = "FIND_MISSING_THUMBNAIL_PREVIEWS"
+value = "True"
+title = "Preview thumbnails"
+choices = ["True", "False"]
+[[app.variables]]
+name = "FIND_MISSING_INTRO_MARKERS"
+value = "False"
+title = "Intro markers"
+choices = ["False", "True"]
+[[app.variables]]
+name = "FIND_MISSING_CREDITS_MARKERS"
+value = "False"
+title = "Credits markers"
+choices = ["False", "True"]
+[[app.variables]]
+name = "RUN_TIME"
+value = "00:00"
+title = "Run at"

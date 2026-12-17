@@ -1,0 +1,30 @@
+title = "cairn"
+kind = "Home"
+about = "A start page for the people you host services for: a list of your services with descriptions, live status and several languages, with no accounts."
+note = "It is set up with YAML files such as services.yaml in its folder, and picks up changes within seconds; until then its page says what to add."
+maker = "MorganKryze"
+licence = "GPL-3.0"
+source = "https://github.com/MorganKryze/cairn"
+docs = "https://github.com/MorganKryze/cairn#quickstart"
+
+[app]
+image = "morgankryze/cairn:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/MorganKryze/cairn"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its YAML settings"
+advanced = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

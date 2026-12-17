@@ -1,0 +1,48 @@
+title = "DAKOSYS Overlay Only"
+kind = "Media"
+about = "Makes Kometa overlays and Trakt lists for Plex: anime episode types (filler, manga canon, anime canon), the airing status of shows, and file sizes, on a schedule."
+note = "Signs in to your Plex server, Trakt and TMDB; set it up once with its setup step (below), which asks for them. Its page has no sign-in and shows those settings, so it is only at 127.0.0.1:3121 on the server: reach it through an SSH tunnel. Add the overlay files it writes to your Kometa config. The project states no licence."
+finish = "Run its setup step \"Setup wizard\" and answer its questions; then add its overlay files to your Kometa config."
+maker = "sahara101 (overlay-only fork by cglatot)"
+licence = "No licence given"
+source = "https://github.com/cglatot/dakosys-overlay-only"
+docs = "https://github.com/cglatot/dakosys-overlay-only#readme"
+needs = ["Plex, Kometa, and a Trakt API application."]
+
+[app]
+image = "ghcr.io/cglatot/dakosys-overlay-only:latest"
+command = "daemon"
+[app.pages]
+project = "https://github.com/cglatot/dakosys-overlay-only"
+[[app.ports]]
+outside = 3121
+inside = 8000
+protocol = "tcp"
+title = "Web page (127.0.0.1 only)"
+local = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Its data and logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/kometa"
+title = "Kometa's folder"
+help = "The folder with Kometa's config folder."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[setup]]
+title = "Setup wizard"
+interactive = true
+command = ["setup"]

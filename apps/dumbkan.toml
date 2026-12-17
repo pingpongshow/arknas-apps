@@ -1,0 +1,35 @@
+title = "DumbKan"
+kind = "Home"
+about = "A very simple kanban board with lists and cards, saved on the server, behind an optional PIN."
+note = "Set a PIN below unless only people at home can reach it."
+maker = "DumbWare"
+licence = "GPL-3.0"
+source = "https://github.com/DumbWareio/DumbKan"
+docs = "https://github.com/DumbWareio/DumbKan#readme"
+
+[app]
+image = "dumbwareio/dumbkan:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/DumbWareio/DumbKan"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Boards"
+advanced = true
+[[app.variables]]
+name = "DUMBKAN_PIN"
+value = ""
+title = "PIN"
+help = "4 to 10 digits; empty needs none."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

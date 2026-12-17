@@ -1,0 +1,66 @@
+title = "Leantime"
+kind = "Server"
+about = "Manages projects for teams, with tasks, boards, timesheets, goals and ideas, made to be easy for everyone."
+note = "It is two containers that belong together: Leantime and its database. The first visit to its page sets it up and makes the administrator."
+maker = "Leantime"
+licence = "AGPL-3.0"
+source = "https://github.com/Leantime/leantime"
+docs = "https://docs.leantime.io"
+
+[group]
+icons = { database = "mysql" }
+project = "https://leantime.io"
+env = '''
+PORT=8080
+DATA={data}
+PASSWORD={secret}
+ROOT_PASSWORD={secret}
+SESSION={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: leantime/leantime:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    cap_add: [CHOWN, SETGID, SETUID]
+    volumes:
+      - ${DATA}/public:/var/www/html/public/userfiles
+      - ${DATA}/userfiles:/var/www/html/userfiles
+      - ${DATA}/plugins:/var/www/html/app/Plugins
+      - ${DATA}/logs:/var/www/html/storage/logs
+    environment:
+      TZ: ${TZ}
+      LEAN_DEFAULT_TIMEZONE: ${TZ}
+      LEAN_DB_HOST: database
+      LEAN_DB_PORT: "3306"
+      LEAN_DB_USER: lean
+      LEAN_DB_PASSWORD: ${PASSWORD}
+      LEAN_DB_DATABASE: leantime
+      LEAN_SESSION_PASSWORD: ${SESSION}
+      LEAN_SESSION_SECURE: "false"
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+  database:
+    image: mysql:8.4
+    command: --character-set-server=UTF8MB4 --collation-server=UTF8MB4_unicode_ci
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MYSQL_ROOT_PASSWORD: ${ROOT_PASSWORD}
+      MYSQL_DATABASE: leantime
+      MYSQL_USER: lean
+      MYSQL_PASSWORD: ${PASSWORD}
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 300s
+    restart: unless-stopped
+'''

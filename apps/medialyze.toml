@@ -1,0 +1,50 @@
+title = "MediaLyze"
+kind = "Media"
+about = "Analyses video, music and audiobook collections with ffprobe: formats, streams, subtitles and quality scores, with many charts, history, incremental scans and optional transcoding into linked copies."
+note = "Open its page and add the media folder as a library. It has no sign-in, so keep it on the home network."
+maker = "frederikemmer"
+licence = "AGPL-3.0"
+source = "https://github.com/frederikemmer/MediaLyze"
+docs = "https://github.com/frederikemmer/MediaLyze#quick-start"
+
+[app]
+image = "ghcr.io/frederikemmer/medialyze:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/frederikemmer/MediaLyze"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media library"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/transcode"
+inside = "/transcode-output"
+title = "Transcoded copies"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "MEDIALYZE_TRANSCODE_OUTPUT_ROOT"
+value = "/transcode-output"
+title = "Transcode path inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,51 @@
+title = "Popcorn Vote"
+kind = "Media"
+about = "Fair family film-night voting: everyone suggests films and gets one vote a week that can be saved up, so a film only one person wants wins in the end too."
+note = "Needs a free TMDB key; an OMDb key adds IMDb ratings. The first admin and the family PIN are set in the browser."
+maker = "stadicus"
+licence = "MIT"
+source = "https://github.com/stadicus/popcorn-vote"
+docs = "https://github.com/stadicus/popcorn-vote#readme"
+
+[app]
+image = "ghcr.io/stadicus/popcorn-vote:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://popcornvote.org"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, posters and backups"
+advanced = true
+[[app.variables]]
+name = "PV_MEMBERS"
+value = ""
+title = "Family members"
+help = "Names separated by commas."
+[[app.variables]]
+name = "TMDB_API_KEY"
+value = ""
+title = "TMDB API key"
+secret = true
+required = true
+[[app.variables]]
+name = "OMDB_API_KEY"
+value = ""
+title = "OMDb API key"
+secret = true
+[[app.variables]]
+name = "PV_TIMEZONE"
+value = "{zone}"
+title = "Time zone for the weekly vote"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

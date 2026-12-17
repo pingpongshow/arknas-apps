@@ -1,0 +1,29 @@
+title = "Budibase"
+kind = "Server"
+about = "Builds internal apps, forms and portals on top of your databases and interfaces, with little or no code, and automations."
+note = "The first visit to its page makes the administrator. Some functions need a paid plan."
+maker = "Budibase"
+licence = "GPL-3.0, some parts paid"
+source = "https://github.com/Budibase/budibase"
+docs = "https://docs.budibase.com/docs/docker"
+
+[app]
+image = "budibase/budibase:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://budibase.com"
+[[app.ports]]
+outside = 10000
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its databases and files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

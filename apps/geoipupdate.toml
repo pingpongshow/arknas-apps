@@ -1,0 +1,43 @@
+title = "GeoIP Update"
+kind = "Server"
+about = "Downloads MaxMind's GeoIP2 and GeoLite2 location databases and keeps them up to date, for programs that show where addresses are."
+note = "No web page. Needs a MaxMind account (GeoLite2 is free) and a licence key from it. Point other programs at its folder."
+maker = "MaxMind"
+licence = "Apache-2.0"
+source = "https://github.com/maxmind/geoipupdate"
+docs = "https://dev.maxmind.com/geoip/updating-databases/"
+needs = ["A MaxMind account."]
+
+[app]
+image = "ghcr.io/maxmind/geoipupdate:latest"
+[app.pages]
+project = "https://www.maxmind.com"
+[[app.folders]]
+outside = "{data}"
+inside = "/usr/share/GeoIP"
+title = "The databases"
+[[app.variables]]
+name = "GEOIPUPDATE_ACCOUNT_ID"
+value = ""
+title = "Account ID"
+required = true
+[[app.variables]]
+name = "GEOIPUPDATE_LICENSE_KEY"
+value = ""
+title = "Licence key"
+secret = true
+required = true
+[[app.variables]]
+name = "GEOIPUPDATE_EDITION_IDS"
+value = "GeoLite2-ASN GeoLite2-City GeoLite2-Country"
+title = "Databases"
+[[app.variables]]
+name = "GEOIPUPDATE_FREQUENCY"
+value = "72"
+title = "Hours between updates"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

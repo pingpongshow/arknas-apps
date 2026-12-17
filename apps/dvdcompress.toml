@@ -1,0 +1,63 @@
+title = "DVDCompress"
+kind = "Media"
+about = "Authors standard DVD-Video and Blu-ray discs and ISO images from your video files, with hardware transcoding, and burns them to disc."
+note = "Needs an Nvidia card and the Nvidia driver plugin. Burning needs an optical drive."
+maker = "hoveeman"
+licence = "MIT"
+source = "https://github.com/hoveeman/DVDCompress"
+docs = "https://github.com/hoveeman/DVDCompress#readme"
+
+[app]
+image = "hovee/dvdcompress:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--gpus all"
+[app.pages]
+project = "https://github.com/hoveeman/DVDCompress"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Config"
+advanced = true
+[[app.folders]]
+outside = "{data}/working"
+inside = "/tmp/dvdcompress"
+title = "Scratch space"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Videos"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/output"
+title = "ISO output"
+required = true
+[[app.variables]]
+name = "NVIDIA_DRIVER_CAPABILITIES"
+value = "all"
+title = "Driver capabilities"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[app.devices]]
+outside = "/dev/sr0"
+inside = "/dev/sr0"
+title = "Optical drive"
+advanced = true
+
+[[app.devices]]
+outside = "/dev/sg0"
+inside = "/dev/sg0"
+title = "Optical drive (SCSI)"
+advanced = true

@@ -1,0 +1,86 @@
+title = "gonic"
+kind = "Media"
+about = "A light music streaming server that speaks the Subsonic API, so Subsonic apps on phones and computers can play your library, with podcasts and playlists."
+note = "Sign in at first as admin with password admin, then change it. Gonic's web page is for settings; listen with a Subsonic app."
+maker = "sentriz"
+packer = "binhex"
+licence = "GPL-3.0"
+source = "https://github.com/binhex/arch-gonic"
+docs = "https://github.com/sentriz/gonic#readme"
+
+[app]
+image = "binhex/arch-gonic:latest"
+web = "http://[IP]:[PORT:4747]/"
+[app.pages]
+project = "https://github.com/sentriz/gonic"
+[[app.ports]]
+outside = 4747
+inside = 4747
+protocol = "tcp"
+title = "Web page and Subsonic API"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, cache, podcasts and playlists"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Music"
+required = true
+read_only = true
+[[app.variables]]
+name = "GONIC_MUSIC_PATH"
+value = "/media"
+title = "Music folder"
+advanced = true
+[[app.variables]]
+name = "GONIC_PODCAST_PATH"
+value = "/config/gonic/podcasts"
+title = "Podcasts folder"
+advanced = true
+[[app.variables]]
+name = "GONIC_PLAYLISTS_PATH"
+value = "/config/gonic/playlists"
+title = "Playlists folder"
+advanced = true
+[[app.variables]]
+name = "GONIC_CACHE_PATH"
+value = "/config/gonic/cache"
+title = "Cache folder"
+advanced = true
+[[app.variables]]
+name = "GONIC_DB_PATH"
+value = "/config/gonic/db/gonic.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "GONIC_SCAN_INTERVAL"
+value = "60"
+title = "Minutes between scans"
+[[app.variables]]
+name = "GONIC_SCAN_WATCHER_ENABLED"
+value = "true"
+title = "Watch for new files"
+choices = ["true", "false"]
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

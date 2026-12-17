@@ -1,0 +1,90 @@
+title = "FiveM server"
+kind = "Games"
+about = "A FiveM server: a multiplayer mod server for Grand Theft Auto V with your own scripts and resources, with a console in the browser."
+note = "The server files are downloaded at the first start. Needs a server key from keymaster.fivem.net; players need the game and FiveM. Settings are in server.cfg among its files."
+maker = "Cfx.re"
+packer = "ich777"
+licence = "Proprietary, free"
+source = "https://github.com/ich777/docker-fivem-server"
+docs = "https://docs.fivem.net/docs/server-manual/setting-up-a-server/"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ghcr.io/ich777/fivemserver:latest"
+web = "http://[IP]:[PORT:8209]/"
+[app.pages]
+project = "https://fivem.net/"
+[[app.ports]]
+outside = 30120
+inside = 30120
+protocol = "tcp"
+title = "For players (TCP)"
+[[app.ports]]
+outside = 30120
+inside = 30120
+protocol = "udp"
+title = "For players (UDP)"
+[[app.ports]]
+outside = 30110
+inside = 30110
+protocol = "tcp"
+title = "Extra (TCP)"
+advanced = true
+[[app.ports]]
+outside = 30110
+inside = 30110
+protocol = "udp"
+title = "Extra (UDP)"
+advanced = true
+[[app.ports]]
+outside = 8209
+inside = 8080
+protocol = "tcp"
+title = "Console page"
+[[app.folders]]
+outside = "{data}"
+inside = "/serverdata/serverfiles"
+title = "Server files and settings"
+advanced = true
+[[app.variables]]
+name = "SERVER_KEY"
+value = ""
+title = "Server key"
+help = "From keymaster.fivem.net."
+required = true
+secret = true
+[[app.variables]]
+name = "SRV_NAME"
+value = "FiveM server"
+title = "Server name"
+[[app.variables]]
+name = "GAME_CONFIG"
+value = "server.cfg"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "START_VARS"
+value = ""
+title = "Extra start options"
+advanced = true
+[[app.variables]]
+name = "MANUAL_UPDATES"
+value = ""
+title = "Manual updates"
+help = "true to keep the version you place yourself."
+advanced = true
+[[app.variables]]
+name = "SRV_ADR"
+value = "https://runtime.fivem.net/artifacts/fivem/build_proot_linux/master/"
+title = "Download address"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true

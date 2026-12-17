@@ -1,0 +1,52 @@
+title = "MediaLens"
+kind = "Media"
+about = "Analyses a film and series library without changing it: HDR formats, audio tracks and codecs, which players can play each file, and new files as they arrive."
+note = "The media folders are read-only to it."
+maker = "ecoblaster"
+licence = "MIT"
+source = "https://github.com/ecoblaster/MediaLens"
+docs = "https://github.com/ecoblaster/MediaLens#readme"
+
+[app]
+image = "ecoblaster/medialens:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/ecoblaster/MediaLens"
+[[app.ports]]
+outside = 8090
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media/movies"
+title = "Films"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/media/tv"
+title = "Series"
+required = true
+read_only = true
+[[app.variables]]
+name = "MEDIALENS_AUTO_SCAN_ENABLED"
+value = "true"
+title = "Scan new files"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "MEDIALENS_RECONCILE_MINUTES"
+value = "15"
+title = "Minutes between full checks"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

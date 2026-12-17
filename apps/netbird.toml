@@ -1,0 +1,37 @@
+title = "NetBird"
+kind = "Server"
+about = "Joins this server to your NetBird network, a private WireGuard network between your devices."
+note = "It has no page. It uses the server's own network, as its docs require for routing to it. Make a setup key in the NetBird admin page. ArkNAS has Tailscale built in for the same."
+maker = "NetBird"
+licence = "BSD-3-Clause"
+source = "https://github.com/netbirdio/netbird"
+docs = "https://docs.netbird.io/how-to/installation/docker"
+needs = ["A NetBird account, or your own NetBird server."]
+
+[app]
+image = "netbirdio/netbird:latest"
+network = "host"
+options = "--cap-add NET_ADMIN --cap-add SYS_ADMIN --cap-add SYS_RESOURCE --hostname arknas"
+[app.pages]
+project = "https://netbird.io"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/netbird"
+title = "Its keys"
+advanced = true
+[[app.variables]]
+name = "NB_SETUP_KEY"
+value = ""
+title = "Setup key"
+secret = true
+required = true
+[[app.variables]]
+name = "NB_MANAGEMENT_URL"
+value = "https://api.netbird.io:443"
+title = "Address of the NetBird server"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

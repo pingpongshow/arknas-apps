@@ -1,0 +1,56 @@
+title = "Infrarust"
+kind = "Games"
+about = "A Minecraft proxy: players join on one address, and it sends each to the right server by the domain name they typed, with a web dashboard and plugins."
+note = "Add a file per server under config/servers in its folder, with its domains and address, and restart it. The key for its web page is in config/infrarust.toml."
+maker = "Shadowner"
+licence = "AGPL-3.0"
+source = "https://github.com/Shadowner/Infrarust"
+docs = "https://infrarust.dev/guide/"
+needs = ["Minecraft servers.", "A domain name per server pointing at this server."]
+
+[app]
+image = "ghcr.io/shadowner/infrarust:latest"
+command = "--config /app/config/infrarust.toml"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://infrarust.dev"
+[[app.ports]]
+outside = 25565
+inside = 25565
+protocol = "tcp"
+title = "Minecraft"
+[[app.ports]]
+outside = 8158
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings and servers"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config/infrarust.toml"
+owner = "65532:65532"
+text = """
+bind = "0.0.0.0:25565"
+servers_dir = "/app/config/servers"
+plugins_dir = "/app/config/plugins"
+
+[web]
+enable_api = true
+enable_webui = true
+bind = "0.0.0.0:8080"
+api_key = "{secret:len32}"
+"""
+
+[owners]
+"config" = "65532:65532"
+"config/servers" = "65532:65532"
+"config/plugins" = "65532:65532"

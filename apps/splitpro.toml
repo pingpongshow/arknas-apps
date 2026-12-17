@@ -1,0 +1,91 @@
+title = "SplitPro"
+kind = "Home"
+about = "Share expenses with friends and groups: add who paid what, split equally, by shares or percentages, settle up, and see balances in many currencies."
+note = "It is two containers that belong together: SplitPro and its database. Sign-in is by links sent by email, so it needs a mail server."
+maker = "OSS Apps"
+licence = "MIT"
+source = "https://github.com/oss-apps/split-pro"
+docs = "https://github.com/oss-apps/split-pro/blob/main/docs/CONFIGURATION.md"
+needs = ["A mail server (SMTP) to send sign-in links."]
+
+[group]
+icons = { splitpro-db = "postgres" }
+project = "https://splitpro.app"
+env = '''
+PORT=3034
+DATA={data}
+DB_PASSWORD={secret}
+AUTH_SECRET={secret}{secret}
+SMTP_PORT=587
+HOST={host}
+FROM_EMAIL=
+SMTP_HOST=
+SMTP_USER=
+SMTP_PASSWORD=
+TZ={zone}
+'''
+compose = '''
+services:
+  splitpro:
+    image: ossapps/splitpro:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+      DATABASE_URL: postgresql://splitpro:${DB_PASSWORD}@splitpro-db:5432/splitpro
+      NEXTAUTH_SECRET: ${AUTH_SECRET}
+      NEXTAUTH_URL: http://${HOST}:${PORT}
+      NEXTAUTH_URL_INTERNAL: http://localhost:3000
+      RECURRENCE_TIME_ZONE: ${TZ}
+      FROM_EMAIL: ${FROM_EMAIL}
+      EMAIL_SERVER_HOST: ${SMTP_HOST}
+      EMAIL_SERVER_PORT: ${SMTP_PORT}
+      EMAIL_SERVER_USER: ${SMTP_USER}
+      EMAIL_SERVER_PASSWORD: ${SMTP_PASSWORD}
+    volumes:
+      - ${DATA}/uploads:/app/uploads
+    depends_on:
+      splitpro-db:
+        condition: service_healthy
+    restart: unless-stopped
+  splitpro-db:
+    image: ossapps/postgres:17.12-trixie
+    command: postgres -c shared_preload_libraries=pg_cron -c cron.database_name=splitpro -c cron.timezone=UTC
+    environment:
+      POSTGRES_USER: splitpro
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: splitpro
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U splitpro -d splitpro"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "FROM_EMAIL"
+title = "Sender address"
+help = "Such as splitpro@example.com."
+kind = "text"
+[[group.asks]]
+name = "SMTP_HOST"
+title = "Mail server"
+help = "Such as smtp.example.com."
+kind = "text"
+[[group.asks]]
+name = "SMTP_PORT"
+title = "Mail server port"
+kind = "text"
+[[group.asks]]
+name = "SMTP_USER"
+title = "Mail user name"
+kind = "text"
+[[group.asks]]
+name = "SMTP_PASSWORD"
+title = "Mail password"
+kind = "secret"

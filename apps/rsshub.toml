@@ -1,0 +1,40 @@
+title = "RSSHub"
+kind = "Server"
+about = "Makes RSS feeds from thousands of sites and social networks that have none, for any news reader."
+maker = "RSSHub"
+licence = "AGPL-3.0"
+source = "https://github.com/DIYgod/RSSHub"
+docs = "https://docs.rsshub.app"
+
+[app]
+image = "diygod/rsshub:latest"
+web = "http://[IP]:[PORT:1200]/"
+[app.pages]
+project = "https://rsshub.app"
+[[app.ports]]
+outside = 1200
+inside = 1200
+protocol = "tcp"
+title = "Web page and feeds"
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "CACHE_TYPE"
+value = "memory"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "ACCESS_KEY"
+value = ""
+title = "Access key"
+help = "If set, feeds need ?key= with it."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

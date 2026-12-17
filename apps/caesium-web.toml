@@ -1,0 +1,24 @@
+title = "Caesium Image Compressor"
+kind = "Media"
+about = "Compresses JPG, PNG and WebP pictures, lossy or lossless, with a before and after view; everything runs inside your browser."
+note = "Its page has no password and keeps nothing; pictures never leave the browser."
+maker = "Lymphatus"
+licence = "MIT"
+source = "https://github.com/Lymphatus/caesium-app-web"
+docs = "https://github.com/Lymphatus/caesium-app-web#readme"
+
+[app]
+image = "lymphatus/caesium-app-web:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://caesium.app"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,30 @@
+title = "suba"
+kind = "Media"
+about = "Fixes out-of-sync subtitles across a video library: listens for speech in each film, follows drift, cuts and ad breaks, and moves subtitle lines to match, in any language."
+note = "No web page. It goes through the media folder at start and again every 24 hours, fixing subtitle files in place and keeping the originals as .unsynced files."
+maker = "xy3"
+licence = "Apache-2.0"
+source = "https://github.com/xy3/suba"
+docs = "https://github.com/xy3/suba#readme"
+
+[app]
+image = "ghcr.io/xy3/suba:latest"
+command = "batch /media --every 24"
+[app.pages]
+project = "https://github.com/xy3/suba"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+help = "Videos with their subtitle files beside them."
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/cache"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

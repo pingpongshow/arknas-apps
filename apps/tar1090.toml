@@ -1,0 +1,56 @@
+title = "tar1090"
+kind = "Home"
+about = "A detailed map of aircraft from your own ADS-B receiver, with history, tracks and graphs."
+note = "It reads from a receiver such as PiAware at port 30005; ADS-B Ultrafeeder already has this map built in."
+maker = "SDR Enthusiasts"
+licence = "GPL-2.0"
+source = "https://github.com/sdr-enthusiasts/docker-tar1090"
+docs = "https://github.com/sdr-enthusiasts/docker-tar1090#readme"
+needs = ["An ADS-B receiver such as PiAware."]
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-tar1090:latest"
+web = "http://[IP]:[PORT:80]/"
+options = "--tmpfs /run:exec,size=256M"
+[app.pages]
+project = "https://github.com/wiedehopf/tar1090"
+[[app.ports]]
+outside = 8078
+inside = 80
+protocol = "tcp"
+title = "Map, instead of 80"
+[[app.folders]]
+outside = "{data}/globe_history"
+inside = "/var/globe_history"
+title = "Flight history"
+advanced = true
+[[app.folders]]
+outside = "{data}/timelapse1090"
+inside = "/var/timelapse1090"
+title = "Time-lapse"
+advanced = true
+[[app.folders]]
+outside = "{data}/graphs1090"
+inside = "/var/lib/collectd"
+title = "Graphs"
+advanced = true
+[[app.variables]]
+name = "BEASTHOST"
+value = "{host}"
+title = "Receiver address"
+required = true
+[[app.variables]]
+name = "LAT"
+value = ""
+title = "Antenna latitude"
+required = true
+[[app.variables]]
+name = "LONG"
+value = ""
+title = "Antenna longitude"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

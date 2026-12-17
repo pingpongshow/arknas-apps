@@ -1,0 +1,52 @@
+title = "Webtop"
+kind = "Server"
+about = "A whole Linux desktop on the server, with a browser and programs, shown in your browser."
+note = "Its page has no password; set one with the variables below, or only use it at home."
+maker = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/linuxserver/docker-webtop"
+docs = "https://docs.linuxserver.io/images/docker-webtop/"
+
+[app]
+image = "lscr.io/linuxserver/webtop:latest"
+web = "http://[IP]:[PORT:3000]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://github.com/linuxserver/docker-webtop"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its home folder"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+advanced = true
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

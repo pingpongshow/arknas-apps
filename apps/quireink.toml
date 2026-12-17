@@ -1,0 +1,45 @@
+title = "QuireInk"
+kind = "Files"
+about = "A blog to host yourself, with comments without accounts, analytics without cookies, a newsletter through your own mail server and an API an AI agent can use to run it."
+note = "The first visit to /setup asks for the setup code below, to claim the blog. Set the address readers use; put it behind a reverse proxy with HTTPS to publish it."
+maker = "joiha-steven"
+licence = "AGPL-3.0"
+source = "https://github.com/joiha-steven/quireink"
+docs = "https://github.com/joiha-steven/quireink/blob/main/docs/self-host-docker.md"
+
+[app]
+image = "quireink/quireink:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://quireink.com"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/lib/quire/data"
+title = "Blog database"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/var/lib/quire/uploads"
+title = "Pictures and uploads"
+advanced = true
+[[app.variables]]
+name = "SITE_URL"
+value = "http://{host}:3000"
+title = "Address of the blog"
+help = "The address readers use, for example https://blog.example.com."
+required = true
+[[app.variables]]
+name = "SETUP_CODE"
+value = "{secret}"
+title = "Setup code"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

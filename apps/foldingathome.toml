@@ -1,0 +1,41 @@
+title = "Folding@home"
+kind = "Server"
+about = "Lends the server's spare computing power to disease research, by simulating how proteins fold."
+note = "It uses the processor fully while it works; set how much on its page. A graphics card can be added at Devices."
+maker = "Folding@home"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/FoldingAtHome/fah-client-bastet"
+docs = "https://foldingathome.org/guides/"
+
+[app]
+image = "lscr.io/linuxserver/foldingathome:latest"
+web = "http://[IP]:[PORT:7396]/"
+[app.pages]
+project = "https://foldingathome.org"
+[[app.ports]]
+outside = 7396
+inside = 7396
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its work"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

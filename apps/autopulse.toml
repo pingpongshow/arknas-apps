@@ -1,0 +1,77 @@
+title = "autopulse"
+kind = "Media"
+about = "Tells Plex, Jellyfin, Emby and other media servers to rescan just the files Sonarr, Radarr, Lidarr or a file watcher report as changed, with retries, a queue and a small web page of scan events."
+note = "Sign in as admin with the password from its settings; the page is at /ui. Set your triggers (Sonarr, Radarr...) and targets (Plex, Jellyfin...) in config.yaml in its folder, then restart it."
+show = ["AUTOPULSE__AUTH__PASSWORD"]
+maker = "dan-online"
+licence = "MIT"
+source = "https://github.com/dan-online/autopulse"
+docs = "https://autopulse.dancodes.online/"
+
+[app]
+image = "ghcr.io/dan-online/autopulse:latest"
+web = "http://[IP]:[PORT:2875]/ui/"
+[app.pages]
+project = "https://github.com/dan-online/autopulse"
+[[app.ports]]
+outside = 2875
+inside = 2875
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}/config.yaml"
+inside = "/app/config.yaml"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Data"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+help = "The same folder, at the same path, as in Sonarr and Radarr."
+required = true
+read_only = true
+[[app.variables]]
+name = "AUTOPULSE__APP__DATABASE_URL"
+value = "sqlite://data/autopulse.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "AUTOPULSE__AUTH__USERNAME"
+value = "admin"
+title = "User name"
+[[app.variables]]
+name = "AUTOPULSE__AUTH__PASSWORD"
+value = "{secret}"
+title = "Password"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yaml"
+text = """
+# Triggers: what reports changed files. Targets: what gets told to rescan.
+# triggers:
+#   sonarr:
+#     type: sonarr
+#   radarr:
+#     type: radarr
+# targets:
+#   jellyfin:
+#     type: jellyfin
+#     url: http://{host}:8096
+#     token: your-jellyfin-token
+#   plex:
+#     type: plex
+#     url: http://{host}:32400
+#     token: your-plex-token
+opts:
+  check_path: true
+"""

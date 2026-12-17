@@ -1,0 +1,62 @@
+title = "flatnotes"
+kind = "Files"
+about = "Notes kept as plain Markdown files in a folder, with search, tags and a clean editor in the browser."
+note = "Sign in with the name and password below."
+show = ["FLATNOTES_PASSWORD"]
+maker = "flatnotes"
+licence = "MIT"
+source = "https://github.com/dullage/flatnotes"
+docs = "https://github.com/dullage/flatnotes/wiki"
+
+[app]
+image = "dullage/flatnotes:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/dullage/flatnotes"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Notes"
+[[app.variables]]
+name = "FLATNOTES_AUTH_TYPE"
+value = "password"
+title = "Sign-in"
+choices = ["password", "totp", "none", "read_only"]
+advanced = true
+[[app.variables]]
+name = "FLATNOTES_USERNAME"
+value = "admin"
+title = "Name to sign in with"
+[[app.variables]]
+name = "FLATNOTES_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "FLATNOTES_SECRET_KEY"
+value = "{secret}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

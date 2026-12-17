@@ -1,0 +1,38 @@
+title = "defguard Gateway"
+kind = "Server"
+about = "The WireGuard gateway for defguard: carries the VPN traffic for a network set up in defguard."
+note = "Needs defguard. Create the network in defguard first and paste the token it gives here."
+maker = "defguard"
+licence = "AGPL-3.0 and defguard Enterprise License"
+source = "https://github.com/defguard/gateway"
+docs = "https://docs.defguard.net"
+
+[app]
+image = "ghcr.io/defguard/gateway:latest"
+options = "--cap-add NET_ADMIN"
+[app.pages]
+project = "https://defguard.net"
+[[app.ports]]
+outside = 50051
+inside = 50051
+protocol = "udp"
+title = "WireGuard"
+[[app.variables]]
+name = "DEFGUARD_GRPC_URL"
+value = "http://{host}:50055"
+title = "defguard gRPC address"
+[[app.variables]]
+name = "DEFGUARD_TOKEN"
+value = ""
+title = "Gateway token"
+secret = true
+[[app.variables]]
+name = "DEFGUARD_STATS_PERIOD"
+value = "60"
+title = "Stats period (seconds)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,95 @@
+title = "borgmatic"
+kind = "Files"
+about = "Runs Borg backups on a schedule: deduplicated, compressed and encrypted archives of a folder, with pruning, consistency checks and optional remote repositories over SSH."
+note = "No web page. It backs up the chosen folder into the repository folder every night at 01:00 and makes the repository at first start. Keep a copy of the passphrase from its settings: the backups can't be read without it. Change what is kept and where in config.yaml in its config folder."
+show = ["BORG_PASSPHRASE"]
+maker = "borgmatic-collective"
+licence = "GPL-3.0"
+source = "https://github.com/borgmatic-collective/docker-borgmatic"
+docs = "https://torsion.org/borgmatic/"
+
+[app]
+image = "ghcr.io/borgmatic-collective/borgmatic:latest"
+options = "--hostname borgmatic --stop-timeout 600"
+[app.pages]
+project = "https://torsion.org/borgmatic/"
+[[app.folders]]
+outside = ""
+inside = "/mnt/source"
+title = "Folder to back up"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/mnt/borg-repository"
+title = "Backup repository"
+help = "Best on a different disk from the folder it backs up."
+required = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/borgmatic.d"
+title = "Settings"
+[[app.folders]]
+outside = "{data}/keys"
+inside = "/root/.config/borg"
+title = "Borg keys"
+advanced = true
+[[app.folders]]
+outside = "{data}/ssh"
+inside = "/root/.ssh"
+title = "SSH keys"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/root/.cache/borg"
+title = "Cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/state"
+inside = "/root/.local/state/borgmatic"
+title = "State"
+advanced = true
+[[app.variables]]
+name = "BORG_PASSPHRASE"
+value = "{secret}"
+title = "Repository passphrase"
+[[app.variables]]
+name = "INIT_REPO"
+value = "true"
+title = "Make the repository at start"
+advanced = true
+[[app.variables]]
+name = "CRON"
+value = "0 1 * * *"
+title = "Schedule"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config/config.yaml"
+text = """
+source_directories:
+    - /mnt/source
+
+repositories:
+    - path: /mnt/borg-repository
+      label: local
+
+one_file_system: true
+compression: lz4
+archive_name_format: 'arknas-{now:%Y-%m-%dT%H:%M:%S}'
+
+keep_daily: 7
+keep_weekly: 4
+keep_monthly: 12
+
+checks:
+    - name: repository
+      frequency: 2 weeks
+    - name: archives
+      frequency: 4 weeks
+"""

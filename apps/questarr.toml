@@ -1,0 +1,40 @@
+title = "Questarr"
+kind = "Downloads"
+about = "Tracks your game backlog and collection with IGDB details, and searches the Torznab or Newznab indexers you set up, sending releases to your download client."
+note = "The first visit makes your account and runs a setup wizard."
+maker = "Doezer"
+licence = "GPL-3.0"
+source = "https://github.com/Doezer/Questarr"
+docs = "https://github.com/Doezer/Questarr/blob/main/docs/QUICKSTART.md"
+
+[app]
+image = "ghcr.io/doezer/questarr:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/Doezer/Questarr"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 9898
+inside = 9898
+protocol = "tcp"
+title = "Web page over https"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database and settings"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "5000"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

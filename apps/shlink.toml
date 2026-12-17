@@ -1,0 +1,48 @@
+title = "Shlink"
+kind = "Server"
+about = "Makes short links on your own domain and counts their visits."
+note = "It has no page of its own; use the Shlink web client or its interface with the key below."
+show = ["INITIAL_API_KEY"]
+maker = "Shlink"
+licence = "MIT"
+source = "https://github.com/shlinkio/shlink"
+docs = "https://shlink.io/documentation/"
+needs = ["A short domain name of your own."]
+
+[app]
+image = "shlinkio/shlink:stable"
+user = "99:100"
+[app.pages]
+project = "https://shlink.io"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Links and interface"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/shlink/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "DEFAULT_DOMAIN"
+value = ""
+title = "Your short domain"
+help = "Such as s.example.org."
+required = true
+[[app.variables]]
+name = "IS_HTTPS_ENABLED"
+value = "true"
+title = "Links with https"
+choices = ["true", "false"]
+[[app.variables]]
+name = "INITIAL_API_KEY"
+value = "{secret}"
+title = "Key"
+help = "For the web client. It was made up for you."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

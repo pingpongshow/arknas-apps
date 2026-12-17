@@ -1,0 +1,55 @@
+title = "PosterPilot"
+kind = "Media"
+about = "Manages artwork for Plex, Jellyfin and Emby: browse your library, find covers on MediUX, Fanart.tv, TMDB and ThePosterDB, and apply them or export them for Kometa."
+note = "Needs a TMDB key. The Plex token can come from the in-app Plex sign-in."
+maker = "diegopeixoto"
+licence = "MIT"
+source = "https://github.com/diegopeixoto/posterpilot"
+docs = "https://github.com/diegopeixoto/posterpilot#readme"
+
+[app]
+image = "ghcr.io/diegopeixoto/posterpilot:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/diegopeixoto/posterpilot"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, settings and history"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/kometa"
+title = "Kometa config"
+required = true
+advanced = true
+[[app.variables]]
+name = "SERVER_TYPE"
+value = "plex"
+title = "Media server"
+choices = ["plex", "jellyfin", "emby"]
+[[app.variables]]
+name = "TMDB_KEY"
+value = ""
+title = "TMDB key"
+secret = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

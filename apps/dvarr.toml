@@ -1,0 +1,48 @@
+title = "DVarr"
+kind = "Media"
+about = "An IPTV sports DVR built to never miss a live event: watches the leagues you follow, finds the right channel and records it into show and season folders for Plex."
+show = ["DVARR_AUTH_PASS"]
+maker = "haydenw22"
+licence = "GPL-3.0"
+source = "https://github.com/haydenw22/DVarr"
+docs = "https://github.com/haydenw22/DVarr#readme"
+
+[app]
+image = "ghcr.io/haydenw22/dvarr:latest"
+web = "http://[IP]:[PORT:1867]/"
+[app.pages]
+project = "https://github.com/haydenw22/DVarr"
+[[app.ports]]
+outside = 1867
+inside = 1867
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Recordings"
+required = true
+[[app.folders]]
+outside = "{data}/segments"
+inside = "/segments"
+title = "Capture scratch"
+advanced = true
+[[app.variables]]
+name = "DVARR_AUTH_USER"
+value = "admin"
+title = "Web user"
+[[app.variables]]
+name = "DVARR_AUTH_PASS"
+value = "{secret}"
+title = "Web password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

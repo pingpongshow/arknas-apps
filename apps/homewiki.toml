@@ -1,0 +1,33 @@
+title = "Homewiki"
+kind = "Files"
+about = "A light personal wiki kept as ordinary Markdown files in nested folders, with a Markdown editor, image uploads, a recoverable trash and a bookmark manager."
+note = "It has no sign-in, so keep it on your own network. Open it by the server's address; other names must be added to Allowed hosts. The project states no licence."
+maker = "rroller"
+licence = "No licence given"
+source = "https://github.com/rroller/homewiki"
+docs = "https://github.com/rroller/homewiki#readme"
+
+[app]
+image = "ghcr.io/rroller/homewiki:latest"
+web = "http://[IP]:[PORT:18084]/Home"
+options = "--read-only --tmpfs /tmp:rw,noexec,nosuid,size=16m --cap-drop=ALL --security-opt=no-new-privileges:true"
+[app.pages]
+project = "https://github.com/rroller/homewiki"
+[[app.ports]]
+outside = 18084
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Wiki data"
+advanced = true
+[[app.variables]]
+name = "HOMEWIKI_ALLOWED_HOSTS"
+value = "{host}"
+title = "Allowed hosts"
+help = "Names and IP addresses it may be opened by, comma-separated, without scheme or port."
+
+[owners]
+"." = "10001:10001"

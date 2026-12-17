@@ -1,0 +1,54 @@
+title = "faster-whisper"
+kind = "Home"
+about = "Speech to text with faster-whisper, a fast take on the Whisper model, served over the Wyoming protocol for Home Assistant's voice assistant."
+note = "In Home Assistant, add the Wyoming integration with this server and port 10301. The speech model downloads at first start."
+maker = "SYSTRAN"
+packer = "linuxserver"
+licence = "MIT"
+source = "https://github.com/linuxserver/docker-faster-whisper"
+docs = "https://docs.linuxserver.io/images/docker-faster-whisper"
+
+[app]
+image = "lscr.io/linuxserver/faster-whisper:latest"
+[app.pages]
+project = "https://github.com/SYSTRAN/faster-whisper"
+[[app.ports]]
+outside = 10301
+inside = 10300
+protocol = "tcp"
+title = "Wyoming"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and models"
+advanced = true
+[[app.variables]]
+name = "WHISPER_MODEL"
+value = "auto"
+title = "Model"
+help = "auto, or a name such as tiny-int8, base, small or medium-int8."
+[[app.variables]]
+name = "WHISPER_LANG"
+value = "auto"
+title = "Language"
+help = "auto, or a code such as en."
+[[app.variables]]
+name = "WHISPER_BEAM"
+value = "1"
+title = "Beam size"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

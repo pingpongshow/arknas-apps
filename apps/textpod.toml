@@ -1,0 +1,29 @@
+title = "Textpod"
+kind = "Files"
+about = "Simple note taking in one big Markdown file on one page, with search, attachments and saved copies of web pages."
+note = "Its page has no password. All notes are in notes.md in its folder."
+maker = "freetonik"
+licence = "GPL-3.0"
+source = "https://github.com/freetonik/textpod"
+docs = "https://github.com/freetonik/textpod#docker"
+
+[app]
+image = "freetonik/textpod:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/freetonik/textpod"
+[[app.ports]]
+outside = 8099
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app"
+title = "Notes and attachments"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

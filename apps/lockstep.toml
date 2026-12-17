@@ -1,0 +1,48 @@
+title = "Lockstep"
+kind = "Games"
+about = "A tracker for Pokémon Nuzlocke runs, built around SoulLink for 2 to 4 players or solo: log catches route by route and see linked pairs."
+maker = "smiei"
+licence = "AGPL-3.0"
+source = "https://github.com/smiei/lockstep"
+docs = "https://github.com/smiei/lockstep#readme"
+
+[app]
+image = "ghcr.io/smiei/lockstep:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/smiei/lockstep"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/app/db"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/sprites"
+inside = "/app/public/pokemon-sprites"
+title = "Sprites"
+advanced = true
+[[app.folders]]
+outside = "{data}/trainers"
+inside = "/app/public/trainers"
+title = "Trainer pictures"
+advanced = true
+[[app.folders]]
+outside = "{data}/covers"
+inside = "/app/public/covers"
+title = "Game covers"
+advanced = true
+[[app.variables]]
+name = "LOCKSTEP_ACCOUNTS"
+value = "ask"
+title = "Accounts"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

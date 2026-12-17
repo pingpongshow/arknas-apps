@@ -1,0 +1,85 @@
+title = "GM-Encoder"
+kind = "Media"
+about = "A watch-folder video encoder: it searches for the smallest file that meets your VMAF quality target, encodes it and keeps all audio and subtitle tracks."
+maker = "turkushan490"
+licence = "MIT"
+source = "https://github.com/turkushan490/gm-encoder"
+docs = "https://github.com/turkushan490/gm-encoder#readme"
+
+[app]
+image = "ghcr.io/turkushan490/gm-encoder:latest"
+web = "http://[IP]:[PORT:4805]/"
+[app.pages]
+project = "https://github.com/turkushan490/gm-encoder"
+[[app.ports]]
+outside = 4805
+inside = 4805
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/input"
+title = "Videos to encode"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/output"
+title = "Encoded videos"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Logs and state"
+advanced = true
+[[app.variables]]
+name = "CODEC"
+value = "auto"
+title = "Codec"
+help = "auto picks the graphics card; or hevc_qsv, hevc_nvenc, hevc_vaapi, libx265."
+[[app.variables]]
+name = "FAMILY"
+value = "hevc"
+title = "Codec family"
+choices = ["hevc", "av1", "h264"]
+[[app.variables]]
+name = "OPTIMIZE"
+value = "true"
+title = "Search for the best quality setting"
+choices = ["true", "false"]
+[[app.variables]]
+name = "VMAF_TARGET"
+value = "93"
+title = "Lowest VMAF quality"
+[[app.variables]]
+name = "SOURCE_ACTION"
+value = "move"
+title = "After a good encode"
+help = "move puts the original in input/done."
+advanced = true
+[[app.variables]]
+name = "SCAN_EXISTING"
+value = "true"
+title = "Encode files already there at start"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel or AMD GPU"
+advanced = true

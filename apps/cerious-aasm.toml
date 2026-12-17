@@ -1,0 +1,50 @@
+title = "Cerious AASM"
+kind = "Games"
+about = "A server manager for ARK: Survival Ascended with a web page: installs and runs dedicated ARK servers through SteamCMD and Proton."
+note = "Uses host networking, as its docs say for Linux servers. Page on port 3000."
+show = ["AASM_PASSWORD"]
+maker = "ryoucerious"
+licence = "MIT"
+source = "https://github.com/ryoucerious/cerious-aasm"
+docs = "https://github.com/ryoucerious/cerious-aasm#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:3000/"
+image = "ghcr.io/ryoucerious/cerious-aasm:latest"
+[app.pages]
+project = "https://github.com/ryoucerious/cerious-aasm"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/home/aasm/.local/share/cerious-aasm"
+title = "Servers and SteamCMD"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/home/aasm/.config"
+title = "Config and logs"
+advanced = true
+[[app.variables]]
+name = "AASM_PORT"
+value = "3000"
+title = "Page port"
+advanced = true
+[[app.variables]]
+name = "AASM_AUTH_ENABLED"
+value = "true"
+title = "Require sign-in"
+choices = ["true", "false"]
+[[app.variables]]
+name = "AASM_USERNAME"
+value = "admin"
+title = "User"
+[[app.variables]]
+name = "AASM_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

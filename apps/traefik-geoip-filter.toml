@@ -1,0 +1,45 @@
+title = "Traefik GeoIP filter"
+kind = "Server"
+about = "A country allow or block list for Traefik: it turns MaxMind's GeoLite2 data into IP lists that Traefik uses as middleware, updated on a schedule."
+note = "Needs a free MaxMind account ID and licence key. Point Traefik's forward-auth middleware at this container, as its docs say."
+maker = "mpdcampbell"
+licence = "BSD-2-Clause"
+source = "https://github.com/mpdcampbell/traefik-geoip-filter"
+docs = "https://github.com/mpdcampbell/traefik-geoip-filter#readme"
+
+[app]
+image = "mpdcampbell/traefik-geoip-filter:latest"
+[app.pages]
+project = "https://github.com/mpdcampbell/traefik-geoip-filter"
+[[app.folders]]
+outside = "{data}"
+inside = "/geoip"
+title = "GeoIP data"
+advanced = true
+[[app.variables]]
+name = "MAXMIND_ID"
+value = ""
+title = "MaxMind account ID"
+required = true
+[[app.variables]]
+name = "MAXMIND_KEY"
+value = ""
+title = "MaxMind licence key"
+required = true
+secret = true
+[[app.variables]]
+name = "FILTER_TYPE"
+value = "allow"
+title = "Filter type"
+choices = ["allow", "block"]
+[[app.variables]]
+name = "COUNTRY_CODES"
+value = ""
+title = "Country codes"
+help = "Separated by spaces, such as NL DE BE."
+required = true
+[[app.variables]]
+name = "EXTRA_IPS"
+value = ""
+title = "Extra addresses"
+advanced = true

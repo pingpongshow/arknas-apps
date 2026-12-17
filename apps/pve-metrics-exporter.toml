@@ -1,0 +1,42 @@
+title = "PVE Metrics Exporter"
+kind = "Server"
+about = "Exports Proxmox VE node, VM and container metrics, plus processor, graphics card and NVMe temperatures, for Prometheus and Glance."
+note = "Needs a Proxmox API token."
+maker = "drumandbytes"
+licence = "MIT"
+source = "https://github.com/drumandbytes/pve-metrics-exporter"
+docs = "https://github.com/drumandbytes/pve-metrics-exporter#readme"
+
+[app]
+image = "ghcr.io/drumandbytes/pve-metrics-exporter:latest"
+[app.pages]
+project = "https://github.com/drumandbytes/pve-metrics-exporter"
+[[app.ports]]
+outside = 9221
+inside = 9221
+protocol = "tcp"
+title = "Metrics"
+[[app.variables]]
+name = "PROXMOX_URL"
+value = ""
+title = "Proxmox address"
+help = "Such as https://192.168.1.10:8006."
+required = true
+[[app.variables]]
+name = "PROXMOX_TOKEN"
+value = ""
+title = "Proxmox API token"
+secret = true
+required = true
+[[app.variables]]
+name = "PROXMOX_INSECURE_SKIP_VERIFY"
+value = "true"
+title = "Skip the certificate check"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "TEMPERATURE_UNIT"
+value = "celsius"
+title = "Temperature unit"
+choices = ["celsius", "fahrenheit"]
+advanced = true

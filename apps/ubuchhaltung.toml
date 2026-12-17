@@ -1,0 +1,29 @@
+title = "uBuchhaltung"
+kind = "Home"
+about = "Lean web bookkeeping for the self-employed and small businesses in Germany: receipts, bank bookings, EÜR, XRechnung invoices, assets with depreciation and DATEV export."
+note = "In German."
+maker = "NobseVomBerg"
+licence = "AGPL-3.0"
+source = "https://github.com/NobseVomBerg/uBuchhaltung"
+docs = "https://github.com/NobseVomBerg/uBuchhaltung#readme"
+
+[app]
+image = "ghcr.io/nobsevomberg/ubuchhaltung:latest"
+web = "http://[IP]:[PORT:2824]/"
+[app.pages]
+project = "https://github.com/NobseVomBerg/uBuchhaltung"
+[[app.ports]]
+outside = 2824
+inside = 2824
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Databases, receipts and backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

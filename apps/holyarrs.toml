@@ -1,0 +1,60 @@
+title = "HolyArrs"
+kind = "Downloads"
+about = "One app for shows, films and music: requests, searching your sources, picking releases, sending them to your download client, subtitles and filing, in place of several separate apps."
+note = "The first visit makes the owner account; a short setup asks for folders, a download client and a source. Give the download client the downloads folder at the same path."
+maker = "HolyArrs"
+licence = "AGPL-3.0"
+source = "https://github.com/HolyArrs/HolyArrs"
+docs = "https://holyarrs.com"
+
+[app]
+image = "holyarrs/holyarrs:latest"
+web = "http://[IP]:[PORT:6262]/"
+[app.pages]
+project = "https://holyarrs.com"
+[[app.ports]]
+outside = 6262
+inside = 6262
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/movies"
+title = "Films"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/tv"
+title = "Series"
+required = true
+[[app.folders]]
+outside = "{data}/music"
+inside = "/music"
+title = "Music"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

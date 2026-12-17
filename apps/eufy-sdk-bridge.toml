@@ -1,0 +1,45 @@
+title = "Eufy SDK Bridge"
+kind = "Home"
+about = "Connects to your Eufy cameras and doorbells through the eufy-sdk and offers them to Home Assistant and other front ends, with RTSP and WebRTC streams through go2rtc."
+note = "Signs in to your Eufy account. Uses host networking, as its docs say; it uses ports 3000, 1984, 8554 and 8555."
+maker = "mega-yfue"
+licence = "Apache-2.0"
+source = "https://github.com/mega-yfue/ha-eufy-sdk-bridge"
+docs = "https://github.com/mega-yfue/ha-eufy-sdk-bridge#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:1984/"
+image = "ghcr.io/mega-yfue/ha-eufy-sdk-bridge:latest"
+[app.pages]
+project = "https://github.com/mega-yfue/ha-eufy-sdk-bridge"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "EUFY_EMAIL"
+value = ""
+title = "Eufy email"
+required = true
+[[app.variables]]
+name = "EUFY_PASSWORD"
+value = ""
+title = "Eufy password"
+secret = true
+required = true
+[[app.variables]]
+name = "EUFY_COUNTRY"
+value = "US"
+title = "Country code"
+[[app.variables]]
+name = "BRIDGE_PORT"
+value = "3000"
+title = "Bridge port"
+advanced = true
+[[app.variables]]
+name = "STREAM_IDLE_MS"
+value = "300000"
+title = "Stop idle streams after (ms)"
+advanced = true

@@ -1,0 +1,44 @@
+title = "PeriodiCool"
+kind = "Downloads"
+about = "A magazine manager in the style of Sonarr: tracks titles, finds new and back issues through your indexers, sends them to your download client and files them in your library."
+note = "Mount the downloads folder at the same path your download client uses."
+maker = "electrichobo"
+licence = "GPL-3.0"
+source = "https://github.com/electrichobo/periodicool"
+docs = "https://github.com/electrichobo/periodicool#readme"
+
+[app]
+image = "ghcr.io/electrichobo/periodicool:latest"
+web = "http://[IP]:[PORT:8383]/"
+[app.pages]
+project = "https://github.com/electrichobo/periodicool"
+[[app.ports]]
+outside = 8383
+inside = 8383
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/library"
+title = "Magazine library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "PERIODICOOL_DOWNLOADS_DIR"
+value = "/data"
+title = "Downloads folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,33 @@
+title = "Yaade"
+kind = "Server"
+about = "A shared workspace for building and testing HTTP APIs, like a self-hosted Postman, with collections, environments and scripts."
+note = "Sign in as admin with the password password, then change it under Account. Requests from the browser go through its Chrome extension."
+maker = "EsperoTech"
+licence = "MIT"
+source = "https://github.com/EsperoTech/yaade"
+docs = "https://docs.yaade.io"
+
+[app]
+image = "esperotech/yaade:latest"
+web = "http://[IP]:[PORT:9339]/"
+[app.pages]
+project = "https://github.com/EsperoTech/yaade"
+[[app.ports]]
+outside = 9339
+inside = 9339
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "YAADE_ADMIN_USERNAME"
+value = "admin"
+title = "Administrator name"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

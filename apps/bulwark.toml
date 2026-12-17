@@ -1,0 +1,59 @@
+title = "Bulwark"
+kind = "Server"
+about = "A webmail client for JMAP mail servers such as Stalwart, with filters, encrypted settings that follow you between devices, and extensions."
+note = "Needs a JMAP mail server such as Stalwart."
+show = ["ADMIN_PASSWORD"]
+maker = "Bulwark"
+licence = "AGPL-3.0"
+source = "https://github.com/bulwarkmail/webmail"
+docs = "https://github.com/bulwarkmail/webmail#readme"
+
+[app]
+image = "ghcr.io/bulwarkmail/webmail:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://bulwarkmail.org"
+[[app.ports]]
+outside = 3006
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Settings and admin data"
+advanced = true
+[[app.variables]]
+name = "JMAP_SERVER_URL"
+value = ""
+title = "JMAP mail server address"
+help = "For example https://mail.example.com"
+required = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret}{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "STALWART_FEATURES"
+value = "true"
+title = "Stalwart features"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "SETTINGS_SYNC_ENABLED"
+value = "true"
+title = "Settings sync"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

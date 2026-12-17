@@ -1,0 +1,45 @@
+title = "COPS"
+kind = "Media"
+about = "Offers a Calibre library on a web page and as an OPDS catalogue, for e-readers and reading apps."
+maker = "MikesPub"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/mikespub-org/seblucas-cops"
+docs = "https://docs.linuxserver.io/images/docker-cops/"
+needs = ["A Calibre library."]
+
+[app]
+image = "lscr.io/linuxserver/cops:latest"
+web = "http://[IP]:[PORT:83]/"
+[app.pages]
+project = "https://github.com/mikespub-org/seblucas-cops"
+[[app.ports]]
+outside = 83
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Calibre library"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

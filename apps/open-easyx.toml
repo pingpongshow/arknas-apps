@@ -1,0 +1,39 @@
+title = "Open EasyX"
+kind = "Media"
+about = "One app to find, download, organise, browse and play videos and images, with plugins, thumbnails and local subtitle translation."
+note = "Keep it on your home network."
+maker = "raccommode"
+licence = "MIT"
+source = "https://github.com/raccommode/OpenEasyX"
+docs = "https://github.com/raccommode/OpenEasyX#readme"
+
+[app]
+image = "ghcr.io/raccommode/open-easyx:latest"
+web = "http://[IP]:[PORT:3210]/"
+[app.pages]
+project = "https://github.com/raccommode/OpenEasyX"
+[[app.ports]]
+outside = 3210
+inside = 3210
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Databases and thumbnails"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media library"
+required = true
+[[app.variables]]
+name = "EASYX_SCAN_INTERVAL_MINUTES"
+value = "10"
+title = "Scan every (minutes)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

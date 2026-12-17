@@ -1,0 +1,89 @@
+title = "Telegram Archive"
+kind = "Files"
+about = "Backs up your Telegram chats, groups and channels with their media on a schedule and keeps listening for new messages, with a web page to read, search and browse the archive."
+note = "It is two containers that belong together: the backup and its viewer. Signs in to your Telegram account with an API ID and hash from my.telegram.org; do the sign-in once with its setup step (below). The viewer's sign-in is admin and the password shown after install."
+finish = "Run its setup step \"Sign in to Telegram\" and type the code Telegram sends you."
+show = ["VIEWER_PASSWORD"]
+maker = "GeiserX"
+licence = "GPL-3.0"
+source = "https://github.com/GeiserX/Telegram-Archive"
+docs = "https://github.com/GeiserX/Telegram-Archive#readme"
+
+[group]
+project = "https://github.com/GeiserX/Telegram-Archive"
+env = '''
+PORT=8062
+DATA={data}
+TZ={zone}
+TELEGRAM_API_ID=
+TELEGRAM_API_HASH=
+TELEGRAM_PHONE=
+SCHEDULE=0 */6 * * *
+VIEWER_USERNAME=admin
+VIEWER_PASSWORD={secret}
+INTERNAL_PUSH_SECRET={secret:hex64}
+'''
+asks = [
+  { name = "TELEGRAM_API_ID", title = "Telegram API ID", kind = "text", help = "From my.telegram.org, API development tools." },
+  { name = "TELEGRAM_API_HASH", title = "Telegram API hash", kind = "secret" },
+  { name = "TELEGRAM_PHONE", title = "Phone number", kind = "text", help = "With the country code, such as +441234567890." },
+]
+compose = '''
+services:
+  backup:
+    image: drumsergio/telegram-archive:latest
+    command: ["python", "-m", "telegram_archive", "schedule"]
+    environment:
+      TELEGRAM_API_ID: ${TELEGRAM_API_ID}
+      TELEGRAM_API_HASH: ${TELEGRAM_API_HASH}
+      TELEGRAM_PHONE: ${TELEGRAM_PHONE}
+      SCHEDULE: ${SCHEDULE}
+      BACKUP_PATH: /data/backups
+      DB_TYPE: sqlite
+      DB_PATH: /data/backups/telegram_backup.db
+      ENABLE_LISTENER: "true"
+      INTERNAL_PUSH_SECRET: ${INTERNAL_PUSH_SECRET}
+      VIEWER_HOST: viewer
+      VIEWER_PORT: "8000"
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 90s
+    restart: unless-stopped
+  viewer:
+    image: drumsergio/telegram-archive-viewer:latest
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      BACKUP_PATH: /data/backups
+      DB_TYPE: sqlite
+      DB_PATH: /data/backups/telegram_backup.db
+      VIEWER_USERNAME: ${VIEWER_USERNAME}
+      VIEWER_PASSWORD: ${VIEWER_PASSWORD}
+      VIEWER_TIMEZONE: ${TZ}
+      INTERNAL_PUSH_SECRET: ${INTERNAL_PUSH_SECRET}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+'''
+
+[owners]
+"data" = "1000:1000"
+
+[[setup]]
+title = "Sign in to Telegram"
+interactive = true
+command = ["python", "-m", "telegram_archive", "auth"]
+service = "backup"

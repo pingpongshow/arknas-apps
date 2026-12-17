@@ -1,0 +1,34 @@
+title = "Fun-ASR-Nano API"
+kind = "Server"
+about = "An OpenAI-compatible speech-to-text API with Fun-ASR-Nano (800M, FunAudioLLM): 31 languages, Chinese dialects and hotwords."
+note = "Needs an Nvidia card and the Nvidia driver plugin. It has no page and no key; programs use its OpenAI-style API on port 8274, so keep it on your own network. The model downloads at first start. Unofficial: not made by the model's makers. The project states no licence."
+maker = "hsiang-han"
+licence = "No licence given"
+source = "https://github.com/hsiang-han/Fun-ASR-Nano-API"
+docs = "https://github.com/hsiang-han/Fun-ASR-Nano-API#readme"
+
+[app]
+image = "ghcr.io/hsiang-han/fun-asr-nano-api:latest"
+options = "--gpus all --shm-size=4g"
+[app.pages]
+project = "https://github.com/hsiang-han/Fun-ASR-Nano-API"
+[[app.ports]]
+outside = 8274
+inside = 8080
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.cache/huggingface"
+title = "Model cache"
+advanced = true
+[[app.variables]]
+name = "MODEL_ID"
+value = "FunAudioLLM/Fun-ASR-Nano-2512"
+title = "Model"
+advanced = true
+[[app.variables]]
+name = "LANGUAGE"
+value = "auto"
+title = "Language"
+advanced = true

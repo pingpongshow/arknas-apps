@@ -1,0 +1,62 @@
+title = "Gameyfin"
+kind = "Games"
+about = "A library of your own video game files: scans folders, fetches covers and details from metadata plugins, and lets users browse and download games from the browser."
+note = "Make the administrator at the first visit. The torrent ports are used only by its torrent plugin."
+maker = "Gameyfin"
+licence = "AGPL-3.0"
+source = "https://github.com/gameyfin/gameyfin"
+docs = "https://gameyfin.org/installation/getting-started/"
+
+[app]
+image = "ghcr.io/gameyfin/gameyfin:2"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://gameyfin.org"
+[[app.ports]]
+outside = 8145
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 6971
+inside = 6969
+protocol = "tcp"
+title = "Torrent tracker"
+advanced = true
+[[app.ports]]
+outside = 6884
+inside = 6881
+protocol = "tcp"
+title = "Torrent seeding"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/gameyfin"
+title = "Database and settings"
+[[app.folders]]
+outside = ""
+inside = "/games"
+title = "Game files"
+required = true
+[[app.variables]]
+name = "APP_KEY"
+value = "{secret:base64:32}"
+title = "App key"
+help = "Encrypts saved settings; keep it."
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

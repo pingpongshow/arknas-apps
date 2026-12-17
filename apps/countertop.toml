@@ -1,0 +1,35 @@
+title = "Countertop"
+kind = "Home"
+about = "A family screen for an Echo Show 15 or any browser: calendars, weather, a shared grocery list, meal ideas, Home Assistant controls and more than 30 tiles, with themes and weather effects that follow the day."
+note = "Open its page at /control and follow the short setup; show /dash on the wall screen and /list on phones. It has no sign-in, so keep it on the home network."
+maker = "kizit"
+licence = "MIT"
+source = "https://github.com/kizit/countertop"
+docs = "https://github.com/kizit/countertop/blob/main/docs/setup.md"
+
+[app]
+image = "ghcr.io/kizit/countertop:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8090]/control"
+[app.pages]
+project = "https://github.com/kizit/countertop"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/work"
+title = "Settings and lists"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

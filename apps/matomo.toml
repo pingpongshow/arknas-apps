@@ -1,0 +1,50 @@
+title = "Matomo"
+kind = "Server"
+about = "Counts the visitors of your web sites and shows where they come from and what they read, without giving the data to others."
+note = "It is two containers that belong together: the site and its database. The first visit to its page sets it up; the database is already filled in."
+maker = "Matomo"
+licence = "GPL-3.0"
+source = "https://github.com/matomo-org/matomo"
+docs = "https://matomo.org/docs/"
+help = "https://forum.matomo.org"
+
+[group]
+icons = { database = "mariadb" }
+project = "https://matomo.org"
+env = '''
+PORT=8087
+DATA={data}
+PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: matomo:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    volumes:
+      - ${DATA}/site:/var/www/html
+    environment:
+      TZ: ${TZ}
+      MATOMO_DATABASE_HOST: database
+      MATOMO_DATABASE_ADAPTER: mysql
+      MATOMO_DATABASE_USERNAME: matomo
+      MATOMO_DATABASE_PASSWORD: ${PASSWORD}
+      MATOMO_DATABASE_DBNAME: matomo
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: mariadb:lts
+    command: --max-allowed-packet=64MB
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: matomo
+      MARIADB_USER: matomo
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    restart: unless-stopped
+'''

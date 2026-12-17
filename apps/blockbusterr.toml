@@ -1,0 +1,47 @@
+title = "Blockbusterr"
+kind = "Media"
+about = "Follows trending lists and watchlists from TMDB, Trakt, Simkl and MDBList, checks every film or show against your rules and scores, and sends the winners to Radarr, Sonarr, Jellyseerr or Seerr."
+note = "Sign in as blockbusterr with the token below. It starts in dry-run mode, which records what jobs would do without sending anything; turn the option off when the results look right."
+show = ["BLOCKBUSTERR_AUTH_TOKEN"]
+maker = "Mahcks"
+licence = "MIT"
+source = "https://github.com/Mahcks/blockbusterr"
+docs = "https://blockbusterr.dev/v2/getting-started/quickstart/"
+
+[app]
+image = "ghcr.io/mahcks/blockbusterr:latest"
+web = "http://[IP]:[PORT:9090]/"
+[app.pages]
+project = "https://blockbusterr.dev"
+[[app.ports]]
+outside = 9090
+inside = 9090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "BLOCKBUSTERR_DRY_RUN"
+value = "true"
+title = "Dry run"
+help = "Jobs only record what they would send."
+choices = ["true", "false"]
+[[app.variables]]
+name = "BLOCKBUSTERR_AUTH_TOKEN"
+value = "{secret}{secret}"
+title = "Sign-in token"
+help = "The password for user blockbusterr."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

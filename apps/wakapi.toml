@@ -1,0 +1,36 @@
+title = "Wakapi"
+kind = "Server"
+about = "Tracks the time you spend coding, from the WakaTime plugins for your editors, with charts and reports."
+note = "The first visit to its page lets you sign up. Point the WakaTime plugin at its /api address."
+maker = "Wakapi"
+licence = "MIT"
+source = "https://github.com/muety/wakapi"
+docs = "https://github.com/muety/wakapi#readme"
+
+[app]
+image = "ghcr.io/muety/wakapi:latest"
+web = "http://[IP]:[PORT:3000]/"
+options = "--init"
+[app.pages]
+project = "https://wakapi.dev"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "WAKAPI_PASSWORD_SALT"
+value = "{secret}"
+title = "Password salt"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

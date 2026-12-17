@@ -1,0 +1,40 @@
+title = "Lore Web GUI"
+kind = "Server"
+about = "A web page for Lore, Epic Games' open-source version control system: browse repositories, history, files and diffs, compare branches and see file locks."
+note = "Needs a Lore server. People sign in with accounts an admin makes."
+maker = "juddisjudd"
+licence = "MIT"
+source = "https://github.com/juddisjudd/lore-webgui"
+docs = "https://github.com/juddisjudd/lore-webgui#readme"
+
+[app]
+image = "ghcr.io/juddisjudd/lore-webgui:latest"
+web = "http://[IP]:[PORT:7337]/"
+user = "99:100"
+[app.pages]
+project = "https://github.com/juddisjudd/lore-webgui"
+[[app.ports]]
+outside = 7337
+inside = 7337
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Accounts and settings"
+advanced = true
+[[app.variables]]
+name = "LORE_HOST"
+value = ""
+title = "Lore server address"
+required = true
+[[app.variables]]
+name = "LORE_TOKEN"
+value = ""
+title = "Lore token"
+secret = true
+[[app.variables]]
+name = "AUTH"
+value = "accounts"
+title = "Sign-in"
+advanced = true

@@ -1,0 +1,34 @@
+title = "JellyLooter"
+kind = "Media"
+about = "Copies films and shows from remote Jellyfin or Emby servers you have accounts on into your own storage: browse their libraries, queue downloads, and sync on a schedule."
+note = "Open its page, then add the remote servers and your sign-in for each. Downloads go inside your media folder."
+maker = "jlightner86"
+licence = "MIT"
+source = "https://github.com/jlightner86/jellylooter"
+docs = "https://github.com/jlightner86/jellylooter#readme"
+
+[app]
+image = "ghcr.io/jlightner86/jellylooter:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/jlightner86/jellylooter"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/storage"
+title = "Media"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

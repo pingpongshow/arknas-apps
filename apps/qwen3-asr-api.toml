@@ -1,0 +1,43 @@
+title = "Qwen3-ASR API"
+kind = "Server"
+about = "An OpenAI-compatible speech-to-text API with Qwen3-ASR on vLLM: Chinese with 22 dialects, English and over 50 more languages."
+note = "Needs an Nvidia card and the Nvidia driver plugin. The model downloads at first start."
+maker = "hsiang-han"
+licence = "Apache-2.0"
+source = "https://github.com/hsiang-han/Qwen3-ASR-API"
+docs = "https://github.com/hsiang-han/Qwen3-ASR-API#readme"
+
+[app]
+image = "ghcr.io/hsiang-han/qwen3-asr-api:latest"
+options = "--gpus all --shm-size=4g"
+[app.pages]
+project = "https://github.com/hsiang-han/Qwen3-ASR-API"
+[[app.ports]]
+outside = 8057
+inside = 80
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.cache/huggingface"
+title = "Model cache"
+advanced = true
+[[app.variables]]
+name = "MODEL_ID"
+value = "Qwen/Qwen3-ASR-0.6B"
+title = "Model"
+[[app.variables]]
+name = "GPU_MEMORY_UTILIZATION"
+value = "0.8"
+title = "Share of graphics memory"
+advanced = true
+[[app.variables]]
+name = "MAX_MODEL_LEN"
+value = "8192"
+title = "Max model length"
+advanced = true
+[[app.variables]]
+name = "HF_ENDPOINT"
+value = "https://huggingface.co"
+title = "Hugging Face address"
+advanced = true

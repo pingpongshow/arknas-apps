@@ -1,0 +1,63 @@
+title = "Mail Archiver"
+kind = "Files"
+about = "Archives e-mail from IMAP accounts and Microsoft 365 into a database, with full-text search, export, retention rules, users and two-factor sign-in."
+note = "It is two containers that belong together: Mail Archiver and its database. Sign in with the administrator name and password given at install."
+maker = "s1t5"
+licence = "GPL-3.0"
+source = "https://github.com/s1t5/mail-archiver"
+docs = "https://s1t5.github.io/mail-archiver/"
+
+[group]
+icons = { mail-archiver-db = "postgres" }
+project = "https://github.com/s1t5/mail-archiver"
+env = '''
+PORT=5009
+DATA={data}
+DB_PASSWORD={secret}
+ADMIN_USER=
+ADMIN_PASSWORD=
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  mail-archiver:
+    image: s1t5/mailarchiver:latest
+    ports: ["${PORT}:5000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:5000]/"
+    environment:
+      TZ: ${TZ}
+      ConnectionStrings__DefaultConnection: "Host=mail-archiver-db;Database=MailArchiver;Username=mailuser;Password=${DB_PASSWORD};"
+      Authentication__Username: ${ADMIN_USER}
+      Authentication__Password: ${ADMIN_PASSWORD}
+      TimeZone__DisplayTimeZoneId: ${TZ}
+    volumes:
+      - ${DATA}/keys:/app/DataProtection-Keys
+    depends_on:
+      mail-archiver-db:
+        condition: service_healthy
+    restart: unless-stopped
+  mail-archiver-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: mailuser
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: MailArchiver
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mailuser -d MailArchiver"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "ADMIN_USER"
+title = "Administrator name"
+kind = "text"
+[[group.asks]]
+name = "ADMIN_PASSWORD"
+title = "Administrator password"
+kind = "secret"

@@ -1,0 +1,40 @@
+title = "Scratch Map"
+kind = "Home"
+about = "A scratch-off map of the places you have been, for the world, US states, Canada and more, with dates and photo album links."
+note = "Its page has no password. It runs as user 1000 by default; untested: user override."
+maker = "Scratch Map"
+licence = "AGPL-3.0"
+source = "https://github.com/ad3m3r5/scratch-map"
+docs = "https://github.com/ad3m3r5/scratch-map#readme"
+
+[app]
+image = "ad3m3r5/scratch-map:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/ad3m3r5/scratch-map"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "8080"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "DBLOCATION"
+value = "/data"
+title = "Database folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

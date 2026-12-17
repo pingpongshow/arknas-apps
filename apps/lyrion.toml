@@ -1,0 +1,62 @@
+title = "Lyrion Music Server"
+kind = "Media"
+about = "The music server for Squeezebox players and their software and hardware successors: streams your library and internet radio to players in every room, in sync."
+note = "Players find it on port 3483."
+maker = "Lyrion Community"
+packer = "dlandon"
+licence = "GPL-2.0"
+source = "https://github.com/dlandon/lyrionmusicserver"
+docs = "https://lyrion.org"
+
+[app]
+image = "dlandon/lyrionmusicserver:latest"
+web = "http://[IP]:[PORT:9000]/"
+[app.pages]
+project = "https://lyrion.org"
+[[app.ports]]
+outside = 9000
+inside = 9000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 9090
+inside = 9090
+protocol = "tcp"
+title = "Command line interface"
+advanced = true
+[[app.ports]]
+outside = 3483
+inside = 3483
+protocol = "tcp"
+title = "Players"
+[[app.ports]]
+outside = 3483
+inside = 3483
+protocol = "udp"
+title = "Finding players"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, cache and plugins"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

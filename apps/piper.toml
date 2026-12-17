@@ -1,0 +1,56 @@
+title = "Piper"
+kind = "Home"
+about = "Fast speech from text on your own server, for the voice assistant of Home Assistant over the Wyoming protocol."
+note = "It has no page. In Home Assistant add the Wyoming integration with this server and port 10200. Voices are downloaded at the first start."
+maker = "Piper"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://github.com/rhasspy/wyoming-piper"
+docs = "https://docs.linuxserver.io/images/docker-piper"
+needs = ["Home Assistant."]
+
+[app]
+image = "lscr.io/linuxserver/piper:latest"
+[app.pages]
+project = "https://github.com/rhasspy/wyoming-piper"
+[[app.ports]]
+outside = 10200
+inside = 10200
+protocol = "tcp"
+title = "Wyoming"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Voices"
+advanced = true
+[[app.variables]]
+name = "PIPER_VOICE"
+value = "en_US-lessac-medium"
+title = "Voice"
+[[app.variables]]
+name = "PIPER_LENGTH"
+value = "1.0"
+title = "Speed"
+help = "Higher is slower."
+advanced = true
+[[app.variables]]
+name = "PIPER_SPEAKER"
+value = "0"
+title = "Speaker"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

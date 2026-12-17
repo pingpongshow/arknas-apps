@@ -1,0 +1,91 @@
+title = "aMule"
+kind = "Downloads"
+about = "Downloads and shares files over the eD2k and Kad networks, with a web page and a remote control port."
+note = "Sign in to its page with the web password set below."
+show = ["WEBUI_PWD", "GUI_PWD"]
+maker = "aMule"
+packer = "ngosang"
+licence = "GPL-2.0"
+source = "https://github.com/ngosang/docker-amule"
+docs = "https://github.com/ngosang/docker-amule#readme"
+
+[app]
+image = "ngosang/amule:latest"
+web = "http://[IP]:[PORT:4711]/"
+[app.pages]
+project = "https://www.amule.org"
+[[app.ports]]
+outside = 4711
+inside = 4711
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 4712
+inside = 4712
+protocol = "tcp"
+title = "Remote control (amulegui)"
+advanced = true
+[[app.ports]]
+outside = 4662
+inside = 4662
+protocol = "tcp"
+title = "eD2k"
+[[app.ports]]
+outside = 4665
+inside = 4665
+protocol = "udp"
+title = "eD2k searches"
+[[app.ports]]
+outside = 4672
+inside = 4672
+protocol = "udp"
+title = "Kad"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/amule/.aMule"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "WEBUI_PWD"
+value = "{secret}"
+title = "Web page password"
+secret = true
+required = true
+[[app.variables]]
+name = "GUI_PWD"
+value = "{secret}"
+title = "Remote control password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "MOD_AUTO_RESTART_ENABLED"
+value = "true"
+title = "Restart every day"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "MOD_AUTO_RESTART_CRON"
+value = "0 6 * * *"
+title = "Restart time (cron)"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

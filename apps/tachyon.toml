@@ -1,0 +1,38 @@
+title = "Tachyon"
+kind = "Server"
+about = "Webmail with mail, contacts and calendars in one PHP app and no database. Point it at your own IMAP server; it sends nothing anywhere else."
+maker = "kimusan"
+licence = "AGPL-3.0"
+source = "https://github.com/kimusan/tachyon"
+docs = "https://github.com/kimusan/tachyon#readme"
+
+[app]
+image = "ghcr.io/kimusan/tachyon:latest"
+web = "http://[IP]:[PORT:8888]/"
+[app.pages]
+project = "https://github.com/kimusan/tachyon"
+[[app.ports]]
+outside = 8888
+inside = 8888
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/tachyon"
+title = "Config, accounts and calendars"
+advanced = true
+[[app.variables]]
+name = "UPLOAD_MAX_SIZE"
+value = "25M"
+title = "Max attachment size"
+[[app.variables]]
+name = "SECURE_COOKIES"
+value = "false"
+title = "Secure cookies (HTTPS only)"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

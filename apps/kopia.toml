@@ -1,0 +1,64 @@
+title = "Kopia"
+kind = "Files"
+about = "Backs up folders, encrypted and without duplicates, to disks, S3, B2, SFTP and other places, by schedule, with a web page."
+note = "Sign in to its page as admin with the server password below. The first visit makes or connects a repository, with its own password; keep that one safe."
+show = ["KOPIA_SERVER_PASSWORD"]
+maker = "Kopia"
+licence = "Apache-2.0"
+source = "https://github.com/kopia/kopia"
+docs = "https://kopia.io/docs/installation/#docker-images"
+
+[app]
+image = "kopia/kopia:latest"
+web = "http://[IP]:[PORT:51515]/"
+command = "server start --insecure --address=0.0.0.0:51515"
+options = "--hostname arknas"
+[app.pages]
+project = "https://kopia.io"
+[[app.ports]]
+outside = 51515
+inside = 51515
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/app/cache"
+title = "Cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "What to back up"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/repository"
+inside = "/repository"
+title = "Where backups go"
+help = "For a repository on this server. Better on another disk than what it backs up."
+[[app.variables]]
+name = "KOPIA_SERVER_USERNAME"
+value = "admin"
+title = "Name to sign in with"
+[[app.variables]]
+name = "KOPIA_SERVER_PASSWORD"
+value = "{secret}"
+title = "Server password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

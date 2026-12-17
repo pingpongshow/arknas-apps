@@ -1,0 +1,34 @@
+title = "Homestead"
+kind = "Media"
+about = "A home for your local movies, TV, music, books, photos, recipes and archived YouTube videos, with collections, watch orders, progress and personal archives."
+note = "The first visit makes the owner account. Put your libraries in folders under the media folder and add them in its settings. The project states no licence."
+maker = "tbritton0826"
+licence = "No licence given"
+source = "https://github.com/tbritton0826/homestead"
+docs = "https://github.com/tbritton0826/homestead/blob/main/INSTALL.md"
+
+[app]
+image = "ghcr.io/tbritton0826/homestead:latest"
+web = "http://[IP]:[PORT:7312]/"
+[app.pages]
+project = "https://gethomesteadapp.com"
+[[app.ports]]
+outside = 7312
+inside = 7312
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "App data"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

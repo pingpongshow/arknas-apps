@@ -1,0 +1,24 @@
+title = "TrickWork"
+kind = "Media"
+about = "Turns pictures into ASCII art with a live preview, aware of proportional fonts, and exports TXT, XHTML, RTF or PNG."
+note = "Its page has no password and keeps nothing."
+maker = "junkerderprovinz"
+licence = "AGPL-3.0"
+source = "https://github.com/junkerderprovinz/trickwork"
+docs = "https://github.com/junkerderprovinz/trickwork#readme"
+
+[app]
+image = "ghcr.io/junkerderprovinz/trickwork:latest"
+web = "http://[IP]:[PORT:3210]/"
+[app.pages]
+project = "https://github.com/junkerderprovinz/trickwork"
+[[app.ports]]
+outside = 3210
+inside = 3210
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

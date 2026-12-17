@@ -1,0 +1,62 @@
+title = "Podsync"
+kind = "Media"
+about = "Turns YouTube and Vimeo channels and playlists into podcast feeds: downloads new episodes as audio or video on a schedule and serves an RSS feed for any podcast app."
+note = "Put your YouTube API key in its settings, and your channels or playlists under [feeds] in config.toml in its folder, then restart it. Feeds are at http://server:8152/ID.xml."
+maker = "Maksym Pavlenko"
+licence = "MIT"
+source = "https://github.com/mxpv/podsync"
+docs = "https://github.com/mxpv/podsync#readme"
+
+[app]
+image = "ghcr.io/mxpv/podsync:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/mxpv/podsync"
+[[app.ports]]
+outside = 8152
+inside = 8080
+protocol = "tcp"
+title = "Feeds"
+[[app.folders]]
+outside = "{data}/config.toml"
+inside = "/app/config.toml"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Episodes"
+[[app.variables]]
+name = "PODSYNC_YOUTUBE_API_KEY"
+value = ""
+title = "YouTube API key"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.toml"
+text = """
+[server]
+port = 8080
+hostname = "http://{host}:8152"
+web_ui = true
+
+[storage]
+  type = "local"
+  [storage.local]
+  data_dir = "/app/data"
+
+[cleanup]
+keep_last = 50
+
+[feeds]
+  [feeds.example]
+  url = "https://www.youtube.com/channel/CHANNEL_ID"
+  page_size = 50
+  update_period = "12h"
+  quality = "high"
+  format = "audio"
+"""

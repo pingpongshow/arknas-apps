@@ -1,0 +1,28 @@
+title = "Shortlist"
+kind = "Media"
+about = "Gives each person on your Plex server their own recommendation rows: Picked for You, Because you watched, Watch it again and seasonal picks."
+maker = "stevezau"
+licence = "MIT"
+source = "https://github.com/stevezau/shortlist"
+docs = "https://shortlistapp.dev"
+
+[app]
+image = "ghcr.io/stevezau/shortlist:latest"
+web = "http://[IP]:[PORT:5959]/"
+[app.pages]
+project = "https://shortlistapp.dev"
+[[app.ports]]
+outside = 6959
+inside = 5959
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

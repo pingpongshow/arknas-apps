@@ -1,0 +1,23 @@
+title = "Docker Compose Maker"
+kind = "Server"
+about = "A website for picking self-hosted containers and building a docker-compose.yml for a home server, with a catalogue to discover new apps."
+maker = "ajnart"
+licence = "Apache-2.0"
+source = "https://github.com/ajnart/docker-compose-maker"
+docs = "https://github.com/ajnart/docker-compose-maker#readme"
+
+[app]
+image = "ghcr.io/ajnart/dcm:latest"
+web = "http://[IP]:[PORT:7576]/"
+[app.pages]
+project = "https://github.com/ajnart/docker-compose-maker"
+[[app.ports]]
+outside = 7576
+inside = 7576
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

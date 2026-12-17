@@ -1,0 +1,23 @@
+title = "Will My Show Fit"
+kind = "Media"
+about = "Describe a show's screens, layers, sources and outputs and it works out which video switchers can take it."
+maker = "Stoatworks Labs"
+licence = "MIT"
+source = "https://github.com/stoatworks-labs/willmyshowfit"
+docs = "https://github.com/stoatworks-labs/willmyshowfit#readme"
+
+[app]
+image = "ghcr.io/stoatworks-labs/willmyshowfit:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/stoatworks-labs/willmyshowfit"
+[[app.ports]]
+outside = 8537
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

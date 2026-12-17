@@ -1,0 +1,99 @@
+title = "SoulSync"
+kind = "Media"
+about = "A music discovery and collection manager that keeps Spotify, Tidal, YouTube and other playlists in sync with your library, fetching missing tracks from Soulseek, streaming services, torrents or Usenet, and serving it all through its own player and a Subsonic API."
+note = "Open its page; first-run setup finds your media server and download clients. Its music folder is /app/downloads for new downloads; mount your library where its settings point. Ports 8888 and 8889 are for Spotify and Tidal sign-in callbacks; 8443 is for its phone app."
+maker = "Nezreka"
+licence = "MIT"
+source = "https://github.com/Nezreka/SoulSync"
+docs = "https://github.com/Nezreka/SoulSync#readme"
+
+[app]
+image = "boulderbadgedad/soulsync:latest"
+web = "http://[IP]:[PORT:8008]/"
+options = "--add-host host.docker.internal:host-gateway"
+[app.pages]
+project = "https://github.com/Nezreka/SoulSync"
+[[app.ports]]
+outside = 8008
+inside = 8008
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8888
+inside = 8888
+protocol = "tcp"
+title = "Spotify sign-in callback"
+advanced = true
+[[app.ports]]
+outside = 8889
+inside = 8889
+protocol = "tcp"
+title = "Tidal sign-in callback"
+advanced = true
+[[app.ports]]
+outside = 8443
+inside = 8443
+protocol = "tcp"
+title = "Player app"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/app/downloads"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/database"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/staging"
+inside = "/app/Staging"
+title = "Staging"
+advanced = true
+[[app.variables]]
+name = "SOULSYNC_CONFIG_PATH"
+value = "/app/config/config.json"
+title = "Settings file inside"
+advanced = true
+[[app.variables]]
+name = "SOULSYNC_SPOTIFY_CALLBACK_PORT"
+value = "8888"
+title = "Spotify callback port"
+advanced = true
+[[app.variables]]
+name = "SOULSYNC_TIDAL_CALLBACK_PORT"
+value = "8889"
+title = "Tidal callback port"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "022"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

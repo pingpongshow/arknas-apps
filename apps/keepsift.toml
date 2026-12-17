@@ -1,0 +1,65 @@
+title = "KeepSift"
+kind = "Files"
+about = "Cleans out a huge Gmail inbox with your own local AI: it groups years of promotions, social and update mails and keeps the ones that matter."
+note = "Free for non-commercial use. Signs in to your Gmail account. Needs an OpenAI-compatible AI server such as Ollama."
+show = ["WEB_AUTHENTICATION_PASSWORD"]
+maker = "vonhex"
+licence = "PolyForm Noncommercial 1.0.0"
+source = "https://github.com/vonhex/keepsift"
+docs = "https://github.com/vonhex/keepsift#readme"
+
+[app]
+image = "ghcr.io/vonhex/keepsift:latest"
+web = "http://[IP]:[PORT:5800]/"
+[app.pages]
+project = "https://github.com/vonhex/keepsift"
+[[app.ports]]
+outside = 5881
+inside = 5800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, Gmail sign-in and history"
+advanced = true
+[[app.variables]]
+name = "KEEPSIFT_MODEL_URL"
+value = ""
+title = "AI server address"
+help = "An OpenAI-compatible server, ending in /v1."
+[[app.variables]]
+name = "WEB_AUTHENTICATION"
+value = "1"
+title = "Sign-in for the page"
+choices = ["1", "0"]
+[[app.variables]]
+name = "WEB_AUTHENTICATION_USERNAME"
+value = "admin"
+title = "Name to sign in with"
+[[app.variables]]
+name = "WEB_AUTHENTICATION_PASSWORD"
+value = "{secret}"
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_ALLOW_INSECURE"
+value = "1"
+title = "Allow sign-in over http"
+advanced = true
+choices = ["1", "0"]
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

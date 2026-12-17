@@ -1,0 +1,28 @@
+title = "Tile38"
+kind = "Server"
+about = "A fast in-memory store for places and shapes, with nearby and within searches and live geofences, for other programs."
+note = "No web page. Programs talk to it over the Redis protocol or HTTP on port 9851."
+maker = "Josh Baker"
+licence = "MIT"
+source = "https://github.com/tidwall/tile38"
+docs = "https://tile38.com/topics/installation"
+
+[app]
+image = "tile38/tile38:latest"
+[app.pages]
+project = "https://tile38.com"
+[[app.ports]]
+outside = 9851
+inside = 9851
+protocol = "tcp"
+title = "For other programs"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,28 @@
+title = "Letopis"
+kind = "Games"
+about = "An idle civilisation simulation that runs on its own: a few Stone Age families grow through nine ages while you watch and read the chronicle."
+maker = "leppermesiah"
+licence = "MIT"
+source = "https://github.com/leppermesiah/letopis"
+docs = "https://github.com/leppermesiah/letopis#readme"
+
+[app]
+image = "ghcr.io/leppermesiah/letopis:latest"
+web = "http://[IP]:[PORT:2222]/"
+[app.pages]
+project = "https://github.com/leppermesiah/letopis"
+[[app.ports]]
+outside = 2222
+inside = 2222
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "World and chronicle"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

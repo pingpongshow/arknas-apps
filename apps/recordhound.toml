@@ -1,0 +1,29 @@
+title = "Recordhound"
+kind = "Media"
+about = "Music recommendations built from your Plex library and listening history, plus what you play elsewhere; a list to browse, never automatic downloads."
+note = "A setup walkthrough connects Plex on first start."
+maker = "ShadeRF"
+licence = "AGPL-3.0"
+source = "https://github.com/ShadeRF/recordhound"
+docs = "https://github.com/ShadeRF/recordhound#readme"
+
+[app]
+image = "ghcr.io/shaderf/recordhound:latest"
+web = "http://[IP]:[PORT:8789]/"
+[app.pages]
+project = "https://github.com/ShadeRF/recordhound"
+[[app.ports]]
+outside = 8789
+inside = 8789
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, cache and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

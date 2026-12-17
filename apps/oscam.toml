@@ -1,0 +1,41 @@
+title = "OSCam"
+kind = "Media"
+about = "An open-source conditional access module: reads a smart card in a card reader and serves it to DVB receivers and TV software on the network, with a web page for status and settings."
+note = "Needs a smart-card reader and your own subscription card. The reader isn't added here; it needs its device, such as /dev/ttyUSB0, passed to the app."
+maker = "Streamboard"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://git.streamboard.tv/common/oscam"
+docs = "https://docs.linuxserver.io/images/docker-oscam/"
+
+[app]
+image = "lscr.io/linuxserver/oscam:latest"
+web = "http://[IP]:[PORT:8888]/"
+[app.pages]
+project = "https://git.streamboard.tv/common/oscam"
+[[app.ports]]
+outside = 8888
+inside = 8888
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and logs"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,45 @@
+title = "SimpleX SMP server"
+kind = "Server"
+about = "Your own message relay for SimpleX Chat, so that your messages pass through a server you run."
+note = "Its address for the apps is smp://fingerprint@address; the fingerprint is made at the first start and is in its log. Clients need the password below."
+show = ["PASS"]
+maker = "SimpleX Chat"
+licence = "AGPL-3.0"
+source = "https://github.com/simplex-chat/simplexmq"
+docs = "https://github.com/simplex-chat/simplexmq#readme"
+needs = ["An open port in your router, for use from outside."]
+
+[app]
+image = "simplexchat/smp-server:latest"
+[app.pages]
+project = "https://simplex.chat"
+[[app.ports]]
+outside = 5223
+inside = 5223
+protocol = "tcp"
+title = "SMP"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/opt/simplex"
+title = "Keys, certificates and settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/var/opt/simplex"
+title = "Logs and message store"
+advanced = true
+[[app.variables]]
+name = "ADDR"
+value = ""
+title = "Public name or address"
+required = true
+[[app.variables]]
+name = "PASS"
+value = "{secret}"
+title = "Password for new queues"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,32 @@
+title = "8mb.local"
+kind = "Media"
+about = "Shrinks videos to a target size, such as 8, 25 or 50 MB, by drop and go, with AV1, HEVC or H.264 on the graphics card or the processor."
+maker = "JMS1717"
+licence = "CC BY-NC 4.0"
+source = "https://github.com/JMS1717/8mb.local"
+docs = "https://github.com/JMS1717/8mb.local#readme"
+
+[app]
+image = "jms1717/8mblocal:latest"
+web = "http://[IP]:[PORT:8001]/"
+[app.pages]
+project = "https://github.com/JMS1717/8mb.local"
+[[app.ports]]
+outside = 8001
+inside = 8001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/app/uploads"
+title = "Uploaded videos"
+advanced = true
+[[app.folders]]
+outside = "{data}/outputs"
+inside = "/app/outputs"
+title = "Shrunk videos"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

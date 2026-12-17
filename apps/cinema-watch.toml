@@ -1,0 +1,35 @@
+title = "cinema-watch"
+kind = "Media"
+about = "Ticket hunts for Italian cinemas (UCI, The Space, Webtic and 18Tickets): Telegram alerts with the seat map when showings come out or good seats free up."
+note = "Needs a Telegram bot."
+maker = "PilaScat"
+licence = "MIT"
+source = "https://github.com/PilaScat/cinema-watch"
+docs = "https://github.com/PilaScat/cinema-watch#readme"
+
+[app]
+image = "ghcr.io/pilascat/cinema-watch:latest"
+web = "http://[IP]:[PORT:8790]/"
+options = "--read-only --tmpfs /tmp"
+[app.pages]
+project = "https://github.com/PilaScat/cinema-watch"
+[[app.ports]]
+outside = 8790
+inside = 8790
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings, state and history"
+advanced = true
+[[app.variables]]
+name = "UI_PASSWORD"
+value = ""
+title = "Page password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

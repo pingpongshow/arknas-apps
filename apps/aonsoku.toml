@@ -1,0 +1,35 @@
+title = "Aonsoku"
+kind = "Media"
+about = "A modern web player for Navidrome and other Subsonic servers: albums, artists, playlists, radios, lyrics and themes, with the same interface as its desktop app."
+note = "Open its page and sign in with your Navidrome or Subsonic server, user name and password. Set Server address to fix the server for everyone."
+maker = "victoralvesf"
+licence = "MIT"
+source = "https://github.com/victoralvesf/aonsoku"
+docs = "https://github.com/victoralvesf/aonsoku#readme"
+
+[app]
+image = "ghcr.io/victoralvesf/aonsoku:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/victoralvesf/aonsoku"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "SERVER_URL"
+value = ""
+title = "Server address"
+help = "For example http://this-server:4533 for Navidrome."
+[[app.variables]]
+name = "HIDE_SERVER"
+value = "false"
+title = "Hide the server field"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

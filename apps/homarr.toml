@@ -1,0 +1,35 @@
+title = "Homarr"
+kind = "Home"
+about = "A dashboard for the home server: boards of links and widgets that show the state of media servers, downloaders, calendars, weather and more, with users, groups and a drag-and-drop editor."
+note = "Make the administrator at the first visit. Its container controls are off here, since it isn't given the Docker socket."
+maker = "Homarr Labs"
+licence = "Apache-2.0"
+source = "https://github.com/homarr-labs/homarr"
+docs = "https://homarr.dev/docs/getting-started/"
+
+[app]
+image = "ghcr.io/homarr-labs/homarr:latest"
+web = "http://[IP]:[PORT:7575]/"
+[app.pages]
+project = "https://homarr.dev"
+[[app.ports]]
+outside = 7577
+inside = 7575
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/appdata"
+title = "Database and settings"
+[[app.variables]]
+name = "SECRET_ENCRYPTION_KEY"
+value = "{secret:hex64}"
+title = "Encryption key"
+help = "Encrypts saved passwords and keys; keep it."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,68 @@
+title = "LLDAP"
+kind = "Server"
+about = "A light LDAP server for users and groups, with a simple page, so that your programs can share one sign-in."
+note = "Sign in to its page as admin with the password below. Programs reach LDAP at port 3890."
+show = ["LLDAP_LDAP_USER_PASS"]
+maker = "LLDAP"
+licence = "GPL-3.0"
+source = "https://github.com/lldap/lldap"
+docs = "https://github.com/lldap/lldap/blob/main/docs/install.md"
+
+[app]
+image = "lldap/lldap:stable"
+web = "http://[IP]:[PORT:17170]/"
+[app.pages]
+project = "https://github.com/lldap/lldap"
+[[app.ports]]
+outside = 17170
+inside = 17170
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 3890
+inside = 3890
+protocol = "tcp"
+title = "LDAP"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "LLDAP_LDAP_BASE_DN"
+value = "dc=home,dc=arpa"
+title = "Base DN"
+[[app.variables]]
+name = "LLDAP_LDAP_USER_PASS"
+value = "{secret}"
+title = "Admin password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "LLDAP_JWT_SECRET"
+value = "{secret}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "LLDAP_KEY_SEED"
+value = "{secret}"
+title = "Key seed"
+secret = true
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

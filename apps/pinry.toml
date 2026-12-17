@@ -1,0 +1,28 @@
+title = "Pinry"
+kind = "Home"
+about = "A board for pictures and links you want to keep, like Pinterest, with tags and a browser extension."
+note = "Anyone who reaches it can sign up, until ALLOW_NEW_REGISTRATIONS is set to False in local_settings.py in its folder."
+maker = "Pinry"
+licence = "BSD-2-Clause"
+source = "https://github.com/pinry/pinry"
+docs = "https://docs.getpinry.com"
+
+[app]
+image = "getpinry/pinry:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://getpinry.com"
+[[app.ports]]
+outside = 8204
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings, database and pictures"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

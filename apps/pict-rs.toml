@@ -1,0 +1,37 @@
+title = "pict-rs"
+kind = "Server"
+about = "A small image hosting service for other programs, such as Lemmy: upload, resize, convert and serve images and short videos over an API."
+note = "It has no page; programs talk to its API, and the key below guards the admin calls."
+show = ["PICTRS__SERVER__API_KEY"]
+maker = "asonix"
+licence = "AGPL-3.0"
+source = "https://git.asonix.dog/asonix/pict-rs"
+docs = "https://git.asonix.dog/asonix/pict-rs#readme"
+
+[app]
+image = "asonix/pictrs:0.5"
+[app.pages]
+project = "https://git.asonix.dog/asonix/pict-rs"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/mnt"
+title = "Images and database"
+advanced = true
+[[app.variables]]
+name = "PICTRS__SERVER__API_KEY"
+value = "{secret}"
+title = "Admin API key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[owners]
+"." = "991:991"

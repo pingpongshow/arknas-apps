@@ -1,0 +1,47 @@
+title = "Scraparr"
+kind = "Server"
+about = "A Prometheus exporter for Sonarr, Radarr, Lidarr, Readarr, Prowlarr, Bazarr and friends: library, queue and health metrics for Grafana."
+note = "Set each app's address and API key here, or in config.yaml in its config folder. Metrics are at /metrics."
+maker = "thecfu"
+licence = "GPL-3.0"
+source = "https://github.com/thecfu/scraparr"
+docs = "https://github.com/thecfu/scraparr#readme"
+
+[app]
+image = "ghcr.io/thecfu/scraparr:latest"
+web = "http://[IP]:[PORT:7100]/metrics"
+[app.pages]
+project = "https://github.com/thecfu/scraparr"
+[[app.ports]]
+outside = 7100
+inside = 7100
+protocol = "tcp"
+title = "Metrics"
+[[app.folders]]
+outside = "{data}"
+inside = "/scraparr/config"
+title = "Config"
+advanced = true
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+[[app.variables]]
+name = "SONARR_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+[[app.variables]]
+name = "RADARR_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

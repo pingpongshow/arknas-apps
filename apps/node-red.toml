@@ -10,8 +10,8 @@ help = "https://discourse.nodered.org"
 
 [app]
 image = "nodered/node-red:latest"
+user = "99:100"
 web = "http://[IP]:[PORT:1880]/"
-options = "--user 99:100"
 [app.pages]
 project = "https://nodered.org"
 [[app.ports]]

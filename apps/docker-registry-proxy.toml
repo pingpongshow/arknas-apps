@@ -1,0 +1,56 @@
+title = "docker-registry-proxy"
+kind = "Server"
+about = "A caching proxy for Docker image pulls, so that the machines on your network download each layer once and get past Docker Hub pull limits."
+note = "Point each Docker host at port 3128 as its HTTPS proxy and trust the certificate it makes in its CA folder."
+maker = "rpardini"
+licence = "Apache-2.0"
+source = "https://github.com/rpardini/docker-registry-proxy"
+docs = "https://github.com/rpardini/docker-registry-proxy#readme"
+
+[app]
+image = "rpardini/docker-registry-proxy:0.8.0"
+[app.pages]
+project = "https://github.com/rpardini/docker-registry-proxy"
+[[app.ports]]
+outside = 3128
+inside = 3128
+protocol = "tcp"
+title = "Proxy"
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/docker_mirror_cache"
+title = "Image cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/ca"
+inside = "/ca"
+title = "Its CA certificate and key"
+advanced = true
+[[app.variables]]
+name = "ENABLE_MANIFEST_CACHE"
+value = "true"
+title = "Cache manifests too"
+help = "Avoids pull limits; some tags may then look older for a while."
+choices = ["true", "false"]
+[[app.variables]]
+name = "CACHE_MAX_SIZE"
+value = "32g"
+title = "Cache size"
+[[app.variables]]
+name = "REGISTRIES"
+value = ""
+title = "Other registries to cache"
+help = "Space-separated, for example ghcr.io quay.io"
+advanced = true
+[[app.variables]]
+name = "AUTH_REGISTRIES"
+value = ""
+title = "Registry sign-ins"
+help = "Space-separated host:user:password entries."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

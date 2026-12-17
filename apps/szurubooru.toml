@@ -1,0 +1,74 @@
+title = "szurubooru"
+kind = "Media"
+about = "szurubooru is an image board for a small group: pictures and videos with tags, pools, comments, scores and favourites, and a fast tag search."
+note = "It is three containers that belong together: the page, the server and its database. The first account made becomes the administrator."
+maker = "rr-"
+licence = "GPL-3.0"
+source = "https://github.com/rr-/szurubooru"
+docs = "https://github.com/rr-/szurubooru/blob/master/doc/INSTALL.md"
+
+[group]
+icons = { szurubooru-db = "postgres" }
+project = "https://github.com/rr-/szurubooru"
+env = '''
+PORT=8206
+DATA={data}
+DB_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  szurubooru:
+    image: szurubooru/client:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+      BACKEND_HOST: szurubooru-server
+      BASE_URL: /
+    volumes:
+      - ${DATA}/data:/data:ro
+    depends_on:
+      - szurubooru-server
+    restart: unless-stopped
+  szurubooru-server:
+    image: szurubooru/server:latest
+    environment:
+      TZ: ${TZ}
+      POSTGRES_HOST: szurubooru-db
+      POSTGRES_USER: szurubooru
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      THREADS: "4"
+    volumes:
+      - ${DATA}/data:/data
+      - ${DATA}/config.yaml:/opt/app/config.yaml
+    depends_on:
+      szurubooru-db:
+        condition: service_healthy
+    restart: unless-stopped
+  szurubooru-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: szurubooru
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: szurubooru
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U szurubooru -d szurubooru"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+
+[[files]]
+path = "config.yaml"
+text = """
+name: szurubooru
+secret: {secret:hex64}
+"""
+
+[owners]
+"data" = "1000:1000"

@@ -1,0 +1,56 @@
+title = "Sharry"
+kind = "Files"
+about = "Shares files both ways: send files by a link with a password and expiry, or give others a page where they can upload files to you."
+note = "Sign in as admin with the password below."
+show = ["SHARRY_BACKEND_AUTH_FIXED_PASSWORD"]
+maker = "eikek"
+packer = "jlesage"
+licence = "GPL-3.0"
+source = "https://github.com/jlesage/docker-sharry"
+docs = "https://eikek.github.io/sharry/"
+
+[app]
+image = "jlesage/sharry:latest"
+web = "http://[IP]:[PORT:9090]/"
+[app.pages]
+project = "https://eikek.github.io/sharry/"
+[[app.ports]]
+outside = 9090
+inside = 9090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings, database and files"
+advanced = true
+[[app.variables]]
+name = "SHARRY_BACKEND_AUTH_FIXED_USER"
+value = "admin"
+title = "Administrator name"
+[[app.variables]]
+name = "SHARRY_BACKEND_AUTH_FIXED_PASSWORD"
+value = "{secret}"
+title = "Administrator password"
+secret = true
+[[app.variables]]
+name = "SHARRY_BASE_URL"
+value = ""
+title = "Outside address"
+help = "Such as https://sharry.example.com, for links it makes."
+advanced = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

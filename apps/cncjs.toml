@@ -1,0 +1,30 @@
+title = "CNCjs"
+kind = "Home"
+about = "A web controller for CNC machines running Grbl, Marlin, Smoothieware or TinyG: jog, load and send G-code, watch the tool path in 3D and run macros."
+note = "The machine's USB port has to be added at Devices, such as /dev/ttyUSB0 or /dev/ttyACM0."
+maker = "Cheton Wu"
+licence = "MIT"
+source = "https://github.com/cncjs/cncjs"
+docs = "https://github.com/cncjs/cncjs/wiki"
+needs = ["A CNC machine on USB."]
+
+[app]
+image = "cncjs/cncjs:latest"
+web = "http://[IP]:[PORT:8000]/"
+command = "--config /config/cncrc"
+[app.pages]
+project = "https://cnc.js.org"
+[[app.ports]]
+outside = 8021
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

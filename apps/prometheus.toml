@@ -1,0 +1,31 @@
+title = "Prometheus"
+kind = "Server"
+about = "Collects measurements from servers and programs at regular times, keeps them, and warns when a value goes too far."
+note = "At first it measures only itself. To add others, put your own prometheus.yml into a folder and add that folder at /etc/prometheus."
+maker = "Prometheus"
+licence = "Apache-2.0"
+source = "https://github.com/prometheus/prometheus"
+docs = "https://prometheus.io/docs/"
+help = "https://prometheus.io/community/"
+
+[app]
+image = "prom/prometheus:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:9090]/"
+[app.pages]
+project = "https://prometheus.io"
+[[app.ports]]
+outside = 9090
+inside = 9090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/prometheus"
+title = "The measurements"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,101 @@
+title = "diyHue"
+kind = "Home"
+about = "Acts as a Philips Hue bridge, so the Hue app, Hue Sync and voice assistants control lights and sensors of other makes."
+note = "It gets an address of its own at home, because Hue apps look for a bridge only at ports 80 and 443. Sign in to its page as admin@diyhue.org with the password shown after install."
+show = ["ADMIN_PASSWORD"]
+maker = "diyHue"
+licence = "Apache-2.0"
+source = "https://github.com/diyhue/diyHue"
+docs = "https://diyhue.readthedocs.io"
+help = "https://github.com/diyhue/diyHue/discussions"
+needs = ["A home network in Docker's settings."]
+
+[app]
+image = "diyhue/core:latest"
+home = true
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://diyhue.org"
+[[app.ports]]
+outside = 80
+inside = 80
+protocol = "tcp"
+title = "Web page and bridge"
+[[app.ports]]
+outside = 443
+inside = 443
+protocol = "tcp"
+title = "Bridge (secure)"
+[[app.ports]]
+outside = 1900
+inside = 1900
+protocol = "udp"
+title = "Discovery"
+[[app.ports]]
+outside = 2100
+inside = 2100
+protocol = "udp"
+title = "Entertainment"
+[[app.ports]]
+outside = 1982
+inside = 1982
+protocol = "udp"
+title = "Yeelight discovery"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/hue-emulator/config"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Password of its page"
+help = "For admin@diyhue.org; made up at install."
+secret = true
+advanced = true
+
+[[files]]
+path = "config.yaml"
+mode = "0600"
+text = """
+Remote API enabled: false
+Hue Essentials key: '{secret:hex32}'
+discovery: true
+scanonhostip: false
+mqtt:
+  enabled: false
+  baseTopic: zigbee2mqtt
+deconz:
+  enabled: false
+alarm:
+  enabled: false
+  lasttriggered: 0
+port:
+  enabled: false
+  ports: [80]
+apiversion: 1.67.0
+name: DiyHue Bridge
+netmask: 255.255.255.0
+swversion: '1967054020'
+timezone: {zone}
+linkbutton:
+  lastlinkbuttonpushed: 1599398980
+users:
+  admin@diyhue.org:
+    password: '{hash:pbkdf2:ADMIN_PASSWORD}'
+hue: {}
+entertainment: {}
+hue_bl:
+  enabled: false
+tradfri: {}
+homeassistant:
+  enabled: false
+govee:
+  enabled: false
+"""

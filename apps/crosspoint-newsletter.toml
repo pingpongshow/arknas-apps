@@ -1,0 +1,81 @@
+title = "CrossPoint Newsletter"
+kind = "Media"
+about = "Turns email newsletters from an IMAP mailbox into EPUB books for e-ink readers (Kobo, Kindle, ESP32 displays) and serves them in an OPDS catalogue."
+note = "Use an app password for Gmail. The web page is at /ui/ and the OPDS catalogue on the same port."
+maker = "tisanina"
+licence = "MIT"
+source = "https://github.com/tisanina/crosspoint-newsletter"
+docs = "https://github.com/tisanina/crosspoint-newsletter#readme"
+
+[app]
+image = "ghcr.io/tisanina/crosspoint-newsletter:latest"
+web = "http://[IP]:[PORT:8400]/ui/"
+[app.pages]
+project = "https://github.com/tisanina/crosspoint-newsletter"
+[[app.ports]]
+outside = 8400
+inside = 8400
+protocol = "tcp"
+title = "Web page and OPDS"
+[[app.folders]]
+outside = "{data}/conf"
+inside = "/app/conf"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Books and emails"
+[[app.variables]]
+name = "CN_IMAP_HOST"
+value = "imap.gmail.com"
+title = "IMAP server"
+[[app.variables]]
+name = "CN_IMAP_PORT"
+value = "993"
+title = "IMAP port"
+[[app.variables]]
+name = "CN_IMAP_USER"
+value = ""
+title = "Email address"
+required = true
+[[app.variables]]
+name = "CN_IMAP_PASSWORD"
+value = ""
+title = "Email password"
+required = true
+secret = true
+[[app.variables]]
+name = "CN_IMAP_FOLDER"
+value = "INBOX"
+title = "Folder to watch"
+[[app.variables]]
+name = "CN_ENABLE_AUTO_POLL"
+value = "true"
+title = "Check on a schedule"
+choices = ["true", "false"]
+[[app.variables]]
+name = "CN_POLL_INTERVAL_MINUTES"
+value = "15"
+title = "Minutes between checks"
+[[app.variables]]
+name = "CN_KEEP_RAW"
+value = "true"
+title = "Keep the original emails"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

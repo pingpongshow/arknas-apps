@@ -1,0 +1,51 @@
+title = "Taskwarrior Web Portal"
+kind = "Home"
+about = "A web page for Taskwarrior 3: browse, create, edit and complete tasks in the browser, with optional TaskChampion sync to your other devices."
+note = "Keep the sync client ID once set; changing it starts a new task database on the sync server."
+maker = "furan917"
+licence = "Apache-2.0"
+source = "https://github.com/furan917/taskwarrior-web-portal"
+docs = "https://github.com/furan917/taskwarrior-web-portal#readme"
+
+[app]
+image = "ghcr.io/furan917/taskwarrior-web-portal-docker:latest"
+web = "http://[IP]:[PORT:5050]/"
+[app.pages]
+project = "https://github.com/furan917/taskwarrior-web-portal"
+[[app.ports]]
+outside = 5050
+inside = 5050
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Task data and settings"
+advanced = true
+[[app.variables]]
+name = "TWP_DISABLE_HOST_CHECK"
+value = "1"
+title = "Skip host check"
+advanced = true
+choices = ["1", "0"]
+[[app.variables]]
+name = "TWC_SERVER_URL"
+value = ""
+title = "Sync server address"
+advanced = true
+[[app.variables]]
+name = "TWC_PASSPHRASE"
+value = ""
+title = "Sync passphrase"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TWC_CLIENT_ID"
+value = ""
+title = "Sync client ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

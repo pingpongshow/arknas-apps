@@ -1,0 +1,48 @@
+title = "PostgREST"
+kind = "Server"
+about = "Turns a PostgreSQL database into a REST web API by itself, from its tables, views and permissions."
+note = "It needs a PostgreSQL database that is already set up, with a role for visitors who aren't signed in."
+maker = "PostgREST"
+licence = "MIT"
+source = "https://github.com/PostgREST/postgrest"
+docs = "https://docs.postgrest.org"
+needs = ["A PostgreSQL database."]
+
+[app]
+image = "postgrest/postgrest:latest"
+web = "http://[IP]:[PORT:3066]/"
+[app.pages]
+project = "https://postgrest.org"
+[[app.ports]]
+outside = 3066
+inside = 3000
+protocol = "tcp"
+title = "The API"
+[[app.variables]]
+name = "PGRST_DB_URI"
+value = ""
+title = "Database address"
+help = "Such as postgres://user:password@192.168.1.10:5432/db."
+secret = true
+required = true
+[[app.variables]]
+name = "PGRST_DB_SCHEMAS"
+value = "public"
+title = "Schemas it shows"
+[[app.variables]]
+name = "PGRST_DB_ANON_ROLE"
+value = "web_anon"
+title = "Role for visitors"
+help = "The database role used for requests without a token."
+[[app.variables]]
+name = "PGRST_JWT_SECRET"
+value = "{secret:len32}"
+title = "Token secret"
+help = "Tokens signed with this give other roles."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

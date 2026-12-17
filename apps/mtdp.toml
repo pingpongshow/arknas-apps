@@ -1,0 +1,65 @@
+title = "Missing Trailer Downloader for Plex"
+kind = "Media"
+about = "Finds movies and shows in your Plex libraries that have no trailer and downloads one from YouTube with yt-dlp, on a schedule, with a web page for settings and runs."
+note = "Set its password on the first visit to its page, then enter your Plex address and token. The media folder must be the same one Plex uses, mounted at /data like the Plex app. A YouTube cookies.txt can go in its cookies folder. The project states no licence."
+maker = "netplexflix"
+licence = "No licence given"
+source = "https://github.com/netplexflix/Missing-Trailer-Downloader-For-Plex"
+docs = "https://github.com/netplexflix/Missing-Trailer-Downloader-For-Plex#readme"
+
+[app]
+image = "netplexflix/mtdp:latest"
+web = "http://[IP]:[PORT:2121]/"
+[app.pages]
+project = "https://github.com/netplexflix/Missing-Trailer-Downloader-For-Plex"
+[[app.ports]]
+outside = 2121
+inside = 2121
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Media"
+help = "The same folder Plex uses."
+required = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/Logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/cookies"
+inside = "/cookies"
+title = "Cookies"
+advanced = true
+[[app.variables]]
+name = "SCHEDULE_HOURS"
+value = "24"
+title = "Run every (hours)"
+[[app.variables]]
+name = "CRON"
+value = ""
+title = "Cron schedule"
+help = "Overrides the hours above, such as 0 2 * * *."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

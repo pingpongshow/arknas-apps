@@ -1,0 +1,74 @@
+title = "Inkwell"
+kind = "Media"
+about = "A comic request page for Mylar3: browse by publisher, character, creator, team or event, request books, and follow them until they reach your Komga library."
+note = "Needs Mylar3: point it at Mylar's data folder (read only) and API address. Sign-in over plain HTTP on your network needs INKWELL_ALLOW_HTTP set to 1."
+maker = "whoiscalebbrown"
+licence = "MIT"
+source = "https://github.com/whoiscalebbrown/inkwell"
+docs = "https://github.com/whoiscalebbrown/inkwell#readme"
+
+[app]
+image = "ghcr.io/whoiscalebbrown/inkwell:latest"
+web = "http://[IP]:[PORT:3000]/"
+options = "--read-only --security-opt no-new-privileges:true"
+[app.pages]
+project = "https://github.com/whoiscalebbrown/inkwell"
+[[app.ports]]
+outside = 3013
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, setup and covers"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/run/mylar"
+title = "Mylar3 data folder"
+required = true
+read_only = true
+[[app.variables]]
+name = "MYLAR_URL"
+value = "http://{host}:8090/api"
+title = "Mylar3 API address"
+required = true
+[[app.variables]]
+name = "INKWELL_ALLOW_HTTP"
+value = ""
+title = "Allow sign-in over HTTP"
+help = "1 allows it on a private network."
+advanced = true
+[[app.variables]]
+name = "KOMGA_URL"
+value = ""
+title = "Komga address"
+advanced = true
+[[app.variables]]
+name = "KOMGA_USER"
+value = ""
+title = "Komga user"
+advanced = true
+[[app.variables]]
+name = "KOMGA_PASSWORD"
+value = ""
+title = "Komga password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

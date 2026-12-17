@@ -1,0 +1,28 @@
+title = "Monido"
+kind = "Home"
+about = "Tracks your net worth and cash flow, alone or as a family, from monthly balances, income and expenses you enter by hand; no bank connections."
+maker = "stanislav-petryashov"
+licence = "MIT"
+source = "https://github.com/stanislav-petryashov/monido"
+docs = "https://monido.dev"
+
+[app]
+image = "ghcr.io/stanislav-petryashov/monido:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://monido.dev"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

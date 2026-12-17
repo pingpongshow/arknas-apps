@@ -1,0 +1,71 @@
+title = "My Echo Server"
+kind = "Media"
+about = "A hi-fi music server: indexes your music library, has a web player with BPM and loudness data, an AI radio DJ, casting to DLNA speakers and TVs, and a party jukebox guests join by QR code."
+note = "Uses host networking, which its docs need for DLNA discovery and casting; its page is on port 48721."
+maker = "baardove"
+licence = "MIT"
+source = "https://github.com/baardove/my-echo-server"
+docs = "https://github.com/baardove/my-echo-server#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/baardove/my-echo-server:latest"
+web = "http://[IP]:[PORT:48721]/"
+[app.pages]
+project = "https://github.com/baardove/my-echo-server"
+[[app.ports]]
+outside = 48721
+inside = 48721
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 53333
+inside = 53333
+protocol = "tcp"
+title = "Party mode"
+[[app.ports]]
+outside = 53334
+inside = 53334
+protocol = "tcp"
+title = "Party mode (HTTPS)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, index and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music library"
+required = true
+[[app.variables]]
+name = "ECHO_SERVER_NAME"
+value = "My Echo Server"
+title = "Server name"
+[[app.variables]]
+name = "ECHO_PIN"
+value = ""
+title = "Pairing PIN (6 digits)"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ECHO_SCAN_INTERVAL"
+value = "30m"
+title = "Scan interval"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

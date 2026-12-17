@@ -1,0 +1,29 @@
+title = "Plex Poster Set Helper"
+kind = "Media"
+about = "Browse the poster sets made by the MediUX and ThePosterDB communities for each film, show or collection in Plex, apply one with a click and keep sets in sync on a schedule."
+note = "Sign in with Plex under Settings, Plex, Account."
+maker = "molexxxx"
+licence = "MIT"
+source = "https://github.com/molexxxx/plex-poster-set-helper-2"
+docs = "https://github.com/molexxxx/plex-poster-set-helper-2/blob/main/docker/README.md"
+
+[app]
+image = "tonywied17/plex-poster-helper-2:latest"
+web = "http://[IP]:[PORT:3939]/"
+[app.pages]
+project = "https://github.com/molexxxx/plex-poster-set-helper-2"
+[[app.ports]]
+outside = 3939
+inside = 3939
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, schedules and history"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

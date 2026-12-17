@@ -1,0 +1,70 @@
+title = "SonaShow"
+kind = "Media"
+about = "Suggests new TV shows from those in your Sonarr, using TMDB, and adds the ones you pick."
+note = "Its page has no password. Settings can also be changed on its page."
+maker = "SonaShow"
+licence = "MIT"
+source = "https://github.com/TheWicklowWolf/SonaShow"
+docs = "https://github.com/TheWicklowWolf/SonaShow#readme"
+needs = ["Sonarr."]
+
+[app]
+image = "thewicklowwolf/sonashow:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/TheWicklowWolf/SonaShow"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/sonashow/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "sonarr_address"
+value = "http://{host}:8989"
+title = "Sonarr address"
+[[app.variables]]
+name = "sonarr_api_key"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "root_folder_path"
+value = "/data/media/shows/"
+title = "Root folder in Sonarr"
+[[app.variables]]
+name = "tmdb_api_key"
+value = ""
+title = "TMDB API key"
+secret = true
+[[app.variables]]
+name = "tvdb_api_key"
+value = ""
+title = "TVDB API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "minimum_rating"
+value = "5.5"
+title = "Lowest rating"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

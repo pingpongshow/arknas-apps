@@ -1,0 +1,40 @@
+title = "LFTP Sync Manager"
+kind = "Downloads"
+about = "A web control panel for lftp: pushes files from one folder to a remote host and pulls files from it into another, over SFTP or FTP, on a schedule."
+note = "Until a password is set its page opens only from the home network, so set one first under Web security. It can make an SSH key pair and install it on the remote host, then forget the password."
+maker = "cj0r"
+licence = "GPL-3.0"
+source = "https://github.com/cj0r/lftp-sync-manager"
+docs = "https://github.com/cj0r/lftp-sync-manager#readme"
+
+[app]
+image = "cj0r/lftp-sync-manager:latest"
+web = "http://[IP]:[PORT:9342]/"
+options = "--init"
+[app.pages]
+project = "https://github.com/cj0r/lftp-sync-manager"
+[[app.ports]]
+outside = 9342
+inside = 9342
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, keys and history"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/local-push"
+title = "Folder to send"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/local-pull"
+title = "Folder for received files"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

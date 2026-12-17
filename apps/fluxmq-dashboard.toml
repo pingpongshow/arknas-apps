@@ -1,0 +1,28 @@
+title = "FluxMQ Dashboard"
+kind = "Server"
+about = "A web dashboard for a FluxMQ message broker: live message and traffic charts, connected and offline sessions, subscriptions and broker details."
+note = "Needs a FluxMQ broker; give it the broker's admin API address. Its page is at /dashboard."
+maker = "Abstract Machines"
+licence = "Apache-2.0"
+source = "https://github.com/absmach/fluxmq"
+docs = "https://github.com/absmach/fluxmq#readme"
+
+[app]
+image = "ghcr.io/absmach/fluxmq-dashboard:latest"
+web = "http://[IP]:[PORT:3001]/dashboard"
+[app.pages]
+project = "https://github.com/absmach/fluxmq"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "FLUXMQ_API_URL"
+value = ""
+title = "FluxMQ admin API address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,53 @@
+title = "Omada Controller"
+kind = "Server"
+about = "Sets up and watches TP-Link Omada access points, switches and routers from one page."
+note = "It uses the server's own network, so that the devices find it. Its page is at https port 8043; the first visit sets it up."
+maker = "TP-Link"
+packer = "mbentley"
+licence = "Proprietary, free to use"
+source = "https://github.com/mbentley/docker-omada-controller"
+docs = "https://github.com/mbentley/docker-omada-controller#readme"
+needs = ["TP-Link Omada devices.", "At least 2 GB of memory."]
+
+[app]
+image = "mbentley/omada-controller:latest"
+web = "https://[IP]:8043/"
+network = "host"
+options = "--stop-timeout 60"
+[app.pages]
+project = "https://www.omadanetworks.com"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/opt/tplink/EAPController/data"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/opt/tplink/EAPController/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "508"
+title = "Owner of its files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "508"
+title = "Group of its files"
+advanced = true
+[[app.variables]]
+name = "MANAGE_HTTP_PORT"
+value = "8088"
+title = "Port of its page over http"
+advanced = true
+[[app.variables]]
+name = "MANAGE_HTTPS_PORT"
+value = "8043"
+title = "Port of its page over https"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

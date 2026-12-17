@@ -1,0 +1,35 @@
+title = "Agate"
+kind = "Server"
+about = "A small server for the Gemini protocol, the plain-text alternative to the web: it serves the .gmi pages and files of one folder."
+note = "It makes its own certificate for this server's address at first start, as Gemini clients expect. For a name of your own, change --hostname in its command and remove the certs folder."
+maker = "Matt Brubeck"
+licence = "Apache-2.0"
+source = "https://github.com/mbrubeck/agate"
+docs = "https://github.com/mbrubeck/agate#readme"
+needs = ["A folder with .gmi pages, with index.gmi first.", "A Gemini browser such as Lagrange."]
+
+[app]
+image = "ghcr.io/mbrubeck/agate:latest"
+command = "--hostname {host}"
+[app.pages]
+project = "https://github.com/mbrubeck/agate"
+[[app.ports]]
+outside = 1965
+inside = 1965
+protocol = "tcp"
+title = "Gemini"
+[[app.folders]]
+outside = ""
+inside = "/gmi"
+title = "Pages"
+required = true
+[[app.folders]]
+outside = "{data}/certs"
+inside = "/certs"
+title = "Its certificate"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

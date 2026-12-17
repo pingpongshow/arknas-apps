@@ -1,0 +1,77 @@
+title = "OAuth2 Proxy"
+kind = "Server"
+about = "Puts a sign-in in front of another web app: people sign in with Google, GitHub, Microsoft, Keycloak or any OpenID Connect provider, and only allowed emails or domains get through."
+note = "Register it with your sign-in provider, with the callback address ending in /oauth2/callback, and set the app it guards as the upstream below. Behind HTTPS set secure cookies to true."
+maker = "oauth2-proxy"
+licence = "MIT"
+source = "https://github.com/oauth2-proxy/oauth2-proxy"
+docs = "https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview"
+
+[app]
+image = "quay.io/oauth2-proxy/oauth2-proxy:latest"
+web = "http://[IP]:[PORT:4180]/"
+[app.pages]
+project = "https://oauth2-proxy.github.io/oauth2-proxy/"
+[[app.ports]]
+outside = 4180
+inside = 4180
+protocol = "tcp"
+title = "Sign-in and the guarded app"
+[[app.variables]]
+name = "OAUTH2_PROXY_PROVIDER"
+value = "oidc"
+title = "Provider"
+help = "For example google, github, azure, keycloak-oidc or oidc."
+required = true
+[[app.variables]]
+name = "OAUTH2_PROXY_OIDC_ISSUER_URL"
+value = ""
+title = "OpenID Connect issuer address"
+help = "For the oidc provider."
+[[app.variables]]
+name = "OAUTH2_PROXY_CLIENT_ID"
+value = ""
+title = "Client ID"
+required = true
+[[app.variables]]
+name = "OAUTH2_PROXY_CLIENT_SECRET"
+value = ""
+title = "Client secret"
+secret = true
+required = true
+[[app.variables]]
+name = "OAUTH2_PROXY_UPSTREAMS"
+value = ""
+title = "App it guards"
+help = "For example http://server:8080/."
+required = true
+[[app.variables]]
+name = "OAUTH2_PROXY_EMAIL_DOMAINS"
+value = "*"
+title = "Allowed email domains"
+help = "* allows any email the provider signs in."
+[[app.variables]]
+name = "OAUTH2_PROXY_REDIRECT_URL"
+value = "http://{host}:4180/oauth2/callback"
+title = "Callback address"
+[[app.variables]]
+name = "OAUTH2_PROXY_COOKIE_SECURE"
+value = "false"
+title = "Secure cookies"
+choices = ["false", "true"]
+[[app.variables]]
+name = "OAUTH2_PROXY_COOKIE_SECRET"
+value = "{secret}AAAAAA"
+title = "Cookie secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "OAUTH2_PROXY_HTTP_ADDRESS"
+value = "0.0.0.0:4180"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

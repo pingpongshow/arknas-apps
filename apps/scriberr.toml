@@ -1,0 +1,56 @@
+title = "Scriberr"
+kind = "Media"
+about = "Turns audio and video into text on your own server with WhisperX, with speakers, summaries and notes."
+note = "The first visit to its page makes the account. Speech models are downloaded at the first start and can be large."
+maker = "Scriberr"
+licence = "MIT"
+source = "https://github.com/rishikanthc/scriberr"
+docs = "https://scriberr.app/docs"
+
+[app]
+image = "ghcr.io/rishikanthc/scriberr:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://scriberr.app"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Its recordings and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/env"
+inside = "/app/whisperx-env"
+title = "Models"
+advanced = true
+[[app.variables]]
+name = "APP_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "SECURE_COOKIES"
+value = "false"
+title = "Only https cookies"
+help = "false is needed without https."
+choices = ["false", "true"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

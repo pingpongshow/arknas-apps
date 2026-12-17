@@ -1,0 +1,59 @@
+title = "Heddohon"
+kind = "Media"
+about = "A music player for a Navidrome, Subsonic or Jellyfin library that the server plays through, so the music server never has to be on the internet."
+maker = "zorcerer"
+licence = "MIT"
+source = "https://github.com/zorcerer/heddohon"
+docs = "https://github.com/zorcerer/heddohon#readme"
+
+[app]
+image = "ghcr.io/zorcerer/heddohon:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/zorcerer/heddohon"
+[[app.ports]]
+outside = 3016
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, covers and logs"
+advanced = true
+[[app.variables]]
+name = "HEDDOHON_SECRET"
+value = "{secret}{secret}"
+title = "Secret"
+help = "Keep a copy: without it stored logins can't be read."
+secret = true
+advanced = true
+[[app.variables]]
+name = "HEDDOHON_SUBSONIC_URL"
+value = ""
+title = "Navidrome or Subsonic address"
+[[app.variables]]
+name = "HEDDOHON_JELLYFIN_URL"
+value = ""
+title = "Jellyfin address"
+[[app.variables]]
+name = "ORIGIN"
+value = "http://{host}:3016"
+title = "Its address"
+help = "Exactly as the browser shows it."
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

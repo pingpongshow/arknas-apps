@@ -1,0 +1,70 @@
+title = "Blocky"
+kind = "Server"
+about = "A fast name server for the home network that blocks ads and trackers from block lists, with DNS over HTTPS upstream, per-client groups, caching and Prometheus metrics."
+note = "Settings are in config.yml in its folder; restart it after a change. Give the server a fixed address and enter it as the name server in your router. Only one name server can answer at port 53."
+maker = "0xERR0R"
+licence = "Apache-2.0"
+source = "https://github.com/0xERR0R/blocky"
+docs = "https://0xerr0r.github.io/blocky/latest/configuration/"
+
+[app]
+image = "spx01/blocky:latest"
+[app.pages]
+project = "https://0xerr0r.github.io/blocky/"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "udp"
+title = "Name server"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "tcp"
+title = "Name server (TCP)"
+[[app.ports]]
+outside = 4006
+inside = 4000
+protocol = "tcp"
+title = "API and metrics"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Settings"
+[[app.variables]]
+name = "BLOCKY_CONFIG_FILE"
+value = "/app/config/config.yml"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yml"
+text = """
+upstreams:
+  groups:
+    default:
+      - https://one.one.one.one/dns-query
+      - https://dns.quad9.net/dns-query
+bootstrapDns:
+  - tcp+udp:1.1.1.1
+  - tcp+udp:9.9.9.9
+blocking:
+  denylists:
+    ads:
+      - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+  clientGroupsBlock:
+    default:
+      - ads
+caching:
+  prefetching: true
+ports:
+  dns: 53
+  http: 4000
+log:
+  level: info
+"""

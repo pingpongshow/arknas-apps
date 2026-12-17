@@ -1,0 +1,40 @@
+title = "MongoDB"
+kind = "Server"
+about = "A database of documents, for other programs."
+note = "It stays at version 8.0, because a newer one has to be reached one step at a time. It needs a processor with AVX."
+maker = "MongoDB"
+licence = "SSPL-1.0"
+source = "https://github.com/mongodb/mongo"
+docs = "https://www.mongodb.com/docs/manual/"
+help = "https://www.mongodb.com/community/forums/"
+
+[app]
+image = "mongo:8.0"
+[app.pages]
+project = "https://www.mongodb.com"
+[[app.ports]]
+outside = 27017
+inside = 27017
+protocol = "tcp"
+title = "Database"
+[[app.folders]]
+outside = "{data}"
+inside = "/data/db"
+title = "Its files"
+advanced = true
+[[app.variables]]
+name = "MONGO_INITDB_ROOT_USERNAME"
+value = "admin"
+title = "Name of the administrator"
+[[app.variables]]
+name = "MONGO_INITDB_ROOT_PASSWORD"
+value = "{secret}"
+title = "Password of the administrator"
+help = "It was made up for you. Keep a copy. It only counts at the first start."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

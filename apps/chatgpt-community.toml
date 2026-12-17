@@ -1,0 +1,52 @@
+title = "ChatGPT Community"
+kind = "Server"
+about = "The community Linux build of the ChatGPT desktop app (codex-desktop-linux), shown as a window in the browser."
+note = "Unofficial: not made by OpenAI. Signs in to your ChatGPT account. Its page is at https, with its own certificate."
+maker = "ilysenko"
+packer = "jeffreymooiweer"
+licence = "MIT"
+source = "https://github.com/jeffreymooiweer/ChatGPT-Community-Docker"
+docs = "https://github.com/jeffreymooiweer/ChatGPT-Community-Docker#readme"
+
+[app]
+image = "ghcr.io/jeffreymooiweer/chatgpt-community-docker:latest"
+web = "https://[IP]:[PORT:33443]/"
+options = "--shm-size=1g --hostname=ChatGPT-Community"
+[app.pages]
+project = "https://github.com/ilysenko/codex-desktop-linux"
+[[app.ports]]
+outside = 33443
+inside = 3001
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and home folder"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+required = true
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

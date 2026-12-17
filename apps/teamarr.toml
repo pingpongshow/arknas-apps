@@ -1,0 +1,29 @@
+title = "Teamarr"
+kind = "Media"
+about = "Builds sports TV guide data and manages event channels for Dispatcharr: follows your teams and leagues, makes EPG entries for each game and creates channels when they start."
+note = "Needs Dispatcharr. Open its page, add your teams, then give Dispatcharr the EPG address it shows."
+maker = "Pharaoh-Labs"
+licence = "AGPL-3.0"
+source = "https://github.com/Pharaoh-Labs/teamarr"
+docs = "https://github.com/Pharaoh-Labs/teamarr#readme"
+
+[app]
+image = "ghcr.io/pharaoh-labs/teamarr:latest"
+web = "http://[IP]:[PORT:9195]/"
+[app.pages]
+project = "https://github.com/Pharaoh-Labs/teamarr"
+[[app.ports]]
+outside = 9195
+inside = 9195
+protocol = "tcp"
+title = "Web page and EPG"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database, settings and logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

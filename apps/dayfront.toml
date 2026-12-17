@@ -1,0 +1,52 @@
+title = "DayFront"
+kind = "Home"
+about = "A web front end for calendars and tasks on an existing CalDAV server: several calendars with colours, events, recurring items, dated and undated tasks, and read-only iCal feeds."
+note = "Needs a CalDAV server, such as Radicale, Baikal or Nextcloud. It signs in to it with the account below."
+maker = "Erik Smith"
+licence = "MIT"
+source = "https://github.com/erik-a-smith/dayfront"
+docs = "https://github.com/erik-a-smith/dayfront/blob/main/docs/deployment.md"
+
+[app]
+image = "ghcr.io/erik-a-smith/dayfront:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--security-opt no-new-privileges=true"
+[app.pages]
+project = "https://github.com/erik-a-smith/dayfront"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Optional config.yaml"
+advanced = true
+[[app.variables]]
+name = "DAYFRONT_CALDAV_URL"
+value = ""
+title = "CalDAV address"
+required = true
+[[app.variables]]
+name = "DAYFRONT_CALDAV_USERNAME"
+value = ""
+title = "CalDAV user"
+required = true
+[[app.variables]]
+name = "DAYFRONT_CALDAV_PASSWORD"
+value = ""
+title = "CalDAV password"
+secret = true
+required = true
+[[app.variables]]
+name = "DAYFRONT_UI_TIME_FORMAT"
+value = "24h"
+title = "Time format"
+advanced = true
+choices = ["24h", "12h"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

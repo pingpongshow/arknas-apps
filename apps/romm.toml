@@ -1,0 +1,69 @@
+title = "RomM"
+kind = "Games"
+about = "Orders your collection of old game files with covers and details, and plays many of them in the browser."
+note = "It is two containers that belong together: RomM and its database. The first visit to its page makes the administrator. Its docs show how to order the games folder, by system. Keys for metadata sites can be added in this group's settings."
+maker = "RomM"
+licence = "AGPL-3.0"
+source = "https://github.com/rommapp/romm"
+docs = "https://docs.romm.app"
+
+[group]
+icons = { database = "mariadb" }
+project = "https://romm.app"
+env = '''
+PORT=8080
+DATA={data}
+GAMES=/mnt/user/Games
+PASSWORD={secret}
+KEY={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: rommapp/romm:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    volumes:
+      - ${DATA}/resources:/romm/resources
+      - ${DATA}/redis:/redis-data
+      - ${GAMES}:/romm/library
+      - ${DATA}/assets:/romm/assets
+      - ${DATA}/config:/romm/config
+    environment:
+      TZ: ${TZ}
+      DB_HOST: database
+      DB_NAME: romm
+      DB_USER: romm
+      DB_PASSWD: ${PASSWORD}
+      ROMM_AUTH_SECRET_KEY: ${KEY}
+      HASHEOUS_API_ENABLED: "true"
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+  database:
+    image: mariadb:lts
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: romm
+      MARIADB_USER: romm
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 30s
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "GAMES"
+title = "Your games"
+help = "The folder with a folder for each system."
+kind = "folder"

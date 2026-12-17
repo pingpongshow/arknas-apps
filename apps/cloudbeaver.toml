@@ -1,0 +1,29 @@
+title = "CloudBeaver"
+kind = "Server"
+about = "Looks into and edits databases in the browser: PostgreSQL, MySQL, MariaDB, SQLite and many more."
+note = "The first visit to its page sets it up with an administrator."
+maker = "DBeaver"
+licence = "Apache-2.0"
+source = "https://github.com/dbeaver/cloudbeaver"
+docs = "https://dbeaver.com/docs/cloudbeaver/"
+
+[app]
+image = "dbeaver/cloudbeaver:latest"
+web = "http://[IP]:[PORT:8978]/"
+[app.pages]
+project = "https://dbeaver.com/cloudbeaver/"
+[[app.ports]]
+outside = 8978
+inside = 8978
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/cloudbeaver/workspace"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

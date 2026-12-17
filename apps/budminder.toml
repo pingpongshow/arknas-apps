@@ -1,0 +1,39 @@
+title = "BudMinder"
+kind = "Home"
+about = "A grow journal for home cannabis growers: daily notes, measurements and photos for each plant from seed to harvest, live sensor readings with alerts, a seed vault and an optional read-only guest view."
+note = "Create your account on first open."
+maker = "SirBusta"
+licence = "MIT"
+source = "https://github.com/SirBusta/budminder"
+docs = "https://github.com/SirBusta/budminder#readme"
+
+[app]
+image = "ghcr.io/sirbusta/budminder:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/SirBusta/budminder"
+[[app.ports]]
+outside = 8091
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/app/uploads"
+title = "Photos"
+advanced = true
+[[app.variables]]
+name = "BUDMINDER_DB_DRIVER"
+value = "sqlite"
+title = "Database type"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

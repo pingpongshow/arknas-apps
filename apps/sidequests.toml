@@ -1,0 +1,52 @@
+title = "SideQuests"
+kind = "Home"
+about = "A simple to-do list made for phones: quests hold objectives, and a quest is done when all its objectives are."
+note = "Sign in with the admin name and password below."
+show = ["ADMIN_PASSWORD"]
+maker = "need4swede"
+licence = "MIT"
+source = "https://github.com/need4swede/SideQuests"
+docs = "https://github.com/need4swede/SideQuests#readme"
+
+[app]
+image = "need4swede/sidequests:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/need4swede/SideQuests"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/instance"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "ADMIN_USERNAME"
+value = "admin"
+title = "Admin name"
+required = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "8080"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,96 @@
+title = "ListSync"
+kind = "Media"
+about = "Syncs watchlists from IMDb, Trakt, Letterboxd, AniList, MDBList and others into Overseerr or Jellyseerr requests, on a schedule, with a web dashboard."
+note = "Needs Overseerr or Jellyseerr and its API key."
+maker = "Woahai321"
+licence = "MIT"
+source = "https://github.com/Woahai321/list-sync"
+docs = "https://github.com/Woahai321/list-sync#readme"
+
+[app]
+image = "ghcr.io/woahai321/list-sync:main"
+web = "http://[IP]:[PORT:3222]/"
+[app.pages]
+project = "https://github.com/Woahai321/list-sync"
+[[app.ports]]
+outside = 3222
+inside = 3222
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 4222
+inside = 4222
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/usr/src/app/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/var/log/supervisor"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "OVERSEERR_URL"
+value = ""
+title = "Overseerr or Jellyseerr address"
+required = true
+[[app.variables]]
+name = "OVERSEERR_API_KEY"
+value = ""
+title = "Overseerr or Jellyseerr API key"
+required = true
+secret = true
+[[app.variables]]
+name = "OVERSEERR_USER_ID"
+value = "1"
+title = "User ID for requests"
+[[app.variables]]
+name = "SYNC_INTERVAL"
+value = "24"
+title = "Hours between syncs"
+[[app.variables]]
+name = "IMDB_LISTS"
+value = ""
+title = "IMDb lists"
+help = "IDs or addresses, separated by commas."
+[[app.variables]]
+name = "TRAKT_LISTS"
+value = ""
+title = "Trakt lists"
+[[app.variables]]
+name = "LETTERBOXD_LISTS"
+value = ""
+title = "Letterboxd lists"
+[[app.variables]]
+name = "TRAKT_CLIENT_ID"
+value = ""
+title = "Trakt client ID"
+advanced = true
+[[app.variables]]
+name = "AUTOMATED_MODE"
+value = "true"
+title = "Automated mode"
+advanced = true
+[[app.variables]]
+name = "RUNNING_IN_DOCKER"
+value = "true"
+title = "Runs in Docker"
+advanced = true
+[[app.variables]]
+name = "NO_SANDBOX"
+value = "1"
+title = "Browser without sandbox"
+advanced = true
+[[app.variables]]
+name = "DISPLAY"
+value = ":99"
+title = "Display"
+advanced = true

@@ -1,0 +1,46 @@
+title = "Flink"
+kind = "Server"
+about = "A URL shortener with QR codes, link previews, expiring and password-protected links, visit counts with Prometheus, blocklist spam protection and webhooks for new and removed links."
+note = "Anyone who can open its page can make short links."
+maker = "rtrace.io"
+licence = "MIT"
+source = "https://gitlab.com/rtraceio/web/flink"
+docs = "https://gitlab.com/rtraceio/web/flink/-/blob/main/docs/install/install.md"
+
+[app]
+image = "quay.io/rtraceio/flink:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://gitlab.com/rtraceio/web/flink"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/flink_data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "DbConfiguration__DbType"
+value = "Sqlite"
+title = "Database type"
+advanced = true
+[[app.variables]]
+name = "DbConfiguration__SqliteConnectionString"
+value = "Data Source=/app/flink_data/flink.db;"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "MetricsConfiguration__EnableMetrics"
+value = "false"
+title = "Metrics"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

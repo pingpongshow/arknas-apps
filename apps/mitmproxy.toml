@@ -1,0 +1,42 @@
+title = "mitmproxy"
+kind = "Server"
+about = "A proxy that shows, and lets you change, the web traffic of devices and programs that use it, including HTTPS, on a web page."
+note = "Set a device's proxy to port 8171 of the server, then open mitm.it on that device to install the certificate. The web page asks for the password made up for you."
+show = ["WEB_PASSWORD"]
+maker = "mitmproxy"
+licence = "MIT"
+source = "https://github.com/mitmproxy/mitmproxy"
+docs = "https://docs.mitmproxy.org/stable/"
+
+[app]
+image = "mitmproxy/mitmproxy:latest"
+web = "http://[IP]:[PORT:8172]/"
+command = "mitmweb --web-host 0.0.0.0 --set web_password={secret#web}"
+[app.pages]
+project = "https://mitmproxy.org"
+[[app.ports]]
+outside = 8171
+inside = 8080
+protocol = "tcp"
+title = "Proxy"
+[[app.ports]]
+outside = 8172
+inside = 8081
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/mitmproxy/.mitmproxy"
+title = "Its certificates"
+advanced = true
+[[app.variables]]
+name = "WEB_PASSWORD"
+value = "{secret#web}"
+title = "Password"
+help = "It was made up for you."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,40 @@
+title = "SelfArchiver"
+kind = "Files"
+about = "An email archiver: choose IMAP folders, build rules by sender, subject, attachment or age, and keep the mail as searchable .eml files."
+show = ["AUTH_PASSWORD"]
+maker = "s3lfcod3r"
+licence = "Proprietary"
+source = "https://github.com/s3lfcod3r/selfarchiver"
+docs = "https://github.com/s3lfcod3r/selfarchiver#readme"
+
+[app]
+image = "ghcr.io/s3lfcod3r/selfarchiver:latest"
+web = "http://[IP]:[PORT:3000]/"
+options = "--security-opt=no-new-privileges:true"
+[app.pages]
+project = "https://github.com/s3lfcod3r/selfarchiver"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and archive"
+advanced = true
+[[app.variables]]
+name = "APP_SECRET"
+value = "{secret}{secret}"
+title = "App secret"
+secret = true
+[[app.variables]]
+name = "AUTH_PASSWORD"
+value = "{secret}"
+title = "Page password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

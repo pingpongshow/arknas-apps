@@ -1,0 +1,55 @@
+title = "TubeSync"
+kind = "Downloads"
+about = "Keeps YouTube channels and playlists downloaded with yt-dlp, checks for new videos by schedule, and names them for Plex and Jellyfin."
+note = "Its page has no password unless set below."
+maker = "TubeSync"
+licence = "AGPL-3.0"
+source = "https://github.com/meeb/tubesync"
+docs = "https://github.com/meeb/tubesync#readme"
+
+[app]
+image = "ghcr.io/meeb/tubesync:latest"
+web = "http://[IP]:[PORT:4848]/"
+options = "--stop-timeout 1800"
+[app.pages]
+project = "https://github.com/meeb/tubesync"
+[[app.ports]]
+outside = 4848
+inside = 4848
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Videos"
+required = true
+[[app.variables]]
+name = "HTTP_USER"
+value = ""
+title = "Name to sign in with"
+[[app.variables]]
+name = "HTTP_PASS"
+value = ""
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

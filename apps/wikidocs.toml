@@ -1,0 +1,39 @@
+title = "Wiki|Docs"
+kind = "Files"
+about = "A wiki kept as Markdown files in folders, with images, search and a desktop app that syncs with it."
+note = "Set Mode to private to need a sign-in for reading too."
+maker = "Wiki|Docs"
+licence = "MIT"
+source = "https://github.com/Zavy86/WikiDocs"
+docs = "https://github.com/Zavy86/WikiDocs#readme"
+
+[app]
+image = "zavy86/wikidocs:2"
+web = "http://[IP]:[PORT:3210]/"
+[app.pages]
+project = "https://www.wikidocs.app"
+[[app.ports]]
+outside = 3210
+inside = 3210
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/wikidocs/datasets"
+title = "Its pages and pictures"
+[[app.variables]]
+name = "MODE"
+value = "private"
+title = "Mode"
+choices = ["private", "public"]
+[[app.variables]]
+name = "SECRET"
+value = "{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

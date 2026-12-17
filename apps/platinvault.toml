@@ -1,0 +1,28 @@
+title = "PlatinVault"
+kind = "Games"
+about = "Brings your Steam achievements and AI-researched 100% guides together, with live achievement pop-ups."
+maker = "sushiflux"
+licence = "AGPL-3.0"
+source = "https://github.com/sushiflux/PlatinVault"
+docs = "https://github.com/sushiflux/PlatinVault#readme"
+
+[app]
+image = "ghcr.io/sushiflux/platinvault:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/sushiflux/PlatinVault"
+[[app.ports]]
+outside = 5233
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,24 @@
+title = "MOSS-TTS-Nano API"
+kind = "Server"
+about = "An OpenAI-compatible text-to-speech API with MOSS-TTS-Nano (100M, OpenMOSS): 20 languages, 48 kHz stereo and voice cloning."
+note = "Needs an Nvidia card and the Nvidia driver plugin. It has no page and no key; programs use its OpenAI-style API on port 8275, so keep it on your own network. The model downloads at first start. Unofficial: not made by the model's makers. The project states no licence."
+maker = "hsiang-han"
+licence = "No licence given"
+source = "https://github.com/hsiang-han/MOSS-TTS-Nano-API"
+docs = "https://github.com/hsiang-han/MOSS-TTS-Nano-API#readme"
+
+[app]
+image = "ghcr.io/hsiang-han/moss-tts-nano-api:latest"
+options = "--gpus all --shm-size=2g"
+[app.pages]
+project = "https://github.com/hsiang-han/MOSS-TTS-Nano-API"
+[[app.ports]]
+outside = 8275
+inside = 8080
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.cache/huggingface"
+title = "Model cache"
+advanced = true

@@ -1,0 +1,55 @@
+title = "UniFi Switchboard"
+kind = "Server"
+about = "A small web page to turn UniFi zone-based firewall policies on and off from any browser on your network, through the UniFi controller's official API."
+note = "Needs a local UniFi API key (Network, Integrations, API Keys). Sign in with the password in its settings. The project states no licence."
+show = ["APP_PASSWORD"]
+maker = "emptyfish"
+licence = "No licence given"
+source = "https://github.com/emptyfish/unifi-switchboard"
+docs = "https://github.com/emptyfish/unifi-switchboard#readme"
+
+[app]
+image = "ghcr.io/emptyfish/unifi-switchboard:latest"
+web = "http://[IP]:[PORT:5060]/"
+options = "--no-healthcheck"
+[app.pages]
+project = "https://github.com/emptyfish/unifi-switchboard"
+[[app.ports]]
+outside = 5060
+inside = 5055
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "UNIFI_URL"
+value = ""
+title = "UniFi controller address"
+help = "Such as https://192.168.1.1."
+required = true
+[[app.variables]]
+name = "UNIFI_API_KEY"
+value = ""
+title = "UniFi API key"
+secret = true
+required = true
+[[app.variables]]
+name = "APP_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret:hex64}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "UNIFI_SITE"
+value = "default"
+title = "UniFi site"
+advanced = true
+[[app.variables]]
+name = "TRUST_PROXY"
+value = "false"
+title = "Behind a reverse proxy"
+choices = ["false", "true"]
+advanced = true

@@ -1,0 +1,97 @@
+title = "FileBot"
+kind = "Media"
+about = "FileBot, the tool for renaming and organising movies, TV shows, anime and music and fetching subtitles and artwork, in a window in the browser, with an optional automatic mode that processes a watch folder."
+note = "Needs a paid FileBot licence. Its page has no password; set one with the variables below, or only use it at home. Automatic mode moves files from Watch to Output when turned on."
+maker = "FileBot"
+packer = "jlesage"
+licence = "Proprietary, paid licence"
+source = "https://github.com/jlesage/docker-filebot"
+docs = "https://github.com/jlesage/docker-filebot#readme"
+
+[app]
+image = "jlesage/filebot:latest"
+web = "http://[IP]:[PORT:5800]/"
+[app.pages]
+project = "https://www.filebot.net/"
+[[app.ports]]
+outside = 5800
+inside = 5800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/storage"
+title = "Files to rename"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings and licence"
+advanced = true
+[[app.folders]]
+outside = "{data}/watch"
+inside = "/watch"
+title = "Watch folder for automatic mode"
+advanced = true
+[[app.folders]]
+outside = "{data}/output"
+inside = "/output"
+title = "Output of automatic mode"
+advanced = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION"
+value = "0"
+title = "Sign-in"
+help = "1 asks for the name and password below. It needs https, so Secure connection is 1 too."
+advanced = true
+choices = ["0", "1"]
+[[app.variables]]
+name = "SECURE_CONNECTION"
+value = "0"
+title = "Secure connection"
+help = "1 serves the page over https, with its own certificate."
+advanced = true
+choices = ["0", "1"]
+[[app.variables]]
+name = "WEB_AUTHENTICATION_USERNAME"
+value = ""
+title = "Name to sign in with"
+advanced = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+advanced = true
+[[app.variables]]
+name = "AMC_ENABLED"
+value = "0"
+title = "Automatic mode"
+advanced = true
+choices = ["0", "1"]
+[[app.variables]]
+name = "OPENSUBTITLES_USERNAME"
+value = ""
+title = "OpenSubtitles user"
+advanced = true
+[[app.variables]]
+name = "OPENSUBTITLES_PASSWORD"
+value = ""
+title = "OpenSubtitles password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

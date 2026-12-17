@@ -1,0 +1,42 @@
+title = "Pomerium"
+kind = "Server"
+about = "Opens web pages of your programs to the internet, but only to people who sign in with an account you allow."
+note = "It does nothing before you write its file config.yaml into its folder, with your routes and a sign-in provider such as Google or GitHub. The server keeps ports 80 and 443, so it takes 8028 and 8458; forward 80 and 443 from your router to these."
+maker = "Pomerium"
+licence = "Apache-2.0"
+source = "https://github.com/pomerium/pomerium"
+docs = "https://www.pomerium.com/docs"
+help = "https://discuss.pomerium.com"
+needs = ["A domain name of your own.", "An account at a sign-in provider."]
+
+[app]
+image = "pomerium/pomerium:latest"
+[app.pages]
+project = "https://www.pomerium.com"
+[[app.ports]]
+outside = 8458
+inside = 443
+protocol = "tcp"
+title = "https, instead of 443"
+[[app.ports]]
+outside = 8028
+inside = 80
+protocol = "tcp"
+title = "http, instead of 80"
+help = "For certificates of Let's Encrypt."
+[[app.folders]]
+outside = "{data}/config"
+inside = "/pomerium"
+title = "Its settings"
+help = "Put config.yaml here."
+read_only = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Certificates and sessions"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,35 @@
+title = "Binner"
+kind = "Home"
+about = "Keeps track of electronic parts for makers: stock, bins, datasheets, prices, label printing and orders from suppliers."
+note = "Its page is at https, with its own certificate. The first visit makes the administrator."
+maker = "Binner"
+packer = "devzwf"
+licence = "GPL-3.0"
+source = "https://github.com/replaysMike/Binner"
+docs = "https://github.com/replaysMike/Binner/wiki"
+
+[app]
+image = "devzwf/binner:latest"
+web = "https://[IP]:[PORT:8090]/"
+[app.pages]
+project = "https://binner.io"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/app/db"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Its logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

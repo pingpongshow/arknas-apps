@@ -1,0 +1,50 @@
+title = "UmlautAdaptarrEX"
+kind = "Downloads"
+about = "A proxy between Prowlarr and Sonarr, Radarr, Lidarr and Readarr that fixes umlauts and German titles, so German releases are found and matched. In German."
+note = "The setup wizard is at /setup on its page."
+maker = "xpsony"
+licence = "No licence given"
+source = "https://github.com/xpsony/UmlautAdaptarrEX"
+docs = "https://github.com/xpsony/UmlautAdaptarrEX#readme"
+
+[app]
+image = "lexfi/umlautadaptarrex:latest"
+web = "http://[IP]:[PORT:5007]/"
+[app.pages]
+project = "https://github.com/xpsony/UmlautAdaptarrEX"
+[[app.ports]]
+outside = 5007
+inside = 5007
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 5005
+inside = 5005
+protocol = "tcp"
+title = "API and indexers for the arrs"
+[[app.ports]]
+outside = 5006
+inside = 5006
+protocol = "tcp"
+title = "Proxy for Prowlarr"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,58 @@
+title = "Online Check (Pushover)"
+kind = "Server"
+about = "Pings a host name or address on a schedule and sends a Pushover message when it goes offline."
+note = "The project states no licence."
+maker = "ich777"
+licence = "No licence given"
+source = "https://github.com/ich777/docker-online-check-pushover"
+docs = "https://github.com/ich777/docker-online-check-pushover#readme"
+
+[app]
+image = "ghcr.io/ich777/online-check-pushover:latest"
+[app.pages]
+project = "https://github.com/ich777/docker-online-check-pushover"
+[[app.variables]]
+name = "HOST"
+value = ""
+title = "Host to check"
+required = true
+[[app.variables]]
+name = "PING_INTERVAL"
+value = "300"
+title = "Check every (seconds)"
+[[app.variables]]
+name = "PING_TIMEOUT"
+value = "10"
+title = "Ping timeout (seconds)"
+advanced = true
+[[app.variables]]
+name = "PING_RETRY"
+value = "3600"
+title = "After a failure, check again after (seconds)"
+advanced = true
+[[app.variables]]
+name = "PUSHOVER_APP_TOKEN"
+value = ""
+title = "Pushover app token"
+secret = true
+required = true
+[[app.variables]]
+name = "PUSHOVER_USER_TOKEN"
+value = ""
+title = "Pushover user key"
+secret = true
+required = true
+[[app.variables]]
+name = "PUSHOVER_TITLE"
+value = "Online Check"
+title = "Title"
+advanced = true
+[[app.variables]]
+name = "PUSHOVER_MESSAGE"
+value = "The host is offline!"
+title = "Message"
+[[app.variables]]
+name = "PUSHOVER_PRIORITY"
+value = "0"
+title = "Priority"
+advanced = true

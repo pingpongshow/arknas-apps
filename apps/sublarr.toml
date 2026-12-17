@@ -1,0 +1,45 @@
+title = "Sublarr"
+kind = "Media"
+about = "Finds, scores and translates subtitles for your Sonarr and Radarr library, with anime-first scoring and automatic runs."
+note = "The first visit runs a setup for languages, providers and automation. Mount the library at the same path your media server sees."
+maker = "Abrechen2"
+licence = "GPL-3.0"
+source = "https://github.com/Abrechen2/sublarr"
+docs = "https://sublarr.de/docs/getting-started/installation/"
+
+[app]
+image = "ghcr.io/abrechen2/sublarr:latest"
+web = "http://[IP]:[PORT:5765]/"
+[app.pages]
+project = "https://sublarr.de"
+[[app.ports]]
+outside = 5765
+inside = 5765
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, backups and logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Films and series"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

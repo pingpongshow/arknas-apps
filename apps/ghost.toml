@@ -1,0 +1,56 @@
+title = "Ghost"
+kind = "Server"
+about = "Writes and publishes a blog or a magazine, with newsletters and paid members if you like."
+note = "It is two containers that belong together: the site and its database. Its admin page is at /ghost; the first visit there makes the owner. The address below must be the one readers use."
+maker = "Ghost Foundation"
+licence = "MIT"
+source = "https://github.com/TryGhost/Ghost"
+docs = "https://docs.ghost.org"
+help = "https://forum.ghost.org"
+
+[group]
+icons = { database = "mysql" }
+project = "https://ghost.org"
+env = '''
+PORT=2368
+ADDRESS=http://{host}:2368
+DATA={data}
+PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: ghost:6
+    ports: ["${PORT}:2368"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:2368]/"
+    volumes:
+      - ${DATA}/content:/var/lib/ghost/content
+    environment:
+      TZ: ${TZ}
+      url: ${ADDRESS}
+      database__client: mysql
+      database__connection__host: database
+      database__connection__user: ghost
+      database__connection__password: ${PASSWORD}
+      database__connection__database: ghost
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: mysql:8.4
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MYSQL_DATABASE: ghost
+      MYSQL_USER: ghost
+      MYSQL_PASSWORD: ${PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "1"
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "ADDRESS"
+title = "Address of the blog"
+help = "Such as https://blog.example.org, or this server's address with the port."
+kind = "text"

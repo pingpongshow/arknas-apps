@@ -1,0 +1,55 @@
+title = "Mailgun Logger"
+kind = "Server"
+about = "Keeps the event log of your Mailgun accounts beyond Mailgun's few days: fetches delivered, failed and opened events regularly and lets you search them."
+note = "It is two containers that belong together: Mailgun Logger and its database. Make the administrator at the first visit, then add your Mailgun accounts with their API keys."
+maker = "Jack + Joe"
+licence = "MIT"
+source = "https://github.com/jackjoe/mailgun_logger"
+docs = "https://github.com/jackjoe/mailgun_logger#readme"
+
+[group]
+icons = { mailgun-logger-db = "postgres" }
+project = "https://github.com/jackjoe/mailgun_logger"
+env = '''
+PORT=5051
+DATA={data}
+DB_PASSWORD={secret}
+SECRET={secret}{secret}{secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  mailgun-logger:
+    image: jackjoe/mailgun_logger:latest
+    ports: ["${PORT}:5050"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:5050]/"
+    environment:
+      TZ: ${TZ}
+      ML_DB_USER: logger
+      ML_DB_PASSWORD: ${DB_PASSWORD}
+      ML_DB_NAME: mailgun_logger
+      ML_DB_HOST: mailgun-logger-db
+      SECRET_KEY_BASE: ${SECRET}
+      HOST: ${HOST}
+      PORT: "5050"
+    depends_on:
+      mailgun-logger-db:
+        condition: service_healthy
+    restart: unless-stopped
+  mailgun-logger-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: logger
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: mailgun_logger
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U logger -d mailgun_logger"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

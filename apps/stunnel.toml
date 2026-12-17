@@ -1,0 +1,44 @@
+title = "stunnel"
+kind = "Server"
+about = "Adds TLS to a program that has none: takes encrypted connections on one port and passes them on to another address, or the other way round as a client."
+note = "By default it takes DNS over TLS on port 853 and passes it to a name server. It makes a self-signed certificate for itself."
+maker = "dockur"
+licence = "MIT"
+source = "https://github.com/dockur/stunnel"
+docs = "https://github.com/dockur/stunnel#readme"
+
+[app]
+image = "dockurr/stunnel:latest"
+[app.pages]
+project = "https://www.stunnel.org"
+[[app.ports]]
+outside = 853
+inside = 853
+protocol = "tcp"
+title = "TLS port"
+[[app.variables]]
+name = "LISTEN_PORT"
+value = "853"
+title = "Port it listens on"
+advanced = true
+[[app.variables]]
+name = "CONNECT_HOST"
+value = ""
+title = "Address to pass to"
+help = "Such as 192.168.1.10"
+required = true
+[[app.variables]]
+name = "CONNECT_PORT"
+value = "53"
+title = "Port to pass to"
+[[app.variables]]
+name = "CLIENT"
+value = "no"
+title = "Client mode"
+help = "yes: takes plain connections and passes them on with TLS."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

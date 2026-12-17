@@ -1,0 +1,40 @@
+title = "Keen Kestrel"
+kind = "Server"
+about = "Error tracking and privacy-friendly web analytics in one small Rust program with SQLite; takes events from Sentry SDKs and its own scripts."
+note = "Make the first account on its setup page."
+maker = "Hedgerow Tools"
+licence = "AGPL-3.0"
+source = "https://github.com/Ferdinand99/Keen-Kestrel"
+docs = "https://hedgerow.tools/Keen-Kestrel/"
+
+[app]
+image = "ghcr.io/ferdinand99/keen-kestrel:latest"
+web = "http://[IP]:[PORT:3002]/"
+[app.pages]
+project = "https://hedgerow.tools/Keen-Kestrel/"
+[[app.ports]]
+outside = 3002
+inside = 3002
+protocol = "tcp"
+title = "Web page and ingest"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Databases and uploads"
+advanced = true
+[[app.variables]]
+name = "KK_PUBLIC_URL"
+value = ""
+title = "Public address"
+help = "The address apps and sites send to."
+[[app.variables]]
+name = "KK_TRUST_PROXY"
+value = "0"
+title = "Behind a reverse proxy"
+advanced = true
+choices = ["0", "1"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

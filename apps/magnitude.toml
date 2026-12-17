@@ -1,0 +1,38 @@
+title = "Magnitude"
+kind = "Server"
+about = "An inference engine for open-weight AI models on your own GPU: tunes its kernels for your card when you download a model, and serves it through a browser app and OpenAI- and Anthropic-compatible APIs."
+note = "Needs an NVIDIA GPU. Every browser and API client uses the password below."
+show = ["MAGNITUDE_NETWORK_KEY"]
+maker = "magnitudedev"
+licence = "Apache-2.0"
+source = "https://github.com/magnitudedev/magnitude"
+docs = "https://github.com/magnitudedev/magnitude#readme"
+
+[app]
+image = "magnitudedev/magnitude:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:10100]/"
+options = "--gpus all"
+[app.pages]
+project = "https://github.com/magnitudedev/magnitude"
+[[app.ports]]
+outside = 10100
+inside = 10100
+protocol = "tcp"
+title = "Web page and APIs"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Models, settings and logs"
+advanced = true
+[[app.variables]]
+name = "MAGNITUDE_NETWORK_KEY"
+value = "{secret}"
+title = "Password"
+help = "16 to 512 characters, no spaces."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

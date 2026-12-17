@@ -1,0 +1,61 @@
+title = "Harvest"
+kind = "Downloads"
+about = "Pulls finished downloads from a seedbox over SFTP, FTP or FTPS into local folders on a schedule, checks them, and keeps a ledger so a file you delete locally is never fetched again."
+maker = "Pross"
+licence = "MIT"
+source = "https://github.com/Pross/harvest"
+docs = "https://github.com/Pross/harvest#readme"
+
+[app]
+image = "ghcr.io/pross/harvest:latest"
+web = "http://[IP]:[PORT:8099]/"
+[app.pages]
+project = "https://github.com/Pross/harvest"
+[[app.ports]]
+outside = 8099
+inside = 8099
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "APP_SECRET"
+value = "{secret}{secret}"
+title = "Encryption key for stored logins"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ADMIN_USER"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "ADMIN_PASS"
+value = ""
+title = "Admin password"
+help = "At least 8 characters."
+secret = true
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

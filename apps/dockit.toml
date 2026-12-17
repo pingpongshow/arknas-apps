@@ -1,0 +1,35 @@
+title = "Dockit"
+kind = "Server"
+about = "A shared start page for the tools your team opens, like Grafana, Proxmox or the wiki, organised by space, with link checks."
+note = "Sign in as admin with the edit password."
+show = ["PORTAL_EDIT_PASSWORD"]
+maker = "rapha57"
+licence = "MIT"
+source = "https://github.com/rapha57/dockit"
+docs = "https://github.com/rapha57/dockit#readme"
+
+[app]
+image = "ghcr.io/rapha57/dockit:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/rapha57/dockit"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "PORTAL_EDIT_PASSWORD"
+value = "{secret}"
+title = "Edit password (12+ characters)"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

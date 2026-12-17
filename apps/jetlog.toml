@@ -1,0 +1,46 @@
+title = "Jetlog"
+kind = "Home"
+about = "Keeps a log of your flights with a world map of routes, airports and statistics, and imports from MyFlightRadar24."
+note = "Sign in as admin with the password admin, then change it."
+maker = "pbogre"
+licence = "GPL-2.0"
+source = "https://github.com/pbogre/jetlog"
+docs = "https://github.com/pbogre/jetlog/wiki/Installation"
+
+[app]
+image = "pbogre/jetlog:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/pbogre/jetlog"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

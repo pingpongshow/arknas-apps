@@ -1,0 +1,39 @@
+title = "qBittorrent Port Forward File"
+kind = "Downloads"
+about = "Sets qBittorrent's listening port from a file, such as the forwarded port Gluetun writes for a VPN, and keeps it in step when it changes."
+note = "Choose the folder where your VPN container writes its forwarded port file. The project states no licence."
+maker = "claabs"
+licence = "No licence given"
+source = "https://github.com/claabs/qbittorrent-port-forward-file"
+docs = "https://github.com/claabs/qbittorrent-port-forward-file#readme"
+
+[app]
+image = "charlocharlie/qbittorrent-port-forward-file:latest"
+[app.pages]
+project = "https://github.com/claabs/qbittorrent-port-forward-file"
+[[app.folders]]
+outside = ""
+inside = "/config"
+title = "Folder with the port file"
+required = true
+read_only = true
+[[app.variables]]
+name = "PORT_FILE"
+value = "/config/forwarded_port"
+title = "Port file"
+help = "Its name inside the folder above, such as /config/forwarded_port."
+[[app.variables]]
+name = "QBT_ADDR"
+value = ""
+title = "qBittorrent address"
+help = "Such as http://192.168.1.10:8080."
+required = true
+[[app.variables]]
+name = "QBT_USERNAME"
+value = "admin"
+title = "qBittorrent username"
+[[app.variables]]
+name = "QBT_PASSWORD"
+value = ""
+title = "qBittorrent password"
+secret = true

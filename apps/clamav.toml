@@ -1,0 +1,28 @@
+title = "ClamAV"
+kind = "Server"
+about = "The open-source virus scanner as a service: it keeps its virus signatures up to date and scans files that other programs, such as mail servers or Nextcloud, send to it."
+note = "It needs about 3 GB of memory and a few minutes for the first signature download before it answers."
+maker = "Cisco Talos"
+licence = "GPL-2.0"
+source = "https://github.com/Cisco-Talos/clamav"
+docs = "https://docs.clamav.net/manual/Installing/Docker.html"
+
+[app]
+image = "clamav/clamav:stable"
+[app.pages]
+project = "https://www.clamav.net"
+[[app.ports]]
+outside = 3310
+inside = 3310
+protocol = "tcp"
+title = "For other programs"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/clamav"
+title = "Virus signatures"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

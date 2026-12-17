@@ -1,0 +1,40 @@
+title = "Clonarr"
+kind = "Downloads"
+about = "Builds, syncs and copies quality profiles and custom formats for Radarr and Sonarr from TRaSH-Guides, with scheduled updates."
+note = "The first visit makes the admin account."
+maker = "prophetse7en"
+licence = "MIT"
+source = "https://github.com/prophetse7en/clonarr"
+docs = "https://github.com/prophetse7en/clonarr#readme"
+
+[app]
+image = "ghcr.io/prophetse7en/clonarr:latest"
+web = "http://[IP]:[PORT:6060]/"
+[app.pages]
+project = "https://github.com/prophetse7en/clonarr"
+[[app.ports]]
+outside = 6060
+inside = 6060
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

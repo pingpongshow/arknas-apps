@@ -1,0 +1,65 @@
+title = "StrawDroid"
+kind = "Server"
+about = "A real Android emulator on a desktop in the browser, to install, drive and test apps without a phone, with adb for Android Studio."
+note = "Its page is https with its own certificate and has no sign-in, and adb on port 5555 is open to anyone on the network: keep both inside it. It needs KVM; a graphics card makes it fast."
+maker = "junkerderprovinz"
+licence = "AGPL-3.0"
+source = "https://github.com/junkerderprovinz/strawdroid"
+docs = "https://github.com/junkerderprovinz/strawdroid#readme"
+
+[app]
+image = "junkerderprovinz/strawdroid:latest"
+web = "https://[IP]:[PORT:3001]/"
+options = "--shm-size 2g"
+[app.pages]
+project = "https://github.com/junkerderprovinz/strawdroid"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 5555
+inside = 5555
+protocol = "tcp"
+title = "adb"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Emulator and settings"
+advanced = true
+[[app.variables]]
+name = "EMULATOR_DEVICE"
+value = "pixel_6"
+title = "Device"
+advanced = true
+[[app.variables]]
+name = "EMULATOR_RAM"
+value = "2048"
+title = "Memory in MB"
+advanced = true
+[[app.variables]]
+name = "EMULATOR_GPU"
+value = "auto"
+title = "Graphics"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/kvm"
+inside = "/dev/kvm"
+title = "KVM"

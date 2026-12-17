@@ -1,0 +1,29 @@
+title = "Keeparr"
+kind = "Media"
+about = "Lets everyone on your Plex, Jellyfin or Emby server vote on what is worth keeping, and reports what can safely be deleted to reclaim space, largest first."
+note = "Users sign in with their media server account. Set it up on first open."
+maker = "drohack"
+licence = "MIT"
+source = "https://github.com/drohack/keeparr"
+docs = "https://github.com/drohack/keeparr#readme"
+
+[app]
+image = "ghcr.io/drohack/keeparr:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/drohack/keeparr"
+[[app.ports]]
+outside = 8767
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, posters and backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

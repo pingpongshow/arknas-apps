@@ -1,0 +1,45 @@
+title = "Gitea Actions Runner"
+kind = "Server"
+about = "Runs the Actions jobs of Gitea and Forgejo repositories on this server, in containers."
+note = "It can control Docker on this server. It has no page. It controls Docker, so jobs can start containers, and so can anyone who can change your workflows. Get a registration token in Gitea at Site Administration, Actions, Runners."
+maker = "Gitea"
+licence = "MIT"
+source = "https://gitea.com/gitea/act_runner"
+docs = "https://docs.gitea.com/usage/actions/act-runner"
+needs = ["Gitea or Forgejo."]
+
+[app]
+image = "gitea/act_runner:latest"
+[app.pages]
+project = "https://about.gitea.com"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+advanced = true
+[[app.variables]]
+name = "GITEA_INSTANCE_URL"
+value = "http://{host}:3000"
+title = "Address of Gitea"
+required = true
+[[app.variables]]
+name = "GITEA_RUNNER_REGISTRATION_TOKEN"
+value = ""
+title = "Registration token"
+secret = true
+required = true
+[[app.variables]]
+name = "GITEA_RUNNER_NAME"
+value = "arknas"
+title = "Name of the runner"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

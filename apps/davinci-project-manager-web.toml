@@ -1,0 +1,54 @@
+title = "DaVinci Project Manager Web"
+kind = "Media"
+about = "Manages who may use the project libraries of a DaVinci Resolve project server, from a web page."
+note = "Needs the PostgreSQL database of your Resolve project server and a service account in it."
+show = ["PANEL_ADMIN_PASSWORD"]
+maker = "LukaszOn"
+licence = "MIT"
+source = "https://github.com/LukaszOn/davinci-resolve-project-server"
+docs = "https://github.com/LukaszOn/davinci-resolve-project-server#readme"
+
+[app]
+image = "ghcr.io/lukaszon/davinci-project-manager-web:latest"
+web = "http://[IP]:[PORT:3098]/"
+[app.pages]
+project = "https://github.com/LukaszOn/davinci-resolve-project-server"
+[[app.ports]]
+outside = 3098
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "PANEL_DB_HOST"
+value = ""
+title = "PostgreSQL address"
+required = true
+[[app.variables]]
+name = "PANEL_DB_PORT"
+value = "5432"
+title = "PostgreSQL port"
+[[app.variables]]
+name = "PANEL_DB_NAME"
+value = "postgres"
+title = "Account database"
+advanced = true
+[[app.variables]]
+name = "PANEL_DB_USER"
+value = "resolve_panel_agent"
+title = "PostgreSQL service account"
+[[app.variables]]
+name = "PANEL_DB_PASSWORD"
+value = ""
+title = "PostgreSQL service password"
+secret = true
+required = true
+[[app.variables]]
+name = "PANEL_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Panel admin password"
+secret = true
+[[app.variables]]
+name = "PANEL_DB_SSLMODE"
+value = "prefer"
+title = "PostgreSQL TLS mode"
+advanced = true

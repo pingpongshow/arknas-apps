@@ -1,0 +1,25 @@
+title = "Element"
+kind = "Server"
+about = "The Matrix chat app as a web page of your own, for Synapse or any other Matrix server."
+note = "It asks for the server at sign-in. A default server can be set in config.json; see its docs."
+maker = "Element"
+licence = "AGPL-3.0"
+source = "https://github.com/element-hq/element-web"
+docs = "https://github.com/element-hq/element-web/blob/develop/docs/install.md"
+needs = ["A Matrix server, such as Synapse."]
+
+[app]
+image = "vectorim/element-web:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://element.io"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

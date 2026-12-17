@@ -1,0 +1,39 @@
+title = "Tor proxy"
+kind = "Server"
+about = "Connects to the Tor network and offers it to your programs as a SOCKS proxy, and as an HTTP proxy through Privoxy."
+note = "Set programs to use SOCKS5 at port 9050, or HTTP proxy at port 8118. Anyone at home can use it."
+maker = "The Tor Project"
+packer = "dockur"
+licence = "BSD-3-Clause"
+source = "https://github.com/dockur/tor"
+docs = "https://github.com/dockur/tor#readme"
+
+[app]
+image = "dockurr/tor:latest"
+[app.pages]
+project = "https://www.torproject.org"
+[[app.ports]]
+outside = 9050
+inside = 9050
+protocol = "tcp"
+title = "SOCKS proxy"
+[[app.ports]]
+outside = 8118
+inside = 8118
+protocol = "tcp"
+title = "HTTP proxy"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/tor"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/lib/tor"
+title = "Its state"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

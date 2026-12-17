@@ -1,0 +1,87 @@
+title = "Actual Sync"
+kind = "Home"
+about = "Runs bank syncs of Actual Budget on a schedule, for one or more budgets and servers, with a dashboard, history, alerts for missed scheduled payments, and notices."
+note = "Its starting config.json has one budget from the values given at install; more budgets, schedules and notices go into config.json in its config folder."
+maker = "agigante80"
+licence = "MIT"
+source = "https://github.com/agigante80/Actual-sync"
+docs = "https://github.com/agigante80/Actual-sync#readme"
+
+[app]
+image = "ghcr.io/agigante80/actual-sync:latest"
+web = "http://[IP]:[PORT:3000]/dashboard"
+options = "--cap-drop ALL --cap-add CHOWN --cap-add SETUID --cap-add SETGID --security-opt no-new-privileges:true"
+[app.pages]
+project = "https://github.com/agigante80/Actual-sync"
+[[app.ports]]
+outside = 3047
+inside = 3000
+protocol = "tcp"
+title = "Dashboard"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "History and budget copies"
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "ACTUAL_URL"
+value = ""
+title = "Actual address"
+help = "Such as http://192.168.1.10:5006"
+required = true
+[[app.variables]]
+name = "ACTUAL_PASSWORD"
+value = ""
+title = "Actual password"
+required = true
+secret = true
+[[app.variables]]
+name = "ACTUAL_SYNC_ID"
+value = ""
+title = "Budget sync ID"
+help = "In Actual: Settings, Advanced, Sync ID."
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config/config.json"
+text = """
+{
+  "servers": [
+    {
+      "name": "Main",
+      "url": "{env:ACTUAL_URL}",
+      "password": "{env:ACTUAL_PASSWORD}",
+      "syncId": "{env:ACTUAL_SYNC_ID}",
+      "dataDir": "/app/data/main"
+    }
+  ],
+  "sync": {
+    "maxRetries": 5,
+    "baseRetryDelayMs": 3000,
+    "schedule": "0 3 * * *"
+  }
+}
+"""

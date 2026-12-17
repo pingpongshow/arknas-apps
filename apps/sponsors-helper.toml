@@ -1,0 +1,47 @@
+title = "SponsorsHelper"
+kind = "Downloads"
+about = "A helper for Quasarr that solves CAPTCHAs through 2Captcha and decrypts links."
+note = "Needs Quasarr, FlareSolverr, a 2Captcha key and an active monthly GitHub sponsorship of the author. On first start, open the GitHub sign-in link from its log."
+maker = "rix1337"
+licence = "MIT"
+source = "https://github.com/rix1337/Quasarr"
+docs = "https://github.com/rix1337/Quasarr#readme"
+
+[app]
+image = "ghcr.io/rix1337/sponsors-helper:latest"
+[app.pages]
+project = "https://github.com/rix1337/Quasarr"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "State"
+advanced = true
+[[app.variables]]
+name = "QUASARR_URL"
+value = "http://{host}:8080"
+title = "Quasarr address"
+[[app.variables]]
+name = "QUASARR_API_KEY"
+value = ""
+title = "Quasarr API key"
+secret = true
+[[app.variables]]
+name = "APIKEY_2CAPTCHA"
+value = ""
+title = "2Captcha key"
+secret = true
+[[app.variables]]
+name = "FLARESOLVERR_URL"
+value = "http://{host}:8191/v1"
+title = "FlareSolverr address"
+[[app.variables]]
+name = "DEATHBYCAPTCHA_TOKEN"
+value = ""
+title = "DeathByCaptcha token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

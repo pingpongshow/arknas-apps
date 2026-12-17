@@ -1,0 +1,47 @@
+title = "WyzeSense2MQTT"
+kind = "Home"
+about = "A gateway between a Wyze Sense USB bridge and MQTT: its contact, motion, leak and climate sensors show up in Home Assistant by MQTT discovery."
+note = "Plug the Wyze Sense bridge into the server; sensors already paired with it are found at start."
+maker = "raetha"
+licence = "MIT"
+source = "https://github.com/raetha/wyzesense2mqtt"
+docs = "https://github.com/raetha/wyzesense2mqtt#readme"
+
+[app]
+image = "ghcr.io/raetha/ws2m-hub:latest"
+[app.pages]
+project = "https://github.com/raetha/wyzesense2mqtt"
+[[app.devices]]
+outside = "/dev/hidraw0"
+inside = "/dev/hidraw0"
+title = "Wyze Sense bridge"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Settings and sensors"
+advanced = true
+[[app.variables]]
+name = "WS2M_MQTT_HOST"
+value = ""
+title = "MQTT broker address"
+help = "Such as 192.168.1.10"
+required = true
+[[app.variables]]
+name = "WS2M_MQTT_PORT"
+value = "1883"
+title = "MQTT port"
+advanced = true
+[[app.variables]]
+name = "WS2M_MQTT_USERNAME"
+value = ""
+title = "MQTT name"
+[[app.variables]]
+name = "WS2M_MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

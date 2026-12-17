@@ -1,0 +1,60 @@
+title = "Crafty Controller"
+kind = "Games"
+about = "Makes and runs Minecraft servers, Java and Bedrock, from a web page, with backups, schedules and a console."
+note = "Its page is at https port 8443; the first password is in default-creds.txt in its config folder. Minecraft servers use port 25565; more can be added."
+maker = "Crafty Controller"
+licence = "GPL-3.0"
+source = "https://gitlab.com/crafty-controller/crafty-4"
+docs = "https://docs.craftycontrol.com"
+
+[app]
+image = "arcadiatechnology/crafty-4:latest"
+web = "https://[IP]:[PORT:8443]/"
+[app.pages]
+project = "https://craftycontrol.com"
+[[app.ports]]
+outside = 8443
+inside = 8443
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 25565
+inside = 25565
+protocol = "tcp"
+title = "Minecraft Java"
+[[app.ports]]
+outside = 19132
+inside = 19132
+protocol = "udp"
+title = "Minecraft Bedrock"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/crafty/app/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/servers"
+inside = "/crafty/servers"
+title = "Servers"
+advanced = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/crafty/backups"
+title = "Backups"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/crafty/logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/import"
+inside = "/crafty/import"
+title = "Servers to import"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

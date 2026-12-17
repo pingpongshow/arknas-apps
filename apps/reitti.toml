@@ -1,0 +1,80 @@
+title = "Reitti"
+kind = "Home"
+about = "Your own location history: takes GPS points from phone apps like OwnTracks, GPSLogger or Overland, or imports from Google Takeout and GPX, and shows visits, trips and places on a timeline."
+note = "It is five containers that belong together: Reitti, its database, a cache, a map tile cache and a setup step. Sign in as admin with the password admin and set a new one at once."
+maker = "dedicatedcode"
+licence = "AGPL-3.0"
+source = "https://github.com/dedicatedcode/reitti"
+docs = "https://github.com/dedicatedcode/reitti#readme"
+
+[group]
+icons = { reitti-db = "postgres", reitti-redis = "redis", tile-cache = "nginx" }
+project = "https://www.dedicatedcode.com/projects/reitti/"
+env = '''
+PORT=8129
+DATA={data}
+DB_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  reitti:
+    image: dedicatedcode/reitti:5
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      TZ: ${TZ}
+      POSTGIS_USER: reitti
+      POSTGIS_PASSWORD: ${DB_PASSWORD}
+      POSTGIS_DB: reittidb
+      POSTGIS_HOST: reitti-db
+      REDIS_HOST: reitti-redis
+    volumes:
+      - ${DATA}/data:/data
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      reitti-db:
+        condition: service_healthy
+      reitti-redis:
+        condition: service_healthy
+      tile-cache:
+        condition: service_started
+    restart: unless-stopped
+  setup:
+    image: dedicatedcode/reitti:5
+    user: "0"
+    entrypoint: ["sh", "-c", "chown -R 1000:1000 /data"]
+    volumes:
+      - ${DATA}/data:/data
+  reitti-db:
+    image: postgis/postgis:17-3.5-alpine
+    environment:
+      POSTGRES_USER: reitti
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: reittidb
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reitti -d reittidb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  reitti-redis:
+    image: redis:7-alpine
+    volumes:
+      - ${DATA}/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  tile-cache:
+    image: dedicatedcode/reitti-tile-cache:5
+    volumes:
+      - ${DATA}/tiles:/var/cache/nginx
+    restart: unless-stopped
+'''

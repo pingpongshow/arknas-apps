@@ -1,0 +1,65 @@
+title = "Pipe Bomb"
+kind = "Media"
+about = "A music streaming server with plugins, its own web player and flexible tags; this image holds the server, the web page and its proxy in one container."
+maker = "Pipe Bomb"
+licence = "MIT"
+source = "https://github.com/Pipe-Bomb/docker"
+docs = "https://github.com/Pipe-Bomb/docker#readme"
+
+[app]
+image = "ghcr.io/pipe-bomb/pipe-bomb:latest"
+web = "http://[IP]:[PORT:9193]/"
+[app.pages]
+project = "https://github.com/Pipe-Bomb"
+[[app.ports]]
+outside = 9193
+inside = 9193
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Data"
+advanced = true
+[[app.folders]]
+outside = "{data}/resources"
+inside = "/srv/api/resources"
+title = "Resources"
+advanced = true
+[[app.folders]]
+outside = "{data}/audio-cache"
+inside = "/srv/api/audio-cache"
+title = "Audio cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/plugin-cache"
+inside = "/srv/api/plugin-cache"
+title = "Plugin cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/plugins"
+inside = "/srv/api/plugins"
+title = "Plugins"
+advanced = true
+[[app.folders]]
+outside = "{data}/temp"
+inside = "/srv/api/temp"
+title = "Temporary files"
+advanced = true
+[[app.folders]]
+outside = "{data}/secrets"
+inside = "/srv/api/.secrets"
+title = "Keys"
+advanced = true
+[[app.variables]]
+name = "CORS"
+value = ""
+title = "Public address"
+help = "The address the page is opened at from outside, if any."
+advanced = true

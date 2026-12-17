@@ -1,0 +1,78 @@
+title = "Minecraft server stats"
+kind = "Games"
+about = "A web front end for a Minecraft server's statistics: leaderboards, player pages and advancements."
+note = "Needs a MariaDB or MySQL database. Point the server folder at your Minecraft server's folder, then sync from /admin."
+show = ["ADMIN_PASSWORD"]
+maker = "aggthelegoman"
+licence = "MIT"
+source = "https://github.com/aggthelegoman/minecraft-stats-js"
+docs = "https://github.com/aggthelegoman/minecraft-stats-js#readme"
+
+[app]
+image = "ghcr.io/aggthelegoman/minecraft-stats-js:latest"
+web = "http://[IP]:[PORT:3088]/"
+[app.pages]
+project = "https://github.com/aggthelegoman/minecraft-stats-js"
+[[app.ports]]
+outside = 3088
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/player_skins"
+inside = "/app/player_skins"
+title = "Player head cache"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/server"
+title = "Minecraft server folder"
+read_only = true
+required = true
+[[app.variables]]
+name = "DB_HOST"
+value = ""
+title = "Database address"
+required = true
+[[app.variables]]
+name = "DB_PORT"
+value = "3306"
+title = "Database port"
+[[app.variables]]
+name = "DB_NAME"
+value = "minecraft_stats"
+title = "Database name"
+[[app.variables]]
+name = "DB_USER"
+value = "minecraft_user"
+title = "Database user"
+[[app.variables]]
+name = "DB_PASSWORD"
+value = ""
+title = "Database password"
+required = true
+secret = true
+[[app.variables]]
+name = "ADMIN_USER"
+value = "admin"
+title = "Admin user name"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "SITE_TITLE"
+value = "Minecraft Server Stats"
+title = "Site title"
+[[app.variables]]
+name = "WORLD_PATH"
+value = "/server/world"
+title = "World path inside"
+advanced = true

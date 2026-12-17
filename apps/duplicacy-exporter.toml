@@ -1,0 +1,38 @@
+title = "Duplicacy exporter"
+kind = "Server"
+about = "A Prometheus exporter for Duplicacy backups: takes the reports Duplicacy's web edition sends by webhook and turns them into metrics of each backup's progress, size and result."
+note = "In Duplicacy's web page, send reports to http://this-server:9750/webhook. Prometheus reads /metrics."
+maker = "GeiserX"
+licence = "GPL-3.0"
+source = "https://github.com/GeiserX/duplicacy-exporter"
+docs = "https://geiserx.github.io/duplicacy-exporter/"
+
+[app]
+image = "drumsergio/duplicacy-exporter:latest"
+web = "http://[IP]:[PORT:9750]/metrics"
+[app.pages]
+project = "https://github.com/GeiserX/duplicacy-exporter"
+[[app.ports]]
+outside = 9750
+inside = 9750
+protocol = "tcp"
+title = "Metrics and webhook"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Saved metrics"
+advanced = true
+[[app.variables]]
+name = "MODE"
+value = "webhook"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "MACHINE_NAME"
+value = "ArkNAS"
+title = "Machine name"
+[[app.variables]]
+name = "WEBHOOK_PATH"
+value = "/webhook"
+title = "Webhook path"
+advanced = true

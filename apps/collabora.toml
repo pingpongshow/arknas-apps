@@ -1,0 +1,52 @@
+title = "Collabora Online"
+kind = "Files"
+about = "Edits documents, spreadsheets and presentations in the browser, together with others, inside Nextcloud and similar programs."
+note = "It has no page of its own; Nextcloud or another program opens it. Its address must be reachable over https by the browsers, usually through a reverse proxy."
+show = ["password"]
+maker = "Collabora"
+licence = "MPL-2.0"
+source = "https://github.com/CollaboraOnline/online"
+docs = "https://sdk.collaboraonline.com/docs/installation/CODE_Docker_image.html"
+help = "https://forum.collaboraonline.com"
+needs = ["Nextcloud, or another program that uses it.", "At least 2 GB of memory."]
+
+[app]
+image = "collabora/code:latest"
+web = "http://[IP]:[PORT:9980]/browser/dist/admin/admin.html"
+options = "--cap-add MKNOD"
+[app.pages]
+project = "https://www.collaboraonline.com/code/"
+[[app.ports]]
+outside = 9980
+inside = 9980
+protocol = "tcp"
+title = "For Nextcloud and the browser"
+[[app.variables]]
+name = "aliasgroup1"
+value = ""
+title = "Address of Nextcloud"
+help = "Such as https://cloud.example.org:443. Only it may use this server."
+required = true
+[[app.variables]]
+name = "username"
+value = "admin"
+title = "Name for its admin page"
+advanced = true
+[[app.variables]]
+name = "password"
+value = "{secret}"
+title = "Password for its admin page"
+help = "It was made up for you."
+secret = true
+advanced = true
+[[app.variables]]
+name = "extra_params"
+value = "--o:ssl.enable=false --o:ssl.termination=true"
+title = "Other settings"
+help = "https is made by the reverse proxy in front of it."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

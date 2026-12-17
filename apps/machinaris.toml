@@ -1,0 +1,81 @@
+title = "Machinaris"
+kind = "Server"
+about = "A web page for farming Chia and its forks: runs the official Chia node, farmer and harvester, plans and runs plotting, and shows farming, wallets and logs."
+note = "Holds money once funded. Put your mnemonic in mnemonic.txt in its folder, or make a new key on its page. Plotting needs a fast temporary disk. Forward port 8444 on your router for peers."
+maker = "guydavis"
+licence = "Apache-2.0"
+source = "https://github.com/guydavis/machinaris"
+docs = "https://github.com/guydavis/machinaris/wiki/Docker"
+
+[app]
+image = "ghcr.io/guydavis/machinaris:latest"
+web = "http://[IP]:[PORT:8926]/"
+[app.pages]
+project = "https://github.com/guydavis/machinaris"
+[[app.ports]]
+outside = 8926
+inside = 8926
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8927
+inside = 8927
+protocol = "tcp"
+title = "API"
+advanced = true
+[[app.ports]]
+outside = 8444
+inside = 8444
+protocol = "tcp"
+title = "Chia peers"
+advanced = true
+[[app.ports]]
+outside = 8447
+inside = 8447
+protocol = "tcp"
+title = "Harvesters"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/plots1"
+title = "Finished plots"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/plotting"
+title = "Plotting space"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.chia"
+title = "Node data and keys"
+advanced = true
+[[app.variables]]
+name = "worker_address"
+value = "{host}"
+title = "Server address"
+[[app.variables]]
+name = "mode"
+value = "fullnode"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "plots_dir"
+value = "/plots1"
+title = "Plot folders inside"
+advanced = true
+[[app.variables]]
+name = "blockchains"
+value = "chia"
+title = "Blockchain"
+advanced = true
+[[app.variables]]
+name = "keys"
+value = "/root/.chia/mnemonic.txt"
+title = "Mnemonic file inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

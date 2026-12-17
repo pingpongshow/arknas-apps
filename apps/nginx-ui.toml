@@ -1,0 +1,42 @@
+title = "Nginx UI"
+kind = "Server"
+about = "A web page to run Nginx: edit sites and settings with checks, get Let's Encrypt certificates, watch logs and server load, and manage other Nginx servers."
+note = "The server keeps ports 80 and 443, so its Nginx takes 8123 and 8451; forward 80 and 443 from your router to these. Its page is on 8123; make the administrator at /install on the first visit."
+maker = "0xJacky"
+licence = "AGPL-3.0"
+source = "https://github.com/0xJacky/nginx-ui"
+docs = "https://nginxui.com/guide/getting-started"
+
+[app]
+image = "uozi/nginx-ui:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://nginxui.com"
+[[app.ports]]
+outside = 8123
+inside = 80
+protocol = "tcp"
+title = "Web page and HTTP"
+[[app.ports]]
+outside = 8451
+inside = 443
+protocol = "tcp"
+title = "HTTPS"
+[[app.folders]]
+outside = "{data}/nginx"
+inside = "/etc/nginx"
+title = "Nginx settings"
+[[app.folders]]
+outside = "{data}/nginx-ui"
+inside = "/etc/nginx-ui"
+title = "Settings of Nginx UI"
+[[app.folders]]
+outside = "{data}/www"
+inside = "/var/www"
+title = "Web files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

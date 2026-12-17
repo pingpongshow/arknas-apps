@@ -1,0 +1,52 @@
+title = "XLink Kai"
+kind = "Games"
+about = "XLink Kai: Evolution VII, which tunnels the LAN play of consoles such as PlayStation, Xbox and GameCube over the internet, so you can play system-link games with people elsewhere."
+note = "Uses host networking, which its docs need to see your consoles; it also needs network admin rights. Its page is on port 34522. Sign in with your XLink Kai account there."
+maker = "Team XLink"
+packer = "ich777"
+licence = "Proprietary, free"
+source = "https://github.com/ich777/docker-xlink-kai-evolution"
+docs = "https://github.com/ich777/docker-xlink-kai-evolution#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/ich777/xlinkkaievolution:latest"
+web = "http://[IP]:[PORT:34522]/"
+options = "--cap-add NET_ADMIN"
+[app.pages]
+project = "https://www.teamxlink.co.uk/"
+[[app.ports]]
+outside = 34522
+inside = 34522
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/xlinkkaievolution"
+title = "XLink Kai and its settings"
+advanced = true
+[[app.variables]]
+name = "INTERFACE_NAME"
+value = "eth0"
+title = "Network card it listens on"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

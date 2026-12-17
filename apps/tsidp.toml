@@ -1,0 +1,49 @@
+title = "tsidp"
+kind = "Server"
+about = "An OpenID Connect and OAuth sign-in provider for your tailnet: apps sign people in with their Tailscale identity."
+note = "Needs MagicDNS and HTTPS on in your tailnet. Give an auth key, or sign it in from the link in its log. It is then at https://idp.your-tailnet.ts.net."
+maker = "Tailscale"
+licence = "BSD-3-Clause"
+source = "https://github.com/tailscale/tsidp"
+docs = "https://github.com/tailscale/tsidp#readme"
+needs = ["A Tailscale account."]
+
+[app]
+image = "ghcr.io/tailscale/tsidp:latest"
+[app.pages]
+project = "https://tailscale.com"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its tailnet state"
+advanced = true
+[[app.variables]]
+name = "TS_HOSTNAME"
+value = "idp"
+title = "Name on the tailnet"
+[[app.variables]]
+name = "TS_AUTHKEY"
+value = ""
+title = "Auth key"
+secret = true
+[[app.variables]]
+name = "TS_STATE_DIR"
+value = "/data"
+title = "State folder"
+advanced = true
+[[app.variables]]
+name = "TAILSCALE_USE_WIP_CODE"
+value = "1"
+title = "Allow test code"
+help = "Needed before version 1.0."
+advanced = true
+[[app.variables]]
+name = "TSIDP_ENABLE_STS"
+value = "1"
+title = "Token exchange"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

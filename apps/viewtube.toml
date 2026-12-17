@@ -1,0 +1,46 @@
+title = "ViewTube"
+kind = "Media"
+about = "Watch YouTube without ads or tracking: search, channels, subscriptions and history on your own server, with optional accounts."
+note = "It is three containers that belong together: ViewTube, its database and a cache. Make an account named admin to be the administrator. It uses the dev image, as the last release is from 2024."
+maker = "Maurice Oegerli"
+licence = "AGPL-3.0"
+source = "https://github.com/ViewTube/viewtube"
+docs = "https://github.com/ViewTube/viewtube/wiki"
+
+[group]
+icons = { viewtube-db = "mongodb", viewtube-redis = "redis" }
+project = "https://github.com/ViewTube/viewtube"
+env = '''
+PORT=8066
+DATA={data}
+TZ={zone}
+'''
+compose = '''
+services:
+  viewtube:
+    image: mauriceo/viewtube:dev
+    ports: ["${PORT}:8066"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8066]/"
+    environment:
+      TZ: ${TZ}
+      VIEWTUBE_DATABASE_HOST: viewtube-db
+      VIEWTUBE_REDIS_HOST: viewtube-redis
+      VIEWTUBE_ADMIN_USER: admin
+    volumes:
+      - ${DATA}/data:/data
+    depends_on:
+      - viewtube-db
+      - viewtube-redis
+    restart: unless-stopped
+  viewtube-db:
+    image: mongo:7
+    volumes:
+      - ${DATA}/db:/data/db
+    restart: unless-stopped
+  viewtube-redis:
+    image: redis:7-alpine
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''

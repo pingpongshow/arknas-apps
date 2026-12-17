@@ -1,0 +1,75 @@
+title = "Configarr"
+kind = "Downloads"
+about = "Keeps Sonarr and Radarr quality profiles, custom formats and naming in step with the TRaSH Guides and recyclarr templates, from one YAML file; also handles Lidarr, Readarr and Whisparr."
+note = "No web page. It applies the settings once and stops; start it again to apply changes. Put your Sonarr and Radarr addresses in config.yml and their API keys in secrets.yml, in its config folder."
+maker = "raydak-labs"
+licence = "AGPL-3.0"
+source = "https://github.com/raydak-labs/configarr"
+docs = "https://configarr.raydak.de/docs/intro"
+
+[app]
+image = "ghcr.io/raydak-labs/configarr:latest"
+restart = "never"
+[app.pages]
+project = "https://configarr.raydak.de/"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings"
+[[app.folders]]
+outside = "{data}/repos"
+inside = "/app/repos"
+title = "Guide cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/cfs"
+inside = "/app/cfs"
+title = "Own custom formats"
+advanced = true
+[[app.folders]]
+outside = "{data}/templates"
+inside = "/app/templates"
+title = "Own templates"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config/config.yml"
+text = """
+trashGuideUrl: https://github.com/TRaSH-Guides/Guides
+recyclarrConfigUrl: https://github.com/recyclarr/config-templates
+
+sonarr:
+  series:
+    base_url: http://{host}:8989
+    api_key: !secret SONARR_API_KEY
+    quality_definition:
+      type: series
+    include:
+      - template: sonarr-quality-definition-series
+      - template: sonarr-v4-quality-profile-web-1080p
+      - template: sonarr-v4-custom-formats-web-1080p
+    custom_formats: []
+
+radarr:
+  movies:
+    base_url: http://{host}:7878
+    api_key: !secret RADARR_API_KEY
+    quality_definition:
+      type: movie
+    include:
+      - template: radarr-quality-definition-movie
+      - template: radarr-quality-profile-hd-bluray-web
+      - template: radarr-custom-formats-hd-bluray-web
+    custom_formats: []
+"""
+[[files]]
+path = "config/secrets.yml"
+text = """
+SONARR_API_KEY: replace-with-sonarr-api-key
+RADARR_API_KEY: replace-with-radarr-api-key
+"""

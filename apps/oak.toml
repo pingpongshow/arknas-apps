@@ -1,0 +1,24 @@
+title = "Oak"
+kind = "Server"
+about = "A simple homepage for self-hosters: links to your services in groups, set up on its own page."
+note = "It has no sign-in; anyone on your network can change it, so keep it on your own network. The project states no licence."
+maker = "bert-mccutchen"
+licence = "No licence given"
+source = "https://github.com/bert-mccutchen/oak"
+docs = "https://github.com/bert-mccutchen/oak#readme"
+
+[app]
+image = "ghcr.io/bert-mccutchen/oak:latest"
+web = "http://[IP]:[PORT:3115]/"
+[app.pages]
+project = "https://github.com/bert-mccutchen/oak"
+[[app.ports]]
+outside = 3115
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/rails/storage"
+title = "Storage"
+advanced = true

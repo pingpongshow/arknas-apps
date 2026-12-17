@@ -1,0 +1,65 @@
+title = "monetr"
+kind = "Home"
+about = "A budgeting app built around recurring expenses: tells you how much you can safely spend now, with goals, forecasts and file or bank imports."
+note = "It is two containers that belong together: monetr and its database. Make the first account on its page; then turn off new sign-ups if only your household uses it. Free to self-host; the licence turns MIT later."
+maker = "monetr"
+licence = "FSL-1.1-MIT"
+source = "https://github.com/monetr/monetr"
+docs = "https://monetr.app/documentation/install/docker"
+
+[group]
+icons = { postgres = "postgres" }
+project = "https://monetr.app"
+env = '''
+PORT=4000
+DATA={data}
+PASSWORD={secret}
+SIGNUP=true
+TZ={zone}
+'''
+compose = '''
+services:
+  monetr:
+    image: ghcr.io/monetr/monetr:latest
+    command: ["serve", "--migrate", "--generate-certificates"]
+    ports: ["${PORT}:4000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:4000]/"
+    volumes:
+      - ${DATA}/monetr:/etc/monetr
+    environment:
+      TZ: ${TZ}
+      MONETR_ALLOW_SIGN_UP: ${SIGNUP}
+      MONETR_PG_USERNAME: postgres
+      MONETR_PG_PASSWORD: ${PASSWORD}
+      MONETR_PG_DATABASE: monetr
+      MONETR_PG_ADDRESS: postgres
+      MONETR_CACHE_KIND: memory
+      MONETR_STORAGE_ENABLED: "true"
+      MONETR_STORAGE_PROVIDER: filesystem
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  postgres:
+    image: postgres:17
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: monetr
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "SIGNUP"
+title = "Allow new sign-ups"
+help = "true or false. Leave true until your account exists."
+kind = "text"

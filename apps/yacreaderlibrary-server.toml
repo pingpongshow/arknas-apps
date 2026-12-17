@@ -1,0 +1,46 @@
+title = "YACReader Library Server"
+kind = "Media"
+about = "Serves your comics in cbr, cbz and other formats to the YACReader apps on phones, tablets and computers."
+note = "Make the library in its console at Docker with YACReaderLibraryServer create-library Comics /comics, run as user abc. Updates can be switched on at /webui/settings."
+maker = "YACReader"
+packer = "xthursdayx"
+licence = "GPL-3.0"
+source = "https://github.com/xthursdayx/yacreaderlibrary-server-docker"
+docs = "https://github.com/xthursdayx/yacreaderlibrary-server-docker#readme"
+
+[app]
+image = "xthursdayx/yacreaderlibrary-server-docker:latest"
+web = "http://[IP]:[PORT:8080]/webui/settings"
+[app.pages]
+project = "https://www.yacreader.com"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Server for the apps"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/comics"
+title = "Comics"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

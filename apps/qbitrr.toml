@@ -1,0 +1,34 @@
+title = "qBitrr"
+kind = "Downloads"
+about = "Looks after qBittorrent for the arrs: finds stalled or bad torrents, searches again, checks files, and keeps searches going, with a page for it all."
+note = "The first start writes config.toml; set qBittorrent and the arrs on its page or in that file, then restart."
+maker = "Feramance"
+licence = "MIT"
+source = "https://github.com/Feramance/Qbitrr"
+docs = "https://feramance.github.io/qBitrr/"
+
+[app]
+image = "feramance/qbitrr:stable"
+web = "http://[IP]:[PORT:6969]/ui"
+[app.pages]
+project = "https://github.com/Feramance/Qbitrr"
+[[app.ports]]
+outside = 6969
+inside = 6969
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "config.toml and its database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/completed_downloads"
+title = "Finished downloads, as qBittorrent sees them"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

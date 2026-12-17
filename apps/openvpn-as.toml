@@ -1,0 +1,46 @@
+title = "OpenVPN Access Server"
+kind = "Server"
+about = "An OpenVPN server with an admin web page and a client portal that hands out ready-made profiles for the OpenVPN Connect apps."
+note = "Free for 2 connections at once; more need a paid licence. The admin page is at /admin over https; the first admin password is in its log. Forward the VPN port on your router."
+maker = "OpenVPN Inc."
+licence = "Proprietary, free for 2 connections"
+source = "https://hub.docker.com/r/openvpn/openvpn-as"
+docs = "https://openvpn.net/as-docs/docker.html"
+
+[app]
+image = "openvpn/openvpn-as:latest"
+web = "https://[IP]:[PORT:943]/admin"
+options = "--cap-add NET_ADMIN --cap-add MKNOD"
+[app.pages]
+project = "https://openvpn.net/access-server/"
+[[app.ports]]
+outside = 943
+inside = 943
+protocol = "tcp"
+title = "Admin page and client portal (https)"
+[[app.ports]]
+outside = 1194
+inside = 1194
+protocol = "udp"
+title = "VPN"
+[[app.ports]]
+outside = 4443
+inside = 443
+protocol = "tcp"
+title = "VPN over TCP"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/openvpn"
+title = "Settings, certificates and users"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/net/tun"
+inside = "/dev/net/tun"
+title = "Tunnel device"
+advanced = true

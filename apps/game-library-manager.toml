@@ -1,0 +1,67 @@
+title = "Game Library Manager"
+kind = "Games"
+about = "A video game collection manager for physical and digital games on every console and PC, with cover art and details from IGDB, SteamGridDB, Steam and ScreenScraper."
+note = "Set a login user and password unless it stays on a network you trust."
+show = ["AUTH_PASSWORD"]
+maker = "dodert"
+licence = "GPL-3.0"
+source = "https://github.com/dodert/game-library-manager"
+docs = "https://github.com/dodert/game-library-manager#readme"
+
+[app]
+image = "ghcr.io/dodert/game-library-manager:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/dodert/game-library-manager"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and covers"
+advanced = true
+[[app.variables]]
+name = "AUTH_USERNAME"
+value = "admin"
+title = "Login user"
+[[app.variables]]
+name = "AUTH_PASSWORD"
+value = "{secret}"
+title = "Login password"
+secret = true
+[[app.variables]]
+name = "IGDB_CLIENT_ID"
+value = ""
+title = "IGDB client ID"
+advanced = true
+[[app.variables]]
+name = "IGDB_CLIENT_SECRET"
+value = ""
+title = "IGDB client secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "STEAMGRIDDB_API_KEY"
+value = ""
+title = "SteamGridDB key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "STEAM_API_KEY"
+value = ""
+title = "Steam API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "STEAM_ID"
+value = ""
+title = "SteamID64"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

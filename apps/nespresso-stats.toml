@@ -1,0 +1,49 @@
+title = "Nespresso Stats"
+kind = "Home"
+about = "Keeps track of your Nespresso capsules, Vertuo or Original: what you have, brew history and coffee stats, with optional counting from photos through a vision model."
+note = "Photo counting needs an OpenAI-compatible vision model, such as one in Ollama."
+maker = "avpnusr"
+licence = "GPL-3.0"
+source = "https://github.com/avpnusr/nespresso-stats"
+docs = "https://github.com/avpnusr/nespresso-stats#readme"
+
+[app]
+image = "ghcr.io/avpnusr/nespresso-stats:latest"
+web = "http://[IP]:[PORT:8794]/"
+[app.pages]
+project = "https://github.com/avpnusr/nespresso-stats"
+[[app.ports]]
+outside = 8794
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "VISION_BASE_URL"
+value = ""
+title = "Vision model address"
+help = "Such as http://192.168.1.10:11434/v1."
+[[app.variables]]
+name = "VISION_MODEL"
+value = "qwen3.5:4b"
+title = "Vision model"
+advanced = true
+[[app.variables]]
+name = "VISION_API_KEY"
+value = "ollama"
+title = "Vision API key"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true

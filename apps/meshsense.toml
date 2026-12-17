@@ -1,0 +1,42 @@
+title = "MeshSense"
+kind = "Home"
+about = "Monitors and maps a Meshtastic mesh network through a Wi-Fi or TCP node: nodes, signal, messages and a map, in a web page."
+note = "Needs a Meshtastic node reachable over the network."
+show = ["ACCESS_KEY"]
+maker = "Affirmatech"
+packer = "Poag"
+licence = "GPL-3.0"
+source = "https://github.com/Affirmatech/MeshSense"
+docs = "https://github.com/Poag/meshsense#readme"
+
+[app]
+image = "ghcr.io/poag/meshsense:latest"
+web = "http://[IP]:[PORT:5920]/"
+[app.pages]
+project = "https://github.com/Affirmatech/MeshSense"
+[[app.ports]]
+outside = 6920
+inside = 5920
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "State"
+advanced = true
+[[app.variables]]
+name = "ADDRESS"
+value = ""
+title = "Node address"
+required = true
+[[app.variables]]
+name = "ACCESS_KEY"
+value = "{secret}"
+title = "API access key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

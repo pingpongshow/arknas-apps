@@ -1,0 +1,59 @@
+title = "Tapeory"
+kind = "Home"
+about = "Designs, keeps and prints labels for Brother P-touch and QL printers from the browser: templates with fields filled in at print time, barcodes and QR codes, and a print history."
+note = "It is two containers that belong together: Tapeory and its MySQL database. Make the first account at the first visit; it is the admin. Printers are added by network address or print server."
+maker = "Tunefish92"
+licence = "MIT"
+source = "https://github.com/Tunefish92/Tapeory"
+docs = "https://github.com/Tunefish92/Tapeory#readme"
+needs = ["A Brother P-touch or QL label printer on the network."]
+
+[group]
+icons = { mysql = "mysql" }
+project = "https://github.com/Tunefish92/Tapeory"
+env = '''
+PORT=8161
+DATA={data}
+DB_PASSWORD={secret}
+DB_ROOT_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: tapeory
+      MYSQL_USER: tapeory
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --protocol=tcp -u root -p\"$$MYSQL_ROOT_PASSWORD\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 90s
+    restart: unless-stopped
+  api:
+    image: ghcr.io/tunefish92/tapeory:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: Server=mysql;Port=3306;Database=tapeory;User ID=tapeory;Password=${DB_PASSWORD}
+      TAPEORY_STORAGE_PATH: /data
+      TAPEORY_AUTO_MIGRATE: "true"
+      PUID: "99"
+      PGID: "100"
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/data:/data
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+'''

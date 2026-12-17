@@ -1,0 +1,77 @@
+title = "prefetcharr"
+kind = "Media"
+about = "prefetcharr watches what is played on Jellyfin, Emby or Plex and has Sonarr fetch the next episodes of that show just in time."
+note = "Its starting config.toml in its own folder holds the values given at install; more settings are in that file."
+maker = "p-hueber"
+licence = "MIT"
+source = "https://github.com/p-hueber/prefetcharr"
+docs = "https://github.com/p-hueber/prefetcharr#readme"
+
+[app]
+image = "phueber/prefetcharr:latest"
+user = "1000:1000"
+[app.pages]
+project = "https://github.com/p-hueber/prefetcharr"
+[[app.folders]]
+outside = "{data}/config.toml"
+inside = "/config"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = "{data}/log"
+inside = "/log"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "MEDIA_SERVER"
+value = "Jellyfin"
+title = "Media server"
+choices = ["Jellyfin", "Emby", "Plex", "Tautulli"]
+[[app.variables]]
+name = "MEDIA_URL"
+value = ""
+title = "Media server address"
+help = "Such as http://192.168.1.10:8096"
+required = true
+[[app.variables]]
+name = "MEDIA_KEY"
+value = ""
+title = "Media server API key"
+help = "For Plex, its token."
+required = true
+secret = true
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+help = "Such as http://192.168.1.10:8989"
+required = true
+[[app.variables]]
+name = "SONARR_KEY"
+value = ""
+title = "Sonarr API key"
+required = true
+secret = true
+
+[[files]]
+path = "config.toml"
+text = """
+interval = 900
+log_dir = "/log"
+log_level = "Info"
+prefetch_num = 2
+request_seasons = true
+connection_retries = 6
+
+[media_server]
+type = "{env:MEDIA_SERVER}"
+url = "{env:MEDIA_URL}"
+api_key = "{env:MEDIA_KEY}"
+
+[sonarr]
+url = "{env:SONARR_URL}"
+api_key = "{env:SONARR_KEY}"
+"""
+
+[owners]
+"log" = "1000:1000"

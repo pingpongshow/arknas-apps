@@ -1,0 +1,60 @@
+title = "AirNav Radar Feeder"
+kind = "Home"
+about = "Feeds ADS-B flight data from your receiver to AirNav Radar (formerly RadarBox) with its rbfeeder, with MLAT."
+note = "Needs a receiver container that serves Beast data, such as ultrafeeder. At the first start without a sharing key it prints a new key in the log; put that key in Sharing key."
+maker = "AirNav Systems"
+packer = "sdr-enthusiasts"
+licence = "No licence given"
+source = "https://github.com/sdr-enthusiasts/docker-airnavradar"
+docs = "https://github.com/sdr-enthusiasts/docker-airnavradar#readme"
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-airnavradar:latest"
+[app.pages]
+project = "https://www.airnavradar.com"
+[[app.variables]]
+name = "BEASTHOST"
+value = ""
+title = "Beast data host"
+required = true
+[[app.variables]]
+name = "BEASTPORT"
+value = "30005"
+title = "Beast data port"
+advanced = true
+[[app.variables]]
+name = "LAT"
+value = ""
+title = "Latitude"
+required = true
+[[app.variables]]
+name = "LONG"
+value = ""
+title = "Longitude"
+required = true
+[[app.variables]]
+name = "ALT"
+value = ""
+title = "Altitude (such as 100m)"
+required = true
+[[app.variables]]
+name = "SHARING_KEY"
+value = ""
+title = "Sharing key"
+secret = true
+[[app.variables]]
+name = "ENABLE_MLAT"
+value = "true"
+title = "MLAT"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "MLAT_RESULTS_BEASTHOST"
+value = ""
+title = "Send MLAT results to host"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

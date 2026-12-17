@@ -1,0 +1,29 @@
+title = "Apache Answer"
+kind = "Server"
+about = "A questions and answers site for a team or community, with votes, tags, reputation and plugins."
+note = "The first visit to its page runs the setup: choose SQLite, then make the administrator."
+maker = "Apache Software Foundation"
+licence = "Apache-2.0"
+source = "https://github.com/apache/answer"
+docs = "https://answer.apache.org/docs/"
+
+[app]
+image = "apache/answer:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://answer.apache.org"
+[[app.ports]]
+outside = 9080
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

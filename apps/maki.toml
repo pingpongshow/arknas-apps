@@ -1,0 +1,45 @@
+title = "Maki"
+kind = "Downloads"
+about = "A manga collection manager for the arr family: follows series across scraper sources and torrent trackers, downloads chapters into CBZ files and keeps Kavita or Komga up to date."
+note = "Open its page to make the first account. Mount your manga library at /library."
+maker = "OrbitMPGH"
+licence = "GPL-3.0"
+source = "https://github.com/OrbitMPGH/Maki"
+docs = "https://github.com/OrbitMPGH/Maki#readme"
+
+[app]
+image = "ghcr.io/orbitmpgh/maki:latest"
+web = "http://[IP]:[PORT:8990]/"
+[app.pages]
+project = "https://github.com/OrbitMPGH/Maki"
+[[app.ports]]
+outside = 8990
+inside = 8990
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/library"
+title = "Manga library"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, logs and covers"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

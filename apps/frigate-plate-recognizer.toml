@@ -1,0 +1,75 @@
+title = "Frigate Plate Recognizer"
+kind = "Home"
+about = "Reads licence plates on Frigate's car events through Plate Recognizer or CodeProject.AI and adds them to the events as sub-labels."
+note = "It has no page. Needs Frigate and its MQTT server, and a Plate Recognizer API key (free for 2,500 lookups a month) or a CodeProject.AI server. Set the cameras and regions in config.yml in its data folder, then restart it. The project states no licence."
+maker = "ljmerza"
+licence = "No licence given"
+source = "https://github.com/ljmerza/frigate_plate_recognizer"
+docs = "https://github.com/ljmerza/frigate_plate_recognizer#readme"
+
+[app]
+image = "lmerza/frigate_plate_recognizer:latest"
+[app.pages]
+project = "https://github.com/ljmerza/frigate_plate_recognizer"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and plate history"
+advanced = true
+[[app.variables]]
+name = "FRIGATE_URL"
+value = ""
+title = "Frigate address"
+help = "Such as http://192.168.1.10:5000."
+required = true
+[[app.variables]]
+name = "MQTT_SERVER"
+value = ""
+title = "MQTT server"
+help = "The one Frigate uses, such as 192.168.1.10."
+required = true
+[[app.variables]]
+name = "MQTT_USERNAME"
+value = ""
+title = "MQTT username"
+[[app.variables]]
+name = "MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "PLATE_RECOGNIZER_TOKEN"
+value = ""
+title = "Plate Recognizer API key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yml"
+text = """
+frigate:
+  frigate_url: {env:FRIGATE_URL}
+  mqtt_server: {env:MQTT_SERVER}
+  mqtt_port: 1883
+  mqtt_username: "{env:MQTT_USERNAME}"
+  mqtt_password: "{env:MQTT_PASSWORD}"
+  main_topic: frigate
+  return_topic: plate_recognizer
+  frigate_plus: false
+  camera:
+    - driveway_camera
+  objects:
+    - car
+  min_score: .8
+plate_recognizer:
+  token: "{env:PLATE_RECOGNIZER_TOKEN}"
+  regions:
+    - us-ca
+logger_level: INFO
+"""
+[owners]
+"." = "1000:1000"

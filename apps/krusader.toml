@@ -1,0 +1,57 @@
+title = "Krusader"
+kind = "Files"
+about = "A file manager with two panels, shown as its own window in the browser, to copy, compare and pack files."
+note = "Its page has no password; set one below, or only use it at home."
+maker = "KDE"
+packer = "binhex"
+licence = "GPL-2.0"
+source = "https://github.com/binhex/arch-krusader"
+docs = "https://krusader.org/handbook/"
+
+[app]
+image = "binhex/arch-krusader:latest"
+web = "http://[IP]:[PORT:6080]/vnc.html?autoconnect=1&resize=remote"
+[app.pages]
+project = "https://krusader.org"
+[[app.ports]]
+outside = 6080
+inside = 6080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Files"
+help = "The folder it shows."
+required = true
+[[app.variables]]
+name = "VNC_PASSWORD"
+value = ""
+title = "Password for its page"
+secret = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

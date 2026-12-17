@@ -1,0 +1,35 @@
+title = "Reaper"
+kind = "Media"
+about = "Finds media nobody watches, explains why each item is expendable, and removes it safely through Sonarr and Radarr, using watch history from your media server."
+note = "Deletion is off until you turn it on."
+maker = "scythe-labs"
+licence = "AGPL-3.0"
+source = "https://github.com/scythe-labs/reaper"
+docs = "https://github.com/scythe-labs/reaper#readme"
+
+[app]
+image = "ghcr.io/scythe-labs/reaper:latest"
+web = "http://[IP]:[PORT:8420]/"
+[app.pages]
+project = "https://github.com/scythe-labs/reaper"
+[[app.ports]]
+outside = 8420
+inside = 8420
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and key"
+advanced = true
+[[app.variables]]
+name = "REAPER_DESTRUCTIVE_ACTIONS_ENABLED"
+value = "false"
+title = "Allow deletion at first start"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

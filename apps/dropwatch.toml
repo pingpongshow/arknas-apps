@@ -1,0 +1,40 @@
+title = "Dropwatch"
+kind = "Games"
+about = "Earns Twitch Drops in the background: picks campaigns for the games you choose, watches eligible streams and claims each reward when it is earned, with a web page for lists and history."
+note = "Signs in to your Twitch account from its page."
+maker = "KernelPanic-Studios"
+licence = "MIT"
+source = "https://github.com/KernelPanic-Studios/dropwatch"
+docs = "https://github.com/KernelPanic-Studios/dropwatch#readme"
+
+[app]
+image = "ghcr.io/kernelpanic-studios/dropwatch:latest"
+web = "http://[IP]:[PORT:5800]/"
+[app.pages]
+project = "https://github.com/KernelPanic-Studios/dropwatch"
+[[app.ports]]
+outside = 5800
+inside = 5800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and cache"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,34 @@
+title = "CloudGate"
+kind = "Server"
+about = "Puts services on the internet through Cloudflare Tunnels, even with no public IP or open ports (CGNAT, DS-Lite, mobile internet): create tunnels and add hosts from a web page."
+note = "Needs a Cloudflare account and API token. Make the admin account on its page within 30 minutes of the first start."
+maker = "Elias02345"
+licence = "MIT"
+source = "https://github.com/Elias02345/CloudGate"
+docs = "https://github.com/Elias02345/CloudGate#readme"
+
+[app]
+image = "ghcr.io/elias02345/cloudgate:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Elias02345/CloudGate"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Secrets and database"
+advanced = true
+[[app.variables]]
+name = "CLOUDGATE_DISABLE_UPDATES"
+value = "true"
+title = "Turn off self-update"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

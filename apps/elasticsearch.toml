@@ -1,0 +1,49 @@
+title = "Elasticsearch"
+kind = "Server"
+about = "Searches and analyses large amounts of text and logs, for other programs."
+note = "It has no page of its own; Kibana shows it. It answers over https with a certificate of its own. Its image has no tag that moves with new versions, so this description names one."
+maker = "Elastic"
+licence = "AGPL-3.0"
+source = "https://github.com/elastic/elasticsearch"
+docs = "https://www.elastic.co/docs/deploy-manage/deploy/self-managed/install-elasticsearch-with-docker"
+help = "https://discuss.elastic.co"
+needs = ["At least 2 GB of memory."]
+
+[app]
+image = "elasticsearch:9.5.7"
+user = "99:0"
+[app.pages]
+project = "https://www.elastic.co/elasticsearch"
+[[app.ports]]
+outside = 9200
+inside = 9200
+protocol = "tcp"
+title = "For other programs"
+[[app.folders]]
+outside = "{data}"
+inside = "/usr/share/elasticsearch/data"
+title = "Its index"
+advanced = true
+[[app.variables]]
+name = "discovery.type"
+value = "single-node"
+title = "One server only"
+advanced = true
+[[app.variables]]
+name = "ELASTIC_PASSWORD"
+value = "{secret}"
+title = "Password of the user elastic"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "ES_JAVA_OPTS"
+value = "-Xms1g -Xmx1g"
+title = "Memory"
+help = "Both values the same, at most half the memory it may use."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

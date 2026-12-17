@@ -1,0 +1,29 @@
+title = "Library Cover Maker"
+kind = "Media"
+about = "Makes animated cover art for Jellyfin libraries from up to five videos or pictures, as an animated WebP."
+maker = "p1zzm1ssile"
+licence = "MIT"
+source = "https://github.com/p1zzm1ssile/Library-Cover-Maker"
+docs = "https://github.com/p1zzm1ssile/Library-Cover-Maker#readme"
+
+[app]
+image = "ghcr.io/p1zzm1ssile/library-cover-maker:latest"
+web = "http://[IP]:[PORT:8097]/"
+[app.pages]
+project = "https://github.com/p1zzm1ssile/Library-Cover-Maker"
+[[app.ports]]
+outside = 8097
+inside = 8097
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

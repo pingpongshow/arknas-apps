@@ -1,0 +1,55 @@
+title = "KCC Cloud"
+kind = "Media"
+about = "A web page for Kindle Comic Converter: turns manga, comics and PDFs into EPUB, MOBI, KFX or CBZ made for Kindle and other e-readers."
+note = "Its page has no password. For MOBI it needs Amazon's KindleGen placed in the KindleGen folder, as in its docs."
+maker = "NilsLeo"
+licence = "ISC"
+source = "https://github.com/NilsLeo/kcc-cloud"
+docs = "https://github.com/NilsLeo/kcc-cloud#readme"
+
+[app]
+image = "nilsleo/kcc-cloud:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/NilsLeo/kcc-cloud"
+[[app.ports]]
+outside = 8654
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its files and jobs"
+advanced = true
+[[app.folders]]
+outside = "{data}/kindlegen"
+inside = "/opt/backend/kindlegen"
+title = "KindleGen folder"
+advanced = true
+read_only = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "CELERY_WORKERS"
+value = "4"
+title = "Conversions at once"
+advanced = true
+[[app.variables]]
+name = "NEXT_PUBLIC_MAX_FILES"
+value = "10"
+title = "Most files per upload"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

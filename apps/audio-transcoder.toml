@@ -1,0 +1,55 @@
+title = "Audio Transcode Watcher"
+kind = "Media"
+about = "Watches a folder of lossless music and keeps copies in other formats up to date, such as MP3, AAC or ALAC, with tags, cover art and lyrics, as files are added, changed or removed."
+note = "It makes 256k MP3 copies to begin with; more outputs, such as AAC and ALAC, are set in config.yaml in its folder."
+maker = "GeiserX"
+licence = "GPL-3.0"
+source = "https://github.com/GeiserX/audio-transcode-watcher"
+docs = "https://github.com/GeiserX/audio-transcode-watcher/blob/main/docs/configuration.md"
+
+[app]
+image = "drumsergio/audio-transcoder:latest"
+[app.pages]
+project = "https://github.com/GeiserX/audio-transcode-watcher"
+[[app.folders]]
+outside = "{data}/config.yaml"
+inside = "/app/config.yaml"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/music/flac"
+title = "Lossless music"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/music/mp3"
+title = "MP3 copies"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yaml"
+text = """
+source:
+  path: /music/flac
+outputs:
+  - name: mp3-256
+    codec: mp3
+    bitrate: 256k
+    path: /music/mp3
+    include_artwork: true
+replaygain: false
+settings:
+  force_reencode: false
+  parallel_workers: 4
+  stability_timeout: 60
+  min_stable_seconds: 1.0
+  fetch_lyrics: true
+  sync_interval_seconds: 300
+  corrupt_source: skip
+"""

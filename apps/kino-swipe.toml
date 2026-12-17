@@ -1,0 +1,34 @@
+title = "Kino-Swipe"
+kind = "Media"
+about = "Pick a film together by swiping: two people swipe through movies from Plex or Jellyfin and get a match when both like the same one."
+note = "The first visit runs a setup page for the Plex or Jellyfin server and an optional TMDB key for trailers. Installing it as a phone app needs https."
+maker = "Bergasha"
+licence = "MIT"
+source = "https://github.com/Bergasha/kino-swipe"
+docs = "https://github.com/Bergasha/kino-swipe#readme"
+
+[app]
+image = "bergasha/kino-swipe:latest"
+web = "http://[IP]:[PORT:5005]/"
+[app.pages]
+project = "https://github.com/Bergasha/kino-swipe"
+[[app.ports]]
+outside = 5005
+inside = 5005
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Its database and settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/static"
+inside = "/app/static"
+title = "Cached pictures"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

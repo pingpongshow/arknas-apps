@@ -1,0 +1,40 @@
+title = "Open Drone Log"
+kind = "Files"
+about = "A logbook for drone flights: import DJI, Litchi, Airdata and other flight logs, see each flight on a 3D map with telemetry charts, battery health and statistics, with profiles for pilots or fleets."
+note = "Open its page and upload flight logs; profiles can each have a password."
+maker = "arpanghosh8453"
+licence = "AGPL-3.0"
+source = "https://github.com/arpanghosh8453/open-dronelog"
+docs = "https://github.com/arpanghosh8453/open-dronelog#docker-deployment-self-hosted-web"
+
+[app]
+image = "ghcr.io/arpanghosh8453/open-dronelog:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/arpanghosh8453/open-dronelog"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data/drone-logbook"
+title = "Flight database and uploads"
+advanced = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/data/drone-logbook"
+title = "Data path inside"
+advanced = true
+[[app.variables]]
+name = "KEEP_UPLOADED_FILES"
+value = "true"
+title = "Keep uploaded log files"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

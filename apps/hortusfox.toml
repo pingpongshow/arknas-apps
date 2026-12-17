@@ -1,0 +1,70 @@
+title = "HortusFox"
+kind = "Home"
+about = "Keeps track of your plants together with your household: locations, care, watering and tasks, photos, inventory, a calendar and chat, with reminders."
+note = "It is two containers that belong together: HortusFox and its database. Sign in with the admin email and password set below."
+show = ["ADMIN_PASSWORD"]
+maker = "danielbrendel"
+licence = "MIT"
+source = "https://github.com/danielbrendel/hortusfox-web"
+docs = "https://github.com/danielbrendel/hortusfox-web#docker"
+
+[group]
+icons = { db = "mariadb" }
+project = "https://www.hortusfox.com"
+env = '''
+PORT=8080
+DATA={data}
+PASSWORD={secret}
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  app:
+    image: ghcr.io/danielbrendel/hortusfox-web:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    volumes:
+      - ${DATA}/images:/var/www/html/public/img
+      - ${DATA}/attachments:/var/www/html/public/attachments
+      - ${DATA}/logs:/var/www/html/app/logs
+      - ${DATA}/backup:/var/www/html/public/backup
+      - ${DATA}/themes:/var/www/html/public/themes
+      - ${DATA}/migrate:/var/www/html/app/migrations
+    environment:
+      APP_ADMIN_EMAIL: ${ADMIN_EMAIL}
+      APP_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      APP_TIMEZONE: ${TZ}
+      APP_DEBUG: "false"
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: hortusfox
+      DB_USERNAME: hortusfox
+      DB_PASSWORD: ${PASSWORD}
+      DB_CHARSET: utf8mb4
+    depends_on: [db]
+    restart: unless-stopped
+  db:
+    image: mariadb:lts
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      MARIADB_DATABASE: hortusfox
+      MARIADB_USER: hortusfox
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "Admin email"
+help = "You sign in with it."
+kind = "text"
+
+[[group.asks]]
+name = "ADMIN_PASSWORD"
+title = "Admin password"
+kind = "secret"

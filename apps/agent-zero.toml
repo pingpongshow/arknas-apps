@@ -1,0 +1,41 @@
+title = "Agent Zero"
+kind = "Server"
+about = "An AI agent framework that does tasks for you with its own Linux system: writes and runs code, searches the web, remembers and learns, and works with other agents."
+note = "Sign in with the user name and password set here, then give it the API key of a model provider in its settings. Keep it on your home network: the agent runs commands in its container."
+show = ["AUTH_PASSWORD"]
+maker = "Agent Zero"
+licence = "MIT"
+source = "https://github.com/agent0ai/agent-zero"
+docs = "https://github.com/agent0ai/agent-zero/blob/main/docs/setup/installation.md"
+needs = ["An API key of a model provider, or a local model server."]
+
+[app]
+image = "agent0ai/agent-zero:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://agent-zero.ai"
+[[app.ports]]
+outside = 5081
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/a0/usr"
+title = "Settings, memory and work files"
+[[app.variables]]
+name = "AUTH_LOGIN"
+value = "admin"
+title = "User name"
+required = true
+[[app.variables]]
+name = "AUTH_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

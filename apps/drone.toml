@@ -1,0 +1,64 @@
+title = "Drone"
+kind = "Server"
+about = "Builds and tests the code of your Git repositories each time it changes, in containers."
+note = "This description connects it to Gitea: make an OAuth application in Gitea with the address http://<this server>:8090/login first. It needs a runner too, such as Drone Runner, to do the work. It is free for persons and small companies."
+maker = "Harness"
+licence = "PolyForm Small Business 1.0.0"
+source = "https://github.com/harness/harness/tree/drone"
+docs = "https://docs.drone.io"
+needs = ["Gitea, or another Git server.", "A Drone runner."]
+
+[app]
+image = "drone/drone:2"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://www.drone.io"
+[[app.ports]]
+outside = 8090
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "DRONE_GITEA_SERVER"
+value = "http://{host}:3000"
+title = "Address of Gitea"
+required = true
+[[app.variables]]
+name = "DRONE_GITEA_CLIENT_ID"
+value = ""
+title = "Client ID of the OAuth application"
+required = true
+[[app.variables]]
+name = "DRONE_GITEA_CLIENT_SECRET"
+value = ""
+title = "Client secret of the OAuth application"
+secret = true
+required = true
+[[app.variables]]
+name = "DRONE_RPC_SECRET"
+value = "{secret}"
+title = "Secret shared with runners"
+help = "It was made up for you. Give the same to each runner."
+secret = true
+required = true
+[[app.variables]]
+name = "DRONE_SERVER_HOST"
+value = "{host}:8090"
+title = "Its own address"
+advanced = true
+[[app.variables]]
+name = "DRONE_SERVER_PROTO"
+value = "http"
+title = "http or https"
+choices = ["http", "https"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

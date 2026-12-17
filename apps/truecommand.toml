@@ -1,0 +1,36 @@
+title = "TrueCommand"
+kind = "Server"
+about = "Watches and manages several TrueNAS servers from one page, with warnings and reports."
+note = "The first visit to its page makes the administrator. It is free for up to 50 disks."
+maker = "iXsystems"
+licence = "Proprietary, free for small use"
+source = "https://hub.docker.com/r/ixsystems/truecommand"
+docs = "https://www.truenas.com/docs/truecommand/"
+needs = ["TrueNAS servers."]
+
+[app]
+image = "ixsystems/truecommand:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://www.truenas.com/truecommand/"
+[[app.ports]]
+outside = 8143
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.ports]]
+outside = 8447
+inside = 443
+protocol = "tcp"
+title = "Web page over https, instead of 443"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

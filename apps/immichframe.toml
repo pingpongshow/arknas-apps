@@ -1,0 +1,35 @@
+title = "ImmichFrame"
+kind = "Media"
+about = "Turns any screen into a digital photo frame showing pictures from your Immich library: albums, people, memories or favourites, with clock, weather and calendar overlays."
+note = "Open /admin on its page with the admin password below, then connect it to Immich with its address and an API key. Open the page on the screen you want as a frame."
+maker = "ImmichFrame"
+licence = "GPL-3.0"
+source = "https://github.com/immichFrame/ImmichFrame"
+docs = "https://immichframe.dev/docs/getting-started/installation/docker"
+
+[app]
+image = "ghcr.io/immichframe/immichframe:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://immichframe.dev"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Frame and admin page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/Config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "IMMICHFRAME_ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,29 @@
+title = "Household Hub"
+kind = "Home"
+about = "Shared household money and time: bills, budgets, accounts, savings goals and debt payoff, a family calendar with reminders, and members with roles, with a Windows app."
+note = "Open its page and make the first account; it becomes the admin."
+maker = "aon082910"
+licence = "MIT"
+source = "https://github.com/aon082910/household-hub"
+docs = "https://github.com/aon082910/household-hub#readme"
+
+[app]
+image = "allornothing/household-hub:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/aon082910/household-hub"
+[[app.ports]]
+outside = 8095
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

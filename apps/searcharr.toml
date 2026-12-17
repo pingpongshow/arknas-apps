@@ -1,0 +1,27 @@
+title = "Searcharr"
+kind = "Downloads"
+about = "A Telegram bot to look up and add series, movies and books to Sonarr, Radarr and Readarr from a chat."
+note = "Copy settings-sample.py from the project into its data folder as settings.py and fill in the bot token, password and the arrs before starting it."
+maker = "toddrob99"
+licence = "MIT"
+source = "https://github.com/toddrob99/searcharr"
+docs = "https://github.com/toddrob99/searcharr#readme"
+
+[app]
+image = "toddrob/searcharr:latest"
+[app.pages]
+project = "https://github.com/toddrob99/searcharr"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "settings.py and its database"
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,57 @@
+title = "Zoraxy"
+kind = "Server"
+about = "A reverse proxy with a web page: sends your domains to your programs, with certificates, access rules, statistics and uptime checks."
+note = "Point your router's ports 80 and 443 at 8175 and 8450. The first visit to its admin page makes the account."
+maker = "Zoraxy"
+licence = "AGPL-3.0"
+source = "https://github.com/tobychui/zoraxy"
+docs = "https://zoraxy.aroz.org"
+
+[app]
+image = "zoraxydocker/zoraxy:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://zoraxy.aroz.org"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Admin page"
+[[app.ports]]
+outside = 8175
+inside = 80
+protocol = "tcp"
+title = "http, instead of 80"
+[[app.ports]]
+outside = 8450
+inside = 443
+protocol = "tcp"
+title = "https, instead of 443"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/opt/zoraxy/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/plugin"
+inside = "/opt/zoraxy/plugin"
+title = "Plugins"
+advanced = true
+[[app.variables]]
+name = "MDNS"
+value = "false"
+title = "mDNS scanner"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "FASTGEOIP"
+value = "false"
+title = "Fast GeoIP"
+help = "true needs about 1 GB more memory."
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

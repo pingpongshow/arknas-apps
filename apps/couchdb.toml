@@ -1,0 +1,40 @@
+title = "CouchDB"
+kind = "Server"
+about = "A database of documents that other programs and phones can copy and keep in step, also when offline."
+note = "Its page is at /_utils, where you sign in as the administrator below."
+maker = "Apache Software Foundation"
+licence = "Apache-2.0"
+source = "https://github.com/apache/couchdb"
+docs = "https://docs.couchdb.org"
+
+[app]
+image = "couchdb:3"
+web = "http://[IP]:[PORT:5984]/_utils/"
+[app.pages]
+project = "https://couchdb.apache.org"
+[[app.ports]]
+outside = 6984
+inside = 5984
+protocol = "tcp"
+title = "Web page and database"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/couchdb/data"
+title = "Its files"
+advanced = true
+[[app.variables]]
+name = "COUCHDB_USER"
+value = "admin"
+title = "Name of the administrator"
+[[app.variables]]
+name = "COUCHDB_PASSWORD"
+value = "{secret}"
+title = "Password of the administrator"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

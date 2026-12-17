@@ -1,0 +1,24 @@
+title = "xplex"
+kind = "Media"
+about = "A multi-streaming server: stream once to it over RTMP and it passes the stream on to several platforms at the same time."
+note = "Stream to rtmp://this-server:1940/live and set the destinations on its web page."
+maker = "debloper"
+licence = "MPL-2.0"
+source = "https://github.com/debloper/xplex"
+docs = "https://xplex.me/"
+
+[app]
+image = "xplex/xplex:latest"
+web = "http://[IP]:[PORT:1085]/"
+[app.pages]
+project = "https://xplex.me/"
+[[app.ports]]
+outside = 1085
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 1940
+inside = 1935
+protocol = "tcp"
+title = "RTMP"

@@ -1,0 +1,29 @@
+title = "Convos"
+kind = "Home"
+about = "An IRC client that runs in the browser and stays connected, so you keep the history and never miss a message; with video calls, file sharing and several users."
+note = "Make the first account on its page; it becomes the admin, who then invites others. The recovery secret is in its log on the first start."
+maker = "convos-chat"
+licence = "Artistic-2.0"
+source = "https://github.com/convos-chat/convos"
+docs = "https://convos.chat/doc"
+
+[app]
+image = "ghcr.io/convos-chat/convos:stable"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://convos.chat/"
+[[app.ports]]
+outside = 8080
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and history"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

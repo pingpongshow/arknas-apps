@@ -1,0 +1,40 @@
+title = "SearXNG"
+kind = "Server"
+about = "Searches the web through many search engines at once, without them following you."
+maker = "SearXNG"
+licence = "AGPL-3.0"
+source = "https://github.com/searxng/searxng"
+docs = "https://docs.searxng.org"
+help = "https://github.com/searxng/searxng/discussions"
+
+[app]
+image = "searxng/searxng:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://docs.searxng.org"
+[[app.ports]]
+outside = 8888
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/searxng"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/cache/searxng"
+title = "Its cache"
+advanced = true
+[[app.variables]]
+name = "SEARXNG_SECRET"
+value = "{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

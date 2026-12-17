@@ -1,0 +1,19 @@
+title = "DOODS2"
+kind = "Home"
+about = "DOODS2 is an object detection service: send it a picture or a video stream over its REST API and it says what is in it, with TensorFlow, PyTorch or YOLO models; used by Home Assistant's image processing."
+note = "It has a small test page; Home Assistant's DOODS integration talks to its API."
+maker = "snowzach"
+licence = "MIT"
+source = "https://github.com/snowzach/doods2"
+docs = "https://github.com/snowzach/doods2#readme"
+
+[app]
+image = "snowzach/doods2:latest"
+web = "http://[IP]:[PORT:8208]/"
+[app.pages]
+project = "https://github.com/snowzach/doods2"
+[[app.ports]]
+outside = 8208
+inside = 8080
+protocol = "tcp"
+title = "API"

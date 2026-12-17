@@ -1,0 +1,61 @@
+title = "Block Party"
+kind = "Games"
+about = "Runs the family's game servers at home (Minecraft Bedrock, Minecraft Java with Paper, Fabric, Forge or modpacks, and Hytale) from one web panel, with backups, updates and Xbox, PlayStation and Switch joining."
+note = "It gets an address of its own at home, because consoles look for its name server on port 53 and every game server needs its own ports. Its page makes its own certificate, so the browser warns once. Make the owner account with the setup code from its log. Game files download when you add a server."
+maker = "ScottSchneck"
+licence = "GPL-3.0"
+source = "https://github.com/ScottSchneck/block-party"
+docs = "https://github.com/ScottSchneck/block-party#readme"
+needs = ["A home network in Docker's settings."]
+
+[app]
+image = "ghcr.io/scottschneck/block-party:latest"
+home = true
+web = "https://[IP]:[PORT:8443]/"
+options = "--stop-timeout 60"
+[app.pages]
+project = "https://github.com/ScottSchneck/block-party"
+[[app.ports]]
+outside = 8443
+inside = 8443
+protocol = "tcp"
+title = "Web panel"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "udp"
+title = "Name server for consoles"
+[[app.ports]]
+outside = 19132
+inside = 19132
+protocol = "udp"
+title = "Server list for consoles"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Servers, worlds and backups"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "LIST_NAME"
+value = "Family Servers"
+title = "Name of the server list"
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

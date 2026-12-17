@@ -1,0 +1,40 @@
+title = "Ruckus Unleashed exporter"
+kind = "Server"
+about = "A Prometheus exporter for Ruckus Unleashed Wi-Fi: metrics per access point, radio, client and network name."
+note = "Metrics are at /metrics. Needs a Ruckus Unleashed admin login."
+maker = "ccmpbll"
+licence = "GPL-3.0"
+source = "https://github.com/ccmpbll/ruckus-unleashed-exporter"
+docs = "https://github.com/ccmpbll/ruckus-unleashed-exporter#readme"
+
+[app]
+image = "ccmpbll/ruckus-unleashed-exporter:latest"
+web = "http://[IP]:[PORT:9785]/metrics"
+[app.pages]
+project = "https://github.com/ccmpbll/ruckus-unleashed-exporter"
+[[app.ports]]
+outside = 9785
+inside = 9785
+protocol = "tcp"
+title = "Metrics"
+[[app.variables]]
+name = "RUCKUS_HOST"
+value = ""
+title = "Unleashed address"
+required = true
+[[app.variables]]
+name = "RUCKUS_USER"
+value = "admin"
+title = "User name"
+[[app.variables]]
+name = "RUCKUS_PASS"
+value = ""
+title = "Password"
+required = true
+secret = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "INFO"
+title = "Log level"
+choices = ["DEBUG", "INFO", "WARNING", "ERROR"]
+advanced = true

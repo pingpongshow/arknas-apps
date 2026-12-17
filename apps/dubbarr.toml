@@ -1,0 +1,35 @@
+title = "Dubbarr"
+kind = "Media"
+about = "Checks Sonarr and Radarr files for an audio track in your language, listening to the audio to tell what language tracks really are, and finds dubbed releases for those that lack one."
+note = "Needs Sonarr or Radarr. Map the media folder with the same path they use."
+maker = "Jetring1992"
+licence = "GPL-3.0"
+source = "https://github.com/Jetring1992/dubbarr"
+docs = "https://github.com/Jetring1992/dubbarr/wiki"
+
+[app]
+image = "ghcr.io/jetring1992/dubbarr:latest"
+web = "http://[IP]:[PORT:6363]/"
+options = "--read-only --tmpfs /tmp --security-opt no-new-privileges:true"
+[app.pages]
+project = "https://github.com/Jetring1992/dubbarr"
+[[app.ports]]
+outside = 6363
+inside = 6363
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

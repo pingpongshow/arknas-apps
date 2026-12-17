@@ -1,0 +1,53 @@
+title = "NeXroll"
+kind = "Media"
+about = "Manages the pre-roll clips Plex and Jellyfin play before a film: categories, schedules for holidays and seasons, and trailers."
+note = "Connections can be set below or later on its page."
+maker = "JFLXCLOUD"
+licence = "MIT"
+source = "https://github.com/JFLXCLOUD/NeXroll"
+docs = "https://github.com/JFLXCLOUD/NeXroll/blob/main/docs/wiki/Docker.md"
+
+[app]
+image = "jbrns/nexroll:latest"
+web = "http://[IP]:[PORT:9393]/"
+[app.pages]
+project = "https://github.com/JFLXCLOUD/NeXroll"
+[[app.ports]]
+outside = 9393
+inside = 9393
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data/prerolls"
+title = "Pre-roll clips"
+required = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+help = "Such as http://server:32400"
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+[[app.variables]]
+name = "JELLYFIN_URL"
+value = ""
+title = "Jellyfin address"
+[[app.variables]]
+name = "JELLYFIN_API_KEY"
+value = ""
+title = "Jellyfin API key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

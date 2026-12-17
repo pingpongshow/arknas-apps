@@ -1,0 +1,29 @@
+title = "PhantomBot"
+kind = "Server"
+about = "A Twitch chat bot with a web panel: commands, timers, loyalty points, games, moderation, raffles, song requests, alerts and Discord integration, extendable with modules."
+note = "Open its page; the first sign-in uses a user name and password that it prints in its log. Then connect your Twitch bot account in the setup."
+maker = "PhantomBot"
+licence = "GPL-3.0"
+source = "https://github.com/PhantomBot/PhantomBot"
+docs = "https://phantombot.dev/"
+
+[app]
+image = "ghcr.io/phantombot/phantombot:latest"
+web = "http://[IP]:[PORT:25000]/"
+[app.pages]
+project = "https://phantombot.dev/"
+[[app.ports]]
+outside = 25000
+inside = 25000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/PhantomBot_data"
+title = "Bot data and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

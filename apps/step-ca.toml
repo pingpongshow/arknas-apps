@@ -1,0 +1,45 @@
+title = "step-ca"
+kind = "Server"
+about = "Your own certificate authority, which gives out certificates for the home network by ACME, like Let's Encrypt."
+note = "It sets itself up at the first start; the password of the authority is in secrets/password in its folder. Devices have to trust its root certificate."
+maker = "Smallstep"
+licence = "Apache-2.0"
+source = "https://github.com/smallstep/certificates"
+docs = "https://smallstep.com/docs/step-ca/"
+
+[app]
+image = "smallstep/step-ca:latest"
+user = "99:100"
+web = "https://[IP]:[PORT:9000]/health"
+[app.pages]
+project = "https://smallstep.com/certificates/"
+[[app.ports]]
+outside = 9000
+inside = 9000
+protocol = "tcp"
+title = "Certificates"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/step"
+title = "Its keys and settings"
+advanced = true
+[[app.variables]]
+name = "DOCKER_STEPCA_INIT_NAME"
+value = "Home"
+title = "Name of the authority"
+[[app.variables]]
+name = "DOCKER_STEPCA_INIT_DNS_NAMES"
+value = "{host},localhost"
+title = "Its names"
+help = "The names and addresses it is reached by, with commas between them."
+[[app.variables]]
+name = "DOCKER_STEPCA_INIT_ACME"
+value = "true"
+title = "ACME"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

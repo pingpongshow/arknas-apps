@@ -1,0 +1,49 @@
+title = "AutoExtract"
+kind = "Downloads"
+about = "Scans a folder on a schedule and extracts zip, rar, 7z and tar archives, including multi-part sets and archives inside archives."
+maker = "rcodehub"
+licence = "MIT"
+source = "https://github.com/rcodehub/AutoExtract"
+docs = "https://github.com/rcodehub/AutoExtract#readme"
+
+[app]
+image = "ghcr.io/rcodehub/autoextract:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--security-opt=no-new-privileges:true"
+[app.pages]
+project = "https://github.com/rcodehub/AutoExtract"
+[[app.ports]]
+outside = 8844
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and history"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Folder to scan"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/trash"
+title = "Trash"
+required = true
+advanced = true
+[[app.variables]]
+name = "UI_USERNAME"
+value = "admin"
+title = "User"
+[[app.variables]]
+name = "UI_PASSWORD"
+value = ""
+title = "Password (blank for no sign-in)"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

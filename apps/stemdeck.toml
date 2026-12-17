@@ -1,0 +1,33 @@
+title = "StemDeck"
+kind = "Media"
+about = "Splits any song into stems (vocals, drums, bass, guitar, piano, other) and plays them in a multitrack player; paste a link or upload a file."
+maker = "StemDeck"
+licence = "AGPL-3.0"
+source = "https://github.com/stemdeckapp/stemdeck"
+docs = "https://github.com/stemdeckapp/stemdeck#readme"
+
+[app]
+image = "ghcr.io/stemdeckapp/stemdeck:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/stemdeckapp/stemdeck"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/jobs"
+inside = "/app/jobs"
+title = "Library"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/cache"
+title = "Models"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

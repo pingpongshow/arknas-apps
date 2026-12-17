@@ -1,0 +1,23 @@
+title = "PPTX Font Manager"
+kind = "Files"
+about = "Reports which fonts a PowerPoint file uses, which are installed, and what to do about the rest, all in the browser."
+maker = "Stoatworks Labs"
+licence = "MIT"
+source = "https://github.com/stoatworks-labs/pptx-font-manager"
+docs = "https://github.com/stoatworks-labs/pptx-font-manager#readme"
+
+[app]
+image = "ghcr.io/stoatworks-labs/pptx-font-manager:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/stoatworks-labs/pptx-font-manager"
+[[app.ports]]
+outside = 8538
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

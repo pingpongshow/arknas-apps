@@ -1,0 +1,54 @@
+title = "Plex Overlay"
+kind = "Media"
+about = "Listens for Plex webhooks and serves a Now Playing poster as a picture, for dashboards such as DAKboard."
+note = "Needs Plex Pass for webhooks. In Plex, add the webhook http://this-server:8221/. The poster is at port 8224, /now-playing.png."
+maker = "mbirnbach"
+licence = "GPL-3.0"
+source = "https://github.com/mbirnbach/plex-overlay"
+docs = "https://github.com/mbirnbach/plex-overlay#readme"
+
+[app]
+image = "mbirnbach/plex-overlay:latest"
+web = "http://[IP]:[PORT:8224]/now-playing.png"
+[app.pages]
+project = "https://github.com/mbirnbach/plex-overlay"
+[[app.ports]]
+outside = 8221
+inside = 8080
+protocol = "tcp"
+title = "Webhook"
+[[app.ports]]
+outside = 8224
+inside = 8081
+protocol = "tcp"
+title = "Poster"
+[[app.variables]]
+name = "PLEX_HOST"
+value = ""
+title = "Plex address"
+help = "Such as http://192.168.1.10:32400"
+required = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+required = true
+secret = true
+[[app.variables]]
+name = "CANVAS_WIDTH"
+value = "1080"
+title = "Width"
+[[app.variables]]
+name = "CANVAS_HEIGHT"
+value = "1920"
+title = "Height"
+[[app.variables]]
+name = "WEBHOOK_PORT"
+value = "8080"
+title = "Inside webhook port"
+advanced = true
+[[app.variables]]
+name = "STATIC_PORT"
+value = "8081"
+title = "Inside poster port"
+advanced = true

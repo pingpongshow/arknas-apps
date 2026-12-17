@@ -1,0 +1,54 @@
+title = "Frigate"
+kind = "Home"
+about = "Records your IP cameras and finds people, cars and animals in them with AI, for Home Assistant and on its own page."
+note = "Its page at https port 8971 asks for the admin password shown once in its log at Docker. Add cameras in its settings. A Coral stick or graphics card can be added at Devices."
+maker = "Frigate"
+licence = "MIT"
+source = "https://github.com/blakeblackshear/frigate"
+docs = "https://docs.frigate.video"
+needs = ["IP cameras with RTSP."]
+
+[app]
+image = "ghcr.io/blakeblackshear/frigate:stable"
+web = "https://[IP]:[PORT:8971]/"
+options = "--shm-size 512m --tmpfs /tmp/cache"
+[app.pages]
+project = "https://frigate.video"
+[[app.ports]]
+outside = 8971
+inside = 8971
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8554
+inside = 8554
+protocol = "tcp"
+title = "Camera streams (RTSP)"
+advanced = true
+[[app.ports]]
+outside = 8555
+inside = 8555
+protocol = "tcp"
+title = "Live view (WebRTC)"
+advanced = true
+[[app.ports]]
+outside = 8555
+inside = 8555
+protocol = "udp"
+title = "Live view (WebRTC)"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media/frigate"
+title = "Recordings"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

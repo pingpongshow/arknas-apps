@@ -1,0 +1,70 @@
+title = "Healthchecks"
+kind = "Server"
+about = "Warns you when your scheduled jobs and backups stop reporting, by mail, chat and many other ways."
+note = "Sign in with the e-mail address and password below. If you open it by another address than this server's, change Its address."
+show = ["SUPERUSER_PASSWORD"]
+maker = "Healthchecks"
+packer = "LinuxServer.io"
+licence = "BSD-3-Clause"
+source = "https://github.com/healthchecks/healthchecks"
+docs = "https://healthchecks.io/docs/"
+
+[app]
+image = "lscr.io/linuxserver/healthchecks:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://healthchecks.io"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings and data"
+advanced = true
+[[app.variables]]
+name = "SITE_ROOT"
+value = "http://{host}:8000"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+required = true
+[[app.variables]]
+name = "SITE_NAME"
+value = "Healthchecks"
+title = "Name of the site"
+[[app.variables]]
+name = "SUPERUSER_EMAIL"
+value = ""
+title = "Your e-mail address"
+required = true
+[[app.variables]]
+name = "SUPERUSER_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "DEBUG"
+value = "False"
+title = "Debug mode"
+choices = ["True", "False"]
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

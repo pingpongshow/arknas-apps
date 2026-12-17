@@ -1,0 +1,56 @@
+title = "Cal.com"
+kind = "Home"
+about = "Scheduling on your own server: booking pages where others pick a free time in your calendars, with event types, teams, reminders and video links."
+note = "It is two containers that belong together: Cal.com and its database. The first visit makes the administrator. Its makers have renamed the project Cal.diy and publish no newer image, so this one stays at version 6.2."
+maker = "Cal.com"
+licence = "AGPL-3.0"
+source = "https://github.com/calcom/cal.diy"
+docs = "https://cal.com/docs/self-hosting/docker"
+
+[group]
+icons = { calcom-db = "postgres" }
+project = "https://cal.com"
+env = '''
+PORT=3024
+DATA={data}
+DB_PASSWORD={secret}
+NEXTAUTH_SECRET={secret}{secret}
+ENCRYPTION_KEY={secret}calcom
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  calcom:
+    image: calcom/cal.com:v6.2.0
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      NEXT_PUBLIC_WEBAPP_URL: http://${HOST}:${PORT}
+      NEXTAUTH_URL: http://${HOST}:${PORT}/api/auth
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      CALENDSO_ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      DATABASE_URL: postgresql://calcom:${DB_PASSWORD}@calcom-db:5432/calcom
+      DATABASE_DIRECT_URL: postgresql://calcom:${DB_PASSWORD}@calcom-db:5432/calcom
+      CALCOM_TELEMETRY_DISABLED: "1"
+    depends_on:
+      calcom-db:
+        condition: service_healthy
+    restart: unless-stopped
+  calcom-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: calcom
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: calcom
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U calcom -d calcom"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

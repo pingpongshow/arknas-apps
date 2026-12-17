@@ -1,0 +1,78 @@
+title = "Radiance"
+kind = "Server"
+about = "An inference engine for AMD graphics cards: serves language, embedding, speech, image and music models with OpenAI, Anthropic and llama-server compatible APIs, and has a dashboard."
+note = "Needs an AMD card (RDNA3, RDNA4 or Strix Halo) with the amdgpu driver. Download .rad model packs into the models folder (see its docs) and list them in radiance.yaml in its config folder; it starts with two small examples. Clients use the API key in its settings."
+show = ["RADIANCE_API_KEY"]
+maker = "StillDeadcode"
+licence = "Apache-2.0"
+source = "https://codeberg.org/StillDeadcode/radiance"
+docs = "https://codeberg.org/StillDeadcode/radiance/src/branch/main/docs/DOCKER.md"
+
+[app]
+image = "stilldeadcode/radiance:latest"
+options = "--init --ulimit memlock=-1:-1 --stop-timeout 120"
+command = "--config /config/radiance.yaml"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://codeberg.org/StillDeadcode/radiance"
+[[app.ports]]
+outside = 8183
+inside = 8000
+protocol = "tcp"
+title = "Dashboard and API"
+[[app.folders]]
+outside = ""
+inside = "/models"
+title = "Models"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+read_only = true
+[[app.devices]]
+outside = "/dev/kfd"
+inside = "/dev/kfd"
+title = "AMD compute"
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Graphics cards"
+[[app.variables]]
+name = "RADIANCE_API_KEY"
+value = "{secret:hex24}"
+title = "API key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config/radiance.yaml"
+text = """
+server:
+  host: "::"
+  port: 8000
+  api-key-env: RADIANCE_API_KEY
+memory:
+  gpu-headroom-mib: 160
+scheduler:
+  load-timeout: 600s
+models:
+  minicpm5-2b:
+    model: /models/minicpm5-2b-iq8r.rad
+    tp: 1
+    max-num-seqs: 16
+    max-model-len: 131072
+    kv-cache-dtype: i8
+    max-num-batched-tokens: 512
+  embeddinggemma2:
+    model: /models/embeddinggemma2-bf16.rad
+    tp: 1
+    max-num-seqs: 64
+    max-num-batched-tokens: 8192
+"""

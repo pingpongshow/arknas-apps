@@ -1,0 +1,50 @@
+title = "PurgeBot"
+kind = "Home"
+about = "A Discord bot that deletes old messages on a schedule, with how long to keep them set per category and channel on a web page."
+note = "Needs a Discord bot token and your server's ID."
+maker = "ProphetSe7en"
+licence = "MIT"
+source = "https://github.com/prophetse7en/purgebot"
+docs = "https://github.com/prophetse7en/purgebot#readme"
+
+[app]
+image = "ghcr.io/prophetse7en/purgebot:latest"
+web = "http://[IP]:[PORT:3093]/"
+[app.pages]
+project = "https://github.com/prophetse7en/purgebot"
+[[app.ports]]
+outside = 3093
+inside = 3050
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "DISCORD_TOKEN"
+value = ""
+title = "Discord bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "GUILD_ID"
+value = ""
+title = "Discord server ID"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

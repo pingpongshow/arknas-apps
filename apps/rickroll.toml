@@ -1,0 +1,18 @@
+title = "Rickroll"
+kind = "Home"
+about = "A web page that plays the well-known music video full screen, served from inside the container, for pranks on the home network."
+maker = "modem7"
+licence = "MIT"
+source = "https://github.com/modem7/docker-rickroll"
+docs = "https://github.com/modem7/docker-rickroll#readme"
+
+[app]
+image = "modem7/docker-rickroll:latest"
+web = "http://[IP]:[PORT:7344]/"
+[app.pages]
+project = "https://github.com/modem7/docker-rickroll"
+[[app.ports]]
+outside = 7344
+inside = 8080
+protocol = "tcp"
+title = "Web page"

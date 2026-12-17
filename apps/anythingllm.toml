@@ -1,0 +1,36 @@
+title = "AnythingLLM"
+kind = "Server"
+about = "Chats with your documents through a language model of your choice, local or online, with workspaces, agents and several users."
+note = "The first visit to its page chooses the model, such as Ollama or an online provider, and the password."
+maker = "AnythingLLM"
+licence = "MIT"
+source = "https://github.com/Mintplex-Labs/anything-llm"
+docs = "https://docs.anythingllm.com"
+needs = ["Ollama or an account at an AI provider."]
+
+[app]
+image = "mintplexlabs/anythingllm:latest"
+web = "http://[IP]:[PORT:3001]/"
+options = "--cap-add SYS_ADMIN"
+[app.pages]
+project = "https://anythingllm.com"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/server/storage"
+title = "Its data and documents"
+advanced = true
+[[app.variables]]
+name = "STORAGE_DIR"
+value = "/app/server/storage"
+title = "Data folder"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

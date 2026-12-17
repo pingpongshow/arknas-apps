@@ -1,0 +1,41 @@
+title = "ReelSpace"
+kind = "Media"
+about = "Shows where the space in your media library goes: which movies, shows, libraries, resolutions and codecs take the most, with trends and cleanup ideas."
+note = "Its folders are read-only. Sign-in is off unless Built-in sign-in is true."
+maker = "BGriffin63"
+licence = "MIT"
+source = "https://github.com/BGriffin63/ReelSpace"
+docs = "https://github.com/BGriffin63/ReelSpace#readme"
+
+[app]
+image = "ghcr.io/bgriffin63/reelspace:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/BGriffin63/ReelSpace"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/data/media"
+title = "Media"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, settings and key"
+advanced = true
+[[app.variables]]
+name = "REELSPACE_AUTH_ENABLED"
+value = "false"
+title = "Built-in sign-in"
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,63 @@
+title = "Verbatim"
+kind = "Media"
+about = "Makes English subtitles from the English dub audio of your own films and series, so they match what is spoken rather than a translation."
+note = "Needs an Nvidia card and the Nvidia driver plugin. Writes the subtitles next to each video."
+maker = "wastedpadre"
+licence = "MIT"
+source = "https://github.com/wastedpadre/verbatim"
+docs = "https://github.com/wastedpadre/verbatim#readme"
+
+[app]
+image = "ghcr.io/wastedpadre/verbatim:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--gpus all"
+[app.pages]
+project = "https://github.com/wastedpadre/verbatim"
+[[app.ports]]
+outside = 8105
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media library"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Jobs, settings and speech model"
+advanced = true
+[[app.variables]]
+name = "MODEL_SIZE"
+value = "large-v3"
+title = "Speech model"
+choices = ["large-v3", "distil-large-v3"]
+[[app.variables]]
+name = "DEVICE"
+value = "cuda"
+title = "Device"
+advanced = true
+choices = ["cuda", "cpu"]
+[[app.variables]]
+name = "NVIDIA_VISIBLE_DEVICES"
+value = "all"
+title = "Nvidia cards"
+advanced = true
+[[app.variables]]
+name = "NVIDIA_DRIVER_CAPABILITIES"
+value = "compute,utility"
+title = "Nvidia driver features"
+advanced = true
+[[app.variables]]
+name = "GEMINI_API_KEY"
+value = ""
+title = "Gemini API key"
+help = "Optional, for repairing misheard words."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

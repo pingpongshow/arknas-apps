@@ -1,0 +1,40 @@
+title = "Slipmat"
+kind = "Media"
+about = "Controls and automates Sonos entirely on your own network, with no cloud or Sonos account: playback and grouping, presets, schedules, webhooks and a party mode where guests vote on songs."
+note = "Uses host networking, which its docs require to reach the speakers; its page is on port 5544. Without a password every guest gets full control."
+maker = "alexjsp"
+licence = "MIT"
+source = "https://github.com/alexjsp/slipmat"
+docs = "https://github.com/alexjsp/slipmat#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/alexjsp/slipmat:latest"
+web = "http://[IP]:[PORT:5544]/"
+[app.pages]
+project = "https://github.com/alexjsp/slipmat"
+[[app.ports]]
+outside = 5544
+inside = 5544
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Presets, schedules and settings"
+advanced = true
+[[app.variables]]
+name = "SLIPMAT_PORT"
+value = "5544"
+title = "Web port"
+advanced = true
+[[app.variables]]
+name = "SLIPMAT_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

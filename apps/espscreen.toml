@@ -1,0 +1,75 @@
+title = "Tessera Screen Manager"
+kind = "Home"
+about = "Designs and flashes ESP32 touch panels (2.8 to 10.1 inch) that show and control Home Assistant, with a drag-and-drop editor and no YAML."
+note = "Uses the server's own network, as its docs require. Its page has no sign-in and is only at 127.0.0.1:8099 on the server: reach it through an SSH tunnel (ssh -L 8099:127.0.0.1:8099 you@server) and open http://localhost:8099/. Port 8098 serves camera images to the screens. Signs in to Home Assistant with a long-lived token (your profile, Security). To flash over USB, add the screen's device; or flash from Chrome or Edge on your computer."
+maker = "MaxGramser"
+licence = "AGPL-3.0"
+source = "https://github.com/MaxGramser/homeassistant_espscreen"
+docs = "https://github.com/MaxGramser/homeassistant_espscreen/blob/main/docs/DOCKER.md"
+needs = ["Home Assistant and an administrator's long-lived token."]
+
+[app]
+network = "host"
+image = "ghcr.io/maxgramser/homeassistant_espscreen:latest"
+options = "--init"
+[app.pages]
+project = "https://github.com/MaxGramser/homeassistant_espscreen"
+[[app.folders]]
+outside = "{data}/esphome"
+inside = "/config"
+title = "ESPHome config (screens and Wi-Fi secrets)"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Layouts, settings and build caches"
+advanced = true
+[[app.variables]]
+name = "HA_API"
+value = "http://127.0.0.1:8123/api"
+title = "Home Assistant API address"
+help = "Ending in /api, such as http://192.168.1.10:8123/api."
+required = true
+[[app.variables]]
+name = "HA_TOKEN"
+value = ""
+title = "Home Assistant token"
+help = "A long-lived access token of an administrator."
+secret = true
+required = true
+[[app.variables]]
+name = "HA_TOKEN_FILE"
+value = "/data/ha_token"
+title = "Token file inside"
+advanced = true
+[[app.variables]]
+name = "SCREEN_DEV"
+value = "1"
+title = "Run without the Supervisor"
+advanced = true
+[[app.variables]]
+name = "ESPHOME_CONFIG"
+value = "/config"
+title = "ESPHome folder inside"
+advanced = true
+[[app.variables]]
+name = "SCREEN_DATA"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "SCREEN_CAMERA_URL"
+value = ""
+title = "Camera image address"
+help = "Optional, such as http://192.168.1.20:8098; Home Assistant's own address if empty."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "data/ha_token"
+text = "{env:HA_TOKEN}"
+mode = "0600"

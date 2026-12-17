@@ -1,0 +1,51 @@
+title = "Shelly Manager"
+kind = "Home"
+about = "Manages Shelly smart-home devices on your network: finds them by network scan, updates firmware even for devices without internet, backs up and restores settings on a schedule, applies settings in bulk and controls switches, covers and lights."
+note = "It is two containers that belong together: its page and its API, which must stay on port 8000 for the page to reach it. It finds devices by scanning an address range; discovery by mDNS is not available here. Set the API token below to require it on every request."
+maker = "jfmlima"
+licence = "MIT"
+source = "https://github.com/jfmlima/shelly-manager"
+docs = "https://github.com/jfmlima/shelly-manager#docker"
+
+[group]
+icons = {}
+project = "https://github.com/jfmlima/shelly-manager"
+env = '''
+PORT=8080
+API_PORT=8000
+DATA={data}
+SHELLY_SECRET_KEY={secret}{secret}
+SHELLY_AUTH_TOKEN=
+API_URL=http://{host}:8000
+'''
+compose = '''
+services:
+  shelly-manager-web:
+    image: ghcr.io/jfmlima/shelly-manager-web:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      VITE_BASE_API_URL: ${API_URL}
+    depends_on: [shelly-manager-api]
+    restart: unless-stopped
+  shelly-manager-api:
+    image: ghcr.io/jfmlima/shelly-manager-api:latest
+    ports: ["${API_PORT}:8000"]
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8000"
+      SHELLY_SECRET_KEY: ${SHELLY_SECRET_KEY}
+      SHELLY_AUTH_TOKEN: ${SHELLY_AUTH_TOKEN}
+      SHELLY_BACKUP_SCHEDULER_ENABLED: "true"
+      SHELLY_BACKUP_POLL_INTERVAL_SECONDS: "60"
+    volumes:
+      - ${DATA}:/data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "SHELLY_AUTH_TOKEN"
+title = "API token"
+help = "Optional; leave empty for no token."
+kind = "secret"

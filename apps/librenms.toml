@@ -1,0 +1,85 @@
+title = "LibreNMS"
+kind = "Server"
+about = "Network monitoring that finds your switches, routers, servers and printers over SNMP and graphs their ports, health and traffic, with alerts."
+note = "It is four containers that belong together: LibreNMS, its poller, a database and a cache. The first visit to its page creates the admin user."
+maker = "LibreNMS"
+licence = "GPL-3.0"
+source = "https://github.com/librenms/librenms"
+docs = "https://github.com/librenms/docker#readme"
+
+[group]
+icons = { db = "mariadb", redis = "redis", dispatcher = "librenms" }
+project = "https://www.librenms.org"
+env = '''
+PORT=8004
+DATA={data}
+DB_PASSWORD={secret}
+SNMP_COMMUNITY=public
+TZ={zone}
+'''
+compose = '''
+x-librenms: &librenms
+  image: librenms/librenms:latest
+  cap_add:
+    - NET_ADMIN
+    - NET_RAW
+  volumes:
+    - ${DATA}/librenms:/data
+  restart: unless-stopped
+x-env: &env
+  TZ: ${TZ}
+  PUID: "99"
+  PGID: "100"
+  DB_HOST: db
+  DB_NAME: librenms
+  DB_USER: librenms
+  DB_PASSWORD: ${DB_PASSWORD}
+  DB_TIMEOUT: "60"
+  CACHE_DRIVER: redis
+  SESSION_DRIVER: redis
+  REDIS_HOST: redis
+  MEMORY_LIMIT: 256M
+  LIBRENMS_SNMP_COMMUNITY: ${SNMP_COMMUNITY}
+services:
+  librenms:
+    <<: *librenms
+    hostname: librenms
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      <<: *env
+    depends_on:
+      - db
+      - redis
+  dispatcher:
+    <<: *librenms
+    hostname: librenms-dispatcher
+    environment:
+      <<: *env
+      DISPATCHER_NODE_ID: dispatcher1
+      SIDECAR_DISPATCHER: "1"
+    depends_on:
+      - librenms
+      - redis
+  db:
+    image: mariadb:11
+    command:
+      - mariadbd
+      - --innodb-file-per-table=1
+      - --lower-case-table-names=0
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      TZ: ${TZ}
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: librenms
+      MYSQL_USER: librenms
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    restart: unless-stopped
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+'''

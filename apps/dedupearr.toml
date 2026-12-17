@@ -1,0 +1,107 @@
+title = "Dedupearr"
+kind = "Media"
+about = "Tells you what every video file in your media and download folders really is: the real copy, a free hardlink, a wasteful second copy or an orphan, and can fix it safely and undoably."
+note = "Starts in dry-run; nothing changes until you set the fix mode to on."
+maker = "chrizantoz"
+licence = "GPL-3.0"
+source = "https://github.com/chrizantoz/dedupearr"
+docs = "https://github.com/chrizantoz/dedupearr#readme"
+
+[app]
+image = "ghcr.io/chrizantoz/dedupearr:latest"
+web = "http://[IP]:[PORT:3092]/"
+[app.pages]
+project = "https://github.com/chrizantoz/dedupearr"
+[[app.ports]]
+outside = 3092
+inside = 3092
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Library and downloads"
+required = true
+read_only = true
+[[app.variables]]
+name = "SCAN_ROOTS"
+value = "/data"
+title = "Folders to scan"
+[[app.variables]]
+name = "SCAN_TIME"
+value = "04:30"
+title = "Nightly scan time"
+[[app.variables]]
+name = "FIX_MODE"
+value = "dryrun"
+title = "Fix mode"
+choices = ["off", "dryrun", "on"]
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+advanced = true
+[[app.variables]]
+name = "SONARR_APIKEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+advanced = true
+[[app.variables]]
+name = "RADARR_APIKEY"
+value = ""
+title = "Radarr API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "QBIT_URL"
+value = ""
+title = "qBittorrent address"
+advanced = true
+[[app.variables]]
+name = "QBIT_USER"
+value = ""
+title = "qBittorrent user"
+advanced = true
+[[app.variables]]
+name = "QBIT_PASSWORD"
+value = ""
+title = "qBittorrent password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DELUGE_URL"
+value = ""
+title = "Deluge address"
+advanced = true
+[[app.variables]]
+name = "DELUGE_PASSWORD"
+value = ""
+title = "Deluge password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "SEED_MIN_RATIO"
+value = "1.0"
+title = "Minimum seed ratio"
+advanced = true
+[[app.variables]]
+name = "SEED_MIN_DAYS"
+value = "14"
+title = "Minimum seed days"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

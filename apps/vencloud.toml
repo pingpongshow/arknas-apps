@@ -1,0 +1,66 @@
+title = "Vencloud"
+kind = "Server"
+about = "Your own cloud for syncing Vencord settings between your Discord clients."
+note = "It is two containers that belong together: Vencloud and Valkey. It must be reached over HTTPS through your own reverse proxy, and it needs your own Discord application for sign-in."
+maker = "Vencord"
+licence = "AGPL-3.0"
+source = "https://github.com/Vencord/Vencloud"
+docs = "https://github.com/Vencord/Vencloud#readme"
+
+[group]
+no_page = true
+icons = { vencloud = "vencloud", vencloud_redis = "redis" }
+project = "https://vencord.dev"
+env = '''
+PORT=8485
+DATA={data}
+DISCORD_CLIENT_ID=
+DISCORD_CLIENT_SECRET=
+DISCORD_REDIRECT_URI=https://vencloud.example.com/v1/oauth/callback
+PEPPER_SECRETS={secret}{secret}
+PEPPER_SETTINGS={secret}{secret}
+ALLOWED_USERS=
+'''
+compose = '''
+services:
+  vencloud:
+    image: ghcr.io/vencord/vencloud:latest
+    ports: ["${PORT}:8080"]
+    environment:
+      PORT: 8080
+      HOST: 0.0.0.0
+      REDIS_URI: vencloud_redis:6379
+      ROOT_REDIRECT: https://github.com/Vencord/Vencloud
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET}
+      DISCORD_REDIRECT_URI: ${DISCORD_REDIRECT_URI}
+      PEPPER_SECRETS: ${PEPPER_SECRETS}
+      PEPPER_SETTINGS: ${PEPPER_SETTINGS}
+      SIZE_LIMIT: 32000000
+      ALLOWED_USERS: ${ALLOWED_USERS}
+      PROMETHEUS: "false"
+      PROXY_HEADER: X-Forwarded-For
+    depends_on: [vencloud_redis]
+    restart: unless-stopped
+  vencloud_redis:
+    image: valkey/valkey:8-alpine
+    command: valkey-server --save 300 1 60 10
+    volumes:
+      - ${DATA}/valkey:/data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "DISCORD_CLIENT_ID"
+title = "Discord client ID"
+kind = "text"
+
+[[group.asks]]
+name = "DISCORD_CLIENT_SECRET"
+title = "Discord client secret"
+kind = "secret"
+
+[[group.asks]]
+name = "DISCORD_REDIRECT_URI"
+title = "Discord redirect address"
+kind = "text"

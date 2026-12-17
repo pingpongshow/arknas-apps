@@ -1,0 +1,73 @@
+title = "Semaphore UI"
+kind = "Server"
+about = "Runs Ansible, Terraform and scripts from a web page, by schedule or by hand, with logs and rights."
+note = "Sign in as admin with the password below."
+show = ["SEMAPHORE_ADMIN_PASSWORD"]
+maker = "Semaphore UI"
+licence = "MIT"
+source = "https://github.com/semaphoreui/semaphore"
+docs = "https://docs.semaphoreui.com"
+
+[app]
+image = "semaphoreui/semaphore:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://semaphoreui.com"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/lib/semaphore"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/semaphore"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/tmp"
+inside = "/tmp/semaphore"
+title = "Work folder"
+advanced = true
+[[app.variables]]
+name = "SEMAPHORE_DB_DIALECT"
+value = "bolt"
+title = "Kind of database"
+advanced = true
+[[app.variables]]
+name = "SEMAPHORE_ADMIN"
+value = "admin"
+title = "Name of the administrator"
+[[app.variables]]
+name = "SEMAPHORE_ADMIN_NAME"
+value = "Admin"
+title = "Full name of the administrator"
+advanced = true
+[[app.variables]]
+name = "SEMAPHORE_ADMIN_EMAIL"
+value = "admin@localhost"
+title = "E-mail of the administrator"
+advanced = true
+[[app.variables]]
+name = "SEMAPHORE_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Password of the administrator"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "SEMAPHORE_ACCESS_KEY_ENCRYPTION"
+value = "{secret}"
+title = "Key for stored secrets"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

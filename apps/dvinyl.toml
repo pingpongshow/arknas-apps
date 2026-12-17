@@ -1,0 +1,96 @@
+title = "DVinyl"
+kind = "Media"
+about = "Catalogues a collection of records, books, films, games, LEGO and other collectibles, with details looked up from online databases and shared collections."
+note = "The first visit makes the administrator account, so open it straight away. Looking up details needs free keys from each source, such as Discogs, TMDB or Hardcover."
+maker = "Kyonew"
+licence = "MIT"
+source = "https://github.com/Kyonew/DVinyl"
+docs = "https://github.com/Kyonew/DVinyl/blob/main/docs/docker.md"
+
+[app]
+image = "ghcr.io/kyonew/dvinyl:latest"
+web = "http://[IP]:[PORT:3099]/"
+[app.pages]
+project = "https://github.com/Kyonew/DVinyl"
+[[app.ports]]
+outside = 3099
+inside = 3099
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/app/public/uploads"
+title = "Uploaded pictures"
+advanced = true
+[[app.variables]]
+name = "PASSJWT"
+value = "{secret}"
+title = "Sign-in secret"
+secret = true
+required = true
+advanced = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret}"
+title = "Session secret"
+secret = true
+required = true
+advanced = true
+[[app.variables]]
+name = "PROD"
+value = "false"
+title = "Served over https"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "VINYL_PORT"
+value = "3099"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "DISCOGS_TOKEN"
+value = ""
+title = "Discogs token"
+help = "For records."
+secret = true
+[[app.variables]]
+name = "TMDB_API_KEY"
+value = ""
+title = "TMDB key"
+help = "For films."
+secret = true
+[[app.variables]]
+name = "HARDCOVER_API_KEY"
+value = ""
+title = "Hardcover key"
+help = "For books."
+secret = true
+[[app.variables]]
+name = "TWITCH_CLIENT_ID"
+value = ""
+title = "Twitch client ID"
+help = "For games."
+advanced = true
+[[app.variables]]
+name = "TWITCH_CLIENT_SECRET"
+value = ""
+title = "Twitch client secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "REBRICKABLE_API_KEY"
+value = ""
+title = "Rebrickable key"
+help = "For LEGO."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

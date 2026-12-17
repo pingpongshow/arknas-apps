@@ -1,0 +1,73 @@
+title = "Pelorus"
+kind = "Server"
+about = "A Linux desktop in the browser with an AI agent beside it that can see the windows and use the mouse and keyboard for you."
+note = "Its page is at https, with its own certificate, and has no password unless set below. The AI model is set on its page or below; a hosted model needs its own key."
+maker = "Selkies"
+packer = "LinuxServer.io"
+licence = "MPL-2.0"
+source = "https://github.com/selkies-project/selkies"
+docs = "https://docs.linuxserver.io/images/docker-pelorus"
+
+[app]
+image = "lscr.io/linuxserver/pelorus:latest"
+web = "https://[IP]:[PORT:3001]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://github.com/selkies-project/selkies"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and home folder"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "SELKIES_PELORUS_PROVIDER"
+value = ""
+title = "AI provider"
+help = "Such as anthropic, openai or ollama; blank to set it on its page."
+advanced = true
+[[app.variables]]
+name = "SELKIES_PELORUS_ENDPOINT"
+value = ""
+title = "Model API address"
+advanced = true
+[[app.variables]]
+name = "SELKIES_PELORUS_MODEL"
+value = ""
+title = "Model name"
+advanced = true
+[[app.variables]]
+name = "SELKIES_PELORUS_API_KEY"
+value = ""
+title = "API key"
+secret = true
+advanced = true

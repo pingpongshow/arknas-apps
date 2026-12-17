@@ -1,0 +1,23 @@
+title = "WallSlide"
+kind = "Media"
+about = "Makes correctly sized, themed PowerPoint and Keynote templates and test decks for an LED wall."
+maker = "Stoatworks Labs"
+licence = "MIT"
+source = "https://github.com/stoatworks-labs/wallslide"
+docs = "https://github.com/stoatworks-labs/wallslide#readme"
+
+[app]
+image = "ghcr.io/stoatworks-labs/wallslide:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/stoatworks-labs/wallslide"
+[[app.ports]]
+outside = 8543
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

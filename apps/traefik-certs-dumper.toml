@@ -1,0 +1,30 @@
+title = "Traefik certs dumper"
+kind = "Server"
+about = "Copies the Let's Encrypt certificates that Traefik gets out of its acme.json into plain certificate and key files, for other programs."
+note = "No web page. It watches acme.json and writes the files below certs in its folder."
+maker = "ldez"
+licence = "Apache-2.0"
+source = "https://github.com/ldez/traefik-certs-dumper"
+docs = "https://github.com/ldez/traefik-certs-dumper/blob/master/docs/traefik-certs-dumper_file.md"
+needs = ["Traefik's folder with acme.json."]
+
+[app]
+image = "ldez/traefik-certs-dumper:latest"
+command = "file --version v3 --source /traefik/acme.json --dest /output/certs --domain-subdir --watch"
+[app.pages]
+project = "https://github.com/ldez/traefik-certs-dumper"
+[[app.folders]]
+outside = ""
+inside = "/traefik"
+title = "Traefik's folder with acme.json"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/output"
+title = "The certificates"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

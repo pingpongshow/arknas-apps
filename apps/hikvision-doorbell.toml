@@ -1,0 +1,44 @@
+title = "Hikvision Doorbell"
+kind = "Home"
+about = "Connects Hikvision video doorbells and indoor stations to MQTT: rings, motion and door events go to Home Assistant, and commands such as opening the door or rejecting a call go back."
+note = "The doorbells are given as JSON, as in its docs: name, ip, username and password for each."
+maker = "pergolafabio"
+licence = "MIT"
+source = "https://github.com/pergolafabio/Hikvision-Addons"
+docs = "https://github.com/pergolafabio/Hikvision-Addons/tree/main/doorbell"
+
+[app]
+image = "pergolafabio/hikvision-doorbell:latest"
+[app.pages]
+project = "https://github.com/pergolafabio/Hikvision-Addons"
+[[app.variables]]
+name = "DOORBELLS"
+value = ""
+title = "Doorbells (JSON)"
+help = "Such as [{\"name\":\"doorbell\", \"ip\":\"192.168.1.20\", \"username\":\"admin\", \"password\":\"...\"}]"
+required = true
+secret = true
+[[app.variables]]
+name = "MQTT__HOST"
+value = ""
+title = "MQTT broker address"
+required = true
+[[app.variables]]
+name = "MQTT__PORT"
+value = "1883"
+title = "MQTT port"
+advanced = true
+[[app.variables]]
+name = "MQTT__USERNAME"
+value = ""
+title = "MQTT name"
+[[app.variables]]
+name = "MQTT__PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "SYSTEM__LOG_LEVEL"
+value = "INFO"
+title = "Log level"
+advanced = true

@@ -1,0 +1,42 @@
+title = "OpenVPN Client"
+kind = "Downloads"
+about = "Connects to an OpenVPN server, so that other containers can go to the internet only through it."
+note = "Put your provider's .ovpn file (and its password file, if any) into its folder and restart it. Other containers use it by setting their network to container:openvpn-client; their ports are then given here."
+maker = "OpenVPN"
+packer = "ich777"
+licence = "AGPL-3.0"
+source = "https://github.com/ich777/docker-openvpn-client"
+docs = "https://github.com/ich777/docker-openvpn-client#readme"
+needs = ["A VPN provider or server with an OpenVPN file."]
+
+[app]
+image = "ghcr.io/ich777/openvpn-client:latest"
+options = "--cap-add NET_ADMIN --sysctl net.ipv6.conf.all.disable_ipv6=1"
+[app.pages]
+project = "https://openvpn.net"
+[[app.folders]]
+outside = "{data}"
+inside = "/vpn"
+title = "The .ovpn file"
+[[app.variables]]
+name = "FIREWALL"
+value = ""
+title = "Kill switch"
+help = "Any value turns on a firewall that blocks traffic outside the VPN."
+advanced = true
+[[app.variables]]
+name = "PING_IP"
+value = ""
+title = "Address to ping"
+help = "If set, it restarts the VPN when this address stops answering."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/net/tun"
+inside = "/dev/net/tun"
+title = "Tunnel device"
+advanced = true

@@ -1,0 +1,57 @@
+title = "Restreamer"
+kind = "Media"
+about = "Takes a video stream from a camera or OBS and sends it live to YouTube, Twitch and other places at once, with its own player page."
+note = "The first visit to its page makes the account."
+maker = "datarhei"
+licence = "Apache-2.0"
+source = "https://github.com/datarhei/restreamer"
+docs = "https://docs.datarhei.com/restreamer"
+
+[app]
+image = "datarhei/restreamer:latest"
+web = "http://[IP]:[PORT:8080]/ui"
+[app.pages]
+project = "https://datarhei.github.io/restreamer/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8181
+inside = 8181
+protocol = "tcp"
+title = "Web page over https"
+advanced = true
+[[app.ports]]
+outside = 1935
+inside = 1935
+protocol = "tcp"
+title = "RTMP in"
+[[app.ports]]
+outside = 1936
+inside = 1936
+protocol = "tcp"
+title = "RTMPS in"
+advanced = true
+[[app.ports]]
+outside = 6000
+inside = 6000
+protocol = "udp"
+title = "SRT in"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/core/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/core/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,54 @@
+title = "IdPVault"
+kind = "Server"
+about = "Backs up the settings of Authentik, Okta and Auth0 tenants on a schedule, encrypted: snapshot history, drift detection and restore."
+note = "It is two containers that belong together: IdPVault and its PostgreSQL database. It makes its master key in its folder at first start; keep a copy of secrets/master.key, as snapshots can't be read without it. The free tier covers one tenant; more need a paid licence."
+maker = "KelTech Services"
+licence = "BUSL-1.1 (Apache-2.0 from 2030)"
+source = "https://github.com/KelTech-Services/IdPVault"
+docs = "https://github.com/KelTech-Services/IdPVault#readme"
+needs = ["An Authentik, Okta or Auth0 tenant."]
+
+[group]
+icons = { idpvault-db = "postgres" }
+project = "https://idpvault.com"
+env = '''
+PORT=8481
+DATA={data}
+DB_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  idpvault:
+    image: ghcr.io/keltech-services/idpvault:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      IDPVAULT_DATABASE_URL: postgresql+psycopg://idpvault:${DB_PASSWORD}@idpvault-db:5432/idpvault
+      IDPVAULT_DATA_DIR: /data
+      IDPVAULT_MASTER_KEY_FILE: /secrets/master.key
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/data:/data
+      - ${DATA}/secrets:/secrets
+    depends_on:
+      idpvault-db:
+        condition: service_healthy
+    restart: unless-stopped
+  idpvault-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: idpvault
+      POSTGRES_USER: idpvault
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U idpvault"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''

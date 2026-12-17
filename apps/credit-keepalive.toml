@@ -1,0 +1,39 @@
+title = "Credit Keepalive"
+kind = "Home"
+about = "Keeps a family's credit cards in use so banks don't close them for inactivity: a tile per card, grouped by owner, with phone reminders through a built-in ntfy server."
+note = "Choose a sign-in password on its page on first open."
+maker = "rcodehub"
+licence = "MIT"
+source = "https://github.com/rcodehub/Credit-Keepalive"
+docs = "https://github.com/rcodehub/Credit-Keepalive#readme"
+
+[app]
+image = "ghcr.io/rcodehub/credit-keepalive:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/rcodehub/Credit-Keepalive"
+[[app.ports]]
+outside = 8686
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 2586
+inside = 2586
+protocol = "tcp"
+title = "Phone notifications"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and pictures"
+advanced = true
+[[app.variables]]
+name = "TRUST_PROXY"
+value = ""
+title = "Behind a reverse proxy"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

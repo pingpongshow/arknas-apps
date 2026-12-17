@@ -1,0 +1,66 @@
+title = "OpenSSH server"
+kind = "Server"
+about = "A separate SSH server in its own container, to give someone SSH or SFTP access to chosen folders without access to the whole server."
+note = "Signing in with a password is off; put the person's public key in its variables."
+show = ["USER_PASSWORD"]
+maker = "OpenSSH"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/linuxserver/docker-openssh-server"
+docs = "https://docs.linuxserver.io/images/docker-openssh-server/"
+
+[app]
+image = "lscr.io/linuxserver/openssh-server:latest"
+[app.pages]
+project = "https://www.openssh.com"
+[[app.ports]]
+outside = 2224
+inside = 2222
+protocol = "tcp"
+title = "SSH"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and keys"
+advanced = true
+[[app.variables]]
+name = "USER_NAME"
+value = "guest"
+title = "User name"
+[[app.variables]]
+name = "PUBLIC_KEY"
+value = ""
+title = "Public key"
+help = "The person's public key, one line, such as ssh-ed25519 AAAA..."
+[[app.variables]]
+name = "PASSWORD_ACCESS"
+value = "false"
+title = "Allow passwords"
+advanced = true
+[[app.variables]]
+name = "USER_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "For sudo, and for signing in if passwords are allowed."
+secret = true
+advanced = true
+[[app.variables]]
+name = "SUDO_ACCESS"
+value = "false"
+title = "Allow sudo"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

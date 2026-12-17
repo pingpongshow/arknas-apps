@@ -1,0 +1,63 @@
+title = "GLAuth"
+kind = "Server"
+about = "A small LDAP server for signing in to other programs, with users and groups kept in one settings file."
+note = "Add your users and groups to config.cfg in its folder (passwords as passsha256), then restart it."
+maker = "GLAuth"
+licence = "MIT"
+source = "https://github.com/glauth/glauth"
+docs = "https://glauth.github.io/docs/"
+
+[app]
+image = "glauth/glauth:latest"
+web = "http://[IP]:[PORT:5557]/"
+[app.pages]
+project = "https://glauth.github.io"
+[[app.ports]]
+outside = 3893
+inside = 3893
+protocol = "tcp"
+title = "LDAP"
+[[app.ports]]
+outside = 5557
+inside = 5555
+protocol = "tcp"
+title = "Status page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Its settings"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.cfg"
+text = """
+[ldap]
+  enabled = true
+  listen = "0.0.0.0:3893"
+
+[ldaps]
+  enabled = false
+
+[api]
+  enabled = true
+  tls = false
+  listen = "0.0.0.0:5555"
+
+[backend]
+  datastore = "config"
+  baseDN = "dc=example,dc=com"
+
+# [[users]]
+#   name = "alice"
+#   uidnumber = 5001
+#   primarygroup = 5501
+#   passsha256 = "..."   # echo -n "password" | sha256sum
+
+# [[groups]]
+#   name = "people"
+#   gidnumber = 5501
+"""

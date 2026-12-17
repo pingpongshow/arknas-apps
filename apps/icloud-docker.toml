@@ -1,0 +1,76 @@
+title = "iCloud Docker"
+kind = "Files"
+about = "Keeps a copy of your iCloud Drive and iCloud Photos on the server, and keeps it up to date."
+note = "Unofficial: not made by Apple. It signs in to your Apple account once in its console (below); Apple asks for a new sign-in from time to time. Which folders and albums are copied is set in config.yaml in its own folder."
+finish = "In its console run: su-exec abc icloud --username=you@example.com --session-directory=/config/session_data (your Apple account), type the password and the two-factor code, and answer whether to keep the password."
+maker = "mandarons"
+licence = "BSD-3-Clause"
+source = "https://github.com/mandarons/icloud-docker"
+docs = "https://github.com/mandarons/icloud-docker#readme"
+needs = ["An Apple account.", "A folder for the copy."]
+
+[app]
+image = "mandarons/icloud-drive:latest"
+[app.pages]
+project = "https://github.com/mandarons/icloud-docker"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and sign-in"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/icloud"
+title = "Copy of iCloud"
+required = true
+[[app.variables]]
+name = "ICLOUD_USERNAME"
+value = ""
+title = "Apple account (email)"
+help = "Used only when the settings file is first written."
+required = true
+[[app.variables]]
+name = "ENV_CONFIG_FILE_PATH"
+value = "/config/config.yaml"
+title = "Settings file inside"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yaml"
+text = """
+app:
+  logger:
+    level: "info"
+    filename: "/config/icloud.log"
+  credentials:
+    username: "{env:ICLOUD_USERNAME}"
+    retry_login_interval: 600
+  root: "/icloud"
+  region: global
+drive:
+  destination: "drive"
+  remove_obsolete: false
+  sync_interval: 300
+photos:
+  destination: "photos"
+  remove_obsolete: false
+  sync_interval: 500
+  all_albums: false
+"""
+[owners]
+"." = "99:100"

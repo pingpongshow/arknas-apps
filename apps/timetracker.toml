@@ -1,0 +1,78 @@
+title = "TimeTracker"
+kind = "Server"
+about = "Tracks working time with timers and manual entries, by client, project and task, with reports, invoices, expenses and a kanban board."
+note = "It is two containers that belong together: TimeTracker and its database. Make the admin account (user name admin) at the first visit, then turn off self-registration in the settings if others can reach it."
+maker = "DryTrix"
+licence = "GPL-3.0"
+source = "https://github.com/drytrix/TimeTracker"
+docs = "https://github.com/drytrix/TimeTracker#readme"
+
+[group]
+icons = { timetracker_db = "postgres" }
+project = "https://github.com/drytrix/TimeTracker"
+env = '''
+PORT=8031
+DATA={data}
+DB_PASSWORD={secret}
+SECRET_KEY={secret:hex32}
+CURRENCY=EUR
+TZ={zone}
+'''
+compose = '''
+services:
+  timetracker:
+    image: ghcr.io/drytrix/timetracker:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      TZ: ${TZ}
+      CURRENCY: ${CURRENCY}
+      ROUNDING_MINUTES: "1"
+      SINGLE_ACTIVE_TIMER: "true"
+      ALLOW_SELF_REGISTER: "true"
+      IDLE_TIMEOUT_MINUTES: "30"
+      ADMIN_USERNAMES: admin
+      SECRET_KEY: ${SECRET_KEY}
+      POSTGRES_DB: timetracker
+      POSTGRES_USER: timetracker
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      DATABASE_URL: postgresql+psycopg2://timetracker:${DB_PASSWORD}@timetracker_db:5432/timetracker
+      LOG_FILE: /app/logs/timetracker.log
+      WTF_CSRF_ENABLED: "true"
+      WTF_CSRF_SSL_STRICT: "false"
+      SESSION_COOKIE_SECURE: "false"
+      REMEMBER_COOKIE_SECURE: "false"
+      CSRF_COOKIE_SECURE: "false"
+      PREFERRED_URL_SCHEME: http
+      AI_ENABLED: "false"
+    volumes:
+      - ${DATA}/data:/data
+      - ${DATA}/uploads:/app/app/static/uploads
+      - ${DATA}/logs:/app/logs
+    depends_on:
+      timetracker_db:
+        condition: service_healthy
+    restart: unless-stopped
+  timetracker_db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: timetracker
+      POSTGRES_USER: timetracker
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U timetracker -d timetracker"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+'''
+
+[owners]
+"data" = "1000:1000"
+"uploads" = "1000:1000"
+"logs" = "1000:1000"

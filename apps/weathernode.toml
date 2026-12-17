@@ -1,0 +1,57 @@
+title = "WeatherNode"
+kind = "Home"
+about = "A weather station site: collects readings from personal weather stations and weather services, keeps them in a database, and shows current values, charts, records and forecasts."
+note = "Make the administrator at the first visit. Its key is made at first start and kept in its storage folder."
+maker = "centauri"
+licence = "AGPL-3.0"
+source = "https://github.com/centauri/WeatherNode"
+docs = "https://github.com/centauri/WeatherNode#readme"
+
+[app]
+image = "ghcr.io/centauri/weathernode:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/centauri/WeatherNode"
+[[app.ports]]
+outside = 10130
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/storage"
+inside = "/var/www/html/storage"
+title = "Storage and key"
+[[app.folders]]
+outside = "{data}/database"
+inside = "/var/lib/weathernode"
+title = "Database"
+[[app.variables]]
+name = "APP_URL"
+value = "http://{host}:10130"
+title = "Site address"
+advanced = true
+[[app.variables]]
+name = "DOCKER_RUN_SCHEDULER"
+value = "true"
+title = "Run the scheduler here"
+advanced = true
+[[app.variables]]
+name = "DB_CONNECTION"
+value = "sqlite"
+title = "Database type"
+advanced = true
+[[app.variables]]
+name = "DB_DATABASE"
+value = "/var/lib/weathernode/database.sqlite"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "CONTAINERIZED"
+value = "true"
+title = "In a container"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

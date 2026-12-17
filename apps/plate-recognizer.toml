@@ -1,0 +1,40 @@
+title = "Plate Recognizer"
+kind = "Home"
+about = "Reads licence plates, vehicle type, make, model and colour from pictures on your own server, through a REST API used by camera and NVR tools."
+note = "Needs a Plate Recognizer account with a paid on-premise licence after its trial. No web page; send pictures to its API on port 8080."
+maker = "Plate Recognizer"
+licence = "Proprietary, paid subscription"
+source = "https://hub.docker.com/r/platerecognizer/alpr"
+docs = "https://guides.platerecognizer.com/docs/snapshot/getting-started"
+
+[app]
+image = "platerecognizer/alpr:latest"
+[app.pages]
+project = "https://platerecognizer.com/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/license"
+title = "Licence data"
+advanced = true
+[[app.variables]]
+name = "TOKEN"
+value = ""
+title = "API token"
+secret = true
+required = true
+[[app.variables]]
+name = "LICENSE_KEY"
+value = ""
+title = "Licence key"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

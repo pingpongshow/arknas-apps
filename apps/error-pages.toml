@@ -1,0 +1,28 @@
+title = "error-pages"
+kind = "Server"
+about = "Good-looking error pages (404, 502, 503 and others) for a reverse proxy such as Traefik, Nginx Proxy Manager, SWAG or Caddy, with several themes."
+maker = "tarampampam"
+licence = "MIT"
+source = "https://github.com/tarampampam/error-pages"
+docs = "https://github.com/tarampampam/error-pages#readme"
+
+[app]
+image = "tarampampam/error-pages:4"
+web = "http://[IP]:[PORT:8173]/"
+[app.pages]
+project = "https://tarampampam.github.io/error-pages/"
+[[app.ports]]
+outside = 8173
+inside = 8080
+protocol = "tcp"
+title = "Pages"
+[[app.variables]]
+name = "TEMPLATE_NAME"
+value = "ghost"
+title = "Theme"
+help = "Such as ghost, l7, shuffle, noise, hacker-terminal, cats, lost-in-space."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,29 @@
+title = "Actual Budget"
+kind = "Home"
+about = "Plans a household budget by envelopes, with accounts, reports and apps, kept in step between devices."
+note = "The first visit to its page sets its password. Browsers allow it only over https or on the same computer, so open it through a reverse proxy or Tailscale with https."
+maker = "Actual Budget"
+licence = "MIT"
+source = "https://github.com/actualbudget/actual"
+docs = "https://actualbudget.org/docs/"
+
+[app]
+image = "actualbudget/actual-server:latest"
+web = "http://[IP]:[PORT:5006]/"
+[app.pages]
+project = "https://actualbudget.org"
+[[app.ports]]
+outside = 5006
+inside = 5006
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,104 @@
+title = "GeoMetrikks"
+kind = "Server"
+about = "Reads your reverse proxy's access logs (nginx, Nginx Proxy Manager, Traefik, Caddy or Grafana Loki), places every request on a live world map with MaxMind GeoLite2, and adds a traffic dashboard, IP inspector and block-list checks."
+note = "It is two containers that belong together: GeoMetrikks and its database. Needs a free MaxMind account ID and licence key for GeoLite2, and the folder holding the proxy's access.log. Sign in as admin with the password you set."
+maker = "GilbN"
+licence = "MIT"
+source = "https://github.com/GilbN/geometrikks"
+docs = "https://geometrikks.dev/docs/get-started/quickstart/"
+
+[group]
+icons = { timescale_db = "postgres" }
+project = "https://geometrikks.dev"
+env = '''
+PORT=8000
+DATA={data}
+LOGS=
+DB_PASSWORD={secret}
+ADMIN_PASSWORD=
+MAXMIND_USER_ID=
+MAXMIND_LICENSE_KEY=
+CARTO_API_KEY=
+TZ={zone}
+'''
+compose = '''
+services:
+  app:
+    image: ghcr.io/gilbn/geometrikks:latest
+    hostname: geometrikks
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      DB_HOST: timescale_db
+      DB_PASSWORD: ${DB_PASSWORD}
+      PUID: "99"
+      PGID: "100"
+      TZ: ${TZ}
+      APP_ADMIN_USER: admin
+      APP_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      APP_AUTH_DISABLED: "false"
+      APP_SESSION_SECURE: "false"
+      MAXMINDDB_USER_ID: ${MAXMIND_USER_ID}
+      MAXMINDDB_LICENSE_KEY: ${MAXMIND_LICENSE_KEY}
+      MAP_CARTO_API_KEY: ${CARTO_API_KEY}
+      LOGPARSER_LOG_PATHS: /var/log/access/access.log
+      LOGPARSER_SERVER_NAME: arknas
+    volumes:
+      - ${DATA}/geoip:/app/data/geoip
+      - ${DATA}/logs:/app/logs
+      - ${LOGS}:/var/log/access:ro
+    depends_on:
+      timescale_db:
+        condition: service_healthy
+    restart: unless-stopped
+  timescale_db:
+    image: timescale/timescaledb-ha:pg18
+    shm_size: 256mb
+    command:
+      - -c
+      - timescaledb.max_background_workers=40
+      - -c
+      - max_parallel_workers=8
+      - -c
+      - max_worker_processes=51
+    environment:
+      POSTGRES_USER: geouser
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: geometrikks
+    volumes:
+      - ${DATA}/timescale:/home/postgres/pgdata/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U geouser -d geometrikks"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "LOGS"
+title = "Folder with the proxy's access.log"
+kind = "folder"
+
+[[group.asks]]
+name = "ADMIN_PASSWORD"
+title = "Admin password"
+kind = "secret"
+
+[[group.asks]]
+name = "MAXMIND_USER_ID"
+title = "MaxMind account ID"
+help = "From a free account at maxmind.com."
+kind = "text"
+
+[[group.asks]]
+name = "MAXMIND_LICENSE_KEY"
+title = "MaxMind licence key"
+kind = "secret"
+
+[[group.asks]]
+name = "CARTO_API_KEY"
+title = "CARTO map key"
+help = "Optional; see its GeoLite2 and CARTO guide."
+kind = "secret"

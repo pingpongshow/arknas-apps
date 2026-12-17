@@ -1,0 +1,44 @@
+title = "Pullbox"
+kind = "Downloads"
+about = "A comic library manager: monitors series, searches indexers and direct sources, sends downloads to your client and files the issues, with a built-in reader."
+maker = "pullboxapp"
+licence = "GPL-3.0"
+source = "https://github.com/pullboxapp/pullbox"
+docs = "https://pullbox.app"
+
+[app]
+image = "ghcr.io/pullboxapp/pullbox:latest"
+web = "http://[IP]:[PORT:8585]/"
+[app.pages]
+project = "https://pullbox.app"
+[[app.ports]]
+outside = 8585
+inside = 8585
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Config and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/comics"
+title = "Comics library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/imports"
+title = "Imports"
+required = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

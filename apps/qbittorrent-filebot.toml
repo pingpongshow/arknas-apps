@@ -1,0 +1,70 @@
+title = "qBittorrent with FileBot"
+kind = "Downloads"
+about = "qBittorrent that hands each finished download to FileBot, which renames and sorts films, series, anime and music into your media folders."
+note = "FileBot needs a paid licence: put its .psm file into the filebot folder of its settings and restart. qBittorrent's name is admin; until you set a password, a new one is in the log at each start."
+maker = "imTHAI"
+licence = "GPL-3.0"
+source = "https://github.com/imTHAI/docker-qbittorrent-filebot"
+docs = "https://github.com/imTHAI/docker-qbittorrent-filebot#readme"
+needs = ["A FileBot licence."]
+
+[app]
+image = "imthai/qbittorrent-filebot:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/imTHAI/docker-qbittorrent-filebot"
+[[app.ports]]
+outside = 8139
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 6883
+inside = 6881
+protocol = "tcp"
+title = "Torrents"
+[[app.ports]]
+outside = 6883
+inside = 6881
+protocol = "udp"
+title = "Torrents"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings"
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media library"
+required = true
+[[app.variables]]
+name = "FILEBOT_ACTION"
+value = "copy"
+title = "What FileBot does"
+choices = ["copy", "move", "symlink", "hardlink", "test"]
+[[app.variables]]
+name = "FILEBOT_LANG"
+value = "en"
+title = "Language of names"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

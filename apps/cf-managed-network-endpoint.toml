@@ -1,0 +1,34 @@
+title = "Cloudflare managed network endpoint"
+kind = "Server"
+about = "A TLS endpoint for Cloudflare Zero Trust managed networks: Cloudflare's WARP client checks its certificate fingerprint to tell whether a device is on this network."
+note = "Put the certificate's SHA-256 fingerprint from the log into Cloudflare's managed network settings, with this server's address and port 6443. Keep the settings folder: a new key changes the fingerprint."
+maker = "Tom-Joad"
+licence = "MIT"
+source = "https://github.com/Tom-Joad/cf-managed-network-endpoint"
+docs = "https://github.com/Tom-Joad/cf-managed-network-endpoint#readme"
+
+[app]
+image = "ghcr.io/tom-joad/cf-managed-network-endpoint:latest"
+options = "--security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/Tom-Joad/cf-managed-network-endpoint"
+[[app.ports]]
+outside = 6443
+inside = 6443
+protocol = "tcp"
+title = "TLS endpoint"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Key pair and settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

@@ -1,0 +1,33 @@
+title = "Birdsong"
+kind = "Home"
+about = "Draws the birds your BirdNET-Go station has heard as one plate of 1800s naturalist illustrations, each bird sized by how often it was heard."
+note = "Needs BirdNET-Go, or a public BirdWeather station."
+maker = "dopeytree"
+licence = "MIT"
+source = "https://github.com/dopeytree/birdsong"
+docs = "https://github.com/dopeytree/birdsong#readme"
+
+[app]
+image = "ghcr.io/dopeytree/birdsong:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/dopeytree/birdsong"
+[[app.ports]]
+outside = 8095
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "BIRDNET_URL"
+value = ""
+title = "BirdNET-Go address"
+[[app.variables]]
+name = "BIRDWEATHER_STATION"
+value = ""
+title = "BirdWeather station"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

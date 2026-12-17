@@ -1,0 +1,40 @@
+title = "Houndarr"
+kind = "Media"
+about = "Searches for missing and upgradable films and episodes in Sonarr, Radarr and Lidarr in small, slow batches, so indexers aren't overloaded."
+note = "The first visit to its page makes the administrator."
+maker = "Houndarr"
+licence = "AGPL-3.0"
+source = "https://github.com/av1155/houndarr"
+docs = "https://github.com/av1155/houndarr#readme"
+
+[app]
+image = "ghcr.io/av1155/houndarr:latest"
+web = "http://[IP]:[PORT:8877]/"
+[app.pages]
+project = "https://github.com/av1155/houndarr"
+[[app.ports]]
+outside = 8877
+inside = 8877
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,44 @@
+title = "Plekt"
+kind = "Media"
+about = "Keeps watched state and resume points in sync across Plex, Jellyfin, Emby, Silo, Trakt and Seerr: two-way sync, full-sync wizard, cross-server resume, an Up Next queue pushed to your apps, and history that follows rebuilt libraries."
+note = "Sign in as admin with the password below and follow the setup. Back it up under Settings, Backup before big syncs; it writes watched state to your media servers."
+maker = "Lasikiewicz"
+licence = "AGPL-3.0"
+source = "https://github.com/Lasikiewicz/plekt"
+docs = "https://plekt.net/docs/"
+
+[app]
+image = "ghcr.io/lasikiewicz/plekt:latest"
+web = "http://[IP]:[PORT:5055]/"
+[app.pages]
+project = "https://plekt.net"
+[[app.ports]]
+outside = 5056
+inside = 5055
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "PLEKT_PUBLISHED_PORT"
+value = "5056"
+title = "Outside port"
+advanced = true
+[[app.variables]]
+name = "ADMIN_USERNAME"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

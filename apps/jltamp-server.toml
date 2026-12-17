@@ -1,0 +1,38 @@
+title = "JLTamp Server"
+kind = "Media"
+about = "A music server with its own apps for Android, iOS, CarPlay and Android Auto, a built-in web player and a Subsonic API; several users with invitations."
+note = "Uses port 32400 like Plex; change one of them if both run."
+maker = "JLT Electronics"
+licence = "GPL-3.0"
+source = "https://github.com/JLTelectronics/JLTamp-server"
+docs = "https://github.com/JLTelectronics/JLTamp-server#readme"
+
+[app]
+image = "ghcr.io/jltelectronics/jltamp-server:latest"
+web = "http://[IP]:[PORT:32400]/"
+[app.pages]
+project = "https://github.com/JLTelectronics/JLTamp-server"
+[[app.ports]]
+outside = 32400
+inside = 32400
+protocol = "tcp"
+title = "Web player and apps"
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, artwork and backups"
+advanced = true
+[[app.variables]]
+name = "SERVER_NAME"
+value = "JLTamp"
+title = "Server name"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

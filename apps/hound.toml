@@ -1,0 +1,53 @@
+title = "Hound"
+kind = "Media"
+about = "A media server for films and TV: tracks what you watch, streams from your own library or from torrent and debrid sources you add through Stremio add-ons, and keeps watch history and lists per user."
+note = "It is two containers that belong together: Hound and its database. Open its page and make the first account."
+maker = "Hound-Media-Server"
+licence = "AGPL-3.0"
+source = "https://github.com/Hound-Media-Server/hound"
+docs = "https://github.com/Hound-Media-Server/hound#readme"
+
+[group]
+project = "https://github.com/Hound-Media-Server/hound"
+icons = { db = "postgres" }
+env = '''
+PORT=2323
+DATA={data}
+DB_PASSWORD={secret}
+HOUND_SECRET={secret}
+'''
+compose = '''
+services:
+  app:
+    image: houndmediaserver/hound:latest
+    ports: ["${PORT}:2323"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:2323]/"
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: hound_db
+      POSTGRES_USER: hound
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      HOUND_SECRET: ${HOUND_SECRET}
+    volumes:
+      - ${DATA}/data:/app/Hound Data
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: hound_db
+      POSTGRES_USER: hound
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hound -d hound_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+'''

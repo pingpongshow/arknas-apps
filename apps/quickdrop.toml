@@ -1,0 +1,50 @@
+title = "QuickDrop"
+kind = "Files"
+about = "Shares files and pasted text by link without accounts, with passwords, expiry, encryption at rest and short links, run from an admin page."
+note = "The first visit asks for the admin password."
+maker = "RoastSlav"
+licence = "MIT"
+source = "https://github.com/RoastSlav/quickdrop"
+docs = "https://github.com/RoastSlav/quickdrop#readme"
+
+[app]
+image = "roastslav/quickdrop:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/RoastSlav/quickdrop"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/app/db"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/files"
+inside = "/app/files"
+title = "Shared files"
+advanced = true
+[[app.folders]]
+outside = "{data}/log"
+inside = "/app/log"
+title = "Its logs"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

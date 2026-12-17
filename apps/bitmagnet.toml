@@ -1,0 +1,63 @@
+title = "bitmagnet"
+kind = "Downloads"
+about = "A BitTorrent DHT crawler and search engine: finds torrents on the DHT network, classifies them as films, shows, music and more, and offers a web search, a GraphQL API and a Torznab feed for Sonarr and Radarr."
+note = "Includes its own Postgres. Crawling uses a lot of network and disk; let port 3344 through your router for better results."
+maker = "bitmagnet-io"
+packer = "binhex"
+licence = "MIT"
+source = "https://github.com/bitmagnet-io/bitmagnet"
+docs = "https://bitmagnet.io/"
+
+[app]
+image = "ghcr.io/binhex/arch-bitmagnet:latest"
+web = "http://[IP]:[PORT:3333]/"
+[app.pages]
+project = "https://bitmagnet.io/"
+[[app.ports]]
+outside = 3333
+inside = 3333
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 3344
+inside = 3344
+protocol = "tcp"
+title = "BitTorrent"
+advanced = true
+[[app.ports]]
+outside = 3344
+inside = 3344
+protocol = "udp"
+title = "BitTorrent (UDP)"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "TMDB_API_KEY"
+value = ""
+title = "TMDB API key"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

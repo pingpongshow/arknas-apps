@@ -1,0 +1,31 @@
+title = "My Media for Alexa"
+kind = "Media"
+about = "Plays your own music and audiobooks on Amazon Echo and other Alexa devices, by voice."
+note = "Uses the host's network, as its docs require. Link it to your Amazon account on its page; some features need a paid subscription."
+maker = "Bizmodeller"
+licence = "Proprietary"
+source = "https://hub.docker.com/r/bizmodeller/mymediaforalexa"
+docs = "https://www.mymediaalexa.com/docker"
+
+[app]
+image = "bizmodeller/mymediaforalexa:latest"
+network = "host"
+web = "http://[IP]:52051/"
+[app.pages]
+project = "https://www.mymediaalexa.com"
+[[app.folders]]
+outside = "{data}"
+inside = "/datadir"
+title = "Its settings and index"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/medialibrary"
+title = "Music and audiobooks"
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

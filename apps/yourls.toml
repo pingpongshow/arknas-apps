@@ -1,0 +1,58 @@
+title = "YOURLS"
+kind = "Server"
+about = "Makes short links on your own domain and counts their visits, with an admin page and plugins."
+note = "It is two containers that belong together: YOURLS and its database. Its admin page is at /admin; sign in as admin with the password from this group's settings (ADMIN_PASSWORD)."
+show = ["ADMIN_PASSWORD"]
+maker = "YOURLS"
+licence = "MIT"
+source = "https://github.com/YOURLS/YOURLS"
+docs = "https://yourls.org/docs"
+needs = ["A short domain name of your own."]
+
+[group]
+icons = { database = "mariadb" }
+project = "https://yourls.org"
+env = '''
+PORT=8080
+DATA={data}
+SITE=http://{host}:8080
+PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: yourls:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/admin/"
+    environment:
+      TZ: ${TZ}
+      YOURLS_SITE: ${SITE}
+      YOURLS_USER: admin
+      YOURLS_PASS: ${ADMIN_PASSWORD}
+      YOURLS_DB_HOST: database
+      YOURLS_DB_USER: yourls
+      YOURLS_DB_PASS: ${PASSWORD}
+      YOURLS_DB_NAME: yourls
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: mariadb:lts
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: yourls
+      MARIADB_USER: yourls
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "SITE"
+title = "Your short domain"
+help = "With http:// or https://, such as https://s.example.org."
+kind = "text"

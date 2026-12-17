@@ -1,0 +1,41 @@
+title = "ABSulli"
+kind = "Media"
+about = "A statistics dashboard for Audiobookshelf: listening history, sessions, users and libraries, with notifications."
+note = "The first visit runs a setup that connects it to Audiobookshelf."
+maker = "operationETH"
+licence = "GPL-3.0"
+source = "https://github.com/operationETH/ABSulli"
+docs = "https://github.com/operationETH/ABSulli#readme"
+
+[app]
+image = "ghcr.io/operationeth/absulli:latest"
+web = "http://[IP]:[PORT:8272]/"
+options = "--security-opt no-new-privileges:true"
+[app.pages]
+project = "https://github.com/operationETH/ABSulli"
+[[app.ports]]
+outside = 8272
+inside = 8272
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

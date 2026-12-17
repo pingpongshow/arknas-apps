@@ -1,0 +1,78 @@
+title = "LX Family"
+kind = "Home"
+about = "A family organizer with separate spaces for parents, children, grandparents and pets: shared calendars, chores with approvals, meals, shopping, school, chat and family files, with routines, missions and rewards for children."
+note = "Open its page, create the first family and follow the guided setup; registration then closes. Its language defaults to English here."
+maker = "laxxx-lab"
+licence = "MIT"
+source = "https://github.com/laxxx-lab/lx-family-planner"
+docs = "https://github.com/laxxx-lab/lx-family-planner/blob/main/docs/INSTALL.md"
+
+[app]
+image = "ghcr.io/laxxx-lab/lx-family-planner:latest"
+web = "http://[IP]:[PORT:3001]/"
+options = "--stop-timeout 15"
+[app.pages]
+project = "https://github.com/laxxx-lab/lx-family-planner"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database and files"
+advanced = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/app/backups"
+title = "Backups"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "3001"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "APP_LANGUAGE"
+value = "en"
+title = "Language"
+help = "Such as en or de."
+advanced = true
+[[app.variables]]
+name = "DATABASE_FILE"
+value = "/app/data/family_planner.sqlite"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "APP_SECRET"
+value = "{secret}{secret}"
+title = "App secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

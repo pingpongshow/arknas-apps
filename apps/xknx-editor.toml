@@ -1,0 +1,56 @@
+title = "XKNX Editor"
+kind = "Home"
+about = "Opens, edits and exports KNX projects (.knxproj) in the browser, browses the product catalogue and programs KNX devices over a KNX/IP interface."
+note = "Every browser signs in with the password below."
+maker = "XKNX"
+licence = "GPL-2.0"
+source = "https://github.com/XKNX/xknx-editor"
+docs = "https://github.com/XKNX/xknx-editor#readme"
+
+[app]
+image = "ghcr.io/xknx/xknx-editor-web:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/XKNX/xknx-editor"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/projects"
+title = "KNX projects"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and product catalogue"
+advanced = true
+[[app.variables]]
+name = "XKNX_WEB_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

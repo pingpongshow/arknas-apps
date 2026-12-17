@@ -1,0 +1,47 @@
+title = "Rustatio"
+kind = "Downloads"
+about = "A BitTorrent ratio tool: simulates seeding to trackers by emulating uTorrent, qBittorrent, Transmission or Deluge, with an optional watch folder."
+note = "Private trackers may ban accounts that report faked ratios."
+show = ["AUTH_TOKEN"]
+maker = "takitsu21"
+licence = "MIT"
+source = "https://github.com/takitsu21/rustatio"
+docs = "https://github.com/takitsu21/rustatio#readme"
+
+[app]
+image = "ghcr.io/takitsu21/rustatio:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/takitsu21/rustatio"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Data and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/torrents"
+title = "Watch folder"
+required = true
+advanced = true
+[[app.variables]]
+name = "AUTH_TOKEN"
+value = "{secret}"
+title = "Access token"
+secret = true
+[[app.variables]]
+name = "WATCH_AUTO_START"
+value = "false"
+title = "Start watched torrents"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

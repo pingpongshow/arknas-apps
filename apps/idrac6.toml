@@ -1,0 +1,91 @@
+title = "iDRAC 6 console"
+kind = "Server"
+about = "Opens the remote console of a Dell server with iDRAC 6 in the browser, without the old Java the console needs on your computer."
+note = "Its page has no password; set one with the variables below, or only use it at home."
+maker = "docker-idrac6"
+packer = "docker-idrac6"
+licence = "MIT"
+source = "https://github.com/DomiStyle/docker-idrac6"
+docs = "https://github.com/DomiStyle/docker-idrac6#readme"
+
+[app]
+image = "domistyle/idrac6:latest"
+web = "http://[IP]:[PORT:5800]/"
+[app.pages]
+project = "https://github.com/DomiStyle/docker-idrac6"
+[[app.ports]]
+outside = 5800
+inside = 5800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app"
+title = "Console files from the iDRAC"
+advanced = true
+[[app.folders]]
+outside = "{data}/screenshots"
+inside = "/screenshots"
+title = "Screenshots"
+advanced = true
+[[app.folders]]
+outside = "{data}/vmedia"
+inside = "/vmedia"
+title = "Disc images"
+help = "For virtual media."
+advanced = true
+[[app.variables]]
+name = "IDRAC_HOST"
+value = ""
+title = "Address of the iDRAC"
+required = true
+[[app.variables]]
+name = "IDRAC_USER"
+value = "root"
+title = "iDRAC user"
+[[app.variables]]
+name = "IDRAC_PASSWORD"
+value = ""
+title = "iDRAC password"
+secret = true
+required = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION"
+value = "0"
+title = "Sign-in"
+help = "1 asks for the name and password below. It needs https, so Secure connection is 1 too."
+choices = ["0", "1"]
+advanced = true
+[[app.variables]]
+name = "SECURE_CONNECTION"
+value = "0"
+title = "Secure connection"
+help = "1 serves the page over https, with its own certificate."
+choices = ["0", "1"]
+advanced = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_USERNAME"
+value = ""
+title = "Name to sign in with"
+advanced = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+advanced = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

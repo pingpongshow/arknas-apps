@@ -1,0 +1,24 @@
+title = "13ft"
+kind = "Home"
+about = "Shows the text of a web page the way search crawlers see it, without pop-ups and paywall overlays: paste a link, or put its address in front of one."
+note = "No sign-in; keep it on the home network."
+maker = "wasi-master"
+licence = "MIT"
+source = "https://github.com/wasi-master/13ft"
+docs = "https://github.com/wasi-master/13ft#readme"
+
+[app]
+image = "wasimaster/13ft:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/wasi-master/13ft"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

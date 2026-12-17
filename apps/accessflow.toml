@@ -1,0 +1,63 @@
+title = "AccessFlow"
+kind = "Media"
+about = "A portal for running a Plex server for others: users, roles, plans and renewals, invitations, payment records and email or Telegram reminders."
+note = "Signs in to your Plex account with its token. The first admin password is in its log unless set below."
+maker = "Pantanet96"
+licence = "MIT"
+source = "https://github.com/Pantanet96/AccessFlow"
+docs = "https://github.com/Pantanet96/AccessFlow#readme"
+
+[app]
+image = "pantanet96/accessflow:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/Pantanet96/AccessFlow"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, backups and keys"
+advanced = true
+[[app.variables]]
+name = "APP_SECRET_KEY"
+value = "{secret}{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUBLIC_BASE_URL"
+value = "http://{host}:8000"
+title = "Its address"
+[[app.variables]]
+name = "DEFAULT_LOCALE"
+value = "en"
+title = "Language"
+choices = ["en", "it"]
+[[app.variables]]
+name = "SUPERADMIN_USERNAME"
+value = "admin"
+title = "Admin name"
+advanced = true
+[[app.variables]]
+name = "SUPERADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+[[app.variables]]
+name = "PLEX_SERVER_NAME"
+value = ""
+title = "Plex server name"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

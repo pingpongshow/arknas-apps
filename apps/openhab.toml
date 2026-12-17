@@ -1,0 +1,61 @@
+title = "openHAB"
+kind = "Home"
+about = "Controls lights, heating and other things in the home from thousands of makers, with rules, without a cloud."
+note = "The first visit to its page sets it up. Sticks for Z-Wave or Zigbee have to be added at Devices."
+maker = "openHAB"
+licence = "EPL-2.0"
+source = "https://github.com/openhab/openhab-core"
+docs = "https://www.openhab.org/docs/"
+help = "https://community.openhab.org"
+
+[app]
+image = "openhab/openhab:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.openhab.org"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8443
+inside = 8443
+protocol = "tcp"
+title = "Web page over https"
+advanced = true
+[[app.folders]]
+outside = "{data}/conf"
+inside = "/openhab/conf"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/userdata"
+inside = "/openhab/userdata"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/addons"
+inside = "/openhab/addons"
+title = "Add-ons"
+advanced = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "CRYPTO_POLICY"
+value = "unlimited"
+title = "Encryption"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

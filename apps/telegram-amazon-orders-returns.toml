@@ -1,0 +1,70 @@
+title = "Telegram Amazon Orders and Returns"
+kind = "Home"
+about = "Checks your own Amazon account for orders, deliveries, returns and transactions, through the unofficial amazon-orders library, and sends updates to Telegram and MQTT."
+note = "Signs in to your Amazon account (amazon.com). Needs a Telegram bot token and chat ID."
+maker = "BigWebstas"
+licence = "GPL-3.0"
+source = "https://github.com/BigWebstas/Telegram-Amazon-Orders-Returns"
+docs = "https://github.com/BigWebstas/Telegram-Amazon-Orders-Returns#readme"
+
+[app]
+image = "ghcr.io/bigwebstas/telegram-amazon-orders-returns:latest"
+[app.pages]
+project = "https://github.com/BigWebstas/Telegram-Amazon-Orders-Returns"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "AMAZON_EMAIL"
+value = ""
+title = "Amazon email"
+required = true
+[[app.variables]]
+name = "AMAZON_PASSWORD"
+value = ""
+title = "Amazon password"
+secret = true
+required = true
+[[app.variables]]
+name = "TELEGRAM_BOT_TOKEN"
+value = ""
+title = "Telegram bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "TELEGRAM_CHAT_ID"
+value = ""
+title = "Telegram chat ID"
+required = true
+[[app.variables]]
+name = "TELEGRAM_RETURNS_CHAT_ID"
+value = ""
+title = "Telegram chat ID for returns"
+advanced = true
+[[app.variables]]
+name = "POLL_INTERVAL_MINUTES"
+value = "30"
+title = "Check every (minutes)"
+[[app.variables]]
+name = "MQTT_HOST"
+value = ""
+title = "MQTT server"
+advanced = true
+[[app.variables]]
+name = "MQTT_PORT"
+value = "1883"
+title = "MQTT port"
+advanced = true
+[[app.variables]]
+name = "MQTT_USERNAME"
+value = ""
+title = "MQTT username"
+advanced = true
+[[app.variables]]
+name = "MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+advanced = true

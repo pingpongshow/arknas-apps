@@ -1,0 +1,34 @@
+title = "Library Doctor"
+kind = "Media"
+about = "Finds broken, missing and duplicate files in Plex, Jellyfin or Emby and fixes them through Radarr, Sonarr and Lidarr, checking every night."
+maker = "spikey1965"
+licence = "AGPL-3.0"
+source = "https://github.com/spikey1965/library-doctor"
+docs = "https://librarydoctor.uk"
+
+[app]
+image = "ghcr.io/spikey1965/library-doctor:latest"
+web = "http://[IP]:[PORT:8790]/"
+options = "--read-only --tmpfs /tmp --security-opt no-new-privileges"
+[app.pages]
+project = "https://librarydoctor.uk"
+[[app.ports]]
+outside = 8790
+inside = 8790
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

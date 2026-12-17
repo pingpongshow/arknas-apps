@@ -1,0 +1,44 @@
+title = "Global Law US MCP"
+kind = "Server"
+about = "A Model Context Protocol server for United States and Puerto Rico law, from Lexifina's open global-law collection, so AI assistants can search and cite it."
+note = "The law collection downloads at first start and is updated daily. MCP clients connect to port 8252 with the token set here."
+show = ["MCP_PROXY_AUTH_TOKEN"]
+maker = "catduckgnaf"
+licence = "MIT"
+source = "https://github.com/catduckgnaf/global-law-us-mcp"
+docs = "https://github.com/catduckgnaf/global-law-us-mcp#readme"
+
+[app]
+image = "ghcr.io/catduckgnaf/global-law-us-mcp:latest"
+[app.pages]
+project = "https://github.com/catduckgnaf/global-law-us-mcp"
+[[app.ports]]
+outside = 8252
+inside = 8096
+protocol = "tcp"
+title = "MCP server"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Law collection"
+advanced = true
+[[app.variables]]
+name = "MCP_PROXY_AUTH_TOKEN"
+value = "{secret}"
+title = "Access token"
+secret = true
+[[app.variables]]
+name = "JURISDICTIONS"
+value = "united-states puerto-rico"
+title = "Jurisdictions"
+advanced = true
+[[app.variables]]
+name = "UPDATE_INTERVAL_HOURS"
+value = "24"
+title = "Update every (hours)"
+advanced = true
+[[app.variables]]
+name = "ALLOWED_HOSTS"
+value = ""
+title = "Allowed host names"
+advanced = true

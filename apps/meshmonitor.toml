@@ -1,0 +1,49 @@
+title = "MeshMonitor"
+kind = "Home"
+about = "Monitors off-grid mesh radio networks, Meshtastic, MeshCore and MQTT, from one dashboard: node map, channels and messages, telemetry, reports, and a virtual node for phone apps."
+note = "Sign in as admin with password changeme and change it at once. Add your radio under Dashboard, Sources; network-connected radios work directly."
+maker = "Yeraze"
+licence = "BSD-3-Clause"
+source = "https://github.com/Yeraze/meshmonitor"
+docs = "https://github.com/Yeraze/meshmonitor#quick-start"
+
+[app]
+image = "ghcr.io/yeraze/meshmonitor:latest"
+web = "http://[IP]:[PORT:3001]/"
+[app.pages]
+project = "https://github.com/Yeraze/meshmonitor"
+[[app.ports]]
+outside = 8080
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "ALLOWED_ORIGINS"
+value = "http://{host}:8080"
+title = "Its address"
+help = "The address you open it at; required."
+[[app.variables]]
+name = "MESHTASTIC_NODE_IP"
+value = ""
+title = "Meshtastic radio address"
+help = "Optional; adds the first source on first start."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

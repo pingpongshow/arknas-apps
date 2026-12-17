@@ -1,0 +1,70 @@
+title = "LibreY"
+kind = "Server"
+about = "A private meta search engine without JavaScript, a fork of LibreX: results from Google, DuckDuckGo and others without tracking, plus torrent and hidden-service search."
+maker = "Ahwx"
+licence = "AGPL-3.0"
+source = "https://github.com/ahwxorg/LibreY"
+docs = "https://github.com/ahwxorg/LibreY#readme"
+
+[app]
+image = "ghcr.io/ahwxorg/librey:latest"
+web = "http://[IP]:[PORT:8257]/"
+[app.pages]
+project = "https://github.com/ahwxorg/LibreY"
+[[app.ports]]
+outside = 8257
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/nginx"
+inside = "/var/log/nginx"
+title = "Web server logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/php"
+inside = "/var/log/php83"
+title = "PHP logs"
+advanced = true
+[[app.variables]]
+name = "OPEN_SEARCH_HOST"
+value = "http://{host}:8257"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "CONFIG_LANGUAGE"
+value = "en"
+title = "Language"
+advanced = true
+[[app.variables]]
+name = "CONFIG_TEXT_SEARCH_ENGINE"
+value = "auto"
+title = "Search engine"
+choices = ["auto", "brave", "duckduckgo", "ecosia", "google", "mojeek", "yandex"]
+[[app.variables]]
+name = "CONFIG_DISABLE_BITTORRENT_SEARCH"
+value = "false"
+title = "Turn off torrent search"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "CONFIG_HIDDEN_SERVICE_SEARCH"
+value = "false"
+title = "Hidden-service search"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "CONFIG_DEFAULT_THEME"
+value = "dark"
+title = "Theme"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true

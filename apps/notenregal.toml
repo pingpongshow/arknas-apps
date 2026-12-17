@@ -1,0 +1,40 @@
+title = "Notenregal"
+kind = "Media"
+about = "A sheet music library: read the PDFs in a folder in the browser with page turns by key or swipe, annotate them, and sort them onto shelves."
+note = "The first visit asks you to choose a password; set one below instead if others could reach it first."
+maker = "cabi24"
+licence = "MIT"
+source = "https://github.com/cabi24/notenregal"
+docs = "https://github.com/cabi24/notenregal#quick-start"
+
+[app]
+image = "cabi24/notenregal:latest"
+web = "http://[IP]:[PORT:3001]/"
+[app.pages]
+project = "https://github.com/cabi24/notenregal"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/library"
+title = "Sheet music PDFs"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Shelves, notes and login"
+advanced = true
+[[app.variables]]
+name = "NOTENREGAL_PASSWORD"
+value = ""
+title = "First password"
+help = "At least 8 characters; only used until one is set."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

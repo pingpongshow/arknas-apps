@@ -1,0 +1,74 @@
+title = "ArrStalledHandler"
+kind = "Downloads"
+about = "Finds downloads that have stalled in Radarr, Sonarr, Lidarr and Readarr, then removes or blocklists them and searches again."
+note = "Leave an address empty to skip that app. Several of one app are separated by commas, with their keys in the same order."
+maker = "tommyvange"
+licence = "GPL-3.0"
+source = "https://github.com/tommyvange/ArrStalledHandler"
+docs = "https://github.com/tommyvange/ArrStalledHandler#readme"
+
+[app]
+image = "tommythebeast/arrstalledhandler:latest"
+[app.pages]
+project = "https://github.com/tommyvange/ArrStalledHandler"
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+help = "For example http://server:8989"
+[[app.variables]]
+name = "SONARR_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+help = "For example http://server:7878"
+[[app.variables]]
+name = "RADARR_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true
+[[app.variables]]
+name = "LIDARR_URL"
+value = ""
+title = "Lidarr address"
+advanced = true
+[[app.variables]]
+name = "LIDARR_API_KEY"
+value = ""
+title = "Lidarr API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "READARR_URL"
+value = ""
+title = "Readarr address"
+advanced = true
+[[app.variables]]
+name = "READARR_API_KEY"
+value = ""
+title = "Readarr API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "STALLED_TIMEOUT"
+value = "3600"
+title = "Seconds stalled before acting"
+[[app.variables]]
+name = "STALLED_ACTION"
+value = "BLOCKLIST_AND_SEARCH"
+title = "What to do"
+choices = ["REMOVE", "BLOCKLIST", "BLOCKLIST_AND_SEARCH"]
+[[app.variables]]
+name = "RUN_INTERVAL"
+value = "300"
+title = "Seconds between checks"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,61 @@
+title = "Spinmatch"
+kind = "Media"
+about = "Cleans, sorts and grows a music collection: searches MusicBrainz, shows album art and tracklists, identifies loose files dropped in an ingest folder and moves them into your library."
+note = "MusicBrainz asks for a real contact email. The first-run setup token is in its log."
+maker = "yoshiofthewire"
+licence = "MIT"
+source = "https://github.com/yoshiofthewire/spinmatch"
+docs = "https://github.com/yoshiofthewire/spinmatch#readme"
+
+[app]
+image = "ghcr.io/yoshiofthewire/spinmatch:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/yoshiofthewire/spinmatch"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/data/music"
+title = "Music library"
+required = true
+[[app.folders]]
+outside = "{data}/ingest"
+inside = "/data/ingest"
+title = "Ingest folder"
+advanced = true
+[[app.folders]]
+outside = "{data}/db"
+inside = "/data/db"
+title = "Library index"
+advanced = true
+[[app.variables]]
+name = "MB_CONTACT_EMAIL"
+value = ""
+title = "Contact email for MusicBrainz"
+required = true
+[[app.variables]]
+name = "ACOUSTID_API_KEY"
+value = ""
+title = "AcoustID API key"
+help = "Optional; identifies tracks by sound."
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

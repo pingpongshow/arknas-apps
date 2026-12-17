@@ -1,0 +1,67 @@
+title = "rTorrent with Flood"
+kind = "Downloads"
+about = "The rTorrent download client with Flood, a modern web page to run it."
+note = "Make the Flood account at the first visit and connect it to rTorrent. The RPC password is in the log at the first start."
+maker = "jesec"
+packer = "hotio"
+licence = "GPL-3.0"
+source = "https://github.com/jesec/flood"
+docs = "https://hotio.dev/containers/rflood/"
+
+[app]
+image = "ghcr.io/hotio/rflood:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://flood.js.org"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "RPC"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and session"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "FLOOD_AUTH"
+value = "true"
+title = "Flood sign-in"
+choices = ["true", "false"]
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "WEBUI_PORTS"
+value = "3000/tcp"
+title = "Web page port"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

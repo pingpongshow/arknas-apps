@@ -1,0 +1,36 @@
+title = "SolidPing"
+kind = "Server"
+about = "Uptime monitoring with 48 kinds of checks, status pages, incidents and on-call, workers in several places, and an importer from Uptime Kuma."
+note = "Sign in as admin@solidping.io with the password below; it asks for a new one at the first sign-in."
+show = ["SP_ADMIN_PASSWORD"]
+maker = "fclairamb"
+licence = "AGPL-3.0"
+source = "https://github.com/fclairamb/solidping"
+docs = "https://github.com/fclairamb/solidping#-quick-start"
+
+[app]
+image = "ghcr.io/fclairamb/solidping:latest"
+web = "http://[IP]:[PORT:4000]/"
+[app.pages]
+project = "https://github.com/fclairamb/solidping"
+[[app.ports]]
+outside = 4000
+inside = 4000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "SP_ADMIN_PASSWORD"
+value = "{secret}"
+title = "First admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

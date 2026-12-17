@@ -1,0 +1,39 @@
+title = "PRPDF"
+kind = "Files"
+about = "A web page to view, rename and file scanned PDFs into your folders, with text recognition and optional AI that suggests names and places."
+note = "Settings, such as the AI service and its key, are in config.json in its settings folder, made at the first start."
+maker = "maschhoff"
+licence = "MIT"
+source = "https://github.com/maschhoff/prpdf"
+docs = "https://github.com/maschhoff/prpdf#readme"
+
+[app]
+image = "knex666/prpdf:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/maschhoff/prpdf"
+[[app.ports]]
+outside = 8090
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/source/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/source/static/pdf"
+title = "Scans to sort"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/Archiv"
+title = "Archive folders"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

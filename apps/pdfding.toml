@@ -1,0 +1,58 @@
+title = "PdfDing"
+kind = "Files"
+about = "Keeps your PDFs on your server and reads them in the browser on any device, remembering where you stopped, with tags, notes, highlights and sharing."
+note = "The first visit makes your account."
+maker = "mrmn"
+licence = "AGPL-3.0"
+source = "https://codeberg.org/mrmn/PdfDing"
+docs = "https://docs.pdfding.com/getting_started/docker/"
+
+[app]
+image = "mrmn/pdfding:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://www.pdfding.com"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/home/nonroot/pdfding/db"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/media"
+inside = "/home/nonroot/pdfding/media"
+title = "PDFs"
+advanced = true
+[[app.variables]]
+name = "HOST_NAME"
+value = "{host}"
+title = "Its address"
+help = "Server names it answers to, comma-separated."
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "CSRF_COOKIE_SECURE"
+value = "FALSE"
+title = "Cookies only over HTTPS"
+help = "TRUE behind an HTTPS proxy."
+advanced = true
+choices = ["FALSE", "TRUE"]
+[[app.variables]]
+name = "SESSION_COOKIE_SECURE"
+value = "FALSE"
+title = "Session only over HTTPS"
+advanced = true
+choices = ["FALSE", "TRUE"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

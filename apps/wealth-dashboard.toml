@@ -1,0 +1,29 @@
+title = "Wealth Dashboard"
+kind = "Home"
+about = "Net-worth tracking in one SQLite file on your own server: accounts, assets and debts over time, with optional bank sync and no cloud part."
+note = "Keep the data folder in your backups; it holds the encryption key."
+maker = "halvar20000"
+licence = "AGPL-3.0"
+source = "https://github.com/halvar20000/wealth-dashboard"
+docs = "https://github.com/halvar20000/wealth-dashboard#readme"
+
+[app]
+image = "ghcr.io/halvar20000/wealth-dashboard:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/halvar20000/wealth-dashboard"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, settings and key"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

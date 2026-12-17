@@ -1,0 +1,40 @@
+title = "MediaSpecter"
+kind = "Media"
+about = "Reclaims disk space by replacing watched movies and episodes with tiny valid dummy files, keeping watch history, posters and metadata in Plex, Jellyfin or Emby."
+note = "Mount your media at the same path your media server uses."
+maker = "gillberg1111"
+licence = "MIT"
+source = "https://github.com/gillberg1111/mediaspecter"
+docs = "https://github.com/gillberg1111/mediaspecter#readme"
+
+[app]
+image = "ghcr.io/gillberg1111/mediaspecter:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/gillberg1111/mediaspecter"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config, state and poster backups"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Media"
+required = true
+[[app.variables]]
+name = "TMDB_API_KEY"
+value = ""
+title = "TMDB key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

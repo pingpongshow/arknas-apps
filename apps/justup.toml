@@ -1,0 +1,36 @@
+title = "justUp!"
+kind = "Server"
+about = "Watches websites and services and shows whether they are up, with traceroute, PDF reports, and email or Signal alerts. It pauses checks when its own connection is poor, to avoid false alarms."
+note = "Sign in as admin with the first password from its log; it asks for a new one at once. Keep a copy of the secret key: stored secrets can't be read without it."
+maker = "Gill-Bates"
+licence = "MIT"
+source = "https://github.com/Gill-Bates/justup"
+docs = "https://gill-bates.github.io/justup/"
+
+[app]
+image = "giiibates/justup:latest"
+web = "http://[IP]:[PORT:8000]/"
+options = "--init"
+[app.pages]
+project = "https://github.com/Gill-Bates/justup"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}AAAAAAAAAAAAAAAAA="
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

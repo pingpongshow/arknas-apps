@@ -1,0 +1,40 @@
+title = "Print Handy"
+kind = "Home"
+about = "A print helper for 3D printers of many brands: send a model link or STL/3MF through Discord, Telegram, Matrix or its web page and it slices, prints and tracks the job, with a bundled Spoolman."
+note = "Set the web page login in the first-run walkthrough."
+maker = "catduckgnaf"
+licence = "AGPL-3.0"
+source = "https://github.com/catduckgnaf/print-handy"
+docs = "https://github.com/catduckgnaf/print-handy#readme"
+
+[app]
+image = "ghcr.io/catduckgnaf/print-handy:latest"
+web = "http://[IP]:[PORT:8088]/"
+options = "--shm-size 256m"
+[app.pages]
+project = "https://github.com/catduckgnaf/print-handy"
+[[app.ports]]
+outside = 8088
+inside = 8088
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "State, archive, Spoolman and settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/timelapses"
+inside = "/data/timelapses"
+title = "Timelapses"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Graphics acceleration"
+advanced = true

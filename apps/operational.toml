@@ -1,0 +1,65 @@
+title = "Operational"
+kind = "Server"
+about = "Collects events from your own programs and scripts (sign-ups, webhooks, cron jobs, errors) and shows them as a live feed with push alerts."
+note = "It is two containers that belong together: Operational and its database. Make the first account on its page right after installing. Push alerts in the browser need HTTPS; the feed works over plain http."
+maker = "Operational"
+licence = "AGPL-3.0"
+source = "https://github.com/operational-co/operational.co"
+docs = "https://github.com/operational-co/operational.co#readme"
+
+[group]
+icons = { mysql = "mysql" }
+project = "https://operational.co"
+env = '''
+PORT=8291
+API_PORT=4337
+DATA={data}
+TZ={zone}
+DB_PASSWORD={secret}
+DB_ROOT_PASSWORD={secret}
+SECRET={secret:hex64}
+VAPID_PRIVATE_KEY={secret:vapid#push}
+VAPID_PUBLIC_KEY={secret#push.public}
+APP_URL=http://{host}:8291
+API_URL=http://{host}:4337
+'''
+compose = '''
+services:
+  operational:
+    image: ghcr.io/operational-co/operational.co:latest
+    ports: ["${PORT}:80", "${API_PORT}:4337"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      TZ: ${TZ}
+      DATABASE_URL: mysql://operational:${DB_PASSWORD}@mysql:3306/operational
+      APP_URL: ${APP_URL}
+      VITE_API_URL: ${API_URL}
+      VITE_PUSH_SERVER_KEY: ${VAPID_PUBLIC_KEY}
+      VAPID_EMAIL: mailto:admin@example.com
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY}
+      SECRET: ${SECRET}
+      PORT: "2000"
+      CORS: "*"
+      REMOVE_TEST_EVENTS_AFTER: "7"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: operational
+      MYSQL_USER: operational
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+'''

@@ -1,0 +1,29 @@
+title = "WhoDB"
+kind = "Server"
+about = "Browses and edits databases on a page: PostgreSQL, MySQL, MariaDB, SQLite, MongoDB, Redis and more, with charts of their tables."
+note = "Its page has no password; type the database details there."
+maker = "WhoDB"
+licence = "Apache-2.0"
+source = "https://github.com/clidey/whodb"
+docs = "https://whodb.com/docs"
+
+[app]
+image = "clidey/whodb:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://whodb.com"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Saved connections"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

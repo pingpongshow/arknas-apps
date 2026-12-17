@@ -1,0 +1,44 @@
+title = "Zandronum server"
+kind = "Games"
+about = "A server for Zandronum, which brings classic Doom online with modern features and many players."
+note = "Put your own WAD files, such as DOOM2.WAD or the free Freedoom, in the wads folder inside its folder; the server starts once one is there."
+maker = "Zandronum"
+packer = "ich777"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-zandronum"
+docs = "https://github.com/ich777/docker-zandronum#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/zandronum:latest"
+[app.pages]
+project = "https://zandronum.com"
+[[app.ports]]
+outside = 10666
+inside = 10666
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/zandronum"
+title = "Game files and settings"
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = "-port 10666 +exec server.cfg"
+title = "Start options"
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

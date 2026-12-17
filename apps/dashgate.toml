@@ -1,0 +1,40 @@
+title = "DashGate"
+kind = "Server"
+about = "A start page and gateway for your apps, with sign-in by password, LDAP or OIDC, and groups that decide who sees which app."
+note = "The first visit runs a setup wizard. Finding apps from Docker isn't used here, as it needs the Docker socket."
+maker = "Kha-kis"
+licence = "MIT"
+source = "https://github.com/Kha-kis/dashgate"
+docs = "https://github.com/Kha-kis/dashgate#readme"
+
+[app]
+image = "khak1s/dashgate:latest"
+web = "http://[IP]:[PORT:1738]/"
+[app.pages]
+project = "https://github.com/Kha-kis/dashgate"
+[[app.ports]]
+outside = 1738
+inside = 1738
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

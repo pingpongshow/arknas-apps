@@ -1,0 +1,62 @@
+title = "Amnezia Bridge"
+kind = "Server"
+about = "Connects to an AmneziaWG VPN server (IPv4, dual-stack or IPv6-only) and offers it to your devices and other programs through a SOCKS5 proxy (microsocks) and an HTTP proxy (Privoxy)."
+note = "It has no page. Put your AmneziaWG .conf file in its folder, then restart it. Traffic is forced through the tunnel unless tunnel enforcement is turned off. The proxies have no password; only the networks set here may use them. The project states no licence."
+maker = "Mainfrezzer"
+licence = "No licence given"
+source = "https://github.com/Mainfrezzer/amnezia-bridge"
+docs = "https://github.com/Mainfrezzer/amnezia-bridge#readme"
+
+[app]
+image = "ghcr.io/mainfrezzer/amnezia-bridge:latest"
+options = "--cap-add=NET_ADMIN --sysctl net.ipv4.conf.all.src_valid_mark=1"
+[app.pages]
+project = "https://github.com/Mainfrezzer/amnezia-bridge"
+[[app.ports]]
+outside = 1088
+inside = 1080
+protocol = "tcp"
+title = "SOCKS5 proxy"
+[[app.ports]]
+outside = 8267
+inside = 8080
+protocol = "tcp"
+title = "HTTP proxy"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/amnezia/amneziawg"
+title = "AmneziaWG settings"
+advanced = true
+[[app.variables]]
+name = "LAN_NETWORK"
+value = "192.168.1.0/24"
+title = "Home network"
+help = "The networks allowed to use the proxies, separated by commas."
+required = true
+[[app.variables]]
+name = "LAN_NETWORK6"
+value = "fd00::/64"
+title = "Home IPv6 network"
+advanced = true
+[[app.variables]]
+name = "HTTPPORT"
+value = "8080"
+title = "HTTP proxy port inside"
+advanced = true
+[[app.variables]]
+name = "ENABLE_RANDOM"
+value = "0"
+title = "Pick a random .conf file at start"
+choices = ["0", "1"]
+advanced = true
+[[app.variables]]
+name = "DISABLE_TUNNEL_MODE"
+value = ""
+title = "Turn off tunnel enforcement"
+help = "Any value lets traffic outside the tunnel too."
+advanced = true
+[[app.variables]]
+name = "HEALTH_URL_CHECK"
+value = ""
+title = "Health check address"
+advanced = true

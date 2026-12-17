@@ -1,0 +1,44 @@
+title = "EverShelf"
+kind = "Home"
+about = "A pantry manager: inventory with barcode scanning, expiry dates and what to eat first, a shopping list, stocktakes, an optional medicine cabinet and AI recipe ideas from Gemini, OpenAI or a local model."
+note = "Open its page; it asks for a pairing code, which is printed in its log. Settings are saved from the app into its settings folder."
+maker = "dadaloop82"
+licence = "MIT"
+source = "https://github.com/dadaloop82/EverShelf"
+docs = "https://github.com/dadaloop82/EverShelf/blob/main/docs/wiki/Installation.md"
+
+[app]
+image = "ghcr.io/dadaloop82/evershelf:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://evershelf.site/"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/www/html/data"
+title = "Database and backups"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "EVERSHELF_ENV_FILE"
+value = "/config/.env"
+title = "Settings file inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

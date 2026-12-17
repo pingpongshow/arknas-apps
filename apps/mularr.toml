@@ -1,0 +1,81 @@
+title = "Mularr"
+kind = "Downloads"
+about = "aMule with a retro-styled web page, plus an API that lets Sonarr and Radarr search and download over eD2k and Kad, with Telegram notices."
+note = "Sign in with the name and password set here. Forward the eD2k ports 4663 (TCP) and 4673 (UDP) on your router for a high ID."
+show = ["AUTH_PASSWORD", "API_KEY"]
+maker = "joecarl"
+licence = "MIT"
+source = "https://github.com/joecarl/mularr"
+docs = "https://github.com/joecarl/mularr#readme"
+
+[app]
+image = "ghcr.io/joecarl/mularr:latest"
+web = "http://[IP]:[PORT:8940]/"
+[app.pages]
+project = "https://github.com/joecarl/mularr"
+[[app.ports]]
+outside = 8940
+inside = 8940
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 4663
+inside = 4662
+protocol = "tcp"
+title = "eD2k"
+[[app.ports]]
+outside = 4673
+inside = 4672
+protocol = "udp"
+title = "eD2k (UDP)"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its own data"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "AUTH_USERNAME"
+value = "admin"
+title = "Name to sign in with"
+[[app.variables]]
+name = "AUTH_PASSWORD"
+value = "{secret}"
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "API_KEY"
+value = "{secret:len32}"
+title = "API key (for Sonarr and Radarr)"
+secret = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret:hex64}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "AMULE_INCOMING_DIR"
+value = "/downloads"
+title = "Finished downloads folder"
+advanced = true
+[[app.variables]]
+name = "AMULE_TEMP_DIR"
+value = "/downloads/.incomplete"
+title = "Unfinished downloads folder"
+advanced = true
+[[app.variables]]
+name = "TELEGRAM_BOT_TOKEN"
+value = ""
+title = "Telegram bot token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TELEGRAM_CHAT_ID"
+value = ""
+title = "Telegram chat ID"
+advanced = true

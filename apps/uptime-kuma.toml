@@ -1,0 +1,30 @@
+title = "Uptime Kuma"
+kind = "Server"
+about = "Watches whether your sites, programs and devices answer, and tells you by many ways when one is down."
+note = "The first visit to its page makes the administrator."
+maker = "Uptime Kuma"
+licence = "MIT"
+source = "https://github.com/louislam/uptime-kuma"
+docs = "https://github.com/louislam/uptime-kuma/wiki"
+help = "https://github.com/louislam/uptime-kuma/discussions"
+
+[app]
+image = "louislam/uptime-kuma:2"
+web = "http://[IP]:[PORT:3001]/"
+[app.pages]
+project = "https://uptime.kuma.pet"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

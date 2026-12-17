@@ -1,0 +1,43 @@
+title = "Gunkly"
+kind = "Home"
+about = "Tracks household chores and home upkeep: flexible schedules, taking turns, reminders and a calendar, with passkeys and two-factor sign-in, and Home Assistant if you like."
+note = "Its log shows a one-time setup code for making the admin account; restart it for a new code. It only answers at the address set below."
+maker = "NexusBetweenVoids"
+licence = "AGPL-3.0"
+source = "https://github.com/NexusBetweenVoids/gunkly"
+docs = "https://github.com/NexusBetweenVoids/gunkly#readme"
+
+[app]
+image = "gunkly/gunkly:latest"
+web = "http://[IP]:[PORT:4865]/"
+options = "--stop-timeout 40"
+[app.pages]
+project = "https://github.com/NexusBetweenVoids/gunkly"
+[[app.ports]]
+outside = 4865
+inside = 4865
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "GUNKLY_BASE_URL"
+value = "http://{host}:4865"
+title = "Address you open it by"
+help = "Exactly, with scheme and port, for example http://server:4865."
+required = true
+[[app.variables]]
+name = "GUNKLY_SECRET_KEYS"
+value = "1:{secret}AAAAAAAAAAAAAAAAA="
+title = "Encryption key"
+help = "Keep a copy: without it two-factor secrets can't be read."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

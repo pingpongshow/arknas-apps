@@ -1,0 +1,29 @@
+title = "VoceChat"
+kind = "Server"
+about = "A small chat server for a family, team or website: channels, direct messages, files and apps for phones and computers."
+note = "The first visit to its page makes the administrator. Its image is free for non-commercial use."
+maker = "VoceChat"
+licence = "Big Time Public License 2.0; image CC BY-NC 4.0"
+source = "https://github.com/Privoce/vocechat-server-rust"
+docs = "https://doc.voce.chat"
+
+[app]
+image = "privoce/vocechat-server:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://voce.chat"
+[[app.ports]]
+outside = 3009
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/vocechat-server/data"
+title = "Its messages and files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

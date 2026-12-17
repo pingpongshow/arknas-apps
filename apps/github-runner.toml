@@ -1,0 +1,57 @@
+title = "GitHub Actions Runner"
+kind = "Server"
+about = "Runs the GitHub Actions jobs of your repositories or organisation on this server."
+note = "It can control Docker on this server. It has no page. It controls Docker, so jobs can start containers, and so can anyone who can change your workflows."
+maker = "myoung34"
+licence = "MIT"
+source = "https://github.com/myoung34/docker-github-actions-runner"
+docs = "https://github.com/myoung34/docker-github-actions-runner/wiki/Usage"
+needs = ["A GitHub repository or organisation."]
+
+[app]
+image = "myoung34/github-runner:latest"
+[app.pages]
+project = "https://github.com/myoung34/docker-github-actions-runner"
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "For jobs that use containers."
+advanced = true
+[[app.variables]]
+name = "RUNNER_SCOPE"
+value = "repo"
+title = "For what"
+choices = ["repo", "org"]
+[[app.variables]]
+name = "REPO_URL"
+value = ""
+title = "Repository"
+help = "Such as https://github.com/owner/repo, when it's for one repository."
+[[app.variables]]
+name = "ORG_NAME"
+value = ""
+title = "Organisation"
+help = "When it's for an organisation."
+[[app.variables]]
+name = "ACCESS_TOKEN"
+value = ""
+title = "Access token"
+help = "A GitHub token with the rights repo, or admin:org for an organisation."
+secret = true
+required = true
+[[app.variables]]
+name = "RUNNER_NAME"
+value = "arknas"
+title = "Name of the runner"
+[[app.variables]]
+name = "LABELS"
+value = ""
+title = "Labels"
+help = "Several with commas between them."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

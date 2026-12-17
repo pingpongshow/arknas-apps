@@ -1,0 +1,30 @@
+title = "zurg"
+kind = "Media"
+about = "Serves your Real-Debrid library as a WebDAV folder, with a dashboard; mounted with rclone, Plex, Jellyfin, Emby and Infuse read it like a normal drive."
+note = "Needs a Real-Debrid account and API token. Mount its WebDAV (port 10004, /dav) with rclone to use it in a media server. Free to use; its source isn't public."
+maker = "debridmediamanager"
+licence = "Proprietary, free"
+source = "https://github.com/debridmediamanager/zurg-testing"
+docs = "https://github.com/debridmediamanager/zurg-testing#readme"
+
+[app]
+image = "ghcr.io/debridmediamanager/zurg-public:latest"
+web = "http://[IP]:[PORT:10004]/"
+[app.pages]
+project = "https://zurg.debridmediamanager.com/"
+[[app.ports]]
+outside = 10004
+inside = 9999
+protocol = "tcp"
+title = "Dashboard and WebDAV"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "TOKEN"
+value = ""
+title = "Real-Debrid API token"
+secret = true
+required = true

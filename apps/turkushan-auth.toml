@@ -1,0 +1,66 @@
+title = "turkushan-auth"
+kind = "Server"
+about = "A sign-in portal for forward auth in front of your subdomains: people register, you approve who may open which site, and one sign-in covers all of them."
+note = "Needs a reverse proxy with forward auth, such as Nginx Proxy Manager."
+show = ["ADMIN_PASSWORD"]
+maker = "turkushan490"
+licence = "MIT"
+source = "https://github.com/turkushan490/turkushan-auth"
+docs = "https://github.com/turkushan490/turkushan-auth#readme"
+
+[app]
+image = "ghcr.io/turkushan490/turkushan-auth:latest"
+web = "http://[IP]:[PORT:3010]/"
+[app.pages]
+project = "https://github.com/turkushan490/turkushan-auth"
+[[app.ports]]
+outside = 3010
+inside = 3010
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and key"
+advanced = true
+[[app.variables]]
+name = "APP_URL"
+value = ""
+title = "Public address of the portal"
+help = "For example https://auth.example.com"
+required = true
+[[app.variables]]
+name = "ADMIN_USER"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "COOKIE_DOMAIN"
+value = ""
+title = "Cookie domain"
+advanced = true
+[[app.variables]]
+name = "TRUSTED_PROXIES"
+value = "172.16.0.0/12"
+title = "Trusted proxies"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

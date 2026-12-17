@@ -1,0 +1,51 @@
+title = "tinyMediaManager"
+kind = "Media"
+about = "Organises films and TV shows: it finds their details, pictures and subtitles, renames the files and writes NFO files for Kodi, Jellyfin, Emby and Plex, in a window in the browser."
+note = "Some features need a paid licence. The page asks for the password made up for you."
+show = ["PASSWORD"]
+maker = "tinyMediaManager"
+licence = "Apache-2.0"
+source = "https://gitlab.com/tinyMediaManager/tinyMediaManager"
+docs = "https://www.tinymediamanager.org/docs/docker"
+
+[app]
+image = "tinymediamanager/tinymediamanager:latest"
+web = "http://[IP]:[PORT:4008]/"
+[app.pages]
+project = "https://www.tinymediamanager.org"
+[[app.ports]]
+outside = 4008
+inside = 4000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Films and TV shows"
+required = true
+[[app.variables]]
+name = "PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you."
+secret = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

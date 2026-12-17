@@ -1,0 +1,24 @@
+title = "shortipy"
+kind = "Home"
+about = "shortipy is a small link shortener written in Python with Flask."
+note = "Its page has no password; only use it at home."
+maker = "maschhoff"
+licence = "GPL-3.0"
+source = "https://github.com/maschhoff/shortipy"
+docs = "https://github.com/maschhoff/shortipy#readme"
+
+[app]
+image = "knex666/shortipy:latest"
+web = "http://[IP]:[PORT:4322]/"
+[app.pages]
+project = "https://github.com/maschhoff/shortipy"
+[[app.ports]]
+outside = 4322
+inside = 4321
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/source/data"
+title = "Links"
+advanced = true

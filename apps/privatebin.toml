@@ -1,0 +1,29 @@
+title = "PrivateBin"
+kind = "Server"
+about = "Shares text and files by a link, encrypted in the browser, so the server can't read them; they can end after one view."
+maker = "PrivateBin"
+licence = "Zlib"
+source = "https://github.com/PrivateBin/PrivateBin"
+docs = "https://github.com/PrivateBin/PrivateBin/wiki"
+
+[app]
+image = "privatebin/nginx-fpm-alpine:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://privatebin.info"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/srv/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

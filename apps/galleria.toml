@@ -1,0 +1,39 @@
+title = "Galleria"
+kind = "Media"
+about = "A photo and video portfolio: organise albums, publish a gallery, share private media and manage users, with video processing built in."
+note = "The first visit makes the administrator, so open it straight away. Upload photos in the admin panel at /admin and publish albums when ready."
+maker = "BuiltByTed"
+licence = "GPL-3.0"
+source = "https://github.com/BuiltByTed/Galleria"
+docs = "https://hub.docker.com/r/tedcharles/galleria"
+
+[app]
+image = "tedcharles/galleria:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/BuiltByTed/Galleria"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its photos, videos and database"
+advanced = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "GALLERIA_SUPERVISED"
+value = "1"
+title = "Supervised mode"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

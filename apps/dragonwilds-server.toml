@@ -1,0 +1,71 @@
+title = "RuneScape: Dragonwilds server"
+kind = "Games"
+about = "A dedicated server for RuneScape: Dragonwilds, the survival and crafting game, so your world goes on without the host player."
+note = "The game files are downloaded at the first start and can be large; that start takes a while. Your Player ID is at the bottom of the game's Settings menu."
+show = ["ADMIN_PASSWORD"]
+maker = "Jagex"
+packer = "indifferentbroccoli"
+licence = "The game's own licence"
+source = "https://github.com/indifferentbroccoli/runescape-dragonwilds-server-docker"
+docs = "https://github.com/indifferentbroccoli/runescape-dragonwilds-server-docker#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "indifferentbroccoli/runescape-dragonwilds-server-docker:latest"
+options = "--stop-timeout 30"
+[app.pages]
+project = "https://dragonwilds.runescape.com/"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/steam/server-files"
+title = "Game files, saves and settings"
+advanced = true
+[[app.variables]]
+name = "OWNER_ID"
+value = ""
+title = "Your Player ID"
+required = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "SERVER_NAME"
+value = "Dragonwilds server"
+title = "Server name"
+[[app.variables]]
+name = "DEFAULT_WORLD_NAME"
+value = "MyWorld"
+title = "World name"
+[[app.variables]]
+name = "WORLD_PASSWORD"
+value = ""
+title = "World password"
+help = "Empty for an open world."
+secret = true
+[[app.variables]]
+name = "MAX_PLAYERS"
+value = "6"
+title = "Most players"
+[[app.variables]]
+name = "UPDATE_ON_START"
+value = "true"
+title = "Update at start"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

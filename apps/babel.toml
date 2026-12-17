@@ -1,0 +1,80 @@
+title = "Babel"
+kind = "Media"
+about = "Finds episodes in your library that only have subtitles, not a dub in your language, and has Sonarr search for dubbed versions; made with anime in mind."
+note = "Give it Sonarr and Plex or Jellyfin; it can also work with a media server alone. Mount the media at the same path Sonarr uses, or set the path prefix."
+maker = "TheRealShadoh"
+licence = "MIT"
+source = "https://github.com/TheRealShadoh/babel"
+docs = "https://github.com/TheRealShadoh/babel#readme"
+
+[app]
+image = "therealshadoh/babel:latest"
+web = "http://[IP]:[PORT:8686]/"
+[app.pages]
+project = "https://github.com/TheRealShadoh/babel"
+[[app.ports]]
+outside = 8686
+inside = 8686
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Series"
+required = true
+read_only = true
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+[[app.variables]]
+name = "SONARR_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+[[app.variables]]
+name = "JELLYFIN_URL"
+value = ""
+title = "Jellyfin address"
+advanced = true
+[[app.variables]]
+name = "JELLYFIN_API_KEY"
+value = ""
+title = "Jellyfin API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TARGET_LANGUAGE"
+value = "eng"
+title = "Dub language"
+help = "ISO 639-2 code, such as eng or deu."
+[[app.variables]]
+name = "ANIME_FILTER"
+value = "type"
+title = "Series to scan"
+help = "type for anime series, all, or tag:YourTag."
+advanced = true
+[[app.variables]]
+name = "SONARR_PATH_PREFIX"
+value = ""
+title = "Sonarr path prefix"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

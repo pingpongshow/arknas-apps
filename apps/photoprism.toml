@@ -2,6 +2,7 @@ title = "PhotoPrism"
 kind = "Media"
 about = "Shows your photos and videos, finds faces, places and things in them, and keeps them in albums."
 note = "Sign in as admin with the password in its settings. The first look at many photos takes hours."
+show = ["PHOTOPRISM_ADMIN_PASSWORD"]
 maker = "PhotoPrism"
 licence = "AGPL-3.0"
 source = "https://github.com/photoprism/photoprism"
@@ -11,8 +12,8 @@ needs = ["At least 3 GB of memory."]
 
 [app]
 image = "photoprism/photoprism:latest"
+user = "99:100"
 web = "http://[IP]:[PORT:2342]/"
-options = "--user 99:100"
 [app.pages]
 project = "https://www.photoprism.app"
 [[app.ports]]

@@ -1,0 +1,103 @@
+title = "Reclaimarr"
+kind = "Media"
+about = "Frees disk space on a media server by deleting the least-watched and oldest films and shows through Radarr and Sonarr, ranked on Jellyfin and Jellystat watch history."
+note = "It has no page. It deletes media: it starts in dry-run mode, which only logs what it would delete; check the log before you turn dry run off. Uses API keys for Jellyfin, Jellystat, Jellyseerr, Radarr and Sonarr. The project states no licence."
+maker = "Okhr"
+licence = "No licence given"
+source = "https://github.com/Okhr/reclaimarr"
+docs = "https://github.com/Okhr/reclaimarr#readme"
+
+[app]
+image = "ghcr.io/okhr/reclaimarr:latest"
+[app.pages]
+project = "https://github.com/Okhr/reclaimarr"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.variables]]
+name = "JELLYFIN_URL"
+value = ""
+title = "Jellyfin address"
+help = "For example http://192.168.1.10:8096"
+required = true
+[[app.variables]]
+name = "JELLYFIN_API_KEY"
+value = ""
+title = "Jellyfin API key"
+secret = true
+required = true
+[[app.variables]]
+name = "JELLYSTAT_URL"
+value = ""
+title = "Jellystat address"
+help = "For example http://192.168.1.10:3000"
+required = true
+[[app.variables]]
+name = "JELLYSTAT_API_KEY"
+value = ""
+title = "Jellystat API key"
+secret = true
+required = true
+[[app.variables]]
+name = "JELLYSEERR_URL"
+value = ""
+title = "Jellyseerr address"
+help = "For example http://192.168.1.10:5055"
+required = true
+[[app.variables]]
+name = "JELLYSEERR_API_KEY"
+value = ""
+title = "Jellyseerr API key"
+secret = true
+required = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+help = "For example http://192.168.1.10:7878"
+required = true
+[[app.variables]]
+name = "RADARR_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true
+required = true
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+help = "For example http://192.168.1.10:8989"
+required = true
+[[app.variables]]
+name = "SONARR_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+required = true
+[[app.variables]]
+name = "MEDIA_PATH"
+value = "/media"
+title = "Media folder inside"
+advanced = true
+[[app.variables]]
+name = "DRY_RUN"
+value = "true"
+title = "Dry run"
+help = "true only logs; false deletes."
+[[app.variables]]
+name = "TARGET_USAGE"
+value = "80"
+title = "Target disk use (%)"
+advanced = true
+[[app.variables]]
+name = "MIN_AGE_DAYS"
+value = "90"
+title = "Minimum age (days)"
+advanced = true
+[[app.variables]]
+name = "CRON_SCHEDULE"
+value = "0 3 * * *"
+title = "Schedule (cron)"
+advanced = true

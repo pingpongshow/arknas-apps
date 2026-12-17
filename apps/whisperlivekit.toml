@@ -1,0 +1,25 @@
+title = "WhisperLiveKit"
+kind = "Server"
+about = "Real-time local speech-to-text with streaming recognition, speaker labels and translation, plus OpenAI- and Deepgram-compatible APIs."
+note = "Needs an Nvidia card and the Nvidia driver plugin. The browser microphone needs HTTPS, so use it through your own HTTPS proxy."
+maker = "QuentinFuxa"
+licence = "Apache-2.0"
+source = "https://github.com/QuentinFuxa/WhisperLiveKit"
+docs = "https://github.com/QuentinFuxa/WhisperLiveKit#readme"
+
+[app]
+image = "ghcr.io/quentinfuxa/whisperlivekit:latest"
+web = "http://[IP]:[PORT:8000]/"
+options = "--gpus all"
+[app.pages]
+project = "https://github.com/QuentinFuxa/WhisperLiveKit"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

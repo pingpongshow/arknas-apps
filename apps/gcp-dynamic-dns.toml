@@ -1,0 +1,37 @@
+title = "Google Cloud dynamic DNS"
+kind = "Server"
+about = "Keeps Google Cloud DNS records pointing at this network's public IP address, checking on a schedule."
+note = "Needs a Google Cloud service account with DNS rights; paste its whole JSON key below."
+maker = "b1tsized"
+licence = "Apache-2.0"
+source = "https://github.com/b1tsized/gcp-dynamic-dns"
+docs = "https://github.com/b1tsized/gcp-dynamic-dns#readme"
+
+[app]
+image = "b1tsized/gcp-dynamic-dns:latest"
+command = "sync"
+[app.pages]
+project = "https://github.com/b1tsized/gcp-dynamic-dns"
+[[app.variables]]
+name = "DNS_NAMES"
+value = ""
+title = "DNS names"
+help = "Separated by spaces, each ending with a dot, such as home.example.com."
+required = true
+[[app.variables]]
+name = "GOOGLE_PROJECT"
+value = ""
+title = "Google Cloud project ID"
+required = true
+[[app.variables]]
+name = "GOOGLE_CREDENTIALS_JSON"
+value = ""
+title = "Service account key (JSON)"
+required = true
+secret = true
+[[app.variables]]
+name = "MODE"
+value = "service"
+title = "How to find the address"
+choices = ["service"]
+advanced = true

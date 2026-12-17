@@ -1,0 +1,25 @@
+title = "Mainsail"
+kind = "Home"
+about = "A web page for 3D printers running Klipper: control, print queue, camera, console and config editing."
+note = "Its page asks for the address of the printer's Moonraker."
+maker = "Mainsail"
+licence = "GPL-3.0"
+source = "https://github.com/mainsail-crew/mainsail"
+docs = "https://docs.mainsail.xyz"
+needs = ["A 3D printer with Klipper and Moonraker."]
+
+[app]
+image = "ghcr.io/mainsail-crew/mainsail:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://mainsail.xyz"
+[[app.ports]]
+outside = 8227
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

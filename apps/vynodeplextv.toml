@@ -1,0 +1,35 @@
+title = "Afterglow TV"
+kind = "Media"
+about = "Turns your Plex libraries into linear TV channels with a full guide, live tuning, catch-up, favourites and broadcast-style presentation."
+maker = "minerport"
+licence = "GPL-3.0"
+source = "https://github.com/minerport/VynodePlexTV"
+docs = "https://github.com/minerport/VynodePlexTV#readme"
+
+[app]
+image = "ghcr.io/minerport/vynodeplextv:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+options = "--security-opt no-new-privileges --cap-drop ALL"
+[app.pages]
+project = "https://github.com/minerport/VynodePlexTV"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and credentials"
+advanced = true
+[[app.variables]]
+name = "APP_ORIGIN"
+value = "auto"
+title = "Browser origin"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

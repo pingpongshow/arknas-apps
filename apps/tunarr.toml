@@ -1,0 +1,29 @@
+title = "Tunarr"
+kind = "Media"
+about = "Makes live TV channels from your Plex, Jellyfin or Emby films and series, for Plex, Jellyfin or any IPTV player."
+maker = "Tunarr"
+licence = "Zlib"
+source = "https://github.com/chrisbenincasa/tunarr"
+docs = "https://tunarr.com"
+needs = ["Plex, Jellyfin or Emby."]
+
+[app]
+image = "chrisbenincasa/tunarr:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://tunarr.com"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page and channels"
+[[app.folders]]
+outside = "{data}"
+inside = "/config/tunarr"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

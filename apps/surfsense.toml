@@ -1,0 +1,55 @@
+title = "SurfSense"
+kind = "Server"
+about = "An open-source alternative to NotebookLM and Perplexity: chat with your documents and connected sources like search engines, Slack, Notion, YouTube and GitHub, using your own AI models."
+note = "Set a password on its page on first open."
+maker = "MODSetter"
+licence = "Apache-2.0"
+source = "https://github.com/MODSetter/SurfSense"
+docs = "https://www.surfsense.com/docs"
+
+[app]
+image = "ghcr.io/modsetter/surfsense:latest"
+web = "http://[IP]:[PORT:80]/"
+options = "--stop-timeout 30"
+[app.pages]
+project = "https://www.surfsense.com"
+[[app.ports]]
+outside = 4929
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 4943
+inside = 443
+protocol = "tcp"
+title = "HTTPS"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "SURFSENSE_LOCAL_PUBLIC_PORT"
+value = "4929"
+title = "Page port"
+advanced = true
+[[app.variables]]
+name = "SURFSENSE_HTTPS_PORT"
+value = "4943"
+title = "HTTPS port"
+advanced = true
+[[app.variables]]
+name = "SURFSENSE_ALLOWED_HOSTS"
+value = ""
+title = "Allowed host names"
+advanced = true
+[[app.variables]]
+name = "SURFSENSE_TLS"
+value = ""
+title = "HTTPS mode"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,82 @@
+title = "Filehub"
+kind = "Files"
+about = "A file browser for several users: share files with users or by public link, preview photos and videos, edit office files, WebDAV, quotas and optional single sign-on."
+note = "On the first start it writes the admin password to admin-credentials.txt in its folder; sign in as admin and change it under Settings."
+maker = "ericleung001"
+licence = "Apache-2.0"
+source = "https://github.com/ericleung001/nas-filehub"
+docs = "https://github.com/ericleung001/nas-filehub#readme"
+
+[app]
+image = "ericleung001/nas-filehub:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/ericleung001/nas-filehub"
+[[app.ports]]
+outside = 8088
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, thumbnails and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data/files"
+title = "Files"
+required = true
+[[app.variables]]
+name = "ADMIN_USER"
+value = "admin"
+title = "Admin user"
+advanced = true
+[[app.variables]]
+name = "DATA_ROOT"
+value = "/data/files"
+title = "Files inside"
+advanced = true
+[[app.variables]]
+name = "DB_PATH"
+value = "/data/filehub.db"
+title = "Database inside"
+advanced = true
+[[app.variables]]
+name = "THUMB_CACHE_DIR"
+value = "/data/thumbs"
+title = "Thumbnails inside"
+advanced = true
+[[app.variables]]
+name = "CREDENTIALS_FILE"
+value = "/data/admin-credentials.txt"
+title = "Credentials file inside"
+advanced = true
+[[app.variables]]
+name = "DOTENV_FILE"
+value = "/data/.env"
+title = "Settings file inside"
+advanced = true
+[[app.variables]]
+name = "SECURE_COOKIES"
+value = "false"
+title = "Secure cookies"
+help = "true once it is served over HTTPS."
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

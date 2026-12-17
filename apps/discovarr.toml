@@ -1,0 +1,29 @@
+title = "Discovarr"
+kind = "Media"
+about = "Discover movies and TV shows and request them: approved requests go to Radarr and Sonarr, and their status is followed until they are ready to watch."
+note = "Open its page to make the admin account."
+maker = "DaPrKid"
+licence = "MIT"
+source = "https://github.com/DaPrKid/Discovarr"
+docs = "https://github.com/DaPrKid/Discovarr#readme"
+
+[app]
+image = "ghcr.io/daprkid/discovarr:latest"
+web = "http://[IP]:[PORT:5057]/"
+[app.pages]
+project = "https://github.com/DaPrKid/Discovarr"
+[[app.ports]]
+outside = 5057
+inside = 5057
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Users, requests and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

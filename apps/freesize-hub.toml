@@ -1,0 +1,59 @@
+title = "FreeSize Hub"
+kind = "Files"
+about = "One dashboard for the storage of all your devices: phones, PCs and servers running FreeSize report their disks, biggest folders and cleanup candidates to it."
+note = "Sign-in goes through Authentik; set up an OIDC provider there first. Serves HTTPS with its own certificate."
+maker = "McGeaverBeaver"
+licence = "GPL-3.0"
+source = "https://github.com/McGeaverBeaver/FreeSize"
+docs = "https://github.com/McGeaverBeaver/FreeSize#readme"
+
+[app]
+image = "ghcr.io/mcgeaverbeaver/freesize-hub:latest"
+web = "https://[IP]:[PORT:9090]/"
+[app.pages]
+project = "https://github.com/McGeaverBeaver/FreeSize"
+[[app.ports]]
+outside = 9090
+inside = 9090
+protocol = "tcp"
+title = "Dashboard and device reports"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and key"
+advanced = true
+[[app.variables]]
+name = "FREESIZE_HUB_URL"
+value = "https://{host}:9090"
+title = "Its address"
+[[app.variables]]
+name = "FREESIZE_OIDC_ISSUER"
+value = ""
+title = "Authentik issuer address"
+required = true
+[[app.variables]]
+name = "FREESIZE_OIDC_CLIENT_ID"
+value = ""
+title = "Client ID"
+required = true
+[[app.variables]]
+name = "FREESIZE_OIDC_CLIENT_SECRET"
+value = ""
+title = "Client secret"
+secret = true
+required = true
+[[app.variables]]
+name = "FREESIZE_ADMIN_GROUP"
+value = "freesize-admins"
+title = "Admin group"
+advanced = true
+[[app.variables]]
+name = "FREESIZE_VIEWER_GROUP"
+value = "freesize-viewers"
+title = "Viewer group"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,112 @@
+title = "AzuraRelay"
+kind = "Media"
+about = "A relay for an AzuraCast radio server elsewhere: it carries the same stations on its own Icecast servers, so listeners can tune in through it, and reports its listeners back to AzuraCast."
+note = "The stations use the same ports as on the AzuraCast server (8000, 8010 and so on). Listeners reach it only at the relay address you give, usually one open to the internet."
+maker = "AzuraCast"
+licence = "AGPL-3.0"
+source = "https://github.com/AzuraCast/AzuraRelay"
+docs = "https://github.com/AzuraCast/AzuraRelay#readme"
+needs = ["An AzuraCast server and an API key from it."]
+
+[app]
+image = "ghcr.io/azuracast/relay:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://www.azuracast.com"
+[[app.ports]]
+outside = 8286
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Station"
+[[app.ports]]
+outside = 8010
+inside = 8010
+protocol = "tcp"
+title = "Station"
+[[app.ports]]
+outside = 8020
+inside = 8020
+protocol = "tcp"
+title = "Station"
+[[app.ports]]
+outside = 8030
+inside = 8030
+protocol = "tcp"
+title = "Station"
+[[app.ports]]
+outside = 8040
+inside = 8040
+protocol = "tcp"
+title = "Station"
+[[app.ports]]
+outside = 8050
+inside = 8050
+protocol = "tcp"
+title = "Station"
+[[app.ports]]
+outside = 8060
+inside = 8060
+protocol = "tcp"
+title = "Station"
+[[app.ports]]
+outside = 8070
+inside = 8070
+protocol = "tcp"
+title = "Station"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Station"
+[[app.ports]]
+outside = 8100
+inside = 8100
+protocol = "tcp"
+title = "Station"
+[[app.folders]]
+outside = "{data}/stations"
+inside = "/var/app/stations"
+title = "Stations"
+advanced = true
+[[app.folders]]
+outside = "{data}/tmp"
+inside = "/var/app/www_tmp"
+title = "Its working files"
+advanced = true
+[[app.variables]]
+name = "AZURACAST_BASE_URL"
+value = ""
+title = "Address of the AzuraCast server"
+help = "With https://, such as https://radio.example.com."
+required = true
+[[app.variables]]
+name = "AZURACAST_API_KEY"
+value = ""
+title = "API key from AzuraCast"
+secret = true
+required = true
+[[app.variables]]
+name = "AZURARELAY_NAME"
+value = "Relay"
+title = "Name of this relay"
+[[app.variables]]
+name = "AZURARELAY_BASE_URL"
+value = ""
+title = "Address listeners reach this relay at"
+help = "Such as http://relay.example.com."
+required = true
+[[app.variables]]
+name = "AZURARELAY_IS_PUBLIC"
+value = "true"
+title = "Show it to listeners"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

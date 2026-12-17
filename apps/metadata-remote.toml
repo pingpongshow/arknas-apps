@@ -1,0 +1,40 @@
+title = "Metadata Remote"
+kind = "Media"
+about = "Edits audio file tags in the browser on a headless server: titles, artists, albums and album art for MP3, FLAC, OGG, M4A and more, with bulk edits, tag suggestions, renames and an edit history."
+note = "Open its page; it edits the files in the music folder directly, so keep a backup."
+maker = "wow-signal-dev"
+licence = "AGPL-3.0"
+source = "https://github.com/wow-signal-dev/metadata-remote"
+docs = "https://github.com/wow-signal-dev/metadata-remote#installation"
+
+[app]
+image = "ghcr.io/wow-signal-dev/metadata-remote:latest"
+web = "http://[IP]:[PORT:8338]/"
+[app.pages]
+project = "https://github.com/wow-signal-dev/metadata-remote"
+[[app.ports]]
+outside = 8338
+inside = 8338
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music folder"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

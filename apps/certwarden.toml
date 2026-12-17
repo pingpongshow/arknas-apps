@@ -1,0 +1,41 @@
+title = "Cert Warden"
+kind = "Server"
+about = "Gets and renews Let's Encrypt and other ACME certificates in one place, and hands each server its key and certificate over an API with its own key."
+note = "It isn't open source and is free for personal use only. Sign in as admin with the password password, then change it under Settings."
+maker = "gregtwallace"
+licence = "Free for personal, non-commercial use"
+source = "https://github.com/gregtwallace/certwarden"
+docs = "https://www.certwarden.com/docs/getting_started/installing/"
+
+[app]
+image = "ghcr.io/gregtwallace/certwarden:latest"
+web = "http://[IP]:[PORT:4050]/"
+[app.pages]
+project = "https://www.certwarden.com"
+[[app.ports]]
+outside = 4050
+inside = 4050
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 4055
+inside = 4055
+protocol = "tcp"
+title = "Web page over https"
+advanced = true
+[[app.ports]]
+outside = 4060
+inside = 4060
+protocol = "tcp"
+title = "HTTP-01 challenges"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database, settings and certificates"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

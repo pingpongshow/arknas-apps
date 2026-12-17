@@ -1,0 +1,110 @@
+title = "Jellysweep"
+kind = "Media"
+about = "Cleans old and unwatched media out of a Jellyfin library by rules per library, through Sonarr and Radarr, with a grace period, keep requests from users, Leaving collections and shorter delays as the disk fills."
+note = "It starts in dry-run mode. Put your Jellyfin, Sonarr, Radarr, Jellyseerr and Jellystat addresses and API keys and your library names in config.yml in its folder, then set dry_run to false and restart it. Sign in with a Jellyfin account."
+maker = "jon4hz"
+licence = "GPL-3.0"
+source = "https://github.com/jon4hz/jellysweep"
+docs = "https://github.com/jon4hz/jellysweep#readme"
+
+[app]
+image = "ghcr.io/jon4hz/jellysweep:latest"
+web = "http://[IP]:[PORT:3002]/"
+[app.pages]
+project = "https://github.com/jon4hz/jellysweep"
+[[app.ports]]
+outside = 3050
+inside = 3002
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config.yml"
+inside = "/app/config.yml"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yml"
+text = """
+log_level: "info"
+dry_run: true
+listen: "0.0.0.0:3002"
+cleanup_schedule: "0 */12 * * *"
+cleanup_mode: "keep_seasons"
+keep_count: 1
+session_key: "{secret}"
+secure_cookies: false
+server_url: "http://{host}:3050"
+
+database:
+  type: "sqlite"
+  path: "./data/jellysweep.db"
+
+auth:
+  jellyfin:
+    enabled: true
+
+jellyfin:
+  url: "http://{host}:8096"
+  api_key: "your-jellyfin-api-key"
+
+leaving_collections_enabled: true
+leaving_collections_movie_name: "Leaving Movies"
+leaving_collections_tv_name: "Leaving TV Shows"
+
+libraries:
+  "Movies":
+    enabled: true
+    cleanup_delay: 60
+    protection_period: 90
+    filter:
+      content_age_threshold: 120
+      last_stream_threshold: 90
+      exclude_tags:
+        - "keep"
+    disk_usage_thresholds:
+      - usage_percent: 85.0
+        max_cleanup_delay: 14
+      - usage_percent: 95.0
+        max_cleanup_delay: 2
+  "TV Shows":
+    enabled: true
+    cleanup_delay: 60
+    protection_period: 90
+    filter:
+      content_age_threshold: 120
+      last_stream_threshold: 90
+      exclude_tags:
+        - "keep"
+    disk_usage_thresholds:
+      - usage_percent: 85.0
+        max_cleanup_delay: 14
+      - usage_percent: 95.0
+        max_cleanup_delay: 2
+
+jellyseerr:
+  url: "http://{host}:5055"
+  api_key: "your-jellyseerr-api-key"
+
+sonarr:
+  url: "http://{host}:8989"
+  api_key: "your-sonarr-api-key"
+
+radarr:
+  url: "http://{host}:7878"
+  api_key: "your-radarr-api-key"
+
+jellystat:
+  url: "http://{host}:3001"
+  api_key: "your-jellystat-api-key"
+"""

@@ -1,0 +1,81 @@
+title = "Repair Hub"
+kind = "Home"
+about = "Repair notes and workshop management: vehicle records with VIN lookup, recalls and fuel data, a fault code lookup, repair guides, estimates and invoices."
+note = "Sign in as admin with the generated password."
+show = ["DJANGO_SUPERUSER_PASSWORD"]
+maker = "aon082910"
+licence = "MIT"
+source = "https://github.com/aon082910/repair-hub"
+docs = "https://github.com/aon082910/repair-hub#readme"
+
+[app]
+image = "allornothing/repair-hub:latest"
+web = "http://[IP]:[PORT:8045]/"
+[app.pages]
+project = "https://github.com/aon082910/repair-hub"
+[[app.ports]]
+outside = 8045
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and uploads"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "DJANGO_SECRET_KEY"
+value = "{secret:hex64}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DJANGO_SUPERUSER_USERNAME"
+value = "admin"
+title = "Admin user name"
+[[app.variables]]
+name = "DJANGO_SUPERUSER_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "DJANGO_ALLOWED_HOSTS"
+value = "*"
+title = "Allowed host names"
+advanced = true
+[[app.variables]]
+name = "EMAIL_HOST"
+value = ""
+title = "SMTP server"
+advanced = true
+[[app.variables]]
+name = "EMAIL_PORT"
+value = "587"
+title = "SMTP port"
+advanced = true
+[[app.variables]]
+name = "EMAIL_HOST_USER"
+value = ""
+title = "SMTP user name"
+advanced = true
+[[app.variables]]
+name = "EMAIL_HOST_PASSWORD"
+value = ""
+title = "SMTP password"
+secret = true
+advanced = true

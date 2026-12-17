@@ -1,0 +1,28 @@
+title = "decide"
+kind = "Media"
+about = "A swipe-to-match film picker for your Plex library: two to four people swipe through the same small deck until you agree on what to watch."
+maker = "hk21x"
+licence = "MIT"
+source = "https://github.com/hk21x/decide"
+docs = "https://github.com/hk21x/decide#readme"
+
+[app]
+image = "ghcr.io/hk21x/decide:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/hk21x/decide"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and artwork"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

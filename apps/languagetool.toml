@@ -1,0 +1,41 @@
+title = "LanguageTool"
+kind = "Server"
+about = "Checks spelling, grammar and style in more than 20 languages, for browser add-ons, office programs and other programs that ask it."
+note = "No web page. Set the server address in the LanguageTool add-on to http://the server's address:8033/v2."
+maker = "LanguageTooler"
+packer = "Erikvl87"
+licence = "LGPL-2.1"
+source = "https://github.com/Erikvl87/docker-languagetool"
+docs = "https://github.com/Erikvl87/docker-languagetool#readme"
+
+[app]
+image = "erikvl87/languagetool:latest"
+[app.pages]
+project = "https://languagetool.org"
+[[app.ports]]
+outside = 8033
+inside = 8010
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/ngrams"
+title = "n-gram data"
+help = "Optional n-gram files for better checks; set the variable below when they're here."
+advanced = true
+[[app.variables]]
+name = "Java_Xmx"
+value = "1g"
+title = "Most memory"
+advanced = true
+[[app.variables]]
+name = "langtool_languageModel"
+value = ""
+title = "n-gram folder"
+help = "/ngrams when n-gram data is there."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,43 @@
+title = "PeaNUT"
+kind = "Server"
+about = "Shows the state of your UPS on a page and in charts: battery, load and time left, from a NUT server."
+note = "Add ArkNAS's own NUT server on its page: this server's address and port 3493, with UPS sharing turned on in ArkNAS."
+show = ["WEB_PASSWORD"]
+maker = "PeaNUT"
+licence = "Apache-2.0"
+source = "https://github.com/Brandawg93/PeaNUT"
+docs = "https://github.com/Brandawg93/PeaNUT#readme"
+needs = ["A UPS connected to ArkNAS, or another NUT server."]
+
+[app]
+image = "brandawg93/peanut:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Brandawg93/PeaNUT"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "WEB_USERNAME"
+value = "admin"
+title = "Name to sign in with"
+[[app.variables]]
+name = "WEB_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

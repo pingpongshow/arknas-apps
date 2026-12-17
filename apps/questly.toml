@@ -1,0 +1,47 @@
+title = "Questly"
+kind = "Home"
+about = "A family points-and-rewards app: quests and chores earn points that children trade for rewards, with daily and weekly resets, made for phones."
+note = "It is two containers that belong together: Questly and its database. Open it from phones on the home network; it can be added to the home screen."
+maker = "mahansford"
+licence = "AGPL-3.0"
+source = "https://github.com/mahansford/questly"
+docs = "https://github.com/mahansford/questly#readme"
+
+[group]
+icons = { mongo = "mongodb" }
+project = "https://github.com/mahansford/questly"
+env = '''
+PORT=37000
+DATA={data}
+KEY={secret}{secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: ghcr.io/mahansford/questly:latest
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      SECRET_KEY: ${KEY}
+      MONGO_URI: mongodb://mongo:27017/
+      MONGO_DB: questly
+      TZ: ${TZ}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+  mongo:
+    image: mongo:7
+    command: ["--quiet", "--logpath", "/dev/null"]
+    volumes:
+      - ${DATA}/database:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+'''

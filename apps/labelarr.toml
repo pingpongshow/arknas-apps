@@ -1,0 +1,68 @@
+title = "Labelarr"
+kind = "Media"
+about = "Adds TMDb keywords to your Plex movies and shows as labels, so you can search and filter by them."
+note = "Needs a Plex token and a TMDb read access token."
+maker = "nullable-eth"
+licence = "MIT"
+source = "https://github.com/nullable-eth/labelarr"
+docs = "https://github.com/nullable-eth/labelarr#readme"
+
+[app]
+image = "ghcr.io/nullable-eth/labelarr:latest"
+user = "99:100"
+[app.pages]
+project = "https://github.com/nullable-eth/labelarr"
+[[app.ports]]
+outside = 9098
+inside = 9090
+protocol = "tcp"
+title = "Webhook"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "PLEX_SERVER"
+value = ""
+title = "Plex address"
+required = true
+[[app.variables]]
+name = "PLEX_PORT"
+value = "32400"
+title = "Plex port"
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+required = true
+[[app.variables]]
+name = "TMDB_READ_ACCESS_TOKEN"
+value = ""
+title = "TMDb read access token"
+secret = true
+required = true
+[[app.variables]]
+name = "PLEX_REQUIRES_HTTPS"
+value = "false"
+title = "Plex needs https"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "PROCESS_TIMER"
+value = "1h"
+title = "Run every"
+advanced = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/data"
+title = "Data folder"
+advanced = true
+[[app.variables]]
+name = "WEBHOOK_ENABLED"
+value = "false"
+title = "Webhook"
+choices = ["false", "true"]
+advanced = true

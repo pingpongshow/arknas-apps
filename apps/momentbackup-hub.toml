@@ -1,0 +1,50 @@
+title = "MomentBackup Hub"
+kind = "Server"
+about = "Shows which of your computers running MomentBackup are backed up, due, overdue or failing. It stores no backup data itself."
+note = "Make the owner account on the first visit to its page (self-signed certificate). Computers send status reports; commands work only after you approve pairing on each computer. Closed source; the Hub is free, the MomentBackup program on the computers is paid."
+maker = "MomentBackup (Watari Labs)"
+licence = "Proprietary"
+source = "https://momentbackup.com/hub/"
+docs = "https://momentbackup.com/hub/"
+
+[app]
+image = "ghcr.io/momentbackup/momentbackup-hub:1.0"
+web = "https://[IP]:[PORT:8675]/"
+[app.pages]
+project = "https://momentbackup.com/hub/"
+[[app.ports]]
+outside = 8675
+inside = 8675
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Hub data"
+advanced = true
+[[app.variables]]
+name = "MBHUB_PUBLIC_URL"
+value = "https://{host}:8675"
+title = "Hub address"
+help = "The address computers use to reach it."
+[[app.variables]]
+name = "MBHUB_HEARTBEAT"
+value = "on"
+title = "Machine reporting"
+choices = ["on", "off"]
+advanced = true
+[[app.variables]]
+name = "MBHUB_SCAN_PATHS"
+value = ""
+title = "Backup folders to scan"
+advanced = true
+[[app.variables]]
+name = "MBHUB_TLS"
+value = "self-signed"
+title = "TLS"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

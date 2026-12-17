@@ -1,0 +1,59 @@
+title = "Nightscout"
+kind = "Home"
+about = "Shows continuous glucose monitor readings live in the browser and on phones and watches, with alarms, treatments, reports and an API that many diabetes apps and devices upload to."
+note = "It is two containers that belong together: Nightscout and its MongoDB database. Sign in with the API secret below; uploaders use it too. By default nobody sees the data without it. Its database needs a CPU with AVX."
+maker = "Nightscout"
+licence = "AGPL-3.0"
+source = "https://github.com/nightscout/cgm-remote-monitor"
+docs = "https://nightscout.github.io/"
+
+[group]
+icons = { mongo = "mongodb" }
+project = "https://nightscout.github.io/"
+env = '''
+PORT=1337
+DATA={data}
+API_SECRET={secret}
+ENABLE=careportal rawbg iob
+TZ={zone}
+'''
+compose = '''
+services:
+  nightscout:
+    image: nightscout/cgm-remote-monitor:latest
+    ports: ["${PORT}:1337"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:1337]/"
+    environment:
+      TZ: ${TZ}
+      NODE_ENV: production
+      INSECURE_USE_HTTP: "true"
+      NIGHTSCOUT_HOSTNAME: 0.0.0.0
+      MONGO_CONNECTION: mongodb://mongo:27017/nightscout
+      API_SECRET: ${API_SECRET}
+      ENABLE: ${ENABLE}
+      AUTH_DEFAULT_ROLES: denied
+    depends_on: [mongo]
+    restart: unless-stopped
+  mongo:
+    image: mongo:5.0.32
+    ulimits:
+      nofile:
+        soft: 64000
+        hard: 64000
+    volumes:
+      - ${DATA}/mongo:/data/db
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "API_SECRET"
+title = "API secret"
+help = "At least 12 characters. Sign-in and uploaders use it."
+kind = "secret"
+
+[[group.asks]]
+name = "ENABLE"
+title = "Features"
+help = "Plugins to turn on, separated by spaces."
+kind = "text"

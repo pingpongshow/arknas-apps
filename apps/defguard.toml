@@ -1,0 +1,63 @@
+title = "defguard"
+kind = "Server"
+about = "A zero-trust WireGuard VPN with multi-factor authentication on every connection, plus an identity provider with OpenID Connect, LDAP sync and hardware keys."
+note = "It is two containers that belong together: defguard and Postgres. Sign in as admin with the password chosen here. The VPN itself needs the defguard Gateway app. Its enterprise features have their own licence."
+show = ["ADMIN_PASSWORD"]
+maker = "defguard"
+licence = "AGPL-3.0 and defguard Enterprise License"
+source = "https://github.com/defguard/defguard"
+docs = "https://docs.defguard.net"
+
+[group]
+icons = { db = "postgres" }
+project = "https://defguard.net"
+env = '''
+PORT=8000
+GRPC_PORT=50055
+HOST={host}
+DATA={data}
+DB_PASSWORD={secret}
+SECRET_KEY={secret}{secret}
+AUTH_SECRET={secret}{secret}
+GATEWAY_SECRET={secret}{secret}
+YUBIBRIDGE_SECRET={secret}{secret}
+ADMIN_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  core:
+    image: ghcr.io/defguard/defguard:latest
+    ports: ["${PORT}:8000", "${GRPC_PORT}:50055"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      DEFGUARD_DB_HOST: db
+      DEFGUARD_DB_PORT: "5432"
+      DEFGUARD_DB_USER: defguard
+      DEFGUARD_DB_PASSWORD: ${DB_PASSWORD}
+      DEFGUARD_DB_NAME: defguard
+      DEFGUARD_SECRET_KEY: ${SECRET_KEY}
+      DEFGUARD_AUTH_SECRET: ${AUTH_SECRET}
+      DEFGUARD_GATEWAY_SECRET: ${GATEWAY_SECRET}
+      DEFGUARD_YUBIBRIDGE_SECRET: ${YUBIBRIDGE_SECRET}
+      DEFGUARD_URL: http://${HOST}:${PORT}
+      DEFGUARD_DEFAULT_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      TZ: ${TZ}
+    depends_on: [db]
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: defguard
+      POSTGRES_USER: defguard
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "ADMIN_PASSWORD"
+title = "Admin password"
+kind = "secret"

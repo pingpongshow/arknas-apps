@@ -1,0 +1,65 @@
+title = "Youtarr"
+kind = "Downloads"
+about = "Downloads YouTube channels and videos you choose on a schedule with yt-dlp, with thumbnails and metadata for Plex, Jellyfin and Emby."
+note = "It is two containers that belong together: Youtarr and its database. Make the administrator at the first visit."
+maker = "DialmasterOrg"
+licence = "ISC"
+source = "https://github.com/DialmasterOrg/Youtarr"
+docs = "https://github.com/DialmasterOrg/Youtarr/tree/main/docs"
+
+[group]
+icons = { youtarr-db = "mariadb" }
+project = "https://github.com/DialmasterOrg/Youtarr"
+env = '''
+PORT=3087
+DATA={data}
+DB_PASSWORD={secret}
+VIDEOS=/mnt/user/Video/YouTube
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  youtarr:
+    image: dialmaster/youtarr:latest
+    ports: ["${PORT}:3011"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3011]/"
+    environment:
+      TZ: ${TZ}
+      IN_DOCKER_CONTAINER: "1"
+      DB_HOST: youtarr-db
+      DB_PORT: "3306"
+      DB_USER: youtarr
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: youtarr
+      YOUTUBE_OUTPUT_DIR: ${VIDEOS}
+    volumes:
+      - ${VIDEOS}:/usr/src/app/data
+      - ${DATA}/images:/app/server/images
+      - ${DATA}/config:/app/config
+      - ${DATA}/jobs:/app/jobs
+    depends_on:
+      youtarr-db:
+        condition: service_healthy
+    restart: unless-stopped
+  youtarr-db:
+    image: mariadb:11
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: youtarr
+      MARIADB_USER: youtarr
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "VIDEOS"
+title = "Folder for the videos"
+kind = "folder"

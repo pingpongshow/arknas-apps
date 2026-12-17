@@ -1,0 +1,48 @@
+title = "Ferret"
+kind = "Home"
+about = "A home inventory for everything you own: places, boxes, photos, receipts and warranties, with barcode scanning on the phone and sharing in a household."
+note = "The first account made is the server admin. Make the key file under Settings, Server, Access, Keys and keep it off the server; without it, uploaded files can't be read."
+maker = "ferret-project"
+licence = "MIT"
+source = "https://github.com/ferret-project/ferret"
+docs = "https://github.com/ferret-project/ferret#run-it-docker"
+
+[app]
+image = "ghcr.io/ferret-project/ferret:latest"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://github.com/ferret-project/ferret"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its database and files"
+advanced = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/backups"
+title = "Backups"
+advanced = true
+[[app.variables]]
+name = "PUBLIC_URL"
+value = "http://{host}:8787"
+title = "Its address"
+[[app.variables]]
+name = "ALLOW_SIGNUP"
+value = "true"
+title = "Allow sign-up"
+choices = ["true", "false"]
+[[app.variables]]
+name = "DATA_DIR"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

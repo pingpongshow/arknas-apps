@@ -1,0 +1,35 @@
+title = "Beszel agent"
+kind = "Server"
+about = "The agent that reports this server's CPU, memory, disks, network and temperatures to a Beszel hub."
+note = "Uses host networking, which its docs need to see the server's own network and disks; it listens on port 45876. Copy the key from the hub's Add system window. Container statistics would need the Docker socket, which it isn't given."
+maker = "henrygd"
+licence = "MIT"
+source = "https://github.com/henrygd/beszel"
+docs = "https://beszel.dev/guide/agent-installation"
+
+[app]
+network = "host"
+image = "henrygd/beszel-agent:latest"
+[app.pages]
+project = "https://beszel.dev"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/beszel-agent"
+title = "Its identity"
+advanced = true
+[[app.variables]]
+name = "KEY"
+value = ""
+title = "Hub's public key"
+help = "From Add system in the Beszel hub."
+required = true
+[[app.variables]]
+name = "LISTEN"
+value = "45876"
+title = "Port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

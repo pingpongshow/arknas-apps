@@ -1,0 +1,50 @@
+title = "iSputnik.video"
+kind = "Media"
+about = "The video add-on for iSputnik.home: scans, describes and plays films and series, behind the home server, which shows them."
+note = "Install iSputnik.home first. In home, under Settings, Apps, Video, make the secret and paste it below; then save this app's address there and test the connection. It has no page of its own."
+maker = "isputnikdotnet"
+licence = "AGPL-3.0"
+source = "https://github.com/isputnikdotnet/isputnik.video"
+docs = "https://github.com/isputnikdotnet/isputnik.video#readme"
+
+[app]
+image = "ghcr.io/isputnikdotnet/isputnik.video:latest"
+[app.pages]
+project = "https://github.com/isputnikdotnet/isputnik.video"
+[[app.ports]]
+outside = 4300
+inside = 4300
+protocol = "tcp"
+title = "Connection for iSputnik.home"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Catalog and pictures"
+advanced = true
+[[app.folders]]
+outside = "{data}/transcode"
+inside = "/transcode"
+title = "Scratch space for converting"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Videos"
+required = true
+read_only = true
+[[app.variables]]
+name = "GATEWAY_SECRET"
+value = ""
+title = "Secret from iSputnik.home"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel GPU"
+advanced = true

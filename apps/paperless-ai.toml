@@ -1,0 +1,40 @@
+title = "Paperless-AI"
+kind = "Files"
+about = "Lets an AI model read your Paperless documents and give them titles, tags and correspondents, and answer questions about them."
+note = "The first visit to its page sets it up with the address of Paperless, its token and an AI, such as Ollama or OpenAI."
+maker = "Paperless-AI"
+licence = "MIT"
+source = "https://github.com/clusterzx/paperless-ai"
+docs = "https://github.com/clusterzx/paperless-ai/wiki"
+needs = ["Paperless-ngx.", "Ollama or an account at an AI provider."]
+
+[app]
+image = "clusterzx/paperless-ai:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/clusterzx/paperless-ai"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

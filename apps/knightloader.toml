@@ -1,0 +1,50 @@
+title = "KnightLoader"
+kind = "Downloads"
+about = "A download manager for file hosters, debrid services, torrents, Usenet and video sites, with a browser extension and apps; it can take over JDownloader's settings."
+note = "Downloads go to the downloads folder."
+maker = "junkerderprovinz"
+licence = "AGPL-3.0"
+source = "https://github.com/junkerderprovinz/knightloader"
+docs = "https://github.com/junkerderprovinz/knightloader#readme"
+
+[app]
+image = "ghcr.io/junkerderprovinz/knightloader:latest"
+web = "http://[IP]:[PORT:8749]/"
+[app.pages]
+project = "https://github.com/junkerderprovinz/knightloader"
+[[app.ports]]
+outside = 8749
+inside = 8749
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

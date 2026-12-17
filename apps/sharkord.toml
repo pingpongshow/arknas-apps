@@ -1,0 +1,39 @@
+title = "Sharkord"
+kind = "Server"
+about = "A small chat server for groups: text channels, voice, video and screen sharing, in the browser or its desktop app."
+note = "At the first start it shows a secret owner token once in its log at Docker; keep it safe, it gives full control. Port 40000 carries voice and video."
+maker = "Sharkord"
+licence = "MIT"
+source = "https://github.com/Sharkord/sharkord"
+docs = "https://sharkord.com/docs"
+
+[app]
+image = "sharkord/sharkord:latest"
+web = "http://[IP]:[PORT:4991]/"
+[app.pages]
+project = "https://sharkord.com"
+[[app.ports]]
+outside = 4991
+inside = 4991
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 40000
+inside = 40000
+protocol = "udp"
+title = "Voice and video"
+[[app.ports]]
+outside = 40000
+inside = 40000
+protocol = "tcp"
+title = "Voice and video"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/bun/.config/sharkord"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

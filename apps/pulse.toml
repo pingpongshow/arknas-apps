@@ -1,0 +1,29 @@
+title = "Pulse"
+kind = "Server"
+about = "Watches Proxmox servers, their machines and containers, Docker hosts and backups on one page, with alerts."
+note = "The first visit asks for a one-time code: run /app/pulse bootstrap-token in its console at Docker."
+maker = "Pulse"
+licence = "MIT"
+source = "https://github.com/rcourtman/Pulse"
+docs = "https://github.com/rcourtman/Pulse/tree/main/docs"
+
+[app]
+image = "rcourtman/pulse:latest"
+web = "http://[IP]:[PORT:7655]/"
+[app.pages]
+project = "https://github.com/rcourtman/Pulse"
+[[app.ports]]
+outside = 7655
+inside = 7655
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings and history"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

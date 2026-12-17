@@ -1,0 +1,72 @@
+title = "WGDashboard"
+kind = "Server"
+about = "Runs WireGuard and AmneziaWG tunnels and manages them from a page: peers, QR codes, share links, traffic, jobs and two-factor sign-in."
+note = "ArkNAS keeps UDP 51820 for its own WireGuard, so this tunnel is reached on 51821 outside; put that port in the peers' endpoint. Ports of more tunnels must be added here too."
+show = ["password"]
+maker = "donaldzou"
+licence = "Apache-2.0"
+source = "https://github.com/WGDashboard/WGDashboard"
+docs = "https://github.com/WGDashboard/WGDashboard/blob/main/docker/README.md"
+
+[app]
+image = "ghcr.io/wgdashboard/wgdashboard:latest"
+web = "http://[IP]:[PORT:10086]/"
+options = "--cap-add NET_ADMIN"
+[app.pages]
+project = "https://wgdashboard.dev"
+[[app.ports]]
+outside = 10086
+inside = 10086
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 51821
+inside = 51820
+protocol = "udp"
+title = "WireGuard"
+[[app.folders]]
+outside = "{data}/wireguard"
+inside = "/etc/wireguard"
+title = "WireGuard configs"
+advanced = true
+[[app.folders]]
+outside = "{data}/amneziawg"
+inside = "/etc/amnezia/amneziawg"
+title = "AmneziaWG configs"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its database and settings"
+advanced = true
+[[app.variables]]
+name = "username"
+value = "admin"
+title = "Sign-in name"
+[[app.variables]]
+name = "password"
+value = "{secret}"
+title = "Sign-in password"
+secret = true
+[[app.variables]]
+name = "public_ip"
+value = ""
+title = "Public address"
+help = "For the peer configs; found by itself if empty."
+advanced = true
+[[app.variables]]
+name = "global_dns"
+value = "9.9.9.9"
+title = "DNS for peers"
+advanced = true
+[[app.variables]]
+name = "wg_autostart"
+value = ""
+title = "Tunnel to start by itself"
+help = "For example wg0."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

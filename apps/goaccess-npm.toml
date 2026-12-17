@@ -1,0 +1,57 @@
+title = "GoAccess for Nginx Proxy Manager"
+kind = "Server"
+about = "Shows live statistics of the visits to your proxied sites from the logs of Nginx Proxy Manager: visitors, pages, referrers, browsers, status codes and more."
+note = "Choose the log folder of Nginx Proxy Manager (its data folder's logs). Sign in with the user name and password set here."
+show = ["BASIC_AUTH_PASSWORD"]
+maker = "Xavier Hernandez"
+licence = "MIT"
+source = "https://github.com/xavier-hernandez/goaccess-for-nginxproxymanager"
+docs = "https://github.com/xavier-hernandez/goaccess-for-nginxproxymanager#readme"
+
+[app]
+image = "xavierh/goaccess-for-nginxproxymanager:latest"
+web = "http://[IP]:[PORT:7880]/"
+[app.pages]
+project = "https://github.com/xavier-hernandez/goaccess-for-nginxproxymanager"
+[[app.ports]]
+outside = 7881
+inside = 7880
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/opt/log"
+title = "Logs of Nginx Proxy Manager"
+required = true
+read_only = true
+[[app.variables]]
+name = "LOG_TYPE"
+value = "NPM"
+title = "Kind of logs"
+choices = ["NPM", "NPM+R", "TRAEFIK", "NCSA_COMBINED", "CUSTOM"]
+[[app.variables]]
+name = "BASIC_AUTH"
+value = "True"
+title = "Sign-in"
+advanced = true
+choices = ["True", "False"]
+[[app.variables]]
+name = "BASIC_AUTH_USERNAME"
+value = "admin"
+title = "User name"
+[[app.variables]]
+name = "BASIC_AUTH_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "SKIP_ARCHIVED_LOGS"
+value = "False"
+title = "Skip archived logs"
+advanced = true
+choices = ["True", "False"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

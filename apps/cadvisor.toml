@@ -1,0 +1,47 @@
+title = "cAdvisor"
+kind = "Server"
+about = "Measures what each container uses of processor, memory, disks and network, and shows it."
+note = "It can control Docker on this server. It reads Docker's files and the server's hardware, read-only, to measure the containers. It runs without full access, so it doesn't measure the processes inside containers. ArkNAS shows the use of each container too, at Docker."
+maker = "Google"
+licence = "Apache-2.0"
+source = "https://github.com/google/cadvisor"
+docs = "https://github.com/google/cadvisor/tree/master/docs"
+
+[app]
+image = "ghcr.io/google/cadvisor:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/google/cadvisor"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/sys"
+inside = "/sys"
+title = "The server's hardware"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/var/lib/docker"
+inside = "/var/lib/docker"
+title = "Docker's files"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/dev/disk"
+inside = "/dev/disk"
+title = "Disks"
+read_only = true
+advanced = true
+[[app.devices]]
+outside = "/dev/kmsg"
+title = "Messages of the kernel"
+advanced = true

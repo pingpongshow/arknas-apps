@@ -1,0 +1,88 @@
+title = "Crustation"
+kind = "Games"
+about = "A control panel for Minecraft, Rust, Enshrouded and RuneScape: Dragonwilds servers: one program runs the game servers and serves the web page, with backups."
+note = "Sign in with the admin user and password set here. Ports for the first server of each game are open; more servers need their own ports."
+show = ["CRUSTATION_ADMIN_PASSWORD"]
+maker = "juddisjudd"
+licence = "AGPL-3.0"
+source = "https://github.com/juddisjudd/crustation"
+docs = "https://github.com/juddisjudd/crustation#readme"
+
+[app]
+image = "ghcr.io/juddisjudd/crustation:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--stop-timeout 120"
+[app.pages]
+project = "https://github.com/juddisjudd/crustation"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 25565
+inside = 25565
+protocol = "tcp"
+title = "Minecraft Java"
+[[app.ports]]
+outside = 19132
+inside = 19132
+protocol = "udp"
+title = "Minecraft Bedrock"
+[[app.ports]]
+outside = 28015
+inside = 28015
+protocol = "udp"
+title = "Rust game"
+[[app.ports]]
+outside = 28017
+inside = 28017
+protocol = "udp"
+title = "Rust query"
+[[app.ports]]
+outside = 28083
+inside = 28083
+protocol = "tcp"
+title = "Rust+ app"
+[[app.ports]]
+outside = 15637
+inside = 15637
+protocol = "udp"
+title = "Enshrouded"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "udp"
+title = "Dragonwilds game"
+[[app.ports]]
+outside = 8888
+inside = 8888
+protocol = "udp"
+title = "Dragonwilds beacon"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Config and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/servers"
+inside = "/servers"
+title = "Game servers"
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/backups"
+title = "Backups"
+[[app.variables]]
+name = "CRUSTATION_ADMIN_USERNAME"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "CRUSTATION_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

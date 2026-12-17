@@ -1,0 +1,59 @@
+title = "WeKan"
+kind = "Server"
+about = "Boards with cards in lists, to plan work alone or in a team (kanban)."
+note = "It is two containers that belong together: WeKan and its database. The first account made is the administrator. If you open it by another address than this server's, change Its address."
+maker = "WeKan"
+licence = "MIT"
+source = "https://github.com/wekan/wekan"
+docs = "https://github.com/wekan/wekan/wiki"
+
+[group]
+icons = { database = "mongodb" }
+project = "https://wekan.fi"
+env = '''
+PORT=8080
+DATA={data}
+URL=http://{host}:8080
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: ghcr.io/wekan/wekan:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    volumes:
+      - ${DATA}/files:/data
+    environment:
+      TZ: ${TZ}
+      ROOT_URL: ${URL}
+      PORT: "8080"
+      MONGO_URL: mongodb://database:27017/wekan?replicaSet=rs0
+      WRITABLE_PATH: /data
+      WITH_API: "true"
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+  database:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - ${DATA}/database:/data/db
+    environment:
+      TZ: ${TZ}
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status().ok } catch (e) { rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'database:27017'}]}).ok }"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

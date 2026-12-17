@@ -1,0 +1,29 @@
+title = "RSS-Bridge"
+kind = "Server"
+about = "Makes RSS feeds from sites and social networks that have none, for any news reader."
+maker = "RSS-Bridge"
+licence = "Unlicense"
+source = "https://github.com/RSS-Bridge/rss-bridge"
+docs = "https://rss-bridge.github.io/rss-bridge/"
+
+[app]
+image = "rssbridge/rss-bridge:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://rss-bridge.org"
+[[app.ports]]
+outside = 3000
+inside = 80
+protocol = "tcp"
+title = "Web page and feeds, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+help = "config.ini.php and whitelist.txt go here."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

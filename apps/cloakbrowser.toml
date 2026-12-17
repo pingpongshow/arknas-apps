@@ -1,0 +1,47 @@
+title = "CloakBrowser"
+kind = "Server"
+about = "A Chromium browser with its fingerprints changed in the source, served over the Chrome DevTools Protocol for Playwright, Puppeteer and other automation tools."
+note = "Needs a licence key, free with an e-mail address at cloakbrowser.dev. The browser itself is closed source and downloads at first start. Port 9224 has no password; only use it at home."
+maker = "CloakHQ"
+licence = "MIT"
+source = "https://github.com/CloakHQ/CloakBrowser"
+docs = "https://github.com/CloakHQ/CloakBrowser#readme"
+
+[app]
+image = "cloakhq/cloakbrowser:latest"
+command = "cloakserve"
+options = "--shm-size 2g"
+[app.pages]
+project = "https://cloakbrowser.dev/"
+[[app.ports]]
+outside = 9224
+inside = 9222
+protocol = "tcp"
+title = "DevTools (CDP)"
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/root/.cloakbrowser"
+title = "Browser download"
+advanced = true
+[[app.folders]]
+outside = "{data}/profile"
+inside = "/profile"
+title = "Profile"
+advanced = true
+[[app.variables]]
+name = "CLOAKBROWSER_LICENSE_KEY"
+value = ""
+title = "Licence key"
+required = true
+secret = true
+[[app.variables]]
+name = "CLOAKBROWSER_AUTO_UPDATE"
+value = "true"
+title = "Update the browser"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "CLOAKSERVE_IDLE_TIMEOUT"
+value = "180"
+title = "Close after idle seconds"
+advanced = true

@@ -1,0 +1,73 @@
+title = "Octo-Fiesta"
+kind = "Media"
+about = "A Subsonic API proxy for Navidrome: when a song isn't in your library it is fetched from Deezer, Qobuz or another service and added."
+note = "Needs Navidrome and an account with a music service; point your Subsonic app at this proxy."
+maker = "V1ck3s"
+licence = "GPL-3.0"
+source = "https://github.com/V1ck3s/octo-fiesta"
+docs = "https://github.com/V1ck3s/octo-fiesta#readme"
+
+[app]
+image = "ghcr.io/v1ck3s/octo-fiesta:latest"
+[app.pages]
+project = "https://github.com/V1ck3s/octo-fiesta"
+[[app.ports]]
+outside = 5274
+inside = 8080
+protocol = "tcp"
+title = "Subsonic API"
+[[app.folders]]
+outside = ""
+inside = "/app/downloads"
+title = "Music downloads"
+required = true
+[[app.variables]]
+name = "Subsonic__Url"
+value = "http://{host}:4533"
+title = "Navidrome address"
+[[app.variables]]
+name = "Subsonic__MusicService"
+value = "Deezer"
+title = "Music service"
+choices = ["Deezer", "Qobuz", "Tidal", "SquidWTF", "Yandex"]
+[[app.variables]]
+name = "SUBSONIC_ADMIN_USERNAME"
+value = ""
+title = "Navidrome admin user"
+[[app.variables]]
+name = "SUBSONIC_ADMIN_PASSWORD"
+value = ""
+title = "Navidrome admin password"
+secret = true
+[[app.variables]]
+name = "Deezer__Arl"
+value = ""
+title = "Deezer ARL token"
+secret = true
+[[app.variables]]
+name = "Qobuz__UserAuthToken"
+value = ""
+title = "Qobuz token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "Qobuz__UserId"
+value = ""
+title = "Qobuz user ID"
+advanced = true
+[[app.variables]]
+name = "Library__DownloadPath"
+value = "/app/downloads"
+title = "Download path"
+advanced = true
+[[app.variables]]
+name = "Subsonic__StorageMode"
+value = "Permanent"
+title = "Storage mode"
+advanced = true
+choices = ["Permanent", "Cache"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

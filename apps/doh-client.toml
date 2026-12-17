@@ -1,0 +1,40 @@
+title = "DoH Client"
+kind = "Server"
+about = "A DNS server that sends every query on over DNS over HTTPS, by default to Google's and DNS.SB's resolvers with ECS off."
+note = "Point your devices' or router's DNS at this server. Change the resolvers in its settings file. It builds the DoH client at first start. The project states no licence."
+maker = "m13253 (dns-over-https)"
+packer = "ich777"
+licence = "No licence given"
+source = "https://github.com/ich777/docker-DoH-Client"
+docs = "https://github.com/ich777/docker-DoH-Client#readme"
+
+[app]
+image = "ghcr.io/ich777/doh-client:latest"
+options = "--cap-add=NET_ADMIN --sysctl net.ipv4.ip_unprivileged_port_start=0"
+[app.pages]
+project = "https://github.com/m13253/dns-over-https"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "udp"
+title = "DNS"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "tcp"
+title = "DNS (TCP)"
+[[app.folders]]
+outside = "{data}"
+inside = "/DoH"
+title = "Program and settings"
+advanced = true
+[[app.variables]]
+name = "DoH_V"
+value = "latest"
+title = "DoH client version"
+advanced = true
+[[app.variables]]
+name = "GO_DL_URL"
+value = "https://dl.google.com/go/go1.13.1.linux-amd64.tar.gz"
+title = "Go download address"
+advanced = true

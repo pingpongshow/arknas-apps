@@ -1,0 +1,35 @@
+title = "Docling Serve"
+kind = "Server"
+about = "An API that turns documents into structured text: PDF, Word, PowerPoint, HTML and images to Markdown, JSON or HTML, with layout, tables and OCR, plus a small web page for trying conversions."
+note = "Its web page is at /ui and the API docs at /docs. Set an API key if other apps call it. This is the CPU build."
+maker = "Docling project"
+licence = "MIT"
+source = "https://github.com/docling-project/docling-serve"
+docs = "https://github.com/docling-project/docling-serve/blob/main/docs/configuration.md"
+
+[app]
+image = "ghcr.io/docling-project/docling-serve-cpu:latest"
+web = "http://[IP]:[PORT:5001]/ui"
+[app.pages]
+project = "https://github.com/docling-project/docling"
+[[app.ports]]
+outside = 5001
+inside = 5001
+protocol = "tcp"
+title = "Web page and API"
+[[app.variables]]
+name = "DOCLING_SERVE_ENABLE_UI"
+value = "true"
+title = "Serve the web page"
+choices = ["true", "false"]
+[[app.variables]]
+name = "DOCLING_SERVE_API_KEY"
+value = ""
+title = "API key"
+help = "Requests must then send it in X-Api-Key."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

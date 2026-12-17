@@ -1,0 +1,42 @@
+title = "DokuWiki"
+kind = "Server"
+about = "A simple wiki that keeps its pages as text files, with no database, for notes and manuals."
+note = "The first visit to /install.php sets it up."
+maker = "DokuWiki"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/dokuwiki/dokuwiki"
+docs = "https://www.dokuwiki.org/manual"
+help = "https://forum.dokuwiki.org"
+
+[app]
+image = "lscr.io/linuxserver/dokuwiki:latest"
+web = "http://[IP]:[PORT:80]/install.php"
+[app.pages]
+project = "https://www.dokuwiki.org"
+[[app.ports]]
+outside = 8121
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its pages and settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

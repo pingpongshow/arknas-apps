@@ -1,0 +1,40 @@
+title = "ezBookkeeping"
+kind = "Home"
+about = "A household money book: accounts, transactions, budgets and charts, with apps-like pages for phones and imports from banks."
+note = "The first visit to its page lets you sign up. Untested: user override."
+maker = "ezBookkeeping"
+licence = "MIT"
+source = "https://github.com/mayswind/ezbookkeeping"
+docs = "https://ezbookkeeping.mayswind.net"
+
+[app]
+image = "mayswind/ezbookkeeping:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://ezbookkeeping.mayswind.net"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/ezbookkeeping/data"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/storage"
+inside = "/ezbookkeeping/storage"
+title = "Receipts and pictures"
+advanced = true
+[[app.folders]]
+outside = "{data}/log"
+inside = "/ezbookkeeping/log"
+title = "Its logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

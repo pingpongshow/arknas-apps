@@ -1,0 +1,26 @@
+title = "audio.cpp"
+kind = "Server"
+about = "Runs speech, voice and audio models locally (text-to-speech, speech-to-text and more) on the processor, with a web page to manage models and an audio API."
+note = "This is the processor-only build. Models download from its page."
+maker = "ShugoAI"
+licence = "Apache-2.0"
+source = "https://github.com/0xShug0/audio.cpp"
+docs = "https://github.com/0xShug0/audio.cpp#readme"
+
+[app]
+image = "ghcr.io/0xshug0/audio.cpp:full-cpu"
+web = "http://[IP]:[PORT:6974]/"
+user = "99:100"
+command = "server --ui --ui-management --host 0.0.0.0 --port 8080 --backend cpu"
+[app.pages]
+project = "https://github.com/0xShug0/audio.cpp"
+[[app.ports]]
+outside = 6974
+inside = 8080
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/models"
+title = "Models"
+advanced = true

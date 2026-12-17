@@ -1,0 +1,55 @@
+title = "MetaDen"
+kind = "Media"
+about = "Renames film files and folders from IMDb details with a template of your own, fetches posters from TMDb and can undo every rename."
+note = "It needs your own TMDb and OMDb API keys. The films folder is read and written."
+maker = "exarkun10"
+licence = "MIT"
+source = "https://github.com/exarkun10/metaden"
+docs = "https://github.com/exarkun10/metaden#readme"
+
+[app]
+image = "exarkun10/metaden:latest"
+web = "http://[IP]:[PORT:8265]/"
+[app.pages]
+project = "https://github.com/exarkun10/metaden"
+[[app.ports]]
+outside = 8265
+inside = 8265
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Films"
+required = true
+[[app.variables]]
+name = "TMDB_API_KEY"
+value = ""
+title = "TMDb API key"
+secret = true
+[[app.variables]]
+name = "OMDB_API_KEY"
+value = ""
+title = "OMDb API key"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,56 @@
+title = "ring-mqtt"
+kind = "Home"
+about = "Brings Ring alarms, cameras, doorbells and lights into Home Assistant and other MQTT programs, with live video."
+note = "Signs in to your Ring account: open its page on port 55123 to sign in. Set the MQTT address of your broker below."
+maker = "tsightler"
+licence = "MIT"
+source = "https://github.com/tsightler/ring-mqtt"
+docs = "https://github.com/tsightler/ring-mqtt/wiki"
+needs = ["An MQTT broker.", "A Ring account."]
+
+[app]
+image = "tsightler/ring-mqtt:latest"
+web = "http://[IP]:[PORT:55123]/"
+[app.pages]
+project = "https://github.com/tsightler/ring-mqtt"
+[[app.ports]]
+outside = 55123
+inside = 55123
+protocol = "tcp"
+title = "Sign-in page"
+[[app.ports]]
+outside = 8557
+inside = 8554
+protocol = "tcp"
+title = "Camera streams (RTSP)"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "MQTT_URL"
+value = "mqtt://192.168.1.10:1883"
+title = "MQTT broker"
+help = "Such as mqtt://user:password@192.168.1.10:1883."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.json"
+text = """
+{
+  "mqtt_url": "{env:MQTT_URL}",
+  "enable_cameras": true,
+  "enable_modes": false,
+  "enable_panic": false,
+  "hass_topic": "homeassistant/status",
+  "ring_topic": "ring",
+  "location_ids": []
+}
+"""

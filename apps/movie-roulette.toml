@@ -1,0 +1,29 @@
+title = "Movie Roulette"
+kind = "Media"
+about = "Picks a random film from your Plex, Jellyfin or Emby library, with filters, and can start it on your TV."
+note = "The first visit opens its settings to add a media server; sign-in can be turned on there. Starting films on an Apple TV or LG TV needs the server's own network, which this setup doesn't use."
+maker = "sahara101"
+licence = "MIT"
+source = "https://github.com/sahara101/Movie-Roulette"
+docs = "https://github.com/sahara101/Movie-Roulette#readme"
+
+[app]
+image = "ghcr.io/sahara101/movie-roulette:latest"
+web = "http://[IP]:[PORT:4000]/"
+[app.pages]
+project = "https://github.com/sahara101/Movie-Roulette"
+[[app.ports]]
+outside = 4000
+inside = 4000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

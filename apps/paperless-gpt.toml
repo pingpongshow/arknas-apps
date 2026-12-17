@@ -1,0 +1,61 @@
+title = "paperless-gpt"
+kind = "Files"
+about = "Lets a language model give your Paperless documents titles, tags and correspondents, and read bad scans again, with your review on its page."
+note = "It has no sign-in, so only use it at home. Documents tagged paperless-gpt in Paperless appear on its page."
+maker = "paperless-gpt"
+licence = "MIT"
+source = "https://github.com/icereed/paperless-gpt"
+docs = "https://github.com/icereed/paperless-gpt#readme"
+needs = ["Paperless-ngx.", "Ollama or an account at an AI provider."]
+
+[app]
+image = "icereed/paperless-gpt:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/icereed/paperless-gpt"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/prompts"
+title = "Prompts"
+advanced = true
+[[app.variables]]
+name = "PAPERLESS_BASE_URL"
+value = "http://{host}:8000"
+title = "Address of Paperless"
+required = true
+[[app.variables]]
+name = "PAPERLESS_API_TOKEN"
+value = ""
+title = "Paperless token"
+help = "From your profile in Paperless."
+secret = true
+required = true
+[[app.variables]]
+name = "LLM_PROVIDER"
+value = "ollama"
+title = "AI provider"
+choices = ["ollama", "openai", "mistral", "anthropic"]
+[[app.variables]]
+name = "LLM_MODEL"
+value = "qwen3:8b"
+title = "Model"
+[[app.variables]]
+name = "OLLAMA_HOST"
+value = "http://{host}:11434"
+title = "Address of Ollama"
+[[app.variables]]
+name = "OPENAI_API_KEY"
+value = ""
+title = "OpenAI key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

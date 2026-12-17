@@ -1,0 +1,35 @@
+title = "TimescaleDB"
+kind = "Server"
+about = "A PostgreSQL database made fast for measurements over time, for other programs."
+note = "It stays at PostgreSQL 17, because a newer one can't read the files of an older one."
+maker = "Tiger Data"
+licence = "Apache-2.0"
+source = "https://github.com/timescale/timescaledb"
+docs = "https://docs.tigerdata.com/self-hosted/latest/"
+
+[app]
+image = "timescale/timescaledb:latest-pg17"
+[app.pages]
+project = "https://www.tigerdata.com/timescaledb"
+[[app.ports]]
+outside = 5433
+inside = 5432
+protocol = "tcp"
+title = "Database"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/postgresql/data"
+title = "Its files"
+advanced = true
+[[app.variables]]
+name = "POSTGRES_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

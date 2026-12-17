@@ -1,0 +1,39 @@
+title = "Pushover on Start"
+kind = "Server"
+about = "Sends a Pushover message when it starts, so you know a headless server has finished booting."
+note = "It sends one message and stops; it runs again at each server start. The project states no licence."
+maker = "ich777"
+licence = "No licence given"
+source = "https://github.com/ich777/docker-pushover-on-start"
+docs = "https://github.com/ich777/docker-pushover-on-start#readme"
+
+[app]
+image = "ghcr.io/ich777/pushover-on-start:latest"
+restart = "never"
+[app.pages]
+project = "https://github.com/ich777/docker-pushover-on-start"
+[[app.variables]]
+name = "PUSHOVER_APP_TOKEN"
+value = ""
+title = "Pushover app token"
+secret = true
+required = true
+[[app.variables]]
+name = "PUSHOVER_USER_TOKEN"
+value = ""
+title = "Pushover user key"
+secret = true
+required = true
+[[app.variables]]
+name = "PUSHOVER_TITLE"
+value = "Startup Complete"
+title = "Title"
+[[app.variables]]
+name = "PUSHOVER_MESSAGE"
+value = "Server is now Online!"
+title = "Message"
+[[app.variables]]
+name = "PUSHOVER_PRIORITY"
+value = "0"
+title = "Priority"
+advanced = true

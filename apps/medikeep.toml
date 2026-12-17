@@ -1,0 +1,66 @@
+title = "MediKeep"
+kind = "Home"
+about = "Keeps personal and family medical records: medications, conditions, allergies, lab results, vitals, immunizations, procedures, visits and documents, with reports, sharing and links to Paperless-ngx."
+note = "It is two containers that belong together: MediKeep and its database. Sign in as admin with the password you set here."
+maker = "afairgiant"
+licence = "Apache-2.0"
+source = "https://github.com/afairgiant/MediKeep"
+docs = "https://github.com/afairgiant/MediKeep#quick-start"
+
+[group]
+icons = { db = "postgres" }
+project = "https://github.com/afairgiant/MediKeep"
+env = '''
+PORT=8005
+DATA={data}
+DB_PASSWORD={secret}
+SECRET_KEY={secret}{secret}
+ADMIN_PASSWORD=
+TZ={zone}
+'''
+compose = '''
+services:
+  app:
+    image: ghcr.io/afairgiant/medikeep:latest
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: medical_records
+      DB_USER: medapp
+      DB_PASSWORD: ${DB_PASSWORD}
+      SECRET_KEY: ${SECRET_KEY}
+      ADMIN_DEFAULT_PASSWORD: ${ADMIN_PASSWORD}
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+    volumes:
+      - ${DATA}/uploads:/app/uploads
+      - ${DATA}/logs:/app/logs
+      - ${DATA}/backups:/app/backups
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:15.8-alpine
+    environment:
+      POSTGRES_DB: medical_records
+      POSTGRES_USER: medapp
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medapp -d medical_records"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "ADMIN_PASSWORD"
+title = "Admin password"
+kind = "secret"

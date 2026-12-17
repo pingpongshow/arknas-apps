@@ -1,0 +1,66 @@
+title = "IPTV Proxy"
+kind = "Media"
+about = "A proxy for M3U and Xtream Codes IPTV lists: it rewrites the channel addresses to go through your server, behind its own username and password."
+note = "Point it at an M3U list (a web address, or a file in its folder) or at an Xtream Codes service. Players then use this server's address, port and the username and password set here."
+show = ["PASSWORD"]
+maker = "pierre-emmanuelJ"
+licence = "GPL-3.0"
+source = "https://github.com/pierre-emmanuelJ/iptv-proxy"
+docs = "https://github.com/pierre-emmanuelJ/iptv-proxy#readme"
+
+[app]
+image = "ghcr.io/pierre-emmanuelj/iptv-proxy/iptv-proxy:latest"
+[app.pages]
+project = "https://github.com/pierre-emmanuelJ/iptv-proxy"
+[[app.ports]]
+outside = 8234
+inside = 8234
+protocol = "tcp"
+title = "Streams"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/iptv"
+title = "M3U files"
+[[app.variables]]
+name = "M3U_URL"
+value = "/root/iptv/iptv.m3u"
+title = "M3U list"
+help = "A web address, or a file in its folder as /root/iptv/NAME.m3u."
+[[app.variables]]
+name = "XTREAM_USER"
+value = ""
+title = "Xtream Codes username"
+[[app.variables]]
+name = "XTREAM_PASSWORD"
+value = ""
+title = "Xtream Codes password"
+secret = true
+[[app.variables]]
+name = "XTREAM_BASE_URL"
+value = ""
+title = "Xtream Codes address"
+[[app.variables]]
+name = "USER"
+value = "iptv"
+title = "Username for players"
+[[app.variables]]
+name = "PASSWORD"
+value = "{secret}"
+title = "Password for players"
+secret = true
+[[app.variables]]
+name = "HOSTNAME"
+value = "{host}"
+title = "Address players use"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "8234"
+title = "Port"
+help = "Must be the same as the outside port."
+advanced = true
+[[app.variables]]
+name = "GIN_MODE"
+value = "release"
+title = "Mode"
+advanced = true

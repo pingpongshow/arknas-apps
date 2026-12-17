@@ -1,0 +1,76 @@
+title = "PeerTube"
+kind = "Media"
+about = "Your own video platform: upload, transcode and stream videos and live streams, with channels, playlists and comments, and federation with other PeerTube servers."
+note = "It is three containers that belong together: PeerTube, its database and a cache. Sign in as root with the password set here. It sends no mail until you set a mail server in its settings; federation with other servers needs a domain with HTTPS."
+show = ["ROOT_PASSWORD"]
+maker = "Framasoft"
+licence = "AGPL-3.0"
+source = "https://github.com/Chocobozzz/PeerTube"
+docs = "https://docs.joinpeertube.org/install/docker"
+
+[group]
+icons = { postgres = "postgres", redis = "redis" }
+project = "https://joinpeertube.org"
+env = '''
+PORT=9002
+LIVE_PORT=1937
+DATA={data}
+DB_PASSWORD={secret}
+PEERTUBE_SECRET={secret}{secret}
+ROOT_PASSWORD={secret}
+HOST={host}
+ADMIN_EMAIL=
+TZ={zone}
+'''
+compose = '''
+services:
+  peertube:
+    image: chocobozzz/peertube:production
+    ports: ["${PORT}:9000", "${LIVE_PORT}:1935"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:9000]/"
+    environment:
+      TZ: ${TZ}
+      PEERTUBE_DB_USERNAME: peertube
+      PEERTUBE_DB_PASSWORD: ${DB_PASSWORD}
+      PEERTUBE_DB_HOSTNAME: postgres
+      PEERTUBE_DB_SSL: "false"
+      PEERTUBE_REDIS_HOSTNAME: redis
+      PEERTUBE_WEBSERVER_HOSTNAME: ${HOST}
+      PEERTUBE_WEBSERVER_PORT: ${PORT}
+      PEERTUBE_WEBSERVER_HTTPS: "false"
+      PEERTUBE_TRUST_PROXY: '["127.0.0.1", "loopback", "172.16.0.0/12", "192.168.0.0/16", "10.0.0.0/8"]'
+      PEERTUBE_SECRET: ${PEERTUBE_SECRET}
+      PEERTUBE_ADMIN_EMAIL: ${ADMIN_EMAIL}
+      PT_INITIAL_ROOT_PASSWORD: ${ROOT_PASSWORD}
+    volumes:
+      - ${DATA}/data:/data
+      - ${DATA}/config:/config
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: peertube
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: peertube
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    restart: unless-stopped
+  redis:
+    image: redis:8-alpine
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "ROOT_PASSWORD"
+title = "Password of root"
+help = "The first administrator's password."
+kind = "secret"
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "Administrator's email address"
+kind = "text"

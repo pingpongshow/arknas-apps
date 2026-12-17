@@ -1,0 +1,39 @@
+title = "Media Purge"
+kind = "Media"
+about = "Rule-based media cleanup for Plex and Jellyfin: scans libraries and suggests what to delete, such as never watched, long-ago watched, duplicates or low quality, with a recycle bin."
+note = "Keep the recycle bin on the same disk share as the media."
+maker = "ktordoff13"
+licence = "MIT"
+source = "https://github.com/ktordoff13/media-purge"
+docs = "https://github.com/ktordoff13/media-purge#readme"
+
+[app]
+image = "ghcr.io/ktordoff13/media-purge:latest"
+web = "http://[IP]:[PORT:8484]/"
+[app.pages]
+project = "https://github.com/ktordoff13/media-purge"
+[[app.ports]]
+outside = 8484
+inside = 8484
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/recycle-bin"
+title = "Recycle bin"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

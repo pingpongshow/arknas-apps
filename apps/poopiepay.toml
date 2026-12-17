@@ -1,0 +1,29 @@
+title = "PoopiePay"
+kind = "Home"
+about = "A minimal UPI QR code generator: enter an amount and remark to make a payment QR code for your saved UPI ID."
+note = "For India's UPI payments."
+maker = "akshaybhandare"
+licence = "MIT"
+source = "https://github.com/akshaybhandare/poopiepay"
+docs = "https://github.com/akshaybhandare/poopiepay#readme"
+
+[app]
+image = "ghcr.io/akshaybhandare/poopiepay:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/akshaybhandare/poopiepay"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Saved UPI ID and remarks"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

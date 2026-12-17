@@ -1,0 +1,29 @@
+title = "Gossa"
+kind = "Files"
+about = "A very small file server for the browser: browse, upload by drag and drop, rename, move, and view pictures, videos and PDFs."
+note = "It has no sign-in of its own; keep it at home or put it behind a proxy with one."
+maker = "pldubouilh"
+licence = "MIT"
+source = "https://github.com/pldubouilh/gossa"
+docs = "https://github.com/pldubouilh/gossa#readme"
+
+[app]
+image = "pldubouilh/gossa:latest"
+web = "http://[IP]:[PORT:8001]/"
+[app.pages]
+project = "https://github.com/pldubouilh/gossa"
+[[app.ports]]
+outside = 8001
+inside = 8001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/shared"
+title = "Files to share"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,44 @@
+title = "PS5Upload"
+kind = "Games"
+about = "Sends files, games and packages to a PlayStation 5 running a homebrew payload, with a web page to browse, upload and manage the console's files."
+note = "Uses host networking, which its docs need so the console can reach it; its page is on port 19113. Set the addresses allowed to open the page."
+maker = "phantomptr"
+licence = "GPL-3.0"
+source = "https://github.com/phantomptr/ps5upload"
+docs = "https://github.com/phantomptr/ps5upload#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:19113/"
+image = "ghcr.io/phantomptr/ps5upload-engine-webui:latest"
+[app.pages]
+project = "https://github.com/phantomptr/ps5upload"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Key and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/pkgs"
+title = "Games and packages"
+required = true
+read_only = true
+[[app.variables]]
+name = "PS5UPLOAD_ALLOW_IP"
+value = ""
+title = "Allowed addresses"
+help = "Who may open the page, such as 192.168.1.0/24."
+required = true
+[[app.variables]]
+name = "PS5_ADDR"
+value = ""
+title = "PS5 address"
+[[app.variables]]
+name = "PS5UPLOAD_BROWSE_ROOTS"
+value = "/pkgs"
+title = "Package browser folders"
+advanced = true
+
+[owners]
+"." = "65532:65532"

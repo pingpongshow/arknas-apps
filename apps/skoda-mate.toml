@@ -1,0 +1,56 @@
+title = "Škoda Mate"
+kind = "Home"
+about = "Trip tracking, charge logging and remote control for Škoda cars, through Škoda's official API: trips, charging, efficiency and costs, kept in your own database, with Home Assistant over MQTT."
+note = "The first visit makes the dashboard login; then paste an API key from the MyŠkoda app with your VIN. Keep its folder safe: it holds the key that encrypts your Škoda details."
+maker = "steffenr"
+licence = "AGPL-3.0"
+source = "https://github.com/steffenr/skoda-mate"
+docs = "https://github.com/steffenr/skoda-mate#readme"
+
+[app]
+image = "steffenr/skoda-mate:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/steffenr/skoda-mate"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and keys"
+advanced = true
+[[app.variables]]
+name = "MQTT_HOST"
+value = ""
+title = "MQTT broker"
+help = "For Home Assistant; leave empty for none."
+[[app.variables]]
+name = "MQTT_PORT"
+value = "1883"
+title = "MQTT port"
+advanced = true
+[[app.variables]]
+name = "MQTT_USER"
+value = ""
+title = "MQTT user"
+advanced = true
+[[app.variables]]
+name = "MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "COOKIE_SECURE"
+value = ""
+title = "Secure cookie"
+help = "true when served over HTTPS."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,41 @@
+title = "Plik"
+kind = "Files"
+about = "Shares files through links, from the browser or the command line, with expiry, passwords, one-shot downloads and streaming."
+note = "Anyone who can reach it can upload; keep it on your own network, or turn on sign-in in plikd.cfg."
+maker = "root-gg"
+licence = "MIT"
+source = "https://github.com/root-gg/plik"
+docs = "https://github.com/root-gg/plik#readme"
+
+[app]
+image = "rootgg/plik:latest"
+web = "http://[IP]:[PORT:8179]/"
+[app.pages]
+project = "https://plik.root.gg"
+[[app.ports]]
+outside = 8179
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/files"
+inside = "/home/plik/server/files"
+title = "Shared files"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/home/plik/server/db"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "PLIKD_METADATA_BACKEND_CONFIG"
+value = "{\"Driver\": \"sqlite3\", \"ConnectionString\": \"/home/plik/server/db/plik.db\"}"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[owners]
+"files" = "1000:1000"
+"db" = "1000:1000"

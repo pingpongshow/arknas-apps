@@ -1,0 +1,53 @@
+title = "mkfd"
+kind = "Home"
+about = "Makes RSS feeds from web pages, APIs and email folders, using CSS selectors or a browser for pages that need one, with chains that follow links to detail pages."
+note = "Sign in with the passkey below. Keep the encryption key the same, or saved email passwords can no longer be read."
+show = ["PASSKEY"]
+maker = "TBosak"
+licence = "MIT"
+source = "https://github.com/TBosak/mkfd"
+docs = "https://github.com/TBosak/mkfd#readme"
+
+[app]
+image = "tbosk/mkfd:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/TBosak/mkfd"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/configs"
+title = "Feeds and settings"
+advanced = true
+[[app.variables]]
+name = "PASSKEY"
+value = "{secret}"
+title = "Passkey"
+secret = true
+[[app.variables]]
+name = "COOKIE_SECRET"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ENCRYPTION_KEY"
+value = "{secret}{secret}"
+title = "Encryption key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "SSL"
+value = "false"
+title = "Serve over https"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

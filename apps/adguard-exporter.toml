@@ -1,0 +1,39 @@
+title = "AdGuard Exporter"
+kind = "Server"
+about = "Exports AdGuard Home's statistics (queries, blocked requests, clients, upstreams) as Prometheus metrics, with a Grafana dashboard."
+maker = "henrywhitaker3"
+licence = "MIT"
+source = "https://github.com/henrywhitaker3/adguard-exporter"
+docs = "https://github.com/henrywhitaker3/adguard-exporter#readme"
+
+[app]
+image = "ghcr.io/henrywhitaker3/adguard-exporter:latest"
+[app.pages]
+project = "https://github.com/henrywhitaker3/adguard-exporter"
+[[app.ports]]
+outside = 9618
+inside = 9618
+protocol = "tcp"
+title = "Metrics"
+[[app.variables]]
+name = "ADGUARD_SERVERS"
+value = ""
+title = "AdGuard Home address"
+help = "Such as http://192.168.1.10:3000."
+required = true
+[[app.variables]]
+name = "ADGUARD_USERNAMES"
+value = ""
+title = "AdGuard Home username"
+required = true
+[[app.variables]]
+name = "ADGUARD_PASSWORDS"
+value = ""
+title = "AdGuard Home password"
+secret = true
+required = true
+[[app.variables]]
+name = "INTERVAL"
+value = "30s"
+title = "Read every"
+advanced = true

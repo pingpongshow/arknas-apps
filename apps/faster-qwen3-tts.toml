@@ -1,0 +1,70 @@
+title = "Faster Qwen3-TTS Wyoming"
+kind = "Home"
+about = "Local Qwen3 text-to-speech with a web page, an OpenAI-compatible streaming API and a Wyoming endpoint for Home Assistant, on one NVIDIA GPU."
+note = "Needs an NVIDIA GPU. The model downloads on first start."
+maker = "agrestisdavid"
+licence = "MIT"
+source = "https://github.com/agrestisdavid/faster-qwen3-tts-wyoming"
+docs = "https://github.com/agrestisdavid/faster-qwen3-tts-wyoming#readme"
+
+[app]
+image = "ghcr.io/agrestisdavid/faster-qwen3-tts-wyoming:latest"
+web = "http://[IP]:[PORT:7860]/"
+options = "--gpus all"
+[app.pages]
+project = "https://github.com/agrestisdavid/faster-qwen3-tts-wyoming"
+[[app.ports]]
+outside = 7860
+inside = 7860
+protocol = "tcp"
+title = "Web page and API"
+[[app.ports]]
+outside = 10210
+inside = 10210
+protocol = "tcp"
+title = "Wyoming"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Model caches"
+advanced = true
+[[app.variables]]
+name = "QWEN3_TTS_MODEL"
+value = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+title = "Model"
+choices = ["Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"]
+[[app.variables]]
+name = "QWEN3_TTS_DEFAULT_VOICE"
+value = "sohee"
+title = "Default voice"
+choices = ["aiden", "dylan", "eric", "ono_anna", "ryan", "serena", "sohee", "uncle_fu", "vivian"]
+[[app.variables]]
+name = "QWEN3_TTS_LANGUAGE"
+value = "english"
+title = "Language"
+[[app.variables]]
+name = "NVIDIA_VISIBLE_DEVICES"
+value = "all"
+title = "GPUs"
+advanced = true
+[[app.variables]]
+name = "NVIDIA_DRIVER_CAPABILITIES"
+value = "compute,utility"
+title = "GPU capabilities"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

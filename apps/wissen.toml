@@ -1,0 +1,44 @@
+title = "Wissen!"
+kind = "Files"
+about = "A knowledge archive for notes and manuals that works on your existing folders: Markdown pages and PDFs side by side, with full-text search and versions."
+note = "Make the first admin on its page from your home network."
+maker = "orohde"
+licence = "AGPL-3.0"
+source = "https://github.com/orohde/Wissen"
+docs = "https://github.com/orohde/Wissen#readme"
+
+[app]
+image = "ghcr.io/orohde/wissen:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/orohde/Wissen"
+[[app.ports]]
+outside = 8460
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Index and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/wissen"
+title = "Pages and PDFs"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

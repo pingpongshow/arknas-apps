@@ -1,0 +1,57 @@
+title = "Ergo node"
+kind = "Server"
+about = "A full node of the Ergo blockchain: keeps a copy of the chain, takes part in the peer network, and has a wallet and a web panel."
+note = "The chain downloads at first start and needs tens of gigabytes. Settings are in ergo.conf in its folder; set an API key hash there to use the wallet."
+maker = "Ergo Platform"
+licence = "CC0-1.0"
+source = "https://github.com/ergoplatform/ergo"
+docs = "https://docs.ergoplatform.com/node/install/"
+
+[app]
+image = "ergoplatform/ergo:latest"
+web = "http://[IP]:[PORT:9053]/panel"
+command = "--mainnet -c /config/ergo.conf"
+[app.pages]
+project = "https://ergoplatform.org"
+[[app.ports]]
+outside = 9030
+inside = 9030
+protocol = "tcp"
+title = "Peers"
+[[app.ports]]
+outside = 9053
+inside = 9053
+protocol = "tcp"
+title = "Panel and API"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/home/ergo/.ergo"
+title = "Chain"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "_JAVA_OPTIONS"
+value = "-Xms3G -Xmx3G"
+title = "Java memory"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config/ergo.conf"
+text = """
+ergo {
+  node {
+    mining = false
+  }
+}
+"""
+
+[owners]
+"data" = "9052:9052"

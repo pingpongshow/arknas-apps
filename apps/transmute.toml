@@ -1,0 +1,28 @@
+title = "Transmute"
+kind = "Files"
+about = "Converts images, video, audio, documents, spreadsheets, subtitles and fonts on your own server, with no size limits."
+maker = "Transmute"
+licence = "MIT"
+source = "https://github.com/transmute-app/transmute"
+docs = "https://github.com/transmute-app/transmute#readme"
+
+[app]
+image = "ghcr.io/transmute-app/transmute:latest"
+web = "http://[IP]:[PORT:3313]/"
+[app.pages]
+project = "https://transmute.sh/"
+[[app.ports]]
+outside = 3313
+inside = 3313
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Uploads, results and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

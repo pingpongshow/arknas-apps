@@ -1,0 +1,67 @@
+title = "Grimmory"
+kind = "Media"
+about = "A digital library for ebooks, comics, PDFs and audiobooks: shelves with rules, metadata from Google Books and Open Library, a reader in the browser with highlights and progress, and a drop folder for new books."
+note = "It is two containers that belong together: Grimmory and its database. Open its page and make the admin account, then make a library from a folder under /books."
+maker = "Grimmory"
+licence = "AGPL-3.0"
+source = "https://github.com/grimmory-tools/grimmory"
+docs = "https://grimmory.org/docs"
+
+[group]
+icons = { mariadb = "mariadb" }
+project = "https://grimmory.org"
+env = '''
+PORT=6060
+DATA={data}
+BOOKS=
+PASSWORD={secret}
+ROOT_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  grimmory:
+    image: ghcr.io/grimmory-tools/grimmory:latest
+    ports: ["${PORT}:6060"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:6060]/"
+    environment:
+      USER_ID: "99"
+      GROUP_ID: "100"
+      TZ: ${TZ}
+      DATABASE_URL: jdbc:mariadb://mariadb:3306/grimmory
+      DATABASE_USERNAME: grimmory
+      DATABASE_PASSWORD: ${PASSWORD}
+      DISK_TYPE: LOCAL
+    volumes:
+      - ${DATA}/data:/app/data
+      - ${BOOKS}:/books
+      - ${DATA}/bookdrop:/bookdrop
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    restart: unless-stopped
+  mariadb:
+    image: lscr.io/linuxserver/mariadb:11.4.5
+    environment:
+      PUID: "99"
+      PGID: "100"
+      TZ: ${TZ}
+      MYSQL_ROOT_PASSWORD: ${ROOT_PASSWORD}
+      MYSQL_DATABASE: grimmory
+      MYSQL_USER: grimmory
+      MYSQL_PASSWORD: ${PASSWORD}
+    volumes:
+      - ${DATA}/mariadb:/config
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "BOOKS"
+title = "Books folder"
+kind = "folder"

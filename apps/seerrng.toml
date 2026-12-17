@@ -1,0 +1,41 @@
+title = "SeerrNG"
+kind = "Media"
+about = "Requests and discovery for movies, TV, music, books, comics, magazines, ROMs and PC games, sending approved requests to Sonarr, Radarr, Lidarr and similar tools; a fork of Seerr."
+note = "Open its page to connect Plex, Jellyfin or Emby and your download tools."
+maker = "snapetech"
+licence = "MIT"
+source = "https://github.com/snapetech-org/seerrng"
+docs = "https://github.com/snapetech-org/seerrng#readme"
+
+[app]
+image = "ghcr.io/snapetech-org/seerrng:latest"
+web = "http://[IP]:[PORT:5055]/"
+options = "--init"
+[app.pages]
+project = "https://github.com/snapetech-org/seerrng"
+[[app.ports]]
+outside = 5055
+inside = 5055
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 5056
+inside = 5056
+protocol = "tcp"
+title = "Web page (https, when turned on)"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Database, settings and cache"
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "info"
+title = "Log level"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

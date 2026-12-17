@@ -1,0 +1,41 @@
+title = "Nostos"
+kind = "Media"
+about = "A home for your reading: physical books, EPUBs, PDFs and audiobooks in one library, with reading and listening in the app, highlights and notes by the page, and optional AI help with your own key."
+note = "No account is needed. To use books already on the server, mount them at the external media folder and add them under Settings, This server."
+maker = "Christian-Gennari"
+licence = "AGPL-3.0"
+source = "https://github.com/Christian-Gennari/Nostos"
+docs = "https://docs.nostos.page/get-started/quickstart/"
+
+[app]
+image = "ghcr.io/christian-gennari/nostos:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Christian-Gennari/Nostos"
+[[app.ports]]
+outside = 5099
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, books, backups and keys"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/external/media"
+title = "Books already on the server (read-only)"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/external/calibre"
+title = "Calibre library (read-only)"
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

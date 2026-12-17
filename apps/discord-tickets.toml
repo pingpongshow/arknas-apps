@@ -1,0 +1,80 @@
+title = "Discord Tickets"
+kind = "Home"
+about = "A ticket bot for Discord servers: members open private support tickets, staff answer and close them, with a web page for settings, transcripts and statistics."
+note = "Make a bot in the Discord developer portal and give its token and client secret here. Add this address with /auth/callback to the portal's OAuth2 redirects. If you change the port, change the address too."
+maker = "Discord Tickets"
+licence = "GPL-3.0"
+source = "https://github.com/discord-tickets/bot"
+docs = "https://discordtickets.app/self-hosting/installation/docker/"
+needs = ["A Discord bot (application) of your own."]
+
+[app]
+image = "eartharoid/discord-tickets:latest"
+web = "http://[IP]:[PORT:8169]/"
+options = "--tty --interactive"
+[app.pages]
+project = "https://discordtickets.app"
+[[app.ports]]
+outside = 8170
+inside = 8169
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/container/user"
+title = "Its database and settings"
+[[app.variables]]
+name = "DISCORD_TOKEN"
+value = ""
+title = "Bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "DISCORD_SECRET"
+value = ""
+title = "Client secret"
+secret = true
+required = true
+[[app.variables]]
+name = "SUPER"
+value = ""
+title = "Super users"
+help = "Discord user IDs, with commas between them, who may change the bot's settings everywhere."
+[[app.variables]]
+name = "HTTP_EXTERNAL"
+value = "http://{host}:8170"
+title = "Address"
+help = "The address people open; also the start of the OAuth2 redirect."
+required = true
+[[app.variables]]
+name = "DB_PROVIDER"
+value = "sqlite"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "ENCRYPTION_KEY"
+value = "{secret}{secret}"
+title = "Encryption key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "HTTP_HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "HTTP_PORT"
+value = "8169"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "PUBLISH_COMMANDS"
+value = "true"
+title = "Publish slash commands at start"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

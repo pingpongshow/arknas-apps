@@ -1,0 +1,29 @@
+title = "Reticulum MeshChat"
+kind = "Home"
+about = "A messaging app for the Reticulum mesh network: encrypted messages, files and audio calls with LXMF peers over the local network, the internet or LoRa radios, plus browsing Nomad Network pages."
+note = "Open its page. Its Reticulum settings and message database are in its folder. It has no sign-in, so keep it on the home network."
+maker = "liamcottle"
+licence = "MIT"
+source = "https://github.com/liamcottle/reticulum-meshchat"
+docs = "https://github.com/liamcottle/reticulum-meshchat/blob/master/docs/meshchat_on_docker.md"
+
+[app]
+image = "ghcr.io/liamcottle/reticulum-meshchat:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://meshchat.app/"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and messages"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

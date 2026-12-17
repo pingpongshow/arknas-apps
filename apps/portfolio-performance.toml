@@ -1,0 +1,55 @@
+title = "Portfolio Performance"
+kind = "Home"
+about = "Works out how your investments are really doing across all accounts, with true time-weighted return and IRR, in a window in the browser."
+note = "Its page has no password. Keep your files in its home folder."
+maker = "Portfolio Performance"
+packer = "ich777"
+licence = "EPL-1.0"
+source = "https://github.com/ich777/docker-portfolio-performance"
+docs = "https://help.portfolio-performance.info/en/"
+
+[app]
+image = "ich777/portfolio-performance:latest"
+web = "http://[IP]:[PORT:8080]/vnc.html?autoconnect=true"
+[app.pages]
+project = "https://www.portfolio-performance.info/en/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/portfolio"
+title = "Its files and settings"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_RES_W"
+value = "1280"
+title = "Window width"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_RES_H"
+value = "1024"
+title = "Window height"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "0000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

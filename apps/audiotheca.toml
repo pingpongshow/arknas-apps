@@ -1,0 +1,67 @@
+title = "Audiotheca"
+kind = "Media"
+about = "Scans, identifies and de-duplicates large audio-software and sample libraries, lists archive contents without unpacking, and plans how to restructure them."
+note = "Always dry-run first."
+show = ["AUDIOTHECA_API_TOKEN"]
+maker = "cephyrixzyth"
+licence = "AGPL-3.0"
+source = "https://github.com/cephyrixzyth/audiotheca"
+docs = "https://github.com/cephyrixzyth/audiotheca#readme"
+
+[app]
+image = "ghcr.io/cephyrixzyth/audiotheca:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/cephyrixzyth/audiotheca"
+[[app.ports]]
+outside = 4210
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Reports and scan cache"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/library"
+title = "Audio library"
+required = true
+[[app.variables]]
+name = "AUDIOTHECA_API_TOKEN"
+value = "{secret}{secret}"
+title = "API token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "AUDIOTHECA_PROXY_SECRET"
+value = "{secret}{secret}"
+title = "Proxy secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "AUDIOTHECA_HOME"
+value = "/data"
+title = "Workspace"
+advanced = true
+[[app.variables]]
+name = "AUDIOTHECA_LIBRARY_ROOT"
+value = "/library"
+title = "Library root"
+advanced = true
+[[app.variables]]
+name = "AUDIOTHECA_LIBRARY_ROOTS"
+value = "/library"
+title = "Allowed paths"
+advanced = true
+[[app.variables]]
+name = "AUDIOTHECA_DISABLE_TOKEN_BOOTSTRAP"
+value = "1"
+title = "Token bootstrap off"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

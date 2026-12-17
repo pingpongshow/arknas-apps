@@ -1,0 +1,131 @@
+title = "Prusa Connect"
+kind = "Home"
+about = "Prusa's own server for 3D printers on your network: the state, temperatures and progress of every printer live, printing from the browser, accounts with permissions, an API and extensions."
+note = "A setup wizard at the first visit asks how people sign in and how printers join. It is a beta release. Its licence (Open Community License with add-ons) limits some uses, such as hosting it as a service; read it."
+maker = "Prusa Research"
+licence = "OCL-1.1 with Micro, NoSaaS and SWAtt add-ons"
+source = "https://github.com/prusa3d/prusa-connect"
+docs = "https://github.com/prusa3d/prusa-connect/blob/main/docs/src/content/docs/container.md"
+needs = ["Prusa printers on the network."]
+
+[app]
+image = "ghcr.io/prusa3d/prusa-connect:beta"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/prusa3d/prusa-connect"
+[[app.ports]]
+outside = 8163
+inside = 8080
+protocol = "tcp"
+title = "Web page and printers"
+[[app.folders]]
+outside = "{data}/config.yaml"
+inside = "/config/config.yaml"
+title = "Settings file"
+advanced = true
+read_only = true
+[[app.folders]]
+outside = "{data}/config.d"
+inside = "/config/config.d"
+title = "Database and saved settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/storage"
+inside = "/storage"
+title = "Uploaded print files"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Data"
+advanced = true
+[[app.folders]]
+outside = "{data}/files"
+inside = "/files"
+title = "Files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yaml"
+owner = "10001:10001"
+text = """
+persistence:
+  type: "sqlite"
+  postgres:
+    dsn: ""
+core:
+  api:
+    addr: ":8080"
+    allowed_origins: []
+    request_timeout: 30s
+    stream_timeout: 6h
+    max_upload_size: 209715200
+  log:
+    level: info
+    format: text
+  frontend:
+    enabled: true
+    title: "Prusa Connect"
+    default_language: en
+    theme: system
+    content_security_policy: enforce
+  discovery:
+    enabled: true
+    services:
+      - _prusalink._tcp
+      - _prusa-connect._tcp
+    hidden: false
+    host_records: own
+  overlay: config/config.d/resources.json
+  modules: config/config.d/modules
+  authz:
+    database: config/config.d/authz.db
+    org_admin_handover: false
+  trusted_proxies: []
+  site: local
+  events:
+    heartbeat: 15s
+    retry: 2s
+    max_streams_per_principal: 64
+  shutdown_timeout: 15s
+resources:
+  storage:
+    local:
+      type: filesystem
+      enabled: true
+      required: false
+      config:
+        root: ./storage
+  sink:
+    graphql:
+      type: com.github.aux.prusa3d.graphql/graphql
+      runtime: service
+      enabled: false
+      required: false
+      service:
+        path: plugins/graphql
+        checksum: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+        contract_major: 1
+        mount: /graphql
+  link:
+    fractal:
+      type: com.github.aux.prusa3d.fractal/fractal
+      runtime: service
+      enabled: false
+      required: false
+      service:
+        path: plugins/fractal
+        checksum: "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+        contract_major: 1
+"""
+
+[owners]
+"config.d" = "10001:10001"
+"storage" = "10001:10001"
+"data" = "10001:10001"
+"files" = "10001:10001"

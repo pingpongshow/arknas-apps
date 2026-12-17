@@ -1,0 +1,40 @@
+title = "PalCenter"
+kind = "Games"
+about = "A command centre for Palworld dedicated servers: watch players and performance, and manage the servers, from a web page."
+note = "Connect it to your Palworld server's REST API on its web page."
+maker = "shanebionic"
+licence = "MIT"
+source = "https://github.com/shanebionic/palcenter"
+docs = "https://github.com/shanebionic/palcenter#readme"
+
+[app]
+image = "ghcr.io/shanebionic/palcenter:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3090]/"
+[app.pages]
+project = "https://github.com/shanebionic/palcenter"
+[[app.ports]]
+outside = 3090
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 3091
+inside = 3001
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "PALCENTER_UID"
+value = "99"
+title = "User"
+advanced = true
+[[app.variables]]
+name = "PALCENTER_GID"
+value = "100"
+title = "Group"
+advanced = true

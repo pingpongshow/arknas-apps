@@ -1,0 +1,39 @@
+title = "Magazarr"
+kind = "Downloads"
+about = "A magazine companion for Quasarr: keeps a magazine list, searches for new issues, sends them to JDownloader and files the PDFs, with an OPDS feed."
+note = "Needs Quasarr and JDownloader."
+maker = "rix1337"
+licence = "MIT"
+source = "https://github.com/rix1337/Magazarr"
+docs = "https://github.com/rix1337/Magazarr#readme"
+
+[app]
+image = "ghcr.io/rix1337/magazarr:latest"
+web = "http://[IP]:[PORT:8090]/"
+[app.pages]
+project = "https://github.com/rix1337/Magazarr"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/library"
+title = "Magazines"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/output"
+title = "JDownloader downloads"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

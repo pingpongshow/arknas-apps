@@ -1,0 +1,58 @@
+title = "Yarnl"
+kind = "Home"
+about = "A crochet companion: keep your patterns as PDFs or Markdown, follow them with row counters and timers, and track your projects and yarn."
+note = "It is two containers that belong together: Yarnl and its database. Sign in as admin with the password from this group's settings (ADMIN_PASSWORD)."
+show = ["ADMIN_PASSWORD"]
+maker = "titandrive"
+licence = "MIT"
+source = "https://github.com/titandrive/yarnl"
+docs = "https://yarnl.com/docs/about"
+
+[group]
+icons = { yarnl-db = "postgres" }
+project = "https://yarnl.com"
+env = '''
+PORT=3039
+DATA={data}
+DB_PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  yarnl:
+    image: titandrive/yarnl:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      POSTGRES_HOST: yarnl-db
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: yarnl
+      POSTGRES_USER: yarnl
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    volumes:
+      - ${DATA}/users:/app/users
+    depends_on:
+      yarnl-db:
+        condition: service_healthy
+    restart: unless-stopped
+  yarnl-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: yarnl
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: yarnl
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yarnl -d yarnl"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

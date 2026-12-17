@@ -1,0 +1,61 @@
+title = "AriaNg"
+kind = "Downloads"
+about = "The aria2 download tool with AriaNg, a web page to run it: HTTP, FTP, BitTorrent and Metalink downloads, split across connections."
+note = "Enter the secret below in AriaNg's settings, under the RPC connection."
+maker = "mayswind"
+packer = "binhex"
+licence = "MIT"
+source = "https://github.com/binhex/arch-ariang"
+docs = "https://github.com/binhex/arch-ariang#readme"
+
+[app]
+image = "binhex/arch-ariang:latest"
+web = "http://[IP]:[PORT:8127]/"
+[app.pages]
+project = "https://github.com/mayswind/AriaNg"
+[[app.ports]]
+outside = 8127
+inside = 8127
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 6800
+inside = 6800
+protocol = "tcp"
+title = "aria2 RPC"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "ARIA2_RPC_SECRET"
+value = "{secret}"
+title = "RPC secret"
+secret = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

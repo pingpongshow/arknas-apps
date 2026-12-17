@@ -1,0 +1,39 @@
+title = "Nebula Sync"
+kind = "Server"
+about = "Copies the settings, lists and local DNS of a primary Pi-hole 6 to other Pi-holes on a schedule, through Pi-hole's API."
+note = "Each Pi-hole is given as address|password, such as http://192.168.1.10|secret; several replicas are separated by commas."
+maker = "lovelaze"
+licence = "MIT"
+source = "https://github.com/lovelaze/nebula-sync"
+docs = "https://github.com/lovelaze/nebula-sync#readme"
+
+[app]
+image = "ghcr.io/lovelaze/nebula-sync:latest"
+[app.pages]
+project = "https://github.com/lovelaze/nebula-sync"
+[[app.variables]]
+name = "PRIMARY"
+value = ""
+title = "Primary Pi-hole"
+required = true
+secret = true
+[[app.variables]]
+name = "REPLICAS"
+value = ""
+title = "Replica Pi-holes"
+required = true
+secret = true
+[[app.variables]]
+name = "FULL_SYNC"
+value = "true"
+title = "Copy everything"
+choices = ["true", "false"]
+[[app.variables]]
+name = "CRON"
+value = "0 * * * *"
+title = "Schedule (cron)"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

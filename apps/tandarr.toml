@@ -1,0 +1,29 @@
+title = "Tandarr"
+kind = "Media"
+about = "Picks a film for movie night: everyone in the room swipes through your Plex films on their phone, and when all agree it is a match."
+note = "Guests need no account. Connect your Plex server on its page."
+maker = "liorbass"
+licence = "GPL-3.0"
+source = "https://github.com/liorbass/tandarr"
+docs = "https://github.com/liorbass/tandarr#readme"
+
+[app]
+image = "liorbasss/tandarr:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/liorbass/tandarr"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

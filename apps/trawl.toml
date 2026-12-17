@@ -1,0 +1,34 @@
+title = "Trawl"
+kind = "Downloads"
+about = "A scraping engine that gets through JavaScript challenges with real browsers, and a drop-in replacement for FlareSolverr in Prowlarr and Jackett."
+note = "No web page. Point Prowlarr or Jackett at http://this-server:8191. Port 8191 has no sign-in; keep it on the home network."
+maker = "germondai"
+licence = "AGPL-3.0"
+source = "https://github.com/germondai/trawl"
+docs = "https://github.com/germondai/trawl#readme"
+
+[app]
+image = "ghcr.io/germondai/trawl:latest"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://github.com/germondai/trawl"
+[[app.ports]]
+outside = 8191
+inside = 8191
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own state"
+advanced = true
+[[app.variables]]
+name = "BROWSER_POOL_SIZE"
+value = "3"
+title = "Browsers kept ready"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,70 @@
+title = "Chibisafe"
+kind = "Files"
+about = "Upload and share files by link: drag and drop in the browser, albums, tags, thumbnails, upload limits per user, and a ShareX and browser-extension uploader."
+note = "Sign in as admin with the password from the settings."
+show = ["INSTANCE_ADMIN_PASSWORD"]
+maker = "Pitu"
+licence = "MIT"
+source = "https://github.com/chibisafe/chibisafe"
+docs = "https://chibisafe.app/docs/installation/running-with-docker"
+
+[app]
+image = "chibisafe/chibisafe:latest"
+web = "http://[IP]:[PORT:24424]/"
+[app.pages]
+project = "https://chibisafe.app"
+[[app.ports]]
+outside = 24424
+inside = 24424
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/database"
+inside = "/app/database"
+title = "Database"
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/app/uploads"
+title = "Uploads"
+[[app.variables]]
+name = "INSTANCE_ADMIN_USERNAME"
+value = "admin"
+title = "Administrator name"
+[[app.variables]]
+name = "INSTANCE_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Administrator password"
+secret = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret}{secret}"
+title = "Signing key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUBLIC_ORIGIN"
+value = "http://{host}:24424"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "FRONTEND_TRUST_PROXY_HOPS"
+value = "0"
+title = "Proxies in front"
+help = "1 behind a reverse proxy."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

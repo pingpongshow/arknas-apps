@@ -1,0 +1,51 @@
+title = "TorLink++"
+kind = "Downloads"
+about = "A Torznab gateway and torrent finder: searches public torrent sites from a web page and offers the results to Sonarr, Radarr and Prowlarr as a Torznab indexer, with an optional hand-off to qBittorrent."
+note = "Add it to Sonarr or Radarr as a Torznab indexer at http://this-server:19117 with the API key below. Port 19117 avoids Jackett's 9117."
+show = ["TORLINK_API_KEY"]
+maker = "calmasacow"
+licence = "MIT"
+source = "https://github.com/calmasacow/TorLink-PlusPlus"
+docs = "https://github.com/calmasacow/TorLink-PlusPlus#readme"
+
+[app]
+image = "calmasacow/torlink-plusplus:latest"
+web = "http://[IP]:[PORT:9117]/"
+[app.pages]
+project = "https://github.com/calmasacow/TorLink-PlusPlus"
+[[app.ports]]
+outside = 19117
+inside = 9117
+protocol = "tcp"
+title = "Web page and Torznab"
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "TORLINK_API_KEY"
+value = "{secret}"
+title = "Torznab API key"
+secret = true
+[[app.variables]]
+name = "TORLINK_QBIT_URL"
+value = ""
+title = "qBittorrent address"
+advanced = true
+[[app.variables]]
+name = "TORLINK_QBIT_USERNAME"
+value = ""
+title = "qBittorrent user"
+advanced = true
+[[app.variables]]
+name = "TORLINK_QBIT_PASSWORD"
+value = ""
+title = "qBittorrent password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

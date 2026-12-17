@@ -1,0 +1,30 @@
+title = "Localtonet"
+kind = "Server"
+about = "The Localtonet client: makes apps on your home network reachable from the internet through Localtonet's tunnels, without opening ports on your router."
+note = "Needs a Localtonet account; paid plans add more tunnels. Copy your auth token from its dashboard. Tunnels are set up on the Localtonet website. No web page."
+maker = "Localtonet"
+licence = "Proprietary, free tier with paid plans"
+source = "https://hub.docker.com/r/localtonet/localtonet"
+docs = "https://localtonet.com/documents/docker"
+
+[group]
+project = "https://localtonet.com/"
+no_page = true
+env = '''
+TOKEN=
+TZ={zone}
+'''
+compose = '''
+services:
+  localtonet:
+    image: localtonet/localtonet:latest
+    command: ["--authtoken", "${TOKEN}"]
+    environment:
+      TZ: ${TZ}
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "TOKEN"
+title = "Auth token"
+kind = "secret"

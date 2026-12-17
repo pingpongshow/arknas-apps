@@ -1,0 +1,46 @@
+title = "evcc Calendar"
+kind = "Home"
+about = "Sets a one-time evcc charging plan for your car from calendar appointments read through Home Assistant: works out the energy for the trip there and back and the time to be ready."
+note = "Starts in dry-run. Edit config.yaml in its data folder after first start, then restart it."
+maker = "cmdrsabre"
+licence = "MIT"
+source = "https://github.com/cmdrsabre/evcc-calendar"
+docs = "https://github.com/cmdrsabre/evcc-calendar#readme"
+
+[app]
+image = "ghcr.io/cmdrsabre/evcc-calendar:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:80]/"
+options = "--sysctl net.ipv4.ip_unprivileged_port_start=0"
+[app.pages]
+project = "https://github.com/cmdrsabre/evcc-calendar"
+[[app.ports]]
+outside = 8180
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Config and state"
+advanced = true
+[[app.variables]]
+name = "HA_TOKEN"
+value = ""
+title = "Home Assistant token"
+secret = true
+[[app.variables]]
+name = "EVCC_API_KEY"
+value = ""
+title = "evcc API key"
+secret = true
+[[app.variables]]
+name = "ORS_KEY"
+value = ""
+title = "OpenRouteService key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

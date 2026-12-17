@@ -1,0 +1,54 @@
+title = "syslog-ng"
+kind = "Server"
+about = "syslog-ng collects logs from devices and servers on the network over syslog, and sorts, filters and stores them."
+note = "Devices send to this server on port 5515 (UDP; port 514 is kept by ArkNAS for its own log of other devices), 601 (TCP) or 6514 (TLS); rules go into syslog-ng.conf in its settings folder."
+maker = "syslog-ng"
+packer = "linuxserver"
+licence = "GPL-2.0"
+source = "https://github.com/linuxserver/docker-syslog-ng"
+docs = "https://docs.linuxserver.io/images/docker-syslog-ng"
+
+[app]
+image = "lscr.io/linuxserver/syslog-ng:latest"
+[app.pages]
+project = "https://www.syslog-ng.com/products/open-source-log-management/"
+[[app.ports]]
+outside = 5515
+inside = 5514
+protocol = "udp"
+title = "Syslog (UDP)"
+[[app.ports]]
+outside = 601
+inside = 6601
+protocol = "tcp"
+title = "Syslog (TCP)"
+[[app.ports]]
+outside = 6514
+inside = 6514
+protocol = "tcp"
+title = "Syslog over TLS"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/var/log"
+title = "Logs"
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

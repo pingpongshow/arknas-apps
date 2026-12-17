@@ -1,0 +1,45 @@
+title = "Luanti server"
+kind = "Games"
+about = "A server for Luanti (formerly Minetest), the open voxel game engine with many games and mods."
+note = "Games are added in its folder or with the start options. Players join at port 30000."
+maker = "Luanti"
+packer = "LinuxServer.io"
+licence = "LGPL-2.1"
+source = "https://github.com/luanti-org/luanti"
+docs = "https://docs.linuxserver.io/images/docker-luanti"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "lscr.io/linuxserver/luanti:latest"
+[app.pages]
+project = "https://www.luanti.org"
+[[app.ports]]
+outside = 30000
+inside = 30000
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/config/.minetest"
+title = "Worlds, games and mods"
+advanced = true
+[[app.variables]]
+name = "CLI_ARGS"
+value = "--gameid devtest"
+title = "Start options"
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,42 @@
+title = "Inferzero"
+kind = "Server"
+about = "A local inference server for Intel Arc GPUs: runs language models on Level Zero and OpenCL with a web UI that can search and talk, and an OpenAI-compatible API."
+note = "Needs an Intel Arc GPU. It has no sign-in; keep it on your home network. Models download on first start."
+maker = "catduckgnaf"
+licence = "Apache-2.0"
+source = "https://github.com/catduckgnaf/inferzero"
+docs = "https://github.com/catduckgnaf/inferzero#readme"
+
+[app]
+image = "ghcr.io/catduckgnaf/inferzero:latest"
+web = "http://[IP]:[PORT:8090]/"
+[app.pages]
+project = "https://github.com/catduckgnaf/inferzero"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}/models"
+inside = "/root/.cache/huggingface"
+title = "Models"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/root/.inferzero"
+title = "Compiled kernels"
+advanced = true
+[[app.variables]]
+name = "MODEL"
+value = "4b"
+title = "Model"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel GPU"

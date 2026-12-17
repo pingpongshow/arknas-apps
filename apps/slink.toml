@@ -1,0 +1,75 @@
+title = "Slink"
+kind = "Media"
+about = "Hosts and shares pictures: upload, get short and private links, collections, tags, an API and ShareX uploads."
+note = "The administrator below is made at the first start. Its address below must match how its page is opened, or sign-in fails."
+show = ["ADMIN_PASSWORD"]
+maker = "Andrii Kryvoviaz"
+licence = "AGPL-3.0"
+source = "https://github.com/andrii-kryvoviaz/slink"
+docs = "https://docs.slinkapp.io/installation/01-docker-compose/"
+
+[app]
+image = "anirdev/slink:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://docs.slinkapp.io"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/var/data"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/images"
+inside = "/app/slink/images"
+title = "Pictures"
+advanced = true
+[[app.variables]]
+name = "ORIGIN"
+value = "http://{host}:3000"
+title = "Its address"
+required = true
+[[app.variables]]
+name = "ADMIN_USERNAME"
+value = "admin"
+title = "Administrator name"
+[[app.variables]]
+name = "ADMIN_EMAIL"
+value = "admin@example.com"
+title = "Administrator email"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Administrator password"
+secret = true
+[[app.variables]]
+name = "USER_APPROVAL_REQUIRED"
+value = "true"
+title = "New users need approval"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "IMAGE_MAX_SIZE"
+value = "15M"
+title = "Largest picture"
+advanced = true
+[[app.variables]]
+name = "IMAGE_STRIP_EXIF_METADATA"
+value = "true"
+title = "Remove EXIF data"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "STORAGE_PROVIDER"
+value = "local"
+title = "Storage"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

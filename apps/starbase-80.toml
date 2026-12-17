@@ -1,0 +1,55 @@
+title = "Starbase 80"
+kind = "Server"
+about = "A simple, fast start page for your services and links, grouped in categories with icons, that follows the system's dark mode."
+note = "Its links are in config.json in its folder; it starts with one link to this server. Restart it after changing the file. Icons can be names from Dashboard Icons or selfh.st."
+maker = "Jordan Roher"
+licence = "MIT"
+source = "https://github.com/notclickable-jordan/starbase-80"
+docs = "https://github.com/notclickable-jordan/starbase-80#readme"
+
+[app]
+image = "jordanroher/starbase-80:latest"
+web = "http://[IP]:[PORT:4173]/"
+[app.pages]
+project = "https://github.com/notclickable-jordan/starbase-80"
+[[app.ports]]
+outside = 4175
+inside = 4173
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config.json"
+inside = "/app/src/config/config.json"
+title = "Links"
+advanced = true
+[[app.folders]]
+outside = "{data}/icons"
+inside = "/app/public/icons"
+title = "Own icons"
+advanced = true
+[[app.variables]]
+name = "TITLE"
+value = "Starbase 80"
+title = "Title"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.json"
+text = """
+[
+	{
+		"category": "Server",
+		"services": [
+			{
+				"name": "ArkNAS",
+				"uri": "http://{host}/",
+				"description": "This server"
+			}
+		]
+	}
+]
+"""

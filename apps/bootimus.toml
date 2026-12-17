@@ -1,0 +1,40 @@
+title = "Bootimus"
+kind = "Server"
+about = "A PXE and HTTP boot server: start computers on your network from ISOs you upload or download, with tools such as Clonezilla and Memtest ready to add."
+note = "The admin password is in its log at the first start. Point your router's network-boot settings at this server."
+maker = "garybowers"
+licence = "Apache-2.0"
+source = "https://github.com/garybowers/bootimus"
+docs = "https://github.com/garybowers/bootimus#readme"
+
+[app]
+image = "garybowers/bootimus:latest"
+web = "http://[IP]:[PORT:8081]/"
+options = "--cap-add NET_BIND_SERVICE"
+[app.pages]
+project = "https://bootimus.com"
+[[app.ports]]
+outside = 8081
+inside = 8081
+protocol = "tcp"
+title = "Admin page"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "HTTP boot"
+[[app.ports]]
+outside = 69
+inside = 69
+protocol = "udp"
+title = "TFTP"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Images, database and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

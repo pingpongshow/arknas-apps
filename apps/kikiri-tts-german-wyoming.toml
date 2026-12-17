@@ -1,0 +1,42 @@
+title = "Kikiri German TTS (Wyoming)"
+kind = "Home"
+about = "Local German text-to-speech for Home Assistant with Kikiri (Kokoro) voices, through the Wyoming protocol."
+note = "Add it in Home Assistant's Wyoming integration with this server's address and port 10203. Voices download at first start."
+maker = "marco-taylor"
+licence = "Apache-2.0"
+source = "https://github.com/marco-taylor/kikiri-tts-german-wyoming"
+docs = "https://github.com/marco-taylor/kikiri-tts-german-wyoming#readme"
+
+[app]
+image = "ghcr.io/marco-taylor/kikiri-tts-german-wyoming:latest"
+[app.pages]
+project = "https://github.com/marco-taylor/kikiri-tts-german-wyoming"
+[[app.ports]]
+outside = 10203
+inside = 10203
+protocol = "tcp"
+title = "Wyoming"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/models"
+title = "Models"
+advanced = true
+[[app.variables]]
+name = "KOKORO_VOICES"
+value = "martin,victoria"
+title = "Voices"
+[[app.variables]]
+name = "KOKORO_PRELOAD"
+value = "martin,victoria"
+title = "Voices loaded at start"
+advanced = true
+[[app.variables]]
+name = "KOKORO_THREADS"
+value = "4"
+title = "Threads"
+advanced = true
+[[app.variables]]
+name = "KIKIRI_TTS_SYNTH_SPEED"
+value = "1.00"
+title = "Speed"
+advanced = true

@@ -1,0 +1,55 @@
+title = "Talearr"
+kind = "Media"
+about = "An ebook and audiobook collection manager for Usenet and BitTorrent: follows authors, searches indexers, sends downloads to your client and imports and renames them; a fork of Chaptarr."
+note = "Map Downloads to the same path your download client uses."
+maker = "DanCue44"
+licence = "GPL-3.0"
+source = "https://github.com/DanCue44/Talearr"
+docs = "https://github.com/DanCue44/Talearr#readme"
+
+[app]
+image = "ghcr.io/dancue44/talearr:latest"
+web = "http://[IP]:[PORT:8789]/"
+[app.pages]
+project = "https://github.com/DanCue44/Talearr"
+[[app.ports]]
+outside = 8789
+inside = 8789
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Ebooks"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/audiobooks"
+title = "Audiobooks"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

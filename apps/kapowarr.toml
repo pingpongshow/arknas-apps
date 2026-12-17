@@ -1,0 +1,49 @@
+title = "Kapowarr"
+kind = "Media"
+about = "Keeps a comic book library: follows volumes, finds and downloads new issues, and renames and sorts the files."
+note = "Its page has no password until you set one in its settings."
+maker = "Kapowarr"
+licence = "GPL-3.0"
+source = "https://github.com/Casvt/Kapowarr"
+docs = "https://casvt.github.io/Kapowarr/"
+
+[app]
+image = "mrcas/kapowarr:latest"
+web = "http://[IP]:[PORT:5656]/"
+[app.pages]
+project = "https://casvt.github.io/Kapowarr/"
+[[app.ports]]
+outside = 5656
+inside = 5656
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/app/db"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/downloads"
+inside = "/app/temp_downloads"
+title = "Downloads in progress"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/comics"
+title = "Comics"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

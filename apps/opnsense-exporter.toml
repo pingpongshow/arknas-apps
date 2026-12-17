@@ -1,0 +1,53 @@
+title = "OPNsense Exporter"
+kind = "Server"
+about = "Exports OPNsense firewall metrics to Prometheus through its API: gateways, interfaces, ARP, Unbound DNS, WireGuard, OpenVPN, IPsec, firewall and firmware."
+note = "Needs an OPNsense API key and secret."
+maker = "AthennaMind"
+licence = "Apache-2.0"
+source = "https://github.com/AthennaMind/opnsense-exporter"
+docs = "https://github.com/AthennaMind/opnsense-exporter#readme"
+
+[app]
+image = "ghcr.io/athennamind/opnsense-exporter:latest"
+[app.pages]
+project = "https://github.com/AthennaMind/opnsense-exporter"
+[[app.ports]]
+outside = 8256
+inside = 8080
+protocol = "tcp"
+title = "Metrics"
+[[app.variables]]
+name = "OPNSENSE_EXPORTER_OPS_API"
+value = ""
+title = "OPNsense address"
+help = "Host name or IP, without https://."
+required = true
+[[app.variables]]
+name = "OPNSENSE_EXPORTER_OPS_API_KEY"
+value = ""
+title = "API key"
+secret = true
+required = true
+[[app.variables]]
+name = "OPNSENSE_EXPORTER_OPS_API_SECRET"
+value = ""
+title = "API secret"
+secret = true
+required = true
+[[app.variables]]
+name = "OPNSENSE_EXPORTER_OPS_PROTOCOL"
+value = "https"
+title = "Protocol"
+choices = ["https", "http"]
+advanced = true
+[[app.variables]]
+name = "OPNSENSE_EXPORTER_OPS_INSECURE"
+value = "false"
+title = "Skip the certificate check"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "OPNSENSE_EXPORTER_INSTANCE_LABEL"
+value = "opnsense"
+title = "Instance label"
+advanced = true

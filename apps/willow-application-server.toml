@@ -1,0 +1,25 @@
+title = "Willow Application Server"
+kind = "Home"
+about = "Manages settings and updates for all your Willow voice assistant devices in one place."
+note = "Uses host networking, as its docs say. Page on port 8502."
+maker = "HeyWillow"
+licence = "Apache-2.0"
+source = "https://github.com/HeyWillow/willow-application-server"
+docs = "https://heywillow.io"
+
+[app]
+network = "host"
+web = "http://[IP]:8502/"
+image = "ghcr.io/heywillow/willow-application-server:latest"
+[app.pages]
+project = "https://heywillow.io"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/storage"
+title = "Storage"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

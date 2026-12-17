@@ -1,0 +1,58 @@
+title = "Rocket.Chat"
+kind = "Server"
+about = "Chat for teams and families, with channels, direct messages, calls and apps for phones and computers."
+note = "It is two containers that belong together: Rocket.Chat and its database. The first visit to its page sets it up. If you open it by another address than this server's, change Its address."
+maker = "Rocket.Chat"
+licence = "MIT"
+source = "https://github.com/RocketChat/Rocket.Chat"
+docs = "https://docs.rocket.chat"
+help = "https://forums.rocket.chat"
+needs = ["At least 2 GB of memory."]
+
+[group]
+icons = { database = "mongodb" }
+project = "https://www.rocket.chat"
+env = '''
+PORT=3000
+DATA={data}
+URL=http://{host}:3000
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: rocketchat/rocket.chat:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      ROOT_URL: ${URL}
+      PORT: "3000"
+      MONGO_URL: mongodb://database:27017/rocketchat?replicaSet=rs0
+      DEPLOY_METHOD: docker
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+  database:
+    image: mongo:8.0
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - ${DATA}/database:/data/db
+    environment:
+      TZ: ${TZ}
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status().ok } catch (e) { rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'database:27017'}]}).ok }"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

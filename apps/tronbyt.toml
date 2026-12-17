@@ -1,0 +1,46 @@
+title = "Tronbyt server"
+kind = "Home"
+about = "The server for Tronbyt, a replacement for Tidbyt's cloud: add and set up apps and serve them to Tidbyt and Tronbyt LED displays."
+note = "Make an account at the first visit."
+maker = "tronbyt"
+licence = "Apache-2.0"
+source = "https://github.com/tronbyt/server"
+docs = "https://github.com/tronbyt/server#readme"
+
+[app]
+image = "ghcr.io/tronbyt/server:2"
+web = "http://[IP]:[PORT:8048]/"
+options = "--init"
+[app.pages]
+project = "https://github.com/tronbyt"
+[[app.ports]]
+outside = 8048
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and apps"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "ENABLE_USER_REGISTRATION"
+value = "1"
+title = "Allow new accounts"
+choices = ["1", "0"]
+advanced = true

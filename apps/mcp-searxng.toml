@@ -1,0 +1,55 @@
+title = "MCP SearXNG"
+kind = "Server"
+about = "An MCP server that lets AI assistants search the web and read pages through your own SearXNG."
+note = "Clients connect to /mcp with the token below as a bearer token."
+show = ["MCP_HTTP_AUTH_TOKEN"]
+maker = "ihor-sokoliuk"
+licence = "MIT"
+source = "https://github.com/ihor-sokoliuk/mcp-searxng"
+docs = "https://github.com/ihor-sokoliuk/mcp-searxng/blob/main/docs/http-server.md"
+
+[app]
+image = "isokoliuk/mcp-searxng:latest"
+[app.pages]
+project = "https://github.com/ihor-sokoliuk/mcp-searxng"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "MCP over HTTP"
+[[app.variables]]
+name = "SEARXNG_URL"
+value = ""
+title = "SearXNG address"
+required = true
+[[app.variables]]
+name = "MCP_HTTP_AUTH_TOKEN"
+value = "{secret}"
+title = "Access token"
+secret = true
+[[app.variables]]
+name = "MCP_HTTP_PORT"
+value = "3000"
+title = "Inside port"
+advanced = true
+[[app.variables]]
+name = "MCP_HTTP_HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "MCP_HTTP_HARDEN"
+value = "true"
+title = "Hardened mode"
+advanced = true
+[[app.variables]]
+name = "MCP_HTTP_ALLOWED_HOSTS"
+value = "{host}:3000"
+title = "Allowed host names"
+help = "Comma-separated, with port."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,40 @@
+title = "Portabase Agent"
+kind = "Server"
+about = "The agent of Portabase: runs the database backups and restores that a Portabase dashboard schedules, beside the databases it can reach."
+note = "No web page. Make an agent in the Portabase dashboard and paste its Edge Key here; then add the databases in the dashboard. They can also be listed in config.json in its config folder."
+maker = "Portabase"
+licence = "Apache-2.0"
+source = "https://github.com/Portabase/agent"
+docs = "https://portabase.io/docs/agent/configuration"
+needs = ["A Portabase dashboard."]
+
+[app]
+image = "portabase/agent:latest"
+[app.pages]
+project = "https://portabase.io"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Database list"
+advanced = true
+[[app.variables]]
+name = "EDGE_KEY"
+value = ""
+title = "Edge Key"
+secret = true
+required = true
+[[app.variables]]
+name = "POLLING"
+value = "5"
+title = "Check every (seconds)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

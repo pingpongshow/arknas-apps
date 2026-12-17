@@ -1,0 +1,61 @@
+title = "Buggregator"
+kind = "Server"
+about = "One debugging server for development: catches errors from Sentry SDKs, emails over SMTP, Symfony and Ray dumps, Monolog logs, XHProf profiles and HTTP dumps, and shows them in one page."
+note = "Its page has no sign-in and anything can send to it, so keep it for development on the home network. Point your app's Sentry DSN, SMTP or log settings at these ports."
+maker = "Buggregator"
+licence = "MIT"
+source = "https://github.com/buggregator/server"
+docs = "https://docs.buggregator.dev"
+
+[app]
+image = "ghcr.io/buggregator/server:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://buggregator.dev"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page and HTTP events"
+[[app.ports]]
+outside = 1025
+inside = 1025
+protocol = "tcp"
+title = "SMTP"
+[[app.ports]]
+outside = 9912
+inside = 9912
+protocol = "tcp"
+title = "VarDumper"
+[[app.ports]]
+outside = 9913
+inside = 9913
+protocol = "tcp"
+title = "Monolog"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Saved events and attachments"
+advanced = true
+[[app.variables]]
+name = "DATABASE_DSN"
+value = "/data/buggregator.db"
+title = "Database file"
+help = "Set to :memory: to keep nothing across restarts."
+advanced = true
+[[app.variables]]
+name = "STORAGE_MODE"
+value = "filesystem"
+title = "Attachment storage"
+advanced = true
+choices = ["filesystem", "memory"]
+[[app.variables]]
+name = "STORAGE_PATH"
+value = "/data/storage"
+title = "Attachment folder"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

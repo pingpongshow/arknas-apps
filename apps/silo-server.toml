@@ -1,0 +1,119 @@
+title = "Silo"
+kind = "Media"
+about = "A media server for films, series, audiobooks, ebooks, podcasts and manga in one catalog: direct play or hardware transcoding, household profiles with parental controls, and Jellyfin-compatible and Audiobookshelf-compatible ports for existing apps."
+note = "Open its page and complete onboarding; libraries are under /mnt/media. It bundles its own database and cache."
+maker = "Silo Server"
+licence = "AGPL-3.0"
+source = "https://github.com/Silo-Server/silo-server"
+docs = "https://github.com/Silo-Server/silo-server#quick-start"
+
+[app]
+image = "ghcr.io/silo-server/silo-server:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--cap-add NET_ADMIN --stop-timeout 120"
+[app.pages]
+project = "https://github.com/Silo-Server/silo-server"
+[[app.ports]]
+outside = 8090
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8096
+inside = 8096
+protocol = "tcp"
+title = "Jellyfin-compatible port"
+[[app.ports]]
+outside = 13378
+inside = 13378
+protocol = "tcp"
+title = "Audiobookshelf-compatible port"
+[[app.ports]]
+outside = 8094
+inside = 8094
+protocol = "udp"
+title = "Direct connection port"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings, database and cache"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/mnt/media"
+title = "Media library"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/transcode"
+inside = "/tmp/silo-transcode"
+title = "Transcode space"
+advanced = true
+[[app.folders]]
+outside = "{data}/download-artifacts"
+inside = "/tmp/silo-download-artifacts"
+title = "Download work space"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "8080"
+title = "Web port inside"
+advanced = true
+[[app.variables]]
+name = "JF_PORT"
+value = "8096"
+title = "Jellyfin port inside"
+advanced = true
+[[app.variables]]
+name = "ABS_PORT"
+value = "13378"
+title = "Audiobookshelf port inside"
+advanced = true
+[[app.variables]]
+name = "SILO_NET_DIRECT_UDP_PORT"
+value = "8094"
+title = "Direct connection port"
+advanced = true
+[[app.variables]]
+name = "SILO_SYNC_ENABLED"
+value = "false"
+title = "Sync"
+advanced = true
+[[app.variables]]
+name = "ENABLE_REDIS"
+value = "true"
+title = "Bundled cache"
+advanced = true
+[[app.variables]]
+name = "ENABLE_MEILISEARCH"
+value = "false"
+title = "Bundled search engine"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

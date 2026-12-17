@@ -1,0 +1,50 @@
+title = "Batcharr"
+kind = "Media"
+about = "Requests films and shows in bulk to Radarr and Sonarr: import lists, pasted titles or TXT, CSV and JSON files, review the matches, then send them."
+show = ["BATCHARR_PASSWORD"]
+maker = "BMJ812"
+licence = "Zlib"
+source = "https://github.com/BMJ812/Batcharr"
+docs = "https://github.com/BMJ812/Batcharr#readme"
+
+[app]
+image = "ghcr.io/bmj812/batcharr:latest"
+web = "http://[IP]:[PORT:5059]/"
+[app.pages]
+project = "https://github.com/BMJ812/Batcharr"
+[[app.ports]]
+outside = 5059
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "BATCHARR_PASSWORD"
+value = "{secret}"
+title = "Page password"
+secret = true
+[[app.variables]]
+name = "BATCHARR_SECRET"
+value = "{secret:hex64}"
+title = "Encryption key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,68 @@
+title = "CrowdSec Blocklist Mirror"
+kind = "Server"
+about = "Serves the ban decisions of a CrowdSec engine as a block list that firewalls and routers can fetch, as plain text or in MikroTik form."
+note = "Needs a CrowdSec engine; make a bouncer key there with cscli bouncers add. The list is at /security/blocklist; more lists and sign-in rules are in its settings file."
+maker = "CrowdSec"
+licence = "MIT"
+source = "https://github.com/crowdsecurity/cs-blocklist-mirror"
+docs = "https://docs.crowdsec.net/u/bouncers/blocklist-mirror/"
+
+[app]
+image = "crowdsecurity/blocklist-mirror:latest"
+[app.pages]
+project = "https://www.crowdsec.net"
+[[app.ports]]
+outside = 41412
+inside = 41412
+protocol = "tcp"
+title = "Block list"
+[[app.folders]]
+outside = "{data}/cfg.yaml"
+inside = "/etc/crowdsec/bouncers/crowdsec-blocklist-mirror.yaml"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "CROWDSEC_LAPI_URL"
+value = ""
+title = "CrowdSec address"
+help = "Such as http://192.168.1.10:8080/"
+required = true
+[[app.variables]]
+name = "API_KEY"
+value = ""
+title = "Bouncer key"
+required = true
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "cfg.yaml"
+text = """
+config_version: v1.0
+crowdsec_config:
+  lapi_key: {env:API_KEY}
+  lapi_url: {env:CROWDSEC_LAPI_URL}
+  update_frequency: 10s
+  include_scenarios_containing: []
+  exclude_scenarios_containing: []
+  only_include_decisions_from: []
+  insecure_skip_verify: false
+  supported_decisions_types:
+    - ban
+blocklists:
+  - format: plain_text
+    endpoint: /security/blocklist
+    authentication:
+      type: none
+listen_uri: 0.0.0.0:41412
+metrics:
+  enabled: true
+  endpoint: /metrics
+log_media: stdout
+log_level: info
+enable_access_logs: true
+"""

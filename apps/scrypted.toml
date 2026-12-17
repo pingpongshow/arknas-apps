@@ -1,0 +1,25 @@
+title = "Scrypted"
+kind = "Home"
+about = "Brings cameras and doorbells of many makers into Apple Home, Google Home and Alexa, with fast video and detection."
+note = "It uses the server's own network, so that the home apps find it. The first visit to its https page at port 10443 makes the administrator."
+maker = "Scrypted"
+licence = "Apache-2.0 and others"
+source = "https://github.com/koush/scrypted"
+docs = "https://docs.scrypted.app"
+
+[app]
+image = "koush/scrypted:latest"
+web = "https://[IP]:10443/"
+network = "host"
+[app.pages]
+project = "https://www.scrypted.app"
+[[app.folders]]
+outside = "{data}"
+inside = "/server/volume"
+title = "Its settings and plugins"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

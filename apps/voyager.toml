@@ -1,0 +1,30 @@
+title = "Voyager"
+kind = "Home"
+about = "A mobile-first web client for Lemmy, the federated link aggregator: browse communities, vote, comment and post from any browser, installable as an app on phones."
+note = "Open its page on a phone or computer and sign in to your Lemmy server. It keeps nothing on this server."
+maker = "aeharding"
+licence = "AGPL-3.0"
+source = "https://github.com/aeharding/voyager"
+docs = "https://github.com/aeharding/voyager#docker-deployment"
+
+[app]
+image = "ghcr.io/aeharding/voyager:latest"
+web = "http://[IP]:[PORT:5314]/"
+options = "--init"
+[app.pages]
+project = "https://getvoyager.app"
+[[app.ports]]
+outside = 5314
+inside = 5314
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "CUSTOM_LEMMY_SERVERS"
+value = ""
+title = "Suggested Lemmy servers"
+help = "Comma separated; the first is shown when signed out."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

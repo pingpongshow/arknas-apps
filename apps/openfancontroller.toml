@@ -1,0 +1,34 @@
+title = "OpenFAN Controller"
+kind = "Server"
+about = "The web page and API for OpenFAN, an open-hardware controller for up to ten 12 V PWM fans connected over USB."
+note = "Needs the OpenFAN controller plugged in by USB."
+maker = "Sasa Karanovic"
+licence = "GPL-3.0"
+source = "https://github.com/SasaKaranovic/OpenFanController"
+docs = "https://github.com/SasaKaranovic/OpenFanController#readme"
+
+[app]
+image = "ghcr.io/sasakaranovic/openfancontroller:release"
+web = "http://[IP]:[PORT:3000]/"
+options = "--memory 512m"
+[app.pages]
+project = "https://github.com/SasaKaranovic/OpenFanController"
+[[app.ports]]
+outside = 3210
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "OPENFANCOMPORT"
+value = "/dev/ttyACM0"
+title = "Controller serial port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/ttyACM0"
+inside = "/dev/ttyACM0"
+title = "OpenFAN controller"

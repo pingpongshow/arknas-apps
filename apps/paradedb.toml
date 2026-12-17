@@ -1,0 +1,44 @@
+title = "ParadeDB"
+kind = "Server"
+about = "PostgreSQL with full-text search and fast analytics built in, as an alternative to Elasticsearch, for other programs."
+maker = "ParadeDB"
+licence = "AGPL-3.0"
+source = "https://github.com/paradedb/paradedb"
+docs = "https://docs.paradedb.com"
+
+[app]
+image = "paradedb/paradedb:latest"
+[app.pages]
+project = "https://www.paradedb.com"
+[[app.ports]]
+outside = 5435
+inside = 5432
+protocol = "tcp"
+title = "Database"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/postgresql/data"
+title = "Its files"
+advanced = true
+[[app.variables]]
+name = "POSTGRES_USER"
+value = "postgres"
+title = "User"
+advanced = true
+[[app.variables]]
+name = "POSTGRES_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "POSTGRES_DB"
+value = "paradedb"
+title = "Database name"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

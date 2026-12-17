@@ -1,0 +1,34 @@
+title = "Storyteller"
+kind = "Media"
+about = "Makes ebooks with guided narration: aligns an audiobook with its EPUB so you can read and listen together, with its own reading apps."
+note = "Aligning books is slow on CPU."
+maker = "Storyteller"
+licence = "MIT"
+source = "https://gitlab.com/storyteller-platform/storyteller"
+docs = "https://storyteller-platform.gitlab.io/storyteller/"
+
+[app]
+image = "registry.gitlab.com/storyteller-platform/storyteller:latest"
+web = "http://[IP]:[PORT:8001]/"
+[app.pages]
+project = "https://storyteller-platform.gitlab.io/storyteller/"
+[[app.ports]]
+outside = 8001
+inside = 8001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and books"
+advanced = true
+[[app.variables]]
+name = "STORYTELLER_SECRET_KEY"
+value = "{secret}{secret}"
+title = "Secret key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

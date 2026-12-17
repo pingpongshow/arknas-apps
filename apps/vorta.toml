@@ -1,0 +1,56 @@
+title = "Vorta"
+kind = "Files"
+about = "The Vorta desktop app for BorgBackup, in the browser: encrypted, deduplicated backups of your shares to local or remote Borg repositories such as BorgBase, with schedules, pruning and archive browsing."
+note = "Open its page to use the Vorta window. The shared folder is mounted read-only as the backup source; backups can go to the destination folder or a remote repository. Mounting an archive to restore needs extra permissions that this setup does not give; extract files instead."
+maker = "BorgBase"
+licence = "GPL-3.0"
+source = "https://github.com/borgbase/vorta-docker"
+docs = "https://github.com/borgbase/vorta-docker#usage"
+
+[app]
+image = "ghcr.io/borgbase/vorta-docker:latest"
+web = "http://[IP]:[PORT:5800]/"
+options = "--hostname arknas-vorta"
+[app.pages]
+project = "https://vorta.borgbase.com"
+[[app.ports]]
+outside = 5811
+inside = 5800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and keys"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Folder to back up"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/destination"
+title = "Backup destination"
+required = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "User id"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group id"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

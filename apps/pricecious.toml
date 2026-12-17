@@ -1,0 +1,50 @@
+title = "Pricecious"
+kind = "Home"
+about = "An AI price tracker: opens each product page in a headless browser, reads structured data or asks a vision model, and tracks price and stock across stores with alerts."
+note = "It is two containers that belong together: Pricecious and Browserless. Needs a vision model, from Ollama or a hosted API, set in its settings."
+show = ["PASSWORD"]
+maker = "ds-sebastian"
+licence = "GPL-3.0"
+source = "https://github.com/ds-sebastian/pricecious"
+docs = "https://github.com/ds-sebastian/pricecious#readme"
+
+[group]
+icons = { browserless = "browserless" }
+project = "https://github.com/ds-sebastian/pricecious"
+env = '''
+PORT=8000
+DATA={data}
+SECRET_KEY={secret}{secret}
+PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  pricecious:
+    image: ghcr.io/ds-sebastian/pricecious:latest
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:///data/pricecious.db
+      BROWSERLESS_URL: ws://browserless:3000
+      PRICECIOUS_SECRET_KEY: ${SECRET_KEY}
+      PRICECIOUS_AUTH_PASSWORD: ${PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/data:/app/data
+      - ${DATA}/screenshots:/app/screenshots
+    depends_on: [browserless]
+    restart: unless-stopped
+  browserless:
+    image: browserless/chrome:latest
+    environment:
+      MAX_CONCURRENT_SESSIONS: "10"
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "PASSWORD"
+title = "Dashboard password"
+kind = "secret"

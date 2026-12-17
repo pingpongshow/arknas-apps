@@ -1,0 +1,39 @@
+title = "Trilium Notes"
+kind = "Server"
+about = "Keeps notes in a deep tree, with links between them, scripts, maps and encryption, in the browser and the desktop app."
+note = "The first visit to its page sets its password."
+maker = "TriliumNext"
+licence = "AGPL-3.0"
+source = "https://github.com/TriliumNext/Trilium"
+docs = "https://docs.triliumnotes.org"
+
+[app]
+image = "triliumnext/trilium:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://triliumnotes.org"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/node/trilium-data"
+title = "Its notes"
+advanced = true
+[[app.variables]]
+name = "USER_UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "USER_GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

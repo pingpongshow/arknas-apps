@@ -1,0 +1,39 @@
+title = "ics-proxy"
+kind = "Home"
+about = "A calendar proxy: gives a calendar feed a stable address while the address it points to can be changed."
+maker = "13hannes11"
+licence = "GPL-3.0"
+source = "https://github.com/13hannes11/ics-proxy"
+docs = "https://github.com/13hannes11/ics-proxy#readme"
+
+[app]
+image = "ghcr.io/13hannes11/ics-proxy:latest"
+web = "http://[IP]:[PORT:8225]/"
+[app.pages]
+project = "https://ics-proxy.de/"
+[[app.ports]]
+outside = 8225
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = "sqlite://db/db.db"
+title = "Database address"
+advanced = true
+[[app.variables]]
+name = "PROTOCOL"
+value = "http"
+title = "Protocol in links"
+choices = ["http", "https"]
+[[app.variables]]
+name = "BASE_URL"
+value = ""
+title = "Address in links"
+help = "Host and port people use, such as 192.168.1.10:8225"
+required = true

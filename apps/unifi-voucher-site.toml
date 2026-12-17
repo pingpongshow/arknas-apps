@@ -1,0 +1,64 @@
+title = "UniFi Voucher Site"
+kind = "Server"
+about = "Makes and manages guest Wi-Fi vouchers for a UniFi network from a simple web page, with printing, email and QR codes."
+note = "Make an API key on the Integrations tab of UniFi OS, and turn on voucher sign-in in the hotspot portal."
+maker = "glenndehaan"
+licence = "MIT"
+source = "https://github.com/glenndehaan/unifi-voucher-site"
+docs = "https://github.com/glenndehaan/unifi-voucher-site#readme"
+
+[app]
+image = "glenndehaan/unifi-voucher-site:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/glenndehaan/unifi-voucher-site"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "UNIFI_IP"
+value = ""
+title = "UniFi console address"
+required = true
+[[app.variables]]
+name = "UNIFI_PORT"
+value = "443"
+title = "UniFi console port"
+[[app.variables]]
+name = "UNIFI_TOKEN"
+value = ""
+title = "UniFi API key"
+secret = true
+required = true
+[[app.variables]]
+name = "UNIFI_SITE_ID"
+value = "default"
+title = "Site ID"
+advanced = true
+[[app.variables]]
+name = "UNIFI_SSID"
+value = ""
+title = "Guest network name"
+[[app.variables]]
+name = "UNIFI_SSID_PASSWORD"
+value = ""
+title = "Guest network password"
+secret = true
+[[app.variables]]
+name = "AUTH_INTERNAL_PASSWORD"
+value = "{secret}"
+title = "Sign-in password"
+secret = true
+[[app.variables]]
+name = "VOUCHER_TYPES"
+value = "480,1,,,;"
+title = "Voucher types"
+help = "Minutes, uses, upload, download and data limits; types end with a semicolon."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

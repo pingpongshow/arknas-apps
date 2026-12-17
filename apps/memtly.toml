@@ -1,0 +1,71 @@
+title = "Memtly"
+kind = "Media"
+about = "A shared photo album for an event such as a wedding: guests scan a code, look at the pictures and add their own, with galleries you approve."
+note = "Sign in as admin with the password below."
+show = ["ACCOUNT_ADMIN_PASSWORD"]
+maker = "Memtly"
+licence = "GPL-3.0"
+source = "https://github.com/Memtly/Memtly.Community"
+docs = "https://docs.memtly.com/docs/Setup/docker"
+
+[app]
+image = "memtly/memtly:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://docs.memtly.com"
+[[app.ports]]
+outside = 8080
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/thumbnails"
+inside = "/app/thumbnails"
+title = "Thumbnails"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/app/uploads"
+title = "Pictures"
+advanced = true
+[[app.folders]]
+outside = "{data}/custom"
+inside = "/app/custom_resources"
+title = "Its own images"
+advanced = true
+[[app.variables]]
+name = "TITLE"
+value = "Memtly"
+title = "Title"
+[[app.variables]]
+name = "ACCOUNT_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Administrator password"
+secret = true
+[[app.variables]]
+name = "DATABASE_TYPE"
+value = "sqlite"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "ENCRYPTION_KEY"
+value = "{secret}"
+title = "Encryption key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ENCRYPTION_SALT"
+value = "{secret}"
+title = "Encryption salt"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

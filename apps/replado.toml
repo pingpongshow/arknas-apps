@@ -1,0 +1,53 @@
+title = "Replado"
+kind = "Server"
+about = "An AI assistant for customer email: reads your mailbox, sorts each request and drafts a reply using data from your shop and ERP system."
+note = "Paid software; without a licence it runs as a trial that sends nothing. The setup code for the first account is in its log."
+maker = "Replado"
+licence = "Proprietary"
+source = "https://replado.com"
+docs = "https://replado.com"
+
+[app]
+image = "ghcr.io/replado/replado:latest"
+user = "0:0"
+web = "http://[IP]:[PORT:8000]/"
+options = "--init"
+[app.pages]
+project = "https://replado.com"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8643
+inside = 8443
+protocol = "tcp"
+title = "HTTPS (with a licence)"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, keys and licence"
+advanced = true
+[[app.variables]]
+name = "REPLADO_INSTALL_KIND"
+value = "nas"
+title = "Install kind"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,41 @@
+title = "HabitTrove"
+kind = "Home"
+about = "A habit tracker with rewards: earn coins for daily habits and tasks, spend them on wishlist items you set, and track streaks, also for the whole family."
+note = "It is two containers that belong together: HabitTrove and a setup step that gives its folders to the user it runs as. Make your account at the first visit."
+maker = "dohsimpson"
+licence = "AGPL-3.0"
+source = "https://github.com/dohsimpson/HabitTrove"
+docs = "https://github.com/dohsimpson/HabitTrove#readme"
+
+[group]
+project = "https://github.com/dohsimpson/HabitTrove"
+env = '''
+PORT=3038
+DATA={data}
+AUTH_SECRET={secret}{secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  habittrove:
+    image: dohsimpson/habittrove:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      AUTH_SECRET: ${AUTH_SECRET}
+    volumes:
+      - ${DATA}/data:/app/data
+      - ${DATA}/backups:/app/backups
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  setup:
+    image: busybox:latest
+    entrypoint: ["sh", "-c", "chown -R 1001:1001 /app/data /app/backups"]
+    volumes:
+      - ${DATA}/data:/app/data
+      - ${DATA}/backups:/app/backups
+'''

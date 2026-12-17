@@ -1,0 +1,66 @@
+title = "SFTP Server"
+kind = "Files"
+about = "A hardened OpenSSH SFTP server: each account is jailed in its own folder, fail2ban bans password guessers, and an admin web page with two-factor sign-in manages accounts, keys and bans, with a file browser."
+note = "SFTP listens on port 2223, as ArkNAS has port 22. At first start its log prints a one-time link to make the first admin on the web page (HTTPS with its own certificate, so the browser warns once). Make the account sftp (or rename the shared folder's path) so it can use the shared folder; accounts can also be lines in sshd/users.conf in its folder. It needs network admin rights for fail2ban's bans inside the container."
+maker = "MarkusMcNugen"
+licence = "MIT"
+source = "https://github.com/MarkusMcNugen/docker-sftp"
+docs = "https://wiki.variablyconstant.com/docker-sftp/"
+
+[app]
+image = "markusmcnugen/sftp:2"
+options = "--cap-add NET_ADMIN --cap-add NET_RAW"
+web = "https://[IP]:[PORT:8443]/"
+[app.pages]
+project = "https://wiki.variablyconstant.com/docker-sftp/"
+[[app.ports]]
+outside = 2223
+inside = 22
+protocol = "tcp"
+title = "SFTP"
+[[app.ports]]
+outside = 8455
+inside = 8443
+protocol = "tcp"
+title = "Admin web page"
+[[app.ports]]
+outside = 8456
+inside = 8444
+protocol = "tcp"
+title = "File browser"
+[[app.folders]]
+outside = ""
+inside = "/home/sftp/files"
+title = "Shared folder"
+help = "Seen as files by the account named sftp; add more folders at /home/NAME/FOLDER for other accounts."
+required = true
+[[app.folders]]
+outside = "{data}/home"
+inside = "/home"
+title = "Home folders"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Accounts, keys and settings"
+advanced = true
+[[app.variables]]
+name = "WEBUI_ENABLED"
+value = "true"
+title = "Admin web page"
+advanced = true
+[[app.variables]]
+name = "WEBUI_FILES_ENABLED"
+value = "true"
+title = "File browser"
+advanced = true
+[[app.variables]]
+name = "FAIL2BAN_ENABLED"
+value = "true"
+title = "fail2ban"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

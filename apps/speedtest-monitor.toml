@@ -1,0 +1,53 @@
+title = "Speedtest Monitor"
+kind = "Server"
+about = "Runs Cloudflare's speed test on a schedule, keeps every result and shows a live dashboard with history, plus alerts by email, ntfy, Discord, Slack, Telegram or webhook."
+maker = "Greite"
+licence = "MIT"
+source = "https://github.com/Greite/speedtest-monitor"
+docs = "https://github.com/Greite/speedtest-monitor#readme"
+
+[app]
+image = "ghcr.io/greite/speedtest-monitor:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/Greite/speedtest-monitor"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and logs"
+advanced = true
+[[app.variables]]
+name = "AUTH_SECRET"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+[[app.variables]]
+name = "SPEEDTEST_INTERVAL_MINUTES"
+value = "15"
+title = "Test every (minutes)"
+[[app.variables]]
+name = "SPEEDTEST_TIMEZONE"
+value = "{zone}"
+title = "Time zone for dates"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

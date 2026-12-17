@@ -1,0 +1,29 @@
+title = "Ghostboard"
+kind = "Server"
+about = "A shared text box that stays the same in every browser and terminal that opens it, for passing text between computers at home."
+note = "It has no password or encryption, so only use it at home. Text is cleared a while after the last browser leaves."
+maker = "jon6fingrs"
+licence = "MIT"
+source = "https://github.com/jon6fingrs/ghostboard"
+docs = "https://github.com/jon6fingrs/ghostboard#readme"
+
+[app]
+image = "thehelpfulidiot/ghostboard-server:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/jon6fingrs/ghostboard"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "GHOSTBOARD_CLEAR_DELAY"
+value = "300"
+title = "Seconds text stays after the last browser leaves"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

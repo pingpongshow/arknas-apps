@@ -1,0 +1,23 @@
+title = "Words"
+kind = "Games"
+about = "A real-time letter-grid party game: show it on a shared screen and players join from their phones with the room link or QR code."
+maker = "kevinatlee"
+licence = "MIT"
+source = "https://github.com/kevinatlee/Words"
+docs = "https://github.com/kevinatlee/Words#readme"
+
+[app]
+image = "ghcr.io/kevinatlee/words:latest"
+web = "http://[IP]:[PORT:6532]/"
+[app.pages]
+project = "https://github.com/kevinatlee/Words"
+[[app.ports]]
+outside = 6532
+inside = 6532
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

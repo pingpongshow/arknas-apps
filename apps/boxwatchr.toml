@@ -1,0 +1,51 @@
+title = "boxwatchr"
+kind = "Home"
+about = "Filters an IMAP mailbox: scores each new message with a spam engine, runs it through your rules and moves, flags or deletes it."
+note = "The first start takes up to half a minute; then its page opens a setup wizard. The second port is the spam engine's own page."
+maker = "nulcraft"
+licence = "GPL-3.0"
+source = "https://github.com/nulcraft/boxwatchr"
+docs = "https://github.com/nulcraft/boxwatchr#readme"
+
+[app]
+image = "ghcr.io/nulcraft/boxwatchr:latest"
+web = "http://[IP]:[PORT:8143]/"
+[app.pages]
+project = "https://github.com/nulcraft/boxwatchr"
+[[app.ports]]
+outside = 8143
+inside = 8143
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 11334
+inside = 11334
+protocol = "tcp"
+title = "Spam engine page"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

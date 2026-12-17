@@ -1,0 +1,63 @@
+title = "Anubis"
+kind = "Server"
+about = "A web AI firewall: puts a proof-of-work challenge in front of a website to keep scraper bots off, then forwards real visitors."
+note = "Put it between your reverse proxy and the site, and set the site's address as the target. Metrics are on port 9090."
+maker = "Techaro"
+licence = "MIT"
+source = "https://github.com/TecharoHQ/anubis"
+docs = "https://anubis.techaro.lol/docs/"
+
+[app]
+image = "ghcr.io/techarohq/anubis:latest"
+web = "http://[IP]:[PORT:8923]/"
+[app.pages]
+project = "https://anubis.techaro.lol"
+[[app.ports]]
+outside = 8923
+inside = 8923
+protocol = "tcp"
+title = "Web"
+[[app.ports]]
+outside = 9090
+inside = 9090
+protocol = "tcp"
+title = "Metrics"
+[[app.variables]]
+name = "TARGET"
+value = "http://{host}:3923"
+title = "Site to protect"
+[[app.variables]]
+name = "BIND"
+value = ":8923"
+title = "Bind address"
+advanced = true
+[[app.variables]]
+name = "METRICS_BIND"
+value = ":9090"
+title = "Metrics bind address"
+advanced = true
+[[app.variables]]
+name = "DIFFICULTY"
+value = "4"
+title = "Difficulty"
+[[app.variables]]
+name = "COOKIE_DOMAIN"
+value = ""
+title = "Cookie domain"
+advanced = true
+[[app.variables]]
+name = "SERVE_ROBOTS_TXT"
+value = "false"
+title = "Serve robots.txt"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "WEBMASTER_EMAIL"
+value = ""
+title = "Webmaster email"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

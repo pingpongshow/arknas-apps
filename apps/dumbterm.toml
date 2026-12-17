@@ -1,0 +1,63 @@
+title = "DumbTerm"
+kind = "Server"
+about = "A terminal in the browser with common tools, inside its own container, behind a PIN."
+note = "The PIN is under its settings; the terminal runs as root inside its container, not on the server. Its data folder is kept."
+show = ["DUMBTERM_PIN"]
+maker = "DumbWare"
+licence = "GPL-3.0"
+source = "https://github.com/DumbWareio/DumbTerm"
+docs = "https://github.com/DumbWareio/DumbTerm#readme"
+
+[app]
+image = "dumbwareio/dumbterm:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/DumbWareio/DumbTerm"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/root/data"
+title = "Its data folder"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/root/.config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "DUMBTERM_PIN"
+value = "{secret:digits6}"
+title = "PIN"
+help = "4 to 10 digits."
+secret = true
+required = true
+[[app.variables]]
+name = "BASE_URL"
+value = "http://{host}:3000"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "ENABLE_STARSHIP"
+value = "true"
+title = "Starship prompt"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "LOCKOUT_TIME"
+value = "15"
+title = "Minutes locked out after wrong PINs"
+advanced = true
+[[app.variables]]
+name = "MAX_SESSION_AGE"
+value = "24"
+title = "Hours a sign-in lasts"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

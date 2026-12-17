@@ -1,0 +1,76 @@
+title = "m3u-editor with PIA"
+kind = "Media"
+about = "m3u-editor, the IPTV playlist and guide editor and stream proxy, with a built-in Private Internet Access VPN and kill switch, so all its traffic goes through the VPN."
+note = "Its default sign-in is admin with the password admin; change it. Each start signs in to PIA once, and PIA limits how often that may happen."
+maker = "GeorgeAL78"
+licence = "GPL-3.0"
+source = "https://github.com/GeorgeAL78/pia-iptv"
+docs = "https://github.com/GeorgeAL78/pia-iptv#readme"
+needs = ["A Private Internet Access account."]
+
+[app]
+image = "gjergjk/pia-iptv:latest"
+web = "http://[IP]:[PORT:36400]/"
+options = "--cap-add NET_ADMIN --sysctl net.ipv6.conf.all.disable_ipv6=1 --sysctl net.ipv6.conf.default.disable_ipv6=1"
+[app.pages]
+project = "https://github.com/m3ue/m3u-editor"
+[[app.ports]]
+outside = 36400
+inside = 36400
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/var/www/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/pgdata"
+inside = "/var/lib/postgresql/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/storage"
+inside = "/var/www/html/storage/app/public"
+title = "Files"
+advanced = true
+[[app.devices]]
+outside = "/dev/net/tun"
+inside = "/dev/net/tun"
+title = "Tunnel device"
+[[app.variables]]
+name = "PIA_USERNAME"
+value = ""
+title = "PIA name"
+required = true
+[[app.variables]]
+name = "PIA_PASSWORD"
+value = ""
+title = "PIA password"
+secret = true
+required = true
+[[app.variables]]
+name = "PIA_REGION"
+value = "us-newjersey"
+title = "Region"
+[[app.variables]]
+name = "VPN_CLIENT"
+value = "wireguard"
+title = "VPN type"
+advanced = true
+choices = ["wireguard", "openvpn"]
+[[app.variables]]
+name = "APP_URL"
+value = "http://{host}"
+title = "Its address without the port"
+advanced = true
+[[app.variables]]
+name = "LAN_NETWORK"
+value = ""
+title = "Allowed networks"
+help = "Such as 192.168.1.0/24; empty lets any address in."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

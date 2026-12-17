@@ -1,0 +1,124 @@
+title = "Ente Photos"
+kind = "Media"
+about = "End-to-end encrypted photo and video storage with albums, sharing, face and object search on the device, and apps for phones and computers; this is your own Ente server."
+note = "It is five containers that belong together: the Ente server, the web app, its database, object storage and a one-time step that makes the storage buckets. Make your account on the web page; the verification code is in the log of ente_museum. In the phone apps, tap the first screen seven times and enter http://server-address:8156 as the server. Uploads go straight to port 3201, so that port has to be reachable too."
+maker = "Ente"
+licence = "AGPL-3.0"
+source = "https://github.com/ente-io/ente"
+docs = "https://ente.io/help/self-hosting/"
+
+[group]
+icons = { ente_db = "postgres" }
+project = "https://ente.io"
+env = '''
+WEB_PORT=3053
+ALBUMS_PORT=3054
+API_PORT=8156
+MINIO_PORT=3201
+HOST={host}
+DATA={data}
+PG_PASS={secret}
+MINIO_USER=ente-minio
+MINIO_PASS={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  ente_museum:
+    image: ghcr.io/ente/server:latest
+    ports: ["${API_PORT}:8080"]
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/museum.yaml:/museum.yaml:ro
+    depends_on:
+      ente_db:
+        condition: service_healthy
+    restart: unless-stopped
+  ente_web:
+    image: ghcr.io/ente/web:latest
+    ports: ["${WEB_PORT}:3000", "${ALBUMS_PORT}:3002"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${WEB_PORT}]/"
+    environment:
+      ENTE_API_ORIGIN: http://${HOST}:${API_PORT}
+      TZ: ${TZ}
+    restart: unless-stopped
+  ente_db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: ${PG_PASS}
+      POSTGRES_DB: ente_db
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -q -d ente_db -U pguser"]
+      interval: 10s
+      retries: 10
+      start_period: 40s
+    restart: unless-stopped
+  ente_minio:
+    image: pgsty/silo:latest
+    ports: ["${MINIO_PORT}:3200"]
+    command: server /data --address ":3200" --console-address ":3201"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASS}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/minio:/data
+    restart: unless-stopped
+  ente_minio_init:
+    image: pgsty/silo:latest
+    depends_on: [ente_minio]
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        until mc alias set h0 http://ente_minio:3200 "${MINIO_USER}" "${MINIO_PASS}"; do sleep 1; done
+        mc mb -p h0/b2-eu-cen h0/wasabi-eu-central-2-v3 h0/scw-eu-fr-v3
+    environment:
+      TZ: ${TZ}
+    restart: "no"
+'''
+
+[[files]]
+path = "museum.yaml"
+text = """
+db:
+  host: ente_db
+  port: 5432
+  name: ente_db
+  user: pguser
+  password: {env:PG_PASS}
+s3:
+  are_local_buckets: true
+  use_path_style_urls: true
+  b2-eu-cen:
+    key: {env:MINIO_USER}
+    secret: {env:MINIO_PASS}
+    endpoint: {host}:{env:MINIO_PORT}
+    region: eu-central-2
+    bucket: b2-eu-cen
+  wasabi-eu-central-2-v3:
+    key: {env:MINIO_USER}
+    secret: {env:MINIO_PASS}
+    endpoint: {host}:{env:MINIO_PORT}
+    region: eu-central-2
+    bucket: wasabi-eu-central-2-v3
+    compliance: false
+  scw-eu-fr-v3:
+    key: {env:MINIO_USER}
+    secret: {env:MINIO_PASS}
+    endpoint: {host}:{env:MINIO_PORT}
+    region: eu-central-2
+    bucket: scw-eu-fr-v3
+apps:
+  public-albums: http://{host}:{env:ALBUMS_PORT}
+key:
+  encryption: {secret:base64:32}
+  hash: {secret:base64:64}
+jwt:
+  secret: {secret:base64url:32}
+"""

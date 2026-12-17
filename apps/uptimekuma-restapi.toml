@@ -1,0 +1,47 @@
+title = "Uptime Kuma REST API"
+kind = "Server"
+about = "A REST API for Uptime Kuma: lists, adds and changes monitors, notices and status pages over HTTP, signing in to Uptime Kuma for you."
+note = "Signs in to your Uptime Kuma with its name and password; the API's own administrator password is below. API docs are at /docs."
+show = ["ADMIN_PASSWORD"]
+maker = "MedAziz11"
+licence = "MIT"
+source = "https://github.com/MedAziz11/Uptime-Kuma-Web-API"
+docs = "https://github.com/MedAziz11/Uptime-Kuma-Web-API#readme"
+
+[app]
+image = "medaziz11/uptimekuma_restapi:latest"
+web = "http://[IP]:[PORT:8036]/docs"
+[app.pages]
+project = "https://github.com/MedAziz11/Uptime-Kuma-Web-API"
+[[app.ports]]
+outside = 8036
+inside = 8000
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "KUMA_SERVER"
+value = ""
+title = "Uptime Kuma address"
+help = "Such as http://192.168.1.10:3001"
+required = true
+[[app.variables]]
+name = "KUMA_USERNAME"
+value = ""
+title = "Uptime Kuma name"
+required = true
+[[app.variables]]
+name = "KUMA_PASSWORD"
+value = ""
+title = "Uptime Kuma password"
+required = true
+secret = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "API administrator password"
+secret = true

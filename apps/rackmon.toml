@@ -1,0 +1,63 @@
+title = "Rackmon"
+kind = "Server"
+about = "Rack temperature and SNMP monitoring: heat maps per rack unit, SNMP v2c and v3 polling, alerts, availability reports and a public status page."
+note = "Sign in as admin with the generated password. It starts with simulated sensors and demo data; turn both off below when you add real devices."
+show = ["RACKMON_ADMIN_PASSWORD"]
+maker = "rackmonsoftware-star"
+licence = "MIT"
+source = "https://github.com/rackmonsoftware-star/rackmon"
+docs = "https://rackmon.app"
+
+[app]
+image = "rackmon/rackmon:latest"
+web = "http://[IP]:[PORT:8044]/"
+[app.pages]
+project = "https://rackmon.app"
+[[app.ports]]
+outside = 8044
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "RACKMON_DATABASE_URL"
+value = "sqlite:////data/rackmon.db"
+title = "Database address"
+advanced = true
+[[app.variables]]
+name = "RACKMON_JWT_SECRET"
+value = "{secret:hex64}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "RACKMON_MASTER_KEY"
+value = "{secret:hex64}"
+title = "Master key for stored passwords"
+secret = true
+advanced = true
+[[app.variables]]
+name = "RACKMON_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "RACKMON_POLLER_USE_SIMULATOR"
+value = "true"
+title = "Simulated sensors"
+choices = ["true", "false"]
+[[app.variables]]
+name = "RACKMON_SEED_DEMO_DATA"
+value = "true"
+title = "Demo data"
+choices = ["true", "false"]
+[[app.variables]]
+name = "RACKMON_UPDATE_CHECK_ENABLED"
+value = "false"
+title = "Check for updates"
+choices = ["false", "true"]
+advanced = true

@@ -6,10 +6,11 @@ licence = "AGPL-3.0"
 source = "https://github.com/slskd/slskd"
 needs = ["An account at Soulseek. A new name makes one."]
 
+show = ["SLSKD_PASSWORD"]
 [app]
 image = "slskd/slskd:latest"
+user = "99:100"
 web = "http://[IP]:[PORT:5030]/"
-options = "--user 99:100"
 [app.pages]
 project = "https://github.com/slskd/slskd"
 [[app.ports]]

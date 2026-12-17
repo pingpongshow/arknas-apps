@@ -1,0 +1,53 @@
+title = "FolderFrame"
+kind = "Media"
+about = "A folder-based photo and video gallery: browse albums from your folders, run slideshows, with thumbnails and a fallback stream for videos the browser can't play."
+note = "Reads the media folder without changing it."
+maker = "The-Grog"
+licence = "MIT"
+source = "https://github.com/The-Grog/FolderFrame"
+docs = "https://github.com/the-grog/folderframe-deployment#readme"
+
+[app]
+image = "ghcr.io/the-grog/folderframe-deployment:stable"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.folderframe.com"
+[[app.ports]]
+outside = 8088
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media/Library"
+title = "Photos and videos"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and thumbnails"
+advanced = true
+[[app.variables]]
+name = "FOLDERFRAME_THUMBNAILS"
+value = "true"
+title = "Make thumbnails"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "FOLDERFRAME_VIDEO_THUMBNAILS"
+value = "true"
+title = "Video thumbnails"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "FOLDERFRAME_VIDEO_TRANSCODE"
+value = "true"
+title = "Convert unplayable videos"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

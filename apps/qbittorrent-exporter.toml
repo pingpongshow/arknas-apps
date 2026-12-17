@@ -1,0 +1,43 @@
+title = "qBittorrent Exporter"
+kind = "Server"
+about = "Gives Prometheus the numbers of a qBittorrent program: torrents by state, speeds, sizes and more."
+note = "It has no page; Prometheus reads it at port 8000."
+maker = "prometheus-qbittorrent-exporter"
+licence = "GPL-3.0"
+source = "https://github.com/esanchezm/prometheus-qbittorrent-exporter"
+docs = "https://github.com/esanchezm/prometheus-qbittorrent-exporter#readme"
+needs = ["qBittorrent.", "Prometheus."]
+
+[app]
+image = "ghcr.io/esanchezm/prometheus-qbittorrent-exporter:latest"
+[app.pages]
+project = "https://github.com/esanchezm/prometheus-qbittorrent-exporter"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Metrics"
+[[app.variables]]
+name = "QBITTORRENT_HOST"
+value = "{host}"
+title = "qBittorrent address"
+required = true
+[[app.variables]]
+name = "QBITTORRENT_PORT"
+value = "8080"
+title = "qBittorrent port"
+required = true
+[[app.variables]]
+name = "QBITTORRENT_USER"
+value = ""
+title = "qBittorrent user"
+[[app.variables]]
+name = "QBITTORRENT_PASS"
+value = ""
+title = "qBittorrent password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

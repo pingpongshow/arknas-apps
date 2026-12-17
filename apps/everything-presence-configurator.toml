@@ -1,0 +1,59 @@
+title = "Everything Presence Zone Configurator"
+kind = "Home"
+about = "Draws detection zones on a live map for Everything Presence mmWave sensors in Home Assistant, and serves firmware updates to the sensors."
+note = "Make a long-lived token in your Home Assistant profile, under Security."
+maker = "EverythingSmartHome"
+licence = "No licence given"
+source = "https://github.com/EverythingSmartHome/everything-presence-addons"
+docs = "https://github.com/EverythingSmartHome/everything-presence-addons/blob/main/everything-presence-mmwave-configurator/DOCS-DOCKER.md"
+
+[app]
+image = "everythingsmarthome/everything-presence-mmwave-configurator:latest"
+web = "http://[IP]:[PORT:42069]/"
+[app.pages]
+project = "https://github.com/EverythingSmartHome/everything-presence-addons"
+[[app.ports]]
+outside = 42069
+inside = 42069
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 38080
+inside = 38080
+protocol = "tcp"
+title = "Firmware for the sensors"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "HA_BASE_URL"
+value = ""
+title = "Home Assistant address"
+help = "For example http://server:8123"
+required = true
+[[app.variables]]
+name = "HA_LONG_LIVED_TOKEN"
+value = ""
+title = "Home Assistant token"
+secret = true
+required = true
+[[app.variables]]
+name = "VERIFY_SSL"
+value = "True"
+title = "Check Home Assistant's certificate"
+advanced = true
+choices = ["True", "False"]
+[[app.variables]]
+name = "FIRMWARE_LAN_PORT"
+value = "38080"
+title = "Firmware port"
+help = "Must match the port above."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

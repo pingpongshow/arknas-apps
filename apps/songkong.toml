@@ -1,0 +1,33 @@
+title = "SongKong"
+kind = "Media"
+about = "Identifies your songs and fixes their tags: adds metadata from MusicBrainz and Discogs, artwork and genres, and renames and sorts the files."
+note = "Previews its changes for free; saving them needs a paid licence. Closed source."
+maker = "JThink"
+licence = "Proprietary"
+source = "https://www.jthink.net/songkong/en/"
+docs = "https://hub.docker.com/r/songkong/songkong"
+
+[app]
+image = "songkong/songkong:latest"
+web = "http://[IP]:[PORT:4567]/"
+[app.pages]
+project = "https://www.jthink.net/songkong/en/"
+[[app.ports]]
+outside = 4568
+inside = 4567
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/songkong"
+title = "Settings and database"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

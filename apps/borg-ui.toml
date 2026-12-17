@@ -1,0 +1,39 @@
+title = "Borg UI"
+kind = "Files"
+about = "Makes and manages Borg backups from a page: repositories, schedules, browsing and restoring, and notifications."
+note = "Sign in as admin with the password admin123, then change it."
+maker = "Borg UI"
+licence = "AGPL-3.0"
+source = "https://github.com/karanhudia/borg-ui"
+docs = "https://karanhudia.github.io/borg-ui/"
+
+[app]
+image = "ainullcode/borg-ui:latest"
+web = "http://[IP]:[PORT:8081]/"
+[app.pages]
+project = "https://karanhudia.github.io/borg-ui/"
+[[app.ports]]
+outside = 8081
+inside = 8081
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/home/borg/.cache/borg"
+title = "Borg's cache"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/local"
+title = "Files to back up, and where to keep backups"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

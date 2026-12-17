@@ -1,0 +1,46 @@
+title = "rsnapshot"
+kind = "Files"
+about = "Makes hourly, daily and weekly snapshots of folders with rsync and hard links, so each one looks full but takes little space."
+note = "It has no page. Edit rsnapshot.conf in its settings folder after the first start to choose what to back up and how often."
+maker = "rsnapshot"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/rsnapshot/rsnapshot"
+docs = "https://docs.linuxserver.io/images/docker-rsnapshot"
+
+[app]
+image = "lscr.io/linuxserver/rsnapshot:latest"
+[app.pages]
+project = "https://rsnapshot.org"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/.snapshots"
+title = "Where snapshots go"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "What to back up"
+required = true
+read_only = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,32 @@
+title = "Itemized"
+kind = "Home"
+about = "Household inventory with expiry tracking, automatic shopping lists, barcode and QR scanning from phone or USB, and direct Zebra label printing."
+maker = "itemizedapp"
+licence = "AGPL-3.0"
+source = "https://github.com/itemizedapp/itemized"
+docs = "https://github.com/itemizedapp/itemized#readme"
+
+[app]
+image = "ghcr.io/itemizedapp/itemized:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://itemizedapp.com"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "BASE_URL"
+value = "http://{host}:8080"
+title = "Address for QR labels"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

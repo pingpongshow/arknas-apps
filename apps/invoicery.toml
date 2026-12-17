@@ -1,0 +1,49 @@
+title = "Invoicery"
+kind = "Server"
+about = "Invoices, expenses and inventory for a small business, with automatic Indian GST reports (GSTR-1 and GSTR-3B) and an API for scripts and scanners."
+note = "Its page has no sign-in; anyone on your network can see and change the books, so keep it on your own network. API keys for scripts are made in its settings. The project states no licence."
+maker = "akshaybhandare"
+licence = "No licence given"
+source = "https://github.com/akshaybhandare/invoicery"
+docs = "https://github.com/akshaybhandare/invoicery#readme"
+
+[app]
+image = "ghcr.io/akshaybhandare/invoicery:latest"
+web = "http://[IP]:[PORT:3113]/"
+[app.pages]
+project = "https://github.com/akshaybhandare/invoicery"
+[[app.ports]]
+outside = 3113
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/attachments"
+inside = "/app/attachments"
+title = "Attachments"
+advanced = true
+[[app.variables]]
+name = "HOST"
+value = "0.0.0.0"
+title = "Listen on"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "3000"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "DB_PATH"
+value = "/app/data/billing.db"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,55 @@
+title = "FileRun"
+kind = "Files"
+about = "A self-hosted file sync and share web app in the style of Google Drive: browse, preview and edit files, share links, sync with Nextcloud clients and apps, with users and permissions."
+note = "Needs a paid FileRun licence; enter it at the first open. It is two containers that belong together: FileRun and MariaDB. The first sign-in name and password are shown at the end of its setup."
+maker = "FileRun"
+licence = "Proprietary, paid licence"
+source = "https://hub.docker.com/r/filerun/filerun"
+docs = "https://docs.filerun.com/docker"
+
+[group]
+project = "https://filerun.com/"
+icons = { db = "mariadb" }
+env = '''
+PORT=7940
+DATA={data}
+FILES=/mnt/user/Files
+DB_PASSWORD={secret}
+DB_ROOT_PASSWORD={secret}
+'''
+compose = '''
+services:
+  web:
+    image: filerun/filerun:latest
+    user: "99:100"
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      FR_DB_HOST: db
+      FR_DB_PORT: "3306"
+      FR_DB_NAME: filerun
+      FR_DB_USER: filerun
+      FR_DB_PASS: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/html:/var/www/html
+      - ${FILES}:/user-files
+    depends_on: [db]
+    restart: unless-stopped
+  db:
+    image: mariadb:12.2
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_USER: filerun
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: filerun
+      MARIADB_AUTO_UPGRADE: "1"
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "FILES"
+title = "Your files"
+kind = "folder"

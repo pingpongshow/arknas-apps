@@ -1,0 +1,41 @@
+title = "Roadlog"
+kind = "Home"
+about = "Tracks fuel, charging and other costs of your vehicles, with consumption and price figures per car, reminders for service and receipts."
+note = "Sign in with admin@roadlog.local and roadlog, then change the password straight away. Only the first account can sign up by itself; add the others under Settings, Users."
+maker = "stomko11"
+licence = "MIT"
+source = "https://github.com/stomko11/roadlog"
+docs = "https://github.com/stomko11/roadlog#readme"
+
+[app]
+image = "stomko11/roadlog:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/stomko11/roadlog"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and receipts"
+advanced = true
+[[app.variables]]
+name = "ALLOW_REGISTRATION"
+value = "false"
+title = "Open sign-up page"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "ROADLOG_URL"
+value = ""
+title = "Public address"
+help = "For passkeys, for example https://roadlog.example.com."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

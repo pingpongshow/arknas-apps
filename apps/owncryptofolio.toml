@@ -1,0 +1,53 @@
+title = "owncryptofolio"
+kind = "Home"
+about = "A crypto portfolio tracker with German tax reports: reads exchanges, 35 blockchains and your own files, merges them into one history, and shows holdings, profit and loss and the yearly tax report."
+note = "It is two containers that belong together: the app and Postgres. Follow the setup on first open. Keep its data folder in your backups; it holds the keys."
+maker = "Vanixxx"
+licence = "AGPL-3.0"
+source = "https://github.com/Vanixxx/owncryptofolio"
+docs = "https://github.com/Vanixxx/owncryptofolio/blob/main/wiki/en/guides/install-docker.md"
+
+[group]
+icons = { db = "postgres" }
+project = "https://github.com/Vanixxx/owncryptofolio"
+env = '''
+PORT=8085
+DATA={data}
+BACKUPS={data}/backups
+DB_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  owncryptofolio:
+    image: ghcr.io/vanixxx/owncryptofolio:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: owncryptofolio
+      DB_USER: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      PUID: "99"
+      PGID: "100"
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/data:/data
+      - ${BACKUPS}:/backups
+    depends_on: [db]
+    restart: unless-stopped
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "BACKUPS"
+title = "Backups"
+kind = "folder"
+help = "Encrypted backups; best on a share that is copied off the server."

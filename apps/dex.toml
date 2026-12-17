@@ -1,0 +1,55 @@
+title = "Dex"
+kind = "Server"
+about = "An OpenID Connect sign-in service that lets your programs sign people in through LDAP, GitHub, Google, Microsoft, SAML and other providers."
+note = "Add your providers (connectors) and programs (staticClients) to config.yaml in its folder, then restart it."
+maker = "Dex"
+licence = "Apache-2.0"
+source = "https://github.com/dexidp/dex"
+docs = "https://dexidp.io/docs/"
+
+[app]
+image = "ghcr.io/dexidp/dex:latest"
+web = "http://[IP]:[PORT:5556]/dex/.well-known/openid-configuration"
+command = "dex serve /var/dex/config.yaml"
+[app.pages]
+project = "https://dexidp.io"
+[[app.ports]]
+outside = 5556
+inside = 5556
+protocol = "tcp"
+title = "Sign-in"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/dex"
+title = "Its settings and data"
+[[app.variables]]
+name = "DEX_ISSUER"
+value = "http://{host}:5556/dex"
+title = "Its address"
+help = "The address programs see; change it when it's behind a proxy."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yaml"
+text = """
+issuer: {env:DEX_ISSUER}
+storage:
+  type: sqlite3
+  config:
+    file: /var/dex/dex.db
+web:
+  http: 0.0.0.0:5556
+enablePasswordDB: true
+# connectors:
+#   - type: github
+#     id: github
+#     name: GitHub
+#     config: {clientID: ..., clientSecret: ..., redirectURI: http://example.com:5556/dex/callback}
+staticClients: []
+"""
+[owners]
+"." = "1001:1001"

@@ -1,0 +1,34 @@
+title = "Sosse"
+kind = "Server"
+about = "A search engine and crawler for the sites you choose, with a real browser for pages that need JavaScript, archives of pages and Atom feeds for sites without them."
+note = "Sign in as admin with the password admin, then change it."
+maker = "Laurent Defert"
+licence = "AGPL-3.0"
+source = "https://github.com/biolds/sosse"
+docs = "https://sosse.readthedocs.io/en/stable/install/docker.html"
+
+[app]
+image = "biolds/sosse:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/biolds/sosse"
+[[app.ports]]
+outside = 8005
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/postgres"
+inside = "/var/lib/postgresql"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/sosse"
+inside = "/var/lib/sosse"
+title = "Its archive and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

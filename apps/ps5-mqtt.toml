@@ -1,0 +1,60 @@
+title = "PS5-MQTT"
+kind = "Home"
+about = "Connects your PlayStation 5 (and PS4) consoles to Home Assistant through MQTT: power state, standby, wake and what is being played."
+note = "Uses host networking, which its docs need for finding consoles; its page is on port 8645, where you link your consoles."
+maker = "FunkeyFlo"
+licence = "MIT"
+source = "https://github.com/FunkeyFlo/ps5-mqtt"
+docs = "https://github.com/FunkeyFlo/ps5-mqtt#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:8645/"
+image = "ghcr.io/funkeyflo/ps5-mqtt/amd64:latest"
+command = "sh /app/run-standalone.sh"
+[app.pages]
+project = "https://github.com/FunkeyFlo/ps5-mqtt"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Credentials"
+advanced = true
+[[app.variables]]
+name = "MQTT_HOST"
+value = ""
+title = "MQTT server"
+required = true
+[[app.variables]]
+name = "MQTT_PORT"
+value = "1883"
+title = "MQTT port"
+[[app.variables]]
+name = "MQTT_USERNAME"
+value = ""
+title = "MQTT username"
+[[app.variables]]
+name = "MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "DISCOVERY_TOPIC"
+value = "homeassistant"
+title = "Discovery topic"
+advanced = true
+[[app.variables]]
+name = "INCLUDE_PS4_DEVICES"
+value = "false"
+title = "Include PS4 consoles"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "FRONTEND_PORT"
+value = "8645"
+title = "Page port"
+advanced = true
+[[app.variables]]
+name = "CREDENTIALS_STORAGE_PATH"
+value = "/config/credentials.json"
+title = "Credentials file"
+advanced = true

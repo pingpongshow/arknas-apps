@@ -1,0 +1,44 @@
+title = "StorParts"
+kind = "Home"
+about = "Keeps track of electronic parts in drawers and racks you design, with stock alerts and a locator that lights the drawer's LED through WLED or ESPHome."
+note = "The first visit runs a setup wizard for the admin account. Free for personal and hobby use; commercial use needs a licence from its maker."
+maker = "devzwf"
+licence = "PolyForm Noncommercial 1.0.0"
+source = "https://github.com/devzwf/storparts"
+docs = "https://github.com/devzwf/storparts#readme"
+
+[app]
+image = "devzwf/storparts:latest"
+web = "http://[IP]:[PORT:5055]/"
+[app.pages]
+project = "https://github.com/devzwf/storparts"
+[[app.ports]]
+outside = 5055
+inside = 5055
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/app/uploads"
+title = "Pictures and datasheets"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "5055"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = "sqlite:////app/data/storparts.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

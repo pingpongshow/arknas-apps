@@ -1,0 +1,29 @@
+title = "Pelagica"
+kind = "Media"
+about = "Another web client for Jellyfin: a fast, modern page for browsing and watching your library, with themes."
+note = "Sign in with your Jellyfin server's address and your Jellyfin account."
+maker = "KartoffelChipss"
+licence = "GPL-3.0"
+source = "https://github.com/PelagicaApp/pelagica"
+docs = "https://pelagica.app/docs/installation"
+
+[app]
+image = "kartoffelchipss/pelagica:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://pelagica.app"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

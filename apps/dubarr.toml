@@ -1,0 +1,39 @@
+title = "Dubarr"
+kind = "Media"
+about = "Removes audio and subtitle tracks in languages you don't want from films and TV, without re-encoding. Report-only by default."
+note = "Make your login with the setup code from the app's log."
+maker = "p1zzm1ssile"
+licence = "MIT"
+source = "https://github.com/p1zzm1ssile/Dubarr"
+docs = "https://github.com/p1zzm1ssile/Dubarr#readme"
+
+[app]
+image = "ghcr.io/p1zzm1ssile/dubarr:latest"
+web = "http://[IP]:[PORT:9892]/"
+[app.pages]
+project = "https://github.com/p1zzm1ssile/Dubarr"
+[[app.ports]]
+outside = 9892
+inside = 9892
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/movies"
+title = "Films"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/tv"
+title = "TV"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

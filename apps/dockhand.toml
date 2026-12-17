@@ -1,0 +1,35 @@
+title = "Dockhand"
+kind = "Server"
+about = "A Docker manager: containers, compose stacks, images with update tracking and vulnerability scans, logs and terminals, across this and other servers."
+note = "It can control Docker on this server. Free for personal and non-profit use; business production use needs a paid licence."
+maker = "Finsys"
+licence = "BUSL-1.1"
+source = "https://github.com/Finsys/dockhand"
+docs = "https://dockhand.pro"
+
+[app]
+image = "fnsys/dockhand:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://dockhand.pro"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "What it manages."
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

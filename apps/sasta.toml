@@ -1,0 +1,29 @@
+title = "Sasta"
+kind = "Home"
+about = "A deal finder for Indian shopping sites (Amazon, Flipkart, Myntra, Croma and more): it hunts for big discounts and items matching your own words, and alerts you on Telegram or ntfy."
+note = "Choose its password on the first visit; the first hunt then starts by itself. The project states no licence."
+maker = "bdlnaredi"
+licence = "No licence given"
+source = "https://github.com/bdlnaredi/sasta"
+docs = "https://github.com/bdlnaredi/sasta#readme"
+
+[app]
+image = "ghcr.io/bdlnaredi/sasta:latest"
+web = "http://[IP]:[PORT:8797]/"
+[app.pages]
+project = "https://github.com/bdlnaredi/sasta"
+[[app.ports]]
+outside = 8797
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,51 @@
+title = "2FAuth"
+kind = "Server"
+about = "Keeps your two-factor codes (TOTP and HOTP) on your server and shows them on a page, instead of on one phone."
+note = "The first visit to its page makes your account. Keep a backup of its folder: it holds the keys to your accounts."
+maker = "2FAuth"
+licence = "AGPL-3.0"
+source = "https://github.com/Bubka/2FAuth"
+docs = "https://docs.2fauth.app"
+
+[app]
+image = "2fauth/2fauth:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://docs.2fauth.app"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/2fauth"
+title = "Its database and keys"
+advanced = true
+[[app.variables]]
+name = "APP_KEY"
+value = "{secret}arknas"
+title = "Encryption key"
+help = "32 characters. Keep a copy: without it the codes can't be read."
+secret = true
+advanced = true
+[[app.variables]]
+name = "APP_URL"
+value = "http://{host}:8000"
+title = "Its address"
+[[app.variables]]
+name = "SITE_OWNER"
+value = ""
+title = "Your e-mail address"
+required = true
+[[app.variables]]
+name = "APP_TIMEZONE"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone of the system"
+advanced = true

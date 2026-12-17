@@ -1,0 +1,45 @@
+title = "qui-sync"
+kind = "Downloads"
+about = "Manages qui automations as code: exports rules from your qui instances to a versioned git repository, and imports rules from repositories you subscribe to, keeping your trackers and settings."
+note = "Early development, for testing only."
+maker = "ProphetSe7en"
+licence = "MIT"
+source = "https://github.com/ProphetSe7en/qui-sync"
+docs = "https://github.com/ProphetSe7en/qui-sync#readme"
+
+[app]
+image = "ghcr.io/prophetse7en/qui-sync:latest"
+web = "http://[IP]:[PORT:6070]/"
+[app.pages]
+project = "https://github.com/ProphetSe7en/qui-sync"
+[[app.ports]]
+outside = 6070
+inside = 6070
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings and API key"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Repositories and backups"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

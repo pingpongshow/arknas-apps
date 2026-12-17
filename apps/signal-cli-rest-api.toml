@@ -1,0 +1,37 @@
+title = "Signal REST API"
+kind = "Server"
+about = "Lets programs, such as Home Assistant, send and receive Signal messages through a web interface."
+note = "Link it to Signal on your phone: open /v1/qrcodelink?device_name=arknas at its address and scan the code in Signal, Settings, Linked devices. It has no password, so only use it at home."
+maker = "signal-cli-rest-api"
+licence = "MIT"
+source = "https://github.com/bbernhard/signal-cli-rest-api"
+docs = "https://bbernhard.github.io/signal-cli-rest-api/"
+needs = ["A phone number with Signal."]
+
+[app]
+image = "bbernhard/signal-cli-rest-api:latest"
+web = "http://[IP]:[PORT:8080]/v1/qrcodelink?device_name=arknas"
+[app.pages]
+project = "https://github.com/bbernhard/signal-cli-rest-api"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Interface"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/.local/share/signal-cli"
+title = "Its keys"
+advanced = true
+[[app.variables]]
+name = "MODE"
+value = "native"
+title = "Mode"
+help = "json-rpc is fastest, normal the slowest."
+choices = ["native", "json-rpc", "normal"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

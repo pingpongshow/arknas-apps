@@ -1,0 +1,30 @@
+title = "CheckCle"
+kind = "Server"
+about = "Watches websites, services and servers: uptime, response times, SSL certificates and incidents, with alerts and status pages."
+note = "Sign in as admin@example.com with the password Admin123456, then change both."
+maker = "Operacle"
+licence = "MIT"
+source = "https://github.com/operacle/checkcle"
+docs = "https://docs.checkcle.io"
+
+[app]
+image = "operacle/checkcle:latest"
+web = "http://[IP]:[PORT:8090]/"
+options = "--ulimit nofile=4096:8192"
+[app.pages]
+project = "https://checkcle.io"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/mnt/pb_data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

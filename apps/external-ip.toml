@@ -1,0 +1,42 @@
+title = "External IP"
+kind = "Server"
+about = "Looks up the home connection's public IP address on a schedule with dig (OpenDNS, Cloudflare or Google), logs it, and can send a Pushover notice when it changes."
+maker = "xavier-hernandez"
+licence = "MIT"
+source = "https://github.com/xavier-hernandez/docker-external-ip"
+docs = "https://github.com/xavier-hernandez/docker-external-ip#readme"
+
+[app]
+image = "xavierh/external-ip:latest"
+[app.pages]
+project = "https://github.com/xavier-hernandez/docker-external-ip"
+[[app.variables]]
+name = "DELAY"
+value = "5m"
+title = "Check every"
+[[app.variables]]
+name = "PROVIDER"
+value = ""
+title = "DNS provider"
+help = "opendns, cloudflare or google; empty for the default."
+advanced = true
+[[app.variables]]
+name = "NOTIFICATION_TYPE"
+value = ""
+title = "Notices"
+help = "pushover, or empty for none."
+[[app.variables]]
+name = "PUSHOVER_TOKEN"
+value = ""
+title = "Pushover app token"
+secret = true
+[[app.variables]]
+name = "PUSHOVER_USER"
+value = ""
+title = "Pushover user key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

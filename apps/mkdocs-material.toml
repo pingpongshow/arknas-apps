@@ -1,0 +1,31 @@
+title = "Material for MkDocs"
+kind = "Server"
+about = "Shows a folder of Markdown files as a documentation site, with search, and updates it when they change."
+note = "Its folder needs mkdocs.yml and a docs folder; its docs show how to start."
+maker = "Material for MkDocs"
+licence = "MIT"
+source = "https://github.com/squidfunk/mkdocs-material"
+docs = "https://squidfunk.github.io/mkdocs-material/getting-started/"
+
+[app]
+image = "squidfunk/mkdocs-material:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://squidfunk.github.io/mkdocs-material/"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/docs"
+title = "The site"
+help = "With mkdocs.yml and a docs folder."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,29 @@
+title = "Pad"
+kind = "Server"
+about = "Local-first project management for developers and AI coding agents: workspaces, items and boards in one Go program with SQLite, ready for MCP clients such as Claude Code and Cursor."
+note = "The first-run setup link with its one-time token is in its log."
+maker = "Perpetual Software"
+licence = "Apache-2.0"
+source = "https://github.com/PerpetualSoftware/pad"
+docs = "https://github.com/PerpetualSoftware/pad#readme"
+
+[app]
+image = "ghcr.io/perpetualsoftware/pad:latest"
+web = "http://[IP]:[PORT:7777]/"
+[app.pages]
+project = "https://getpad.dev"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, attachments and key"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

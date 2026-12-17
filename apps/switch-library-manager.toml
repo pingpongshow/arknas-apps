@@ -1,0 +1,51 @@
+title = "Switch Library Manager"
+kind = "Games"
+about = "Manages the backups of your own Nintendo Switch games in the browser: shows missing updates and DLC, organizes and compresses files, and serves them to installers on the local network."
+note = "Use it only with backups of games you own; it holds no keys or games. The first administrator needs the setup code from its log."
+maker = "DeLFuS77"
+licence = "AGPL-3.0"
+source = "https://github.com/DeLFuS77/switch-library-manager-web"
+docs = "https://github.com/DeLFuS77/switch-library-manager-web#readme"
+
+[app]
+image = "delfus77/switch-library-manager-web:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/DeLFuS77/switch-library-manager-web"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8465
+inside = 8465
+protocol = "udp"
+title = "Found by installers on the network"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/usr/local/share/switch-library-manager-web"
+title = "Settings, covers and keys"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/mnt/roms"
+title = "Games"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

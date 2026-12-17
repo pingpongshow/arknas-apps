@@ -1,0 +1,40 @@
+title = "PocketLog"
+kind = "Home"
+about = "A household budget book as a phone web app: log income and spending, with categories, tags, recurring entries, reports and CSV import."
+note = "The first visit asks for the first admin account; the password needs 12 characters with upper and lower case, a number and a symbol."
+maker = "anym001"
+licence = "AGPL-3.0"
+source = "https://github.com/anym001/pocketlog"
+docs = "https://github.com/anym001/pocketlog#readme"
+
+[app]
+image = "ghcr.io/anym001/pocketlog:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/anym001/pocketlog"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

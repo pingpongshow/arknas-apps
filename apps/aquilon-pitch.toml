@@ -1,0 +1,23 @@
+title = "Aquilon Pitch"
+kind = "Media"
+about = "Works out pitch compensation for an Analog Way LivePremier screen spanning LED walls of different pixel pitches."
+maker = "Stoatworks Labs"
+licence = "MIT"
+source = "https://github.com/stoatworks-labs/aquilon-pitch"
+docs = "https://github.com/stoatworks-labs/aquilon-pitch#readme"
+
+[app]
+image = "ghcr.io/stoatworks-labs/aquilon-pitch:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/stoatworks-labs/aquilon-pitch"
+[[app.ports]]
+outside = 8540
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

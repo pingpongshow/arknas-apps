@@ -1,0 +1,34 @@
+title = "Archive Team Warrior"
+kind = "Downloads"
+about = "Helps Archive Team save websites before they disappear: it downloads parts of the sites in its current projects and uploads them to Archive Team's archive."
+note = "It uses your internet connection to download and upload for Archive Team. Pick a project or leave it on auto on its page. Its page has no password. The project states no licence."
+maker = "ArchiveTeam"
+licence = "No licence given"
+source = "https://github.com/ArchiveTeam/warrior-dockerfile"
+docs = "https://wiki.archiveteam.org/index.php/ArchiveTeam_Warrior"
+
+[app]
+image = "atdr.meo.ws/archiveteam/warrior-dockerfile:latest"
+web = "http://[IP]:[PORT:8018]/"
+[app.pages]
+project = "https://wiki.archiveteam.org/index.php/ArchiveTeam_Warrior"
+[[app.ports]]
+outside = 8018
+inside = 8001
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "DOWNLOADER"
+value = ""
+title = "Your nickname"
+help = "Shown on Archive Team's leaderboards."
+required = true
+[[app.variables]]
+name = "SELECTED_PROJECT"
+value = "auto"
+title = "Project"
+[[app.variables]]
+name = "CONCURRENT_ITEMS"
+value = "6"
+title = "Items at once"
+advanced = true

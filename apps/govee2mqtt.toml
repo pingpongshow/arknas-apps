@@ -1,0 +1,61 @@
+title = "govee2mqtt"
+kind = "Home"
+about = "Connects Govee lights and devices to Home Assistant through MQTT, using Govee's LAN, cloud and platform APIs."
+note = "Uses host networking, which its docs need. Needs an MQTT broker; a Govee account and API key add devices the LAN API doesn't cover."
+maker = "wez"
+licence = "MIT"
+source = "https://github.com/wez/govee2mqtt"
+docs = "https://github.com/wez/govee2mqtt#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/wez/govee2mqtt:latest"
+[app.pages]
+project = "https://github.com/wez/govee2mqtt"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "GOVEE_MQTT_HOST"
+value = ""
+title = "MQTT broker address"
+required = true
+[[app.variables]]
+name = "GOVEE_MQTT_PORT"
+value = "1883"
+title = "MQTT port"
+[[app.variables]]
+name = "GOVEE_MQTT_USER"
+value = ""
+title = "MQTT user name"
+[[app.variables]]
+name = "GOVEE_MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "GOVEE_EMAIL"
+value = ""
+title = "Govee account email"
+[[app.variables]]
+name = "GOVEE_PASSWORD"
+value = ""
+title = "Govee account password"
+secret = true
+[[app.variables]]
+name = "GOVEE_API_KEY"
+value = ""
+title = "Govee API key"
+secret = true
+[[app.variables]]
+name = "GOVEE_TEMPERATURE_SCALE"
+value = "C"
+title = "Temperature unit"
+choices = ["C", "F"]

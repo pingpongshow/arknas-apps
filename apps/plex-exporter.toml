@@ -1,0 +1,31 @@
+title = "Plex exporter"
+kind = "Media"
+about = "Puts a Plex server's streams, transcodes, bandwidth and library sizes into Prometheus metrics, for graphs and alerts in Grafana."
+note = "Signs in to your Plex server with its token. Prometheus reads /metrics on port 9594."
+maker = "cplieger"
+licence = "GPL-3.0"
+source = "https://github.com/cplieger/plex-exporter"
+docs = "https://github.com/cplieger/plex-exporter#readme"
+
+[app]
+image = "cplieger/plex-exporter:latest"
+web = "http://[IP]:[PORT:9594]/metrics"
+[app.pages]
+project = "https://github.com/cplieger/plex-exporter"
+[[app.ports]]
+outside = 9594
+inside = 9594
+protocol = "tcp"
+title = "Metrics"
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+help = "Such as http://192.168.1.10:32400"
+required = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+required = true
+secret = true

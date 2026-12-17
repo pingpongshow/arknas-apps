@@ -1,0 +1,40 @@
+title = "DumbPad"
+kind = "Server"
+about = "Simple notepads in the browser, saved on the server, with Markdown and a PIN."
+maker = "DumbWare"
+licence = "GPL-3.0"
+source = "https://github.com/DumbWareio/DumbPad"
+docs = "https://github.com/DumbWareio/DumbPad#readme"
+
+[app]
+image = "dumbwareio/dumbpad:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/DumbWareio/DumbPad"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Notes"
+advanced = true
+[[app.variables]]
+name = "DUMBPAD_PIN"
+value = ""
+title = "PIN"
+help = "4 to 10 digits; empty needs none."
+secret = true
+[[app.variables]]
+name = "BASE_URL"
+value = "http://{host}:3000"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

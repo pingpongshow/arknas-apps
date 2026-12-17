@@ -1,0 +1,44 @@
+title = "Matter.js Server"
+kind = "Home"
+about = "The Open Home Foundation's Matter controller server, with a WebSocket API compatible with the Python Matter Server and a dashboard; used by Home Assistant's Matter integration."
+note = "Uses host networking, which Matter needs for finding devices; its page is on port 5580."
+maker = "Open Home Foundation"
+licence = "Apache-2.0"
+source = "https://github.com/matter-js/matterjs-server"
+docs = "https://github.com/matter-js/matterjs-server#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:5580/"
+image = "ghcr.io/matter-js/matterjs-server:latest"
+user = "0:0"
+options = "--read-only"
+[app.pages]
+project = "https://github.com/matter-js/matterjs-server"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Fabric and devices"
+advanced = true
+[[app.variables]]
+name = "STORAGE_PATH"
+value = "/data"
+title = "Storage path"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "5580"
+title = "Port"
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "info"
+title = "Log level"
+choices = ["info", "debug", "warn", "error"]
+advanced = true
+[[app.variables]]
+name = "PRIMARY_INTERFACE"
+value = ""
+title = "Network interface"
+help = "Such as eth0 or br0, if it picks the wrong one."
+advanced = true

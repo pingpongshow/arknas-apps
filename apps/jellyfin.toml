@@ -1,0 +1,50 @@
+title = "Jellyfin"
+kind = "Media"
+about = "Shows your films, series, music and photos, with covers, on televisions, phones and in the browser. Free, with no paid parts."
+note = "The first visit to its page sets it up and makes the administrator."
+maker = "Jellyfin"
+licence = "GPL-2.0"
+source = "https://github.com/jellyfin/jellyfin"
+docs = "https://jellyfin.org/docs/"
+help = "https://forum.jellyfin.org"
+good = true
+
+[app]
+image = "jellyfin/jellyfin:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8096]/"
+[app.pages]
+project = "https://jellyfin.org"
+[[app.ports]]
+outside = 8096
+inside = 8096
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 7359
+inside = 7359
+protocol = "udp"
+title = "To be found by apps at home"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/cache"
+title = "Pictures and other things it can make again"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+help = "The folder with your films, series and music."
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

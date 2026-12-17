@@ -1,0 +1,49 @@
+title = "masqueradarr"
+kind = "Media"
+about = "An IPTV aggregator: pulls channel playlists and guide data from online IPTV services, cleans and merges them, and serves one M3U playlist and XMLTV guide to Plex, Jellyfin, Channels or any IPTV player."
+note = "This all-in-one image includes its own MongoDB, which needs a CPU with AVX. Open its page to make the administrator. Set Address to the address you open it at."
+maker = "TheBinaryNinja"
+licence = "MIT"
+source = "https://github.com/TheBinaryNinja/masqueradarr"
+docs = "https://thebinaryninja.github.io/masqueradarr/"
+
+[app]
+image = "iflip721/masqueradarr-aio:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://thebinaryninja.github.io/masqueradarr/"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, exports and settings"
+advanced = true
+[[app.variables]]
+name = "DOMAIN"
+value = "http://{host}:3000"
+title = "Address"
+[[app.variables]]
+name = "MONGO_ROOT_USER"
+value = "masqueradarr"
+title = "Database user"
+advanced = true
+[[app.variables]]
+name = "MONGO_ROOT_PASS"
+value = "{secret}"
+title = "Database password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DOCKER_SOCK_ACCESS"
+value = "0"
+title = "Docker access"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

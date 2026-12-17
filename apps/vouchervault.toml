@@ -1,0 +1,48 @@
+title = "VoucherVault"
+kind = "Home"
+about = "Keep track of vouchers, gift cards, coupons and loyalty cards: values, codes and QR codes, transactions, and reminders before they expire."
+note = "It is three containers that belong together: VoucherVault, a cache and a setup step. Sign in as admin with the password printed in its log at the first start."
+maker = "l4rm4nd"
+licence = "GPL-3.0"
+source = "https://github.com/l4rm4nd/VoucherVault"
+docs = "https://github.com/l4rm4nd/VoucherVault#readme"
+
+[group]
+icons = { redis = "redis" }
+project = "https://github.com/l4rm4nd/VoucherVault"
+env = '''
+PORT=8016
+DATA={data}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  vouchervault:
+    image: l4rm4nd/vouchervault:1.32.x
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      TZ: ${TZ}
+      DOMAIN: ${HOST}
+      PORT: ${PORT}
+      SECURE_COOKIES: "False"
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ${DATA}/database:/opt/app/database
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+    restart: unless-stopped
+  setup:
+    image: busybox:latest
+    entrypoint: ["sh", "-c", "chown -R 33:33 /opt/app/database"]
+    volumes:
+      - ${DATA}/database:/opt/app/database
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+'''

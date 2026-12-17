@@ -1,0 +1,102 @@
+title = "OnePacerr"
+kind = "Downloads"
+about = "Downloads One Pace (the fan re-edit of One Piece) through your torrent client, and sorts it with metadata and posters into Jellyfin, Plex, Emby or a plain folder."
+note = "Read its docs first: the folder paths as the torrent client and the media server see them have to be set."
+maker = "eltharynd"
+licence = "MIT"
+source = "https://github.com/eltharynd/OnePacerr"
+docs = "https://github.com/eltharynd/OnePacerr#readme"
+
+[app]
+image = "ghcr.io/eltharynd/onepacerr:latest"
+user = "99:100"
+[app.pages]
+project = "https://github.com/eltharynd/OnePacerr"
+[[app.ports]]
+outside = 3107
+inside = 3000
+protocol = "tcp"
+title = "Status API"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Media and downloads"
+required = true
+[[app.variables]]
+name = "LIBRARY_MEDIA_SERVER"
+value = "jellyfin"
+title = "Media server"
+choices = ["jellyfin", "plex", "emby", "none"]
+[[app.variables]]
+name = "JELLYFIN_URL"
+value = ""
+title = "Jellyfin address"
+[[app.variables]]
+name = "JELLYFIN_USERNAME"
+value = ""
+title = "Jellyfin username"
+[[app.variables]]
+name = "JELLYFIN_PASSWORD"
+value = ""
+title = "Jellyfin password"
+secret = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+advanced = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TORRENT_CLIENT"
+value = "qbittorrent"
+title = "Torrent client"
+[[app.variables]]
+name = "TORRENT_URL"
+value = ""
+title = "Torrent client address"
+required = true
+[[app.variables]]
+name = "TORRENT_USER"
+value = ""
+title = "Torrent client username"
+[[app.variables]]
+name = "TORRENT_PASSWORD"
+value = ""
+title = "Torrent client password"
+secret = true
+[[app.variables]]
+name = "LIBRARY_NONE_ROOT_FOLDER"
+value = "/data/media/tv"
+title = "Library folder"
+advanced = true
+[[app.variables]]
+name = "MOUNT_LIBRARY_MEDIA_SERVER"
+value = ""
+title = "Library path as the media server sees it"
+advanced = true
+[[app.variables]]
+name = "MOUNT_LIBRARY_ONEPACERR"
+value = ""
+title = "Library path here"
+advanced = true
+[[app.variables]]
+name = "MOUNT_DOWNLOADS_TORRENT"
+value = ""
+title = "Download path as the torrent client sees it"
+advanced = true
+[[app.variables]]
+name = "MOUNT_DOWNLOADS_ONEPACERR"
+value = ""
+title = "Download path here"
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "info"
+title = "Log level"
+advanced = true

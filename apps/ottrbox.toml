@@ -1,0 +1,40 @@
+title = "OttrBox"
+kind = "Files"
+about = "File sharing like WeTransfer on your own server: upload files and share a link, with expiry, passwords and reverse shares. A maintained fork of Pingvin Share."
+note = "The first account created becomes the admin."
+maker = "aottr"
+licence = "BSD-2-Clause"
+source = "https://github.com/aottr/ottrbox"
+docs = "https://github.com/aottr/ottrbox#readme"
+
+[app]
+image = "ghcr.io/aottr/ottrbox:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/aottr/ottrbox"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/app/backend/data"
+title = "Shares and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/images"
+inside = "/opt/app/frontend/public/img"
+title = "Custom images"
+advanced = true
+[[app.variables]]
+name = "TRUST_PROXY"
+value = "false"
+title = "Behind a reverse proxy"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

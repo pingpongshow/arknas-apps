@@ -1,0 +1,39 @@
+title = "Traccar"
+kind = "Home"
+about = "Follows GPS trackers and phones on a map, with trips, places and warnings."
+note = "The first visit to its page makes the administrator. The phone app Traccar Client sends to port 5055; other trackers use other ports, which can be added."
+maker = "Traccar"
+licence = "Apache-2.0"
+source = "https://github.com/traccar/traccar"
+docs = "https://www.traccar.org/documentation/"
+
+[app]
+image = "traccar/traccar:latest"
+web = "http://[IP]:[PORT:8082]/"
+[app.pages]
+project = "https://www.traccar.org"
+[[app.ports]]
+outside = 8082
+inside = 8082
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 5055
+inside = 5055
+protocol = "tcp"
+title = "Traccar Client and OsmAnd"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/opt/traccar/data"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/opt/traccar/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

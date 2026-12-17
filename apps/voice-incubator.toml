@@ -1,0 +1,45 @@
+title = "Voice Incubator"
+kind = "Home"
+about = "The Open Home Foundation's experimental local voice assistant for Home Assistant: speech recognition, text-to-speech, command matching and satellites, with a Wyoming endpoint."
+note = "Uses host networking, which its docs need to find satellites by mDNS; its page is on port 8099 and Wyoming on 10800. Its page has no sign-in and can run Home Assistant actions."
+maker = "Open Home Foundation"
+licence = "Apache-2.0"
+source = "https://github.com/OHF-Voice/voice-incubator"
+docs = "https://github.com/OHF-Voice/voice-incubator#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/ohf-voice/voice-incubator:latest"
+web = "http://[IP]:[PORT:8099]/"
+options = "--stop-timeout 30"
+[app.pages]
+project = "https://github.com/OHF-Voice/voice-incubator"
+[[app.ports]]
+outside = 8099
+inside = 8099
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 10800
+inside = 10800
+protocol = "tcp"
+title = "Wyoming"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Commands, satellites and models"
+advanced = true
+[[app.variables]]
+name = "HASS_URL"
+value = ""
+title = "Home Assistant address"
+[[app.variables]]
+name = "HASS_TOKEN"
+value = ""
+title = "Home Assistant token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

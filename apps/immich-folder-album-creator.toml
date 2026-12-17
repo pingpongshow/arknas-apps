@@ -1,0 +1,51 @@
+title = "Immich Folder Album Creator"
+kind = "Media"
+about = "Makes albums in Immich from the folder names of its external libraries, on a schedule, through Immich's API."
+note = "Needs an Immich API key; the root path is the external library's path as Immich sees it."
+maker = "Salvoxia"
+licence = "MIT"
+source = "https://github.com/Salvoxia/immich-folder-album-creator"
+docs = "https://github.com/Salvoxia/immich-folder-album-creator#readme"
+
+[app]
+image = "salvoxia/immich-folder-album-creator:latest"
+[app.pages]
+project = "https://github.com/Salvoxia/immich-folder-album-creator"
+[[app.variables]]
+name = "API_URL"
+value = ""
+title = "Immich API address"
+help = "Such as http://192.168.1.10:2283/api/"
+required = true
+[[app.variables]]
+name = "API_KEY"
+value = ""
+title = "Immich API key"
+required = true
+secret = true
+[[app.variables]]
+name = "ROOT_PATH"
+value = ""
+title = "Library root path"
+help = "The external library's path inside Immich, such as /external_libs/photos; several separated by commas."
+required = true
+[[app.variables]]
+name = "CRON_EXPRESSION"
+value = "0 * * * *"
+title = "Schedule (cron)"
+[[app.variables]]
+name = "RUN_IMMEDIATELY"
+value = "true"
+title = "Run at start"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "ALBUM_LEVELS"
+value = "1"
+title = "Folder levels in album names"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,55 @@
+title = "DollarDollar"
+kind = "Home"
+about = "Splits shared expenses and tracks your own money: groups and settle-ups like Splitwise, budgets, recurring bills, categories, and bank feeds through SimpleFIN."
+note = "It is two containers that belong together: DollarDollar and its database. Make your account at the first visit; the first account is the administrator."
+maker = "harung1993"
+licence = "AGPL-3.0"
+source = "https://github.com/harung1993/dollardollar"
+docs = "https://github.com/harung1993/dollardollar#readme"
+
+[group]
+icons = { dollardollar-db = "postgres" }
+project = "https://github.com/harung1993/dollardollar"
+env = '''
+PORT=5008
+DATA={data}
+DB_PASSWORD={secret}
+SECRET_KEY={secret}{secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  dollardollar:
+    image: harung43/dollardollar:latest
+    ports: ["${PORT}:5001"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:5001]/"
+    environment:
+      TZ: ${TZ}
+      SQLALCHEMY_DATABASE_URI: postgresql://dollardollar:${DB_PASSWORD}@dollardollar-db:5432/dollardollar
+      SECRET_KEY: ${SECRET_KEY}
+      DEVELOPMENT_MODE: "False"
+      DISABLE_SIGNUPS: "False"
+      FLASK_APP: app.py
+      SIMPLEFIN_ENABLED: "True"
+      INVESTMENT_TRACKING_ENABLED: "True"
+    depends_on:
+      dollardollar-db:
+        condition: service_healthy
+    restart: unless-stopped
+  dollardollar-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: dollardollar
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: dollardollar
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dollardollar -d dollardollar"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

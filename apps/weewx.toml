@@ -1,0 +1,25 @@
+title = "WeeWX"
+kind = "Home"
+about = "Reads your weather station and makes web pages and charts of the weather, and can send the data to weather services and MQTT."
+note = "The first start writes weewx.conf to its folder; set your station there and start it again. A station on USB needs its device added below. It runs as user 1000 by default; untested: user override."
+maker = "WeeWX"
+packer = "felddy"
+licence = "GPL-3.0"
+source = "https://github.com/felddy/weewx-docker"
+docs = "https://github.com/felddy/weewx-docker#readme"
+
+[app]
+image = "ghcr.io/felddy/weewx:5"
+user = "99:100"
+[app.pages]
+project = "https://weewx.com"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Config, database and pages"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

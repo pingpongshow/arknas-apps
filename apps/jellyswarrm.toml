@@ -1,0 +1,39 @@
+title = "Jellyswarrm"
+kind = "Media"
+about = "Joins several Jellyfin servers into one: browse every library together and play straight from the server that holds the file, with user mapping. Apps see it as a normal Jellyfin server."
+note = "Still in development. Open /ui on its page and sign in as admin with the password below, then add your Jellyfin servers and map users. Point Jellyfin apps at its address."
+maker = "LLukas22"
+licence = "GPL-2.0"
+source = "https://github.com/llukas22/jellyswarrm"
+docs = "https://github.com/llukas22/jellyswarrm/blob/main/docs/config.md"
+
+[app]
+image = "ghcr.io/llukas22/jellyswarrm:latest"
+web = "http://[IP]:[PORT:3000]/ui"
+[app.pages]
+project = "https://github.com/llukas22/jellyswarrm"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page and Jellyfin API"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "JELLYSWARRM_USERNAME"
+value = "admin"
+title = "Admin user name"
+[[app.variables]]
+name = "JELLYSWARRM_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

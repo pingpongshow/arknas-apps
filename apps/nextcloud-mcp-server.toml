@@ -1,0 +1,35 @@
+title = "Nextcloud MCP Server"
+kind = "Files"
+about = "A Model Context Protocol server that lets AI assistants work with your Nextcloud: files, notes, calendar, contacts, Deck, tables and more."
+note = "It stores no Nextcloud password: each MCP client signs in with its own Nextcloud name and app password (HTTP Basic). Clients that only sign in with OAuth can't use this mode."
+maker = "cbcoutinho"
+licence = "AGPL-3.0"
+source = "https://github.com/cbcoutinho/nextcloud-mcp-server"
+docs = "https://github.com/cbcoutinho/nextcloud-mcp-server#readme"
+
+[app]
+image = "ghcr.io/cbcoutinho/nextcloud-mcp-server:latest"
+command = "--transport streamable-http"
+[app.pages]
+project = "https://github.com/cbcoutinho/nextcloud-mcp-server"
+[[app.ports]]
+outside = 8059
+inside = 8000
+protocol = "tcp"
+title = "MCP server"
+[[app.variables]]
+name = "NEXTCLOUD_HOST"
+value = ""
+title = "Nextcloud address"
+help = "Such as https://cloud.example.com."
+required = true
+[[app.variables]]
+name = "MCP_DEPLOYMENT_MODE"
+value = "multi_user_basic"
+title = "Sign-in mode"
+advanced = true
+[[app.variables]]
+name = "NEXTCLOUD_MCP_SERVER_URL"
+value = "http://{host}:8059"
+title = "Its own address"
+advanced = true

@@ -1,0 +1,23 @@
+title = "TasmoCompiler"
+kind = "Home"
+about = "Builds your own Tasmota firmware for ESP devices, with the features you choose, on a page."
+maker = "TasmoCompiler"
+licence = "MIT"
+source = "https://github.com/benzino77/tasmocompiler"
+docs = "https://github.com/benzino77/tasmocompiler#readme"
+
+[app]
+image = "benzino77/tasmocompiler:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/benzino77/tasmocompiler"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

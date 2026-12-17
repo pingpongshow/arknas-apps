@@ -1,0 +1,51 @@
+title = "EMQX"
+kind = "Home"
+about = "A large MQTT broker, which passes messages between devices and programs, with a dashboard, rules and many connections."
+note = "Its dashboard asks to change the password admin / public at the first visit. One server is free to use; clusters need a licence. Mosquitto is a smaller broker."
+maker = "EMQ Technologies"
+licence = "BUSL-1.1"
+source = "https://github.com/emqx/emqx"
+docs = "https://docs.emqx.com/en/emqx/latest/"
+
+[app]
+image = "emqx/emqx:latest"
+web = "http://[IP]:[PORT:18083]/"
+[app.pages]
+project = "https://www.emqx.com"
+[[app.ports]]
+outside = 18083
+inside = 18083
+protocol = "tcp"
+title = "Dashboard"
+[[app.ports]]
+outside = 1883
+inside = 1883
+protocol = "tcp"
+title = "MQTT"
+[[app.ports]]
+outside = 8883
+inside = 8883
+protocol = "tcp"
+title = "MQTT over TLS"
+advanced = true
+[[app.ports]]
+outside = 8083
+inside = 8083
+protocol = "tcp"
+title = "MQTT over WebSocket"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/opt/emqx/data"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/log"
+inside = "/opt/emqx/log"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

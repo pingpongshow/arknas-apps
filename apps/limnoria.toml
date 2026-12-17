@@ -1,0 +1,40 @@
+title = "Limnoria"
+kind = "Server"
+about = "A friendly IRC bot with many plugins: channel tools, news feeds, games, search and more."
+note = "Set it up once in its console at Docker with limnoria-wizard, run in /config as user abc. Port 8080 serves its optional web plugins."
+maker = "Limnoria"
+packer = "LinuxServer.io"
+licence = "BSD-3-Clause"
+source = "https://github.com/progval/limnoria"
+docs = "https://docs.linuxserver.io/images/docker-limnoria"
+
+[app]
+image = "lscr.io/linuxserver/limnoria:latest"
+[app.pages]
+project = "https://limnoria.net"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web plugins"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and data"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

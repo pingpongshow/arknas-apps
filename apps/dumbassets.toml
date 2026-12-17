@@ -1,0 +1,43 @@
+title = "DumbAssets"
+kind = "Home"
+about = "Keeps a list of the things you own, with parts, warranties, receipts and photos, and reminders before warranties end."
+maker = "DumbAssets"
+licence = "GPL-3.0"
+source = "https://github.com/DumbWareio/DumbAssets"
+docs = "https://github.com/DumbWareio/DumbAssets#readme"
+
+[app]
+image = "dumbwareio/dumbassets:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/DumbWareio/DumbAssets"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its list and files"
+[[app.variables]]
+name = "DUMBASSETS_PIN"
+value = ""
+title = "PIN"
+help = "4 digits or more; empty leaves it open."
+secret = true
+[[app.variables]]
+name = "BASE_URL"
+value = "http://{host}:3000"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "CURRENCY_CODE"
+value = "USD"
+title = "Currency"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

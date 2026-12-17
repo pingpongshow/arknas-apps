@@ -1,0 +1,68 @@
+title = "AirVault"
+kind = "Files"
+about = "Backs up iPhones to your server over Wi-Fi or USB, with incremental, versioned backups: pair the phone once over USB, then it backs up by itself."
+note = "Uses host networking, which its docs need for finding iPhones on Wi-Fi; its page is on port 32298. Sign in as airvault."
+maker = "wizier"
+licence = "GPL-3.0"
+source = "https://github.com/wizier/airvault"
+docs = "https://github.com/wizier/airvault#readme"
+
+[app]
+network = "host"
+web = "http://[IP]:32298/"
+image = "ghcr.io/wizier/airvault:latest"
+options = "--device-cgroup-rule 'c 189:* rmw'"
+[app.pages]
+project = "https://airvault.cloud"
+[[app.folders]]
+outside = ""
+inside = "/backups"
+title = "Backups"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, database and pairings"
+advanced = true
+[[app.folders]]
+outside = "/run/udev"
+inside = "/run/udev"
+title = "USB events"
+advanced = true
+read_only = true
+[[app.variables]]
+name = "AIRVAULT_PORT"
+value = "32298"
+title = "Port of its page"
+advanced = true
+[[app.variables]]
+name = "AIRVAULT_AUTH_TOKEN"
+value = "{secret}"
+title = "Password of the airvault user"
+secret = true
+[[app.variables]]
+name = "UMASK"
+value = "022"
+title = "Mask for new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/bus/usb"
+inside = "/dev/bus/usb"
+title = "USB devices"
+advanced = true

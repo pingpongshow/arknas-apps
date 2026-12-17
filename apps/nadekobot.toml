@@ -1,0 +1,29 @@
+title = "NadekoBot"
+kind = "Home"
+about = "A general-purpose Discord bot: moderation, music, games, currency, reminders and custom reactions."
+note = "Needs your own Discord bot token. Its database and settings are in its data folder."
+maker = "nadeko-bot"
+licence = "AGPL-3.0"
+source = "https://github.com/nadeko-bot/nadekobot"
+docs = "https://docs.nadeko.bot/guides/docker-guide/"
+
+[app]
+image = "ghcr.io/nadeko-bot/nadekobot:v6"
+[app.pages]
+project = "https://nadeko.bot"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "bot_token"
+value = ""
+title = "Discord bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

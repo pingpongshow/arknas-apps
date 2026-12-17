@@ -1,0 +1,81 @@
+title = "rTorrent and ruTorrent"
+kind = "Downloads"
+about = "The rTorrent download program with the ruTorrent page, many plugins, and WebDAV for finished downloads."
+note = "Its page has no password; put a rutorrent.htpasswd file into its passwd folder to add one, as its docs show."
+maker = "rTorrent and ruTorrent"
+packer = "docker-rtorrent-rutorrent"
+licence = "GPL-2.0 and GPL-3.0"
+source = "https://github.com/crazy-max/docker-rtorrent-rutorrent"
+docs = "https://github.com/crazy-max/docker-rtorrent-rutorrent#readme"
+
+[app]
+image = "crazymax/rtorrent-rutorrent:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--ulimit nofile=32000:40000"
+[app.pages]
+project = "https://github.com/Novik/ruTorrent"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 9000
+inside = 9000
+protocol = "tcp"
+title = "WebDAV"
+advanced = true
+[[app.ports]]
+outside = 50001
+inside = 50001
+protocol = "tcp"
+title = "For other peers"
+[[app.ports]]
+outside = 6882
+inside = 6882
+protocol = "udp"
+title = "DHT"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its settings and sessions"
+advanced = true
+[[app.folders]]
+outside = "{data}/passwd"
+inside = "/passwd"
+title = "Passwords"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "RT_INC_PORT"
+value = "50001"
+title = "Port for other peers"
+help = "The same as outside."
+advanced = true
+[[app.variables]]
+name = "RT_DHT_PORT"
+value = "6882"
+title = "DHT port"
+help = "The same as outside."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

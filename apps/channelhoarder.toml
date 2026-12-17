@@ -1,0 +1,65 @@
+title = "ChannelHoarder"
+kind = "Downloads"
+about = "Archives video channels from YouTube, Rumble, Twitch, Dailymotion, Vimeo and Odysee: it watches channels and downloads new videos, named for media servers."
+maker = "sworcery"
+licence = "MIT"
+source = "https://github.com/sworcery/ChannelHoarder"
+docs = "https://github.com/sworcery/ChannelHoarder#readme"
+
+[app]
+image = "ghcr.io/sworcery/channelhoarder:latest"
+web = "http://[IP]:[PORT:8587]/"
+[app.pages]
+project = "https://github.com/sworcery/ChannelHoarder"
+[[app.ports]]
+outside = 8587
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = "{data}/cookies"
+inside = "/cookies"
+title = "Cookies folder"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "YOUTUBE_API_KEY"
+value = ""
+title = "YouTube API key"
+secret = true
+[[app.variables]]
+name = "POT_SERVER_ENABLED"
+value = "true"
+title = "Built-in PO token server"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "info"
+title = "Log level"
+choices = ["debug", "info", "warning", "error"]
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

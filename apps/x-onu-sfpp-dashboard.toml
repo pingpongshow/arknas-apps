@@ -1,0 +1,74 @@
+title = "X-ONU-SFPP Dashboard"
+kind = "Server"
+about = "Monitors and sends alerts for EXEN X-ONU-SFPP and similar fibre ONT sticks running the 8311 community firmware, from their metrics page."
+show = ["DASHBOARD_AUTH_PASSWORD"]
+maker = "JPetovello"
+licence = "AGPL-3.0"
+source = "https://github.com/JPetovello/x-onu-sfpp-dashboard"
+docs = "https://github.com/JPetovello/x-onu-sfpp-dashboard#readme"
+
+[app]
+image = "ghcr.io/jpetovello/x-onu-sfpp-dashboard:latest"
+web = "http://[IP]:[PORT:8770]/"
+[app.pages]
+project = "https://github.com/JPetovello/x-onu-sfpp-dashboard"
+[[app.ports]]
+outside = 8770
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "ONT_URL"
+value = "https://192.168.11.1/cgi-bin/luci/8311/metrics"
+title = "ONT metrics address"
+[[app.variables]]
+name = "POLL_SECONDS"
+value = "10"
+title = "Poll every (seconds)"
+advanced = true
+[[app.variables]]
+name = "DASHBOARD_AUTH_USERNAME"
+value = "admin"
+title = "Page username"
+[[app.variables]]
+name = "DASHBOARD_AUTH_PASSWORD"
+value = "{secret}"
+title = "Page password"
+secret = true
+[[app.variables]]
+name = "DASHBOARD_AUTH_MODE"
+value = "basic"
+title = "Page sign-in"
+advanced = true
+[[app.variables]]
+name = "SSH_ENABLED"
+value = "false"
+title = "SSH telemetry"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "SSH_HOST"
+value = "192.168.11.1"
+title = "SSH address"
+advanced = true
+[[app.variables]]
+name = "SSH_USER"
+value = "root"
+title = "SSH user"
+advanced = true
+[[app.variables]]
+name = "SSH_PASSWORD"
+value = ""
+title = "SSH password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/data"
+title = "Data folder"
+advanced = true

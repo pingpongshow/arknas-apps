@@ -1,0 +1,28 @@
+title = "Evictarr"
+kind = "Downloads"
+about = "Keeps download clients tidy for Sonarr and Radarr: removes imported, stalled and failed downloads and blocks bad releases."
+maker = "p1zzm1ssile"
+licence = "BSL-1.0"
+source = "https://github.com/p1zzm1ssile/Evictarr"
+docs = "https://github.com/p1zzm1ssile/Evictarr#readme"
+
+[app]
+image = "ghcr.io/p1zzm1ssile/evictarr:latest"
+web = "http://[IP]:[PORT:9891]/"
+[app.pages]
+project = "https://github.com/p1zzm1ssile/Evictarr"
+[[app.ports]]
+outside = 9891
+inside = 9891
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,44 @@
+title = "GyroidVault"
+kind = "Files"
+about = "A 3D model library and print manager: organise STL, 3MF, STEP and G-code files, preview them, and share collections with admin, uploader and viewer roles."
+note = "The first account becomes the admin."
+maker = "TeeCodeDev"
+licence = "AGPL-3.0"
+source = "https://github.com/TeeCodeDev/GyroidVault"
+docs = "https://github.com/TeeCodeDev/GyroidVault#readme"
+
+[app]
+image = "ghcr.io/teecodedev/gyroidvault:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/TeeCodeDev/GyroidVault"
+[[app.ports]]
+outside = 3457
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/library"
+title = "3D models"
+required = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "LIBRARY_PATH"
+value = "/library"
+title = "Library path inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

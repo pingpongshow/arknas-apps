@@ -1,0 +1,29 @@
+title = "Beszel"
+kind = "Server"
+about = "Light server monitoring: CPU, memory, disks, network, temperatures and containers of your machines, with history and alerts, from small agents."
+note = "Add each machine in its page; it shows the key and command for the Beszel agent there."
+maker = "henrygd"
+licence = "MIT"
+source = "https://github.com/henrygd/beszel"
+docs = "https://beszel.dev/guide/getting-started"
+
+[app]
+image = "henrygd/beszel:latest"
+web = "http://[IP]:[PORT:8090]/"
+[app.pages]
+project = "https://beszel.dev"
+[[app.ports]]
+outside = 8110
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/beszel_data"
+title = "Database and keys"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,28 @@
+title = "MyBabyNotes"
+kind = "Home"
+about = "A baby tracker for one household: feeds, sleep, nappies and growth for up to ten children, shared by up to six adults."
+maker = "straplocked"
+licence = "AGPL-3.0"
+source = "https://github.com/straplocked/mybabynotes"
+docs = "https://github.com/straplocked/mybabynotes#readme"
+
+[app]
+image = "ghcr.io/straplocked/mybabynotes-aio:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/straplocked/mybabynotes"
+[[app.ports]]
+outside = 3500
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and keys"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,71 @@
+title = "Sync-in"
+kind = "Files"
+about = "Share and sync files with your team: personal and shared spaces, links, comments, full-text search, WebDAV, desktop sync clients, and editing in Collabora or OnlyOffice."
+note = "It is two containers that belong together: Sync-in and its database. Sign in as admin with the password from the settings (ADMIN_PASSWORD)."
+show = ["ADMIN_PASSWORD"]
+maker = "Sync-in"
+licence = "AGPL-3.0"
+source = "https://github.com/Sync-in/server"
+docs = "https://sync-in.com/docs/setup-guide/docker"
+
+[group]
+icons = { sync-in-db = "mariadb" }
+project = "https://sync-in.com"
+env = '''
+PORT=8130
+DATA={data}
+DB_PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+KEY={secret}
+ACCESS_SECRET={secret}{secret}
+REFRESH_SECRET={secret}{secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  sync-in:
+    image: syncin/server:2
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+      INIT_ADMIN: "true"
+      INIT_ADMIN_LOGIN: admin
+      INIT_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      SYNCIN_SERVER_PUBLICURL: http://${HOST}:${PORT}
+      SYNCIN_MYSQL_URL: mysql://syncin:${DB_PASSWORD}@sync-in-db:3306/sync_in
+      SYNCIN_AUTH_ENCRYPTIONKEY: ${KEY}
+      SYNCIN_AUTH_TOKEN_ACCESS_SECRET: ${ACCESS_SECRET}
+      SYNCIN_AUTH_TOKEN_REFRESH_SECRET: ${REFRESH_SECRET}
+    volumes:
+      - ${DATA}/data:/app/data
+    depends_on:
+      sync-in-db:
+        condition: service_healthy
+    restart: unless-stopped
+  sync-in-db:
+    image: mariadb:11
+    command:
+      - --event-scheduler=ON
+      - --innodb_ft_cache_size=16000000
+      - --max-allowed-packet=1G
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_uca1400_ai_ci
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: sync_in
+      MARIADB_USER: syncin
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+'''

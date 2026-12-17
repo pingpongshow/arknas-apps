@@ -1,0 +1,38 @@
+title = "Open Watch Party relay"
+kind = "Media"
+about = "A relay for Open Watch Party, which keeps playback in sync for Watch Together in Plezy and other Open Watch Party apps."
+note = "No web page. Set the custom relay in each app to http://this-server:9977."
+maker = "edde746"
+licence = "Apache-2.0"
+source = "https://github.com/edde746/openwatchparty"
+docs = "https://github.com/edde746/openwatchparty#readme"
+
+[app]
+image = "ghcr.io/edde746/owp-relay:1"
+[app.pages]
+project = "https://openwatch.party"
+[[app.ports]]
+outside = 9977
+inside = 8080
+protocol = "tcp"
+title = "Relay"
+[[app.folders]]
+outside = "{data}"
+inside = "/state"
+title = "Room state"
+advanced = true
+[[app.variables]]
+name = "OWP_STATE_DIR"
+value = "/state"
+title = "State folder inside"
+advanced = true
+[[app.variables]]
+name = "OWP_MAX_PARTICIPANTS"
+value = "8"
+title = "People per room"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

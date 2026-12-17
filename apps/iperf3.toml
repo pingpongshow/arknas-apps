@@ -1,0 +1,30 @@
+title = "iperf3"
+kind = "Server"
+about = "Measures how fast your network is: run iperf3 on another computer against this server to test the speed between them."
+note = "No web page. Test from another computer with iperf3 -c and the server's address."
+maker = "ESnet"
+packer = "networkstatic"
+licence = "BSD-3-Clause"
+source = "https://github.com/esnet/iperf"
+docs = "https://iperf.fr/iperf-doc.php"
+
+[app]
+image = "networkstatic/iperf3:latest"
+command = "-s"
+[app.pages]
+project = "https://software.es.net/iperf/"
+[[app.ports]]
+outside = 5201
+inside = 5201
+protocol = "tcp"
+title = "Tests"
+[[app.ports]]
+outside = 5201
+inside = 5201
+protocol = "udp"
+title = "Tests over UDP"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

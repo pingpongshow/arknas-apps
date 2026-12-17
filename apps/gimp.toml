@@ -1,0 +1,56 @@
+title = "GIMP"
+kind = "Media"
+about = "The GIMP image editor, in a window in the browser, to edit photos and pictures in your shares."
+note = "Its page is at https, with its own certificate, and has no password unless set below."
+maker = "GIMP"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://gitlab.gnome.org/GNOME/gimp"
+docs = "https://docs.gimp.org"
+
+[app]
+image = "lscr.io/linuxserver/gimp:latest"
+web = "https://[IP]:[PORT:3001]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://www.gimp.org"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and home folder"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/config/Pictures"
+title = "Pictures"
+required = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

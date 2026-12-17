@@ -1,0 +1,34 @@
+title = "bawksync"
+kind = "Server"
+about = "An end-to-end encrypted sync server for bawkterm, an SSH, SFTP and remote desktop client. It stores only data your devices encrypted."
+note = "Leave the token empty to have one made on first start; it is in the data folder."
+maker = "juddisjudd"
+licence = "AGPL-3.0"
+source = "https://github.com/juddisjudd/bawksync"
+docs = "https://github.com/juddisjudd/bawksync#readme"
+
+[app]
+image = "ghcr.io/juddisjudd/bawksync:latest"
+[app.pages]
+project = "https://github.com/juddisjudd/bawksync"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Sync"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Encrypted database and tokens"
+advanced = true
+[[app.variables]]
+name = "BAWKSYNC_TOKENS"
+value = ""
+title = "Token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

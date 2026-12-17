@@ -1,0 +1,33 @@
+title = "Plex Auto Remover"
+kind = "Media"
+about = "Checks your Plex server on a schedule for films and shows never watched or not watched for a long time and removes them after review."
+maker = "sushiflux"
+licence = "MIT"
+source = "https://github.com/sushiflux/Plex_Auto_Remover"
+docs = "https://github.com/sushiflux/Plex_Auto_Remover#readme"
+
+[app]
+image = "ghcr.io/sushiflux/plex-auto-remover:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/sushiflux/Plex_Auto_Remover"
+[[app.ports]]
+outside = 5281
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

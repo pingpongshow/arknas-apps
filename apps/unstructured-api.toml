@@ -1,0 +1,30 @@
+title = "Unstructured API"
+kind = "Server"
+about = "A REST API that turns documents into structured JSON or CSV: it detects the file type, partitions PDFs, images, office files, email and more with OCR and table extraction, and can chunk the result for AI search."
+note = "Apps send documents to port 8000; the API reference is on its web page. Set an API key to require it from apps in the unstructured-api-key header."
+maker = "Unstructured"
+licence = "Apache-2.0"
+source = "https://github.com/Unstructured-IO/unstructured-api"
+docs = "https://github.com/Unstructured-IO/unstructured-api#readme"
+
+[app]
+image = "quay.io/unstructured-io/unstructured-api:latest"
+web = "http://[IP]:[PORT:8000]/general/docs"
+[app.pages]
+project = "https://unstructured.io/"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "API"
+[[app.variables]]
+name = "UNSTRUCTURED_API_KEY"
+value = ""
+title = "API key"
+help = "Empty means no key."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

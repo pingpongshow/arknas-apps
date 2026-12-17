@@ -1,0 +1,37 @@
+title = "TVx"
+kind = "Media"
+about = "A vintage-style IPTV and guide viewer for Tunarr playlists and XMLTV guides: channel surfing that feels like old television."
+note = "Free for non-commercial use (PolyForm Noncommercial licence)."
+maker = "dopeytree"
+licence = "PolyForm-Noncommercial-1.0.0"
+source = "https://github.com/dopeytree/tvx"
+docs = "https://github.com/dopeytree/tvx#readme"
+
+[app]
+image = "ghcr.io/dopeytree/tvx:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/dopeytree/tvx"
+[[app.ports]]
+outside = 8777
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "VITE_M3U_URL"
+value = ""
+title = "Tunarr M3U address"
+[[app.variables]]
+name = "VITE_XMLTV_URL"
+value = ""
+title = "Tunarr XMLTV address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

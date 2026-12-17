@@ -1,0 +1,36 @@
+title = "Xen Orchestra"
+kind = "Server"
+about = "Manages XCP-ng and XenServer hosts and their virtual machines from a web page, with backups and replication."
+note = "Sign in as admin@admin.net with the password admin, then change it. Backups to NFS or SMB shares need more rights than it has here."
+maker = "Vates"
+packer = "xen-orchestra-docker"
+licence = "AGPL-3.0"
+source = "https://github.com/ronivay/xen-orchestra-docker"
+docs = "https://docs.xen-orchestra.com"
+needs = ["An XCP-ng or XenServer host."]
+
+[app]
+image = "ronivay/xen-orchestra:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://xen-orchestra.com"
+[[app.ports]]
+outside = 8185
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}/xo-server"
+inside = "/var/lib/xo-server"
+title = "Its settings and backups list"
+advanced = true
+[[app.folders]]
+outside = "{data}/redis"
+inside = "/var/lib/redis"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

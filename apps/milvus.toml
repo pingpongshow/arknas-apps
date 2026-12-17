@@ -1,0 +1,84 @@
+title = "Milvus"
+kind = "Server"
+about = "A vector database for AI programs: it keeps embeddings of text and pictures and finds the closest ones fast, for search, RAG and recommendations."
+note = "This is the single-server form with its own etcd and local storage. Sign in as root with the password made up for you."
+show = ["COMMON_SECURITY_DEFAULTROOTPASSWORD"]
+maker = "Zilliz"
+licence = "Apache-2.0"
+source = "https://github.com/milvus-io/milvus"
+docs = "https://milvus.io/docs"
+
+[app]
+image = "milvusdb/milvus:latest"
+web = "http://[IP]:[PORT:9097]/webui/"
+command = "milvus run standalone"
+options = "--security-opt seccomp=unconfined"
+[app.pages]
+project = "https://milvus.io"
+[[app.ports]]
+outside = 19530
+inside = 19530
+protocol = "tcp"
+title = "For other programs"
+[[app.ports]]
+outside = 9097
+inside = 9091
+protocol = "tcp"
+title = "Web page and health"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/milvus"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "COMMON_SECURITY_AUTHORIZATIONENABLED"
+value = "true"
+title = "Sign-in needed"
+advanced = true
+[[app.variables]]
+name = "COMMON_SECURITY_DEFAULTROOTPASSWORD"
+value = "{secret}"
+title = "Password of root"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "ETCD_USE_EMBED"
+value = "true"
+title = "Built-in etcd"
+advanced = true
+[[app.variables]]
+name = "ETCD_DATA_DIR"
+value = "/var/lib/milvus/etcd"
+title = "etcd folder"
+advanced = true
+[[app.variables]]
+name = "ETCD_CONFIG_PATH"
+value = "/var/lib/milvus/configs/embedEtcd.yaml"
+title = "etcd settings"
+advanced = true
+[[app.variables]]
+name = "COMMON_STORAGETYPE"
+value = "local"
+title = "Storage"
+advanced = true
+[[app.variables]]
+name = "DEPLOY_MODE"
+value = "STANDALONE"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "configs/embedEtcd.yaml"
+text = """
+listen-client-urls: http://0.0.0.0:2379
+advertise-client-urls: http://0.0.0.0:2379
+quota-backend-bytes: 4294967296
+auto-compaction-mode: revision
+auto-compaction-retention: "1000"
+"""

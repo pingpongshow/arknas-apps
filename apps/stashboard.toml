@@ -1,0 +1,53 @@
+title = "Stashboard"
+kind = "Media"
+about = "Find scenes on StashDB or FansDB, get them through Whisparr, follow them into your Stash library, and watch from the same app on phone or desktop."
+note = "It is two containers that belong together: Stashboard and Postgres. For adults. Create the first admin account on its page."
+maker = "mrnogood356"
+licence = "GPL-3.0"
+source = "https://github.com/mrnogood356/stashboard"
+docs = "https://github.com/mrnogood356/stashboard#readme"
+
+[group]
+icons = { db = "postgres" }
+project = "https://github.com/mrnogood356/stashboard"
+env = '''
+PORT=3000
+DATA={data}
+DB_PASSWORD={secret}
+MEDIA=/mnt/user/data
+TZ={zone}
+'''
+compose = '''
+services:
+  stashboard:
+    image: ghcr.io/mrnogood356/stashboard:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: "5432"
+      POSTGRES_DB: stashboard
+      POSTGRES_USER: stashboard
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/app:/var/lib/stashboard
+      - ${MEDIA}:/data
+    depends_on: [db]
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: stashboard
+      POSTGRES_USER: stashboard
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "MEDIA"
+title = "Media folder (the same one Stash and Whisparr use)"
+kind = "folder"

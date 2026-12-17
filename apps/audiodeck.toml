@@ -1,0 +1,31 @@
+title = "AudioDeck"
+kind = "Media"
+about = "Shows spectrograms of the MP3, FLAC and WAV files in your music library in the browser, to spot fake lossless files."
+note = "Its page has no password. It only reads the music folder."
+maker = "casantosmu"
+licence = "AGPL-3.0"
+source = "https://github.com/casantosmu/audiodeck"
+docs = "https://github.com/casantosmu/audiodeck#readme"
+
+[app]
+image = "casantosmu/audiodeck:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:4747]/"
+[app.pages]
+project = "https://github.com/casantosmu/audiodeck"
+[[app.ports]]
+outside = 4747
+inside = 4747
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Music"
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

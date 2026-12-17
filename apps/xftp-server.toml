@@ -1,0 +1,54 @@
+title = "SimpleX XFTP Server"
+kind = "Server"
+about = "Your own file relay for SimpleX Chat: files sent in chats go through this server, encrypted."
+note = "The server keeps port 443, so it takes 8443. Its address with the fingerprint is in its log at Docker; add it in the SimpleX app under network and servers."
+maker = "SimpleX Chat"
+licence = "AGPL-3.0"
+source = "https://github.com/simplex-chat/simplexmq"
+docs = "https://simplex.chat/docs/xftp-server.html"
+
+[app]
+image = "simplexchat/xftp-server:latest"
+[app.pages]
+project = "https://simplex.chat"
+[[app.ports]]
+outside = 8443
+inside = 443
+protocol = "tcp"
+title = "Files, instead of 443"
+[[app.folders]]
+outside = "{data}/configs"
+inside = "/etc/opt/simplex-xftp"
+title = "Its settings and keys"
+advanced = true
+[[app.folders]]
+outside = "{data}/state"
+inside = "/var/opt/simplex-xftp"
+title = "Its state"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/srv/xftp"
+title = "Stored files"
+required = true
+[[app.variables]]
+name = "ADDR"
+value = ""
+title = "Domain or address"
+help = "What the apps use to reach it."
+required = true
+[[app.variables]]
+name = "QUOTA"
+value = "100gb"
+title = "Space for files"
+required = true
+[[app.variables]]
+name = "PASS"
+value = ""
+title = "Password to upload"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

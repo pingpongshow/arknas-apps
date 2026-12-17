@@ -1,0 +1,35 @@
+title = "OpenFault"
+kind = "Server"
+about = "A Sentry-compatible error tracker in one small container with SQLite: keep your Sentry SDK and change the DSN; issues, releases, alerts and an MCP server for coding agents."
+note = "A setup wizard makes the owner and first project; the setup token is in its log."
+maker = "OpenFault"
+licence = "MIT"
+source = "https://github.com/OpenFault/openfault"
+docs = "https://github.com/OpenFault/openfault#readme"
+
+[app]
+image = "ghcr.io/openfault/openfault:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://openfault.dev"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page and ingest"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and secret"
+advanced = true
+[[app.variables]]
+name = "OPENFAULT_BASE_URL"
+value = ""
+title = "Public address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

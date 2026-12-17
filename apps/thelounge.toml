@@ -1,0 +1,41 @@
+title = "The Lounge"
+kind = "Server"
+about = "Chats on IRC from the browser, and stays connected while you are away, with history and notifications."
+note = "Make the first user in its console at Docker with: s6-setuidgid abc thelounge add <name>."
+maker = "The Lounge"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://github.com/thelounge/thelounge"
+docs = "https://thelounge.chat/docs"
+
+[app]
+image = "lscr.io/linuxserver/thelounge:latest"
+web = "http://[IP]:[PORT:9000]/"
+[app.pages]
+project = "https://thelounge.chat"
+[[app.ports]]
+outside = 9000
+inside = 9000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings and history"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

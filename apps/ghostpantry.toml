@@ -1,0 +1,39 @@
+title = "GhostPantry"
+kind = "Home"
+about = "A mobile-first food stock and expiry date tracker for one or more households, with barcode scanning by phone camera, shopping lists and quantities."
+note = "The first visit makes the administrator account. The project states no licence."
+maker = "masondylan"
+licence = "No licence given"
+source = "https://github.com/masondylan/GhostPantry"
+docs = "https://github.com/masondylan/GhostPantry#readme"
+
+[app]
+image = "ghcr.io/masondylan/ghostpantry:latest"
+web = "http://[IP]:[PORT:9284]/"
+[app.pages]
+project = "https://github.com/masondylan/GhostPantry"
+[[app.ports]]
+outside = 9284
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "App data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "COOKIE_SECURE"
+value = "auto"
+title = "Secure cookies"
+advanced = true
+[[app.variables]]
+name = "GHOSTPANTRY_DB"
+value = "/data/ghostpantry.db"
+title = "Database file"
+advanced = true

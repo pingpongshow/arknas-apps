@@ -1,0 +1,34 @@
+title = "nodecast-tv"
+kind = "Media"
+about = "An IPTV player in the browser for your own Xtream Codes or M3U sources: live TV with a programme guide, films and series, favourites, users with roles, and transcoding when the browser can't play a stream."
+note = "The first visit asks you to make the admin account. Add your IPTV sources under Settings, Content Sources."
+maker = "technomancer702"
+licence = "GPL-3.0"
+source = "https://github.com/technomancer702/nodecast-tv"
+docs = "https://github.com/technomancer702/nodecast-tv#docker-deployment"
+
+[app]
+image = "ghcr.io/technomancer702/nodecast-tv:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/technomancer702/nodecast-tv"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

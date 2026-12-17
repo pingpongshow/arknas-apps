@@ -1,0 +1,49 @@
+title = "Unmanic"
+kind = "Media"
+about = "Goes through a video library and converts or cleans the files by plugins, such as to H.265 or without extra sound tracks."
+maker = "Unmanic"
+licence = "GPL-3.0"
+source = "https://github.com/Unmanic/unmanic"
+docs = "https://docs.unmanic.app"
+
+[app]
+image = "josh5/unmanic:latest"
+web = "http://[IP]:[PORT:8888]/"
+[app.pages]
+project = "https://unmanic.app"
+[[app.ports]]
+outside = 8888
+inside = 8888
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/library"
+title = "Videos"
+required = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/tmp/unmanic"
+title = "Work folder"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,67 @@
+title = "speedrr"
+kind = "Downloads"
+about = "Changes the upload and download limits of torrent clients on its own: lowers them while Plex, Jellyfin or Emby stream, and follows a time schedule."
+note = "Its starting config.yaml has your qBittorrent and fixed speed limits; add media servers, schedules and more clients there, then restart it."
+maker = "itschasa"
+licence = "GPL-3.0"
+source = "https://github.com/itschasa/speedrr"
+docs = "https://github.com/itschasa/speedrr#readme"
+
+[app]
+image = "itschasa/speedrr:latest"
+[app.pages]
+project = "https://github.com/itschasa/speedrr"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings"
+[[app.variables]]
+name = "SPEEDRR_CONFIG"
+value = "/data/config.yaml"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "QBIT_URL"
+value = ""
+title = "qBittorrent address"
+help = "Such as http://192.168.1.10:8080"
+required = true
+[[app.variables]]
+name = "QBIT_USER"
+value = ""
+title = "qBittorrent user"
+required = true
+[[app.variables]]
+name = "QBIT_PASSWORD"
+value = ""
+title = "qBittorrent password"
+required = true
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yaml"
+text = """
+logs_path: /data/logs/
+units: Mbit
+min_upload: 8
+max_upload: 15
+min_download: 10
+max_download: 100
+manual_speed_algorithm_share: false
+clients:
+  - type: qbittorrent
+    url: {env:QBIT_URL}
+    username: {env:QBIT_USER}
+    password: {env:QBIT_PASSWORD}
+    download_shares: 1
+    upload_shares: 1
+    https_verify: true
+modules:
+  media_servers: []
+  schedule: []
+"""

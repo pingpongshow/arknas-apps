@@ -1,0 +1,52 @@
+title = "Koffan"
+kind = "Home"
+about = "A shared grocery list for families and households: sections, quick adding, live sync between phones, item history, and optional accounts and workspaces."
+note = "Sign in with the password set below. With accounts turned on, that password belongs to the first admin, named admin. If sign-in fails over plain HTTP, set the mode to development."
+maker = "PanSalut"
+licence = "MIT with Commons Clause"
+source = "https://github.com/PanSalut/Koffan"
+docs = "https://github.com/PanSalut/Koffan#readme"
+
+[app]
+image = "ghcr.io/pansalut/koffan:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/PanSalut/Koffan"
+[[app.ports]]
+outside = 3000
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "APP_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "MULTI_USER"
+value = "false"
+title = "Accounts and workspaces"
+choices = ["false", "true"]
+[[app.variables]]
+name = "DEFAULT_LANG"
+value = "en"
+title = "Language"
+advanced = true
+[[app.variables]]
+name = "APP_ENV"
+value = "production"
+title = "Mode"
+help = "production uses secure cookies."
+advanced = true
+choices = ["production", "development"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,46 @@
+title = "nextrmnl"
+kind = "Server"
+about = "SSH and SFTP in the browser: a terminal, file transfer, a password vault per account and host key checks, with OpenID Connect sign-in."
+note = "The first visit makes the operator account; the others come by invitation link. It holds the keys to your machines: reach it from outside only through HTTPS, which paste by right click also needs."
+maker = "DerKezorm"
+licence = "AGPL-3.0"
+source = "https://github.com/DerKezorm/nextrmnl"
+docs = "https://github.com/DerKezorm/nextrmnl#readme"
+
+[app]
+image = "ghcr.io/derkezorm/nextrmnl:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/DerKezorm/nextrmnl"
+[[app.ports]]
+outside = 8460
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Accounts, vaults and settings"
+advanced = true
+[[app.variables]]
+name = "NEXTRMNL_PUBLIC_URL"
+value = ""
+title = "Public address"
+help = "For invitation links and OpenID Connect; empty uses the address of the request."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

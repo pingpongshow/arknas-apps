@@ -1,0 +1,61 @@
+title = "PgBouncer"
+kind = "Server"
+about = "Shares a small number of PostgreSQL connections among many programs, so the database isn't overrun."
+note = "Point your programs at port 6432 instead of at PostgreSQL."
+maker = "PgBouncer"
+packer = "edoburu"
+licence = "ISC"
+source = "https://github.com/pgbouncer/pgbouncer"
+docs = "https://github.com/edoburu/docker-pgbouncer#readme"
+needs = ["A PostgreSQL database."]
+
+[app]
+image = "edoburu/pgbouncer:latest"
+[app.pages]
+project = "https://www.pgbouncer.org"
+[[app.ports]]
+outside = 6432
+inside = 6432
+protocol = "tcp"
+title = "For other programs"
+[[app.variables]]
+name = "DB_HOST"
+value = ""
+title = "PostgreSQL server"
+help = "Its address, such as 192.168.1.10."
+required = true
+[[app.variables]]
+name = "DB_PORT"
+value = "5432"
+title = "PostgreSQL port"
+[[app.variables]]
+name = "DB_USER"
+value = "postgres"
+title = "User"
+[[app.variables]]
+name = "DB_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "LISTEN_PORT"
+value = "6432"
+title = "Its port inside"
+advanced = true
+[[app.variables]]
+name = "AUTH_TYPE"
+value = "scram-sha-256"
+title = "Password check"
+advanced = true
+[[app.variables]]
+name = "POOL_MODE"
+value = "transaction"
+title = "Pool mode"
+help = "session, transaction or statement."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

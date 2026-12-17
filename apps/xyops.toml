@@ -1,0 +1,60 @@
+title = "xyOps"
+kind = "Server"
+about = "Job scheduling, workflows and server monitoring in one, from the maker of Cronicle: scheduled and chained jobs, alerts, tickets, server metrics and snapshots, and plugins from its marketplace."
+note = "Sign in as admin with the password admin, then change it. This setup runs jobs on its own built-in worker; remote workers need a hostname they can reach, so see its hosting docs first."
+maker = "PixlCore"
+licence = "BSD-3-Clause"
+source = "https://github.com/pixlcore/xyops"
+docs = "https://github.com/pixlcore/xyops/blob/main/docs/hosting.md"
+
+[app]
+image = "ghcr.io/pixlcore/xyops:latest"
+web = "http://[IP]:[PORT:5522]/"
+options = "--init --hostname xyops"
+[app.pages]
+project = "https://xyops.io"
+[[app.ports]]
+outside = 5522
+inside = 5522
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 5523
+inside = 5523
+protocol = "tcp"
+title = "Web page, HTTPS"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/opt/xyops/data"
+title = "Data"
+advanced = true
+[[app.folders]]
+outside = "{data}/conf"
+inside = "/opt/xyops/conf"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/opt/xyops/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "XYOPS_masters"
+value = "xyops"
+title = "Conductor host name"
+advanced = true
+[[app.variables]]
+name = "XYOPS_xysat_local"
+value = "true"
+title = "Built-in worker"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "XYOPS_base_app_url"
+value = "http://{host}:5522"
+title = "Address you open it by"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

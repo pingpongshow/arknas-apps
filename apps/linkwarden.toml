@@ -1,0 +1,60 @@
+title = "Linkwarden"
+kind = "Files"
+about = "Collects and keeps your bookmarks for good: it saves a screenshot, PDF and readable copy of each page, with collections, tags, full-text search and sharing with others."
+note = "It is three containers that belong together: Linkwarden, its database and a search engine. Open its page and register; the first account is the admin. If you open it by another address than this server's, change Its address."
+maker = "Linkwarden"
+licence = "AGPL-3.0"
+source = "https://github.com/linkwarden/linkwarden"
+docs = "https://docs.linkwarden.app/self-hosting/installation"
+
+[group]
+icons = { postgres = "postgres", meilisearch = "meilisearch" }
+project = "https://linkwarden.app"
+env = '''
+PORT=3000
+DATA={data}
+URL=http://{host}:3000
+PASSWORD={secret}
+AUTH_SECRET={secret}{secret}
+MEILI_KEY={secret}{secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  linkwarden:
+    image: ghcr.io/linkwarden/linkwarden:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    volumes:
+      - ${DATA}/data:/data/data
+    environment:
+      TZ: ${TZ}
+      NEXTAUTH_URL: ${URL}/api/v1/auth
+      NEXTAUTH_SECRET: ${AUTH_SECRET}
+      DATABASE_URL: postgresql://postgres:${PASSWORD}@postgres:5432/postgres
+      MEILI_HOST: http://meilisearch:7700
+      MEILI_MASTER_KEY: ${MEILI_KEY}
+    depends_on: [postgres, meilisearch]
+    restart: unless-stopped
+  postgres:
+    image: postgres:16-alpine
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: ${PASSWORD}
+    restart: unless-stopped
+  meilisearch:
+    image: getmeili/meilisearch:v1.13.3
+    volumes:
+      - ${DATA}/meili:/meili_data
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_KEY}
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

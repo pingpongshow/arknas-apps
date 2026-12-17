@@ -1,0 +1,28 @@
+title = "Swagger UI"
+kind = "Server"
+about = "Shows the description of an interface (OpenAPI) as a web page, where each call can be tried."
+maker = "SmartBear"
+licence = "Apache-2.0"
+source = "https://github.com/swagger-api/swagger-ui"
+docs = "https://swagger.io/docs/open-source-tools/swagger-ui/"
+
+[app]
+image = "swaggerapi/swagger-ui:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://swagger.io/tools/swagger-ui/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "URL"
+value = "https://petstore.swagger.io/v2/swagger.json"
+title = "Address of the description"
+help = "The OpenAPI file it shows first."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

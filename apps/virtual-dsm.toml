@@ -1,0 +1,52 @@
+title = "Virtual DSM"
+kind = "Server"
+about = "Runs Synology's DSM operating system in a virtual machine inside a container, with its web desktop and packages, on a virtual disk of the size you choose."
+note = "DSM's licence allows it only on Synology hardware. Needs hardware virtualisation (/dev/kvm). The first start downloads and installs DSM, which takes a while."
+maker = "vdsm"
+licence = "MIT"
+source = "https://github.com/vdsm/virtual-dsm"
+docs = "https://github.com/vdsm/virtual-dsm#readme"
+
+[app]
+image = "ghcr.io/vdsm/virtual-dsm:latest"
+web = "http://[IP]:[PORT:5000]/"
+options = "--cap-add NET_ADMIN --stop-timeout 120"
+[app.pages]
+project = "https://github.com/vdsm/virtual-dsm"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/storage"
+title = "Disk images"
+advanced = true
+[[app.variables]]
+name = "DISK_SIZE"
+value = "256G"
+title = "Disk size"
+[[app.variables]]
+name = "RAM_SIZE"
+value = "2G"
+title = "Memory"
+advanced = true
+[[app.variables]]
+name = "CPU_CORES"
+value = "2"
+title = "Processor cores"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/kvm"
+inside = "/dev/kvm"
+title = "Hardware virtualisation"
+[[app.devices]]
+outside = "/dev/net/tun"
+inside = "/dev/net/tun"
+title = "Network tunnel"

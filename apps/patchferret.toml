@@ -1,0 +1,23 @@
+title = "PatchFerret"
+kind = "Media"
+about = "Turns a mixing-console show file into a patch list, a spec sheet and a wiring diagram as PDFs, all in the browser."
+maker = "Stoatworks Labs"
+licence = "MIT"
+source = "https://github.com/stoatworks-labs/patchferret"
+docs = "https://github.com/stoatworks-labs/patchferret#readme"
+
+[app]
+image = "ghcr.io/stoatworks-labs/patchferret:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/stoatworks-labs/patchferret"
+[[app.ports]]
+outside = 8544
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

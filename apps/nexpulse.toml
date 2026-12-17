@@ -1,0 +1,40 @@
+title = "nexpulse"
+kind = "Server"
+about = "Tests the speed of your internet line on a schedule, with a live gauge, history charts, alerts and an API; it measures with Cloudflare, LibreSpeed or iperf3."
+note = "There is no account and no password at first. Set a password under Settings, Access and API if it can be reached from outside your network."
+maker = "DerKezorm"
+licence = "AGPL-3.0"
+source = "https://github.com/DerKezorm/nexpulse"
+docs = "https://github.com/DerKezorm/nexpulse#readme"
+
+[app]
+image = "ghcr.io/derkezorm/nexpulse:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/DerKezorm/nexpulse"
+[[app.ports]]
+outside = 8440
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Results and settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

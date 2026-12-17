@@ -1,0 +1,45 @@
+title = "liebherr2mqtt"
+kind = "Home"
+about = "Bridges connected Liebherr fridges and freezers to your MQTT broker with Home Assistant discovery."
+note = "Needs a HomeAPI key from the Liebherr SmartDevice app."
+maker = "ripleyXLR8"
+licence = "MIT"
+source = "https://github.com/ripleyXLR8/liebherr2mqtt"
+docs = "https://github.com/ripleyXLR8/liebherr2mqtt#readme"
+
+[app]
+image = "ghcr.io/ripleyxlr8/liebherr2mqtt:latest"
+[app.pages]
+project = "https://github.com/ripleyXLR8/liebherr2mqtt"
+[[app.variables]]
+name = "LIEBHERR_API_KEY"
+value = ""
+title = "HomeAPI key"
+secret = true
+[[app.variables]]
+name = "MQTT_HOST"
+value = "{host}"
+title = "MQTT broker address"
+[[app.variables]]
+name = "MQTT_PORT"
+value = "1883"
+title = "MQTT port"
+[[app.variables]]
+name = "MQTT_USER"
+value = ""
+title = "MQTT user"
+[[app.variables]]
+name = "MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "MQTT_DISCOVERY_PREFIX"
+value = "homeassistant"
+title = "Discovery prefix"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

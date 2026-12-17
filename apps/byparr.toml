@@ -1,0 +1,23 @@
+title = "Byparr"
+kind = "Downloads"
+about = "Opens pages behind browser checks with a real browser and hands the result back, with the same requests FlareSolverr takes, for Prowlarr and Jackett."
+note = "It has no page of its own; in Prowlarr add it as a FlareSolverr proxy at port 8191. It doesn't pass every check."
+maker = "Byparr"
+licence = "GPL-3.0"
+source = "https://github.com/ThePhaseless/Byparr"
+docs = "https://github.com/ThePhaseless/Byparr#readme"
+
+[app]
+image = "ghcr.io/thephaseless/byparr:latest"
+[app.pages]
+project = "https://github.com/ThePhaseless/Byparr"
+[[app.ports]]
+outside = 8191
+inside = 8191
+protocol = "tcp"
+title = "Requests"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

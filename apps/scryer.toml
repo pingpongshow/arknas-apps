@@ -1,0 +1,33 @@
+title = "Scryer"
+kind = "Media"
+about = "One media manager for films, TV and anime: library, discovery, requests, downloads, imports and subtitles in one app."
+maker = "Scryer"
+licence = "GPL-3.0"
+source = "https://github.com/scryer-media/scryer"
+docs = "https://www.scryer.media/scryer/"
+
+[app]
+image = "ghcr.io/scryer-media/scryer:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.scryer.media/scryer/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Downloads and media"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

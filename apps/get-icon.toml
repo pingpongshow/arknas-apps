@@ -1,0 +1,25 @@
+title = "Get Icon"
+kind = "Server"
+about = "Finds the best icon of any website, shows every size it has, converts it and downloads it, one site or many at once, also through an API."
+note = "Its page is in Chinese and English."
+maker = "Newterry"
+licence = "MIT"
+source = "https://github.com/Newterry/get-icon"
+docs = "https://github.com/Newterry/get-icon#readme"
+
+[app]
+image = "newterry/get-icon:latest"
+web = "http://[IP]:[PORT:3080]/"
+options = "--init"
+[app.pages]
+project = "https://github.com/Newterry/get-icon"
+[[app.ports]]
+outside = 3080
+inside = 3080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

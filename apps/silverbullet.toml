@@ -1,0 +1,40 @@
+title = "SilverBullet"
+kind = "Files"
+about = "A note-taking space of Markdown pages you can program: links and backlinks, queries over your notes, Lua scripting, templates, several spaces and accounts, and offline use in the browser."
+note = "The first visit runs the setup: make the admin account and the first space. Notes are plain Markdown files in its folder."
+maker = "silverbulletmd"
+licence = "MIT"
+source = "https://github.com/silverbulletmd/silverbullet"
+docs = "https://silverbullet.md/Administration/Server/Docker"
+
+[app]
+image = "ghcr.io/silverbulletmd/silverbullet:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://silverbullet.md/"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Spaces, notes and accounts"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

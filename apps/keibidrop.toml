@@ -1,0 +1,54 @@
+title = "KeibiDrop"
+kind = "Files"
+about = "Makes this server the always-on peer of an encrypted peer-to-peer folder mount: your computer mounts the shared folder with the KeibiDrop app and reads only the bytes it touches, end-to-end encrypted, with no account or cloud."
+note = "Uses host networking, which it needs for direct peer connections. Paste your computer's peer code from the KeibiDrop app below."
+maker = "KeibiSoft"
+licence = "AGPL-3.0"
+source = "https://github.com/KeibiSoft/KeibiDrop"
+docs = "https://github.com/KeibiSoft/KeibiDrop#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/keibisoft/keibidrop:latest"
+[app.pages]
+project = "https://keibidrop.com"
+[[app.folders]]
+outside = ""
+inside = "/shares"
+title = "Shared folder"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Identity key and contacts"
+advanced = true
+[[app.variables]]
+name = "KD_PEER"
+value = ""
+title = "Peer code"
+required = true
+[[app.variables]]
+name = "KD_PEER_NAME"
+value = "laptop"
+title = "Peer name"
+advanced = true
+[[app.variables]]
+name = "KD_SHARE_READ_ONLY"
+value = "false"
+title = "Read only"
+choices = ["false", "true"]
+[[app.variables]]
+name = "KD_INBOUND_PORT"
+value = "26431"
+title = "Inbound port"
+advanced = true
+[[app.variables]]
+name = "KD_OUTBOUND_PORT"
+value = "26432"
+title = "Outbound port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

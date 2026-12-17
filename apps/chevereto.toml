@@ -1,0 +1,83 @@
+title = "Chevereto"
+kind = "Media"
+about = "Host and share images and videos: uploads by drag and drop or URL, albums, users, embed codes and direct links, like your own Imgur."
+note = "It is four containers that belong together: Chevereto, its database, a cache and a setup step. Make the administrator at the first visit. This is the free edition; paid editions add more features."
+maker = "Chevereto"
+licence = "AGPL-3.0"
+source = "https://github.com/chevereto/chevereto"
+docs = "https://github.com/chevereto/docker/blob/main/docs/PURE-DOCKER.md"
+
+[group]
+icons = { chevereto-db = "mariadb", chevereto-redis = "redis" }
+project = "https://chevereto.com"
+env = '''
+PORT=8138
+DATA={data}
+DB_PASSWORD={secret}
+REDIS_PASSWORD={secret}
+ENCRYPTION_KEY={secret}AAAAAAAAAAAAAAAAA=
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  chevereto:
+    image: chevereto/chevereto:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      TZ: ${TZ}
+      CHEVERETO_DB_HOST: chevereto-db
+      CHEVERETO_DB_USER: chevereto
+      CHEVERETO_DB_PASS: ${DB_PASSWORD}
+      CHEVERETO_DB_PORT: "3306"
+      CHEVERETO_DB_NAME: chevereto
+      CHEVERETO_HOSTNAME: ${HOST}:${PORT}
+      CHEVERETO_HOSTNAME_PATH: /
+      CHEVERETO_HTTPS: "0"
+      CHEVERETO_ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      CHEVERETO_MAX_UPLOAD_SIZE: 2G
+      CHEVERETO_SESSION_SAVE_HANDLER: redis
+      CHEVERETO_SESSION_SAVE_PATH: "tcp://chevereto-redis:6379?auth[]=${REDIS_PASSWORD}&prefix=chv:SESSION:"
+      CHEVERETO_CACHE_DRIVER: redis
+      CHEVERETO_CACHE_HOST: chevereto-redis
+      CHEVERETO_CACHE_PORT: "6379"
+      CHEVERETO_CACHE_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - ${DATA}/images:/var/www/html/images
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      chevereto-db:
+        condition: service_healthy
+      chevereto-redis:
+        condition: service_started
+    restart: unless-stopped
+  setup:
+    image: busybox:latest
+    entrypoint: ["sh", "-c", "chown -R 33:33 /images"]
+    volumes:
+      - ${DATA}/images:/images
+  chevereto-db:
+    image: mariadb:11
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: chevereto
+      MARIADB_USER: chevereto
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+  chevereto-redis:
+    image: redis:8
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''

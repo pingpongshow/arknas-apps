@@ -1,0 +1,73 @@
+title = "ThunderHub"
+kind = "Server"
+about = "A web page for managing a Lightning Network node (LND): channels, payments and invoices, rebalancing, fees, forwards and on-chain funds."
+note = "It needs an LND node of yours: give the address of its gRPC port and its data folder (with tls.cert and the admin macaroon). Sign in with the password in its settings; ThunderHub replaces it in thubConfig.yaml with a hash at first start. More nodes go in that file."
+show = ["LOGIN_PASSWORD"]
+maker = "Anthony Potdevin"
+licence = "MIT"
+source = "https://github.com/apotdevin/thunderhub"
+docs = "https://docs.thunderhub.io"
+needs = ["An LND node."]
+
+[app]
+image = "apotdevin/thunderhub:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://thunderhub.io"
+[[app.ports]]
+outside = 3058
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/lnd"
+title = "LND data folder"
+help = "The folder with tls.cert and data/chain/bitcoin/mainnet/admin.macaroon."
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "LND_ADDRESS"
+value = ""
+title = "LND gRPC address"
+help = "Such as 192.168.1.10:10009."
+required = true
+[[app.variables]]
+name = "LOGIN_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "ACCOUNT_CONFIG_PATH"
+value = "/data/thubConfig.yaml"
+title = "Accounts file"
+advanced = true
+[[app.variables]]
+name = "COOKIE_PATH"
+value = "/data/.cookie"
+title = "Cookie file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "thubConfig.yaml"
+owner = "1000:1000"
+text = """
+masterPassword: '{env:LOGIN_PASSWORD}'
+accounts:
+  - name: 'LND'
+    serverUrl: '{env:LND_ADDRESS}'
+    lndDir: '/lnd'
+"""
+
+[owners]
+"." = "1000:1000"

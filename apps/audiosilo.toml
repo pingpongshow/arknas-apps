@@ -1,0 +1,47 @@
+title = "AudioSilo"
+kind = "Media"
+about = "An audiobook server with a web player and apps for iOS and Android, keeping your place in each book on every device."
+note = "Its admin password and a pairing code are shown once in its log at Docker at the first start. Sign in as admin at /admin and add /audiobooks as a library. It uses https with its own certificate."
+maker = "AudioSilo"
+packer = "LinuxServer.io"
+licence = "AGPL-3.0"
+source = "https://github.com/KodeStar/audiosilo-server"
+docs = "https://docs.linuxserver.io/images/docker-audiosilo"
+
+[app]
+image = "lscr.io/linuxserver/audiosilo:latest"
+web = "https://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://audiosilo.app"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/audiobooks"
+title = "Audiobooks"
+required = true
+read_only = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

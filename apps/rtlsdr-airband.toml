@@ -1,0 +1,59 @@
+title = "RTLSDR-Airband"
+kind = "Home"
+about = "Listens to airband radio, such as the local control tower, with an RTL-SDR USB stick and streams it as audio over Icecast."
+note = "It needs an RTL-SDR USB stick. Streams are at port 8000 under the mount point; the Icecast admin page is there too."
+show = ["ICECAST_ADMIN_PASSWORD"]
+maker = "SDR Enthusiasts"
+licence = "GPL-3.0"
+source = "https://github.com/sdr-enthusiasts/docker-rtlsdrairband"
+docs = "https://github.com/sdr-enthusiasts/docker-rtlsdrairband#readme"
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-rtlsdrairband:latest"
+web = "http://[IP]:[PORT:8000]/"
+options = "--device-cgroup-rule 'c 189:* rwm'"
+[app.pages]
+project = "https://github.com/rtl-airband/RTLSDR-Airband"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Streams"
+[[app.variables]]
+name = "RTLSDRAIRBAND_FREQS"
+value = ""
+title = "Frequencies in MHz"
+help = "One for multichannel, several with commas for scan."
+required = true
+[[app.variables]]
+name = "RTLSDRAIRBAND_MODE"
+value = "multichannel"
+title = "Mode"
+choices = ["multichannel", "scan"]
+[[app.variables]]
+name = "RTLSDRAIRBAND_MOUNTPOINT"
+value = ""
+title = "Stream name in the address"
+[[app.variables]]
+name = "ICECAST_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Icecast admin password"
+secret = true
+[[app.variables]]
+name = "RTLSDRAIRBAND_GAIN"
+value = ""
+title = "Gain"
+advanced = true
+[[app.variables]]
+name = "RTLSDRAIRBAND_SERIAL"
+value = ""
+title = "Stick serial number"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/bus/usb"
+title = "USB, for the radio stick"

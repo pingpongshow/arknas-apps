@@ -1,0 +1,29 @@
+title = "Vane"
+kind = "Server"
+about = "An AI search engine, formerly Perplexica: asks your AI model and searches the web with a built-in SearXNG, and answers with sources."
+note = "The first visit asks for the AI provider, such as Ollama or an API key."
+maker = "ItzCrazyKns"
+licence = "MIT"
+source = "https://github.com/ItzCrazyKns/Vane"
+docs = "https://github.com/ItzCrazyKns/Vane#readme"
+
+[app]
+image = "itzcrazykns1337/vane:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/ItzCrazyKns/Vane"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/vane/data"
+title = "Settings, chats and uploads"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

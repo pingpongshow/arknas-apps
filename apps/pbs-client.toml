@@ -1,0 +1,76 @@
+title = "Proxmox Backup client"
+kind = "Server"
+about = "Backs up folders to a Proxmox Backup Server on a schedule, encrypted by default, with the Proxmox Backup client."
+note = "Each folder under /backups is backed up as its own archive. Keep the encryption keys in its settings folder safe: without them the backups cannot be restored."
+maker = "Proxmox"
+packer = "Aterfax"
+licence = "GPL-3.0"
+source = "https://github.com/Aterfax/pbs-client-docker"
+docs = "https://github.com/Aterfax/pbs-client-docker#readme"
+
+[app]
+image = "aterfax/pbs-client:latest"
+options = "--tmpfs /run:exec --tmpfs /tmp:size=1g"
+[app.pages]
+project = "https://pbs.proxmox.com"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.config/proxmox-backup"
+title = "Settings and encryption keys"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/backups/data"
+title = "Folder to back up"
+required = true
+read_only = true
+[[app.variables]]
+name = "PBS_ENDPOINT"
+value = ""
+title = "Backup server address"
+required = true
+[[app.variables]]
+name = "PBS_DATASTORE"
+value = ""
+title = "Datastore"
+required = true
+[[app.variables]]
+name = "PBS_DATASTORE_NS"
+value = ""
+title = "Namespace"
+advanced = true
+[[app.variables]]
+name = "PBS_API_KEY_NAME"
+value = ""
+title = "API key name"
+help = "Such as user@pam!name"
+[[app.variables]]
+name = "PBS_API_KEY_SECRET"
+value = ""
+title = "API key secret"
+secret = true
+[[app.variables]]
+name = "PBS_FINGERPRINT"
+value = ""
+title = "Server fingerprint"
+help = "Needed with a self-signed certificate."
+[[app.variables]]
+name = "PBS_ENCRYPTION_PASSWORD"
+value = "{secret}"
+title = "Encryption key password"
+secret = true
+[[app.variables]]
+name = "CRON_SCHEDULE"
+value = "0 */4 * * *"
+title = "When it backs up"
+[[app.variables]]
+name = "CRON_BACKUP_ONLY"
+value = "0"
+title = "Skip the backup at start"
+advanced = true
+choices = ["0", "1"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

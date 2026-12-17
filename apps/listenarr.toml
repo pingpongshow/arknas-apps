@@ -1,0 +1,55 @@
+title = "Listenarr"
+kind = "Downloads"
+about = "Manages an audiobook library the way the other *arr apps manage films and shows: search indexers, send to download clients, fetch metadata from Audible, and file finished books by your naming rules."
+note = "Beta software, and only pre-release builds exist so far; keep it off the internet. Open its page, then add indexers and a download client."
+maker = "Listenarrs"
+licence = "AGPL-3.0"
+source = "https://github.com/Listenarrs/Listenarr"
+docs = "https://github.com/Listenarrs/Listenarr#setup"
+
+[app]
+image = "ghcr.io/listenarrs/listenarr:canary"
+web = "http://[IP]:[PORT:4545]/"
+[app.pages]
+project = "https://github.com/Listenarrs/Listenarr"
+[[app.ports]]
+outside = 4545
+inside = 4545
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/audiobooks"
+title = "Audiobooks"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Download client's finished folder"
+required = true
+[[app.variables]]
+name = "UMASK"
+value = "022"
+title = "File mask"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

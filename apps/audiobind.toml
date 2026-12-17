@@ -1,0 +1,49 @@
+title = "Audiobind"
+kind = "Media"
+about = "Finds audiobooks split into many files, checks them against the Audible catalogue, and merges the parts into one tagged m4b with chapters."
+maker = "stinger303"
+licence = "MIT"
+source = "https://github.com/stinger303/audiobind"
+docs = "https://github.com/stinger303/audiobind#readme"
+
+[app]
+image = "ghcr.io/stinger303/audiobind:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--read-only --tmpfs /tmp"
+[app.pages]
+project = "https://github.com/stinger303/audiobind"
+[[app.ports]]
+outside = 8686
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and work files"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/library"
+title = "Audiobooks"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/output"
+title = "Output"
+required = true
+[[app.variables]]
+name = "AUTO_CONVERT"
+value = "high"
+title = "Convert without asking"
+choices = ["high", "medium", "off"]
+[[app.variables]]
+name = "SCAN_INTERVAL_MIN"
+value = "30"
+title = "Scan every (minutes)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

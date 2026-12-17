@@ -1,0 +1,84 @@
+title = "Keystone"
+kind = "Media"
+about = "A virtual AI Key and AI Port for UniFi Protect: plain-English search of recordings, event descriptions, speech transcripts, licence plates, Enhance Face and smart detections for other cameras."
+note = "Unofficial: not made by Ubiquiti. It gets an address of its own at home, because Protect expects its ports, 443 and 8080 among them, at one address; then adopt it in Protect under UniFi Devices. Its own status page stays inside the container. Face recognition uses weights for non-commercial use only and is off."
+maker = "Colin Armstrong"
+licence = "Apache-2.0"
+source = "https://github.com/seeARMS/keystone"
+docs = "https://github.com/seeARMS/keystone#readme"
+help = "https://github.com/seeARMS/keystone/discussions"
+needs = ["A home network in Docker's settings.", "A UniFi Protect controller."]
+
+[app]
+image = "ghcr.io/seearms/keystone-aio:latest"
+home = true
+[app.pages]
+project = "https://keystone.armstr.ng"
+[[app.ports]]
+outside = 443
+inside = 443
+protocol = "tcp"
+title = "Device connection for Protect"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Device connection for Protect"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings, models and database"
+advanced = true
+[[app.variables]]
+name = "KEYSTONE_CONTROLLER_HOST"
+value = ""
+title = "Address of the Protect controller"
+required = true
+[[app.variables]]
+name = "KEYSTONE_STT_ENABLED"
+value = "true"
+title = "Speech to text"
+[[app.variables]]
+name = "KEYSTONE_LPR_ENABLED"
+value = "true"
+title = "Licence plates"
+[[app.variables]]
+name = "KEYSTONE_ENHANCE_ENABLED"
+value = "true"
+title = "Enhance Face"
+[[app.variables]]
+name = "KEYSTONE_FACES_ENABLED"
+value = "false"
+title = "Face recognition"
+help = "Its weights are for non-commercial use only."
+[[app.variables]]
+name = "KEYSTONE_AIPORT_ENABLED"
+value = "false"
+title = "Virtual AI Port"
+[[app.variables]]
+name = "KEYSTONE_VISION_PROVIDER"
+value = ""
+title = "Vision provider for event descriptions"
+help = "ollama, openai-compatible, openai or anthropic; empty for none."
+advanced = true
+[[app.variables]]
+name = "KEYSTONE_VISION_BASE_URL"
+value = ""
+title = "Vision server address"
+advanced = true
+[[app.variables]]
+name = "KEYSTONE_VISION_MODEL"
+value = ""
+title = "Vision model"
+advanced = true
+[[app.variables]]
+name = "KEYSTONE_VISION_API_KEY"
+value = ""
+title = "Vision API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,52 @@
+title = "RCT Manager"
+kind = "Home"
+about = "One dashboard for RCT Power solar inverters: live readings, an energy manager with spot prices and solar forecasts, and a REST API."
+note = "Sign in as admin with the one-time password shown in the log at first start."
+maker = "Gill-Bates"
+licence = "MIT"
+source = "https://github.com/Gill-Bates/rct-manager"
+docs = "https://gill-bates.github.io/rct-manager/"
+
+[app]
+image = "giiibates/rct-manager:latest"
+web = "http://[IP]:[PORT:8047]/"
+options = "--stop-timeout 60 --security-opt=no-new-privileges:true --cap-drop=ALL --cap-add=CHOWN --cap-add=SETUID --cap-add=SETGID --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=1m,mode=1777"
+[app.pages]
+project = "https://github.com/Gill-Bates/rct-manager"
+[[app.ports]]
+outside = 8047
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "HMAC_SECRET"
+value = "{secret:hex64}"
+title = "Database key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "BIND_ADDRESS"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "BIND_PORT"
+value = "8000"
+title = "Inside port"
+advanced = true
+[[app.variables]]
+name = "ALLOW_NON_LOOPBACK_BIND"
+value = "true"
+title = "Listen on the network"
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "INFO"
+title = "Log level"
+choices = ["INFO", "DEBUG", "WARNING", "ERROR"]
+advanced = true

@@ -1,0 +1,68 @@
+title = "WsgiDAV"
+kind = "Files"
+about = "A WebDAV server: shares a folder so that file managers, phones and office programs can open and save files over the network."
+note = "Sign in with the name and password given at install. More shares and users are set in wsgidav.yaml in its folder."
+maker = "Martin Wendt"
+licence = "MIT"
+source = "https://github.com/mar10/wsgidav"
+docs = "https://wsgidav.readthedocs.io/"
+
+[app]
+image = "mar10/wsgidav:latest"
+web = "http://[IP]:[PORT:8080]/"
+command = "wsgidav --config=/config/wsgidav.yaml"
+[app.pages]
+project = "https://github.com/mar10/wsgidav"
+[[app.ports]]
+outside = 8149
+inside = 8080
+protocol = "tcp"
+title = "WebDAV"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/var/wsgidav-root"
+title = "Shared folder"
+required = true
+[[app.variables]]
+name = "DAV_USER"
+value = ""
+title = "User name"
+required = true
+[[app.variables]]
+name = "DAV_PASSWORD"
+value = ""
+title = "Password"
+required = true
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "wsgidav.yaml"
+text = """
+host: 0.0.0.0
+port: 8080
+provider_mapping:
+  "/": "/var/wsgidav-root"
+http_authenticator:
+  domain_controller: null
+  accept_basic: true
+  accept_digest: true
+  default_to_digest: true
+simple_dc:
+  user_mapping:
+    "*":
+      "{env:DAV_USER}":
+        password: "{env:DAV_PASSWORD}"
+dir_browser:
+  enable: true
+verbose: 3
+"""

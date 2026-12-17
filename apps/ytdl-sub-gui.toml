@@ -1,0 +1,49 @@
+title = "ytdl-sub"
+kind = "Downloads"
+about = "Downloads YouTube channels, music and other videos with yt-dlp on a schedule and adds the metadata media servers need; this image includes a code editor in the browser for its settings."
+note = "Its page is at https, with its own certificate. Write subscriptions in the editor; see its docs."
+maker = "jmbannon"
+licence = "GPL-3.0"
+source = "https://github.com/jmbannon/ytdl-sub"
+docs = "https://ytdl-sub.readthedocs.io"
+
+[app]
+image = "ghcr.io/jmbannon/ytdl-sub-gui:latest"
+web = "https://[IP]:[PORT:8463]/"
+[app.pages]
+project = "https://ytdl-sub.readthedocs.io"
+[[app.ports]]
+outside = 8463
+inside = 8443
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and subscriptions"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/tv_shows"
+title = "TV shows"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

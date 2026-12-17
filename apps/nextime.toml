@@ -1,0 +1,45 @@
+title = "nextime"
+kind = "Home"
+about = "A calendar for families and small groups: your own calendars plus iCloud, Google and CalDAV in one place, sharing, invitations, and a CalDAV server for phones."
+note = "The first account becomes the operator and needs the setup code from its log. Phones connect to its calendar only over HTTPS, so put it behind a reverse proxy for that."
+maker = "DerKezorm"
+licence = "AGPL-3.0"
+source = "https://github.com/DerKezorm/nextime"
+docs = "https://github.com/DerKezorm/nextime#readme"
+
+[app]
+image = "ghcr.io/derkezorm/nextime:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/DerKezorm/nextime"
+[[app.ports]]
+outside = 8585
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, attachments and backups"
+advanced = true
+[[app.variables]]
+name = "NEXTIME_PUBLIC_URL"
+value = ""
+title = "Public address"
+help = "For example https://calendar.example.com."
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

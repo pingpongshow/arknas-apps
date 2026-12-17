@@ -1,0 +1,46 @@
+title = "YouTrack"
+kind = "Server"
+about = "Tracks issues and plans projects with boards, a knowledge base and time tracking."
+note = "The first visit to its page sets it up, with a code from its log, shown at Docker. It is free for up to 10 users. It has no tag that follows new versions, so a new version means a new image tag here."
+maker = "JetBrains"
+licence = "Proprietary, free for up to 10 users"
+source = "https://hub.docker.com/r/jetbrains/youtrack"
+docs = "https://www.jetbrains.com/help/youtrack/server/youtrack-docker-installation.html"
+needs = ["At least 2 GB of memory."]
+
+[app]
+image = "jetbrains/youtrack:2026.3.22141"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.jetbrains.com/youtrack/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/opt/youtrack/data"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/conf"
+inside = "/opt/youtrack/conf"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/opt/youtrack/logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/opt/youtrack/backups"
+title = "Backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

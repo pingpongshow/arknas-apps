@@ -1,0 +1,53 @@
+title = "NodeCast TV Plus"
+kind = "Media"
+about = "An IPTV player in the browser for your own Xtream Codes or M3U sources, a fork of nodecast-tv: live TV with a programme guide, films and series, transcoding, subtitles, two-factor sign-in and single sign-on."
+note = "The first visit asks you to make the admin account. Add your IPTV sources in its settings."
+maker = "MikaelKW"
+licence = "GPL-3.0"
+source = "https://github.com/MikaelKW/nodecast-tv-plus"
+docs = "https://github.com/MikaelKW/nodecast-tv-plus#readme"
+needs = ["IPTV sources of your own."]
+
+[app]
+image = "ghcr.io/mikaelkw/nodecast-tv-plus:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/MikaelKW/nodecast-tv-plus"
+[[app.ports]]
+outside = 3061
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret:hex96}"
+title = "Sign-in token key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret:hex96}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TOTP_ENCRYPTION_KEY"
+value = "{secret:hex96}"
+title = "Two-factor key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

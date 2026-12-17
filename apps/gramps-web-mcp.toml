@@ -1,0 +1,53 @@
+title = "Gramps Web MCP"
+kind = "Home"
+about = "An MCP server that gives AI assistants structured access to a Gramps Web family tree: search people, families and events, and create or change records with confirmation."
+note = "Needs a Gramps Web server. Clients connect to /mcp on port 8080 with the API key."
+show = ["MCP_API_KEY"]
+maker = "Scormave"
+licence = "AGPL-3.0"
+source = "https://github.com/scormave/gramps-web-mcp"
+docs = "https://github.com/scormave/gramps-web-mcp#readme"
+
+[app]
+image = "ghcr.io/scormave/gramps-web-mcp:latest"
+[app.pages]
+project = "https://github.com/scormave/gramps-web-mcp"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "MCP endpoint"
+[[app.variables]]
+name = "GRAMPS_API_URL"
+value = ""
+title = "Gramps Web address"
+required = true
+[[app.variables]]
+name = "GRAMPS_USERNAME"
+value = ""
+title = "Gramps Web user"
+[[app.variables]]
+name = "GRAMPS_PASSWORD"
+value = ""
+title = "Gramps Web password"
+secret = true
+[[app.variables]]
+name = "GRAMPS_TREE_ID"
+value = ""
+title = "Tree ID"
+help = "Settings, System Information in Gramps Web."
+[[app.variables]]
+name = "MCP_API_KEY"
+value = "{secret}{secret}"
+title = "API key for clients"
+secret = true
+[[app.variables]]
+name = "GRAMPS_READ_ONLY"
+value = "false"
+title = "Read only"
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

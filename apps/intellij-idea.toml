@@ -1,0 +1,51 @@
+title = "IntelliJ IDEA"
+kind = "Server"
+about = "IntelliJ IDEA, the JetBrains IDE for Java, Kotlin and more, in a window in the browser."
+note = "It isn't open source. Its page is at https, with its own certificate, and has no password unless set below."
+maker = "JetBrains"
+packer = "LinuxServer.io"
+licence = "JetBrains' own licence"
+source = "https://github.com/JetBrains/intellij-community"
+docs = "https://docs.linuxserver.io/images/docker-intellij-idea"
+
+[app]
+image = "lscr.io/linuxserver/intellij-idea:latest"
+web = "https://[IP]:[PORT:3001]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://www.jetbrains.com/idea/"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and home folder"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

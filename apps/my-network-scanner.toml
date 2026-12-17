@@ -1,0 +1,63 @@
+title = "My Network Scanner"
+kind = "Server"
+about = "Finds and lists the devices on your network, with names, makers, open ports, containers and their networks, and can add Zigbee, Z-Wave and Home Assistant devices."
+note = "Uses the server's own network, as its docs require to see the network. Scan only networks you own."
+show = ["MYNES_PASSWORD"]
+maker = "fxerkan"
+licence = "MIT"
+source = "https://github.com/fxerkan/my_network_scanner"
+docs = "https://github.com/fxerkan/my_network_scanner#readme"
+
+[app]
+network = "host"
+image = "fxerkan/my_network_scanner:latest"
+web = "http://[IP]:[PORT:5883]/"
+options = "--cap-add NET_ADMIN --cap-add NET_RAW"
+[app.pages]
+project = "https://github.com/fxerkan/my_network_scanner"
+[[app.ports]]
+outside = 5883
+inside = 5883
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "MYNES_PORT"
+value = "5883"
+title = "Web page port"
+advanced = true
+[[app.variables]]
+name = "MYNES_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "MYNES_MQTT_HOST"
+value = ""
+title = "MQTT server"
+advanced = true
+[[app.variables]]
+name = "HA_URL"
+value = ""
+title = "Home Assistant address"
+advanced = true
+[[app.variables]]
+name = "HA_TOKEN"
+value = ""
+title = "Home Assistant token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

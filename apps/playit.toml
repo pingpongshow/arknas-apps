@@ -1,0 +1,25 @@
+title = "playit.gg agent"
+kind = "Server"
+about = "Makes a game server or other service on your network reachable from the internet through playit.gg tunnels, without opening ports on your router."
+note = "Open the log and follow the claim link to tie it to your playit.gg account; then make tunnels to your services by their network address."
+maker = "playit.gg"
+packer = "PepaonDrugs"
+licence = "BSD-2-Clause"
+source = "https://github.com/pepaondrugs/playitgg-docker"
+docs = "https://github.com/pepaondrugs/playitgg-docker#readme"
+needs = ["A playit.gg account."]
+
+[app]
+image = "pepaondrugs/playitgg-docker:latest"
+[app.pages]
+project = "https://playit.gg"
+[[app.folders]]
+outside = "{data}"
+inside = "/root"
+title = "Its agent key"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

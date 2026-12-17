@@ -1,0 +1,46 @@
+title = "NewsNest"
+kind = "Home"
+about = "A news feed that learns what you care about: it groups stories from many outlets and can rank and summarise them with Claude."
+note = "Sign in with the password below, then set up your profile. Ranking and summaries need an Anthropic API key."
+show = ["NEWSNEST_PASSWORD"]
+maker = "Lucifix"
+licence = "AGPL-3.0"
+source = "https://github.com/Lucifix/newsnest"
+docs = "https://github.com/Lucifix/newsnest#readme"
+
+[app]
+image = "ghcr.io/lucifix/newsnest:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Lucifix/newsnest"
+[[app.ports]]
+outside = 3095
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Stories and database"
+advanced = true
+[[app.variables]]
+name = "NEWSNEST_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "ANTHROPIC_API_KEY"
+value = ""
+title = "Anthropic API key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

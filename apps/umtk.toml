@@ -1,0 +1,70 @@
+title = "UMTK"
+kind = "Media"
+about = "Makes Kometa collections and overlays for upcoming films and series, and series status from Sonarr, so Plex shows what is coming and what has ended."
+note = "Set Plex, Sonarr, Radarr and the schedule on its page, then add the files it writes to your Kometa settings."
+maker = "netplexflix"
+licence = "No licence given"
+source = "https://github.com/netplexflix/Upcoming-Movies-TV-Shows-for-Kometa"
+docs = "https://github.com/netplexflix/Upcoming-Movies-TV-Shows-for-Kometa#readme"
+
+[app]
+image = "netplexflix/umtk:latest"
+web = "http://[IP]:[PORT:2120]/"
+[app.pages]
+project = "https://github.com/netplexflix/Upcoming-Movies-TV-Shows-for-Kometa"
+[[app.ports]]
+outside = 2120
+inside = 2120
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/kometa"
+inside = "/app/kometa"
+title = "Files for Kometa"
+advanced = true
+[[app.folders]]
+outside = "{data}/video"
+inside = "/video"
+title = "Placeholder video"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/umtkmovies"
+title = "Folder for upcoming films"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/umtktv"
+title = "Folder for upcoming series"
+required = true
+[[app.variables]]
+name = "CRON"
+value = "0 2 * * *"
+title = "When it runs"
+advanced = true
+[[app.variables]]
+name = "DOCKER"
+value = "true"
+title = "Running in a container"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

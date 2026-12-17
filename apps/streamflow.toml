@@ -1,0 +1,45 @@
+title = "StreamFlow"
+kind = "Media"
+about = "Stream management for Dispatcharr: matches IPTV streams to channels by rules or TVG-ID, measures stream quality, respects provider connection limits and reorders streams on a schedule."
+note = "Needs Dispatcharr. Open its page and give it Dispatcharr's address and sign-in."
+maker = "krinkuto11"
+licence = "Apache-2.0"
+source = "https://github.com/krinkuto11/streamflow"
+docs = "https://github.com/krinkuto11/streamflow#readme"
+
+[app]
+image = "ghcr.io/krinkuto11/streamflow:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/krinkuto11/streamflow"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "CONFIG_DIR"
+value = "/app/data"
+title = "Settings path inside"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

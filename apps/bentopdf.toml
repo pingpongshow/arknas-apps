@@ -1,0 +1,24 @@
+title = "BentoPDF"
+kind = "Files"
+about = "Edits PDFs in the browser: merge, split, compress, convert, sign and OCR, without files leaving the browser."
+note = "Its page has no password."
+maker = "BentoPDF"
+licence = "AGPL-3.0"
+source = "https://github.com/alam00000/bentopdf"
+docs = "https://github.com/alam00000/bentopdf#readme"
+
+[app]
+image = "ghcr.io/alam00000/bentopdf:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.bentopdf.com"
+[[app.ports]]
+outside = 3000
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

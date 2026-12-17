@@ -1,0 +1,44 @@
+title = "nzbfast"
+kind = "Downloads"
+about = "A fast Usenet (NZB) downloader in one small program: verifies while it downloads, repairs and unpacks, with a web dashboard, a poster wall of what you got and an API for Sonarr and Radarr."
+note = "Its API key is on the settings page."
+maker = "nzbfast"
+licence = "GPL-3.0"
+source = "https://github.com/nzbfast/nzbfast"
+docs = "https://nzbfast.github.io/nzbfast/MANUAL.html"
+needs = ["A Usenet provider account."]
+
+[app]
+image = "nzbfast/nzbfast:latest"
+web = "http://[IP]:[PORT:6789]/"
+[app.pages]
+project = "https://nzbfast.github.io/nzbfast/"
+[[app.ports]]
+outside = 6790
+inside = 6789
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its settings"
+[[app.folders]]
+outside = "{data}/watch"
+inside = "/watch"
+title = "Watch folder for .nzb files"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data/usenet"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "NZBFAST_OUT"
+value = "/data/usenet"
+title = "Downloads folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

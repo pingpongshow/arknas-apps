@@ -1,0 +1,55 @@
+title = "Claper"
+kind = "Files"
+about = "Turns presentations into a live conversation: upload slides, and the audience joins from their phones to ask questions, answer polls, quizzes and forms, and react while you present."
+note = "It is two containers that belong together: Claper and its database. Open its page and register an account. Email is not sent from here, so account confirmation is turned off."
+maker = "ClaperCo"
+licence = "AGPL-3.0"
+source = "https://github.com/ClaperCo/Claper"
+docs = "https://docs.claper.co/self-hosting/quick-start.html"
+
+[group]
+icons = { db = "postgres" }
+project = "https://claper.co"
+env = '''
+PORT=4000
+DATA={data}
+DB_PASSWORD={secret}
+SECRET_KEY_BASE={secret}{secret}{secret}
+BASE_URL=http://{host}:4000
+'''
+compose = '''
+services:
+  app:
+    image: ghcr.io/claperco/claper:latest
+    ports: ["${PORT}:4000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:4000]/"
+    environment:
+      BASE_URL: ${BASE_URL}
+      DATABASE_URL: postgres://claper:${DB_PASSWORD}@db:5432/claper
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      PRESENTATION_STORAGE: local
+      PRESENTATION_STORAGE_DIR: /app/uploads
+      MAIL_TRANSPORT: local
+      EMAIL_CONFIRMATION: "false"
+    volumes:
+      - ${DATA}/uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: claper
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: claper
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-d", "claper", "-U", "claper"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''

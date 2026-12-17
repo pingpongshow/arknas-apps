@@ -1,0 +1,60 @@
+title = "coturn"
+kind = "Server"
+about = "A TURN and STUN server, which lets video calls and other WebRTC programs (Nextcloud Talk, Matrix, Jitsi) connect through routers and firewalls."
+note = "Forward ports 3480 and 49160-49415 from your router. Programs use the shared secret made up for you; set realm to your domain in turnserver.conf. Behind a router, add external-ip there."
+maker = "coturn"
+licence = "BSD-3-Clause"
+source = "https://github.com/coturn/coturn"
+docs = "https://github.com/coturn/coturn/wiki/turnserver"
+
+[app]
+image = "coturn/coturn:latest"
+command = "-c /etc/coturn/turnserver.conf"
+port_ranges = [{ first = 49160, last = 49415, protocol = "udp", title = "Relayed media" }]
+[app.pages]
+project = "https://github.com/coturn/coturn"
+[[app.ports]]
+outside = 3480
+inside = 3480
+protocol = "tcp"
+title = "TURN"
+[[app.ports]]
+outside = 3480
+inside = 3480
+protocol = "udp"
+title = "TURN over UDP"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/coturn"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TURN_SECRET"
+value = "{secret}"
+title = "Shared secret"
+help = "Programs that use this server need it."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "turnserver.conf"
+text = """
+listening-port=3480
+min-port=49160
+max-port=49415
+fingerprint
+use-auth-secret
+static-auth-secret={env:TURN_SECRET}
+realm=example.com
+no-cli
+no-tlsv1
+no-tlsv1_1
+no-multicast-peers
+denied-peer-ip=10.0.0.0-10.255.255.255
+denied-peer-ip=172.16.0.0-172.31.255.255
+denied-peer-ip=192.168.0.0-192.168.255.255
+"""

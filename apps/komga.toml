@@ -9,8 +9,8 @@ good = true
 
 [app]
 image = "gotson/komga:latest"
+user = "99:100"
 web = "http://[IP]:[PORT:25600]/"
-options = "--user 99:100"
 [app.pages]
 project = "https://komga.org"
 [[app.ports]]

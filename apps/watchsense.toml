@@ -1,0 +1,45 @@
+title = "WatchSense"
+kind = "Media"
+about = "Suggests TV series to watch next from your own viewing history and an AI model of your choice; imports history from Netflix, Trakt and others."
+note = "Needs a TMDB key and an AI model; its page walks you through setup."
+maker = "peppeg"
+licence = "MIT"
+source = "https://github.com/peppeg/watchsense"
+docs = "https://github.com/peppeg/watchsense#readme"
+
+[app]
+image = "ghcr.io/peppeg/watchsense:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/peppeg/watchsense"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database and key"
+advanced = true
+[[app.folders]]
+outside = "{data}/exports"
+inside = "/app/exports"
+title = "Trakt exports"
+advanced = true
+read_only = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

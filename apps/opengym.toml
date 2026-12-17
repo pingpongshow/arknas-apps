@@ -1,0 +1,61 @@
+title = "openGym"
+kind = "Home"
+about = "A gym and body-weight tracker: plan routines, log workouts, see which muscles you trained, with exercise animations and apps for iPhone, Apple Watch and Android."
+note = "It is two containers that belong together: the interface and its API. Tap Create profile on its page; the first profile becomes admin. Passkeys from phones need HTTPS on a domain; password sign-in is turned on here for the home network."
+maker = "DuarteSantos8"
+licence = "AGPL-3.0"
+source = "https://github.com/DuarteSantos8/openGym"
+docs = "https://github.com/DuarteSantos8/openGym/blob/main/docs/SELF_HOSTING.md"
+
+[group]
+project = "https://github.com/DuarteSantos8/openGym"
+env = '''
+PORT=8080
+DATA={data}
+ORIGIN=http://{host}:8080
+RP_ID={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: ghcr.io/duartesantos8/opengym-web:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      NGINX_PORT: "80"
+      BACKEND: api
+      PORT: "3000"
+      RESOLVER: 127.0.0.11
+    depends_on:
+      api:
+        condition: service_started
+    restart: unless-stopped
+  api:
+    image: ghcr.io/duartesantos8/opengym-api:latest
+    volumes:
+      - ${DATA}/data:/data
+    environment:
+      TZ: ${TZ}
+      PORT: "3000"
+      DATA_DIR: /data
+      ORIGIN: ${ORIGIN}
+      RP_ID: ${RP_ID}
+      FIRST_USER_ADMIN: "1"
+      PASSWORD_LOGIN: "1"
+      TRUST_PROXY: "1"
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "ORIGIN"
+title = "Address of its page"
+help = "The full address it is opened by, for example https://gym.example.com."
+kind = "text"
+
+[[group.asks]]
+name = "RP_ID"
+title = "Host name for passkeys"
+help = "The host part of that address, for example gym.example.com."
+kind = "text"

@@ -1,0 +1,54 @@
+title = "Comet"
+kind = "Media"
+about = "A Stremio and Kodi add-on that searches torrent indexers and scrapers, ranks the results and plays them through your debrid service, with an admin dashboard."
+note = "It is two containers that belong together: Comet and its database. Open its page to make your add-on link and paste it into Stremio or Kodi. Stremio only installs add-ons over HTTPS unless they are on the same device, so other devices need it behind an HTTPS proxy. The admin dashboard is at /admin with the password below."
+show = ["ADMIN_DASHBOARD_PASSWORD"]
+maker = "g0ldyy"
+licence = "GPL-3.0"
+source = "https://github.com/g0ldyy/comet"
+docs = "https://github.com/g0ldyy/comet#readme"
+
+[group]
+project = "https://github.com/g0ldyy/comet"
+icons = { db = "postgres" }
+env = '''
+PORT=8000
+DATA={data}
+DB_PASSWORD={secret}
+ADMIN_DASHBOARD_PASSWORD={secret}
+'''
+compose = '''
+services:
+  app:
+    image: g0ldyy/comet:latest
+    init: true
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      FASTAPI_HOST: 0.0.0.0
+      FASTAPI_PORT: "8000"
+      DATABASE_TYPE: postgresql
+      DATABASE_URL: comet:${DB_PASSWORD}@db:5432/comet
+      ADMIN_DASHBOARD_PASSWORD: ${ADMIN_DASHBOARD_PASSWORD}
+    volumes:
+      - ${DATA}/data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: comet
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: comet
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U comet -d comet"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''

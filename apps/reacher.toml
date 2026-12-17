@@ -1,0 +1,23 @@
+title = "Reacher"
+kind = "Server"
+about = "Checks whether an email address exists without sending mail, through an HTTP API: syntax, DNS, the mail server's answer, and throwaway addresses."
+note = "Send POST requests to /v0/check_email. The server must be allowed to reach port 25 of mail servers."
+maker = "Reacher"
+licence = "MIT"
+source = "https://github.com/reacherhq/check-if-email-exists"
+docs = "https://docs.reacher.email"
+
+[app]
+image = "reacherhq/backend:latest"
+[app.pages]
+project = "https://reacher.email"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "API"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

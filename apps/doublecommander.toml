@@ -1,0 +1,58 @@
+title = "Double Commander"
+kind = "Files"
+about = "A file manager with two panels, shown as a window in the browser, to copy, move and compare files on the server."
+note = "Its page has no password; set one with the variables below, or only use it at home."
+maker = "Double Commander"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/doublecmd/doublecmd"
+docs = "https://doublecmd.github.io/doc/en/index.html"
+
+[app]
+image = "lscr.io/linuxserver/doublecommander:latest"
+web = "http://[IP]:[PORT:3000]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://doublecmd.sourceforge.io"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Files to work on"
+required = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+advanced = true
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

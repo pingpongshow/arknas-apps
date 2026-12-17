@@ -1,0 +1,90 @@
+title = "LibreChat"
+kind = "Server"
+about = "A chat page for many AI models in one place: OpenAI, Anthropic, Google, Mistral, OpenRouter, local Ollama and other OpenAI-compatible servers, with agents, files, search over chats, presets and several users."
+note = "It is three containers that belong together: LibreChat, its database and its search engine. Make your account at the first visit; each user enters their own API keys, or put shared keys and custom servers into its settings. Turn off sign-ups in ALLOW_REGISTRATION once your accounts are made."
+maker = "Danny Avila"
+licence = "MIT"
+source = "https://github.com/danny-avila/LibreChat"
+docs = "https://www.librechat.ai/docs"
+
+[group]
+icons = { librechat-db = "mongodb", librechat-search = "meilisearch" }
+project = "https://www.librechat.ai"
+env = '''
+PORT=3081
+DATA={data}
+CREDS_KEY={secret:hex64}
+CREDS_IV={secret:hex32}
+JWT_SECRET={secret:hex64}
+JWT_REFRESH_SECRET={secret:hex64}
+MEILI_KEY={secret}
+ALLOW_REGISTRATION=true
+OPENAI_API_KEY=user_provided
+ANTHROPIC_API_KEY=user_provided
+GOOGLE_KEY=user_provided
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  librechat:
+    image: ghcr.io/danny-avila/librechat:latest
+    ports: ["${PORT}:3080"]
+    stop_grace_period: 75s
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3080]/"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      TZ: ${TZ}
+      HOST: 0.0.0.0
+      PORT: "3080"
+      DOMAIN_CLIENT: http://${HOST}:${PORT}
+      DOMAIN_SERVER: http://${HOST}:${PORT}
+      MONGO_URI: mongodb://librechat-db:27017/LibreChat
+      SEARCH: "true"
+      MEILI_HOST: http://librechat-search:7700
+      MEILI_MASTER_KEY: ${MEILI_KEY}
+      MEILI_NO_ANALYTICS: "true"
+      CREDS_KEY: ${CREDS_KEY}
+      CREDS_IV: ${CREDS_IV}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      ALLOW_EMAIL_LOGIN: "true"
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION}
+      ALLOW_SOCIAL_LOGIN: "false"
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      GOOGLE_KEY: ${GOOGLE_KEY}
+      LIBRECHAT_TEMP_CREDENTIALS_PATH: /app/data/.env.temp
+    volumes:
+      - ${DATA}/images:/app/client/public/images
+      - ${DATA}/uploads:/app/uploads
+      - ${DATA}/logs:/app/logs
+      - ${DATA}/data:/app/data
+    depends_on:
+      - librechat-db
+      - librechat-search
+    restart: unless-stopped
+  librechat-db:
+    image: mongo:8.0
+    command: mongod --noauth
+    volumes:
+      - ${DATA}/db:/data/db
+    restart: unless-stopped
+  librechat-search:
+    image: getmeili/meilisearch:v1.35.1
+    environment:
+      MEILI_HOST: http://librechat-search:7700
+      MEILI_NO_ANALYTICS: "true"
+      MEILI_MASTER_KEY: ${MEILI_KEY}
+    volumes:
+      - ${DATA}/meili:/meili_data
+    restart: unless-stopped
+'''
+
+[owners]
+"images" = "1000:1000"
+"uploads" = "1000:1000"
+"logs" = "1000:1000"
+"data" = "1000:1000"

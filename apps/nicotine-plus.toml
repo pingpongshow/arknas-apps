@@ -1,0 +1,63 @@
+title = "Nicotine+"
+kind = "Downloads"
+about = "The Nicotine+ client for the Soulseek file-sharing network, for music, in a window in the browser."
+note = "Its page is at port 6080, or https at 6081. Soulseek needs an account, made in the program."
+maker = "Nicotine+"
+packer = "nicotine-plus-docker"
+licence = "GPL-3.0"
+source = "https://github.com/fletchto99/nicotine-plus-docker"
+docs = "https://github.com/fletchto99/nicotine-plus-docker#readme"
+
+[app]
+image = "ghcr.io/fletchto99/nicotine-plus-docker:latest"
+web = "http://[IP]:[PORT:6080]/"
+[app.pages]
+project = "https://nicotine-plus.org"
+[[app.ports]]
+outside = 6080
+inside = 6080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 6081
+inside = 6081
+protocol = "tcp"
+title = "Web page (https)"
+advanced = true
+[[app.ports]]
+outside = 2234
+inside = 2234
+protocol = "tcp"
+title = "Soulseek"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data/downloads"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = "{data}/incomplete"
+inside = "/data/incomplete_downloads"
+title = "Unfinished downloads"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

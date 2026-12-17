@@ -1,0 +1,53 @@
+title = "Tandoor Recipes"
+kind = "Home"
+about = "Keeps your recipes, plans meals and makes shopping lists, shared with the household."
+note = "It is two containers that belong together: Tandoor and its database. The first visit to its page makes the administrator."
+maker = "Tandoor"
+licence = "AGPL-3.0 with Commons Clause"
+source = "https://github.com/TandoorRecipes/recipes"
+docs = "https://docs.tandoor.dev"
+
+[group]
+icons = { database = "postgres" }
+project = "https://tandoor.dev"
+env = '''
+PORT=8140
+DATA={data}
+PASSWORD={secret}
+KEY={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: vabene1111/recipes:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    volumes:
+      - ${DATA}/static:/opt/recipes/staticfiles
+      - ${DATA}/media:/opt/recipes/mediafiles
+    environment:
+      TZ: ${TZ}
+      TIMEZONE: ${TZ}
+      SECRET_KEY: ${KEY}
+      ALLOWED_HOSTS: "*"
+      DB_ENGINE: django.db.backends.postgresql
+      POSTGRES_HOST: database
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: recipes
+      POSTGRES_USER: recipes
+      POSTGRES_PASSWORD: ${PASSWORD}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: recipes
+      POSTGRES_USER: recipes
+      POSTGRES_PASSWORD: ${PASSWORD}
+    restart: unless-stopped
+'''

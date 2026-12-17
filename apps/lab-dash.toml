@@ -1,0 +1,41 @@
+title = "Lab Dash"
+kind = "Home"
+about = "A dashboard for a home lab: shortcuts, service health checks with uptime history and alerts, system information, and widgets for media servers, download clients and more, on a grid you arrange."
+note = "Open its page; only an admin account can change the layout. This setup leaves out the host system monitor mounts."
+maker = "AnthonyGress"
+licence = "GPL-3.0"
+source = "https://github.com/AnthonyGress/lab-dash"
+docs = "https://github.com/AnthonyGress/lab-dash#installation"
+
+[app]
+image = "ghcr.io/anthonygress/lab-dash:latest"
+web = "http://[IP]:[PORT:2022]/"
+[app.pages]
+project = "https://github.com/AnthonyGress/lab-dash"
+[[app.ports]]
+outside = 2022
+inside = 2022
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/app/public/uploads"
+title = "Uploaded icons and backgrounds"
+advanced = true
+[[app.variables]]
+name = "SECRET"
+value = "{secret}{secret}"
+title = "Secret"
+help = "Encrypts saved widget passwords; keep a copy."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

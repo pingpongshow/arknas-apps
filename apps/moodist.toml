@@ -1,0 +1,24 @@
+title = "Moodist"
+kind = "Home"
+about = "Ambient sounds to focus or relax, such as rain, cafes and nature, mixed to your liking in the browser."
+note = "Its page has no password."
+maker = "Moodist"
+licence = "MIT"
+source = "https://github.com/remvze/moodist"
+docs = "https://github.com/remvze/moodist#readme"
+
+[app]
+image = "ghcr.io/remvze/moodist:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://moodist.mvze.net"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

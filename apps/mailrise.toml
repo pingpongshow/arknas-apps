@@ -1,0 +1,40 @@
+title = "Mailrise"
+kind = "Server"
+about = "Mailrise is a mail server for the home network that turns the mails it gets into Apprise notices, so devices that can only send mail can notify any of Apprise's services."
+note = "Mail to notify@mailrise.xyz goes to the Apprise address given at install; more senders and addresses go into mailrise.conf in its own folder."
+maker = "YoRyan"
+licence = "MIT"
+source = "https://github.com/YoRyan/mailrise"
+docs = "https://mailrise.xyz"
+
+[app]
+image = "yoryan/mailrise:latest"
+command = "/etc/mailrise/mailrise.conf"
+[app.pages]
+project = "https://github.com/YoRyan/mailrise"
+[[app.ports]]
+outside = 8025
+inside = 8025
+protocol = "tcp"
+title = "Mail (SMTP)"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/mailrise"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "APPRISE_URL"
+value = ""
+title = "Apprise address"
+help = "Where notices go, such as ntfys://ntfy.sh/mytopic or tgram://bottoken/chatid."
+required = true
+secret = true
+
+[[files]]
+path = "mailrise.conf"
+text = """
+configs:
+  notify:
+    urls:
+      - '{env:APPRISE_URL}'
+"""

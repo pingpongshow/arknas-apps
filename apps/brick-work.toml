@@ -1,0 +1,36 @@
+title = "Brick Work"
+kind = "Home"
+about = "Tracks a LEGO collection: sets and parts, missing pieces, loose stock, wishlists and prices, synced with Rebrickable, Brickset and Brick Owl, with BrickLink orders and imports from their files."
+note = "Sign in with the password below. On first start, choose Download the catalogue; it needs no key."
+maker = "Ulef1005"
+licence = "MIT"
+source = "https://github.com/Ulef1005/brick-work"
+docs = "https://github.com/Ulef1005/brick-work/blob/main/docs/how-to/install-nas.md"
+
+[app]
+image = "ghcr.io/ulef1005/brick-work:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3333]/"
+[app.pages]
+project = "https://github.com/Ulef1005/brick-work"
+[[app.ports]]
+outside = 3333
+inside = 3333
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Collection and pictures"
+advanced = true
+[[app.variables]]
+name = "BW_AUTHENTICATION_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

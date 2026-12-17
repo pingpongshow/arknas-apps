@@ -1,0 +1,43 @@
+title = "ClipCascade"
+kind = "Server"
+about = "Keeps the clipboard the same on all your computers and phones, end-to-end encrypted, through this server."
+note = "Sign in as admin with the password admin123 and change it. Each device needs the ClipCascade app."
+maker = "Sathvik Rao"
+licence = "GPL-3.0"
+source = "https://github.com/Sathvik-Rao/ClipCascade"
+docs = "https://github.com/Sathvik-Rao/ClipCascade#readme"
+
+[app]
+image = "sathvikrao/clipcascade:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://clipcascade.sathvik.dev"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/database"
+title = "Its users"
+advanced = true
+[[app.variables]]
+name = "CC_MAX_MESSAGE_SIZE_IN_MiB"
+value = "1"
+title = "Largest clip in MiB"
+[[app.variables]]
+name = "CC_P2P_ENABLED"
+value = "false"
+title = "Peer-to-peer mode"
+choices = ["true", "false"]
+[[app.variables]]
+name = "CC_SIGNUP_ENABLED"
+value = "false"
+title = "Let people sign up"
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

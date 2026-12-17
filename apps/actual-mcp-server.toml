@@ -1,0 +1,56 @@
+title = "Actual MCP Server"
+kind = "Server"
+about = "Lets AI assistants read and change your Actual Budget through MCP: accounts, transactions, categories, budgets and reports."
+note = "Clients send the token below as a Bearer token. The budget's Sync ID is in Actual under Settings, Show advanced settings."
+show = ["MCP_SSE_AUTHORIZATION"]
+maker = "agigante80"
+licence = "MIT"
+source = "https://github.com/agigante80/actual-mcp-server"
+docs = "https://github.com/agigante80/actual-mcp-server#readme"
+
+[app]
+image = "ghcr.io/agigante80/actual-mcp-server:latest"
+[app.pages]
+project = "https://github.com/agigante80/actual-mcp-server"
+[[app.ports]]
+outside = 3600
+inside = 3600
+protocol = "tcp"
+title = "MCP"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Budget copy"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "ACTUAL_SERVER_URL"
+value = ""
+title = "Actual address"
+help = "For example http://server:5006"
+required = true
+[[app.variables]]
+name = "ACTUAL_PASSWORD"
+value = ""
+title = "Actual password"
+secret = true
+required = true
+[[app.variables]]
+name = "ACTUAL_BUDGET_SYNC_ID"
+value = ""
+title = "Budget Sync ID"
+required = true
+[[app.variables]]
+name = "MCP_SSE_AUTHORIZATION"
+value = "{secret}{secret}"
+title = "Client token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,37 @@
+title = "CouchDB for Obsidian LiveSync"
+kind = "Files"
+about = "CouchDB set up for the Self-hosted LiveSync plugin of Obsidian, to keep your vaults in step between devices."
+note = "Use the user and password below in the plugin. Put it behind an HTTPS proxy for phones."
+maker = "oleduc"
+licence = "Apache-2.0"
+source = "https://github.com/oleduc/docker-obsidian-livesync-couchdb"
+docs = "https://github.com/oleduc/docker-obsidian-livesync-couchdb#readme"
+
+[app]
+image = "oleduc/docker-obsidian-livesync-couchdb:latest"
+[app.pages]
+project = "https://github.com/oleduc/docker-obsidian-livesync-couchdb"
+[[app.ports]]
+outside = 6985
+inside = 5984
+protocol = "tcp"
+title = "CouchDB"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/couchdb/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "COUCHDB_USER"
+value = "obsidian"
+title = "User"
+[[app.variables]]
+name = "COUCHDB_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

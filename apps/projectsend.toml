@@ -1,0 +1,53 @@
+title = "ProjectSend"
+kind = "Files"
+about = "Shares files with clients privately: upload files for each client or group, let clients upload too, with expiry dates, download logs and email notices."
+note = "It is two containers that belong together: ProjectSend and its database. Its first visit runs the installer: the database server is database, and the database name and user are projectsend, with the database password shown below."
+maker = "ProjectSend"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/projectsend/projectsend"
+docs = "https://docs.linuxserver.io/images/docker-projectsend/"
+
+[group]
+icons = { database = "mariadb" }
+project = "https://www.projectsend.org"
+env = '''
+PORT=8041
+DATA={data}
+PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  projectsend:
+    image: lscr.io/linuxserver/projectsend:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    volumes:
+      - ${DATA}/config:/config
+      - ${DATA}/files:/data
+    environment:
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: mariadb:lts
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: projectsend
+      MARIADB_USER: projectsend
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "PASSWORD"
+title = "Database password"
+help = "The installer asks for it."
+kind = "secret"

@@ -1,0 +1,46 @@
+title = "Plex-TVTime"
+kind = "Media"
+about = "A Plex webhook handler that marks TV episodes as watched in TV Time when you finish them in Plex."
+note = "Signs in to your TV Time account. Needs Plex Pass for webhooks; its page shows the webhook address to add in Plex. The project states no licence."
+maker = "Zggis"
+licence = "No licence given"
+source = "https://github.com/Zggis/plex-tvtime"
+docs = "https://github.com/Zggis/plex-tvtime#readme"
+
+[app]
+image = "zggis/plex-tvtime:latest"
+web = "http://[IP]:[PORT:3365]/"
+[app.pages]
+project = "https://github.com/Zggis/plex-tvtime"
+[[app.ports]]
+outside = 3365
+inside = 8080
+protocol = "tcp"
+title = "Web page and webhook"
+[[app.variables]]
+name = "TVTIME_USER"
+value = ""
+title = "TV Time username"
+required = true
+[[app.variables]]
+name = "TVTIME_PASSWORD"
+value = ""
+title = "TV Time password"
+secret = true
+required = true
+[[app.variables]]
+name = "PLEX_USERS"
+value = ""
+title = "Plex users"
+help = "Comma-separated Plex user names whose watching counts."
+required = true
+[[app.variables]]
+name = "PLEX_SHOWS_EXCLUDE"
+value = ""
+title = "Shows to skip"
+advanced = true
+[[app.variables]]
+name = "PLEX_SHOWS_INCLUDE"
+value = ""
+title = "Only these shows"
+advanced = true

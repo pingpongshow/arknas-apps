@@ -1,0 +1,39 @@
+title = "Posterr"
+kind = "Media"
+about = "Shows posters of what is playing, on deck and coming soon from Plex, Sonarr, Radarr and Readarr, for a screen on the wall."
+note = "Set it up on its page at /setup."
+maker = "Posterr"
+licence = "MIT"
+source = "https://github.com/petersem/posterr"
+docs = "https://github.com/petersem/posterr#readme"
+
+[app]
+image = "petersem/posterr:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/petersem/posterr"
+[[app.ports]]
+outside = 9876
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/usr/src/app/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/custom"
+inside = "/usr/src/app/public/custom"
+title = "Your own pictures"
+advanced = true
+[[app.variables]]
+name = "BASEPATH"
+value = ""
+title = "Sub path"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

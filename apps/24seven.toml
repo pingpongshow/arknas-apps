@@ -1,0 +1,54 @@
+title = "24seven"
+kind = "Home"
+about = "A calendar and task planner for a household or team: drag to book, agenda with tasks, shared calendars, email invitations and reminders, CalDAV and an Android app."
+note = "Register the first account straight away: it is the admin and activates everyone after it. Set Disable sign-up to true afterwards to close sign-up."
+maker = "Richy1989"
+licence = "MIT"
+source = "https://github.com/Richy1989/24seven"
+docs = "https://github.com/Richy1989/24seven#readme"
+
+[app]
+image = "richy1989/24seven:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/Richy1989/24seven"
+[[app.ports]]
+outside = 8160
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "DISABLE_REGISTRATION"
+value = "false"
+title = "Disable sign-up"
+[[app.variables]]
+name = "PUBLIC_BASE_URL"
+value = "http://{host}:8160"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "FORWARDED_PROXY_HOPS"
+value = "1"
+title = "Proxies in front"
+help = "1 alone; 2 behind your own reverse proxy."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "1654"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "1654"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,34 @@
+title = "CV Manager"
+kind = "Files"
+about = "Keeps your CV in one place with several versions, a clean template you can style, PDF export, and a read-only public page."
+note = "Its edit page on port 3000 has no password, so only use it at home; port 3001 is the read-only public page."
+maker = "vincentmakes"
+licence = "MIT"
+source = "https://github.com/vincentmakes/cv-manager"
+docs = "https://github.com/vincentmakes/cv-manager#readme"
+
+[app]
+image = "vincentmakes/cv-manager:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/vincentmakes/cv-manager"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Edit page"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Public page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its data and pictures"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

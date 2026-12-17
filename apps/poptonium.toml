@@ -1,0 +1,57 @@
+title = "Poptonium server"
+kind = "Media"
+about = "The companion server for the Poptonium Plex client: custom home sections and curations, ratings from MDBList, requests through Overseerr and subtitles from OpenSubtitles."
+note = "Needs your Plex address and token. Keep it on port 3654, which the app expects without a reverse proxy. The admin page is at /admin."
+maker = "Benjafin"
+licence = "MIT"
+source = "https://github.com/Benjafin/poptonium-server"
+docs = "https://github.com/Benjafin/poptonium-server#readme"
+
+[app]
+image = "ghcr.io/benjafin/poptonium:latest"
+web = "http://[IP]:[PORT:8085]/"
+[app.pages]
+project = "https://github.com/Benjafin/poptonium-server"
+[[app.ports]]
+outside = 3654
+inside = 8085
+protocol = "tcp"
+title = "Admin page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Cache and custom sections"
+advanced = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+help = "Such as http://this-server:32400."
+required = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+required = true
+[[app.variables]]
+name = "MDBLIST_API_KEY"
+value = ""
+title = "MDBList key"
+secret = true
+[[app.variables]]
+name = "OVERSEERR_URL"
+value = ""
+title = "Overseerr address"
+advanced = true
+[[app.variables]]
+name = "OVERSEERR_API_KEY"
+value = ""
+title = "Overseerr key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

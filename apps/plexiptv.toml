@@ -1,0 +1,34 @@
+title = "PlexIPTV"
+kind = "Media"
+about = "Makes an IPTV subscription show up as live TV in Plex by acting as an HDHomeRun tuner: give it m3u playlists or Xtream accounts, and it filters, renames and numbers the channels."
+note = "Set up the playlists on its dashboard, then add it in Plex as a tuner at this server's address and port 1234."
+maker = "xiaodoudou"
+licence = "Apache-2.0"
+source = "https://github.com/xiaodoudou/PlexIPTV"
+docs = "https://github.com/xiaodoudou/PlexIPTV#readme"
+
+[app]
+image = "xiaodoudoufr/plexiptv:latest"
+web = "http://[IP]:[PORT:1234]/dashboard"
+[app.pages]
+project = "https://github.com/xiaodoudou/PlexIPTV"
+[[app.ports]]
+outside = 1234
+inside = 1234
+protocol = "tcp"
+title = "Tuner and dashboard"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/PlexIPTV/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

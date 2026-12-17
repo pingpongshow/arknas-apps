@@ -1,0 +1,36 @@
+title = "Immich Public Proxy"
+kind = "Media"
+about = "Shares Immich albums and photos with people outside, without opening Immich itself to the internet."
+note = "Share links in Immich then point at this proxy; set the external domain in Immich to Its public address."
+maker = "Immich Public Proxy"
+licence = "AGPL-3.0"
+source = "https://github.com/alangrainger/immich-public-proxy"
+docs = "https://github.com/alangrainger/immich-public-proxy#readme"
+needs = ["Immich."]
+
+[app]
+image = "alangrainger/immich-public-proxy:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/alangrainger/immich-public-proxy"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Shared pages"
+[[app.variables]]
+name = "IMMICH_URL"
+value = "http://{host}:2283"
+title = "Address of Immich at home"
+required = true
+[[app.variables]]
+name = "PUBLIC_BASE_URL"
+value = ""
+title = "Its public address"
+help = "Such as https://photos.example.org."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

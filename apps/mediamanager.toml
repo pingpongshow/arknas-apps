@@ -1,0 +1,60 @@
+title = "MediaManager"
+kind = "Media"
+about = "One app to manage both TV shows and films: follow series and films, search your indexers, hand downloads to your download client, and sort finished files into your libraries, with OpenID sign-in and multiple users."
+note = "It is two containers that belong together: MediaManager and its database. The first start makes an administrator account and prints its password in the log. Indexers (Prowlarr or Jackett), download clients and libraries are set in config.toml in its folder. Your media folder is /data inside it, with tv, movies and torrents beneath; your download client must save to that torrents folder."
+maker = "maxdorninger"
+licence = "AGPL-3.0"
+source = "https://github.com/maxdorninger/MediaManager"
+docs = "https://maxdorninger.github.io/MediaManager/"
+
+[group]
+project = "https://maxdorninger.github.io/MediaManager/"
+icons = { db = "postgres" }
+env = '''
+PORT=8000
+DATA={data}
+HOST={host}
+MEDIA=/mnt/user/Media
+DB_PASSWORD={secret}
+TOKEN_SECRET={secret}
+'''
+compose = '''
+services:
+  app:
+    image: quay.io/maxdorninger/mediamanager:latest
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      CONFIG_DIR: /app/config
+      MEDIAMANAGER_MISC__FRONTEND_URL: http://${HOST}:${PORT}
+      MEDIAMANAGER_MISC__CORS_URLS: '["http://${HOST}:${PORT}"]'
+      MEDIAMANAGER_DATABASE__PASSWORD: ${DB_PASSWORD}
+      MEDIAMANAGER_AUTH__TOKEN_SECRET: ${TOKEN_SECRET}
+    volumes:
+      - ${MEDIA}:/data
+      - ${DATA}/config:/app/config
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: MediaManager
+      POSTGRES_DB: MediaManager
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d MediaManager -U MediaManager"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "MEDIA"
+title = "Your media"
+kind = "folder"

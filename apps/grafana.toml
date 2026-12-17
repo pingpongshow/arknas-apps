@@ -1,6 +1,7 @@
 title = "Grafana"
 kind = "Server"
 about = "Shows measurements from many sources as graphs and dashboards, and warns when a value goes too far."
+show = ["GF_SECURITY_ADMIN_PASSWORD"]
 maker = "Grafana Labs"
 licence = "AGPL-3.0"
 source = "https://github.com/grafana/grafana"
@@ -10,8 +11,8 @@ needs = ["A source of measurements, such as Prometheus or InfluxDB."]
 
 [app]
 image = "grafana/grafana:latest"
+user = "99:100"
 web = "http://[IP]:[PORT:3000]/"
-options = "--user 99:100"
 [app.pages]
 project = "https://grafana.com/oss/grafana/"
 [[app.ports]]

@@ -1,0 +1,84 @@
+title = "SmarterMail"
+kind = "Server"
+about = "A mail and groupware server: webmail, calendars, contacts, tasks, chat, file storage, spam and virus filtering, and Exchange ActiveSync and EWS for phones and Outlook."
+note = "The free edition allows one domain and 10 users; more need a paid licence. Open its page to set it up. Receiving mail from the internet needs port 25 open and DNS records for your domain."
+maker = "SmarterTools"
+licence = "Proprietary, free edition with limits"
+source = "https://hub.docker.com/r/smartertools/smartermail"
+docs = "https://help.smartertools.com/smartermail/current/"
+
+[app]
+image = "smartertools/smartermail:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://www.smartertools.com/smartermail/business-email-server"
+[[app.ports]]
+outside = 1080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 1443
+inside = 443
+protocol = "tcp"
+title = "Web page (https)"
+advanced = true
+[[app.ports]]
+outside = 25
+inside = 25
+protocol = "tcp"
+title = "SMTP"
+[[app.ports]]
+outside = 465
+inside = 465
+protocol = "tcp"
+title = "SMTP over TLS"
+[[app.ports]]
+outside = 587
+inside = 587
+protocol = "tcp"
+title = "SMTP submission"
+[[app.ports]]
+outside = 993
+inside = 993
+protocol = "tcp"
+title = "IMAP over TLS"
+[[app.ports]]
+outside = 143
+inside = 143
+protocol = "tcp"
+title = "IMAP"
+advanced = true
+[[app.ports]]
+outside = 110
+inside = 110
+protocol = "tcp"
+title = "POP3"
+advanced = true
+[[app.ports]]
+outside = 995
+inside = 995
+protocol = "tcp"
+title = "POP3 over TLS"
+advanced = true
+[[app.ports]]
+outside = 5222
+inside = 5222
+protocol = "tcp"
+title = "XMPP chat"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/Data"
+title = "Mail and domains"
+advanced = true
+[[app.folders]]
+outside = "{data}/system"
+inside = "/app/SystemData"
+title = "Server settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

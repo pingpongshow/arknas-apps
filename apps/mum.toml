@@ -1,0 +1,30 @@
+title = "MUM"
+kind = "Media"
+about = "Manages users across media servers in one place: Plex, Jellyfin, Emby, Kavita, Komga, Audiobookshelf and RomM, with invites, library sharing and live sessions."
+note = "Set it up on its page on first open."
+maker = "MrRobotjs"
+licence = "AGPL-3.0"
+source = "https://github.com/MrRobotjs/MUM"
+docs = "https://github.com/MrRobotjs/MUM#readme"
+
+[app]
+image = "ghcr.io/mrrobotjs/mum:latest"
+web = "http://[IP]:[PORT:5699]/"
+options = "--stop-timeout 30"
+[app.pages]
+project = "https://github.com/MrRobotjs/MUM"
+[[app.ports]]
+outside = 5699
+inside = 5699
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and keys"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

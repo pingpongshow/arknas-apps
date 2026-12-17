@@ -1,0 +1,70 @@
+title = "qBittorrent with VPN"
+kind = "Downloads"
+about = "qBittorrent that only downloads through your VPN provider, by OpenVPN or WireGuard, and stops when the VPN is down."
+note = "Put your provider's OpenVPN file into openvpn, or its WireGuard file into wireguard, in its folder before the first start. Without a password set, qBittorrent shows a temporary one in its log at Docker."
+show = ["WEBUI_PASSWORD"]
+maker = "qBittorrent"
+packer = "MarkusMcNugen"
+licence = "GPL-3.0"
+source = "https://github.com/MarkusMcNugen/docker-qBittorrentvpn"
+docs = "https://wiki.variablyconstant.com/docker-qbittorrentvpn/"
+needs = ["An account at a VPN provider."]
+
+[app]
+image = "markusmcnugen/qbittorrentvpn:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--cap-add NET_ADMIN --stop-timeout 150"
+[app.pages]
+project = "https://www.qbittorrent.org"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and VPN files"
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.devices]]
+outside = "/dev/net/tun"
+inside = "/dev/net/tun"
+[[app.variables]]
+name = "LAN_NETWORK"
+value = "192.168.0.0/16,10.0.0.0/8,172.16.0.0/12"
+title = "Home networks"
+help = "Networks that may open its page."
+[[app.variables]]
+name = "VPN_USERNAME"
+value = ""
+title = "OpenVPN name"
+[[app.variables]]
+name = "VPN_PASSWORD"
+value = ""
+title = "OpenVPN password"
+secret = true
+[[app.variables]]
+name = "WEBUI_PASSWORD"
+value = "{secret}"
+title = "Password of its page"
+help = "Sign in as admin. It was made up for you."
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

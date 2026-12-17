@@ -1,0 +1,24 @@
+title = "HubProxy"
+kind = "Server"
+about = "A proxy and cache for GitHub downloads and Docker image registries, useful where those sites are slow or blocked. Its pages are in Chinese."
+note = "Keep it on your home network or behind your own HTTPS proxy."
+maker = "sky22333"
+licence = "MIT"
+source = "https://github.com/sky22333/hubproxy"
+docs = "https://github.com/sky22333/hubproxy#readme"
+
+[app]
+image = "ghcr.io/sky22333/hubproxy:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/sky22333/hubproxy"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,54 @@
+title = "YouTube transcript to article"
+kind = "Media"
+about = "Turns a YouTube video's captions into a structured Markdown article with an OpenAI-compatible model, from a web page or an HTTP API."
+note = "Needs an OpenAI API key, or another OpenAI-compatible server such as LocalAI."
+maker = "patrickstigler"
+licence = "MIT"
+source = "https://github.com/patrickstigler/youtube-transcript-to-article"
+docs = "https://github.com/patrickstigler/youtube-transcript-to-article#readme"
+
+[app]
+image = "patrickstigler/youtube-transcript-to-article:latest"
+web = "http://[IP]:[PORT:5018]/"
+[app.pages]
+project = "https://github.com/patrickstigler/youtube-transcript-to-article"
+[[app.ports]]
+outside = 5018
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "APP_MODE"
+value = "flask"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "DEFAULT_MODEL_HOST"
+value = "openai"
+title = "Model server"
+choices = ["openai", "localai"]
+[[app.variables]]
+name = "OPENAI_API_KEY"
+value = ""
+title = "OpenAI API key"
+secret = true
+[[app.variables]]
+name = "DEFAULT_MODEL"
+value = "gpt-4o-mini"
+title = "Model"
+[[app.variables]]
+name = "OPENAI_BASE_URL"
+value = ""
+title = "OpenAI-compatible address"
+advanced = true
+[[app.variables]]
+name = "LOCALAI_BASE_URL"
+value = ""
+title = "LocalAI address"
+help = "Such as http://192.168.1.10:8080/v1"
+[[app.variables]]
+name = "LOCALAI_API_KEY"
+value = ""
+title = "LocalAI API key"
+secret = true
+advanced = true

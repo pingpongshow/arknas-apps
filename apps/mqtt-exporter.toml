@@ -1,0 +1,47 @@
+title = "MQTT Exporter"
+kind = "Home"
+about = "Reads the messages of devices on an MQTT broker, such as Zigbee2MQTT and Tasmota sensors, and gives them to Prometheus as numbers."
+note = "It has no page; Prometheus reads it at port 9000."
+maker = "mqtt-exporter"
+licence = "MIT"
+source = "https://github.com/kpetremann/mqtt-exporter"
+docs = "https://github.com/kpetremann/mqtt-exporter#readme"
+needs = ["An MQTT broker.", "Prometheus."]
+
+[app]
+image = "kpetrem/mqtt-exporter:latest"
+[app.pages]
+project = "https://github.com/kpetremann/mqtt-exporter"
+[[app.ports]]
+outside = 9000
+inside = 9000
+protocol = "tcp"
+title = "Metrics"
+[[app.variables]]
+name = "MQTT_ADDRESS"
+value = "{host}"
+title = "Broker address"
+required = true
+[[app.variables]]
+name = "MQTT_PORT"
+value = "1883"
+title = "Broker port"
+[[app.variables]]
+name = "MQTT_TOPIC"
+value = "#"
+title = "Topics"
+help = "Comma between several."
+[[app.variables]]
+name = "MQTT_USERNAME"
+value = ""
+title = "Broker user"
+[[app.variables]]
+name = "MQTT_PASSWORD"
+value = ""
+title = "Broker password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

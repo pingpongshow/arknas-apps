@@ -1,0 +1,41 @@
+title = "dmOffice"
+kind = "Files"
+about = "An office suite in the browser: mail, calendar, contacts, tasks, notes and files, with its own CalDAV, CardDAV and WebDAV server, full-text search with text recognition, and encrypted storage for each person."
+note = "The first visit makes the admin account. Without a master key below it keeps one in its folder as master.key; losing the key means losing the data, so keep a copy."
+maker = "Taloan"
+licence = "AGPL-3.0"
+source = "https://github.com/Taloan/dmOffice"
+docs = "https://github.com/Taloan/dmOffice#readme"
+
+[app]
+image = "ghcr.io/taloan/dmoffice:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Taloan/dmOffice"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page, CalDAV, CardDAV and WebDAV"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Databases, files and keys"
+advanced = true
+[[app.variables]]
+name = "DMOFFICE_PUBLIC_URL"
+value = ""
+title = "Public address"
+help = "For example https://office.example.org, for links others open."
+[[app.variables]]
+name = "DMOFFICE_MASTER_KEY"
+value = ""
+title = "Master key"
+help = "64 hex digits; leave empty to keep it in its folder."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

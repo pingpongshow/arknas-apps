@@ -1,0 +1,56 @@
+title = "Terraria server"
+kind = "Games"
+about = "A server for Terraria, the 2D digging and building game, with a console page."
+note = "The game files are downloaded at the first start and can be large. The server password is Docker until changed in serverconfig.txt in its folder. Players join at port 7777."
+maker = "Re-Logic"
+packer = "docker-terraria-server"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-terraria-server"
+docs = "https://terraria.wiki.gg/wiki/Server"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/terrariaserver:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://terraria.org"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "tcp"
+title = "For players"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 9012
+inside = 8080
+protocol = "tcp"
+title = "Console page"
+[[app.folders]]
+outside = "{data}"
+inside = "/serverdata/serverfiles"
+title = "Game files and worlds"
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = "-config serverconfig.txt"
+title = "Start options"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

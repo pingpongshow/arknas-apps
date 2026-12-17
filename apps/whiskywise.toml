@@ -1,0 +1,56 @@
+title = "Whisky Wise"
+kind = "Home"
+about = "A personal spirits guide: track your whisky collection, tastings and wishlist."
+note = "Change the default admin password on first sign-in."
+maker = "prolife86"
+licence = "MIT"
+source = "https://github.com/prolife86/WhiskyWise"
+docs = "https://github.com/prolife86/WhiskyWise#readme"
+
+[app]
+image = "ghcr.io/prolife86/whiskywise:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/prolife86/WhiskyWise"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and uploads"
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}{secret}"
+title = "Secret key"
+secret = true
+[[app.variables]]
+name = "DATABASE_PATH"
+value = "/data/db/whiskywise.db"
+title = "Database path"
+advanced = true
+[[app.variables]]
+name = "UPLOAD_FOLDER"
+value = "/data/uploads"
+title = "Uploads path"
+advanced = true
+[[app.variables]]
+name = "SESSION_COOKIE_SECURE"
+value = "false"
+title = "Secure cookies (HTTPS only)"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "REMEMBER_COOKIE_SECURE"
+value = "false"
+title = "Secure remember cookie (HTTPS only)"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,62 @@
+title = "Lancache"
+kind = "Downloads"
+about = "Keeps a copy of game and update downloads (Steam, Epic, Battle.net, Windows Update and more), so the next computer at home gets them from the server."
+note = "It gets an address of its own at home and answers on its ports 80 and 443 there. Devices use it only when their name server sends the game shops' names to that address: install Lancache DNS with this address, or set it in AdGuard Home or Pi-hole."
+maker = "Lancache"
+licence = "MIT"
+source = "https://github.com/lancachenet/monolithic"
+docs = "https://lancache.net/docs/"
+needs = ["A home network in Docker's settings.", "A name server that sends the game shops to it, such as Lancache DNS.", "A large folder for the cache."]
+
+[app]
+image = "lancachenet/monolithic:latest"
+home = true
+[app.pages]
+project = "https://lancache.net"
+[[app.ports]]
+outside = 80
+inside = 80
+protocol = "tcp"
+title = "Downloads"
+[[app.ports]]
+outside = 443
+inside = 443
+protocol = "tcp"
+title = "Secure downloads (passed through)"
+[[app.folders]]
+outside = ""
+inside = "/data/cache"
+title = "Cache"
+required = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/data/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "CACHE_DISK_SIZE"
+value = "1000g"
+title = "Largest size of the cache"
+help = "Such as 500g or 2t. Keep it below the free space of the cache folder."
+[[app.variables]]
+name = "CACHE_INDEX_SIZE"
+value = "250m"
+title = "Memory for its index"
+help = "About 250m for each 1t of cache."
+advanced = true
+[[app.variables]]
+name = "CACHE_MAX_AGE"
+value = "3650d"
+title = "Longest time a download is kept"
+advanced = true
+[[app.variables]]
+name = "UPSTREAM_DNS"
+value = "8.8.8.8 8.8.4.4"
+title = "Name servers it asks"
+help = "Not your Lancache DNS, which would send it back to itself."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

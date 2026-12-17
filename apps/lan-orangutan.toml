@@ -1,0 +1,41 @@
+title = "LAN Orangutan"
+kind = "Server"
+about = "Finds the devices on your network with nmap and the ARP table, IPv4 and IPv6: labels, groups and notes, snapshots to compare, alerts by webhook when something new appears or goes missing, and reports."
+note = "Uses the server's own network, as its docs require for scanning; its page is on port 291. Open it and set a password first."
+maker = "291 Group"
+licence = "MIT"
+source = "https://github.com/291-group/lan-orangutan"
+docs = "https://github.com/291-group/lan-orangutan#docker"
+
+[app]
+network = "host"
+image = "ghcr.io/291-group/lan-orangutan:latest"
+web = "http://[IP]:[PORT:291]/"
+options = "--cap-add NET_RAW --cap-add NET_ADMIN --cap-add NET_BIND_SERVICE"
+[app.pages]
+project = "https://github.com/291-group/lan-orangutan"
+[[app.ports]]
+outside = 291
+inside = 291
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/lan-orangutan"
+title = "Devices and settings"
+advanced = true
+[[app.variables]]
+name = "ORANGUTAN_PORT"
+value = "291"
+title = "Web port"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

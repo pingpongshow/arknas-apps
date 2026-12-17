@@ -1,0 +1,93 @@
+title = "GitHub Release Monitor"
+kind = "Server"
+about = "Watches the releases of repositories on GitHub, GitLab, Codeberg and Forgejo and tells you about new ones by email or Apprise, with filters, a release list and read status."
+note = "Open its page; the first visit asks for the setup token below and makes the admin account. A GitHub token with no scopes avoids rate limits."
+show = ["AUTH_SETUP_TOKEN"]
+maker = "iamspido"
+licence = "AGPL-3.0"
+source = "https://github.com/iamspido/github-release-monitor"
+docs = "https://github.com/iamspido/github-release-monitor#readme"
+
+[app]
+image = "ghcr.io/iamspido/github-release-monitor:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/iamspido/github-release-monitor"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "AUTH_SETUP_TOKEN"
+value = "{secret}{secret}"
+title = "Setup token"
+help = "Asked for once, to make the admin account."
+secret = true
+[[app.variables]]
+name = "BETTER_AUTH_URL"
+value = "http://{host}:3000"
+title = "Address you open it by"
+required = true
+[[app.variables]]
+name = "HTTPS"
+value = "false"
+title = "Served over HTTPS"
+choices = ["false", "true"]
+[[app.variables]]
+name = "BETTER_AUTH_SECRET"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "GITHUB_ACCESS_TOKEN"
+value = ""
+title = "GitHub token"
+secret = true
+[[app.variables]]
+name = "APPRISE_URL"
+value = ""
+title = "Apprise address"
+advanced = true
+[[app.variables]]
+name = "MAIL_HOST"
+value = ""
+title = "SMTP server"
+advanced = true
+[[app.variables]]
+name = "MAIL_PORT"
+value = "587"
+title = "SMTP port"
+advanced = true
+[[app.variables]]
+name = "MAIL_USERNAME"
+value = ""
+title = "SMTP user"
+advanced = true
+[[app.variables]]
+name = "MAIL_PASSWORD"
+value = ""
+title = "SMTP password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "MAIL_FROM_ADDRESS"
+value = ""
+title = "Send from"
+advanced = true
+[[app.variables]]
+name = "MAIL_TO_ADDRESS"
+value = ""
+title = "Send to"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

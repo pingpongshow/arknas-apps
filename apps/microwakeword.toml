@@ -1,0 +1,41 @@
+title = "microWakeWord Trainer"
+kind = "Home"
+about = "Trains custom microWakeWord wake-word models for voice assistants, with a web recorder and trainer."
+note = "Needs an Nvidia card and the Nvidia driver plugin. Downloads models and datasets on the first training run."
+maker = "TaterTotterson"
+licence = "AGPL-3.0"
+source = "https://github.com/TaterTotterson/microWakeWord-Trainer-Nvidia-Docker"
+docs = "https://github.com/TaterTotterson/microWakeWord-Trainer-Nvidia-Docker#readme"
+
+[app]
+image = "ghcr.io/tatertotterson/microwakeword:latest"
+web = "http://[IP]:[PORT:8789]/"
+options = "--gpus all --shm-size=8g"
+[app.pages]
+project = "https://github.com/TaterTotterson/microWakeWord-Trainer-Nvidia-Docker"
+[[app.ports]]
+outside = 8789
+inside = 8789
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Models, datasets and results"
+advanced = true
+[[app.variables]]
+name = "REC_PORT"
+value = "8789"
+title = "Page port"
+advanced = true
+[[app.variables]]
+name = "HF_TOKEN"
+value = ""
+title = "Hugging Face token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

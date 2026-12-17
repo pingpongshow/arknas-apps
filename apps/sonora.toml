@@ -1,0 +1,50 @@
+title = "Sonora"
+kind = "Media"
+about = "A web controller for Sonos S1 and S2 systems: every speaker from any browser, grouping, queues, music services and themes, with an upgrade advisor for older hardware."
+note = "Uses the server's own network, as its docs require, so the speakers can reach it; its page is on port 50205 and speakers send updates to 50206."
+maker = "bretteroo"
+licence = "AGPL-3.0"
+source = "https://github.com/bretteroo/Sonora"
+docs = "https://github.com/bretteroo/Sonora#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/bretteroo/sonora:latest"
+web = "http://[IP]:[PORT:50205]/"
+[app.pages]
+project = "https://sonoracontroller.com/"
+[[app.ports]]
+outside = 50205
+inside = 50205
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 50206
+inside = 50206
+protocol = "tcp"
+title = "Speaker updates"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Sign-ins, themes and caches"
+advanced = true
+[[app.variables]]
+name = "SONORA_WEB_PORT"
+value = "50205"
+title = "Web page port"
+advanced = true
+[[app.variables]]
+name = "SONORA_EVENT_PORT"
+value = "50206"
+title = "Speaker updates port"
+advanced = true
+[[app.variables]]
+name = "SONORA_DATA_DIR"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

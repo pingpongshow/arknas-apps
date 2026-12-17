@@ -1,0 +1,29 @@
+title = "dizqueTV"
+kind = "Media"
+about = "Makes your own live TV channels from films and shows on your Plex server, which Plex, Jellyfin or Emby can watch as a tuner."
+maker = "vexorian"
+licence = "Zlib"
+source = "https://github.com/vexorian/dizquetv"
+docs = "https://github.com/vexorian/dizquetv#readme"
+needs = ["A Plex server."]
+
+[app]
+image = "vexorian/dizquetv:latest"
+web = "http://[IP]:[PORT:8034]/"
+[app.pages]
+project = "https://github.com/vexorian/dizquetv"
+[[app.ports]]
+outside = 8034
+inside = 8000
+protocol = "tcp"
+title = "Web page and tuner"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/node/app/.dizquetv"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,34 @@
+title = "AppRankly"
+kind = "Server"
+about = "Statistics for your apps in the Apple App Store and Google Play: downloads, revenue, ratings and rankings in one dashboard."
+maker = "zmsp"
+licence = "AGPL-3.0"
+source = "https://github.com/zmsp/AppRankly"
+docs = "https://github.com/zmsp/AppRankly#readme"
+
+[app]
+image = "ghcr.io/zmsp/apprankly:main"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/zmsp/AppRankly"
+[[app.ports]]
+outside = 3021
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Settings, keys and statistics"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret}{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

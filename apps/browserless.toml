@@ -1,0 +1,38 @@
+title = "Browserless"
+kind = "Server"
+about = "A Chrome browser without a screen, which other programs use to open pages, take screenshots and make PDF files."
+note = "It is free for your own use; companies need a licence from its makers."
+show = ["TOKEN"]
+maker = "Browserless"
+licence = "SSPL-1.0"
+source = "https://github.com/browserless/browserless"
+docs = "https://docs.browserless.io"
+needs = ["At least 1 GB of memory."]
+
+[app]
+image = "ghcr.io/browserless/chromium:latest"
+web = "http://[IP]:[PORT:3000]/docs"
+[app.pages]
+project = "https://www.browserless.io"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "For other programs"
+[[app.variables]]
+name = "TOKEN"
+value = "{secret}"
+title = "Token"
+help = "Programs give it with each request. It was made up for you."
+secret = true
+required = true
+[[app.variables]]
+name = "CONCURRENT"
+value = "5"
+title = "Browsers at the same time"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,26 @@
+title = "go2rtc"
+kind = "Home"
+about = "Takes the streams of cameras of many kinds and passes them on fast, as WebRTC, RTSP or HLS, for browsers and Home Assistant."
+note = "It uses the server's own network, for WebRTC. Write the cameras into go2rtc.yaml in its folder, or add them on its page. Its page has no password unless set in that file."
+maker = "go2rtc"
+licence = "MIT"
+source = "https://github.com/AlexxIT/go2rtc"
+docs = "https://github.com/AlexxIT/go2rtc#readme"
+
+[app]
+image = "alexxit/go2rtc:latest"
+web = "http://[IP]:1984/"
+network = "host"
+[app.pages]
+project = "https://github.com/AlexxIT/go2rtc"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+help = "go2rtc.yaml is here."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,40 @@
+title = "Weight Tracker"
+kind = "Home"
+about = "Logs your weight, water, steps, blood pressure and medication with charts and goals, for several people, made for phones."
+note = "The first account made becomes the administrator."
+maker = "yusseiin"
+licence = "MIT"
+source = "https://github.com/yusseiin/weighttracker"
+docs = "https://github.com/yusseiin/weighttracker#readme"
+
+[app]
+image = "yusseiin/weighttracker:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/yusseiin/weighttracker"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

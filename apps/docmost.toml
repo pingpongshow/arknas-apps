@@ -1,0 +1,59 @@
+title = "Docmost"
+kind = "Server"
+about = "A wiki for teams, edited together in real time, with spaces, rights, diagrams and comments."
+note = "It is three containers that belong together: Docmost, its database and a cache. The first visit to its page makes the workspace and its owner. If you open it by another address than this server's, change Its address."
+maker = "Docmost"
+licence = "AGPL-3.0"
+source = "https://github.com/docmost/docmost"
+docs = "https://docmost.com/docs/"
+
+[group]
+icons = { database = "postgres", redis = "redis" }
+project = "https://docmost.com"
+env = '''
+PORT=3000
+DATA={data}
+URL=http://{host}:3000
+PASSWORD={secret}
+KEY={secret}arknas
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: docmost/docmost:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    volumes:
+      - ${DATA}/storage:/app/data/storage
+    environment:
+      TZ: ${TZ}
+      APP_URL: ${URL}
+      APP_SECRET: ${KEY}
+      DATABASE_URL: postgresql://docmost:${PASSWORD}@database:5432/docmost?schema=public
+      REDIS_URL: redis://redis:6379
+    depends_on: [database, redis]
+    restart: unless-stopped
+  database:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: docmost
+      POSTGRES_USER: docmost
+      POSTGRES_PASSWORD: ${PASSWORD}
+    restart: unless-stopped
+  redis:
+    image: redis:7
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

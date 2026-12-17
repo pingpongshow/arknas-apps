@@ -1,0 +1,34 @@
+title = "Fladder"
+kind = "Media"
+about = "A modern client for Jellyfin, here as its web version: browse and play your libraries with a clean interface, sync progress, and optional Seerr requests."
+note = "Open its page and sign in to your Jellyfin server. Set Jellyfin address to lock it to your own server."
+maker = "DonutWare"
+licence = "GPL-3.0"
+source = "https://github.com/DonutWare/Fladder"
+docs = "https://github.com/DonutWare/Fladder#readme"
+
+[app]
+image = "ghcr.io/donutware/fladder:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/DonutWare/Fladder"
+[[app.ports]]
+outside = 8235
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "BASE_URL"
+value = ""
+title = "Jellyfin address"
+help = "For example http://this-server:8096."
+[[app.variables]]
+name = "SEERR_BASE_URL"
+value = ""
+title = "Seerr address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

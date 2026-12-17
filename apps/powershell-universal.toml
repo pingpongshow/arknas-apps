@@ -1,0 +1,39 @@
+title = "PowerShell Universal"
+kind = "Server"
+about = "PowerShell Universal runs PowerShell scripts on a schedule or on demand, and builds web apps, dashboards and REST APIs on top of them."
+note = "Closed source, from its maker's own image; free for basic use, more features need a paid licence. Make the administrator at the first visit."
+maker = "Devolutions"
+licence = "Proprietary"
+source = "https://hub.docker.com/r/devolutions/powershell-universal"
+docs = "https://docs.powershelluniversal.com"
+
+[app]
+image = "devolutions/powershell-universal:latest"
+web = "http://[IP]:[PORT:5017]/"
+[app.pages]
+project = "https://powershelluniversal.com"
+[[app.ports]]
+outside = 5017
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/data"
+title = "Scripts, settings and database"
+advanced = true
+[[app.variables]]
+name = "Data__RepositoryPath"
+value = "/home/data/Repository"
+title = "Scripts folder"
+advanced = true
+[[app.variables]]
+name = "Data__ConnectionString"
+value = "Data Source=/home/data/database.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "Logging__Path"
+value = "/home/data/logs/log.txt"
+title = "Log file"
+advanced = true

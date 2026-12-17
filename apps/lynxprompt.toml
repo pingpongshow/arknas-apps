@@ -1,0 +1,110 @@
+title = "LynxPrompt"
+kind = "Server"
+about = "Keeps the configuration files of AI coding assistants (AGENTS.md, CLAUDE.md, Cursor rules and 30 more) as shareable blueprints, with a setup wizard, teams and a command-line tool."
+note = "It is two containers that belong together: LynxPrompt and its database. Sign-in is by links sent by email, so it needs a mail server; the administrator is the email address given here."
+maker = "GeiserX"
+licence = "AGPL-3.0"
+source = "https://github.com/GeiserX/LynxPrompt"
+docs = "https://github.com/GeiserX/LynxPrompt/blob/main/docs/getting-started.md"
+needs = ["A mail server (SMTP) to send sign-in links."]
+
+[group]
+icons = { lynxprompt-db = "postgres" }
+project = "https://github.com/GeiserX/LynxPrompt"
+env = '''
+PORT=3040
+DATA={data}
+DB_PASSWORD={secret}
+NEXTAUTH_SECRET={secret}
+ADMIN_EMAIL=
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASSWORD=
+SMTP_FROM=
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  lynxprompt:
+    image: drumsergio/lynxprompt:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      PORT: "3000"
+      HOSTNAME: 0.0.0.0
+      NODE_ENV: production
+      DB_APP_HOST: lynxprompt-db
+      DB_APP_USER: lynxprompt
+      DB_APP_PASSWORD: ${DB_PASSWORD}
+      DB_APP_NAME: lynxprompt
+      DB_USERS_HOST: lynxprompt-db
+      DB_USERS_USER: lynxprompt
+      DB_USERS_PASSWORD: ${DB_PASSWORD}
+      DB_USERS_NAME: lynxprompt_users
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      NEXTAUTH_URL: http://${HOST}:${PORT}
+      APP_URL: http://${HOST}:${PORT}
+      SUPERADMIN_EMAIL: ${ADMIN_EMAIL}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM: ${SMTP_FROM}
+    volumes:
+      - ${DATA}/uploads:/data/uploads
+    depends_on:
+      lynxprompt-db:
+        condition: service_healthy
+      lynxprompt-setup:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  lynxprompt-setup:
+    image: busybox:latest
+    entrypoint: ["sh", "-c", "mkdir -p /data/uploads/blog && chown -R 1001:1001 /data/uploads"]
+    volumes:
+      - ${DATA}/uploads:/data/uploads
+  lynxprompt-db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: lynxprompt
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: lynxprompt
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lynxprompt -d lynxprompt"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "Administrator's email address"
+kind = "text"
+[[group.asks]]
+name = "SMTP_HOST"
+title = "Mail server"
+help = "Such as smtp.example.com."
+kind = "text"
+[[group.asks]]
+name = "SMTP_PORT"
+title = "Mail server port"
+help = "587 for STARTTLS, 465 for TLS."
+kind = "text"
+[[group.asks]]
+name = "SMTP_USER"
+title = "Mail user name"
+kind = "text"
+[[group.asks]]
+name = "SMTP_PASSWORD"
+title = "Mail password"
+kind = "secret"
+[[group.asks]]
+name = "SMTP_FROM"
+title = "Sender address"
+kind = "text"

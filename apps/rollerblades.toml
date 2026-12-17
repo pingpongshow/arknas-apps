@@ -1,0 +1,68 @@
+title = "Rollerblades"
+kind = "Media"
+about = "Rotates the prerolls of your Plex server by schedule: a daily pick, special videos for months and for holidays."
+note = "It has no page. Signs in to your Plex server with its token. List your videos in prerolls.json in its folder; Plex must see them at the same paths (here /prerolls), then restart it. The project states no licence."
+maker = "jcostom"
+licence = "No licence given"
+source = "https://github.com/jcostom/rollerblades"
+docs = "https://github.com/jcostom/rollerblades#readme"
+
+[app]
+image = "ghcr.io/jcostom/rollerblades:latest"
+user = "99:100"
+[app.pages]
+project = "https://github.com/jcostom/rollerblades"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/prerolls"
+title = "Preroll videos"
+required = true
+read_only = true
+[[app.variables]]
+name = "HOST"
+value = ""
+title = "Plex server address"
+help = "Name or IP address, without http://"
+required = true
+[[app.variables]]
+name = "TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+required = true
+[[app.variables]]
+name = "SCHEME"
+value = "https"
+title = "Scheme"
+help = "https or http"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "32400"
+title = "Plex port"
+advanced = true
+[[app.variables]]
+name = "INTERVAL"
+value = "3600"
+title = "Check every (seconds)"
+advanced = true
+
+[[files]]
+path = "prerolls.json"
+text = """
+{
+    "MONTHS": {
+        "06": "/prerolls/june.mp4"
+    },
+    "HOLIDAYS": {
+        "1225": "/prerolls/holiday/christmas.mp4",
+        "1031": "/prerolls/holiday/halloween.mp4"
+    },
+    "DAILYPATH": "/prerolls/daily"
+}
+"""

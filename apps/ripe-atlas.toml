@@ -1,0 +1,41 @@
+title = "RIPE Atlas probe"
+kind = "Server"
+about = "Lends your internet line to RIPE Atlas, which measures the reach and speed of the internet from many places, and earns credits for your own tests."
+note = "After the first start, register the key in probe_key.pub in its etc folder at atlas.ripe.net. It uses little traffic and memory."
+maker = "RIPE NCC"
+packer = "docker-ripe-atlas"
+licence = "GPL-3.0"
+source = "https://github.com/Jamesits/docker-ripe-atlas"
+docs = "https://atlas.ripe.net/docs/howtos/software-probes"
+needs = ["A RIPE NCC Access account."]
+
+[app]
+image = "jamesits/ripe-atlas:latest"
+options = "--cap-add NET_RAW --memory 64m"
+[app.pages]
+project = "https://atlas.ripe.net"
+[[app.folders]]
+outside = "{data}/etc"
+inside = "/etc/ripe-atlas"
+title = "Its keys"
+[[app.folders]]
+outside = "{data}/spool"
+inside = "/var/spool/ripe-atlas"
+title = "Its state"
+advanced = true
+[[app.folders]]
+outside = "{data}/run"
+inside = "/run/ripe-atlas"
+title = "Its runtime files"
+advanced = true
+[[app.variables]]
+name = "RXTXRPT"
+value = "yes"
+title = "Report traffic counts"
+choices = ["yes", "no"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

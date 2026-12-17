@@ -1,0 +1,37 @@
+title = "EmailEngine"
+kind = "Server"
+about = "A headless email client that turns IMAP, SMTP, Gmail API and Microsoft Graph mailboxes into a REST API with webhooks, so your own apps can read, search and send mail."
+note = "Needs a paid licence after its 14-day trial. It is two containers that belong together: EmailEngine and Redis. Open its page to set the admin password and add accounts."
+maker = "Postal Systems"
+licence = "Proprietary, paid licence"
+source = "https://github.com/postalsys/emailengine"
+docs = "https://learn.emailengine.app/"
+
+[group]
+project = "https://emailengine.app/"
+icons = { redis = "redis" }
+env = '''
+PORT=3000
+DATA={data}
+SECRET={secret}{secret}
+'''
+compose = '''
+services:
+  app:
+    image: postalsys/emailengine:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      EENGINE_SECRET: ${SECRET}
+      EENGINE_REDIS: redis://redis:6379/2
+      EENGINE_WORKERS: "4"
+    depends_on: [redis]
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: redis-server --maxmemory-policy noeviction --save 60 1000
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''

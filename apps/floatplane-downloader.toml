@@ -1,0 +1,43 @@
+title = "Floatplane Downloader"
+kind = "Downloads"
+about = "Downloads new videos from the Floatplane channels you subscribe to, and the older ones if wanted, named and sorted for Plex, Jellyfin or Emby."
+note = "Signs in to your Floatplane account: the sign-in link appears in its log at first start. Other settings are in settings.json in its database folder."
+maker = "Inrixia"
+licence = "AGPL-3.0"
+source = "https://github.com/Inrixia/Floatplane-Downloader"
+docs = "https://github.com/Inrixia/Floatplane-Downloader/blob/master/wiki/docker.md"
+
+[app]
+image = "inrix/floatplane-downloader:dev"
+[app.pages]
+project = "https://github.com/Inrixia/Floatplane-Downloader"
+[[app.folders]]
+outside = ""
+inside = "/fp/videos"
+title = "Videos"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/fp/db"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "headless"
+value = "true"
+title = "Without prompts"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+advanced = true

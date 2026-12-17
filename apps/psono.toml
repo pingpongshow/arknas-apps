@@ -1,0 +1,148 @@
+title = "Psono"
+kind = "Files"
+about = "A password manager for families and teams: shared folders and passwords, end-to-end encrypted, with browser add-ons, phone apps and a web client."
+note = "It is two containers that belong together: Psono (server, web client and admin portal) and its database. Sign in as admin@ and your domain with the password shown after install; the admin portal is at /portal/. Users sign up with e-mail checks, so set an SMTP server for that; its makers advise HTTPS for real use."
+show = ["ADMIN_PASSWORD"]
+maker = "esaqa"
+licence = "Apache-2.0"
+source = "https://gitlab.com/esaqa/psono/psono-server"
+docs = "https://doc.psono.com/admin/installation/install-psono-ce.html"
+
+[group]
+icons = { db = "postgres" }
+project = "https://psono.com"
+env = '''
+PORT=10202
+DATA={data}
+TZ={zone}
+URL=http://{host}:10202
+DOMAIN=home.arpa
+DB_PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USERNAME=
+SMTP_PASSWORD=
+SMTP_FROM=
+'''
+asks = [
+  { name = "URL", title = "Its address", kind = "text", help = "As people reach it, without a / at the end." },
+  { name = "DOMAIN", title = "Domain of user names", kind = "text", help = "User names look like name@this domain." },
+  { name = "SMTP_HOST", title = "SMTP server", kind = "text", optional = true },
+  { name = "SMTP_PORT", title = "SMTP port", kind = "text", optional = true },
+  { name = "SMTP_USERNAME", title = "SMTP user name", kind = "text", optional = true },
+  { name = "SMTP_PASSWORD", title = "SMTP password", kind = "secret", optional = true },
+  { name = "SMTP_FROM", title = "Sender address", kind = "text", optional = true },
+]
+compose = '''
+services:
+  psono:
+    image: psono/psono-combo:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    sysctls:
+      net.core.somaxconn: 65535
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/settings.yaml:/root/.psono_server/settings.yaml:ro
+      - ${DATA}/config.json:/usr/share/nginx/html/config.json:ro
+      - ${DATA}/config.json:/usr/share/nginx/html/portal/config.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: psono
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: psono
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+      - ${DATA}/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U psono -d psono"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+'''
+
+[[files]]
+path = "settings.yaml"
+mode = "0600"
+text = """
+SECRET_KEY: '{secret:len48}'
+ACTIVATION_LINK_SECRET: '{secret:len48}'
+DB_SECRET: '{secret:len48}'
+EMAIL_SECRET_SALT: '$2b$12${secret:len22}'
+PRIVATE_KEY: '{secret:nacl#server}'
+PUBLIC_KEY: '{secret#server.public}'
+WEB_CLIENT_URL: '{env:URL}'
+HOST_URL: '{env:URL}/server'
+NUM_PROXIES: 1
+DEBUG: False
+ALLOWED_HOSTS: ['*']
+ALLOWED_DOMAINS: ['{env:DOMAIN}']
+EMAIL_FROM: '{env:SMTP_FROM}'
+EMAIL_HOST: '{env:SMTP_HOST}'
+EMAIL_HOST_USER: '{env:SMTP_USERNAME}'
+EMAIL_HOST_PASSWORD: '{env:SMTP_PASSWORD}'
+EMAIL_PORT: {env:SMTP_PORT}
+EMAIL_USE_TLS: True
+EMAIL_USE_SSL: False
+EMAIL_TIMEOUT: 10
+MANAGEMENT_ENABLED: True
+DATABASES:
+    default:
+        'ENGINE': 'django.db.backends.postgresql'
+        'NAME': 'psono'
+        'USER': 'psono'
+        'PASSWORD': '{env:DB_PASSWORD}'
+        'HOST': 'db'
+        'PORT': '5432'
+"""
+
+[[files]]
+path = "config.json"
+text = """
+{
+  "backend_servers": [{ "title": "Psono", "url": "{env:URL}/server", "domain": "{env:DOMAIN}" }],
+  "base_url": "{env:URL}/",
+  "allow_custom_server": true,
+  "allow_registration": true,
+  "allow_lost_password": true,
+  "disable_download_bar": false,
+  "remember_me_default": false,
+  "trust_device_default": false,
+  "authentication_methods": ["AUTHKEY"],
+  "saml_provider": []
+}
+"""
+
+[[files]]
+path = "initdb/extensions.sql"
+text = """
+CREATE EXTENSION IF NOT EXISTS ltree;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+"""
+
+[[setup]]
+title = "Make the administrator"
+command = ["python3", "/root/psono/manage.py", "createuser", "admin@{env:DOMAIN}", "{env:ADMIN_PASSWORD}", "admin@{env:DOMAIN}"]
+service = "psono"
+timeout = 300
+wait_port = 80
+wait_path = "/server/healthcheck/"
+wait_time = 600
+
+[[setup]]
+title = "Give the administrator the admin portal"
+command = ["python3", "/root/psono/manage.py", "promoteuser", "admin@{env:DOMAIN}", "superuser"]
+service = "psono"
+wait_port = 80
+wait_path = "/server/healthcheck/"
+wait_time = 600

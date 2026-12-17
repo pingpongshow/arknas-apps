@@ -1,0 +1,88 @@
+title = "Oneirodex"
+kind = "Games"
+about = "A game library for your household: browse a shared catalogue with metadata and artwork, organise collections, chat, and play supported systems in the browser or a TV-friendly Big Picture view."
+note = "Make the admin account with the setup code in its settings. It runs its own PostgreSQL inside. Encrypted emulator saves use the key ring made at install; keep the keys folder with your backups."
+maker = "cephyrixzyth"
+licence = "AGPL-3.0"
+source = "https://github.com/cephyrixzyth/oneirodex"
+docs = "https://github.com/cephyrixzyth/oneirodex#readme"
+
+[app]
+image = "cephyrixzyth/oneirodex:latest"
+web = "http://[IP]:[PORT:5024]/"
+options = "--health-start-period=60s"
+[app.pages]
+project = "https://github.com/cephyrixzyth/oneirodex"
+[[app.ports]]
+outside = 5024
+inside = 5006
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "App data"
+advanced = true
+[[app.folders]]
+outside = "{data}/keys/save-keyring.json"
+inside = "/run/secrets/oneirodex-save-keyring.json"
+title = "Save key ring"
+advanced = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/storage"
+title = "Games"
+required = true
+read_only = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret:hex64}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ONEIRODEX_SETUP_CODE"
+value = "{secret}"
+title = "Setup code"
+help = "Typed in when you make the admin account. It was made up for you."
+secret = true
+[[app.variables]]
+name = "ONEIRODEX_SAVE_KEYRING_FILE"
+value = "/run/secrets/oneirodex-save-keyring.json"
+title = "Save key ring file"
+advanced = true
+[[app.variables]]
+name = "SESSION_COOKIE_SECURE"
+value = "false"
+title = "HTTPS-only cookies"
+help = "true when you open it only through HTTPS."
+advanced = true
+[[app.variables]]
+name = "REMEMBER_COOKIE_SECURE"
+value = "false"
+title = "HTTPS-only remember cookie"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User id"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group id"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "keys/save-keyring.json"
+owner = "99:100"
+mode = "0600"
+text = """
+{"active_key_id": "k1", "keys": {"k1": "{secret:base64url:32}"}}
+"""

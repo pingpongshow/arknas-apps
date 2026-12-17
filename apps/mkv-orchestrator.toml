@@ -1,0 +1,66 @@
+title = "MKV Orchestrator"
+kind = "Media"
+about = "A console for MKV and MP4 files: scans them, shows media and track details, renames from TVDB or TMDB, plans remuxes and edits track properties."
+note = "Turn on login if others can reach it; an empty password is made and kept in its config folder."
+show = ["MKVO_PASSWORD"]
+maker = "bamcel"
+licence = "MIT"
+source = "https://github.com/bamcel/mkv-orchestrator"
+docs = "https://github.com/bamcel/mkv-orchestrator#readme"
+
+[app]
+image = "ghcr.io/bamcel/mkv-orchestrator:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/bamcel/mkv-orchestrator"
+[[app.ports]]
+outside = 8886
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, logs and cache"
+advanced = true
+[[app.variables]]
+name = "MKVO_AUTH_ENABLED"
+value = "true"
+title = "Require login"
+choices = ["true", "false"]
+[[app.variables]]
+name = "MKVO_USERNAME"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "MKVO_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,61 @@
+title = "Nightscout LibreLink Up Uploader"
+kind = "Home"
+about = "Copies glucose readings from LibreLink Up into your Nightscout site every few minutes."
+note = "It has no page of its own. It needs a LibreLink Up account that follows the sensor, and a Nightscout site with an access token; give the SHA1 hash of that token."
+maker = "Timo Schlüter"
+licence = "MIT"
+source = "https://github.com/timoschlueter/nightscout-librelink-up"
+docs = "https://github.com/timoschlueter/nightscout-librelink-up#readme"
+
+[app]
+image = "timoschlueter/nightscout-librelink-up:latest"
+[app.pages]
+project = "https://github.com/timoschlueter/nightscout-librelink-up"
+[[app.variables]]
+name = "LINK_UP_USERNAME"
+value = ""
+title = "LibreLink Up email"
+required = true
+[[app.variables]]
+name = "LINK_UP_PASSWORD"
+value = ""
+title = "LibreLink Up password"
+secret = true
+required = true
+[[app.variables]]
+name = "LINK_UP_REGION"
+value = "EU"
+title = "LibreLink Up region"
+choices = ["AE", "AP", "AU", "CA", "DE", "EU", "EU2", "FR", "JP", "US", "LA", "RU", "CN"]
+[[app.variables]]
+name = "LINK_UP_TIME_INTERVAL"
+value = "5"
+title = "Minutes between readings"
+[[app.variables]]
+name = "NIGHTSCOUT_URL"
+value = ""
+title = "Nightscout host name"
+help = "Without https://"
+required = true
+[[app.variables]]
+name = "NIGHTSCOUT_API_TOKEN"
+value = ""
+title = "SHA1 hash of the Nightscout access token"
+secret = true
+required = true
+[[app.variables]]
+name = "LINK_UP_CONNECTION"
+value = ""
+title = "Patient ID"
+help = "Only if the account follows more than one person; the log lists them."
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "info"
+title = "Log level"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

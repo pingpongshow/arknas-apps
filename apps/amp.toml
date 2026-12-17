@@ -1,0 +1,55 @@
+title = "AMP"
+kind = "Games"
+about = "CubeCoders' Application Management Panel in a container: runs and manages game servers such as Minecraft, Valheim and TF2 from one web page."
+note = "Needs a paid licence from CubeCoders, entered on its page. Sign in with the admin name and password set here. A Minecraft instance uses port 25565; other games need ports you add."
+show = ["PASSWORD"]
+maker = "CubeCoders"
+packer = "MitchTalmadge"
+licence = "Proprietary, paid"
+source = "https://github.com/MitchTalmadge/AMP-dockerized"
+docs = "https://github.com/MitchTalmadge/AMP-dockerized#readme"
+
+[app]
+image = "mitchtalmadge/amp-dockerized:latest"
+web = "http://[IP]:[PORT:8262]/"
+[app.pages]
+project = "https://cubecoders.com/AMP"
+[[app.ports]]
+outside = 8262
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 25565
+inside = 25565
+protocol = "tcp"
+title = "Minecraft"
+[[app.ports]]
+outside = 25565
+inside = 25565
+protocol = "udp"
+title = "Minecraft (UDP)"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/amp"
+title = "Instances, game files and settings"
+[[app.variables]]
+name = "USERNAME"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "AMP_AUTO_UPDATE"
+value = "true"
+title = "Update AMP at start"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

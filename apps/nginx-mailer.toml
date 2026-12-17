@@ -1,0 +1,58 @@
+title = "nginx mailer"
+kind = "Server"
+about = "Serves a static website with nginx, with a built-in contact form that sends its messages by email over SMTP."
+note = "Put the website's files in the website folder. The contact form posts to /api/contact."
+maker = "GeiserX"
+licence = "GPL-3.0"
+source = "https://github.com/GeiserX/nginx-mailer"
+docs = "https://github.com/GeiserX/nginx-mailer#readme"
+
+[app]
+image = "drumsergio/nginx-mailer:latest"
+web = "http://[IP]:[PORT:8218]/"
+[app.pages]
+project = "https://github.com/GeiserX/nginx-mailer"
+[[app.ports]]
+outside = 8218
+inside = 80
+protocol = "tcp"
+title = "Website"
+[[app.folders]]
+outside = "{data}/html"
+inside = "/usr/share/nginx/html"
+title = "Website files"
+[[app.variables]]
+name = "SMTP_HOST"
+value = ""
+title = "SMTP server"
+required = true
+[[app.variables]]
+name = "SMTP_PORT"
+value = "465"
+title = "SMTP port"
+help = "465 for SSL, 587 for STARTTLS."
+[[app.variables]]
+name = "SMTP_USER"
+value = ""
+title = "SMTP user name"
+[[app.variables]]
+name = "SMTP_PASSWORD"
+value = ""
+title = "SMTP password"
+secret = true
+[[app.variables]]
+name = "SMTP_FROM"
+value = ""
+title = "From address"
+required = true
+[[app.variables]]
+name = "CONTACT_EMAIL"
+value = ""
+title = "Send messages to"
+required = true
+[[app.variables]]
+name = "CLOUDFLARE_TURNSTILE_SECRET_KEY"
+value = ""
+title = "Cloudflare Turnstile secret key"
+secret = true
+advanced = true

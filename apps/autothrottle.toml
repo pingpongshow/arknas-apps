@@ -1,0 +1,40 @@
+title = "AutoThrottle"
+kind = "Downloads"
+about = "Slows your download clients while someone is watching on Plex, Jellyfin or Emby, and puts the normal speeds back when playback ends."
+note = "Make the account on the first visit, then add the media server and download clients."
+maker = "JaiMistry"
+licence = "GPL-3.0"
+source = "https://github.com/JaiMistry/autothrottle"
+docs = "https://github.com/JaiMistry/autothrottle#readme"
+
+[app]
+image = "jaimistry/autothrottle:latest"
+web = "http://[IP]:[PORT:7676]/"
+[app.pages]
+project = "https://github.com/JaiMistry/autothrottle"
+[[app.ports]]
+outside = 7676
+inside = 7676
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

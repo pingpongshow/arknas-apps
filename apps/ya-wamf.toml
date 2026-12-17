@@ -1,0 +1,83 @@
+title = "YA-WAMF"
+kind = "Home"
+about = "Identifies the birds in Frigate camera events with local models, keeps photographs and visit history, matches BirdNET-Go calls, and offers an explorer, video analysis, favourites and an optional read-only public view."
+note = "Needs Frigate with bird detection and an MQTT broker. Open its page, create the owner password and test the connections, then pick a model under Settings, Identifying birds."
+maker = "Jellman86"
+licence = "MIT"
+source = "https://github.com/Jellman86/YetAnother-WhosAtMyFeeder"
+docs = "https://github.com/Jellman86/YetAnother-WhosAtMyFeeder#quick-start"
+
+[app]
+image = "ghcr.io/jellman86/yawamf-monalithic:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Jellman86/YetAnother-WhosAtMyFeeder"
+[[app.ports]]
+outside = 9852
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Database, models and media"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User id"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group id"
+advanced = true
+[[app.variables]]
+name = "FRIGATE__FRIGATE_URL"
+value = "http://{host}:5000"
+title = "Frigate address"
+required = true
+[[app.variables]]
+name = "FRIGATE__FRIGATE_AUTH_TOKEN"
+value = ""
+title = "Frigate token"
+secret = true
+[[app.variables]]
+name = "FRIGATE__MQTT_SERVER"
+value = "{host}"
+title = "MQTT server"
+required = true
+[[app.variables]]
+name = "FRIGATE__MQTT_PORT"
+value = "1883"
+title = "MQTT port"
+[[app.variables]]
+name = "FRIGATE__MQTT_AUTH"
+value = "false"
+title = "MQTT needs sign-in"
+choices = ["false", "true"]
+[[app.variables]]
+name = "FRIGATE__MQTT_USERNAME"
+value = ""
+title = "MQTT user"
+[[app.variables]]
+name = "FRIGATE__MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,57 @@
+title = "Bitcoin Knots"
+kind = "Server"
+about = "Bitcoin Knots, a full Bitcoin node and desktop wallet, in a window in the browser: validates the whole blockchain, relays transactions and keeps a wallet."
+note = "A full node needs over 700 GB of disk and several days to sync. Its page is at https, with its own certificate, and has no password unless set below. Port 8333 lets other nodes connect."
+maker = "Bitcoin Knots"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://github.com/bitcoinknots/bitcoin"
+docs = "https://docs.linuxserver.io/images/docker-bitcoin-knots"
+
+[app]
+image = "lscr.io/linuxserver/bitcoin-knots:latest"
+web = "https://[IP]:[PORT:3001]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://bitcoinknots.org/"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page (https)"
+[[app.ports]]
+outside = 8333
+inside = 8333
+protocol = "tcp"
+title = "Bitcoin peers"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Blockchain, wallet and settings"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,58 @@
+title = "3D Print Pricing"
+kind = "Home"
+about = "A cost price calculator and stock list for a 3D-print business: filament, parts, printer wear and energy, with orders, customers, invoices and Spoolman sync."
+note = "Make the first account with the setup code in its settings. Sign in with a password on your own network; passkeys need HTTPS and a domain name. The interface is in Dutch and English. The project states no licence."
+maker = "Flux76HQ"
+licence = "No licence given"
+source = "https://github.com/Flux76HQ/3dprint_pricing"
+docs = "https://github.com/Flux76HQ/3dprint_pricing#readme"
+
+[app]
+image = "ghcr.io/flux76hq/3dprint_pricing:latest"
+web = "http://[IP]:[PORT:6280]/"
+[app.pages]
+project = "https://github.com/Flux76HQ/3dprint_pricing"
+[[app.ports]]
+outside = 6280
+inside = 6080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "App data"
+advanced = true
+[[app.variables]]
+name = "WEB_PORT"
+value = "6080"
+title = "Inside port"
+advanced = true
+[[app.variables]]
+name = "SETUP_CODE"
+value = "{secret}"
+title = "Setup code"
+help = "Typed in when you make the first account. It was made up for you."
+secret = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret:hex64}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "SPOOLMAN_URL"
+value = ""
+title = "Spoolman address"
+help = "Optional, for example http://192.168.1.10:7912"
+[[app.variables]]
+name = "RP_ID"
+value = ""
+title = "Passkey domain"
+help = "Optional: the domain it is served on with HTTPS."
+advanced = true
+[[app.variables]]
+name = "RP_ORIGINS"
+value = ""
+title = "Passkey addresses"
+help = "Optional: the full https:// address, for example https://print.example.com"
+advanced = true

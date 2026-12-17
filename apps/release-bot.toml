@@ -1,0 +1,45 @@
+title = "Release Bot"
+kind = "Server"
+about = "A Telegram bot that watches the releases of GitHub repositories you give it and sends a message for each new release."
+note = "Needs a Telegram bot token; a GitHub token raises the rate limit."
+maker = "JanisV"
+licence = "MIT"
+source = "https://github.com/JanisV/release-bot"
+docs = "https://github.com/JanisV/release-bot#readme"
+
+[app]
+image = "ghcr.io/janisv/release-bot:latest"
+web = "http://[IP]:[PORT:5021]/"
+[app.pages]
+project = "https://github.com/JanisV/release-bot"
+[[app.ports]]
+outside = 5021
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "TELEGRAM_BOT_TOKEN"
+value = ""
+title = "Telegram bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "GITHUB_TOKEN"
+value = ""
+title = "GitHub token"
+secret = true
+[[app.variables]]
+name = "MAX_REPOS_PER_CHAT"
+value = "0"
+title = "Repositories per chat (0 for no limit)"
+advanced = true
+[[app.variables]]
+name = "SITE_URL"
+value = ""
+title = "Public address"
+advanced = true

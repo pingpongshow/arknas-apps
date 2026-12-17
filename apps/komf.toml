@@ -1,0 +1,46 @@
+title = "Komf"
+kind = "Media"
+about = "Fetches details and covers of comics, manga and books for Komga and Kavita from many sources, by itself for new series or on request."
+note = "No web page of its own; it adds buttons to Komga's page through its browser script."
+maker = "Snd-R"
+licence = "MIT"
+source = "https://github.com/Snd-R/komf"
+docs = "https://github.com/Snd-R/komf#readme"
+needs = ["Komga or Kavita."]
+
+[app]
+image = "sndxr/komf:latest"
+[app.pages]
+project = "https://github.com/Snd-R/komf"
+[[app.ports]]
+outside = 8201
+inside = 8085
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+[[app.variables]]
+name = "KOMF_KOMGA_BASE_URI"
+value = "http://192.168.1.10:25600"
+title = "Komga address"
+[[app.variables]]
+name = "KOMF_KOMGA_USER"
+value = ""
+title = "Komga user"
+[[app.variables]]
+name = "KOMF_KOMGA_PASSWORD"
+value = ""
+title = "Komga password"
+secret = true
+[[app.variables]]
+name = "KOMF_LOG_LEVEL"
+value = "INFO"
+title = "Log level"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

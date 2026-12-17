@@ -1,0 +1,76 @@
+title = "Subtitle Edit"
+kind = "Media"
+about = "The Linux build of Subtitle Edit shown as a window in the browser, with FFmpeg, mpv playback, Tesseract OCR and browser audio, to make, sync and fix subtitles."
+note = "Its page is at https, with its own certificate, and asks for the name and password set here."
+maker = "Nikse"
+packer = "pegasbur"
+licence = "MIT"
+source = "https://github.com/pegasbur/subtitleedit"
+docs = "https://github.com/pegasbur/subtitleedit#readme"
+
+[app]
+image = "ghcr.io/pegasbur/subtitleedit:latest"
+web = "https://[IP]:[PORT:5805]/"
+options = "--shm-size=1g"
+[app.pages]
+project = "https://github.com/pegasbur/subtitleedit"
+[[app.ports]]
+outside = 5805
+inside = 5800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Videos and subtitles"
+required = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION"
+value = "1"
+title = "Sign-in"
+help = "1 asks for the name and password below. It needs https, so Secure connection is 1 too."
+choices = ["0", "1"]
+advanced = true
+[[app.variables]]
+name = "SECURE_CONNECTION"
+value = "1"
+title = "Secure connection"
+choices = ["0", "1"]
+advanced = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_USERNAME"
+value = ""
+title = "Name to sign in with"
+required = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+required = true
+[[app.variables]]
+name = "DARK_MODE"
+value = "0"
+title = "Dark mode"
+choices = ["0", "1"]
+advanced = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

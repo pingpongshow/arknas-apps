@@ -1,0 +1,70 @@
+title = "ioquake3 server"
+kind = "Games"
+about = "A server for Quake III Arena on the open ioquake3 engine, with a console in the browser."
+note = "It needs pak0.pk3 from your own copy of Quake III Arena, copied into .q3a/baseq3 in its folder after the first start; then restart it. Its page is the server console and has no password."
+maker = "ioquake3"
+packer = "ich777"
+licence = "GPL-2.0"
+source = "https://github.com/ich777/docker-ioquake3"
+docs = "https://github.com/ich777/docker-ioquake3#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/ioquake3:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://ioquake3.org"
+[[app.ports]]
+outside = 9029
+inside = 8080
+protocol = "tcp"
+title = "Console page"
+[[app.ports]]
+outside = 27960
+inside = 27960
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/ioquake3"
+title = "Game files and settings"
+advanced = true
+[[app.variables]]
+name = "Q3_MAP"
+value = "q3dm1"
+title = "First map"
+[[app.variables]]
+name = "IOQ3_PORT"
+value = "27960"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = "+set dedicated 2 +set sv_allowDownload 1 +set com_hunkmegs 64"
+title = "Start options"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "DATA_PERM"
+value = "770"
+title = "Rights of its folder"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

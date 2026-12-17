@@ -1,0 +1,38 @@
+title = "Notifiarr"
+kind = "Media"
+about = "Sends rich messages about Plex, the *arr programs and downloads to Discord, through the Notifiarr site."
+note = "Its page at port 5454 asks for the API key at the first sign-in. Some functions need a paid membership."
+maker = "Notifiarr"
+licence = "MIT"
+source = "https://github.com/Notifiarr/notifiarr"
+docs = "https://notifiarr.wiki"
+needs = ["An account at notifiarr.com."]
+
+[app]
+image = "golift/notifiarr:latest"
+web = "http://[IP]:[PORT:5454]/"
+options = "--hostname arknas"
+[app.pages]
+project = "https://notifiarr.com"
+[[app.ports]]
+outside = 5454
+inside = 5454
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "DN_API_KEY"
+value = ""
+title = "API key"
+help = "From your page at notifiarr.com."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

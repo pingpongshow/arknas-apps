@@ -1,0 +1,28 @@
+title = "MatchExec"
+kind = "Games"
+about = "A video game tournament manager: registration forms, Discord alerts, brackets, scoring and match management."
+maker = "slamanna212"
+licence = "GPL-3.0"
+source = "https://github.com/slamanna212/MatchExec"
+docs = "https://github.com/slamanna212/MatchExec#readme"
+
+[app]
+image = "ghcr.io/slamanna212/matchexec:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://matchexec.com"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/app_data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

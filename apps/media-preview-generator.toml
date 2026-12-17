@@ -1,0 +1,55 @@
+title = "Media Preview Generator"
+kind = "Media"
+about = "Makes the seek-bar preview pictures for Plex, Emby and Jellyfin on the GPU as files arrive, and finds Skip Intro and Skip Credits markers."
+note = "Sign in with the access token in auth.json in its settings folder, then follow the setup. Emby and Jellyfin need the media folder writable; Plex writes into its own settings folder."
+maker = "stevezau"
+licence = "MIT"
+source = "https://github.com/stevezau/media_preview_generator"
+docs = "https://mediapreviewgenerator.dev/"
+
+[app]
+image = "stevezzau/media_preview_generator:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://mediapreviewgenerator.dev"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media library"
+required = true
+[[app.folders]]
+outside = "{data}/plex"
+inside = "/plex"
+title = "Plex's settings folder, if you use Plex"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[app.devices]]
+outside = "/dev/dri"
+title = "Intel or AMD graphics"
+advanced = true

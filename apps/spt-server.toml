@@ -1,0 +1,48 @@
+title = "SPT server"
+kind = "Games"
+about = "The server for SPT (C# edition), the single-player Escape from Tarkov mod; it works with the Fika co-op mod when that is added."
+note = "Its SPT version must match the players' ones. Set the advertised address to this server's address. Needs a copy of Escape from Tarkov for each player."
+maker = "SP-Tushonka"
+licence = "CC BY-NC-SA 4.0"
+source = "https://github.com/SP-Tushonka/server-csharp"
+docs = "https://github.com/SP-Tushonka/server-csharp#readme"
+
+[app]
+image = "ghcr.io/sp-tushonka/server-csharp:latest"
+[app.pages]
+project = "https://github.com/SP-Tushonka/server-csharp"
+[[app.ports]]
+outside = 6973
+inside = 6969
+protocol = "tcp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/spt/user"
+title = "Profiles, mods and logs"
+[[app.variables]]
+name = "SPT_IP"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "SPT_PORT"
+value = "6969"
+title = "Inside port"
+advanced = true
+[[app.variables]]
+name = "SPT_BACKEND_IP"
+value = ""
+title = "Advertised address"
+help = "The address players use, such as 192.168.1.10"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

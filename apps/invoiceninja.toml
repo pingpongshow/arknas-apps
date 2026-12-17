@@ -1,0 +1,149 @@
+title = "Invoice Ninja"
+kind = "Home"
+about = "Invoicing and billing for small businesses: clients, quotes, invoices, recurring billing, expenses, time tracking, payments through many gateways, and a client portal."
+note = "It is four containers that belong together: Invoice Ninja, its web server, MySQL and Redis. Sign in with the e-mail and password given at install."
+maker = "Invoice Ninja"
+licence = "Elastic-2.0"
+source = "https://github.com/invoiceninja/invoiceninja"
+docs = "https://invoiceninja.github.io/en/self-host-installation/"
+
+[group]
+icons = { invoiceninja-web = "nginx", invoiceninja-db = "mysql", invoiceninja-redis = "redis" }
+project = "https://invoiceninja.com"
+env = '''
+PORT=8022
+DATA={data}
+APP_KEY=base64:{secret:base64:32}
+DB_PASSWORD={secret}
+DB_ROOT_PASSWORD={secret}
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  invoiceninja:
+    image: invoiceninja/invoiceninja-debian:latest
+    environment:
+      TZ: ${TZ}
+      APP_URL: http://${HOST}:${PORT}
+      APP_KEY: ${APP_KEY}
+      APP_ENV: production
+      APP_DEBUG: "false"
+      REQUIRE_HTTPS: "false"
+      PDF_GENERATOR: snappdf
+      TRUSTED_PROXIES: "*"
+      CACHE_DRIVER: redis
+      QUEUE_CONNECTION: redis
+      SESSION_DRIVER: redis
+      REDIS_HOST: invoiceninja-redis
+      REDIS_PORT: "6379"
+      FILESYSTEM_DISK: debian_docker
+      DB_CONNECTION: mysql
+      DB_HOST: invoiceninja-db
+      DB_PORT: "3306"
+      DB_DATABASE: ninja
+      DB_USERNAME: ninja
+      DB_PASSWORD: ${DB_PASSWORD}
+      IN_USER_EMAIL: ${ADMIN_EMAIL}
+      IN_PASSWORD: ${ADMIN_PASSWORD}
+      MAIL_MAILER: log
+      IS_DOCKER: "true"
+    volumes:
+      - ${DATA}/public:/var/www/html/public
+      - ${DATA}/storage:/var/www/html/storage
+    depends_on:
+      invoiceninja-db:
+        condition: service_healthy
+      invoiceninja-redis:
+        condition: service_healthy
+    restart: unless-stopped
+  invoiceninja-web:
+    image: nginx:alpine
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/nginx:/etc/nginx/conf.d:ro
+      - ${DATA}/public:/var/www/html/public:ro
+      - ${DATA}/storage:/var/www/html/storage:ro
+    depends_on:
+      invoiceninja:
+        condition: service_healthy
+    restart: unless-stopped
+  invoiceninja-db:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: ninja
+      MYSQL_USER: ninja
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uninja -p$$MYSQL_PASSWORD"]
+      interval: 10s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+  invoiceninja-redis:
+    image: redis:alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      retries: 5
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "Administrator e-mail"
+kind = "text"
+[[group.asks]]
+name = "ADMIN_PASSWORD"
+title = "Administrator password"
+kind = "secret"
+
+[[files]]
+path = "nginx/invoiceninja.conf"
+text = """
+client_max_body_size 10M;
+client_body_buffer_size 10M;
+server_tokens off;
+fastcgi_buffers 32 16K;
+gzip on;
+gzip_comp_level 2;
+gzip_min_length 1M;
+gzip_proxied any;
+gzip_types *;
+types { text/javascript mjs; }
+"""
+[[files]]
+path = "nginx/laravel.conf"
+text = """
+server {
+    listen 80 default_server;
+    server_name _;
+    root /var/www/html/public;
+    add_header X-Frame-Options "SAMEORIGIN";
+    add_header X-Content-Type-Options "nosniff";
+    index index.php;
+    charset utf-8;
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location = /robots.txt  { access_log off; log_not_found off; }
+    error_page 404 /index.php;
+    location ~ \\.php$ {
+        fastcgi_pass invoiceninja:9000;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+    location ~ /\\.(?!well-known).* {
+        deny all;
+    }
+}
+"""

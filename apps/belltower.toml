@@ -1,0 +1,42 @@
+title = "Belltower"
+kind = "Home"
+about = "A small single-user issue tracker for your homelab: a board with cards, labels, checklists, attachments, due dates, a calendar, search and recurring tasks, plus a page where others can submit tickets."
+note = "The one-time setup code for your account is in its log."
+maker = "bernie-sandler"
+licence = "MIT"
+source = "https://github.com/bernie-sandler/belltower"
+docs = "https://github.com/bernie-sandler/belltower#readme"
+
+[app]
+image = "ghcr.io/bernie-sandler/belltower:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--init --stop-timeout 30"
+[app.pages]
+project = "https://github.com/bernie-sandler/belltower"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, attachments and backups"
+advanced = true
+[[app.variables]]
+name = "APP_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ANTHROPIC_API_KEY"
+value = ""
+title = "Anthropic API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

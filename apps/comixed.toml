@@ -1,0 +1,50 @@
+title = "ComiXed"
+kind = "Media"
+about = "Manages a library of digital comics: imports and converts CBR, CBZ and CB7, fills in metadata, organises the files, and serves them over OPDS to reading apps."
+note = "The first person to sign in becomes the admin."
+maker = "comixed"
+licence = "GPL-3.0"
+source = "https://github.com/comixed/comixed"
+docs = "https://github.com/comixed/comixed/blob/main/QUICKSTART.md"
+
+[app]
+image = "comixed/comixed:latest"
+web = "http://[IP]:[PORT:7171]/"
+[app.pages]
+project = "https://comixed.org"
+[[app.ports]]
+outside = 7171
+inside = 7171
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, plugins and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/library"
+title = "Comic library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/imports"
+title = "Comics to import"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

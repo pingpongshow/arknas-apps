@@ -1,0 +1,29 @@
+title = "LambData"
+kind = "Server"
+about = "A control plane for MySQL and MariaDB: creates isolated databases and credentials, mirrors external data, and keeps checkpoints and backups. It runs its own MariaDB."
+note = "Keep master.key in its data folder backed up."
+maker = "lambdatadb"
+licence = "MIT"
+source = "https://github.com/lambdatadb/lambdata"
+docs = "https://github.com/lambdatadb/lambdata#readme"
+
+[app]
+image = "ghcr.io/lambdatadb/lambdata:latest"
+web = "http://[IP]:[PORT:4317]/"
+[app.pages]
+project = "https://github.com/lambdatadb/lambdata"
+[[app.ports]]
+outside = 4317
+inside = 4317
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Databases and keys"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

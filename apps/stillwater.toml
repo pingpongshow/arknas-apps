@@ -1,0 +1,33 @@
+title = "Stillwater"
+kind = "Media"
+about = "Curates artist and composer metadata for your music library and writes it to the artist.nfo files your media servers read."
+maker = "sydlexius"
+licence = "GPL-3.0"
+source = "https://github.com/sydlexius/stillwater"
+docs = "https://github.com/sydlexius/stillwater#readme"
+
+[app]
+image = "ghcr.io/sydlexius/stillwater:latest"
+web = "http://[IP]:[PORT:1973]/"
+[app.pages]
+project = "https://github.com/sydlexius/stillwater"
+[[app.ports]]
+outside = 1973
+inside = 1973
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music library"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

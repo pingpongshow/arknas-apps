@@ -1,0 +1,60 @@
+title = "Dependency-Track"
+kind = "Server"
+about = "Watches the parts your software is built from (SBOMs) for known security holes and licence problems."
+note = "It is three containers that belong together: the interface, the page and its database. Sign in as admin with the password admin, which it asks to change. The page reaches the interface at Its address."
+maker = "OWASP"
+licence = "Apache-2.0"
+source = "https://github.com/DependencyTrack/dependency-track"
+docs = "https://docs.dependencytrack.org"
+needs = ["At least 4 GB of memory."]
+
+[group]
+icons = { database = "postgres" }
+project = "https://dependencytrack.org"
+env = '''
+PORT=8080
+API_PORT=8081
+DATA={data}
+API=http://{host}:8081
+PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  frontend:
+    image: dependencytrack/frontend:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      API_BASE_URL: ${API}
+    restart: unless-stopped
+  apiserver:
+    image: dependencytrack/apiserver:latest
+    ports: ["${API_PORT}:8080"]
+    volumes:
+      - ${DATA}/data:/data
+    environment:
+      TZ: ${TZ}
+      DT_DATASOURCE_URL: jdbc:postgresql://database:5432/dtrack
+      DT_DATASOURCE_USERNAME: dtrack
+      DT_DATASOURCE_PASSWORD: ${PASSWORD}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: dtrack
+      POSTGRES_USER: dtrack
+      POSTGRES_PASSWORD: ${PASSWORD}
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "API"
+title = "Its address"
+help = "The address of its interface as browsers reach it, with http:// and the second port."
+kind = "text"

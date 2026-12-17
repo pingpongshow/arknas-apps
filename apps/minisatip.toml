@@ -1,0 +1,59 @@
+title = "minisatip"
+kind = "Media"
+about = "Shares DVB-S, DVB-C and DVB-T tuners in this server over the network as a SAT>IP server."
+note = "It needs a TV tuner in the server. Players find it by its discovery port."
+maker = "minisatip"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/catalinii/minisatip"
+docs = "https://docs.linuxserver.io/images/docker-minisatip"
+
+[app]
+image = "lscr.io/linuxserver/minisatip:latest"
+web = "http://[IP]:[PORT:8875]/"
+[app.pages]
+project = "https://github.com/catalinii/minisatip"
+[[app.ports]]
+outside = 8875
+inside = 8875
+protocol = "tcp"
+title = "Status page"
+[[app.ports]]
+outside = 554
+inside = 554
+protocol = "tcp"
+title = "RTSP"
+[[app.ports]]
+outside = 1900
+inside = 1900
+protocol = "udp"
+title = "Discovery"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "RUN_OPTS"
+value = ""
+title = "Extra options"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dvb"
+title = "TV tuners"

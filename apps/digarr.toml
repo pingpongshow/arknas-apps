@@ -1,0 +1,51 @@
+title = "Digarr"
+kind = "Media"
+about = "Music discovery for your library: suggests artists and albums from your listening history or a mood, lets you preview them, and sends what you approve to Lidarr."
+note = "Needs an AI provider, local or online. The first account becomes admin. Keep the encryption key: without it saved sign-ins cannot be read."
+maker = "iuliandita"
+licence = "MIT"
+source = "https://github.com/iuliandita/digarr"
+docs = "https://github.com/iuliandita/digarr/tree/main/deploy/docker"
+
+[app]
+image = "iuliandita/digarr:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/iuliandita/digarr"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/app/backups"
+title = "Backups"
+advanced = true
+[[app.variables]]
+name = "DIGARR_ENCRYPTION_KEY"
+value = ""
+title = "Encryption key"
+help = "64 hex characters, such as from openssl rand -hex 32."
+secret = true
+required = true
+[[app.variables]]
+name = "ALLOWED_ORIGIN"
+value = "http://{host}:3000"
+title = "Its address"
+[[app.variables]]
+name = "DIGARR_ALLOW_INSECURE_COOKIES"
+value = "true"
+title = "Allow plain http"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

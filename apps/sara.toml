@@ -1,0 +1,30 @@
+title = "Sara"
+kind = "Server"
+about = "An AI companion and coding partner on your own server: chat, memory, a planner, coding projects with sandboxes, photos and voice, using Ollama or your own AI provider."
+note = "Sign in with the one-time setup code from its log on first open."
+maker = "farena-ai"
+licence = "MIT"
+source = "https://github.com/farena-ai/sara"
+docs = "https://github.com/farena-ai/sara#readme"
+
+[app]
+image = "ghcr.io/farena-ai/sara:latest"
+web = "http://[IP]:[PORT:7860]/"
+options = "--cap-drop ALL --cap-add SETUID --cap-add SETGID --cap-add CHOWN --cap-add FOWNER --cap-add DAC_OVERRIDE --cap-add KILL --security-opt no-new-privileges"
+[app.pages]
+project = "https://sara.backstagecoding.com"
+[[app.ports]]
+outside = 7860
+inside = 7860
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, memories, photos and backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

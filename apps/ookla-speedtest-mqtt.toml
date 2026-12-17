@@ -1,0 +1,51 @@
+title = "Ookla speed test to MQTT"
+kind = "Home"
+about = "Runs Ookla's speed test on a schedule and sends the results to an MQTT broker."
+note = "The image accepts Ookla's licence and privacy terms each time it runs; type yes in Accept terms to install it. Needs an MQTT broker."
+maker = "ccmpbll"
+licence = "GPL-3.0"
+source = "https://github.com/ccmpbll/ookla-speedtest-mqtt"
+docs = "https://github.com/ccmpbll/ookla-speedtest-mqtt#readme"
+
+[app]
+image = "ccmpbll/ookla-speedtest-mqtt:latest"
+[app.pages]
+project = "https://github.com/ccmpbll/ookla-speedtest-mqtt"
+[[app.variables]]
+name = "ACCEPT_OOKLA_TERMS"
+value = ""
+title = "Accept terms"
+help = "Type yes to accept Ookla's licence (speedtest.net/about/eula) and privacy terms (speedtest.net/about/privacy)."
+required = true
+[[app.variables]]
+name = "MQTT_SERVER"
+value = ""
+title = "MQTT broker address"
+required = true
+[[app.variables]]
+name = "MQTT_USER"
+value = ""
+title = "MQTT user name"
+[[app.variables]]
+name = "MQTT_PASS"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "MQTT_TOPIC"
+value = "ookla-speedtest/result"
+title = "MQTT topic"
+[[app.variables]]
+name = "SLEEP"
+value = "3600"
+title = "Seconds between tests"
+[[app.variables]]
+name = "SERVER_ID"
+value = ""
+title = "Speed test server ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

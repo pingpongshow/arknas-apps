@@ -1,0 +1,33 @@
+title = "Lightarr"
+kind = "Home"
+about = "Connects a Plex server to WiZ light bulbs: lights dim, brighten or change when playback starts, pauses or stops, by rules you set."
+note = "Needs a Plex token. The project states no licence."
+maker = "AradD7"
+source = "https://github.com/AradD7/lightarr"
+docs = "https://github.com/AradD7/lightarr#readme"
+
+[app]
+image = "aradd7/lightarr:latest"
+web = "http://[IP]:[PORT:10101]/"
+[app.pages]
+project = "https://github.com/AradD7/lightarr"
+[[app.ports]]
+outside = 10101
+inside = 10100
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Rules and bulbs"
+advanced = true
+[[app.variables]]
+name = "X_PLEX_TOKEN"
+value = ""
+title = "Plex token"
+required = true
+secret = true
+[[app.variables]]
+name = "WIZ_SUBNET"
+value = "192.168.1.0/24"
+title = "Network to search for bulbs"

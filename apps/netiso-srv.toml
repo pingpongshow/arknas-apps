@@ -1,0 +1,24 @@
+title = "NetISO Server"
+kind = "Games"
+about = "Serves Xbox 360 game ISO files over the network to a modded console running Aurora 0.7b with the NetISO plugin."
+note = "It has no page; point the NetISO plugin at this server's address. It looks for ISO files in all subfolders. It has no sign-in, so keep it on your own network. The project states no licence."
+maker = "tuxuser"
+licence = "No licence given"
+source = "https://github.com/tuxuser/netiso-srv"
+docs = "https://github.com/tuxuser/netiso-srv#readme"
+
+[app]
+image = "ghcr.io/tuxuser/netiso-srv-rs:latest"
+[app.pages]
+project = "https://github.com/tuxuser/netiso-srv"
+[[app.ports]]
+outside = 4323
+inside = 4323
+protocol = "tcp"
+title = "NetISO"
+[[app.folders]]
+outside = ""
+inside = "/mnt"
+title = "ISO files"
+required = true
+read_only = true

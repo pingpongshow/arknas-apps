@@ -1,6 +1,7 @@
 title = "Duplicati"
 kind = "Files"
 about = "Encrypted backups of your files to another place or a cloud."
+show = ["DUPLICATI__WEBSERVICE_PASSWORD"]
 maker = "Duplicati"
 licence = "MIT"
 source = "https://github.com/duplicati/duplicati"

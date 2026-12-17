@@ -1,0 +1,46 @@
+title = "FerretDB"
+kind = "Server"
+about = "A database that speaks MongoDB's protocol, so MongoDB programs and tools work with it, while it keeps the data in PostgreSQL with Microsoft's DocumentDB extension."
+note = "It is two containers that belong together: FerretDB and its PostgreSQL database. Programs connect with mongodb://ferret:PASSWORD@SERVER:PORT/ using the password from this group's settings (DB_PASSWORD)."
+maker = "FerretDB"
+licence = "Apache-2.0"
+source = "https://github.com/FerretDB/FerretDB"
+docs = "https://github.com/FerretDB/FerretDB/blob/main/website/docs/installation/ferretdb/docker.md"
+
+[group]
+no_page = true
+icons = { ferretdb-db = "postgres" }
+project = "https://www.ferretdb.com"
+env = '''
+PORT=27018
+DATA={data}
+DB_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  ferretdb:
+    image: ghcr.io/ferretdb/ferretdb:2.7.0
+    ports: ["${PORT}:27017"]
+    environment:
+      TZ: ${TZ}
+      FERRETDB_POSTGRESQL_URL: postgres://ferret:${DB_PASSWORD}@ferretdb-db:5432/postgres
+    depends_on:
+      ferretdb-db:
+        condition: service_healthy
+    restart: unless-stopped
+  ferretdb-db:
+    image: ghcr.io/ferretdb/postgres-documentdb:17-0.107.0-ferretdb-2.7.0
+    environment:
+      POSTGRES_USER: ferret
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ferret -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

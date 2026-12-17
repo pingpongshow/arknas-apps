@@ -1,0 +1,50 @@
+title = "Narratarr"
+kind = "Media"
+about = "Finds and plays free, legal audiobooks and radio shows from LibriVox and Old-Time Radio: browse by genre, typo-tolerant search, one-click downloads filed into your library, and a built-in player with chapters, speeds and a sleep timer."
+note = "Open its page and browse; finished books go to the audiobooks folder."
+maker = "Narratarr"
+licence = "MIT"
+source = "https://github.com/narratarr/narratarr"
+docs = "https://github.com/narratarr/narratarr#option-2-docker-compose"
+
+[app]
+image = "ghcr.io/narratarr/narratarr:latest"
+web = "http://[IP]:[PORT:8484]/"
+[app.pages]
+project = "https://github.com/narratarr/narratarr"
+[[app.ports]]
+outside = 8484
+inside = 8484
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and library database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/audiobooks"
+title = "Audiobooks folder"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

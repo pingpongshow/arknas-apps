@@ -1,0 +1,29 @@
+title = "CutStock"
+kind = "Home"
+about = "Plans how to cut bars and panels with the least waste: 1D and 2D cutting layouts with saw kerf, grain direction and defects, and a stock list."
+note = "Free for non-commercial use; use in a business needs a paid licence. It checks once a day for a new version."
+maker = "Oliver Rohde"
+licence = "PolyForm Noncommercial 1.0.0"
+source = "https://github.com/orohde/CutStock"
+docs = "https://cutstock.app"
+
+[app]
+image = "ghcr.io/orohde/cutstock:latest"
+web = "http://[IP]:[PORT:8421]/"
+[app.pages]
+project = "https://cutstock.app"
+[[app.ports]]
+outside = 8421
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,52 @@
+title = "KoShelf"
+kind = "Media"
+about = "A reading dashboard built from KOReader's data: your library, highlights and notes, and reading statistics over time, refreshed as the files change."
+note = "Point it at the books folder KOReader reads and at the folder holding KOReader's statistics database, for example kept in step with Syncthing. Sign-in is off; set a password with koshelf set-password in its console and turn it on below."
+maker = "paviro"
+packer = "DevTigro"
+licence = "EUPL-1.2"
+source = "https://github.com/paviro/KoShelf"
+docs = "https://github.com/paviro/KoShelf/blob/main/docs/installation.md"
+
+[app]
+image = "ghcr.io/devtigro/koshelf:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/paviro/KoShelf"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "KoShelf data"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Books folder"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/settings"
+title = "KOReader settings folder (statistics.sqlite3)"
+required = true
+read_only = true
+[[app.variables]]
+name = "KOSHELF_TITLE"
+value = "KoShelf"
+title = "Title"
+[[app.variables]]
+name = "KOSHELF_ENABLE_AUTH"
+value = "false"
+title = "Require sign-in"
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

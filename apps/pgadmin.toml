@@ -1,0 +1,55 @@
+title = "pgAdmin"
+kind = "Server"
+about = "Manages PostgreSQL databases on a web page: tables, queries, users and backups."
+show = ["PGADMIN_DEFAULT_PASSWORD"]
+maker = "pgAdmin"
+licence = "PostgreSQL Licence"
+source = "https://github.com/pgadmin-org/pgadmin4"
+docs = "https://www.pgadmin.org/docs/pgadmin4/latest/"
+needs = ["A PostgreSQL database."]
+
+[app]
+image = "dpage/pgadmin4:latest"
+user = "root"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://www.pgadmin.org"
+[[app.ports]]
+outside = 5050
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/pgadmin"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "PGADMIN_DEFAULT_EMAIL"
+value = ""
+title = "Mail address of the administrator"
+help = "It is the name to sign in with."
+required = true
+[[app.variables]]
+name = "PGADMIN_DEFAULT_PASSWORD"
+value = "{secret}"
+title = "Password of the administrator"
+help = "It was made up for you. Keep a copy. It only counts at the first start."
+secret = true
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

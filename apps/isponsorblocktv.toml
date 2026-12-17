@@ -1,0 +1,29 @@
+title = "iSponsorBlockTV"
+kind = "Media"
+about = "Skips sponsor segments and intros in YouTube videos played on TVs and streaming sticks with the YouTube TV app, using SponsorBlock, and can mute or skip ads."
+note = "It has no page. Set it up once with its setup step (below): pair each TV with the code under Settings, Link with TV code, of its YouTube app. It stops until it has a device."
+finish = "Run its setup step \"Pair TVs\" and add your TVs with their YouTube TV codes."
+maker = "dmunozv04"
+licence = "GPL-3.0"
+source = "https://github.com/dmunozv04/iSponsorBlockTV"
+docs = "https://github.com/dmunozv04/iSponsorBlockTV/wiki"
+
+[app]
+image = "ghcr.io/dmunozv04/isponsorblocktv:latest"
+[app.pages]
+project = "https://github.com/dmunozv04/iSponsorBlockTV"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[setup]]
+title = "Pair TVs"
+interactive = true
+command = ["--setup"]

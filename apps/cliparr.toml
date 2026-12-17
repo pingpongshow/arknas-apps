@@ -1,0 +1,34 @@
+title = "Cliparr"
+kind = "Media"
+about = "Makes clips from media on your server: connect Plex or Jellyfin, or open a local video, then trim, crop, add or burn in subtitles, and export."
+maker = "TechSquidTV"
+licence = "MIT"
+source = "https://github.com/TechSquidTV/Cliparr"
+docs = "https://github.com/TechSquidTV/Cliparr#readme"
+
+[app]
+image = "ghcr.io/techsquidtv/cliparr:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:7171]/"
+[app.pages]
+project = "https://github.com/TechSquidTV/Cliparr"
+[[app.ports]]
+outside = 7171
+inside = 7171
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "APP_KEY"
+value = "{secret}{secret}"
+title = "App key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

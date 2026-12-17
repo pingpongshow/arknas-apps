@@ -1,0 +1,77 @@
+title = "unmonitarr"
+kind = "Downloads"
+about = "Keeps upcoming episodes and movies unmonitored in Sonarr and Radarr until their air or release date plus a delay, then monitors them again, so early fake releases are not grabbed. Webhooks let it act as soon as something is added."
+note = "It starts in dry-run mode and only logs what it would do; check the log, then set Dry run to 0. It has no web page; port 5099 is for Sonarr and Radarr webhooks."
+maker = "unmonitarr"
+licence = "MIT"
+source = "https://github.com/unmonitarr/unmonitarr"
+docs = "https://github.com/unmonitarr/unmonitarr#readme"
+
+[app]
+image = "ghcr.io/unmonitarr/unmonitarr:latest"
+[app.pages]
+project = "https://github.com/unmonitarr/unmonitarr"
+[[app.ports]]
+outside = 5099
+inside = 5099
+protocol = "tcp"
+title = "Webhooks"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "DRY_RUN"
+value = "1"
+title = "Dry run"
+help = "1 only logs, 0 makes changes."
+choices = ["1", "0"]
+[[app.variables]]
+name = "DELAY_MINUTES"
+value = "120"
+title = "Delay after release (minutes)"
+[[app.variables]]
+name = "SLEEP_MINUTES"
+value = "30"
+title = "Minutes between runs"
+advanced = true
+[[app.variables]]
+name = "PREFERRED_RELEASE"
+value = "either"
+title = "Movie release to wait for"
+advanced = true
+choices = ["either", "digital", "physical"]
+[[app.variables]]
+name = "ENABLE_RADARR"
+value = "1"
+title = "Use Radarr"
+choices = ["1", "0"]
+[[app.variables]]
+name = "RADARR_URL"
+value = "http://{host}:7878"
+title = "Radarr address"
+[[app.variables]]
+name = "RADARR_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true
+[[app.variables]]
+name = "ENABLE_SONARR"
+value = "1"
+title = "Use Sonarr"
+choices = ["1", "0"]
+[[app.variables]]
+name = "SONARR_URL"
+value = "http://{host}:8989"
+title = "Sonarr address"
+[[app.variables]]
+name = "SONARR_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

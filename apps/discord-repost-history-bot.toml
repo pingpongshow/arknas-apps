@@ -1,0 +1,29 @@
+title = "FeverDream Repost Bot"
+kind = "Home"
+about = "A Discord bot that copies messages from one Discord server to another: it forwards new messages live from a source channel and can copy a channel's history."
+note = "Needs your own Discord bot token, in both servers."
+maker = "catduckgnaf"
+licence = "MIT"
+source = "https://github.com/catduckgnaf/discord-repost-history-bot"
+docs = "https://github.com/catduckgnaf/discord-repost-history-bot#readme"
+
+[app]
+image = "ghcr.io/catduckgnaf/discord-repost-history-bot:latest"
+[app.pages]
+project = "https://github.com/catduckgnaf/discord-repost-history-bot"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "DISCORD_TOKEN"
+value = ""
+title = "Discord bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

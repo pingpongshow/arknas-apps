@@ -1,0 +1,44 @@
+title = "Neo4j"
+kind = "Server"
+about = "A database of things and the links between them, with a web page to look at them as a graph."
+note = "Sign in to its page as neo4j with the password below."
+show = ["NEO4J_AUTH"]
+maker = "Neo4j"
+licence = "GPL-3.0"
+source = "https://github.com/neo4j/neo4j"
+docs = "https://neo4j.com/docs/operations-manual/current/docker/"
+help = "https://community.neo4j.com"
+
+[app]
+image = "neo4j:community"
+user = "99:100"
+web = "http://[IP]:[PORT:7474]/"
+[app.pages]
+project = "https://neo4j.com"
+[[app.ports]]
+outside = 7474
+inside = 7474
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 7687
+inside = 7687
+protocol = "tcp"
+title = "For programs (Bolt)"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its files"
+advanced = true
+[[app.variables]]
+name = "NEO4J_AUTH"
+value = "neo4j/{secret}"
+title = "User and password"
+help = "It was made up for you. Keep a copy. It only counts at the first start."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

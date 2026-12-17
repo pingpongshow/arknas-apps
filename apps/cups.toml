@@ -1,0 +1,41 @@
+title = "CUPS"
+kind = "Home"
+about = "A print server with many printer drivers that shares your USB and network printers with the computers at home."
+note = "Sign in to its page as admin with the password set here, then add printers and mark them as shared. For USB printers, give it the USB bus below. Printers are found by address; for AirPrint discovery use CUPS with AirPrint."
+show = ["ADMIN_PASSWORD"]
+maker = "CUPS"
+packer = "ydkn"
+licence = "MIT"
+source = "https://gitlab.com/ydkn/docker-cups"
+docs = "https://gitlab.com/ydkn/docker-cups#readme"
+
+[app]
+image = "ydkn/cups:latest"
+web = "https://[IP]:[PORT:631]/"
+[app.pages]
+project = "https://openprinting.github.io/cups/"
+[[app.ports]]
+outside = 632
+inside = 631
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/cups"
+title = "Settings"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Password of admin"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/bus/usb"
+inside = "/dev/bus/usb"
+title = "USB bus"
+advanced = true

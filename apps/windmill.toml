@@ -1,0 +1,116 @@
+title = "Windmill"
+kind = "Server"
+about = "A developer platform for scripts, workflows and internal apps: write Python, TypeScript, Go, Bash or SQL in the browser, and run them on schedules, webhooks or as forms and dashboards."
+note = "It is six containers that belong together: the server, two workers, a code-editor helper, a web proxy and the database. Sign in as admin@windmill.dev with the password changeme, and change it. Workers run your scripts without extra sandboxing. The free Community Edition; some features need a paid licence."
+maker = "Windmill Labs"
+licence = "AGPL-3.0 (enterprise parts proprietary)"
+source = "https://github.com/windmill-labs/windmill"
+docs = "https://www.windmill.dev/docs/advanced/self_host"
+
+[group]
+icons = { windmill_db = "postgres", windmill_caddy = "caddy" }
+project = "https://www.windmill.dev"
+env = '''
+PORT=8027
+DATA={data}
+DB_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  windmill_db:
+    image: postgres:18
+    shm_size: 1g
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: windmill
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  windmill_server:
+    image: ghcr.io/windmill-labs/windmill:main
+    environment:
+      DATABASE_URL: postgres://postgres:${DB_PASSWORD}@windmill_db/windmill?sslmode=disable
+      MODE: server
+      TRUSTED_PROXIES: windmill_caddy
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/logs:/tmp/windmill/logs
+    depends_on:
+      windmill_db:
+        condition: service_healthy
+    restart: unless-stopped
+  windmill_worker:
+    image: ghcr.io/windmill-labs/windmill:main
+    mem_limit: 2048m
+    environment:
+      DATABASE_URL: postgres://postgres:${DB_PASSWORD}@windmill_db/windmill?sslmode=disable
+      MODE: worker
+      WORKER_GROUP: default
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/cache:/tmp/windmill/cache
+      - ${DATA}/logs:/tmp/windmill/logs
+    depends_on:
+      windmill_db:
+        condition: service_healthy
+    restart: unless-stopped
+  windmill_worker_native:
+    image: ghcr.io/windmill-labs/windmill:main
+    mem_limit: 2048m
+    environment:
+      DATABASE_URL: postgres://postgres:${DB_PASSWORD}@windmill_db/windmill?sslmode=disable
+      MODE: worker
+      WORKER_GROUP: native
+      NATIVE_MODE: "true"
+      SLEEP_QUEUE: "200"
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/logs:/tmp/windmill/logs
+    depends_on:
+      windmill_db:
+        condition: service_healthy
+    restart: unless-stopped
+  windmill_extra:
+    image: ghcr.io/windmill-labs/windmill-extra:latest
+    environment:
+      ENABLE_LSP: "true"
+      ENABLE_MULTIPLAYER: "false"
+      ENABLE_DEBUGGER: "true"
+      DEBUGGER_PORT: "3003"
+      ENABLE_NSJAIL: "false"
+      REQUIRE_SIGNED_DEBUG_REQUESTS: "true"
+      WINDMILL_BASE_URL: http://windmill_server:8000
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/lsp-cache:/pyls/.cache
+    restart: unless-stopped
+  windmill_caddy:
+    image: caddy:2-alpine
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${DATA}/caddy:/data
+    depends_on: [windmill_server]
+    restart: unless-stopped
+'''
+
+[[files]]
+path = "Caddyfile"
+text = """
+:80 {
+	@extra path /ws/* /ws_mp/* /ws_debug/*
+	reverse_proxy @extra http://windmill_extra:3000
+	reverse_proxy /* http://windmill_server:8000
+}
+"""

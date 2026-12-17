@@ -1,0 +1,42 @@
+title = "Electric"
+kind = "Server"
+about = "Syncs data from a PostgreSQL database to web and mobile apps in real time, over plain HTTP."
+note = "No web page. The database needs logical replication on (wal_level = logical). Apps send the secret made up for you."
+maker = "ElectricSQL"
+licence = "Apache-2.0"
+source = "https://github.com/electric-sql/electric"
+docs = "https://electric-sql.com/docs"
+needs = ["A PostgreSQL database."]
+
+[app]
+image = "electricsql/electric:latest"
+[app.pages]
+project = "https://electric-sql.com"
+[[app.ports]]
+outside = 3067
+inside = 3000
+protocol = "tcp"
+title = "Sync API"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/persistent"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = ""
+title = "Database address"
+help = "Such as postgresql://user:password@192.168.1.10:5432/db."
+secret = true
+required = true
+[[app.variables]]
+name = "ELECTRIC_SECRET"
+value = "{secret}"
+title = "API secret"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

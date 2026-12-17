@@ -1,0 +1,59 @@
+title = "Hytale server"
+kind = "Games"
+about = "A dedicated server for Hytale, with backups, so that the world goes on without the host player."
+note = "At the first start the log shows a link; sign in there with your Hytale account, then once more with the next link. The game files are downloaded at the first start."
+maker = "Hypixel Studios"
+packer = "indifferentbroccoli"
+licence = "The game's own licence"
+source = "https://github.com/indifferentbroccoli/hytale-server-docker"
+docs = "https://github.com/indifferentbroccoli/hytale-server-docker#readme"
+needs = ["At least 4 GB of memory, 8 GB or more is better.", "An open port in your router, if people from outside should play too."]
+
+[app]
+image = "indifferentbroccoli/hytale-server-docker:latest"
+[app.pages]
+project = "https://hytale.com"
+[[app.ports]]
+outside = 5520
+inside = 5520
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/hytale/server-files"
+title = "Server files, worlds and backups"
+advanced = true
+[[app.variables]]
+name = "SERVER_NAME"
+value = "hytale-server"
+title = "Server name"
+[[app.variables]]
+name = "MAX_PLAYERS"
+value = "20"
+title = "Most players"
+[[app.variables]]
+name = "MAX_MEMORY"
+value = "8G"
+title = "Most memory"
+[[app.variables]]
+name = "ENABLE_BACKUPS"
+value = "false"
+title = "World backups"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

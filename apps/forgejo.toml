@@ -1,0 +1,44 @@
+title = "Forgejo"
+kind = "Server"
+about = "Keeps Git repositories, with issues, pull requests, wikis, packages, Actions and a web page: a community-run forge, like a small GitHub of your own."
+note = "The first visit to its page sets it up. SQLite is enough for a home. Major versions (17 to 18) need a manual upgrade step, so the image follows version 17."
+maker = "Forgejo"
+licence = "GPL-3.0"
+source = "https://codeberg.org/forgejo/forgejo"
+docs = "https://forgejo.org/docs/latest/admin/installation/docker/"
+
+[app]
+image = "codeberg.org/forgejo/forgejo:17"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://forgejo.org"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 222
+inside = 22
+protocol = "tcp"
+title = "Git over SSH"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its repositories and settings"
+advanced = true
+[[app.variables]]
+name = "USER_UID"
+value = "99"
+title = "Owner of its files"
+advanced = true
+[[app.variables]]
+name = "USER_GID"
+value = "100"
+title = "Group of its files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

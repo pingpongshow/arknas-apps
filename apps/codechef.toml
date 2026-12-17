@@ -1,0 +1,29 @@
+title = "CodeChef"
+kind = "Server"
+about = "Developer tools that turn repetitive code from one language into another, such as SQL tables to C# classes, with an optional MSSQL proxy for the tools that read a database."
+maker = "IPdotSetAF"
+licence = "GPL-3.0"
+source = "https://github.com/IPdotSetAF/CodeChef"
+docs = "https://github.com/IPdotSetAF/CodeChef#readme"
+
+[app]
+image = "ghcr.io/ipdotsetaf/codechef:latest"
+web = "http://[IP]:[PORT:4201]/"
+[app.pages]
+project = "https://github.com/IPdotSetAF/CodeChef"
+[[app.ports]]
+outside = 4201
+inside = 4200
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 50505
+inside = 50505
+protocol = "tcp"
+title = "MSSQL proxy"
+advanced = true
+[[app.variables]]
+name = "ALLOWED_ORIGIN"
+value = "http://{host}:4201"
+title = "Page address (for the proxy)"
+advanced = true

@@ -1,0 +1,44 @@
+title = "Kitchen Cupboard"
+kind = "Home"
+about = "A shared recipe library, meal planner and shopping list for the household, with invite codes for family members."
+note = "The first account made on its page becomes the admin, even with registration off; make it before others can reach it. Set its address to the one you open it by."
+maker = "finalbillybong"
+licence = "MIT"
+source = "https://github.com/finalbillybong/Kitchen-cupboard"
+docs = "https://github.com/finalbillybong/Kitchen-cupboard#readme"
+
+[app]
+image = "finalbillybong/kitchen-cupboard:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/finalbillybong/Kitchen-cupboard"
+[[app.ports]]
+outside = 8111
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and pictures"
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "REGISTRATION_ENABLED"
+value = "false"
+title = "Open registration"
+choices = ["false", "true"]
+[[app.variables]]
+name = "PUBLIC_URL"
+value = "http://{host}:8111"
+title = "Its address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

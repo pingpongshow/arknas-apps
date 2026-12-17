@@ -1,0 +1,52 @@
+title = "HaVeWa"
+kind = "Files"
+about = "Property management for rentals and German owners' associations (WEG): properties, units, leases, meters, payments and dunning, service-charge and annual statements, owners' meetings, documents with OCR, tickets, portals and DATEV and SEPA export."
+note = "It is two containers that belong together: HaVeWa and its database. Open its page at /setup and make the first tenant and administrator; the wizard then locks. Its legal features follow German law."
+maker = "fgilde"
+licence = "AGPL-3.0"
+source = "https://github.com/fgilde/hausverwaltung"
+docs = "https://github.com/fgilde/hausverwaltung#first-run-setup--with-or-without-demo-data"
+
+[group]
+icons = { db = "postgres" }
+project = "https://github.com/fgilde/hausverwaltung"
+env = '''
+PORT=3000
+DATA={data}
+DB_PASSWORD={secret}
+AUTH_SECRET={secret}{secret}
+APP_URL=http://{host}:3000
+'''
+compose = '''
+services:
+  app:
+    image: ghcr.io/fgilde/hausverwaltung:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      DATABASE_URL: "postgresql://havewa:${DB_PASSWORD}@db:5432/havewa?schema=public"
+      AUTH_SECRET: ${AUTH_SECRET}
+      AUTH_TRUST_HOST: "true"
+      APP_URL: ${APP_URL}
+    volumes:
+      - ${DATA}/storage:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: havewa
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: havewa
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U havewa"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

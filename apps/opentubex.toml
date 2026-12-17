@@ -1,0 +1,35 @@
+title = "OpenTubeX"
+kind = "Media"
+about = "A private YouTube client in the browser: subscriptions, history and playlists stay in each browser, not on the server, and can be synced between devices with OpenTubeX sync."
+note = "Open it over HTTPS on port 8443; it uses its own certificate, so the browser warns once."
+maker = "OpenTubeX"
+licence = "AGPL-3.0"
+source = "https://github.com/OpenTubeX/OpenTubeX"
+docs = "https://opentubex.org/docs/"
+
+[app]
+image = "ghcr.io/opentubex/opentubex-web:latest"
+web = "https://[IP]:[PORT:443]/"
+[app.pages]
+project = "https://opentubex.org"
+[[app.ports]]
+outside = 8443
+inside = 443
+protocol = "tcp"
+title = "Web page (HTTPS)"
+[[app.ports]]
+outside = 8081
+inside = 80
+protocol = "tcp"
+title = "Plain HTTP for a reverse proxy"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "HTTPS certificate"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

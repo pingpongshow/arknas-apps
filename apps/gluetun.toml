@@ -1,0 +1,77 @@
+title = "Gluetun"
+kind = "Downloads"
+about = "Connects to your VPN provider, so that other containers can go to the internet only through it."
+note = "Other containers use it by setting their network to container:gluetun; their ports are then given here. Without the VPN they have no internet."
+maker = "Quentin McGaw"
+licence = "MIT"
+source = "https://github.com/qdm12/gluetun"
+docs = "https://github.com/qdm12/gluetun-wiki"
+help = "https://github.com/qdm12/gluetun/discussions"
+needs = ["An account at a VPN provider."]
+
+[app]
+image = "qmcgaw/gluetun:latest"
+options = "--cap-add NET_ADMIN"
+[app.pages]
+project = "https://github.com/qdm12/gluetun"
+[[app.ports]]
+outside = 8888
+inside = 8888
+protocol = "tcp"
+title = "Web proxy"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/gluetun"
+title = "Its own settings"
+advanced = true
+[[app.devices]]
+outside = "/dev/net/tun"
+inside = "/dev/net/tun"
+[[app.variables]]
+name = "VPN_SERVICE_PROVIDER"
+value = ""
+title = "VPN provider"
+help = "Such as mullvad, protonvpn, nordvpn or custom. The list is in its wiki."
+required = true
+[[app.variables]]
+name = "VPN_TYPE"
+value = "wireguard"
+title = "Kind of VPN"
+choices = ["wireguard", "openvpn"]
+[[app.variables]]
+name = "WIREGUARD_PRIVATE_KEY"
+value = ""
+title = "WireGuard private key"
+help = "From your provider."
+secret = true
+[[app.variables]]
+name = "WIREGUARD_ADDRESSES"
+value = ""
+title = "WireGuard address"
+help = "From your provider, if it asks for one."
+[[app.variables]]
+name = "OPENVPN_USER"
+value = ""
+title = "OpenVPN name"
+[[app.variables]]
+name = "OPENVPN_PASSWORD"
+value = ""
+title = "OpenVPN password"
+secret = true
+[[app.variables]]
+name = "SERVER_COUNTRIES"
+value = ""
+title = "Countries"
+help = "Several with commas between them."
+[[app.variables]]
+name = "HTTPPROXY"
+value = "off"
+title = "Web proxy"
+choices = ["on", "off"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

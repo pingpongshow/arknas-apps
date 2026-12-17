@@ -1,0 +1,159 @@
+title = "Postiz"
+kind = "Server"
+about = "Plans and schedules posts for many social networks from one calendar, with teams, comments, previews, analytics and an AI helper."
+note = "It is six containers that belong together: Postiz, its database and cache, and a Temporal workflow server with its own database and search. Make your account at the first visit. Each network needs an app and its keys from that network's developer site, set as variables of the postiz container; see the docs."
+maker = "Gitroom"
+licence = "AGPL-3.0"
+source = "https://github.com/gitroomhq/postiz-app"
+docs = "https://docs.postiz.com/installation/docker-compose"
+
+[group]
+icons = { postiz_db = "postgres", postiz_redis = "redis", postiz_temporal_db = "postgres", postiz_temporal_es = "elasticsearch" }
+project = "https://postiz.com"
+env = '''
+PORT=4007
+HOST={host}
+DATA={data}
+DB_PASSWORD={secret}
+TEMPORAL_DB_PASSWORD={secret}
+JWT_SECRET={secret:len64}
+TZ={zone}
+'''
+compose = '''
+services:
+  postiz:
+    image: ghcr.io/gitroomhq/postiz-app:latest
+    ports: ["${PORT}:5000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      MAIN_URL: http://${HOST}:${PORT}
+      FRONTEND_URL: http://${HOST}:${PORT}
+      NEXT_PUBLIC_BACKEND_URL: http://${HOST}:${PORT}/api
+      BACKEND_INTERNAL_URL: http://localhost:3000
+      JWT_SECRET: ${JWT_SECRET}
+      DATABASE_URL: postgresql://postiz:${DB_PASSWORD}@postiz_db:5432/postiz
+      REDIS_URL: redis://postiz_redis:6379
+      TEMPORAL_ADDRESS: postiz_temporal:7233
+      IS_GENERAL: "true"
+      DISABLE_REGISTRATION: "false"
+      NOT_SECURED: "true"
+      RUN_CRON: "true"
+      STORAGE_PROVIDER: local
+      UPLOAD_DIRECTORY: /uploads
+      NEXT_PUBLIC_UPLOAD_DIRECTORY: /uploads
+      API_LIMIT: "30"
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/config:/config
+      - ${DATA}/uploads:/uploads
+    depends_on:
+      postiz_db:
+        condition: service_healthy
+      postiz_redis:
+        condition: service_healthy
+      postiz_temporal:
+        condition: service_healthy
+    restart: unless-stopped
+  postiz_db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postiz
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: postiz
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postiz -d postiz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  postiz_redis:
+    image: redis:7.2
+    volumes:
+      - ${DATA}/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  postiz_temporal_es:
+    image: elasticsearch:7.17.27
+    environment:
+      - cluster.routing.allocation.disk.threshold_enabled=true
+      - cluster.routing.allocation.disk.watermark.low=512mb
+      - cluster.routing.allocation.disk.watermark.high=256mb
+      - cluster.routing.allocation.disk.watermark.flood_stage=128mb
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms256m -Xmx256m
+      - xpack.security.enabled=false
+      - TZ=${TZ}
+    volumes:
+      - ${DATA}/temporal-es:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped
+  postiz_temporal_db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: temporal
+      POSTGRES_PASSWORD: ${TEMPORAL_DB_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/temporal-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U temporal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  postiz_temporal:
+    image: temporalio/auto-setup:1.28.1
+    environment:
+      - DB=postgres12
+      - DB_PORT=5432
+      - POSTGRES_USER=temporal
+      - POSTGRES_PWD=${TEMPORAL_DB_PASSWORD}
+      - POSTGRES_SEEDS=postiz_temporal_db
+      - DYNAMIC_CONFIG_FILE_PATH=config/dynamicconfig/development-sql.yaml
+      - ENABLE_ES=true
+      - ES_SEEDS=postiz_temporal_es
+      - ES_VERSION=v7
+      - TEMPORAL_NAMESPACE=default
+      - TZ=${TZ}
+    volumes:
+      - ${DATA}/dynamicconfig:/etc/temporal/config/dynamicconfig
+    depends_on:
+      postiz_temporal_db:
+        condition: service_healthy
+      postiz_temporal_es:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "temporal", "operator", "cluster", "health", "--address", "postiz_temporal:7233"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+'''
+
+[[files]]
+path = "dynamicconfig/development-sql.yaml"
+text = """
+limit.maxIDLength:
+  - value: 255
+    constraints: {}
+system.forceSearchAttributesCacheRefreshOnRead:
+  - value: true
+    constraints: {}
+"""
+
+[owners]
+"temporal-es" = "1000:0"

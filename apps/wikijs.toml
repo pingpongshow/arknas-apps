@@ -1,0 +1,53 @@
+title = "Wiki.js"
+kind = "Server"
+about = "A wiki for notes, manuals and knowledge, written in the browser, with search and rights for each page."
+note = "It is two containers that belong together: the wiki and its database. Sign in as admin@example.com with the password below, then change both."
+show = ["ADMIN"]
+maker = "Requarks"
+licence = "AGPL-3.0"
+source = "https://github.com/requarks/wiki"
+docs = "https://docs.js.wiki"
+help = "https://github.com/requarks/wiki/discussions"
+
+[group]
+icons = { database = "postgres" }
+project = "https://js.wiki"
+env = '''
+PORT=3000
+DATA={data}
+PASSWORD={secret}
+ADMIN={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  wiki:
+    image: ghcr.io/requarks/wiki:3
+    user: "99:100"
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    volumes:
+      - ${DATA}/wiki:/wiki/data
+    environment:
+      TZ: ${TZ}
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_USER: wiki
+      DB_PASS: ${PASSWORD}
+      DB_NAME: wiki
+      DB_SSL: "false"
+      ADMIN_PASS: ${ADMIN}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: wiki
+      POSTGRES_USER: wiki
+      POSTGRES_PASSWORD: ${PASSWORD}
+    restart: unless-stopped
+'''

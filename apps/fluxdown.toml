@@ -1,0 +1,28 @@
+title = "FluxDown"
+kind = "Downloads"
+about = "A multi-protocol download manager with a web page: HTTP, FTP, BitTorrent and magnet links, eD2K, HLS streams and more."
+maker = "zerx-lab"
+licence = "AGPL-3.0"
+source = "https://github.com/zerx-lab/FluxDown"
+docs = "https://github.com/zerx-lab/FluxDown#readme"
+
+[app]
+image = "ghcr.io/zerx-lab/fluxdown-server:latest"
+web = "http://[IP]:[PORT:17800]/"
+[app.pages]
+project = "https://github.com/zerx-lab/FluxDown"
+[[app.ports]]
+outside = 17800
+inside = 17800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/root/Downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

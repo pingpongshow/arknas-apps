@@ -1,0 +1,66 @@
+title = "RClone Manager"
+kind = "Files"
+about = "A web front end for rclone: set up cloud remotes, browse and preview their files, copy, sync and mount, serve them over WebDAV, SFTP or HTTP, and build scheduled multi-step workflows."
+note = "Set a user and password below before opening it from other computers. Cloud sign-ins that open a browser need the docs' tip for remote servers."
+maker = "Zarestia-Dev"
+licence = "GPL-3.0"
+source = "https://github.com/Zarestia-Dev/rclone-manager"
+docs = "https://github.com/Zarestia-Dev/rclone-manager/blob/master/backend/server/README.md"
+
+[app]
+image = "ghcr.io/zarestia-dev/rclone-manager:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--init --stop-timeout 30"
+[app.pages]
+project = "https://github.com/Zarestia-Dev/rclone-manager"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "App settings and rclone"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "rclone.conf"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/srv/files"
+title = "Your files"
+required = true
+[[app.variables]]
+name = "HOME"
+value = "/srv/files"
+title = "Home folder in the file browser"
+advanced = true
+[[app.variables]]
+name = "RCLONE_MANAGER_USER"
+value = "admin"
+title = "User"
+[[app.variables]]
+name = "RCLONE_MANAGER_PASS"
+value = ""
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

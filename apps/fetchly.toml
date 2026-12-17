@@ -1,0 +1,36 @@
+title = "Fetchly"
+kind = "Downloads"
+about = "Downloads videos and audio from YouTube, TikTok, Instagram and Facebook through a web page."
+note = "Its page is open until you make the admin account under Settings, Security, so do that at once."
+maker = "Gill-Bates"
+licence = "MIT"
+source = "https://github.com/Gill-Bates/fetchly"
+docs = "https://github.com/Gill-Bates/fetchly#readme"
+
+[app]
+image = "giiibates/fetchly:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/Gill-Bates/fetchly"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Downloads and settings"
+advanced = true
+[[app.variables]]
+name = "FETCHLY_SECRET_KEY"
+value = "{secret}"
+title = "Secret key"
+secret = true
+required = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

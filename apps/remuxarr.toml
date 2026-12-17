@@ -1,0 +1,55 @@
+title = "Remuxarr"
+kind = "Media"
+about = "Tidies a Sonarr and Radarr library for better playback without re-encoding video: removes unwanted audio and subtitle tracks, sets defaults and fixes containers."
+note = "Mount the library at the same paths Sonarr and Radarr use where you can. The recycle folder lets you put removed tracks back."
+maker = "thetvliam"
+licence = "MIT"
+source = "https://github.com/thetvliam/remuxarr"
+docs = "https://github.com/thetvliam/remuxarr#readme"
+
+[app]
+image = "thetvliam/remuxarr:latest"
+web = "http://[IP]:[PORT:9191]/"
+[app.pages]
+project = "https://github.com/thetvliam/remuxarr"
+[[app.ports]]
+outside = 9191
+inside = 9191
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media/movies"
+title = "Films"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/media/tv"
+title = "Series"
+required = true
+[[app.folders]]
+outside = "{data}/recycle"
+inside = "/recycle"
+title = "Removed tracks"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

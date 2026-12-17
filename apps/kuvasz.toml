@@ -1,0 +1,55 @@
+title = "Kuvasz"
+kind = "Server"
+about = "Watches websites and services: uptime and response time checks over HTTP, DNS and more, SSL certificate expiry, status pages, and alerts to email, Slack, Discord, Telegram and others."
+note = "It is two containers that belong together: Kuvasz and its database. Sign in as admin with the password from this group's settings (ADMIN_PASSWORD)."
+show = ["ADMIN_PASSWORD"]
+maker = "Kuvasz Uptime"
+licence = "AGPL-3.0"
+source = "https://github.com/kuvasz-uptime/kuvasz"
+docs = "https://kuvasz-uptime.dev"
+
+[group]
+icons = { kuvasz-db = "postgres" }
+project = "https://kuvasz-uptime.dev"
+env = '''
+PORT=8136
+DATA={data}
+DB_PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  kuvasz:
+    image: kuvaszmonitoring/kuvasz:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      TZ: ${TZ}
+      DATABASE_HOST: kuvasz-db
+      DATABASE_NAME: kuvasz
+      DATABASE_USER: kuvasz
+      DATABASE_PASSWORD: ${DB_PASSWORD}
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    depends_on:
+      kuvasz-db:
+        condition: service_healthy
+    restart: unless-stopped
+  kuvasz-db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: kuvasz
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: kuvasz
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kuvasz -d kuvasz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

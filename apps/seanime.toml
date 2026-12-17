@@ -1,0 +1,51 @@
+title = "Seanime"
+kind = "Media"
+about = "An anime media server and tracker: scans your anime library, matches it with AniList, tracks progress, plays and transcodes in the browser, reads manga, and finds new episodes through torrent and debrid clients you set up."
+note = "Open its page and sign in to AniList from there. Mount your anime library at /anime."
+maker = "5rahim"
+packer = "hawwwwwk"
+licence = "GPL-3.0"
+source = "https://github.com/5rahim/seanime"
+docs = "https://github.com/hawwwwwk/seanime-docker#readme"
+
+[app]
+image = "ethxn/seanime:latest"
+web = "http://[IP]:[PORT:43211]/"
+[app.pages]
+project = "https://seanime.app/"
+[[app.ports]]
+outside = 43211
+inside = 43211
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/anime"
+title = "Anime library"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "SEANIME_SERVER_HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

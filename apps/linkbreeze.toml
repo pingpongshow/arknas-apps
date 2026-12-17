@@ -1,0 +1,29 @@
+title = "LinkBreeze"
+kind = "Server"
+about = "A link page like Linktree on your own server: several pages, themes, imports from other services and analytics that respect privacy."
+note = "The first visit runs a short setup wizard for the admin."
+maker = "OmniRise"
+licence = "MIT"
+source = "https://github.com/OmniRise/LinkBreeze"
+docs = "https://github.com/OmniRise/LinkBreeze#readme"
+
+[app]
+image = "omnirise/linkbreeze:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/OmniRise/LinkBreeze"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its pages and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,44 @@
+title = "VoidLLM"
+kind = "Server"
+about = "An OpenAI-compatible gateway in front of Ollama, vLLM, OpenAI, Anthropic and other providers, with routing, keys, usage limits and a web page."
+note = "Some features need a paid Enterprise licence."
+show = ["VOIDLLM_ADMIN_KEY"]
+maker = "VoidMind"
+licence = "BUSL-1.1"
+source = "https://github.com/voidmind-io/voidllm"
+docs = "https://github.com/voidmind-io/voidllm#readme"
+
+[app]
+image = "ghcr.io/voidmind-io/voidllm:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://voidllm.ai"
+[[app.ports]]
+outside = 8101
+inside = 8080
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "VOIDLLM_ENCRYPTION_KEY"
+value = "{secret}AAAAAAAAAAAAAAAAA="
+title = "Encryption key"
+help = "Keep a copy: without it stored API keys can't be read."
+secret = true
+advanced = true
+[[app.variables]]
+name = "VOIDLLM_ADMIN_KEY"
+value = "{secret}{secret}"
+title = "Admin key"
+help = "Used for the first sign-in."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

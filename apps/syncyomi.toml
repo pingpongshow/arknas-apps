@@ -1,0 +1,29 @@
+title = "SyncYomi"
+kind = "Media"
+about = "Keeps your manga library and reading progress the same on all devices running Mihon, TachiyomiSY and similar apps."
+note = "The first visit to its page makes the account; then make an API key for the apps."
+maker = "SyncYomi"
+licence = "GPL-2.0"
+source = "https://github.com/Syncyomi/syncyomi"
+docs = "https://github.com/Syncyomi/syncyomi#readme"
+
+[app]
+image = "ghcr.io/syncyomi/syncyomi:latest"
+web = "http://[IP]:[PORT:8282]/"
+[app.pages]
+project = "https://github.com/Syncyomi/syncyomi"
+[[app.ports]]
+outside = 8282
+inside = 8282
+protocol = "tcp"
+title = "Web page and sync"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

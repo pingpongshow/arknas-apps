@@ -1,0 +1,39 @@
+title = "Multi-Scrobbler"
+kind = "Media"
+about = "Collects what you listen to from Spotify, Plex, Jellyfin, Subsonic, Kodi and many more, and scrobbles it to Last.fm, ListenBrainz, Maloja and others."
+note = "Sources and scrobble targets are set as files in its settings folder or as variables; its docs list them. The page shows their state."
+maker = "FoxxMD"
+licence = "MIT"
+source = "https://github.com/FoxxMD/multi-scrobbler"
+docs = "https://foxxmd.github.io/multi-scrobbler/docs/configuration/"
+
+[app]
+image = "foxxmd/multi-scrobbler:latest"
+web = "http://[IP]:[PORT:9078]/"
+[app.pages]
+project = "https://foxxmd.github.io/multi-scrobbler/"
+[[app.ports]]
+outside = 9078
+inside = 9078
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

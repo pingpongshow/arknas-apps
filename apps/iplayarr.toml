@@ -1,0 +1,76 @@
+title = "iPlayarr"
+kind = "Downloads"
+about = "Lets Sonarr and Radarr get programmes from BBC iPlayer with get_iplayer: it acts as their indexer and download client."
+note = "First sign-in is admin and password; change it. Add it to Sonarr and Radarr from its Apps page. Give Sonarr and Radarr the finished folder at the same path."
+show = ["API_KEY"]
+maker = "Nikorag"
+licence = "GPL-3.0"
+source = "https://github.com/Nikorag/iplayarr"
+docs = "https://github.com/Nikorag/iplayarr#readme"
+
+[app]
+image = "nikorag/iplayarr:latest"
+web = "http://[IP]:[PORT:4404]/"
+[app.pages]
+project = "https://github.com/Nikorag/iplayarr"
+[[app.ports]]
+outside = 4404
+inside = 4404
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/data"
+title = "Cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/incomplete"
+title = "Downloads in progress"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/complete"
+title = "Finished downloads"
+required = true
+[[app.variables]]
+name = "API_KEY"
+value = "{secret}"
+title = "API key"
+secret = true
+[[app.variables]]
+name = "DOWNLOAD_DIR"
+value = "/incomplete"
+title = "Downloads in progress"
+advanced = true
+[[app.variables]]
+name = "COMPLETE_DIR"
+value = "/complete"
+title = "Finished downloads"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,78 @@
+title = "Beltr"
+kind = "Media"
+about = "Karaoke night from your own music: strips the vocals with local AI, shows word-synced lyrics on the TV, and lets guests queue songs and sing into their phones."
+note = "Needs a paid Beltr licence key. Imported songs are copied to the karaoke library, about 60 to 120 MB each. Phone microphones need its https port, which has its own certificate."
+maker = "casavargas"
+licence = "Proprietary, paid licence"
+source = "https://beltr.app/"
+docs = "https://beltr.app/"
+
+[app]
+image = "ghcr.io/casavargas/beltr:latest"
+web = "http://[IP]:[PORT:8477]/"
+[app.pages]
+project = "https://beltr.app/"
+[[app.ports]]
+outside = 8477
+inside = 8477
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8478
+inside = 8478
+protocol = "tcp"
+title = "Web page (https, for microphones)"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Your music"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Database, settings and lyrics"
+advanced = true
+[[app.folders]]
+outside = "{data}/library"
+inside = "/library"
+title = "Karaoke library"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/cache"
+title = "AI models"
+advanced = true
+[[app.variables]]
+name = "BELTR_LICENSE_KEY"
+value = ""
+title = "Licence key"
+secret = true
+required = true
+[[app.variables]]
+name = "KARAOKE_HOST_PIN"
+value = ""
+title = "Host PIN for phones"
+secret = true
+[[app.variables]]
+name = "AUTH_PASSWORD"
+value = ""
+title = "Password for the TV and dashboard"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

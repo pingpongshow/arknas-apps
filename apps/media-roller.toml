@@ -1,0 +1,24 @@
+title = "Media Roller"
+kind = "Downloads"
+about = "A mobile-friendly page for downloading videos from social media and video sites with yt-dlp and ffmpeg; also a direct /api/download?url= link."
+note = "It has no sign-in, so keep it on your own network. The project states no licence."
+maker = "rroller"
+licence = "No licence given"
+source = "https://github.com/rroller/media-roller"
+docs = "https://github.com/rroller/media-roller#readme"
+
+[app]
+image = "ghcr.io/rroller/media-roller:latest"
+web = "http://[IP]:[PORT:3094]/"
+[app.pages]
+project = "https://github.com/rroller/media-roller"
+[[app.ports]]
+outside = 3094
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/download"
+title = "Downloads"
+required = true

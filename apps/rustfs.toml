@@ -1,0 +1,52 @@
+title = "RustFS"
+kind = "Files"
+about = "Object storage that speaks S3, for backups and programs that keep files in buckets, with a console page."
+note = "Sign in to its console with the access key and secret key below."
+maker = "RustFS"
+licence = "Apache-2.0"
+source = "https://github.com/rustfs/rustfs"
+docs = "https://docs.rustfs.com"
+
+[app]
+image = "rustfs/rustfs:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:9001]/"
+[app.pages]
+project = "https://rustfs.com"
+[[app.ports]]
+outside = 9000
+inside = 9000
+protocol = "tcp"
+title = "S3"
+[[app.ports]]
+outside = 9001
+inside = 9001
+protocol = "tcp"
+title = "Console"
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Buckets"
+required = true
+[[app.variables]]
+name = "RUSTFS_ACCESS_KEY"
+value = "admin"
+title = "Access key"
+[[app.variables]]
+name = "RUSTFS_SECRET_KEY"
+value = "{secret}"
+title = "Secret key"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "RUSTFS_CONSOLE_ENABLE"
+value = "true"
+title = "Console"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

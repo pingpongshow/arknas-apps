@@ -1,0 +1,35 @@
+title = "DDNS Updater"
+kind = "Server"
+about = "Keeps names at more than 50 DNS providers pointing to your home, and shows their state on a page."
+note = "Write your names into config.json in its folder; its docs show one for each provider."
+maker = "DDNS Updater"
+licence = "MIT"
+source = "https://github.com/qdm12/ddns-updater"
+docs = "https://github.com/qdm12/ddns-updater#configuration"
+
+[app]
+image = "qmcgaw/ddns-updater:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/qdm12/ddns-updater"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/updater/data"
+title = "Its settings"
+help = "config.json is here."
+[[app.variables]]
+name = "PERIOD"
+value = "5m"
+title = "How often it looks"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

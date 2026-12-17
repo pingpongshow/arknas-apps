@@ -1,0 +1,53 @@
+title = "Nominatim"
+kind = "Server"
+about = "Finds places on OpenStreetMap by name and address, and addresses by place, for maps and other programs, from your own copy of the map data."
+note = "The first start imports the region you choose, which can take hours and many GB of memory and disk; start with a small region from Geofabrik."
+maker = "OpenStreetMap"
+packer = "mediagis"
+licence = "GPL-3.0"
+source = "https://github.com/osm-search/Nominatim"
+docs = "https://github.com/mediagis/nominatim-docker/tree/master/5.3"
+
+[app]
+image = "mediagis/nominatim:5.3"
+web = "http://[IP]:[PORT:8176]/"
+options = "--shm-size=1g"
+[app.pages]
+project = "https://nominatim.org"
+[[app.ports]]
+outside = 8176
+inside = 8080
+protocol = "tcp"
+title = "Search API"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/var/lib/postgresql/16/main"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/flatnode"
+inside = "/nominatim/flatnode"
+title = "Node cache"
+advanced = true
+[[app.variables]]
+name = "PBF_URL"
+value = ""
+title = "Map data address"
+help = "Such as https://download.geofabrik.de/europe/monaco-latest.osm.pbf."
+required = true
+[[app.variables]]
+name = "REPLICATION_URL"
+value = ""
+title = "Updates address"
+help = "Optional, such as https://download.geofabrik.de/europe/monaco-updates/."
+[[app.variables]]
+name = "NOMINATIM_PASSWORD"
+value = "{secret}"
+title = "Database password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

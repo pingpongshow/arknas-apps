@@ -1,0 +1,54 @@
+title = "Pypiron"
+kind = "Server"
+about = "A PyPI server in one binary: hosts your private packages, mirrors an allowlist of public ones, proxies the rest of PyPI and checks packages for malware."
+show = ["PYPIRON_ADMIN_PASS"]
+maker = "Blackthorn Interstellar"
+licence = "MIT"
+source = "https://github.com/blackthorn-interstellar/pypiron"
+docs = "https://pypiron.com"
+
+[app]
+image = "ghcr.io/blackthorn-interstellar/pypiron:latest"
+web = "http://[IP]:[PORT:8253]/"
+user = "99:100"
+[app.pages]
+project = "https://pypiron.com"
+[[app.ports]]
+outside = 8253
+inside = 8080
+protocol = "tcp"
+title = "Web page and index"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Packages"
+[[app.variables]]
+name = "PYPIRON_ADMIN_USER"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "PYPIRON_ADMIN_PASS"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "PYPIRON_READ_USER"
+value = ""
+title = "Read-only user"
+advanced = true
+[[app.variables]]
+name = "PYPIRON_READ_PASS"
+value = ""
+title = "Read-only password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PYPIRON_PROXY_UPSTREAM"
+value = ""
+title = "Upstream index"
+advanced = true
+[[app.variables]]
+name = "PYPIRON_SPOOL_DIR"
+value = "/data/spool"
+title = "Spool folder"
+advanced = true

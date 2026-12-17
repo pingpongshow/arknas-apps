@@ -1,0 +1,66 @@
+title = "Portabase"
+kind = "Server"
+about = "Backs up and restores your databases (PostgreSQL, MySQL, MariaDB, MongoDB, SQLite and more) on a schedule, to local folders or S3, from one dashboard."
+note = "Sign in with the email address and password from the settings. Backups run through Portabase agents placed beside each database, which connect to this dashboard with a key it gives."
+show = ["AUTH_DEFAULT_PASSWORD"]
+maker = "Portabase"
+licence = "Apache-2.0"
+source = "https://github.com/Portabase/portabase"
+docs = "https://portabase.io/docs/dashboard/setup"
+
+[app]
+image = "portabase/portabase:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://portabase.io"
+[[app.ports]]
+outside = 8887
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and backups"
+[[app.variables]]
+name = "AUTH_DEFAULT_USER"
+value = ""
+title = "Administrator's email address"
+required = true
+[[app.variables]]
+name = "AUTH_DEFAULT_PASSWORD"
+value = "{secret}"
+title = "Administrator password"
+secret = true
+[[app.variables]]
+name = "AUTH_DEFAULT_USER_NAME"
+value = "Admin"
+title = "Administrator name"
+advanced = true
+[[app.variables]]
+name = "AUTH_SIGNUP_ENABLED"
+value = "false"
+title = "Anyone can sign up"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "PROJECT_SECRET"
+value = "{secret}{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PROJECT_URL"
+value = "http://{host}:8887"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "PROJECT_NAME"
+value = "Portabase"
+title = "Name"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

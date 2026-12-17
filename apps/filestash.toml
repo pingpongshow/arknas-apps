@@ -1,0 +1,29 @@
+title = "Filestash"
+kind = "Files"
+about = "A file manager in the browser for many kinds of storage: SFTP, S3, WebDAV, FTP, Git and more."
+note = "The first visit to /admin sets its password."
+maker = "Filestash"
+licence = "AGPL-3.0"
+source = "https://github.com/mickael-kerjean/filestash"
+docs = "https://www.filestash.app/docs/"
+
+[app]
+image = "machines/filestash:latest"
+web = "http://[IP]:[PORT:8334]/admin"
+[app.pages]
+project = "https://www.filestash.app"
+[[app.ports]]
+outside = 8334
+inside = 8334
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data/state"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

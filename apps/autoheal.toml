@@ -1,0 +1,34 @@
+title = "Autoheal"
+kind = "Server"
+about = "Restarts containers whose health check says they are unhealthy."
+note = "It can control Docker on this server. No web page. It watches every container with a health check; set the label to autoheal to watch only containers with the label autoheal=true."
+maker = "willfarrell"
+licence = "MIT"
+source = "https://github.com/willfarrell/docker-autoheal"
+docs = "https://github.com/willfarrell/docker-autoheal#readme"
+
+[app]
+image = "willfarrell/autoheal:latest"
+[app.pages]
+project = "https://github.com/willfarrell/docker-autoheal"
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "Where Docker is asked."
+advanced = true
+[[app.variables]]
+name = "AUTOHEAL_CONTAINER_LABEL"
+value = "all"
+title = "Which containers"
+help = "all, or a label name such as autoheal."
+[[app.variables]]
+name = "AUTOHEAL_INTERVAL"
+value = "5"
+title = "Seconds between checks"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

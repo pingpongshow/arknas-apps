@@ -1,0 +1,29 @@
+title = "Filmhound"
+kind = "Media"
+about = "Film and TV recommendations built from your own Plex library, ratings and watch history, with Letterboxd and Trakt; a list to browse, never automatic downloads, and each pick says why."
+note = "A setup walkthrough connects Plex and asks for a free TMDB key."
+maker = "ShadeRF"
+licence = "AGPL-3.0"
+source = "https://github.com/ShadeRF/filmhound"
+docs = "https://github.com/ShadeRF/filmhound#readme"
+
+[app]
+image = "ghcr.io/shaderf/filmhound:latest"
+web = "http://[IP]:[PORT:8788]/"
+[app.pages]
+project = "https://github.com/ShadeRF/filmhound"
+[[app.ports]]
+outside = 8788
+inside = 8788
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, cache and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

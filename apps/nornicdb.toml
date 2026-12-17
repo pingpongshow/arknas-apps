@@ -1,0 +1,51 @@
+title = "NornicDB"
+kind = "Server"
+about = "A graph database that speaks Neo4j's Bolt and Cypher, with built-in vector search and embeddings for AI memory and retrieval."
+note = "Sign in as admin with the password in the sign-in setting. Neo4j clients connect on port 7687."
+maker = "orneryd"
+licence = "MIT"
+source = "https://github.com/orneryd/NornicDB"
+docs = "https://github.com/orneryd/NornicDB/blob/main/docs/start.md"
+
+[app]
+image = "timothyswt/nornicdb-cpu-bge:latest"
+web = "http://[IP]:[PORT:7474]/"
+[app.pages]
+project = "https://github.com/orneryd/NornicDB"
+[[app.ports]]
+outside = 7474
+inside = 7474
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 7687
+inside = 7687
+protocol = "tcp"
+title = "Bolt for clients"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "NORNICDB_NO_AUTH"
+value = "false"
+title = "No sign-in"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "NORNICDB_AUTH"
+value = "admin:{secret}"
+title = "Sign-in, user:password"
+secret = true
+[[app.variables]]
+name = "NORNICDB_AUTH_JWT_SECRET"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

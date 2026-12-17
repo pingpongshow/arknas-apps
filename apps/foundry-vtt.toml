@@ -1,0 +1,57 @@
+title = "Foundry Virtual Tabletop"
+kind = "Games"
+about = "A virtual tabletop for role-playing games: maps with lighting and fog of war, character sheets, dice, audio and video, for many game systems, played in the browser."
+note = "Needs a bought Foundry licence. Signs in to your foundryvtt.com account to download Foundry at each start; or use Download link instead. Players join at port 30000; forward it on your router for players outside."
+maker = "Foundry Gaming"
+packer = "felddy"
+licence = "Proprietary, paid licence"
+source = "https://github.com/felddy/foundryvtt-docker"
+docs = "https://github.com/felddy/foundryvtt-docker#readme"
+
+[app]
+image = "felddy/foundryvtt:release"
+user = "99:100"
+web = "http://[IP]:[PORT:30000]/"
+[app.pages]
+project = "https://foundryvtt.com/"
+[[app.ports]]
+outside = 30000
+inside = 30000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Worlds, settings and downloads"
+advanced = true
+[[app.variables]]
+name = "FOUNDRY_USERNAME"
+value = ""
+title = "foundryvtt.com user"
+[[app.variables]]
+name = "FOUNDRY_PASSWORD"
+value = ""
+title = "foundryvtt.com password"
+secret = true
+[[app.variables]]
+name = "FOUNDRY_RELEASE_URL"
+value = ""
+title = "Download link"
+help = "A timed link from your foundryvtt.com profile, instead of the user and password."
+secret = true
+advanced = true
+[[app.variables]]
+name = "FOUNDRY_ADMIN_KEY"
+value = ""
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "CONTAINER_CACHE"
+value = "/data/container_cache"
+title = "Download cache inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

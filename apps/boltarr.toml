@@ -1,0 +1,31 @@
+title = "Boltarr"
+kind = "Server"
+about = "Maps and watches your home network: scans subnets with nmap on a schedule, tracks what changes, notices hosts going offline and draws the network."
+note = "Uses the server's own network, as its docs require to scan the network; its page is on port 12100. The first visit asks for an admin password. Scan only networks you own."
+maker = "brq-ae"
+licence = "Apache-2.0"
+source = "https://github.com/brq-ae/boltarr"
+docs = "https://github.com/brq-ae/boltarr#readme"
+
+[app]
+network = "host"
+image = "brqae/boltarr:latest"
+web = "http://[IP]:[PORT:12100]/"
+options = "--cap-add NET_RAW --cap-add NET_ADMIN"
+[app.pages]
+project = "https://github.com/brq-ae/boltarr"
+[[app.ports]]
+outside = 12100
+inside = 12100
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

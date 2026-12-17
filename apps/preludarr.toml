@@ -1,0 +1,38 @@
+title = "Preludarr"
+kind = "Media"
+about = "Finds the opening or theme song for each anime, TV show and film and saves it as theme.mp3 in the title's folder for media servers to play."
+maker = "shedman214"
+licence = "GPL-3.0"
+source = "https://github.com/shedman214/preludarr"
+docs = "https://github.com/shedman214/preludarr#readme"
+
+[app]
+image = "ghcr.io/shedman214/preludarr:latest"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://github.com/shedman214/preludarr"
+[[app.ports]]
+outside = 8788
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media/tv_shows"
+title = "TV shows"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/media/movies"
+title = "Films"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

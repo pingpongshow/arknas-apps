@@ -1,0 +1,45 @@
+title = "QBDL.Web"
+kind = "Media"
+about = "Downloads music from Qobuz with your own subscription, as MP3 320 or FLAC up to 24-bit/192 kHz, with tags and covers, through a web page with accounts managed by an administrator."
+note = "Signs in to your Qobuz account; needs a paid Qobuz subscription. Open its page to make the administrator."
+maker = "Corrosive35"
+licence = "MIT"
+source = "https://github.com/Corrosive35/QBDL.Web"
+docs = "https://github.com/Corrosive35/QBDL.Web#readme"
+
+[app]
+image = "thimble9057/qobuzdlx.web:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Corrosive35/QBDL.Web"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Music"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, accounts and keys"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

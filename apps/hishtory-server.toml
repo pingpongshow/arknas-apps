@@ -1,0 +1,45 @@
+title = "hiSHtory Server"
+kind = "Server"
+about = "Keeps your shell history from all your computers in one place, encrypted, searchable with the hishtory command."
+note = "It has no page. On each computer set HISHTORY_SERVER to http://this-server:8080 before hishtory init."
+maker = "hiSHtory"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://github.com/ddworken/hishtory"
+docs = "https://docs.linuxserver.io/images/docker-hishtory-server"
+
+[app]
+image = "lscr.io/linuxserver/hishtory-server:latest"
+[app.pages]
+project = "https://hishtory.dev"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "HISHTORY_SQLITE_DB"
+value = "/config/hishtory.db"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

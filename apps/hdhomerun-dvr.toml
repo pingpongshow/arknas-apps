@@ -1,0 +1,24 @@
+title = "HDHomeRun DVR"
+kind = "Media"
+about = "Runs SiliconDust's HDHomeRun DVR recording engine, so HDHomeRun tuners record TV to this server."
+note = "Uses host networking, which its docs need for finding tuners. SiliconDust's DVR service needs a paid subscription. Set it up from the HDHomeRun app."
+maker = "Yoshiofthewire"
+licence = "GPL-2.0"
+source = "https://github.com/Yoshiofthewire/docker-hdhomerundvr"
+docs = "https://github.com/Yoshiofthewire/docker-hdhomerundvr#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/yoshiofthewire/docker-hdhomerundvr:latest"
+[app.pages]
+project = "https://github.com/Yoshiofthewire/docker-hdhomerundvr"
+[[app.folders]]
+outside = ""
+inside = "/hdhomerun"
+title = "Recordings"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

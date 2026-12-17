@@ -1,0 +1,40 @@
+title = "ps3netsrv"
+kind = "Games"
+about = "Serves game backups from a folder to a PlayStation 3 running webMAN MOD or multiMAN over the network."
+note = "No web page. Set the server's address in webMAN MOD's settings."
+maker = "aldostools"
+packer = "shawly"
+licence = "GPL-3.0"
+source = "https://github.com/shawly/docker-ps3netsrv"
+docs = "https://github.com/shawly/docker-ps3netsrv#readme"
+
+[app]
+image = "shawly/ps3netsrv:latest"
+[app.pages]
+project = "https://github.com/aldostools/webMAN-MOD"
+[[app.ports]]
+outside = 38008
+inside = 38008
+protocol = "tcp"
+title = "For the PS3"
+[[app.folders]]
+outside = ""
+inside = "/games"
+title = "Games folder"
+help = "With the folders PS3ISO, GAMES and others below it."
+required = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

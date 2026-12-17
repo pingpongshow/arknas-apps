@@ -1,0 +1,44 @@
+title = "Homepage"
+kind = "Server"
+about = "A fast start page for your programs and services, with live widgets for more than 100 of them, set in YAML files."
+note = "Change it in the YAML files in its folder; they are made at the first start. If you open it by another address, add it to Allowed addresses."
+maker = "Homepage"
+licence = "GPL-3.0"
+source = "https://github.com/gethomepage/homepage"
+docs = "https://gethomepage.dev"
+
+[app]
+image = "ghcr.io/gethomepage/homepage:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://gethomepage.dev"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Its settings"
+[[app.variables]]
+name = "HOMEPAGE_ALLOWED_HOSTS"
+value = "{host}:3000"
+title = "Allowed addresses"
+help = "Addresses with port it may be opened by, with commas."
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

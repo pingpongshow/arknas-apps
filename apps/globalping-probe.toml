@@ -1,0 +1,24 @@
+title = "Globalping probe"
+kind = "Server"
+about = "Joins the Globalping network as a probe, so that people anywhere can run ping, traceroute, DNS and HTTP tests from your location."
+note = "Uses the host's network, as its docs require. An adoption token from a Globalping account ties the probe to it and earns credits."
+maker = "jsDelivr"
+licence = "ISC"
+source = "https://github.com/jsdelivr/globalping-probe"
+docs = "https://github.com/jsdelivr/globalping-probe#readme"
+
+[app]
+image = "globalping/globalping-probe:latest"
+network = "host"
+[app.pages]
+project = "https://globalping.io"
+[[app.variables]]
+name = "GP_ADOPTION_TOKEN"
+value = ""
+title = "Adoption token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

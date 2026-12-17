@@ -1,0 +1,55 @@
+title = "AutoCompress"
+kind = "Files"
+about = "Scans folders on a schedule and packs each sub-folder into its own RAR archive, with compression level and recovery record settings."
+maker = "rcodehub"
+licence = "MIT"
+source = "https://github.com/rcodehub/AutoCompress"
+docs = "https://github.com/rcodehub/AutoCompress#readme"
+
+[app]
+image = "ghcr.io/rcodehub/autocompress:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--security-opt=no-new-privileges:true"
+[app.pages]
+project = "https://github.com/rcodehub/AutoCompress"
+[[app.ports]]
+outside = 8845
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and history"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/source"
+title = "Folders to compress"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/output"
+title = "Archive output"
+required = true
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/trash"
+title = "Trash"
+required = true
+advanced = true
+[[app.variables]]
+name = "UI_USERNAME"
+value = "admin"
+title = "User"
+[[app.variables]]
+name = "UI_PASSWORD"
+value = ""
+title = "Password (blank for no sign-in)"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

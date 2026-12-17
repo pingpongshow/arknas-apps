@@ -1,0 +1,56 @@
+title = "Urban Terror server"
+kind = "Games"
+about = "A dedicated server for Urban Terror, the free team shooter on the Quake III engine."
+note = "The game files are downloaded at the first start. Settings are in server.cfg among its game files."
+maker = "FrozenSand"
+packer = "ich777"
+licence = "Free to play"
+source = "https://github.com/ich777/docker-urbanterror"
+docs = "https://github.com/ich777/docker-urbanterror#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ghcr.io/ich777/urbanterror:latest"
+[app.pages]
+project = "https://www.urbanterror.info/"
+[[app.ports]]
+outside = 27960
+inside = 27960
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/urbanterror"
+title = "Game files and settings"
+advanced = true
+[[app.variables]]
+name = "CONFIG_NAME"
+value = "server.cfg"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "START_PARAMS"
+value = ""
+title = "Extra start options"
+advanced = true
+[[app.variables]]
+name = "CHECK_FOR_UPDATES"
+value = "true"
+title = "Update at start"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true

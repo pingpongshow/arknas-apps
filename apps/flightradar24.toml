@@ -1,0 +1,46 @@
+title = "Flightradar24 Feeder"
+kind = "Home"
+about = "Shares aircraft positions from your own receiver with Flightradar24, for a free business account."
+note = "It reads from a receiver such as ADS-B Ultrafeeder or PiAware. Get a sharing key first by running fr24feed --signup in its console at Docker, as its docs show."
+maker = "SDR Enthusiasts"
+licence = "Feeder by Flightradar24, free to use"
+source = "https://github.com/sdr-enthusiasts/docker-flightradar24"
+docs = "https://github.com/sdr-enthusiasts/docker-flightradar24#readme"
+needs = ["An ADS-B receiver such as ADS-B Ultrafeeder."]
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-flightradar24:latest"
+web = "http://[IP]:[PORT:8754]/"
+[app.pages]
+project = "https://www.flightradar24.com/share-your-data"
+[[app.ports]]
+outside = 8754
+inside = 8754
+protocol = "tcp"
+title = "Feeder status page"
+[[app.variables]]
+name = "BEASTHOST"
+value = "{host}"
+title = "Receiver address"
+required = true
+[[app.variables]]
+name = "BEASTPORT"
+value = "30005"
+title = "Receiver port"
+advanced = true
+[[app.variables]]
+name = "FR24KEY"
+value = ""
+title = "Sharing key"
+secret = true
+required = true
+[[app.variables]]
+name = "MLAT"
+value = "no"
+title = "Join MLAT"
+choices = ["yes", "no"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

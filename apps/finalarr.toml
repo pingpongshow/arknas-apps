@@ -1,0 +1,56 @@
+title = "Finalarr"
+kind = "Media"
+about = "Tells you when a Sonarr season's finale has landed and when a season is complete, tracks announced seasons and postponed episodes, and sends notices through Apprise and a calendar feed."
+note = "Sign in with the API key, which is in its settings. Connect Sonarr in its settings and add its webhook to Sonarr."
+show = ["FINALARR_API_KEY"]
+maker = "Abrechen2"
+licence = "GPL-3.0"
+source = "https://github.com/Abrechen2/Finalarr"
+docs = "https://github.com/Abrechen2/Finalarr#readme"
+
+[app]
+image = "ghcr.io/abrechen2/finalarr:latest"
+web = "http://[IP]:[PORT:5790]/"
+options = "--stop-timeout 90"
+[app.pages]
+project = "https://github.com/Abrechen2/Finalarr"
+[[app.ports]]
+outside = 5790
+inside = 5790
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+[[app.variables]]
+name = "FINALARR_API_KEY"
+value = "{secret:len32}"
+title = "API key"
+help = "Signs in to its page and API."
+secret = true
+[[app.variables]]
+name = "FINALARR_SECRET_KEY"
+value = "{secret:base64url:32}"
+title = "Secret key"
+help = "Encrypts saved keys; keep it."
+secret = true
+advanced = true
+[[app.variables]]
+name = "FINALARR_WATCH_REGION"
+value = "US"
+title = "Watch region"
+help = "Country code such as US, GB or DE."
+advanced = true
+[[app.variables]]
+name = "FINALARR_TMDB_API_KEY"
+value = ""
+title = "TMDb API key"
+help = "Optional: earlier season news."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

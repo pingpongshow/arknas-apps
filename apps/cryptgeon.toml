@@ -1,0 +1,40 @@
+title = "cryptgeon"
+kind = "Files"
+about = "Shares notes and files that destroy themselves after a set number of views or a set time, encrypted in the browser so the server never sees them."
+note = "It is two containers that belong together: cryptgeon and a cache that keeps notes in memory only, so a restart wipes them. Browsers allow its encryption only over HTTPS, so put it behind a reverse proxy."
+maker = "cupcakearmy"
+licence = "MIT"
+source = "https://github.com/cupcakearmy/cryptgeon"
+docs = "https://github.com/cupcakearmy/cryptgeon#readme"
+
+[group]
+icons = { cache = "valkey" }
+project = "https://github.com/cupcakearmy/cryptgeon"
+env = '''
+PORT=8000
+SIZE_LIMIT=4 MiB
+'''
+compose = '''
+services:
+  app:
+    image: cupcakearmy/cryptgeon:v3
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      SIZE_LIMIT: ${SIZE_LIMIT}
+    depends_on: [cache]
+    restart: unless-stopped
+  cache:
+    image: valkey/valkey:7-alpine
+    command: valkey-server --save "" --appendonly no
+    tmpfs:
+      - /data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "SIZE_LIMIT"
+title = "Largest note"
+help = "For example 4 MiB."
+kind = "text"

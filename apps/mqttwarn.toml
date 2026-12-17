@@ -1,0 +1,62 @@
+title = "mqttwarn"
+kind = "Home"
+about = "Watches MQTT topics and passes messages on to over 70 services: email, Pushover, ntfy, Telegram, Slack, files, databases, HTTP calls and more, with filters and message templates."
+note = "No web page. It starts by logging every message under mqttwarn/# from the broker you give; add your services and topics in mqttwarn.ini in its folder, then restart it."
+maker = "mqtt-tools"
+licence = "EPL-2.0"
+source = "https://github.com/mqtt-tools/mqttwarn"
+docs = "https://mqttwarn.readthedocs.io/"
+
+[app]
+image = "ghcr.io/mqtt-tools/mqttwarn-full:latest"
+[app.pages]
+project = "https://mqttwarn.readthedocs.io/"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/mqttwarn"
+title = "Settings"
+[[app.variables]]
+name = "MQTT_HOST"
+value = "{host}"
+title = "MQTT broker address"
+help = "Read once, when the settings file is first written."
+[[app.variables]]
+name = "MQTTWARNINI"
+value = "/etc/mqttwarn/mqttwarn.ini"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "mqttwarn.ini"
+text = """
+[defaults]
+hostname     = '{env:MQTT_HOST}'
+port         = 1883
+username     = None
+password     = None
+clientid     = 'mqttwarn'
+lwt          = 'clients/mqttwarn'
+skipretained = False
+cleansession = False
+protocol     = 3
+logfile      = 'stream://sys.stderr'
+loglevel     = INFO
+launch       = log
+
+[config:log]
+targets = {
+    'info'   : [ 'info' ],
+    'error'  : [ 'error' ]
+  }
+
+[failover]
+targets = log:error
+
+[mqttwarn/#]
+targets = log:info
+"""

@@ -1,0 +1,34 @@
+title = "Jobify JobSpy"
+kind = "Server"
+about = "Job board search for Jobify: runs JobSpy to search LinkedIn, Indeed, Glassdoor and other boards, so Jobify's Find jobs page can import postings."
+note = "No web page. A companion for Jobify: enter this server's address on port 8000 and the key below in Jobify's Job search settings. Results are scraped from the boards."
+show = ["API_KEYS"]
+maker = "esg450"
+licence = "AGPL-3.0"
+source = "https://github.com/esg450/jobify"
+docs = "https://github.com/esg450/jobify#job-search"
+
+[app]
+image = "ghcr.io/esg450/jobify-jobspy:latest"
+[app.pages]
+project = "https://github.com/esg450/jobify"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "API"
+[[app.variables]]
+name = "API_KEYS"
+value = "{secret}"
+title = "API key"
+secret = true
+[[app.variables]]
+name = "MAX_RESULTS"
+value = "100"
+title = "Most results per board"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

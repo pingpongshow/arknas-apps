@@ -1,0 +1,64 @@
+title = "BackupDrill"
+kind = "Server"
+about = "Backs up a Supabase project's Postgres database, and optionally its Storage files, to an S3, Cloudflare R2 or Backblaze B2 bucket you own, on a schedule."
+note = "No web page; it runs backups on the cron schedule and writes to its log."
+maker = "backupdrill"
+licence = "MIT"
+source = "https://github.com/backupdrill/cli"
+docs = "https://github.com/backupdrill/cli#docker--scheduled-backups-on-your-own-server"
+
+[app]
+image = "ghcr.io/backupdrill/backupdrill:latest"
+[app.pages]
+project = "https://backupdrill.com"
+[[app.variables]]
+name = "BACKUPDRILL_CRON"
+value = "0 3 * * 0"
+title = "Schedule (cron)"
+[[app.variables]]
+name = "BACKUPDRILL_DATABASE_URL"
+value = ""
+title = "Database URL"
+secret = true
+[[app.variables]]
+name = "BACKUPDRILL_PROJECT_NAME"
+value = "supabase"
+title = "Project name"
+[[app.variables]]
+name = "BACKUPDRILL_S3_BUCKET"
+value = ""
+title = "Bucket"
+[[app.variables]]
+name = "BACKUPDRILL_S3_ENDPOINT"
+value = ""
+title = "Bucket endpoint"
+[[app.variables]]
+name = "BACKUPDRILL_S3_REGION"
+value = "auto"
+title = "Bucket region"
+[[app.variables]]
+name = "BACKUPDRILL_S3_ACCESS_KEY_ID"
+value = ""
+title = "Bucket access key ID"
+secret = true
+[[app.variables]]
+name = "BACKUPDRILL_S3_SECRET_ACCESS_KEY"
+value = ""
+title = "Bucket secret key"
+secret = true
+[[app.variables]]
+name = "BACKUPDRILL_PING_URL"
+value = ""
+title = "Healthchecks ping URL"
+secret = true
+advanced = true
+[[app.variables]]
+name = "BACKUPDRILL_SCHEMAS"
+value = "public"
+title = "Schemas"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

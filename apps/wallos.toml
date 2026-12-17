@@ -1,0 +1,34 @@
+title = "Wallos"
+kind = "Home"
+about = "Keeps track of your subscriptions and what they cost, with reminders before they renew."
+note = "The first visit to its page makes the first account."
+maker = "Wallos"
+licence = "GPL-3.0"
+source = "https://github.com/ellite/Wallos"
+docs = "https://github.com/ellite/Wallos#readme"
+
+[app]
+image = "bellamy/wallos:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://wallosapp.com"
+[[app.ports]]
+outside = 8282
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/var/www/html/db"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/logos"
+inside = "/var/www/html/images/uploads/logos"
+title = "Logos"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

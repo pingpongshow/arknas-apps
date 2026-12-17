@@ -1,0 +1,42 @@
+title = "Cloudflare DDNS"
+kind = "Server"
+about = "Keeps your domains at Cloudflare pointing at your home's changing internet address."
+note = "It has no page. Make an API token at Cloudflare that may edit DNS of your zone."
+maker = "cloudflare-ddns"
+licence = "GPL-3.0"
+source = "https://github.com/timothymiller/cloudflare-ddns"
+docs = "https://github.com/timothymiller/cloudflare-ddns#readme"
+needs = ["A domain at Cloudflare."]
+
+[app]
+image = "timothyjmiller/cloudflare-ddns:latest"
+[app.pages]
+project = "https://github.com/timothymiller/cloudflare-ddns"
+[[app.variables]]
+name = "CLOUDFLARE_API_TOKEN"
+value = ""
+title = "API token"
+secret = true
+required = true
+[[app.variables]]
+name = "DOMAINS"
+value = ""
+title = "Domains"
+help = "Such as example.com,home.example.com."
+required = true
+[[app.variables]]
+name = "PROXIED"
+value = "false"
+title = "Through Cloudflare's proxy"
+choices = ["false", "true"]
+[[app.variables]]
+name = "IP6_PROVIDER"
+value = "none"
+title = "IPv6"
+help = "none leaves IPv6 alone; it needs the server's own network."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

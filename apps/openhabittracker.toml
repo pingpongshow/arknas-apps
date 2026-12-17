@@ -1,0 +1,49 @@
+title = "OpenHabitTracker"
+kind = "Home"
+about = "Tracks habits, tasks and notes for one person or a household, with priorities, categories and a calendar view, and syncs with its apps."
+note = "Sign in with the name and password below."
+show = ["AppSettings__Password"]
+maker = "Jinjinov"
+licence = "GPL-3.0"
+source = "https://github.com/jinjinov/OpenHabitTracker"
+docs = "https://github.com/jinjinov/OpenHabitTracker#readme"
+
+[app]
+image = "jinjinov/openhabittracker:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://openhabittracker.net"
+[[app.ports]]
+outside = 5050
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/.OpenHabitTracker"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "AppSettings__UserName"
+value = "admin"
+title = "User name"
+[[app.variables]]
+name = "AppSettings__Email"
+value = "admin@example.com"
+title = "Email"
+[[app.variables]]
+name = "AppSettings__Password"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "AppSettings__JwtSecret"
+value = "{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

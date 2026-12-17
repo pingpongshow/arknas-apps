@@ -1,0 +1,63 @@
+title = "OpenRCT2 server"
+kind = "Games"
+about = "A multiplayer server for OpenRCT2, the open version of RollerCoaster Tycoon 2."
+note = "The game files are downloaded at the first start and can be large. It also needs the data files of RollerCoaster Tycoon 2, which you own, in its folder. The server password is Docker until changed below. Players join at port 11753."
+maker = "OpenRCT2"
+packer = "docker-openrct2-server"
+licence = "GPL-3.0"
+source = "https://github.com/ich777/docker-openrct2-server"
+docs = "https://github.com/ich777/docker-openrct2-server#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/openrct2server:latest"
+[app.pages]
+project = "https://openrct2.org"
+[[app.ports]]
+outside = 11753
+inside = 11753
+protocol = "tcp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/serverdata/serverfiles"
+title = "Game files and saves"
+advanced = true
+[[app.variables]]
+name = "GAME_CONFIG"
+value = "--password Docker"
+title = "Start options"
+help = "--password sets the server password."
+[[app.variables]]
+name = "GAME_VERSION"
+value = "latest"
+title = "Game version"
+[[app.variables]]
+name = "GAME_SAVE_NAME"
+value = "docker.sv6"
+title = "Save to load"
+[[app.variables]]
+name = "ADMIN_NAME"
+value = ""
+title = "Admin player name"
+advanced = true
+[[app.variables]]
+name = "ADMIN_HASH"
+value = ""
+title = "Admin key hash"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,52 @@
+title = "Satisfactory Map Renderer"
+kind = "Games"
+about = "Draws a Satisfactory save game as a zoomable map of the whole factory, with buildings, belts and statistics, to share in the browser."
+note = "Visitors only see the map. Sign in with the admin password below in the Save game tab, then drop a .sav file, fetch it from a running dedicated server or copy it over SSH."
+show = ["SMR_ADMIN_PASSWORD"]
+maker = "Tunefish92"
+licence = "MIT"
+source = "https://github.com/Tunefish92/SatisfactoryMapRenderer"
+docs = "https://github.com/Tunefish92/SatisfactoryMapRenderer#readme"
+
+[app]
+image = "ghcr.io/tunefish92/satisfactorymaprenderer:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Tunefish92/SatisfactoryMapRenderer"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Saves and map pictures"
+advanced = true
+[[app.variables]]
+name = "SMR_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "SMR_MAX_ZOOM"
+value = "9"
+title = "Most zoom"
+help = "Lower renders faster and uses less disk."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

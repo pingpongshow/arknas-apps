@@ -1,0 +1,98 @@
+title = "7 Days to Die server"
+kind = "Games"
+about = "A server for 7 Days to Die, the survival game with zombies, crafting and building."
+note = "Change the server in serverconfig.xml among its game files, then restart it. The game files are downloaded at the first start and can be large; that start takes a while."
+maker = "The Fun Pimps"
+packer = "docker-steamcmd-server"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-steamcmd-server/tree/7dtd"
+docs = "https://github.com/ich777/docker-steamcmd-server/tree/7dtd#readme"
+needs = ["At least 8 GB of memory.", "An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ghcr.io/ich777/steamcmd:7dtd"
+[app.pages]
+project = "https://7daystodie.com"
+[[app.ports]]
+outside = 26900
+inside = 26900
+protocol = "tcp"
+title = "For players"
+[[app.ports]]
+outside = 26900
+inside = 26900
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 26901
+inside = 26901
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 26902
+inside = 26902
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 26903
+inside = 26903
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web control"
+advanced = true
+[[app.ports]]
+outside = 8082
+inside = 8082
+protocol = "tcp"
+title = "Web map"
+advanced = true
+[[app.folders]]
+outside = "{data}/serverfiles"
+inside = "/serverdata/serverfiles"
+title = "Game files and worlds"
+advanced = true
+[[app.folders]]
+outside = "{data}/steamcmd"
+inside = "/serverdata/steamcmd"
+title = "SteamCMD"
+advanced = true
+[[app.variables]]
+name = "GAME_ID"
+value = "294420"
+title = "Steam app number"
+help = "Add -beta and a branch name for another version."
+advanced = true
+[[app.variables]]
+name = "SERVERCONFIG"
+value = "serverconfig.xml"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = "-logfile 7DaysToDie_Data/output_log.txt $@"
+title = "Start options"
+advanced = true
+[[app.variables]]
+name = "ENABLE_BEPINEX"
+value = "false"
+title = "BepInEx for mods"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

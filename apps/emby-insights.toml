@@ -1,0 +1,59 @@
+title = "Emby Insights"
+kind = "Media"
+about = "A personal dashboard for Emby users: viewing statistics by genre, day and hour, watch history, what's new and what to watch next, made for phones."
+note = "It has its own PostgreSQL and Redis inside. Users sign in with their Emby accounts."
+maker = "mrt187"
+licence = "MIT"
+source = "https://github.com/mrt187/emby-insights"
+docs = "https://github.com/mrt187/emby-insights#readme"
+
+[app]
+image = "ghcr.io/mrt187/emby-insights:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/mrt187/emby-insights"
+[[app.ports]]
+outside = 8146
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+[[app.variables]]
+name = "EMBY_BASE_URL"
+value = ""
+title = "Emby address"
+help = "With /emby, such as http://192.168.1.10:8096/emby"
+required = true
+[[app.variables]]
+name = "EMBY_ADMIN_API_KEY"
+value = ""
+title = "Emby API key"
+required = true
+secret = true
+[[app.variables]]
+name = "POSTGRES_PASSWORD"
+value = "{secret}"
+title = "Database password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "APP_ENCRYPTION_KEY"
+value = "{secret:base64:32}"
+title = "Encryption key"
+help = "Keep it."
+secret = true
+advanced = true
+[[app.variables]]
+name = "COOKIE_SECURE"
+value = "false"
+title = "Secure cookies"
+help = "true behind an HTTPS proxy."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

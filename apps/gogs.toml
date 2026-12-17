@@ -1,0 +1,47 @@
+title = "Gogs"
+kind = "Server"
+about = "Keeps Git repositories, with issues and pull requests, small enough for any server."
+note = "It does nothing before you write its file app.ini into gogs/conf in its folder. Gitea, which came from it, is in this list too and sets itself up. The server keeps port 22, so Git over SSH uses 10022."
+maker = "Gogs"
+licence = "MIT"
+source = "https://github.com/gogs/gogs"
+docs = "https://gogs.io/docs"
+
+[app]
+image = "gogs/gogs:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://gogs.io"
+[[app.ports]]
+outside = 10880
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 10022
+inside = 22
+protocol = "tcp"
+title = "Git over SSH"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its repositories and settings"
+help = "Its settings go to gogs/conf/app.ini."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

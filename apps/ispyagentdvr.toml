@@ -1,0 +1,46 @@
+title = "Agent DVR"
+kind = "Home"
+about = "Video surveillance for IP cameras and webcams: records on motion, detects people and objects, sends alerts and shows live and recorded video in the browser."
+note = "Free on your own network; remote access and some features need a paid subscription. WebRTC uses UDP 50000 to 50100."
+maker = "iSpyConnect"
+packer = "doitandbedone"
+licence = "Proprietary"
+source = "https://github.com/doitandbedone/ispyagentdvr-docker"
+docs = "https://www.ispyconnect.com/docs/agent/about"
+
+[app]
+image = "doitandbedone/ispyagentdvr:latest"
+port_ranges = [{ first = 50000, last = 50100, protocol = "udp", title = "WebRTC" }]
+web = "http://[IP]:[PORT:8090]/"
+[app.pages]
+project = "https://www.ispyconnect.com"
+[[app.ports]]
+outside = 8144
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 3479
+inside = 3478
+protocol = "udp"
+title = "TURN server"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/agent/Media/XML"
+title = "Settings"
+[[app.folders]]
+outside = ""
+inside = "/agent/Media/WebServerRoot/Media"
+title = "Recordings"
+required = true
+[[app.folders]]
+outside = "{data}/commands"
+inside = "/agent/Commands"
+title = "Commands"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

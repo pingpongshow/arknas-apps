@@ -1,0 +1,42 @@
+title = "Hydroxide"
+kind = "Server"
+about = "An open-source bridge for Proton Mail without a graphical program: mail programs read and send through IMAP and SMTP, and contacts sync through CardDAV."
+note = "Unofficial: not made by Proton. It signs in to your Proton account once in its console (below), which prints the bridge password that mail programs use. Keep its ports on your own network."
+finish = "In its console run: hydroxide auth yourname (your Proton name), type your password and two-factor code, and keep the bridge password it prints."
+maker = "emersion"
+packer = "heywoodlh"
+licence = "MIT"
+source = "https://codeberg.org/emersion/hydroxide"
+docs = "https://codeberg.org/emersion/hydroxide#readme"
+needs = ["A Proton Mail account."]
+
+[app]
+image = "heywoodlh/hydroxide:latest"
+command = "-imap-host 0.0.0.0 -smtp-host 0.0.0.0 -carddav-host 0.0.0.0 serve"
+[app.pages]
+project = "https://codeberg.org/emersion/hydroxide"
+[[app.ports]]
+outside = 1029
+inside = 1025
+protocol = "tcp"
+title = "SMTP"
+[[app.ports]]
+outside = 1145
+inside = 1143
+protocol = "tcp"
+title = "IMAP"
+[[app.ports]]
+outside = 8284
+inside = 8080
+protocol = "tcp"
+title = "CardDAV"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.config/hydroxide"
+title = "Its sign-in"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

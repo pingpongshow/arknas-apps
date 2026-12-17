@@ -1,0 +1,56 @@
+title = "youtube-dl"
+kind = "Downloads"
+about = "Downloads videos and channels you list, or your subscriptions, with yt-dlp, by schedule, with a small page to manage it."
+note = "List what to download in its page or in the files in its folder."
+maker = "youtube-dl"
+licence = "MIT"
+source = "https://github.com/Jeeaaasus/youtube-dl"
+docs = "https://github.com/Jeeaaasus/youtube-dl#readme"
+
+[app]
+image = "jeeaaasustest/youtube-dl:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/Jeeaaasus/youtube-dl"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and lists"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Videos"
+required = true
+[[app.variables]]
+name = "youtubedl_webui"
+value = "true"
+title = "Web page"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "youtubedl_quality"
+value = "1080"
+title = "Highest quality"
+choices = ["720", "1080", "1440", "2160"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

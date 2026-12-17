@@ -1,0 +1,47 @@
+title = "Unsloth Studio"
+kind = "Server"
+about = "Runs, fine-tunes and trains AI models on your own NVIDIA card, with a chat and training page and JupyterLab for notebooks."
+note = "Needs an NVIDIA card with its drivers. Models are large; give it a roomy folder."
+show = ["JUPYTER_PASSWORD"]
+maker = "Unsloth AI"
+licence = "Apache-2.0"
+source = "https://github.com/unslothai/unsloth"
+docs = "https://unsloth.ai/docs/get-started/install/docker"
+
+[app]
+image = "unsloth/unsloth:latest"
+web = "http://[IP]:[PORT:8000]/"
+options = "--gpus all --ipc host"
+[app.pages]
+project = "https://unsloth.ai"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Unsloth Studio"
+[[app.ports]]
+outside = 8888
+inside = 8888
+protocol = "tcp"
+title = "JupyterLab"
+advanced = true
+[[app.folders]]
+outside = "{data}/workspace"
+inside = "/workspace"
+title = "Work files, models and cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/studio"
+inside = "/opt/unsloth-studio"
+title = "Studio data"
+advanced = true
+[[app.variables]]
+name = "JUPYTER_PASSWORD"
+value = "{secret}"
+title = "JupyterLab password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

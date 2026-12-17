@@ -1,0 +1,35 @@
+title = "Listarr"
+kind = "Media"
+about = "Builds lists of films and series from TMDB, with filters and previews, and imports them into Radarr and Sonarr on a schedule."
+note = "Set up Radarr, Sonarr and a TMDB key in its settings."
+maker = "fisherd80"
+licence = "MIT"
+source = "https://github.com/fisherd80/Listarr"
+docs = "https://github.com/fisherd80/Listarr#readme"
+
+[app]
+image = "fisherd91/listarr:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/fisherd80/Listarr"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/instance"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "INFO"
+title = "Log level"
+advanced = true
+choices = ["INFO", "DEBUG", "WARNING", "ERROR"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

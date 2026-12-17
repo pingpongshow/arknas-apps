@@ -1,0 +1,24 @@
+title = "LivePremier Plus"
+kind = "Media"
+about = "Adds a VPU map, a lighting-desk command line, a cue stack, MIDI control and field arithmetic to an Analog Way LivePremier switcher."
+note = "Keep it on the show network."
+maker = "Stoatworks Labs"
+licence = "MIT"
+source = "https://github.com/stoatworks-labs/livepremier-plus"
+docs = "https://github.com/stoatworks-labs/livepremier-plus#readme"
+
+[app]
+image = "ghcr.io/stoatworks-labs/livepremier-plus:latest"
+web = "http://[IP]:[PORT:8535]/"
+[app.pages]
+project = "https://github.com/stoatworks-labs/livepremier-plus"
+[[app.ports]]
+outside = 8535
+inside = 8535
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

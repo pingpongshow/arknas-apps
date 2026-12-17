@@ -1,0 +1,361 @@
+title = "AppFlowy Cloud"
+kind = "Files"
+about = "The server for AppFlowy, an open-source workspace for notes, documents, wikis, databases and boards: keeps your AppFlowy apps on computers and phones in sync and adds a web app and sharing."
+note = "It is ten containers that belong together: nginx, the AppFlowy server, its web app, admin console, worker and search, sign-in, the database, a cache and object storage. Sign in to the admin console at /console as admin@example.com with the admin password in its settings. In the AppFlowy apps, choose a self-hosted server and enter http://server-address:8029. AI features are off."
+show = ["ADMIN_PASSWORD"]
+maker = "AppFlowy"
+licence = "AGPL-3.0"
+source = "https://github.com/AppFlowy-IO/AppFlowy-Cloud"
+docs = "https://appflowy.com/docs/Step-by-step-Self-Hosting-Guide---From-Zero-to-Production"
+
+[group]
+icons = { appflowy_db = "postgres", appflowy_redis = "redis", appflowy_nginx = "nginx" }
+project = "https://appflowy.com"
+env = '''
+PORT=8029
+HOST={host}
+DATA={data}
+DB_PASSWORD={secret}
+MINIO_USER=appflowy
+MINIO_PASS={secret}
+JWT_SECRET={secret:len48}
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  appflowy_nginx:
+    image: nginx:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    volumes:
+      - ${DATA}/nginx.conf:/etc/nginx/nginx.conf:ro
+    environment:
+      TZ: ${TZ}
+    depends_on: [appflowy_cloud]
+    restart: unless-stopped
+  appflowy_minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_BROWSER_REDIRECT_URL: http://${HOST}:${PORT}/minio
+      MINIO_ROOT_USER: ${MINIO_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASS}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/minio:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    restart: unless-stopped
+  appflowy_db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  appflowy_redis:
+    image: redis:latest
+    volumes:
+      - ${DATA}/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  appflowy_gotrue:
+    image: appflowyinc/gotrue:latest
+    environment:
+      GOTRUE_ADMIN_EMAIL: ${ADMIN_EMAIL}
+      GOTRUE_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      GOTRUE_DISABLE_SIGNUP: "false"
+      GOTRUE_SITE_URL: appflowy-flutter://
+      GOTRUE_URI_ALLOW_LIST: "**"
+      GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      GOTRUE_JWT_EXP: "604800"
+      GOTRUE_JWT_ADMIN_GROUP_NAME: supabase_admin
+      GOTRUE_DB_DRIVER: postgres
+      API_EXTERNAL_URL: http://${HOST}:${PORT}/gotrue
+      DATABASE_URL: postgres://postgres:${DB_PASSWORD}@appflowy_db:5432/postgres?search_path=auth
+      PORT: "9999"
+      GOTRUE_MAILER_URLPATHS_CONFIRMATION: /gotrue/verify
+      GOTRUE_MAILER_URLPATHS_INVITE: /gotrue/verify
+      GOTRUE_MAILER_URLPATHS_RECOVERY: /gotrue/verify
+      GOTRUE_MAILER_URLPATHS_EMAIL_CHANGE: /gotrue/verify
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_RATE_LIMIT_EMAIL_SENT: "100"
+      TZ: ${TZ}
+    depends_on:
+      appflowy_db:
+        condition: service_healthy
+    healthcheck:
+      test: "curl --fail http://127.0.0.1:9999/health || exit 1"
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    restart: unless-stopped
+  appflowy_cloud:
+    image: appflowyinc/appflowy_cloud:latest
+    environment:
+      RUST_LOG: info
+      APPFLOWY_ENVIRONMENT: production
+      APPFLOWY_DATABASE_URL: postgres://postgres:${DB_PASSWORD}@appflowy_db:5432/postgres
+      APPFLOWY_REDIS_URI: redis://appflowy_redis:6379
+      APPFLOWY_GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      APPFLOWY_GOTRUE_BASE_URL: http://appflowy_gotrue:9999
+      APPFLOWY_S3_CREATE_BUCKET: "true"
+      APPFLOWY_S3_USE_MINIO: "true"
+      APPFLOWY_S3_MINIO_URL: http://appflowy_minio:9000
+      APPFLOWY_S3_ACCESS_KEY: ${MINIO_USER}
+      APPFLOWY_S3_SECRET_KEY: ${MINIO_PASS}
+      APPFLOWY_S3_BUCKET: appflowy
+      APPFLOWY_S3_REGION: us-east-1
+      APPFLOWY_S3_PRESIGNED_URL_ENDPOINT: http://${HOST}:${PORT}/minio-api
+      APPFLOWY_ACCESS_CONTROL: "true"
+      APPFLOWY_DATABASE_MAX_CONNECTIONS: "40"
+      APPFLOWY_WEB_URL: http://${HOST}:${PORT}
+      APPFLOWY_BASE_URL: http://${HOST}:${PORT}
+      APPFLOWY_SEARCH_SERVICE_URL: http://appflowy_search:4002
+      AI_ENABLED: "false"
+      TZ: ${TZ}
+    depends_on:
+      appflowy_gotrue:
+        condition: service_healthy
+      appflowy_redis:
+        condition: service_healthy
+      appflowy_minio:
+        condition: service_healthy
+    healthcheck:
+      test: "curl --fail http://127.0.0.1:8000/api/health || exit 1"
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    restart: unless-stopped
+  appflowy_admin:
+    image: appflowyinc/admin_frontend:latest
+    environment:
+      APPFLOWY_GOTRUE_BASE_URL: http://appflowy_gotrue:9999
+      APPFLOWY_BASE_URL: http://appflowy_cloud:8000
+      TZ: ${TZ}
+    depends_on:
+      appflowy_gotrue:
+        condition: service_healthy
+      appflowy_cloud:
+        condition: service_healthy
+    restart: unless-stopped
+  appflowy_worker:
+    image: appflowyinc/appflowy_worker:latest
+    environment:
+      RUST_LOG: info
+      APPFLOWY_ENVIRONMENT: production
+      APPFLOWY_WORKER_REDIS_URL: redis://appflowy_redis:6379
+      APPFLOWY_WORKER_ENVIRONMENT: production
+      APPFLOWY_WORKER_DATABASE_URL: postgres://postgres:${DB_PASSWORD}@appflowy_db:5432/postgres
+      APPFLOWY_WORKER_DATABASE_NAME: postgres
+      APPFLOWY_WORKER_IMPORT_TICK_INTERVAL: "30"
+      APPFLOWY_S3_USE_MINIO: "true"
+      APPFLOWY_S3_MINIO_URL: http://appflowy_minio:9000
+      APPFLOWY_S3_ACCESS_KEY: ${MINIO_USER}
+      APPFLOWY_S3_SECRET_KEY: ${MINIO_PASS}
+      APPFLOWY_S3_BUCKET: appflowy
+      APPFLOWY_S3_REGION: us-east-1
+      TZ: ${TZ}
+    depends_on:
+      appflowy_db:
+        condition: service_healthy
+      appflowy_cloud:
+        condition: service_healthy
+    restart: unless-stopped
+  appflowy_search:
+    image: appflowyinc/appflowy_search:latest
+    environment:
+      RUST_LOG: info
+      APPFLOWY_SEARCH_HOST: "[::]"
+      APPFLOWY_SEARCH_PORT: "4002"
+      APPFLOWY_SEARCH_DATABASE_URL: postgres://postgres:${DB_PASSWORD}@appflowy_db:5432/postgres
+      APPFLOWY_SEARCH_REDIS_URL: redis://appflowy_redis:6379
+      APPFLOWY_S3_USE_MINIO: "true"
+      APPFLOWY_S3_MINIO_URL: http://appflowy_minio:9000
+      APPFLOWY_S3_ACCESS_KEY: ${MINIO_USER}
+      APPFLOWY_S3_SECRET_KEY: ${MINIO_PASS}
+      APPFLOWY_S3_BUCKET: appflowy
+      APPFLOWY_S3_REGION: us-east-1
+      APPFLOWY_BACKGROUND_INDEXER_ENABLED: "true"
+      APPFLOWY_INDEXER_DATABASE_ENABLED: "false"
+      APPFLOWY_KEYWORD_SEARCH_ENABLED: "true"
+      APPFLOWY_KEYWORD_WORKER_ENABLED: "true"
+      APPFLOWY_KEYWORD_INDEX_MAP_SIZE_BYTES: "2147483648"
+      APPFLOWY_KEYWORD_INDEX_DIR: /var/lib/appflowy/keyword_index
+      APPFLOWY_GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/keyword-index:/var/lib/appflowy/keyword_index
+    depends_on:
+      appflowy_db:
+        condition: service_healthy
+    restart: unless-stopped
+  appflowy_web:
+    image: appflowyinc/appflowy_web:latest
+    environment:
+      APPFLOWY_BASE_URL: http://${HOST}:${PORT}
+      APPFLOWY_GOTRUE_BASE_URL: http://${HOST}:${PORT}/gotrue
+      APPFLOWY_WS_BASE_URL: ws://${HOST}:${PORT}/ws/v2
+      TZ: ${TZ}
+    depends_on:
+      appflowy_cloud:
+        condition: service_healthy
+    restart: unless-stopped
+'''
+
+[[files]]
+path = "nginx.conf"
+text = """
+events {
+    worker_connections 1024;
+}
+http {
+    resolver 127.0.0.11 valid=10s;
+    map $http_upgrade $connection_upgrade {
+        default upgrade;
+        '' close;
+    }
+     map $http_origin $cors_origin {
+         default $http_origin;
+      }
+    server {
+        listen 80;
+        client_max_body_size 10M;
+        underscores_in_headers on;
+        set $appflowy_cloud_backend "http://appflowy_cloud:8000";
+        set $gotrue_backend "http://appflowy_gotrue:9999";
+        set $admin_frontend_backend "http://appflowy_admin:3000";
+        set $appflowy_web_backend "http://appflowy_web:80";
+        set $minio_backend "http://appflowy_minio:9001";
+        set $minio_api_backend "http://appflowy_minio:9000";
+        set $minio_internal_host "appflowy_minio:9000";
+        location /gotrue/ {
+            proxy_pass $gotrue_backend;
+            rewrite ^/gotrue(/.*)$ $1 break;
+            proxy_set_header Host $http_host;
+            proxy_pass_request_headers on;
+        }
+        location /ws {
+            proxy_pass $appflowy_cloud_backend;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "Upgrade";
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_read_timeout 86400s;
+        }
+        location /api {
+            proxy_pass $appflowy_cloud_backend;
+            proxy_set_header X-Request-Id $request_id;
+            proxy_set_header Host $http_host;
+            location ~* ^/api/workspace/([a-zA-Z0-9_-]+)/publish$ {
+                proxy_pass $appflowy_cloud_backend;
+                proxy_request_buffering off;
+                client_max_body_size 256M;
+            }
+            location /api/chat {
+                proxy_pass $appflowy_cloud_backend;
+                proxy_http_version 1.1;
+                proxy_set_header Connection "";
+                chunked_transfer_encoding on;
+                proxy_buffering off;
+                proxy_cache off;
+                proxy_read_timeout 600s;
+                proxy_connect_timeout 600s;
+                proxy_send_timeout 600s;
+            }
+            location /api/import {
+                proxy_pass $appflowy_cloud_backend;
+                proxy_set_header X-Request-Id $request_id;
+                proxy_set_header Host $http_host;
+                proxy_read_timeout 600s;
+                proxy_connect_timeout 600s;
+                proxy_send_timeout 600s;
+                proxy_request_buffering off;
+                proxy_buffering off;
+                proxy_cache off;
+                client_max_body_size 2G;
+            }
+        }
+        location /minio/ {
+            proxy_pass $minio_backend;
+            rewrite ^/minio/(.*) /$1 break;
+            proxy_set_header Host $http_host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_set_header X-NginX-Proxy true;
+            real_ip_header X-Real-IP;
+            proxy_connect_timeout 300s;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+            chunked_transfer_encoding off;
+        }
+        location /minio-api/ {
+            proxy_pass $minio_api_backend;
+            proxy_set_header Host $minio_internal_host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            rewrite ^/minio-api/(.*) /$1 break;
+            proxy_connect_timeout 300s;
+            proxy_read_timeout 600s;
+            proxy_send_timeout 600s;
+            proxy_request_buffering off;
+            proxy_http_version 1.1;
+            proxy_set_header Connection "";
+            chunked_transfer_encoding off;
+            client_max_body_size 0;
+        }
+        location /ai/ {
+            proxy_pass $appflowy_cloud_backend;
+            proxy_set_header X-Request-Id $request_id;
+            proxy_set_header Host $http_host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+        location /console {
+            proxy_pass $admin_frontend_backend;
+            proxy_set_header X-Forwarded-Host $http_host;
+            proxy_set_header Host $http_host;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Scheme $scheme;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection 'upgrade';
+            proxy_cache_bypass $http_upgrade;
+        }
+        location / {
+            proxy_pass $appflowy_web_backend;
+            proxy_set_header X-Scheme $scheme;
+            proxy_set_header Host $host;
+        }
+    }
+}
+"""

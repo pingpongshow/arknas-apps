@@ -1,0 +1,41 @@
+title = "OverMyHouse Live"
+kind = "Home"
+about = "A dark-console flight radar for the sky over your home: live map, ceiling projector view, weather radar, satellite passes and an airport pickup countdown. No receiver needed."
+maker = "jashsanghvi9"
+licence = "MIT"
+source = "https://github.com/jashsanghvi9/OverMyHouse-Live"
+docs = "https://github.com/jashsanghvi9/OverMyHouse-Live#readme"
+
+[app]
+image = "ghcr.io/jashsanghvi9/overmyhouse-live:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/jashsanghvi9/OverMyHouse-Live"
+[[app.ports]]
+outside = 8795
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "HOME_LAT"
+value = ""
+title = "Home latitude"
+[[app.variables]]
+name = "HOME_LON"
+value = ""
+title = "Home longitude"
+[[app.variables]]
+name = "HOME_AIRPORT_CODE"
+value = ""
+title = "Nearest airport code"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

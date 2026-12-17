@@ -1,0 +1,45 @@
+title = "Simposter"
+kind = "Media"
+about = "Makes consistent posters for Plex, Jellyfin, Emby and Silo from templates: a live-preview editor for movies, shows, seasons and collections, artwork from TMDb, TVDB, Fanart.tv and MediUX, overlay badges, batch runs, mirroring between servers and Radarr, Sonarr and Tautulli webhooks."
+note = "Open its page and follow the setup wizard to add your media servers and artwork API keys."
+maker = "PJGitHub9"
+licence = "MIT"
+source = "https://github.com/PJGitHub9/Simposter"
+docs = "https://github.com/PJGitHub9/Simposter/blob/main/docs/GETTING_STARTED.md"
+
+[app]
+image = "ghcr.io/pjgithub9/simposter:latest"
+web = "http://[IP]:[PORT:8003]/"
+[app.pages]
+project = "https://github.com/PJGitHub9/Simposter"
+[[app.ports]]
+outside = 8003
+inside = 8003
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, database and posters"
+advanced = true
+[[app.variables]]
+name = "CONFIG_DIR"
+value = "/config"
+title = "Settings path inside"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

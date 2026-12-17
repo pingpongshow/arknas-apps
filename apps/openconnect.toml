@@ -1,0 +1,55 @@
+title = "OpenConnect VPN server"
+kind = "Server"
+about = "An SSL VPN server (ocserv) that OpenConnect and Cisco Secure Client (AnyConnect) apps connect to over TLS, with a UDP channel for speed."
+note = "Add users with ocpasswd -c /config/ocpasswd NAME in its console, forward port 4443 TCP and UDP in your router, and connect with the certificate pin the log prints."
+maker = "MarkusMcNugen"
+licence = "GPL-3.0"
+source = "https://github.com/MarkusMcNugen/docker-openconnect"
+docs = "https://wiki.variablyconstant.com/docker-openconnect/"
+
+[app]
+image = "markusmcnugen/openconnect:latest"
+options = "--cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER --cap-add KILL --cap-add NET_ADMIN --cap-add NET_BIND_SERVICE --cap-add NET_RAW --cap-add SETGID --cap-add SETUID --security-opt no-new-privileges:true --sysctl net.ipv4.ip_forward=1 --sysctl net.ipv6.conf.all.forwarding=1"
+[app.pages]
+project = "https://github.com/MarkusMcNugen/docker-openconnect"
+[[app.ports]]
+outside = 4443
+inside = 4443
+protocol = "tcp"
+title = "VPN"
+[[app.ports]]
+outside = 4443
+inside = 4443
+protocol = "udp"
+title = "VPN, fast channel"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Users, settings and certificates"
+advanced = true
+[[app.variables]]
+name = "SRV_CN"
+value = ""
+title = "Its internet name"
+help = "The host name clients connect to, used in its certificate."
+required = true
+[[app.variables]]
+name = "TUNNEL_MODE"
+value = "all"
+title = "What goes through the VPN"
+advanced = true
+choices = ["all", "split-include"]
+[[app.variables]]
+name = "DNS_SERVERS"
+value = "9.9.9.9,1.1.1.1"
+title = "DNS servers for clients"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[app.devices]]
+outside = "/dev/net/tun"
+inside = "/dev/net/tun"

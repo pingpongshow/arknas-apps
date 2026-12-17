@@ -1,0 +1,46 @@
+title = "Caddy"
+kind = "Server"
+about = "A web server that gets https certificates by itself, and can pass requests on to your programs."
+note = "At first it shows a page of its own. For your sites, put a Caddyfile into a folder and add that folder at /etc/caddy. The server keeps ports 80 and 443, so Caddy takes 8000 and 8443; forward 80 and 443 from your router to these."
+maker = "Caddy"
+licence = "Apache-2.0"
+source = "https://github.com/caddyserver/caddy"
+docs = "https://caddyserver.com/docs/"
+help = "https://caddy.community"
+
+[app]
+image = "caddy:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://caddyserver.com"
+[[app.ports]]
+outside = 8000
+inside = 80
+protocol = "tcp"
+title = "http, instead of 80"
+[[app.ports]]
+outside = 8443
+inside = 443
+protocol = "tcp"
+title = "https, instead of 443"
+[[app.ports]]
+outside = 8443
+inside = 443
+protocol = "udp"
+title = "https over QUIC"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Certificates"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

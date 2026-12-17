@@ -1,0 +1,31 @@
+title = "Maintainerr"
+kind = "Media"
+about = "Finds films and series nobody watches by your rules, shows them as a leaving-soon collection in Plex or Jellyfin, then deletes them."
+note = "Untested: user override."
+maker = "Maintainerr"
+licence = "MIT"
+source = "https://github.com/Maintainerr/Maintainerr"
+docs = "https://docs.maintainerr.info"
+needs = ["Plex or Jellyfin."]
+
+[app]
+image = "maintainerr/maintainerr:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:6246]/"
+[app.pages]
+project = "https://maintainerr.info"
+[[app.ports]]
+outside = 6246
+inside = 6246
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/data"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

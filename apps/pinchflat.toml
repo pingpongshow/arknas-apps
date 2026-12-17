@@ -1,0 +1,43 @@
+title = "Pinchflat"
+kind = "Downloads"
+about = "Downloads YouTube channels and playlists by rules with yt-dlp, and keeps them in folders for Plex, Jellyfin or a podcast app."
+note = "Its page has no password unless set below."
+maker = "Pinchflat"
+licence = "AGPL-3.0"
+source = "https://github.com/kieraneglin/pinchflat"
+docs = "https://github.com/kieraneglin/pinchflat/wiki"
+
+[app]
+image = "ghcr.io/kieraneglin/pinchflat:latest"
+web = "http://[IP]:[PORT:8945]/"
+[app.pages]
+project = "https://github.com/kieraneglin/pinchflat"
+[[app.ports]]
+outside = 8945
+inside = 8945
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Videos"
+required = true
+[[app.variables]]
+name = "BASIC_AUTH_USERNAME"
+value = ""
+title = "Name to sign in with"
+[[app.variables]]
+name = "BASIC_AUTH_PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

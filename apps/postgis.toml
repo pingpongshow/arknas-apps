@@ -1,0 +1,36 @@
+title = "PostGIS"
+kind = "Server"
+about = "A PostgreSQL database that also understands places, maps and distances, for other programs."
+note = "It stays at version 17, because a newer one can't read the files of an older one."
+maker = "PostGIS"
+licence = "GPL-2.0"
+source = "https://github.com/postgis/postgis"
+docs = "https://postgis.net/documentation/"
+help = "https://postgis.net/community/"
+
+[app]
+image = "postgis/postgis:17-3.6"
+[app.pages]
+project = "https://postgis.net"
+[[app.ports]]
+outside = 5434
+inside = 5432
+protocol = "tcp"
+title = "Database"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/postgresql/data"
+title = "Its files"
+advanced = true
+[[app.variables]]
+name = "POSTGRES_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

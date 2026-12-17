@@ -1,0 +1,24 @@
+title = "Haptic"
+kind = "Files"
+about = "A minimal Markdown note editor in the browser, local-first: notes are kept in a database inside each browser."
+note = "Its page has no password and keeps nothing on the server; notes stay in the browser that made them. It doesn't work on phones yet."
+maker = "chroxify"
+licence = "AGPL-3.0"
+source = "https://github.com/chroxify/haptic"
+docs = "https://github.com/chroxify/haptic#docker"
+
+[app]
+image = "chroxify/haptic-web:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://haptic.md"
+[[app.ports]]
+outside = 3000
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

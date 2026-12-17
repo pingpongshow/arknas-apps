@@ -1,0 +1,83 @@
+title = "fritzFluxDB"
+kind = "Home"
+about = "Collects a FRITZ!Box's line, Wi-Fi, VPN, call, smart-home and router data and writes it to InfluxDB or QuestDB, with Grafana dashboards included."
+note = "Needs a FRITZ!Box user with TR-064 access and an InfluxDB or QuestDB server."
+maker = "Gill-Bates"
+licence = "MIT"
+source = "https://github.com/Gill-Bates/fritzfluxdb"
+docs = "https://github.com/Gill-Bates/fritzfluxdb#readme"
+
+[app]
+image = "giiibates/fritzfluxdb:latest"
+[app.pages]
+project = "https://github.com/Gill-Bates/fritzfluxdb"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "FRITZBOX_HOSTNAME"
+value = "192.168.178.1"
+title = "FRITZ!Box address"
+[[app.variables]]
+name = "FRITZBOX_USERNAME"
+value = ""
+title = "FRITZ!Box user name"
+required = true
+[[app.variables]]
+name = "FRITZBOX_PASSWORD"
+value = ""
+title = "FRITZ!Box password"
+required = true
+secret = true
+[[app.variables]]
+name = "DB_TYPE"
+value = "influxdb_v2"
+title = "Database"
+choices = ["influxdb_v1", "influxdb_v2", "questdb"]
+[[app.variables]]
+name = "INFLUXDB_HOSTNAME"
+value = ""
+title = "Database address"
+required = true
+[[app.variables]]
+name = "INFLUXDB_PORT"
+value = ""
+title = "Database port"
+help = "Empty for the database's usual port."
+[[app.variables]]
+name = "INFLUXDB_TOKEN"
+value = ""
+title = "InfluxDB v2 token"
+secret = true
+[[app.variables]]
+name = "INFLUXDB_ORGANIZATION"
+value = ""
+title = "InfluxDB v2 organisation"
+[[app.variables]]
+name = "INFLUXDB_BUCKET"
+value = ""
+title = "InfluxDB v2 bucket"
+[[app.variables]]
+name = "INFLUXDB_DATABASE"
+value = ""
+title = "InfluxDB v1 database"
+advanced = true
+[[app.variables]]
+name = "INFLUXDB_USERNAME"
+value = ""
+title = "InfluxDB v1 or QuestDB user name"
+advanced = true
+[[app.variables]]
+name = "INFLUXDB_PASSWORD"
+value = ""
+title = "InfluxDB v1 or QuestDB password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "INFO"
+title = "Log level"
+choices = ["DEBUG", "INFO", "WARNING", "ERROR"]
+advanced = true

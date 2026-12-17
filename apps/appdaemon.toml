@@ -1,0 +1,45 @@
+title = "AppDaemon"
+kind = "Home"
+about = "Runs your own Python programs for Home Assistant, for rules that are too much for automations, with dashboards."
+note = "Put your programs into apps in its folder. Make a long-lived token in your Home Assistant profile for it."
+maker = "AppDaemon"
+licence = "Apache-2.0"
+source = "https://github.com/AppDaemon/appdaemon"
+docs = "https://appdaemon.readthedocs.io"
+needs = ["Home Assistant."]
+
+[app]
+image = "acockburn/appdaemon:latest"
+web = "http://[IP]:[PORT:5050]/"
+[app.pages]
+project = "https://appdaemon.readthedocs.io"
+[[app.ports]]
+outside = 5050
+inside = 5050
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/conf"
+title = "Its settings and programs"
+[[app.variables]]
+name = "HA_URL"
+value = "http://{host}:8123"
+title = "Address of Home Assistant"
+required = true
+[[app.variables]]
+name = "TOKEN"
+value = ""
+title = "Token of Home Assistant"
+secret = true
+required = true
+[[app.variables]]
+name = "DASH_URL"
+value = "http://{host}:5050"
+title = "Address of its dashboards"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

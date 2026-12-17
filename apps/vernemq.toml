@@ -1,0 +1,54 @@
+title = "VerneMQ"
+kind = "Home"
+about = "An MQTT broker built for many devices and messages, which can grow to a cluster."
+note = "Its packages are under VerneMQ's EULA: type yes in Accept terms after reading it at vernemq.com. Devices sign in as admin with the password made up for you."
+show = ["DOCKER_VERNEMQ_USER_admin"]
+maker = "Octavo Labs"
+licence = "Apache-2.0"
+source = "https://github.com/vernemq/vernemq"
+docs = "https://docs.vernemq.com"
+
+[app]
+image = "vernemq/vernemq:latest"
+[app.pages]
+project = "https://vernemq.com"
+[[app.ports]]
+outside = 1885
+inside = 1883
+protocol = "tcp"
+title = "MQTT"
+[[app.ports]]
+outside = 8901
+inside = 8888
+protocol = "tcp"
+title = "Status and metrics"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/vernemq/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "DOCKER_VERNEMQ_ACCEPT_EULA"
+value = ""
+title = "Accept terms"
+help = "Type yes to accept VerneMQ's EULA."
+required = true
+[[app.variables]]
+name = "DOCKER_VERNEMQ_USER_admin"
+value = "{secret}"
+title = "Password of admin"
+help = "It was made up for you."
+secret = true
+[[app.variables]]
+name = "DOCKER_VERNEMQ_ALLOW_ANONYMOUS"
+value = "off"
+title = "Allow devices without a password"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[owners]
+"." = "10000:10000"

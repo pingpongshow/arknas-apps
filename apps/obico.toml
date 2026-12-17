@@ -1,0 +1,38 @@
+title = "Obico"
+kind = "Home"
+about = "A smart 3D printing platform: watches your prints with AI failure detection, remote control and webcam streaming for OctoPrint and Klipper printers, with timelapses."
+note = "It is two containers that belong together: Obico and Redis. After first start, set the site domain in its admin pages so links and images load."
+maker = "Obico"
+packer = "imagegenius"
+licence = "AGPL-3.0"
+source = "https://github.com/TheSpaghettiDetective/obico-server"
+docs = "https://www.obico.io/docs/server-guides/"
+
+[group]
+icons = { obico = "obico", redis = "redis" }
+project = "https://www.obico.io"
+env = '''
+PORT=3334
+DATA={data}
+TZ={zone}
+'''
+compose = '''
+services:
+  obico:
+    image: ghcr.io/imagegenius/obico:latest
+    ports: ["${PORT}:3334"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3334]/"
+    environment:
+      PUID: "99"
+      PGID: "100"
+      TZ: ${TZ}
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ${DATA}/config:/config
+    depends_on: [redis]
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+'''

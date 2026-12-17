@@ -1,0 +1,66 @@
+title = "Rapid Photo Downloader"
+kind = "Media"
+about = "Copies photos and videos from cards and folders into a tidy folder tree, renaming them by date and backing them up, in a window in the browser."
+note = "Its page has no password."
+maker = "Damon Lynch"
+packer = "ich777"
+licence = "GPL-3.0"
+source = "https://github.com/ich777/docker-rapidphotodownloader"
+docs = "https://damonlynch.net/rapid/documentation/"
+
+[app]
+image = "ich777/rapidphotodownloader:latest"
+web = "http://[IP]:[PORT:8080]/vnc_auto.html"
+[app.pages]
+project = "https://damonlynch.net/rapid/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/rapidphotodownloader"
+title = "Its settings and the program"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media/source"
+title = "Photos to copy"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/media/destination"
+title = "Where photos go"
+required = true
+[[app.variables]]
+name = "DL_URL"
+value = "https://launchpad.net/rapid/pyqt/0.9.17/+download/install.py"
+title = "Installer address"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_RES_W"
+value = "1280"
+title = "Window width"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_RES_H"
+value = "1024"
+title = "Window height"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

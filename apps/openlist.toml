@@ -1,0 +1,41 @@
+title = "OpenList"
+kind = "Files"
+about = "Shows many cloud drives and storage services, and local folders, as one file list with a web page and WebDAV."
+note = "The admin password is in its log at Docker after the first start."
+maker = "OpenList"
+licence = "AGPL-3.0"
+source = "https://github.com/OpenListTeam/OpenList"
+docs = "https://doc.oplist.org"
+
+[app]
+image = "openlistteam/openlist:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:5244]/"
+[app.pages]
+project = "https://github.com/OpenListTeam/OpenList"
+[[app.ports]]
+outside = 5244
+inside = 5244
+protocol = "tcp"
+title = "Web page and WebDAV"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/openlist/data"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/mnt/data"
+title = "Local files to show"
+help = "Add it in OpenList as local storage at /mnt/data."
+required = true
+[[app.variables]]
+name = "UMASK"
+value = "022"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

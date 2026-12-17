@@ -1,0 +1,57 @@
+title = "Caddy with DuckDNS"
+kind = "Server"
+about = "The Caddy web server and reverse proxy with the DuckDNS plugin, so it gets Let's Encrypt certificates for DuckDNS names by DNS, without opening port 80."
+note = "Edit config/caddy/Caddyfile in its folder; an example is made at first start. Its global block needs http_port 8080 and https_port 8443, and the DuckDNS token is used there as {env.DUCKDNS_TOKEN}."
+maker = "Caddy"
+packer = "binhex"
+licence = "Apache-2.0"
+source = "https://github.com/binhex/arch-caddy-duckdns"
+docs = "https://caddyserver.com/docs/"
+needs = ["A DuckDNS name and token."]
+
+[app]
+image = "ghcr.io/binhex/arch-caddy-duckdns:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://caddyserver.com"
+[[app.ports]]
+outside = 8159
+inside = 8080
+protocol = "tcp"
+title = "HTTP"
+[[app.ports]]
+outside = 8457
+inside = 8443
+protocol = "tcp"
+title = "HTTPS"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Caddyfile and certificates"
+advanced = true
+[[app.variables]]
+name = "DUCKDNS_TOKEN"
+value = ""
+title = "DuckDNS token"
+secret = true
+required = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,94 @@
+title = "MSP360 Backup"
+kind = "Files"
+about = "MSP360 Backup (formerly CloudBerry Backup), in a window in the browser: backs up folders to Amazon S3, Azure, Google Cloud, Backblaze B2, Wasabi and other storage, with encryption and compression."
+note = "Needs a paid MSP360 licence after its trial. Its page has no password; set one with the variables below, or only use it at home. Its own web page is on port 43210 once set up."
+maker = "MSP360"
+packer = "jlesage"
+licence = "Proprietary, paid licence"
+source = "https://github.com/jlesage/docker-cloudberry-backup"
+docs = "https://github.com/jlesage/docker-cloudberry-backup#readme"
+
+[app]
+image = "jlesage/cloudberry-backup:latest"
+web = "http://[IP]:[PORT:5800]/"
+[app.pages]
+project = "https://www.msp360.com/"
+[[app.ports]]
+outside = 5800
+inside = 5800
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 43210
+inside = 43210
+protocol = "tcp"
+title = "Its own web page"
+advanced = true
+[[app.ports]]
+outside = 43211
+inside = 43211
+protocol = "tcp"
+title = "Its own web page (https)"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/storage"
+title = "Folders to back up"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION"
+value = "0"
+title = "Sign-in"
+help = "1 asks for the name and password below. It needs https, so Secure connection is 1 too."
+advanced = true
+choices = ["0", "1"]
+[[app.variables]]
+name = "SECURE_CONNECTION"
+value = "0"
+title = "Secure connection"
+help = "1 serves the page over https, with its own certificate."
+advanced = true
+choices = ["0", "1"]
+[[app.variables]]
+name = "WEB_AUTHENTICATION_USERNAME"
+value = ""
+title = "Name to sign in with"
+advanced = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+advanced = true
+[[app.variables]]
+name = "CBB_WEB_INTERFACE_USER"
+value = ""
+title = "Its own web page: user"
+advanced = true
+[[app.variables]]
+name = "CBB_WEB_INTERFACE_PASSWORD"
+value = ""
+title = "Its own web page: password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

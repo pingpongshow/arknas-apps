@@ -1,0 +1,45 @@
+title = "LANCommander"
+kind = "Games"
+about = "Hands out DRM-free and freeware games to the PCs at a LAN party or at home, with installs, saves and keys, through its own launcher."
+note = "The first visit to its page runs the setup. Game uploads are kept in its folder and can be large."
+maker = "LANCommander"
+licence = "MIT"
+source = "https://github.com/LANCommander/LANCommander"
+docs = "https://lancommander.app/index.php/Main_Page"
+
+[app]
+image = "lancommander/lancommander:latest"
+web = "http://[IP]:[PORT:1337]/"
+[app.pages]
+project = "https://lancommander.app"
+[[app.ports]]
+outside = 1337
+inside = 1337
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 35891
+inside = 35891
+protocol = "udp"
+title = "Launcher discovery"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and game archives"
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,29 @@
+title = "GoatCounter"
+kind = "Server"
+about = "Web analytics without tracking people: counts visits to your websites, with referrers, browsers, screen sizes and locations."
+note = "The first visit runs a wizard to make the first site and account."
+maker = "Martin Tournoij"
+licence = "EUPL-1.2 (slightly changed)"
+source = "https://github.com/arp242/goatcounter"
+docs = "https://github.com/arp242/goatcounter#running-with-docker"
+
+[app]
+image = "arp242/goatcounter:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.goatcounter.com"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/goatcounter/goatcounter-data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

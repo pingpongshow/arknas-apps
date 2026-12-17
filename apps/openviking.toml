@@ -1,0 +1,34 @@
+title = "OpenViking"
+kind = "Server"
+about = "A context database for AI agents: one file tree for what an agent knows (imported documents and code, memories from its conversations, and skills), with semantic search, reached over an HTTP API, an MCP server, a command line and SDKs, plus a Studio web page."
+note = "Needs a model provider with an embedding model and a vision-language model (OpenAI, Volcengine, Kimi, GLM, Ollama and others). Until it is set up, every request says so: run openviking-server init in its console, pick the provider and models, then restart it. Studio is at /studio/."
+maker = "Volcengine"
+licence = "AGPL-3.0"
+source = "https://github.com/volcengine/OpenViking"
+docs = "https://github.com/volcengine/OpenViking/tree/main/docs"
+
+[app]
+image = "ghcr.io/volcengine/openviking:latest"
+web = "http://[IP]:[PORT:1933]/studio/"
+[app.pages]
+project = "https://github.com/volcengine/OpenViking"
+[[app.ports]]
+outside = 1933
+inside = 1933
+protocol = "tcp"
+title = "API, MCP and Studio"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/.openviking"
+title = "Settings and data"
+[[app.variables]]
+name = "OPENVIKING_WITH_BOT"
+value = "0"
+title = "Start VikingBot too"
+help = "1 also starts the bundled chat agent."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

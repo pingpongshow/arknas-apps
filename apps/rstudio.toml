@@ -1,0 +1,47 @@
+title = "RStudio Server"
+kind = "Server"
+about = "Writes and runs R for statistics and charts in the browser, with the RStudio editor."
+note = "Sign in as rstudio with the password below."
+show = ["PASSWORD"]
+maker = "Posit"
+packer = "Rocker"
+licence = "AGPL-3.0"
+source = "https://github.com/rocker-org/rocker-versioned2"
+docs = "https://rocker-project.org/images/versioned/rstudio.html"
+
+[app]
+image = "rocker/rstudio:latest"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://posit.co/products/open-source/rstudio-server/"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/rstudio"
+title = "Your files and packages"
+[[app.variables]]
+name = "PASSWORD"
+value = "{secret}"
+title = "Password of rstudio"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "USERID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUPID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,76 @@
+title = "Castopod"
+kind = "Media"
+about = "Host your own podcasts: publish episodes with an RSS feed for all podcast apps, see listening statistics, and talk with listeners through the fediverse."
+note = "It is four containers that belong together: Castopod, its database, a cache and a setup step. Open http://this-server:port/cp-install at the first visit to make the administrator. Listeners can only reach the podcasts if the server is reachable from the internet."
+maker = "Ad Aures"
+licence = "AGPL-3.0"
+source = "https://code.castopod.org/adaures/castopod"
+docs = "https://docs.castopod.org/main/en/getting-started/docker/"
+
+[group]
+icons = { mariadb = "mariadb", redis = "redis" }
+project = "https://castopod.org"
+env = '''
+PORT=8133
+DATA={data}
+DB_PASSWORD={secret}
+REDIS_PASSWORD={secret}
+SALT={secret}{secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  castopod:
+    image: castopod/castopod:1
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      TZ: ${TZ}
+      MYSQL_DATABASE: castopod
+      MYSQL_USER: castopod
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      CP_BASEURL: http://${HOST}:${PORT}
+      CP_DISABLE_HTTPS: "1"
+      CP_ANALYTICS_SALT: ${SALT}
+      CP_CACHE_HANDLER: redis
+      CP_REDIS_HOST: redis
+      CP_REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - ${DATA}/media:/app/public/media
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+  setup:
+    image: busybox:latest
+    entrypoint: ["sh", "-c", "chown -R 33:33 /media"]
+    volumes:
+      - ${DATA}/media:/media
+  mariadb:
+    image: mariadb:11
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: castopod
+      MARIADB_USER: castopod
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+  redis:
+    image: redis:8-alpine
+    command: --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - ${DATA}/cache:/data
+    restart: unless-stopped
+'''

@@ -1,0 +1,75 @@
+title = "Mindustry server"
+kind = "Games"
+about = "A server for Mindustry, the factory-building tower defence game, with a console in the browser."
+note = "The game files are downloaded at the first start and can be large; that start takes a while. Its page is the server console and has no password."
+maker = "Anuke"
+packer = "ich777"
+licence = "GPL-3.0"
+source = "https://github.com/ich777/docker-mindustry"
+docs = "https://github.com/ich777/docker-mindustry#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/mindustry-server:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://mindustrygame.github.io"
+[[app.ports]]
+outside = 9031
+inside = 8080
+protocol = "tcp"
+title = "Console page"
+[[app.ports]]
+outside = 6567
+inside = 6567
+protocol = "tcp"
+title = "For players"
+[[app.ports]]
+outside = 6567
+inside = 6567
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/mindustry"
+title = "Game files and maps"
+advanced = true
+[[app.variables]]
+name = "SRV_NAME"
+value = "Mindustry server"
+title = "Server name"
+required = true
+[[app.variables]]
+name = "GAME_V"
+value = "latest"
+title = "Game version"
+[[app.variables]]
+name = "GAME_PARAMS"
+value = ""
+title = "Start options"
+advanced = true
+[[app.variables]]
+name = "EXTRA_PARAMS"
+value = "config "
+title = "Extra options"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

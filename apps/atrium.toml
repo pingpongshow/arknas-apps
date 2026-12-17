@@ -1,0 +1,59 @@
+title = "Atrium"
+kind = "Files"
+about = "A client portal for agencies and freelancers: projects, shared files, invoices, contracts and approvals, with a branded page where clients follow progress."
+note = "It is two containers that belong together: Atrium and its database. Open /signup on its page to make your account, then invite clients by email; they use /portal. Free to self-host under the Elastic License; it may not be offered to others as a hosted service."
+maker = "Vibra Labs"
+licence = "Elastic-2.0"
+source = "https://github.com/Vibra-Labs/Atrium"
+docs = "https://github.com/Vibra-Labs/Atrium#readme"
+
+[group]
+icons = { postgres = "postgres" }
+project = "https://atrium.vibralabs.co"
+env = '''
+PORT=8080
+DATA={data}
+PASSWORD={secret}
+AUTH_SECRET={secret}{secret}
+WEB_URL=http://{host}:8080
+TZ={zone}
+'''
+compose = '''
+services:
+  atrium:
+    image: vibralabs/atrium:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    volumes:
+      - ${DATA}/uploads:/app/uploads
+    environment:
+      TZ: ${TZ}
+      DATABASE_URL: postgresql://atrium:${PASSWORD}@postgres:5432/atrium
+      BETTER_AUTH_SECRET: ${AUTH_SECRET}
+      WEB_URL: ${WEB_URL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  postgres:
+    image: postgres:16-alpine
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: atrium
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: atrium
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atrium"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "WEB_URL"
+title = "Address of its page"
+help = "The address clients open, used in links and emails, for example https://portal.example.com."
+kind = "text"

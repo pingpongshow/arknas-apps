@@ -1,0 +1,52 @@
+title = "Share Note Server"
+kind = "Server"
+about = "Your own server for the Share Note Obsidian plugin: share a note with its full theme, encrypted by default so only you and the person you send it to can read it."
+note = "Set the public address the plugin and readers use."
+maker = "note-sx"
+licence = "PolyForm-Perimeter-1.0.0"
+source = "https://github.com/note-sx/server"
+docs = "https://github.com/note-sx/server#readme"
+
+[app]
+image = "ghcr.io/note-sx/server:latest"
+[app.pages]
+project = "https://github.com/note-sx/server"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Server"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/notesx/db"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/userfiles"
+inside = "/notesx/userfiles"
+title = "User files"
+advanced = true
+[[app.variables]]
+name = "BASE_WEB_URL"
+value = ""
+title = "Public address"
+[[app.variables]]
+name = "HASH_SALT"
+value = "{secret}"
+title = "Hash salt"
+secret = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "MAXIMUM_UPLOAD_SIZE_MB"
+value = ""
+title = "Max upload (MB)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

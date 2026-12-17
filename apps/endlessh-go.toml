@@ -1,0 +1,25 @@
+title = "endlessh-go"
+kind = "Server"
+about = "endlessh-go is an SSH tarpit: it sends a slow, endless banner to SSH scanners and keeps them stuck for hours, with Prometheus metrics of who connected."
+note = "Point the router's outside SSH port at port 2225 here. Looks up the country of each address at ip-api.com."
+maker = "shizunge"
+licence = "GPL-3.0"
+source = "https://github.com/shizunge/endlessh-go"
+docs = "https://github.com/shizunge/endlessh-go#readme"
+
+[app]
+image = "shizunge/endlessh-go:latest"
+command = "-enable_prometheus -geoip_supplier=ip-api -logtostderr -v=1"
+[app.pages]
+project = "https://github.com/shizunge/endlessh-go"
+[[app.ports]]
+outside = 2225
+inside = 2222
+protocol = "tcp"
+title = "Tarpit"
+[[app.ports]]
+outside = 2112
+inside = 2112
+protocol = "tcp"
+title = "Prometheus metrics"
+advanced = true

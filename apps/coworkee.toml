@@ -1,0 +1,46 @@
+title = "Coworkee"
+kind = "Home"
+about = "An HR platform for a single company, in English and German: employees, absences and leave, time tracking, documents, onboarding and an org chart."
+note = "It is two containers that belong together: Coworkee and Postgres. A setup wizard runs on first open."
+maker = "fgilde"
+licence = "AGPL-3.0"
+source = "https://github.com/fgilde/CoworkeeNextJs"
+docs = "https://github.com/fgilde/CoworkeeNextJs#readme"
+
+[group]
+icons = { db = "postgres" }
+project = "https://github.com/fgilde/CoworkeeNextJs"
+env = '''
+PORT=3000
+DATA={data}
+DB_PASSWORD={secret}
+AUTH_SECRET={secret}{secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  coworkee:
+    image: ghcr.io/fgilde/coworkeenextjs:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      DATABASE_URL: postgresql://coworkee:${DB_PASSWORD}@db:5432/coworkee
+      AUTH_SECRET: ${AUTH_SECRET}
+      AUTH_TRUST_HOST: "true"
+      NODE_ENV: production
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/storage:/app/storage
+    depends_on: [db]
+    restart: unless-stopped
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: coworkee
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: coworkee
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+'''

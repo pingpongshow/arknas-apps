@@ -1,0 +1,45 @@
+title = "Opengist"
+kind = "Files"
+about = "Your own pastebin for code, like GitHub Gist, kept in Git, with search, embeds and clone over SSH or HTTP."
+note = "The first account made on its page is the administrator."
+maker = "Opengist"
+licence = "AGPL-3.0"
+source = "https://github.com/thomiceli/opengist"
+docs = "https://opengist.io/docs"
+
+[app]
+image = "thomiceli/opengist:latest"
+web = "http://[IP]:[PORT:6157]/"
+[app.pages]
+project = "https://opengist.io"
+[[app.ports]]
+outside = 6157
+inside = 6157
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 2222
+inside = 2222
+protocol = "tcp"
+title = "Git over SSH"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/opengist"
+title = "Its gists and database"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

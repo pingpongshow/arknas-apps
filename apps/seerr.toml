@@ -9,8 +9,8 @@ needs = ["Jellyfin or Plex, which play the films, and Radarr or Sonarr, which ge
 
 [app]
 image = "ghcr.io/seerr-team/seerr:latest"
+user = "99:100"
 web = "http://[IP]:[PORT:5055]/"
-options = "--user 99:100"
 [app.pages]
 project = "https://github.com/seerr-team/seerr"
 [[app.ports]]

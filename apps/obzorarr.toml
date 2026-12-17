@@ -1,0 +1,61 @@
+title = "Obzorarr"
+kind = "Media"
+about = "A yearly review of Plex viewing, like a music service's year in review: syncs watch history and shows each user's statistics as an animated slideshow."
+note = "Its master key encrypts what it stores; keep it."
+maker = "engels74"
+licence = "AGPL-3.0"
+source = "https://github.com/edbfi/obzorarr"
+docs = "https://github.com/edbfi/obzorarr#readme"
+
+[app]
+image = "ghcr.io/engels74/obzorarr-docker:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/edbfi/obzorarr"
+[[app.ports]]
+outside = 3045
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+[[app.variables]]
+name = "PLEX_SERVER_URL"
+value = ""
+title = "Plex address"
+help = "Such as http://192.168.1.10:32400"
+required = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+required = true
+secret = true
+[[app.variables]]
+name = "OBZORARR_SECRET_KEY"
+value = "{secret:base64:32}"
+title = "Master key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ORIGIN"
+value = "http://{host}:3045"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

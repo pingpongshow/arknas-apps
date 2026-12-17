@@ -1,0 +1,35 @@
+title = "Dupearr"
+kind = "Media"
+about = "Finds duplicate films and episodes in your Plex libraries, keeps the best copy by your own rules and removes the others."
+note = "Use the same media folder your Plex and arr apps use."
+maker = "sl0wz3r"
+licence = "GPL-3.0"
+source = "https://github.com/sl0wz3r/dupearr"
+docs = "https://github.com/sl0wz3r/dupearr#readme"
+
+[app]
+image = "ghcr.io/sl0wz3r/dupearr:latest"
+web = "http://[IP]:[PORT:3873]/"
+options = "--security-opt=no-new-privileges:true"
+[app.pages]
+project = "https://github.com/sl0wz3r/dupearr"
+[[app.ports]]
+outside = 3873
+inside = 3873
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Media"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

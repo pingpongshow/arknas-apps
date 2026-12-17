@@ -1,0 +1,61 @@
+title = "Channel-Hub"
+kind = "Media"
+about = "Makes 24/7 live TV channels with a program guide out of your own films and series from Plex, Jellyfin, Emby or a folder."
+note = "It acts as an HDHomeRun tuner and gives M3U and XMLTV links. Plex finds it by itself only with host networking; otherwise add it to Plex by hand. Set an admin login and a stream token under Settings."
+maker = "aon082910"
+licence = "MIT"
+source = "https://github.com/aon082910/channel-hub"
+docs = "https://github.com/aon082910/channel-hub#readme"
+
+[app]
+image = "allornothing/channel-hub:latest"
+web = "http://[IP]:[PORT:8085]/"
+[app.pages]
+project = "https://github.com/aon082910/channel-hub"
+[[app.ports]]
+outside = 8085
+inside = 8085
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+read_only = true
+[[app.variables]]
+name = "PORT"
+value = "8085"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/config"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "PUBLIC_URL"
+value = ""
+title = "Address for players"
+help = "For example http://server:8085, so the links it gives out work."
+[[app.variables]]
+name = "HW_ENCODER"
+value = ""
+title = "Hardware encoder"
+help = "vaapi or qsv with the GPU below, nvenc for NVIDIA; empty for none."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel or AMD GPU"
+advanced = true

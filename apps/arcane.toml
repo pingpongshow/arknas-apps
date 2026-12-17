@@ -1,0 +1,49 @@
+title = "Arcane"
+kind = "Server"
+about = "A Docker manager: containers, compose projects, images, networks and volumes, with updates, logs and terminals, on this and other servers."
+note = "It can control Docker on this server. Sign in first as arcane, with the password set below."
+show = ["ARCANE_DEFAULT_ADMIN_PASSWORD"]
+maker = "Arcane"
+licence = "BSD-3-Clause"
+source = "https://github.com/getarcaneapp/arcane"
+docs = "https://getarcane.app/docs/setup/installation"
+
+[app]
+image = "ghcr.io/getarcaneapp/arcane:latest"
+web = "http://[IP]:[PORT:3552]/"
+[app.pages]
+project = "https://getarcane.app/"
+[[app.ports]]
+outside = 3552
+inside = 3552
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "What it manages."
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database, settings and projects"
+advanced = true
+[[app.variables]]
+name = "ARCANE_ENCRYPTION_KEY"
+value = "{secret}AAAAAAAAAAAAAAAAA="
+title = "Encryption key"
+help = "Keep a copy: without it stored credentials can't be read."
+secret = true
+advanced = true
+[[app.variables]]
+name = "ARCANE_DEFAULT_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Password of the arcane user"
+help = "Used for the first sign-in."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

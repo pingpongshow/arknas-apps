@@ -1,0 +1,29 @@
+title = "OpenSpeedTest"
+kind = "Server"
+about = "Measures in the browser how fast the network is between a device and this server."
+maker = "OpenSpeedTest"
+licence = "MIT"
+source = "https://github.com/openspeedtest/Speed-Test"
+docs = "https://github.com/openspeedtest/Docker-Image"
+
+[app]
+image = "openspeedtest/latest:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://openspeedtest.com"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page over https"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,64 @@
+title = "Wealthfolio"
+kind = "Files"
+about = "Keeps track of investments and personal finances: accounts, holdings, activities, performance, income, goals and net worth, kept in its own database."
+note = "Its page signs in with the password made up below. It may keep keys for brokers and price services you add."
+show = ["WF_PASSWORD"]
+maker = "Wealthfolio"
+licence = "AGPL-3.0"
+source = "https://github.com/wealthfolio/wealthfolio"
+docs = "https://wealthfolio.app/docs/guide/self-hosting/docker"
+
+[app]
+image = "wealthfolio/wealthfolio:latest"
+web = "http://[IP]:[PORT:8088]/"
+user = "99:100"
+[app.pages]
+project = "https://wealthfolio.app"
+[[app.ports]]
+outside = 8287
+inside = 8088
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "WF_PASSWORD"
+value = "{secret}"
+title = "Password of its page"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "WF_AUTH_PASSWORD_HASH"
+value = "{hash:argon2id:WF_PASSWORD}"
+title = "Password hash"
+advanced = true
+[[app.variables]]
+name = "WF_SECRET_KEY"
+value = "{secret:base64:32}"
+title = "Encryption key"
+help = "Keeps its stored keys secret; keep a copy."
+secret = true
+required = true
+advanced = true
+[[app.variables]]
+name = "WF_LISTEN_ADDR"
+value = "0.0.0.0:8088"
+title = "Address inside"
+advanced = true
+[[app.variables]]
+name = "WF_DB_PATH"
+value = "/data/wealthfolio.db"
+title = "Database inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[owners]
+"." = "99:100"

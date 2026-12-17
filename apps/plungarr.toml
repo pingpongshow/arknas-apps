@@ -1,0 +1,64 @@
+title = "Plungarr"
+kind = "Downloads"
+about = "Unclogs your Sonarr and Radarr download pipeline: fixes stuck imports, removes dead Usenet posts stalling SABnzbd and blocklists junk releases."
+note = "Try it with dry run on first."
+maker = "stove-bison"
+licence = "MIT"
+source = "https://github.com/stove-bison/plungarr"
+docs = "https://github.com/stove-bison/plungarr#readme"
+
+[app]
+image = "ghcr.io/stove-bison/plungarr:latest"
+[app.pages]
+project = "https://github.com/stove-bison/plungarr"
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+[[app.variables]]
+name = "SONARR_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+[[app.variables]]
+name = "RADARR_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true
+[[app.variables]]
+name = "SABNZBD_URL"
+value = ""
+title = "SABnzbd address"
+advanced = true
+[[app.variables]]
+name = "SABNZBD_API_KEY"
+value = ""
+title = "SABnzbd API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DRY_RUN"
+value = "true"
+title = "Dry run"
+choices = ["true", "false"]
+[[app.variables]]
+name = "NOTIFY_URL"
+value = ""
+title = "Notification webhook"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[app.folders]]
+outside = "{data}"
+inside = "/state"
+title = "State"
+advanced = true

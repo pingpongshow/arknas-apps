@@ -1,0 +1,39 @@
+title = "Card-Hub"
+kind = "Home"
+about = "Manages a trading card or sports card collection: grading, live prices for Pokemon, Yu-Gi-Oh and Magic, decks, want lists and share links."
+note = "Sign in as admin with the password admin, then change it under Settings, Your Account."
+maker = "aon082910"
+licence = "MIT"
+source = "https://github.com/aon082910/card-hub"
+docs = "https://github.com/aon082910/card-hub#readme"
+
+[app]
+image = "allornothing/card-hub:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/aon082910/card-hub"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and card pictures"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "8080"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "DATA_DIR"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

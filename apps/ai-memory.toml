@@ -1,0 +1,64 @@
+title = "ai-memory"
+kind = "Server"
+about = "Shared memory for AI coding agents (Claude Code, Codex, Cursor, OpenCode and other MCP clients): it records sessions, builds a searchable wiki of what they learned and hands context from one agent to the next."
+note = "Agents connect over MCP with the token below. The web page asks for a name and password: any name, and the token as the password. An AI service (local or online) is optional; it improves summaries and search."
+show = ["AI_MEMORY_AUTH_TOKEN"]
+maker = "Fabio Akita"
+licence = "MIT"
+source = "https://github.com/akitaonrails/ai-memory"
+docs = "https://github.com/akitaonrails/ai-memory#readme"
+
+[app]
+image = "akitaonrails/ai-memory:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:49374]/"
+[app.pages]
+project = "https://github.com/akitaonrails/ai-memory"
+[[app.ports]]
+outside = 49374
+inside = 49374
+protocol = "tcp"
+title = "Web page and MCP"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Memory and wiki"
+[[app.variables]]
+name = "AI_MEMORY_AUTH_TOKEN"
+value = "{secret}{secret}"
+title = "Token"
+help = "Agents and the web page sign in with it."
+secret = true
+[[app.variables]]
+name = "AI_MEMORY_ALLOWED_HOSTS"
+value = "localhost,127.0.0.1,{host}"
+title = "Allowed addresses"
+help = "Names and addresses the server answers to, separated by commas."
+advanced = true
+[[app.variables]]
+name = "AI_MEMORY_LLM_PROVIDER"
+value = ""
+title = "AI service type"
+help = "For example anthropic, openai or openai-compat (Ollama and others); empty for none."
+advanced = true
+[[app.variables]]
+name = "AI_MEMORY_LLM_BASE_URL"
+value = ""
+title = "AI service address"
+advanced = true
+[[app.variables]]
+name = "AI_MEMORY_LLM_MODEL"
+value = ""
+title = "AI model"
+advanced = true
+[[app.variables]]
+name = "LLM_API_KEY"
+value = ""
+title = "AI service key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

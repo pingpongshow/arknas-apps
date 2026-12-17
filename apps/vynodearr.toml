@@ -1,0 +1,62 @@
+title = "VynodeArr"
+kind = "Media"
+about = "A movie and TV automation platform that runs built-in Radarr and Sonarr engines behind one dashboard with shared accounts, requests and library health checks."
+note = "The first visit makes the administrator account; the in-app Setup Center configures the engines."
+maker = "minerport"
+licence = "Apache-2.0"
+source = "https://github.com/minerport/VynodeArr-Unified"
+docs = "https://github.com/minerport/VynodeArr-Unified#readme"
+
+[app]
+image = "ghcr.io/minerport/vynodearr-unified:latest"
+web = "http://[IP]:[PORT:8687]/"
+[app.pages]
+project = "https://github.com/minerport/VynodeArr-Unified"
+[[app.ports]]
+outside = 8687
+inside = 8686
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Completed downloads"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User id"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group id"
+advanced = true
+[[app.variables]]
+name = "VYNODEARR_DOWNLOAD_CLIENT_REMOTE_PATH"
+value = "/data/complete"
+title = "Download client's path"
+help = "Where your download client saves completed files, as it sees them."
+advanced = true
+[[app.variables]]
+name = "TMDB_API_READ_TOKEN"
+value = ""
+title = "TMDB read token"
+help = "Optional."
+secret = true
+advanced = true

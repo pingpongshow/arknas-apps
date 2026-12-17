@@ -1,0 +1,35 @@
+title = "OwnTracks Recorder"
+kind = "Home"
+about = "Keeps the places your phones send with the OwnTracks app, and shows tracks and last places on a map."
+note = "Set the OwnTracks app to HTTP mode with the address http://<this server>:8083/pub. It has no password; only use it at home, or put it behind a reverse proxy."
+maker = "OwnTracks"
+licence = "GPL-2.0"
+source = "https://github.com/owntracks/recorder"
+docs = "https://owntracks.org/booklet/"
+
+[app]
+image = "owntracks/recorder:latest"
+web = "http://[IP]:[PORT:8083]/"
+[app.pages]
+project = "https://owntracks.org"
+[[app.ports]]
+outside = 8083
+inside = 8083
+protocol = "tcp"
+title = "Web page and phones"
+[[app.folders]]
+outside = "{data}"
+inside = "/store"
+title = "The places"
+advanced = true
+[[app.variables]]
+name = "OTR_PORT"
+value = "0"
+title = "MQTT port"
+help = "0 is without MQTT, for the HTTP mode."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

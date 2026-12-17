@@ -1,0 +1,28 @@
+title = "BitPlay"
+kind = "Media"
+about = "Streams video straight from torrents in the browser, with optional SOCKS5 proxy and Prowlarr or Jackett search."
+maker = "aculix"
+licence = "MIT"
+source = "https://github.com/aculix/bitplay"
+docs = "https://github.com/aculix/bitplay#readme"
+
+[app]
+image = "ghcr.io/aculix/bitplay:main"
+web = "http://[IP]:[PORT:3347]/"
+[app.pages]
+project = "https://github.com/aculix/bitplay"
+[[app.ports]]
+outside = 3347
+inside = 3347
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

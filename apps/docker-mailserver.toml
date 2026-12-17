@@ -1,0 +1,92 @@
+title = "docker-mailserver"
+kind = "Server"
+about = "A whole mail server without a page: sending, receiving, IMAP, spam filter and DKIM, set by files and commands."
+note = "Add mail accounts in its console at Docker with setup email add. Mail from the internet needs your own domain, its DNS records and port 25 open, which many home providers block."
+maker = "docker-mailserver"
+licence = "MIT"
+source = "https://github.com/docker-mailserver/docker-mailserver"
+docs = "https://docker-mailserver.github.io/docker-mailserver/latest/"
+needs = ["A domain name of your own.", "Port 25 open to the internet."]
+
+[app]
+image = "mailserver/docker-mailserver:latest"
+options = "--stop-timeout 30"
+[app.pages]
+project = "https://docker-mailserver.github.io/docker-mailserver/latest/"
+[[app.ports]]
+outside = 25
+inside = 25
+protocol = "tcp"
+title = "SMTP"
+[[app.ports]]
+outside = 587
+inside = 587
+protocol = "tcp"
+title = "Sending"
+[[app.ports]]
+outside = 465
+inside = 465
+protocol = "tcp"
+title = "Sending over TLS"
+advanced = true
+[[app.ports]]
+outside = 993
+inside = 993
+protocol = "tcp"
+title = "IMAP over TLS"
+[[app.ports]]
+outside = 143
+inside = 143
+protocol = "tcp"
+title = "IMAP"
+advanced = true
+[[app.folders]]
+outside = "{data}/mail"
+inside = "/var/mail"
+title = "Mail"
+advanced = true
+[[app.folders]]
+outside = "{data}/state"
+inside = "/var/mail-state"
+title = "Its state"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/var/log/mail"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/tmp/docker-mailserver"
+title = "Its settings and accounts"
+advanced = true
+[[app.variables]]
+name = "OVERRIDE_HOSTNAME"
+value = ""
+title = "Its full name"
+help = "Such as mail.example.org."
+required = true
+[[app.variables]]
+name = "ENABLE_RSPAMD"
+value = "1"
+title = "Spam filter"
+choices = ["0", "1"]
+advanced = true
+[[app.variables]]
+name = "ENABLE_CLAMAV"
+value = "0"
+title = "Antivirus"
+help = "Needs about 1 GB more memory."
+choices = ["0", "1"]
+advanced = true
+[[app.variables]]
+name = "SSL_TYPE"
+value = ""
+title = "Kind of certificate"
+help = "Such as letsencrypt or manual; see its docs."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,57 @@
+title = "AHE ICS"
+kind = "Home"
+about = "Serves the class timetable of AHE Łódź (Akademia Humanistyczno-Ekonomiczna) as an iCalendar feed for calendar apps, signing in to WPS with your student login."
+note = "Subscribe to /calendar.ics?token= with the access token below."
+show = ["AHE_CAL_TOKEN"]
+maker = "wielorzeczownik"
+licence = "MIT"
+source = "https://github.com/wielorzeczownik/ahe-ics"
+docs = "https://github.com/wielorzeczownik/ahe-ics#readme"
+
+[app]
+image = "wielorzeczownik/ahe-ics:latest"
+web = "http://[IP]:[PORT:8213]/calendar.ics"
+[app.pages]
+project = "https://github.com/wielorzeczownik/ahe-ics"
+[[app.ports]]
+outside = 8213
+inside = 8080
+protocol = "tcp"
+title = "Calendar feed"
+[[app.variables]]
+name = "AHE_USERNAME"
+value = ""
+title = "WPS login"
+required = true
+[[app.variables]]
+name = "AHE_PASSWORD"
+value = ""
+title = "WPS password"
+required = true
+secret = true
+[[app.variables]]
+name = "AHE_CAL_TOKEN"
+value = "{secret}"
+title = "Access token"
+secret = true
+[[app.variables]]
+name = "AHE_CAL_LANG"
+value = "pl"
+title = "Language"
+choices = ["pl", "en"]
+[[app.variables]]
+name = "AHE_CAL_EXAMS_ENABLED"
+value = "true"
+title = "Exams"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "AHE_CAL_PAST_DAYS"
+value = "60"
+title = "Days back"
+advanced = true
+[[app.variables]]
+name = "AHE_CAL_FUTURE_DAYS"
+value = "60"
+title = "Days ahead"
+advanced = true

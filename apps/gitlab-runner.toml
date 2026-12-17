@@ -1,0 +1,31 @@
+title = "GitLab Runner"
+kind = "Server"
+about = "Runs the jobs of GitLab's pipelines on this server, each in a container of its own."
+note = "It can control Docker on this server. It reaches Docker itself, to start containers for the jobs, so a job could control Docker. After installing, open its console and run gitlab-runner register."
+maker = "GitLab"
+licence = "MIT"
+source = "https://gitlab.com/gitlab-org/gitlab-runner"
+docs = "https://docs.gitlab.com/runner/"
+help = "https://forum.gitlab.com"
+needs = ["A GitLab instance, and a token of a runner from it."]
+
+[app]
+image = "gitlab/gitlab-runner:latest"
+[app.pages]
+project = "https://docs.gitlab.com/runner/"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/gitlab-runner"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "Where jobs are started."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

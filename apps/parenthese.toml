@@ -1,0 +1,34 @@
+title = "Parenthese"
+kind = "Home"
+about = "A family tree you host yourself: each person gets photos, videos, voice recordings and stories, and relatives open the tree from a link."
+note = "Free for non-commercial use."
+maker = "Ilies Allali"
+licence = "PolyForm Noncommercial 1.0.0"
+source = "https://github.com/IliesAllali/parenthese"
+docs = "https://github.com/IliesAllali/parenthese#readme"
+
+[app]
+image = "ghcr.io/iliesallali/parenthese-aio:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://parenthese.io"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, media and keys"
+advanced = true
+[[app.variables]]
+name = "ALLOW_REGISTRATION"
+value = "true"
+title = "Allow sign-up"
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

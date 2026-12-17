@@ -1,0 +1,31 @@
+title = "Loki"
+kind = "Server"
+about = "Keeps logs of many programs and servers, so that Grafana can search and show them."
+note = "It has no page of its own. Add it in Grafana as a source of data. Programs such as Alloy send it logs."
+maker = "Grafana Labs"
+licence = "AGPL-3.0"
+source = "https://github.com/grafana/loki"
+docs = "https://grafana.com/docs/loki/latest/"
+help = "https://community.grafana.com"
+needs = ["Grafana, to look at the logs."]
+
+[app]
+image = "grafana/loki:latest"
+user = "99:100"
+[app.pages]
+project = "https://grafana.com/oss/loki/"
+[[app.ports]]
+outside = 3100
+inside = 3100
+protocol = "tcp"
+title = "For other programs"
+[[app.folders]]
+outside = "{data}"
+inside = "/loki"
+title = "The logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

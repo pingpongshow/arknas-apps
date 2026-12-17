@@ -1,0 +1,57 @@
+title = "roost"
+kind = "Server"
+about = "A home for remote coding agents: Claude Code, Codex, opencode and others run in this container and you drive them over SSH with herdr, so they keep working when you close the laptop."
+note = "Reach it over SSH on port 2222 as user agent; keep it on your home network or VPN. First start installs the tools."
+maker = "aronjanosch"
+licence = "MIT"
+source = "https://github.com/aronjanosch/roost"
+docs = "https://github.com/aronjanosch/roost#readme"
+
+[app]
+image = "ghcr.io/aronjanosch/roost:latest"
+options = "--init --shm-size 1g --memory 6g --pids-limit 2048"
+[app.pages]
+project = "https://github.com/aronjanosch/roost"
+[[app.ports]]
+outside = 2222
+inside = 22
+protocol = "tcp"
+title = "SSH"
+[[app.folders]]
+outside = "{data}/home"
+inside = "/home/agent"
+title = "Logins, repos and tools"
+advanced = true
+[[app.folders]]
+outside = "{data}/ssh"
+inside = "/etc/roost/ssh"
+title = "SSH host key"
+advanced = true
+[[app.variables]]
+name = "PUBLIC_KEYS"
+value = ""
+title = "SSH public keys"
+[[app.variables]]
+name = "GIT_USER_NAME"
+value = ""
+title = "Git user name"
+[[app.variables]]
+name = "GIT_USER_EMAIL"
+value = ""
+title = "Git email"
+[[app.variables]]
+name = "GH_TOKEN"
+value = ""
+title = "GitHub token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "HARNESSES"
+value = "claude codex opencode"
+title = "Coding agents"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

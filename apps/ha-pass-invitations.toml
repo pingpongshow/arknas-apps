@@ -1,0 +1,57 @@
+title = "HA Pass Invitations"
+kind = "Home"
+about = "Shareable, schedulable guest links for chosen Home Assistant entities such as lights, locks and thermostats; guests get a mobile page and every use is logged."
+note = "Needs Home Assistant and a long-lived access token from it."
+maker = "Nebur692"
+licence = "MIT"
+source = "https://github.com/Nebur692/ha-pass-invitations"
+docs = "https://github.com/Nebur692/ha-pass-invitations#readme"
+
+[app]
+image = "ghcr.io/nebur692/ha-pass-invitations:latest"
+web = "http://[IP]:[PORT:5880]/admin/dashboard"
+[app.pages]
+project = "https://github.com/Nebur692/ha-pass-invitations"
+[[app.ports]]
+outside = 5880
+inside = 5880
+protocol = "tcp"
+title = "Web page and guest links"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "HA_BASE_URL"
+value = ""
+title = "Home Assistant address"
+help = "Such as http://this-server:8123."
+required = true
+[[app.variables]]
+name = "HA_TOKEN"
+value = ""
+title = "Home Assistant token"
+secret = true
+required = true
+[[app.variables]]
+name = "ADMIN_USERNAME"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+help = "At least 8 characters."
+secret = true
+required = true
+[[app.variables]]
+name = "TIMEZONE"
+value = "{zone}"
+title = "Time zone for schedules"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

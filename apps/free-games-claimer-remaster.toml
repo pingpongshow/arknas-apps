@@ -1,0 +1,99 @@
+title = "Free Games Claimer Remaster"
+kind = "Games"
+about = "Claims the free games of Epic, Prime Gaming, GOG, Steam, Ubisoft and other stores on a schedule, with a browser window shown over noVNC for the first logins."
+note = "Signs in to your store accounts. Log in once in the browser window on its page; then it runs by itself."
+show = ["VNC_PASSWORD"]
+maker = "P-Adamiec"
+licence = "AGPL-3.0"
+source = "https://github.com/P-Adamiec/Free-Games-Claimer-Remaster"
+docs = "https://github.com/P-Adamiec/Free-Games-Claimer-Remaster#readme"
+
+[app]
+image = "ghcr.io/p-adamiec/free-games-claimer-remaster:latest"
+web = "http://[IP]:[PORT:7081]/"
+options = "--shm-size=1g --memory=2048m"
+[app.pages]
+project = "https://github.com/P-Adamiec/Free-Games-Claimer-Remaster"
+[[app.ports]]
+outside = 7081
+inside = 7080
+protocol = "tcp"
+title = "Browser window (noVNC)"
+[[app.folders]]
+outside = "{data}"
+inside = "/fgc/data"
+title = "Sessions and settings"
+advanced = true
+[[app.variables]]
+name = "STORES"
+value = ""
+title = "Stores"
+help = "Empty for all, or a list such as epic,prime,gog,steam."
+[[app.variables]]
+name = "VNC_PASSWORD"
+value = "{secret}"
+title = "Browser window password"
+secret = true
+[[app.variables]]
+name = "SCHEDULER_HOURS"
+value = "12"
+title = "Run every (hours)"
+[[app.variables]]
+name = "SCHEDULER_TIMEZONE"
+value = "{zone}"
+title = "Schedule time zone"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "EG_EMAIL"
+value = ""
+title = "Epic email"
+advanced = true
+[[app.variables]]
+name = "EG_PASSWORD"
+value = ""
+title = "Epic password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PG_EMAIL"
+value = ""
+title = "Prime Gaming email"
+advanced = true
+[[app.variables]]
+name = "PG_PASSWORD"
+value = ""
+title = "Prime Gaming password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "GOG_EMAIL"
+value = ""
+title = "GOG email"
+advanced = true
+[[app.variables]]
+name = "GOG_PASSWORD"
+value = ""
+title = "GOG password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "STEAM_USERNAME"
+value = ""
+title = "Steam username"
+advanced = true
+[[app.variables]]
+name = "STEAM_PASSWORD"
+value = ""
+title = "Steam password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "NOTIFY"
+value = ""
+title = "Notification address (Apprise)"
+advanced = true

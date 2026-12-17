@@ -1,0 +1,41 @@
+title = "Wrapperr"
+kind = "Media"
+about = "Makes a yearly summary of what each person watched on your Plex, like Spotify Wrapped, from Tautulli's statistics."
+note = "The first visit to its page sets the admin password; then connect Tautulli there."
+maker = "Wrapperr"
+licence = "GPL-3.0"
+source = "https://github.com/aunefyren/wrapperr"
+docs = "https://github.com/aunefyren/wrapperr/wiki"
+needs = ["Tautulli."]
+
+[app]
+image = "aunefyren/wrapperr:latest"
+web = "http://[IP]:[PORT:8282]/"
+[app.pages]
+project = "https://github.com/aunefyren/wrapperr"
+[[app.ports]]
+outside = 8282
+inside = 8282
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,34 @@
+title = "RackView"
+kind = "Server"
+about = "Documents server racks and home networks: devices by rack unit with front and rear view, port-to-port cables, a network map, IP addresses and backups."
+note = "The first account becomes the admin; then turn off self-registration if it is reachable from outside. Its pages are in German and English."
+maker = "alexanderschubert"
+licence = "MIT"
+source = "https://github.com/alexanderschubert/rackview"
+docs = "https://github.com/alexanderschubert/rackview#readme"
+
+[app]
+image = "ghcr.io/alexanderschubert/rackview:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/alexanderschubert/rackview"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, pictures and backups"
+advanced = true
+[[app.variables]]
+name = "RACKVIEW_REGISTRATION"
+value = "true"
+title = "Self-registration"
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

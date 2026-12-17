@@ -1,0 +1,30 @@
+title = "spotDL"
+kind = "Media"
+about = "Downloads songs, albums and playlists found on Spotify by matching them on YouTube, with album art, lyrics and metadata, here with its web page for pasting links."
+note = "Paste a Spotify link on its page. It runs as user 1000 inside, so the music folder must be writable by that user."
+maker = "spotDL"
+licence = "MIT"
+source = "https://github.com/spotDL/spotify-downloader"
+docs = "https://github.com/spotDL/spotify-downloader/blob/master/docs/usage.md"
+
+[app]
+image = "spotdl/spotify-downloader:latest"
+command = "web --host 0.0.0.0 --web-use-output-dir --keep-alive"
+web = "http://[IP]:[PORT:8800]/"
+[app.pages]
+project = "https://github.com/spotDL/spotify-downloader"
+[[app.ports]]
+outside = 8810
+inside = 8800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

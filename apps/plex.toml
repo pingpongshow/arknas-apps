@@ -1,0 +1,49 @@
+title = "Plex"
+kind = "Media"
+about = "Shows your films, series, music and photos, with covers, on televisions, phones and in the browser."
+note = "It isn't open source. It uses the server's own network, so that devices at home find it. Some parts, such as converting with the graphics card, need a paid Plex Pass. Sign in at its page soon after installing, or give a claim code from plex.tv/claim."
+maker = "Plex"
+licence = "Proprietary, free to use"
+source = "https://github.com/plexinc/pms-docker"
+docs = "https://support.plex.tv/articles/"
+help = "https://forums.plex.tv"
+good = true
+
+[app]
+image = "plexinc/pms-docker:latest"
+web = "http://[IP]:32400/web/"
+network = "host"
+[app.pages]
+project = "https://www.plex.tv"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Media"
+help = "The folder with your films, series and music."
+required = true
+[[app.variables]]
+name = "PLEX_CLAIM"
+value = ""
+title = "Claim code"
+help = "From plex.tv/claim. It is only valid for 4 minutes, and can stay empty."
+[[app.variables]]
+name = "PLEX_UID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PLEX_GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

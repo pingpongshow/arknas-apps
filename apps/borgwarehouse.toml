@@ -1,0 +1,88 @@
+title = "BorgWarehouse"
+kind = "Files"
+about = "A server for Borg backups with a page: make repositories with their SSH keys and quotas, and see when each was last used."
+note = "Its first visit runs a setup that makes the administrator. Borg clients connect by SSH at port 2222."
+maker = "BorgWarehouse"
+licence = "AGPL-3.0"
+source = "https://github.com/Ravinou/borgwarehouse"
+docs = "https://borgwarehouse.com/docs/"
+
+[app]
+image = "borgwarehouse/borgwarehouse:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://borgwarehouse.com"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 2222
+inside = 22
+protocol = "tcp"
+title = "SSH for Borg"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/home/borgwarehouse/app/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/ssh"
+inside = "/home/borgwarehouse/.ssh"
+title = "Client keys"
+advanced = true
+[[app.folders]]
+outside = "{data}/ssh_host"
+inside = "/etc/ssh"
+title = "Server keys"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/home/borgwarehouse/repos"
+title = "Backups"
+required = true
+[[app.variables]]
+name = "FQDN"
+value = "{host}"
+title = "Name the clients use"
+required = true
+[[app.variables]]
+name = "SSH_SERVER_PORT"
+value = "2222"
+title = "SSH port the clients use"
+required = true
+[[app.variables]]
+name = "BETTER_AUTH_URL"
+value = "http://{host}:3000"
+title = "Its address"
+help = "As you open it, with http or https."
+required = true
+[[app.variables]]
+name = "BETTER_AUTH_SECRET"
+value = "{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "CRONJOB_KEY"
+value = "{secret}"
+title = "Job key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

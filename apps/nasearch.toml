@@ -1,0 +1,60 @@
+title = "NASearch"
+kind = "Files"
+about = "Fast file search for a NAS from the browser, using a plocate index: filters and sorting, previews of images, video, audio, PDF, Markdown, text and ZIP contents, a folder browser, folder downloads as ZIP and scheduled re-indexing."
+note = "Sign in with the name and password below. The first index is built on first start and takes a few minutes. It only reads the shared folder."
+maker = "dewgenenny"
+licence = "MIT"
+source = "https://github.com/dewgenenny/nasearch"
+docs = "https://github.com/dewgenenny/nasearch#install"
+
+[app]
+image = "ghcr.io/dewgenenny/nasearch:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/dewgenenny/nasearch"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/index"
+title = "Index and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Folder to search"
+required = true
+read_only = true
+[[app.variables]]
+name = "LOCATE_DB"
+value = "/index/files.db"
+title = "Index file"
+advanced = true
+[[app.variables]]
+name = "DATA_PATH"
+value = "/data"
+title = "Search path inside"
+advanced = true
+[[app.variables]]
+name = "MAX_RESULTS"
+value = "500"
+title = "Most results"
+advanced = true
+[[app.variables]]
+name = "AUTH_USER"
+value = "admin"
+title = "User name"
+[[app.variables]]
+name = "AUTH_PASS"
+value = ""
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

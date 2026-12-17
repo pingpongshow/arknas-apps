@@ -1,0 +1,34 @@
+title = "Libre Closet"
+kind = "Home"
+about = "A wardrobe organiser: catalogue your clothes with photos, build outfits and plan what to wear, as a phone-friendly web app."
+note = "Its page has no password unless accounts are turned on below."
+maker = "lazztech"
+licence = "AGPL-3.0"
+source = "https://github.com/lazztech/Libre-Closet"
+docs = "https://github.com/lazztech/Libre-Closet#readme"
+
+[app]
+image = "ghcr.io/lazztech/libre-closet:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://librecloset.lazz.tech"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database and photos"
+advanced = true
+[[app.variables]]
+name = "AUTH_ENABLED"
+value = "false"
+title = "User accounts"
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

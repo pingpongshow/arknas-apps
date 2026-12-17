@@ -1,0 +1,44 @@
+title = "authentik LDAP outpost"
+kind = "Server"
+about = "An authentik outpost that serves your authentik users and groups over LDAP, for apps that can only sign people in through LDAP."
+note = "Needs an authentik server. Create an LDAP outpost there and copy its address and token here. Keep the version the same as your authentik server."
+maker = "Authentik Security"
+licence = "MIT"
+source = "https://github.com/goauthentik/authentik"
+docs = "https://docs.goauthentik.io/add-secure-apps/outposts/manual-deploy-docker-compose/"
+
+[app]
+image = "ghcr.io/goauthentik/ldap:2026.11"
+[app.pages]
+project = "https://goauthentik.io"
+[[app.ports]]
+outside = 389
+inside = 3389
+protocol = "tcp"
+title = "LDAP"
+[[app.ports]]
+outside = 636
+inside = 6636
+protocol = "tcp"
+title = "LDAPS"
+[[app.variables]]
+name = "AUTHENTIK_HOST"
+value = ""
+title = "authentik address"
+required = true
+[[app.variables]]
+name = "AUTHENTIK_TOKEN"
+value = ""
+title = "Outpost token"
+secret = true
+required = true
+[[app.variables]]
+name = "AUTHENTIK_INSECURE"
+value = "false"
+title = "Accept self-signed certificate"
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

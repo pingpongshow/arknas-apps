@@ -1,0 +1,40 @@
+title = "Stellarium"
+kind = "Home"
+about = "The full Stellarium desktop planetarium in a browser window: a realistic sky for any place and time, with catalogues, landscapes and plugins."
+note = "Its page is https with its own certificate and has no sign-in unless you set the user and password. Press F6 to set your location."
+maker = "Stellarium"
+packer = "junkerderprovinz"
+licence = "GPL-2.0"
+source = "https://github.com/junkerderprovinz/stellarium"
+docs = "https://github.com/junkerderprovinz/stellarium#readme"
+
+[app]
+image = "junkerderprovinz/stellarium:latest"
+web = "https://[IP]:[PORT:3001]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://stellarium.org"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, catalogues and screenshots"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "User name"
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

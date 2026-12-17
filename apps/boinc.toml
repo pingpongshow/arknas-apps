@@ -1,0 +1,41 @@
+title = "BOINC"
+kind = "Server"
+about = "Gives the server's spare computing time to science projects, such as climate, medicine and astronomy."
+note = "It has no page. Control it with BOINC Manager on a computer, by this server's address and the password below. It can use all processors; limit it in BOINC Manager."
+show = ["BOINC_GUI_RPC_PASSWORD"]
+maker = "BOINC"
+licence = "LGPL-3.0"
+source = "https://github.com/BOINC/boinc"
+docs = "https://boinc.berkeley.edu/wiki/User_manual"
+
+[app]
+image = "boinc/client:latest"
+[app.pages]
+project = "https://boinc.berkeley.edu"
+[[app.ports]]
+outside = 31416
+inside = 31416
+protocol = "tcp"
+title = "For BOINC Manager"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/boinc"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "BOINC_GUI_RPC_PASSWORD"
+value = "{secret}"
+title = "Password for BOINC Manager"
+help = "It was made up for you."
+secret = true
+required = true
+[[app.variables]]
+name = "BOINC_CMD_LINE_OPTIONS"
+value = "--allow_remote_gui_rpc"
+title = "Options"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

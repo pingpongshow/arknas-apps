@@ -1,0 +1,40 @@
+title = "Vacuula"
+kind = "Home"
+about = "A local server for Neato robot vacuums now that Neato's cloud is gone: schedules, maps, zones and manual control from a web app, with no cloud account."
+note = "Uses host networking, which its docs require for robot discovery. Gen3 robots (D3-D7) connect on port 335 and Gen4 robots (D8-D10) on 3443. Its installer on port 8050 sets the robot up."
+maker = "Vacuula"
+licence = "AGPL-3.0"
+source = "https://github.com/vacuula/vacuula"
+docs = "https://github.com/vacuula/vacuula#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/vacuula/vacuula:latest"
+web = "http://[IP]:[PORT:8050]/"
+[app.pages]
+project = "https://github.com/vacuula/vacuula"
+[[app.ports]]
+outside = 8050
+inside = 8050
+protocol = "tcp"
+title = "Web app and installer"
+[[app.ports]]
+outside = 335
+inside = 335
+protocol = "tcp"
+title = "Gen3 robots"
+[[app.ports]]
+outside = 3443
+inside = 3443
+protocol = "tcp"
+title = "Gen4 robots"
+[[app.folders]]
+outside = "{data}"
+inside = "/server/data"
+title = "Database, maps and robot keys"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,49 @@
+title = "AQtion server"
+kind = "Games"
+about = "A server for AQtion, the free stand-alone Action Quake 2: teamplay, deathmatch and other modes with a map rotation."
+note = "The game is free on Steam. Maps, logs and demos are kept in its folders; the admin (rcon) password is in its settings."
+maker = "AQtion"
+licence = "GPL-2.0"
+source = "https://github.com/actionquake/distrib"
+docs = "https://github.com/actionquake/distrib/blob/main/server/README.md"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[group]
+no_page = true
+project = "https://github.com/actionquake/distrib"
+env = '''
+PORT=27910
+DATA={data}
+RCON={secret}
+NAME=AQtion Teamplay Server
+TZ={zone}
+'''
+compose = '''
+services:
+  server:
+    image: aqtiongame/server:latest
+    stdin_open: true
+    tty: true
+    ports:
+      - "${PORT}:27910/udp"
+      - "${PORT}:27910/tcp"
+    volumes:
+      - ${DATA}/maps:/aq2server/action/maps
+      - ${DATA}/logs:/aq2server/action/logs
+      - ${DATA}/demos:/aq2server/action/demos
+    environment:
+      TZ: ${TZ}
+      PORT: "27910"
+      HOSTNAME: ${NAME}
+      MAXCLIENTS: "18"
+      RCON_PASSWORD: ${RCON}
+      TEAM_1_NAME: Red
+      TEAM_2_NAME: Blue
+      ROTATION: deepcanyon,cliff2,urban2,bwcity2p,tjt,murder,tokyo,passin,urban3remix,lumber,beer,actcity3,riot,urban
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "NAME"
+title = "Server name"
+kind = "text"

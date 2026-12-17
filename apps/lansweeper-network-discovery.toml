@@ -1,0 +1,60 @@
+title = "Lansweeper Network Discovery"
+kind = "Server"
+about = "Runs a Lansweeper Hub and IT Sensor together: the sensor scans your network for devices and the Hub sends what it finds to your Lansweeper site."
+note = "Unofficial: not made by Lansweeper. Signs in to your Lansweeper account with a linking code from your site. Uses host networking, which its docs need for scanning. Set the admin password once at https://this-server:59526/ (it closes afterwards), then use https://this-server:59525/ (self-signed certificate). The project states no licence."
+maker = "007darkmatter5"
+licence = "No licence given"
+source = "https://github.com/007darkmatter5/lansweeper-network-discovery"
+docs = "https://github.com/007darkmatter5/lansweeper-network-discovery#readme"
+
+[app]
+network = "host"
+web = "https://[IP]:59525/"
+image = "ghcr.io/007darkmatter5/lansweeper-network-discovery:latest"
+options = "--cap-add=NET_RAW --cap-add=NET_ADMIN --stop-timeout=60"
+[app.pages]
+project = "https://github.com/007darkmatter5/lansweeper-network-discovery"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "LINKING_CODE"
+value = ""
+title = "Linking code"
+help = "From your Lansweeper site."
+secret = true
+required = true
+[[app.variables]]
+name = "HUB_PORT"
+value = "59525"
+title = "Hub port"
+advanced = true
+[[app.variables]]
+name = "SETUP_PORT"
+value = "59526"
+title = "First-run setup port"
+help = "0 turns it off."
+advanced = true
+[[app.variables]]
+name = "ENABLE_SENSOR"
+value = "true"
+title = "Run the IT Sensor"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "PASSIVE_ONLY"
+value = ""
+title = "Passive scanning only"
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "Information"
+title = "Log level"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

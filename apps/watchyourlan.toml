@@ -1,0 +1,35 @@
+title = "WatchYourLAN"
+kind = "Server"
+about = "Scans your home network and lists every device, and tells you when a new one appears."
+note = "It uses the server's own network, to scan it. Its page has no password."
+maker = "WatchYourLAN"
+licence = "MIT"
+source = "https://github.com/aceberg/WatchYourLAN"
+docs = "https://github.com/aceberg/WatchYourLAN#readme"
+
+[app]
+image = "aceberg/watchyourlan:latest"
+web = "http://[IP]:8840/"
+network = "host"
+[app.pages]
+project = "https://github.com/aceberg/WatchYourLAN"
+[[app.folders]]
+outside = "{data}"
+inside = "/data/WatchYourLAN"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "IFACES"
+value = "br0"
+title = "Network to scan"
+help = "The server's network connection; br0 unless you changed it."
+[[app.variables]]
+name = "PORT"
+value = "8840"
+title = "Port of its page"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

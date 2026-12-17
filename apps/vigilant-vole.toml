@@ -1,0 +1,40 @@
+title = "Vigilant Vole"
+kind = "Server"
+about = "A small uptime monitor written in Rust: HTTP, TCP, ping, DNS and other checks, status pages, notifications and Prometheus metrics; an Uptime Kuma alternative."
+maker = "Hedgerow Tools"
+licence = "AGPL-3.0"
+source = "https://github.com/Ferdinand99/Vigilant-Vole"
+docs = "https://github.com/Ferdinand99/Vigilant-Vole#readme"
+
+[app]
+image = "ghcr.io/ferdinand99/vigilant-vole:latest"
+web = "http://[IP]:[PORT:3001]/"
+options = "--cap-add NET_RAW"
+[app.pages]
+project = "https://github.com/Ferdinand99/Vigilant-Vole"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

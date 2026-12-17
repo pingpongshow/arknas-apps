@@ -1,0 +1,50 @@
+title = "Electrum"
+kind = "Server"
+about = "Electrum, the light Bitcoin wallet, in a window in the browser."
+note = "Holds money once funded. Its page has no password; keep it on the home network, and back up the wallet in its folder."
+maker = "Electrum"
+packer = "ich777"
+licence = "MIT"
+source = "https://github.com/ich777/docker-electrum"
+docs = "https://github.com/ich777/docker-electrum#readme"
+
+[app]
+image = "ghcr.io/ich777/electrum:latest"
+web = "http://[IP]:[PORT:8080]/vnc.html?autoconnect=true"
+[app.pages]
+project = "https://electrum.org/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/electrum"
+title = "Wallet and settings"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "DATA_PERM"
+value = "770"
+title = "Rights of its folder"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,46 @@
+title = "Baby Buddy"
+kind = "Home"
+about = "Logs a baby's sleep, feeding, nappies and tummy time, and shows patterns, so carers can share the work."
+note = "Sign in as admin with the password admin, then change it."
+maker = "Baby Buddy"
+packer = "LinuxServer.io"
+licence = "BSD-2-Clause"
+source = "https://github.com/babybuddy/babybuddy"
+docs = "https://docs.baby-buddy.net"
+
+[app]
+image = "lscr.io/linuxserver/babybuddy:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/babybuddy/babybuddy"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "CSRF_TRUSTED_ORIGINS"
+value = "http://{host}:8000"
+title = "Its addresses"
+help = "Every address you open it at, separated by commas."
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

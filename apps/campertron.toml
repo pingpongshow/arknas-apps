@@ -1,0 +1,42 @@
+title = "Campertron"
+kind = "Home"
+about = "Watches Recreation.gov for campsites that open up at the campgrounds you choose and tells you by email or ntfy push, with searches and results in a web page."
+note = "The setup code is in its log."
+maker = "ShaunAnthonyHathaway"
+licence = "MIT"
+source = "https://github.com/ShaunAnthonyHathaway/Campertron"
+docs = "https://github.com/ShaunAnthonyHathaway/Campertron/blob/main/docs/docker.md"
+
+[app]
+command = "--web"
+image = "ghcr.io/shaunanthonyhathaway/campertronconsole:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8790]/"
+[app.pages]
+project = "https://github.com/ShaunAnthonyHathaway/Campertron"
+[[app.ports]]
+outside = 8790
+inside = 8790
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8791
+inside = 8791
+protocol = "tcp"
+title = "Beam receiving"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/cache"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

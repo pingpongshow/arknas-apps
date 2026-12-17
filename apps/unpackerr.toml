@@ -1,0 +1,44 @@
+title = "Unpackerr"
+kind = "Downloads"
+about = "Unpacks downloaded archives for Sonarr, Radarr, Lidarr and Readarr, and removes them when imported."
+note = "It has no page. Its downloads folder has to be the same as in the download program and the other programs. More programs can be added with variables such as UN_LIDARR_0_URL."
+maker = "Unpackerr"
+licence = "MIT"
+source = "https://github.com/Unpackerr/unpackerr"
+docs = "https://unpackerr.zip/docs/install/docker"
+needs = ["Sonarr, Radarr or a similar program."]
+
+[app]
+image = "golift/unpackerr:latest"
+user = "99:100"
+[app.pages]
+project = "https://unpackerr.zip"
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+help = "The same folder as in the download program."
+required = true
+[[app.variables]]
+name = "UN_SONARR_0_URL"
+value = "http://{host}:8989"
+title = "Address of Sonarr"
+[[app.variables]]
+name = "UN_SONARR_0_API_KEY"
+value = ""
+title = "API key of Sonarr"
+secret = true
+[[app.variables]]
+name = "UN_RADARR_0_URL"
+value = "http://{host}:7878"
+title = "Address of Radarr"
+[[app.variables]]
+name = "UN_RADARR_0_API_KEY"
+value = ""
+title = "API key of Radarr"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,50 @@
+title = "cli_debrid"
+kind = "Downloads"
+about = "Manages and upgrades your media collection through debrid services, the successor to plex_debrid: watchlists, scraping, and symlinks or a mount for Plex, Jellyfin and Emby."
+note = "Needs a debrid service account. Set it up on its page. The project states no licence."
+maker = "godver3"
+licence = "No licence given"
+source = "https://github.com/godver3/cli_debrid"
+docs = "https://godver3.github.io/cli_docs/"
+
+[app]
+image = "godver3/cli_debrid:latest"
+web = "http://[IP]:[PORT:5023]/"
+options = "--interactive --tty"
+[app.pages]
+project = "https://godver3.github.io/cli_docs/"
+[[app.ports]]
+outside = 5023
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/user/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/db_content"
+inside = "/user/db_content"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/user/logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media/mount"
+title = "Debrid mount"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/mnt/symlinked"
+title = "Symlinked library"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

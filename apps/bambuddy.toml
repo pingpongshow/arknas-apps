@@ -1,0 +1,52 @@
+title = "Bambuddy"
+kind = "Home"
+about = "Runs Bambu Lab 3D printers on your own network without the cloud: live status and camera, print queue, files, slicing, filament stock, history and alerts."
+note = "Uses the server's own network, as its docs require for finding printers. Turn on Developer Mode (LAN) on the printers."
+maker = "maziggy"
+licence = "AGPL-3.0"
+source = "https://github.com/maziggy/bambuddy"
+docs = "https://wiki.bambuddy.cool"
+
+[app]
+network = "host"
+image = "ghcr.io/maziggy/bambuddy:latest"
+web = "http://[IP]:[PORT:8000]/"
+options = "--cap-add NET_BIND_SERVICE --stop-timeout 30"
+[app.pages]
+project = "https://bambuddy.cool"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database and files"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "8000"
+title = "Web page port"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

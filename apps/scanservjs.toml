@@ -1,0 +1,56 @@
+title = "scanservjs"
+kind = "Home"
+about = "A web page for your scanner: scan from any browser to PDF or images, with preview, cropping, OCR and batch scans, from USB or network scanners."
+note = "Network scanners are found by themselves or set below. For a USB scanner give it the USB bus below; its docs run it privileged for USB, this gives only the bus."
+maker = "sbs20"
+licence = "GPL-2.0"
+source = "https://github.com/sbs20/scanservjs"
+docs = "https://sbs20.github.io/scanservjs/"
+
+[app]
+image = "sbs20/scanservjs:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/sbs20/scanservjs"
+[[app.ports]]
+outside = 8125
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/var/lib/scanservjs/output"
+title = "Scans"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/scanservjs"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "SANED_NET_HOSTS"
+value = ""
+title = "SANE network scanners"
+help = "Addresses of saned hosts, separated by semicolons."
+advanced = true
+[[app.variables]]
+name = "AIRSCAN_DEVICES"
+value = ""
+title = "AirScan scanners"
+help = "Such as \"Office\" = \"http://192.168.1.20/eSCL\"; leave empty to find them by themselves."
+advanced = true
+[[app.variables]]
+name = "OCR_LANG"
+value = "eng"
+title = "OCR language"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/bus/usb"
+inside = "/dev/bus/usb"
+title = "USB bus"
+advanced = true

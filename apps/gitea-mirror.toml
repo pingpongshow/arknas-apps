@@ -1,0 +1,51 @@
+title = "Gitea Mirror"
+kind = "Server"
+about = "Mirrors repositories from GitHub, GitLab, Gitea and Forgejo into your own Gitea or Forgejo: public, private and starred repos and whole organizations, with issues, releases, wikis and LFS, on a schedule."
+note = "Open its page and make an account; the first one is the admin. Then add a source and a destination under Configuration."
+maker = "RayLabs"
+licence = "AGPL-3.0"
+source = "https://github.com/RayLabsHQ/gitea-mirror"
+docs = "https://gitea-mirror.raylabs.io/docs/quickstart/"
+
+[app]
+image = "ghcr.io/raylabshq/gitea-mirror:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:4321]/"
+[app.pages]
+project = "https://gitea-mirror.raylabs.io"
+[[app.ports]]
+outside = 4321
+inside = 4321
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "BETTER_AUTH_URL"
+value = "http://{host}:4321"
+title = "Address you open it by"
+required = true
+[[app.variables]]
+name = "BETTER_AUTH_SECRET"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = "file:data/gitea-mirror.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

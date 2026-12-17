@@ -1,0 +1,23 @@
+title = "Negative Space"
+kind = "Media"
+about = "Lays out LED walls and projection surfaces with real sizes and gaps and works out the composite canvas, blank pixels included."
+maker = "Stoatworks Labs"
+licence = "MIT"
+source = "https://github.com/stoatworks-labs/negative-space"
+docs = "https://github.com/stoatworks-labs/negative-space#readme"
+
+[app]
+image = "ghcr.io/stoatworks-labs/negative-space:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/stoatworks-labs/negative-space"
+[[app.ports]]
+outside = 8541
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

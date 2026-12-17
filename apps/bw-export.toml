@@ -1,0 +1,77 @@
+title = "Bitwarden Export"
+kind = "Files"
+about = "Backs up a Bitwarden or Vaultwarden vault on a schedule: personal vault, organizations and attachments, encrypted with a password of your own, with old copies pruned."
+note = "Uses a personal API key from the vault's settings. Keep the export password somewhere outside the vault too."
+maker = "0neTX"
+licence = "GPL-3.0"
+source = "https://github.com/0neTX/Bitwarden_Export"
+docs = "https://github.com/0neTX/Bitwarden_Export#readme"
+needs = ["A Bitwarden or Vaultwarden account (Vaultwarden 1.37.4 or later)."]
+
+[app]
+image = "0netx/bw-export:latest"
+[app.pages]
+project = "https://github.com/0neTX/Bitwarden_Export"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/data"
+title = "Vault exports"
+[[app.folders]]
+outside = "{data}/attachments"
+inside = "/var/attachments"
+title = "Attachments"
+[[app.variables]]
+name = "BW_CLIENTID"
+value = ""
+title = "API client_id"
+required = true
+[[app.variables]]
+name = "BW_CLIENTSECRET"
+value = ""
+title = "API client_secret"
+secret = true
+required = true
+[[app.variables]]
+name = "BW_PASSWORD"
+value = ""
+title = "Master password"
+secret = true
+required = true
+[[app.variables]]
+name = "EXPORT_PASSWORD"
+value = ""
+title = "Export password"
+help = "Encrypts the exports."
+secret = true
+required = true
+[[app.variables]]
+name = "BW_URL_SERVER"
+value = ""
+title = "Server address"
+help = "Your Vaultwarden's https address; empty for bitwarden.com."
+[[app.variables]]
+name = "CRON"
+value = "0 3 * * *"
+title = "Schedule"
+help = "Cron form; the default is daily at 3:00."
+[[app.variables]]
+name = "KEEP_LAST_BACKUPS"
+value = "7"
+title = "Backups to keep"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

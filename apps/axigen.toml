@@ -1,0 +1,61 @@
+title = "Axigen Mail Server"
+kind = "Server"
+about = "A mail server with webmail, calendars, contacts and tasks, IMAP, POP3 and SMTP, ActiveSync for phones, and a web admin page."
+note = "Free for up to 5 users; more need a paid licence. Set it up at its admin page on port 9000 first. Receiving mail from the internet needs port 25 open and DNS records for your domain."
+maker = "Axigen"
+licence = "Proprietary, free for 5 users"
+source = "https://hub.docker.com/r/axigen/axigen"
+docs = "https://www.axigen.com/documentation/"
+
+[app]
+image = "axigen/axigen:latest"
+web = "http://[IP]:[PORT:9000]/"
+[app.pages]
+project = "https://www.axigen.com/"
+[[app.ports]]
+outside = 9000
+inside = 9000
+protocol = "tcp"
+title = "Admin page"
+[[app.ports]]
+outside = 9443
+inside = 9443
+protocol = "tcp"
+title = "Admin page (https)"
+advanced = true
+[[app.ports]]
+outside = 8443
+inside = 443
+protocol = "tcp"
+title = "Webmail (https)"
+[[app.ports]]
+outside = 25
+inside = 25
+protocol = "tcp"
+title = "SMTP"
+[[app.ports]]
+outside = 465
+inside = 465
+protocol = "tcp"
+title = "SMTP over TLS"
+[[app.ports]]
+outside = 993
+inside = 993
+protocol = "tcp"
+title = "IMAP over TLS"
+[[app.ports]]
+outside = 995
+inside = 995
+protocol = "tcp"
+title = "POP3 over TLS"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/axigen/var"
+title = "Mail, settings and logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

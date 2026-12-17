@@ -1,0 +1,45 @@
+title = "Red-DiscordBot"
+kind = "Server"
+about = "A Discord bot that does many jobs through cogs: moderation, music, trivia, custom commands and many more from the community."
+note = "Create a bot account in Discord's developer portal and put its token here."
+maker = "Cog Creators"
+packer = "PhasecoreX"
+licence = "GPL-3.0"
+source = "https://github.com/PhasecoreX/docker-red-discordbot"
+docs = "https://docs.discord.red"
+needs = ["A Discord bot token."]
+
+[app]
+image = "phasecorex/red-discordbot:full"
+[app.pages]
+project = "https://discord.red"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TOKEN"
+value = ""
+title = "Bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "PREFIX"
+value = "."
+title = "Command prefix"
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

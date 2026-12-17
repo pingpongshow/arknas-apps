@@ -1,0 +1,62 @@
+title = "OpenCloud"
+kind = "Files"
+about = "File sync and share from the ownCloud Infinite Scale family: desktop and phone apps, shared spaces, links and versions, with web office if you add one."
+note = "Sign in as admin with the password below. Its address is https with its own certificate, which the browser asks you to accept once. If you change the port, change the address too."
+show = ["IDM_ADMIN_PASSWORD"]
+maker = "OpenCloud"
+packer = "junkerderprovinz"
+licence = "AGPL-3.0"
+source = "https://github.com/opencloud-eu/opencloud"
+docs = "https://github.com/junkerderprovinz/opencloud#readme"
+
+[app]
+image = "junkerderprovinz/opencloud:rolling"
+web = "https://[IP]:[PORT:9200]/"
+[app.pages]
+project = "https://opencloud.eu"
+[[app.ports]]
+outside = 9202
+inside = 9200
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/opencloud"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/lib/opencloud"
+title = "Your files"
+[[app.variables]]
+name = "IDM_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Password of admin"
+secret = true
+[[app.variables]]
+name = "OC_URL"
+value = "https://{host}:9202"
+title = "Address"
+help = "The address clients use; it must be https."
+required = true
+[[app.variables]]
+name = "OC_INSECURE"
+value = "true"
+title = "Accept its own certificate"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

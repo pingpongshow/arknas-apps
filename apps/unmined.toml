@@ -1,0 +1,46 @@
+title = "uNmINeD"
+kind = "Games"
+about = "uNmINeD, a fast viewer and mapper of Minecraft Java and Bedrock worlds that renders a browsable map, in a window in the browser."
+note = "Its page has no password; only use it at home."
+maker = "uNmINeD"
+packer = "ich777"
+licence = "Proprietary, free"
+source = "https://github.com/ich777/docker-unmined"
+docs = "https://unmined.net/docs/"
+
+[app]
+image = "ghcr.io/ich777/unmined:latest"
+web = "http://[IP]:[PORT:8217]/vnc.html?autoconnect=true"
+[app.pages]
+project = "https://unmined.net/"
+[[app.ports]]
+outside = 8217
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/unmined/worlds"
+title = "Minecraft worlds"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/unmined"
+title = "Program and settings"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "0000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true

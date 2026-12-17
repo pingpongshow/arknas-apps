@@ -1,0 +1,41 @@
+title = "linkding"
+kind = "Server"
+about = "Keeps bookmarks with tags and notes, fast to search, with browser extensions and saved copies."
+note = "Sign in as admin with the password below."
+show = ["LD_SUPERUSER_PASSWORD"]
+maker = "linkding"
+licence = "MIT"
+source = "https://github.com/sissbruecker/linkding"
+docs = "https://linkding.link"
+
+[app]
+image = "sissbruecker/linkding:latest"
+web = "http://[IP]:[PORT:9090]/"
+[app.pages]
+project = "https://linkding.link"
+[[app.ports]]
+outside = 9090
+inside = 9090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/linkding/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "LD_SUPERUSER_NAME"
+value = "admin"
+title = "Name of the administrator"
+[[app.variables]]
+name = "LD_SUPERUSER_PASSWORD"
+value = "{secret}"
+title = "Password of the administrator"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

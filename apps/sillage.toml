@@ -1,0 +1,59 @@
+title = "Sillage"
+kind = "Server"
+about = "A web workspace that drives coding-agent command-line tools such as Claude Code, Codex, OpenCode and Grok Build on your own repositories, with sessions, worktrees and reviews."
+note = "Signs in to your accounts with those tools; sign in to each from its page. Projects go in the Projects folder."
+maker = "MarlBurroW"
+licence = "MIT"
+source = "https://github.com/MarlBurroW/sillage"
+docs = "https://github.com/MarlBurroW/sillage#readme"
+
+[app]
+image = "ghcr.io/marlburrow/sillage:latest"
+web = "http://[IP]:[PORT:7317]/"
+[app.pages]
+project = "https://github.com/MarlBurroW/sillage"
+[[app.ports]]
+outside = 7317
+inside = 7317
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/home/node/workspace"
+title = "Projects"
+required = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/home/node/.local/share/sillage"
+title = "Database, attachments and logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/home/node/.config/sillage"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/claude"
+inside = "/home/node/.claude"
+title = "Claude Code sign-in"
+advanced = true
+[[app.folders]]
+outside = "{data}/codex"
+inside = "/home/node/.codex"
+title = "Codex sign-in"
+advanced = true
+[[app.folders]]
+outside = "{data}/opencode"
+inside = "/home/node/.local/share/opencode"
+title = "OpenCode sign-in"
+advanced = true
+[[app.folders]]
+outside = "{data}/grok"
+inside = "/home/node/.grok"
+title = "Grok Build sign-in"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

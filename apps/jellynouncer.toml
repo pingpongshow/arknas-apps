@@ -1,0 +1,95 @@
+title = "Jellynouncer"
+kind = "Media"
+about = "Announces new films, episodes and music from Jellyfin in Discord, notices quality upgrades and sends each kind to its own channel, with templates of your own."
+note = "In Jellyfin's Webhook plugin add http://server:1984/webhook with Item Added and Send All Properties on. Its page is on port 1985."
+maker = "MarkusMcNugen"
+licence = "MIT"
+source = "https://github.com/MarkusMcNugen/Jellynouncer"
+docs = "https://wiki.variablyconstant.com/jellynouncer/"
+
+[app]
+image = "markusmcnugen/jellynouncer:latest"
+web = "http://[IP]:[PORT:1985]/"
+[app.pages]
+project = "https://github.com/MarkusMcNugen/Jellynouncer"
+[[app.ports]]
+outside = 1985
+inside = 1985
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 1984
+inside = 1984
+protocol = "tcp"
+title = "Webhook from Jellyfin"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Databases"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/templates"
+inside = "/app/templates"
+title = "Message templates"
+advanced = true
+[[app.variables]]
+name = "JELLYFIN_SERVER_URL"
+value = ""
+title = "Jellyfin address"
+help = "For example http://server:8096."
+required = true
+[[app.variables]]
+name = "JELLYFIN_API_KEY"
+value = ""
+title = "Jellyfin API key"
+secret = true
+required = true
+[[app.variables]]
+name = "JELLYFIN_USER_ID"
+value = ""
+title = "Jellyfin user ID"
+required = true
+[[app.variables]]
+name = "DISCORD_WEBHOOK_URL"
+value = ""
+title = "Discord webhook"
+secret = true
+required = true
+[[app.variables]]
+name = "TMDB_API_KEY"
+value = ""
+title = "TMDb API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET_KEY"
+value = "{secret}{secret}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

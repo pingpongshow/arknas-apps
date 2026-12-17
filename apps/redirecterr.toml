@@ -1,0 +1,71 @@
+title = "Redirecterr"
+kind = "Media"
+about = "Sends Overseerr requests to the right Radarr or Sonarr instance by requester, keywords, age ratings and more."
+note = "It has no page. Set its rules in config.yaml in its data folder (instances with server_id and root_folder, then filters), restart it, and in Overseerr add a webhook to http://this-server:8483/webhook for Request Pending Approval with the JSON from its docs. The project states no licence."
+maker = "varthe"
+licence = "No licence given"
+source = "https://github.com/varthe/Redirecterr"
+docs = "https://github.com/varthe/Redirecterr#readme"
+
+[app]
+image = "varthe/redirecterr:latest"
+[app.pages]
+project = "https://github.com/varthe/Redirecterr"
+[[app.ports]]
+outside = 8483
+inside = 8481
+protocol = "tcp"
+title = "Webhook"
+[[app.folders]]
+outside = "{data}/config.yaml"
+inside = "/config/config.yaml"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "OVERSEERR_URL"
+value = ""
+title = "Overseerr address"
+help = "Such as http://192.168.1.10:5055."
+required = true
+[[app.variables]]
+name = "OVERSEERR_API_TOKEN"
+value = ""
+title = "Overseerr API key"
+help = "In Overseerr under Settings, General."
+secret = true
+required = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "info"
+title = "Log level"
+choices = ["info", "debug", "warn", "error"]
+advanced = true
+
+[[files]]
+path = "config.yaml"
+mode = "0600"
+text = """
+overseerr_url: "{env:OVERSEERR_URL}"
+overseerr_api_token: "{env:OVERSEERR_API_TOKEN}"
+approve_on_no_match: true
+
+instances:
+  radarr:
+    server_id: 0
+    root_folder: "/movies"
+  sonarr:
+    server_id: 0
+    root_folder: "/tv"
+
+filters:
+  - media_type: movie
+    conditions:
+      keywords:
+        include: ["anime"]
+    apply: radarr
+"""

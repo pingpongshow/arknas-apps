@@ -1,0 +1,37 @@
+title = "Paddock API"
+kind = "Home"
+about = "A Formula 1 data API for Glance dashboards: session times in your time zone, live standings, track maps and tyre stints, cached around the race calendar."
+maker = "drumandbytes"
+licence = "MIT"
+source = "https://github.com/drumandbytes/paddock-api"
+docs = "https://github.com/drumandbytes/paddock-api#readme"
+
+[app]
+image = "ghcr.io/drumandbytes/paddock-api:latest"
+user = "99:100"
+[app.pages]
+project = "https://github.com/drumandbytes/paddock-api"
+[[app.ports]]
+outside = 4463
+inside = 4463
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "TIMEZONE"
+value = "{zone}"
+title = "Time zone"
+[[app.variables]]
+name = "TRACK_COLOUR"
+value = "#e5d486"
+title = "Track colour"
+advanced = true
+[[app.variables]]
+name = "EVENT_DETAIL"
+value = "main"
+title = "Event detail"
+advanced = true

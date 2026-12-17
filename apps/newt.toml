@@ -1,0 +1,35 @@
+title = "Newt"
+kind = "Server"
+about = "Connects this server to your Pangolin server through a tunnel, so that its programs can be reached from the internet without opening ports."
+note = "It has no page. Make a site in Pangolin and copy its values here."
+maker = "Fossorial"
+licence = "AGPL-3.0"
+source = "https://github.com/fosrl/newt"
+docs = "https://docs.pangolin.net/manage/sites/install-site"
+needs = ["A Pangolin server."]
+
+[app]
+image = "fosrl/newt:latest"
+[app.pages]
+project = "https://pangolin.net"
+[[app.variables]]
+name = "PANGOLIN_ENDPOINT"
+value = "https://"
+title = "Address of Pangolin"
+required = true
+[[app.variables]]
+name = "NEWT_ID"
+value = ""
+title = "ID of the site"
+required = true
+[[app.variables]]
+name = "NEWT_SECRET"
+value = ""
+title = "Secret of the site"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

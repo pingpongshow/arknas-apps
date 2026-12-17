@@ -1,0 +1,34 @@
+title = "JDownloader Monitor"
+kind = "Downloads"
+about = "Watches one or more JDownloader instances through MyJDownloader and posts their status to Discord webhooks, with themes, previews, a dashboard and a log."
+note = "Set the MyJDownloader account, devices and webhooks on its page. Its page has no sign-in of its own, so keep it on the home network."
+maker = "kroeberd"
+licence = "GPL-3.0"
+source = "https://github.com/kroeberd/JDownloader-Discord-Monitor"
+docs = "https://github.com/kroeberd/JDownloader-Discord-Monitor#readme"
+
+[app]
+image = "kroeberd/jdownloader-docker-monitor:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/kroeberd/JDownloader-Discord-Monitor"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings, database and log"
+advanced = true
+[[app.variables]]
+name = "JD_MONITOR_DATA_DIR"
+value = "/data"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

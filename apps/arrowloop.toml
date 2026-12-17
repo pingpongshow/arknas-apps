@@ -1,0 +1,34 @@
+title = "ArrowLoop"
+kind = "Files"
+about = "Keeps two folders in step, such as a share and a laptop or a phone and a WebDAV cloud: remembers what both sides agreed on, lists every change before a run and stops rather than delete by mistake."
+note = "Add jobs on the web page. Desktop and Android apps can pair with it. Set a password as its installation guide shows."
+maker = "junkerderprovinz"
+licence = "AGPL-3.0"
+source = "https://github.com/junkerderprovinz/arrowloop"
+docs = "https://junkerderprovinz.github.io/arrowloop/installing/"
+
+[app]
+image = "junkerderprovinz/arrowloop:latest"
+web = "http://[IP]:[PORT:8422]/"
+[app.pages]
+project = "https://junkerderprovinz.github.io/arrowloop/"
+[[app.ports]]
+outside = 8422
+inside = 8422
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Jobs and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Files to keep in step"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

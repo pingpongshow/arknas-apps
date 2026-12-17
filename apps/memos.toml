@@ -1,0 +1,29 @@
+title = "Memos"
+kind = "Server"
+about = "Writes short notes like a private timeline, with tags, Markdown and sharing."
+note = "The first account made at its page is the administrator."
+maker = "Memos"
+licence = "MIT"
+source = "https://github.com/usememos/memos"
+docs = "https://usememos.com/docs"
+
+[app]
+image = "neosmemo/memos:stable"
+web = "http://[IP]:[PORT:5230]/"
+[app.pages]
+project = "https://usememos.com"
+[[app.ports]]
+outside = 5230
+inside = 5230
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/opt/memos"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

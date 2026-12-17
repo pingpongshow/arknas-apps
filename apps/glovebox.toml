@@ -1,0 +1,49 @@
+title = "Glovebox"
+kind = "Home"
+about = "A vehicle maintenance tracker built around what's due next: a phone-friendly fork of LubeLogger with a garage view of overdue and upcoming service, fuel, repairs and reminders."
+note = "Turn off account registration after making your accounts if others can reach it."
+maker = "au12"
+licence = "MIT"
+source = "https://github.com/au12/glovebox"
+docs = "https://github.com/au12/glovebox#readme"
+
+[app]
+image = "ghcr.io/au12/glovebox:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/au12/glovebox"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/App/data"
+title = "Database, photos and settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/keys"
+inside = "/root/.aspnet/DataProtection-Keys"
+title = "Sign-in keys"
+advanced = true
+[[app.variables]]
+name = "LANG"
+value = "en_US.UTF-8"
+title = "Locale"
+[[app.variables]]
+name = "LC_ALL"
+value = "en_US.UTF-8"
+title = "Locale (all)"
+advanced = true
+[[app.variables]]
+name = "DisableRegistration"
+value = "false"
+title = "Turn off registration"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

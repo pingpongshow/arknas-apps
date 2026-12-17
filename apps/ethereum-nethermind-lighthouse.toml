@@ -1,0 +1,72 @@
+title = "Ethereum node (Nethermind and Lighthouse)"
+kind = "Server"
+about = "A full Ethereum mainnet node of your own: Nethermind as the execution client and Lighthouse as the consensus client, paired by a shared secret, with a JSON-RPC address for wallets and tools on your network."
+note = "It is two containers that belong together. It needs a fast SSD with at least 2 TB free and takes a day or more to sync; Lighthouse starts from a checkpoint. Forward ports 30304 and 9004 (TCP and UDP) in your router for good peering. Wallets on your network use port 8547."
+maker = "Nethermind and Sigma Prime"
+licence = "LGPL-3.0 and Apache-2.0"
+source = "https://github.com/NethermindEth/nethermind"
+docs = "https://docs.nethermind.io"
+
+[group]
+project = "https://www.nethermind.io/nethermind-client"
+no_page = true
+env = '''
+RPC_PORT=8547
+NM_P2P=30304
+LH_P2P=9004
+DATA={data}
+TZ={zone}
+'''
+compose = '''
+services:
+  nethermind:
+    image: nethermind/nethermind:latest
+    command:
+      - --config=mainnet
+      - --datadir=/data
+      - --JsonRpc.Enabled=true
+      - --JsonRpc.Host=0.0.0.0
+      - --JsonRpc.Port=8545
+      - --JsonRpc.EngineHost=0.0.0.0
+      - --JsonRpc.EnginePort=8551
+      - --JsonRpc.JwtSecretFile=/secrets/jwt.hex
+      - --Network.P2PPort=${NM_P2P}
+      - --Network.DiscoveryPort=${NM_P2P}
+    ports:
+      - "${RPC_PORT}:8545"
+      - "${NM_P2P}:${NM_P2P}/tcp"
+      - "${NM_P2P}:${NM_P2P}/udp"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/nethermind:/data
+      - ${DATA}/secrets:/secrets:ro
+    stop_grace_period: 3m
+    restart: unless-stopped
+  lighthouse:
+    image: sigp/lighthouse:latest
+    command:
+      - lighthouse
+      - bn
+      - --network=mainnet
+      - --datadir=/data
+      - --execution-endpoint=http://nethermind:8551
+      - --execution-jwt=/secrets/jwt.hex
+      - --checkpoint-sync-url=https://mainnet.checkpoint.sigp.io
+      - --port=${LH_P2P}
+    ports:
+      - "${LH_P2P}:${LH_P2P}/tcp"
+      - "${LH_P2P}:${LH_P2P}/udp"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/lighthouse:/data
+      - ${DATA}/secrets:/secrets:ro
+    depends_on:
+      - nethermind
+    restart: unless-stopped
+'''
+
+[[files]]
+path = "secrets/jwt.hex"
+text = "{secret:hex64}"

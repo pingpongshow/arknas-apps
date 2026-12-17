@@ -1,0 +1,92 @@
+title = "Quake III Arena server"
+kind = "Games"
+about = "A server for Quake III Arena, the classic arena shooter, using id Software's own 1.32 server."
+note = "It needs the pak*.pk3 files from your own copy of Quake III Arena, copied into .q3a/baseq3 in its folder after the first start; then restart it. Its settings are in server.cfg there."
+maker = "id Software"
+packer = "ich777"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-quake3"
+docs = "https://github.com/ich777/docker-quake3#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/quake3:latest"
+[app.pages]
+project = "https://www.idsoftware.com"
+[[app.ports]]
+outside = 27960
+inside = 27960
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 27961
+inside = 27961
+protocol = "udp"
+title = "For players"
+advanced = true
+[[app.ports]]
+outside = 27962
+inside = 27962
+protocol = "udp"
+title = "For players"
+advanced = true
+[[app.ports]]
+outside = 27963
+inside = 27963
+protocol = "udp"
+title = "For players"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/quake3"
+title = "Game files and settings"
+advanced = true
+[[app.variables]]
+name = "Q3_MAP"
+value = "q3dm0"
+title = "First map"
+[[app.variables]]
+name = "Q3_PORT"
+value = "27960"
+title = "First port inside"
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = "+set sv_punkbuster 0 +set fs_game osp +set com_hunkMegs 32"
+title = "Start options"
+advanced = true
+[[app.variables]]
+name = "DL_URL_PR"
+value = "https://ftp.gwdg.de/pub/misc/ftp.idsoftware.com/idstuff/quake3/linux/linuxq3apoint-1.32b-3.x86.run"
+title = "Server download"
+advanced = true
+[[app.variables]]
+name = "DL_URL_PATCH"
+value = "https://ftp.gwdg.de/pub/misc/ftp.idsoftware.com/idstuff/quake3/quake3-1.32c.zip"
+title = "Patch download"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "DATA_PERM"
+value = "770"
+title = "Rights of its folder"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

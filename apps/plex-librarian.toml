@@ -1,0 +1,46 @@
+title = "Plex Librarian"
+kind = "Media"
+about = "Library health for a Plex server: finds stale content nobody watches, tracks viewing patterns and reviews what could be deleted and where it goes."
+note = "Open its page to sign in to Plex, or set the Plex address and token below."
+maker = "BrycePearce"
+licence = "MIT"
+source = "https://github.com/BrycePearce/plex-librarian"
+docs = "https://github.com/BrycePearce/plex-librarian#readme"
+
+[app]
+image = "ghcr.io/brycepearce/plex-librarian:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--init"
+[app.pages]
+project = "https://github.com/BrycePearce/plex-librarian"
+[[app.ports]]
+outside = 8288
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+advanced = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DB_PATH"
+value = "/data/librarian.db"
+title = "Database inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

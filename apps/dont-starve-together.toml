@@ -1,0 +1,76 @@
+title = "Don't Starve Together server"
+kind = "Games"
+about = "A server for Don't Starve Together, the survival game with friends, with or without caves."
+note = "After the first start, put your cluster_token.txt from Klei's site into token/Cluster_1 in its folder, then restart it. The game files are downloaded at the first start and can be large; that start takes a while."
+maker = "Klei Entertainment"
+packer = "docker-steamcmd-server"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-steamcmd-server/tree/dontstarve"
+docs = "https://github.com/ich777/docker-steamcmd-server/tree/dontstarve#readme"
+needs = ["A Klei account, for the cluster token.", "An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ghcr.io/ich777/steamcmd:dontstarve"
+[app.pages]
+project = "https://www.klei.com/games/dont-starve-together"
+[[app.ports]]
+outside = 10890
+inside = 10890
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 27016
+inside = 27016
+protocol = "udp"
+title = "Steam"
+[[app.ports]]
+outside = 8766
+inside = 8766
+protocol = "udp"
+title = "Steam sign-in"
+[[app.folders]]
+outside = "{data}/serverfiles"
+inside = "/serverdata/serverfiles"
+title = "Game files and worlds"
+advanced = true
+[[app.folders]]
+outside = "{data}/steamcmd"
+inside = "/serverdata/steamcmd"
+title = "SteamCMD"
+advanced = true
+[[app.folders]]
+outside = "{data}/token"
+inside = "/serverdata/.klei/DoNotStarveTogether"
+title = "Worlds and token"
+advanced = true
+[[app.variables]]
+name = "GAME_ID"
+value = "343050"
+title = "Steam app number"
+help = "Add -beta and a branch name for another version."
+advanced = true
+[[app.variables]]
+name = "CAVES"
+value = "true"
+title = "Caves"
+help = "Empty for no caves."
+[[app.variables]]
+name = "FORCE_X64"
+value = "true"
+title = "64-bit server"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

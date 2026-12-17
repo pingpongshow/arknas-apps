@@ -1,0 +1,28 @@
+title = "Bark server"
+kind = "Server"
+about = "Your own server for Bark, the iPhone app that receives push notifications sent from scripts and programs with a simple web request."
+note = "No web page. In the Bark app, add this server's address."
+maker = "Finb"
+licence = "MIT"
+source = "https://github.com/Finb/bark-server"
+docs = "https://bark.day.app/#/deploy"
+
+[app]
+image = "finab/bark-server:latest"
+[app.pages]
+project = "https://bark.day.app"
+[[app.ports]]
+outside = 8190
+inside = 8080
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

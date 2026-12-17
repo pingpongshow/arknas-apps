@@ -1,0 +1,58 @@
+title = "Way-CMS"
+kind = "Files"
+about = "Edits the HTML and CSS files of a static website in the browser, with syntax highlighting, a live preview, automatic backups and a read-only mode; a web server publishes the same files."
+note = "It is two containers that belong together: the editor and a web server for the site. Put the site's files in the website folder; sign in to the editor with user admin and the password you choose here."
+maker = "GeiserX"
+licence = "GPL-3.0"
+source = "https://github.com/GeiserX/Way-CMS"
+docs = "https://github.com/GeiserX/Way-CMS#readme"
+
+[group]
+icons = { way-cms-website = "nginx" }
+project = "https://github.com/GeiserX/Way-CMS"
+env = '''
+PORT=5011
+SITE_PORT=8147
+DATA={data}
+SECRET_KEY={secret}
+CMS_PASSWORD=
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  way-cms:
+    image: drumsergio/way-cms:latest
+    ports: ["${PORT}:5000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:5000]/"
+    environment:
+      TZ: ${TZ}
+      CMS_BASE_DIR: /var/www/html
+      CMS_USERNAME: admin
+      CMS_PASSWORD: ${CMS_PASSWORD}
+      SECRET_KEY: ${SECRET_KEY}
+      DATA_DIR: /.way-cms-data
+      BACKUP_DIR: /.way-cms-backups
+      AUTO_BACKUP_ENABLED: "true"
+      APP_URL: http://${HOST}:${PORT}
+      WEBSITE_URL: http://${HOST}:${SITE_PORT}
+    volumes:
+      - ${DATA}/website:/var/www/html
+      - ${DATA}/backups:/.way-cms-backups
+      - ${DATA}/data:/.way-cms-data
+    restart: unless-stopped
+  way-cms-website:
+    image: nginx:1.29-alpine
+    ports: ["${SITE_PORT}:80"]
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/website:/usr/share/nginx/html:ro
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "CMS_PASSWORD"
+title = "Editor password"
+kind = "secret"

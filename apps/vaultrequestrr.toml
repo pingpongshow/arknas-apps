@@ -1,0 +1,57 @@
+title = "VaultRequestrr"
+kind = "Media"
+about = "A Discord bot that requests films and shows through Seerr; people sign in with Plex once, so requests go under their own account."
+note = "Needs Seerr and a Discord bot of your own."
+show = ["WEB_PASSWORD"]
+maker = "vancityactivist"
+licence = "MIT"
+source = "https://github.com/vancityactivist/vaultrequestrr"
+docs = "https://github.com/vancityactivist/vaultrequestrr#readme"
+
+[app]
+image = "ghcr.io/vancityactivist/vaultrequestrr:latest"
+web = "http://[IP]:[PORT:5056]/"
+[app.pages]
+project = "https://github.com/vancityactivist/vaultrequestrr"
+[[app.ports]]
+outside = 5058
+inside = 5056
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "DISCORD_TOKEN"
+value = ""
+title = "Discord bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "SEERR_URL"
+value = ""
+title = "Seerr address"
+help = "For example http://192.168.1.10:5055"
+required = true
+[[app.variables]]
+name = "SEERR_API_KEY"
+value = ""
+title = "Seerr API key"
+secret = true
+required = true
+[[app.variables]]
+name = "DISCORD_GUILD_ID"
+value = ""
+title = "Discord server ID"
+[[app.variables]]
+name = "WEB_PASSWORD"
+value = "{secret}"
+title = "Web page password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

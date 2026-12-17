@@ -1,0 +1,46 @@
+title = "Blizzbeat"
+kind = "Media"
+about = "A Discord music bot with Lavalink built in: gets its own channel with a live player, queues from YouTube, SoundCloud and other sources, favourites, and optional Spotify links."
+note = "No web page. Needs a Discord bot token. Spotify links need a Spotify app's client ID and secret."
+maker = "CtrlAltSpoods"
+licence = "MIT"
+source = "https://github.com/CtrlAltSpoods/Blizzbeat"
+docs = "https://github.com/CtrlAltSpoods/Blizzbeat#readme"
+
+[app]
+image = "ghcr.io/ctrlaltspoods/blizzbeat:latest"
+options = "--stop-timeout 20"
+[app.pages]
+project = "https://github.com/CtrlAltSpoods/Blizzbeat"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Settings and favourites"
+advanced = true
+[[app.folders]]
+outside = "{data}/plugins"
+inside = "/opt/lavalink/plugins"
+title = "Lavalink plugins"
+advanced = true
+[[app.variables]]
+name = "DISCORD_TOKEN"
+value = ""
+title = "Bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "SPOTIFY_CLIENT_ID"
+value = ""
+title = "Spotify client ID"
+advanced = true
+[[app.variables]]
+name = "SPOTIFY_CLIENT_SECRET"
+value = ""
+title = "Spotify client secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

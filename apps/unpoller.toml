@@ -1,0 +1,46 @@
+title = "UniPoller"
+kind = "Server"
+about = "Collects the measurements of UniFi networks, clients and devices, for Prometheus or InfluxDB and Grafana."
+note = "It has no page. Make a read-only local account on the UniFi controller for it. Prometheus reads it at port 9130."
+maker = "UniPoller"
+licence = "MIT"
+source = "https://github.com/unpoller/unpoller"
+docs = "https://unpoller.com/docs/"
+needs = ["A UniFi controller.", "Prometheus or InfluxDB, and Grafana."]
+
+[app]
+image = "ghcr.io/unpoller/unpoller:latest"
+[app.pages]
+project = "https://unpoller.com"
+[[app.ports]]
+outside = 9130
+inside = 9130
+protocol = "tcp"
+title = "For Prometheus"
+[[app.variables]]
+name = "UP_UNIFI_DEFAULT_URL"
+value = "https://"
+title = "Address of the UniFi controller"
+required = true
+[[app.variables]]
+name = "UP_UNIFI_DEFAULT_USER"
+value = "unifipoller"
+title = "Name on the controller"
+required = true
+[[app.variables]]
+name = "UP_UNIFI_DEFAULT_PASS"
+value = ""
+title = "Password on the controller"
+secret = true
+required = true
+[[app.variables]]
+name = "UP_INFLUXDB_DISABLE"
+value = "true"
+title = "Without InfluxDB"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

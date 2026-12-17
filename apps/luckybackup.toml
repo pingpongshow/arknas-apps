@@ -1,0 +1,62 @@
+title = "luckyBackup"
+kind = "Files"
+about = "A backup program built on rsync that copies only what changed, with profiles, schedules and snapshots, in a window in the browser."
+note = "Its page has no password. A scheduled job needs Console Mode ticked to run."
+maker = "luckyBackup"
+packer = "ich777"
+licence = "GPL-3.0"
+source = "https://github.com/ich777/docker-luckybackup"
+docs = "https://luckybackup.sourceforge.net/manual.html"
+
+[app]
+image = "ich777/luckybackup:latest"
+web = "http://[IP]:[PORT:8080]/vnc.html?autoconnect=true"
+[app.pages]
+project = "https://luckybackup.sourceforge.net"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/luckybackup"
+title = "Its settings and the program"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/mnt/user"
+title = "Files to back up and the backup place"
+required = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "0000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "DATA_PERMS"
+value = "770"
+title = "Rights of its own folder"
+advanced = true
+[[app.variables]]
+name = "ROOT"
+value = "false"
+title = "Run as root"
+help = "Only for folders that need root."
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

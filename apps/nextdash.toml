@@ -1,0 +1,41 @@
+title = "nextDash"
+kind = "Home"
+about = "A keyboard-first start page for your links, services and homelab: bookmarks with pages, tags and search, a clock, weather and service status."
+note = "It has no sign-in. The write token below only stops changes from tools that lack it; every browser that opens the page gets it, so use it at home."
+show = ["NEXTDASH_WRITE_TOKEN"]
+maker = "jordibrouwer"
+licence = "MIT"
+source = "https://github.com/jordibrouwer/nextdash"
+docs = "https://github.com/jordibrouwer/nextdash#readme"
+
+[app]
+image = "ghcr.io/jordibrouwer/nextdash:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/jordibrouwer/nextdash"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Bookmarks and settings"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "8080"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "NEXTDASH_WRITE_TOKEN"
+value = "{secret}{secret}"
+title = "Write token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

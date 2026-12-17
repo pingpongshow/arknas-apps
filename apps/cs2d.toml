@@ -1,0 +1,50 @@
+title = "CS2D server"
+kind = "Games"
+about = "A server for CounterStrike 2D, the free top-down team shooter."
+note = "The game files are downloaded at the first start and can be large; that start takes a while."
+maker = "Unreal Software"
+packer = "ich777"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-cs2d-server"
+docs = "https://github.com/ich777/docker-cs2d-server#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/cs2dserver:latest"
+[app.pages]
+project = "https://www.cs2d.com"
+[[app.ports]]
+outside = 36963
+inside = 36963
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/serverdata/serverfiles"
+title = "Game files and settings"
+advanced = true
+[[app.variables]]
+name = "GAME_PORT"
+value = "36963"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = ""
+title = "Start options"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

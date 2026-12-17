@@ -1,0 +1,65 @@
+title = "Pumperly"
+kind = "Home"
+about = "A map of fuel prices and EV chargers in many countries, with a route planner that lists the stations along the way and their prices."
+note = "It is three containers that belong together: Pumperly, its database and a one-time step that sets the database up. The map fills country by country over the first minutes. Route planning and address search need extra services."
+maker = "GeiserX"
+licence = "AGPL-3.0"
+source = "https://github.com/GeiserX/pumperly"
+docs = "https://geiserx.github.io/Pumperly/"
+
+[group]
+icons = { db = "postgres" }
+project = "https://github.com/GeiserX/pumperly"
+env = '''
+PORT=3000
+DATA={data}
+PASSWORD={secret}
+COUNTRY=ES
+TZ={zone}
+'''
+compose = '''
+services:
+  app:
+    image: drumsergio/pumperly:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      DATABASE_URL: postgresql://pumperly:${PASSWORD}@db:5432/pumperly
+      PUMPERLY_DEFAULT_COUNTRY: ${COUNTRY}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  migrate:
+    image: drumsergio/pumperly:latest
+    command: ["node", "migrate.mjs"]
+    environment:
+      DATABASE_URL: postgresql://pumperly:${PASSWORD}@db:5432/pumperly
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+  db:
+    image: postgis/postgis:17-3.6
+    command: ["postgres", "-c", "wal_compression=lz4"]
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: pumperly
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: pumperly
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U pumperly -d pumperly"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "COUNTRY"
+title = "Country to open the map on"
+help = "Two-letter code, such as GB, DE or FR."
+kind = "text"

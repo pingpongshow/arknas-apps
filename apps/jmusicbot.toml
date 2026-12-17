@@ -1,0 +1,35 @@
+title = "JMusicBot"
+kind = "Media"
+about = "A Discord music bot you host yourself: plays YouTube, SoundCloud, Bandcamp, Twitch and more in your voice channels, with slash commands, a now-playing panel, queues and saved playlists."
+note = "No web page. Needs a Discord bot token and your Discord user ID. It writes config.txt with its other settings into its folder on the first start."
+maker = "arif-banai"
+licence = "Apache-2.0"
+source = "https://github.com/arif-banai/MusicBot"
+docs = "https://arif-banai.github.io/MusicBot/"
+
+[app]
+image = "ghcr.io/arif-banai/musicbot:latest"
+user = "99:100"
+[app.pages]
+project = "https://arif-banai.github.io/MusicBot/"
+[[app.folders]]
+outside = "{data}"
+inside = "/musicbot"
+title = "config.txt, playlists and server settings"
+advanced = true
+[[app.variables]]
+name = "DISCORD_TOKEN"
+value = ""
+title = "Bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "DISCORD_OWNER"
+value = ""
+title = "Your Discord user ID"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

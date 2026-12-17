@@ -1,0 +1,47 @@
+title = "CrowdSec Threat Map"
+kind = "Server"
+about = "Shows local CrowdSec alerts on a world map with a live feed, CSV export and themes, in English or French."
+note = "Reads the data folder of your CrowdSec app."
+maker = "Railline"
+licence = "GPL-3.0"
+source = "https://github.com/Railline/crowdsec-threat-map-docker"
+docs = "https://github.com/Railline/crowdsec-threat-map-docker#readme"
+
+[app]
+image = "ghcr.io/railline/crowdsec-threat-map-docker:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--security-opt no-new-privileges:true"
+[app.pages]
+project = "https://github.com/Railline/crowdsec-threat-map-docker"
+[[app.ports]]
+outside = 8095
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/crowdsec/data"
+title = "CrowdSec data folder"
+required = true
+[[app.variables]]
+name = "SERVER_NAME"
+value = "ArkNAS"
+title = "Server name"
+[[app.variables]]
+name = "SERVER_LAT"
+value = "0.0"
+title = "Server latitude"
+[[app.variables]]
+name = "SERVER_LON"
+value = "0.0"
+title = "Server longitude"
+[[app.variables]]
+name = "LANGUAGE"
+value = "en"
+title = "Language"
+choices = ["en", "fr"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

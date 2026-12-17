@@ -1,0 +1,40 @@
+title = "Crontab UI"
+kind = "Server"
+about = "Makes, pauses and runs cron jobs on a web page, with logs, backups and e-mail on failure."
+note = "The jobs run inside its own container, not on the server. Sign in as admin with the password made up for you."
+show = ["BASIC_AUTH_PWD"]
+maker = "alseambusher"
+licence = "MIT"
+source = "https://github.com/alseambusher/crontab-ui"
+docs = "https://github.com/alseambusher/crontab-ui#readme"
+
+[app]
+image = "alseambusher/crontab-ui:latest"
+web = "http://[IP]:[PORT:8035]/"
+[app.pages]
+project = "https://github.com/alseambusher/crontab-ui"
+[[app.ports]]
+outside = 8035
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/crontab-ui/crontabs"
+title = "Its jobs"
+advanced = true
+[[app.variables]]
+name = "BASIC_AUTH_USER"
+value = "admin"
+title = "User"
+[[app.variables]]
+name = "BASIC_AUTH_PWD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

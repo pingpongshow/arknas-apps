@@ -1,0 +1,52 @@
+title = "Ryot"
+kind = "Media"
+about = "Tracks what you watch, read, play and listen to, and your workouts and body measurements, with progress, ratings and statistics, all on your own server."
+note = "It is two containers that belong together: Ryot and its database. Make your account at the first visit; the first account is the administrator."
+show = ["ADMIN_TOKEN"]
+maker = "IgnisDa"
+licence = "GPL-3.0"
+source = "https://github.com/IgnisDa/ryot"
+docs = "https://docs.ryot.io"
+
+[group]
+icons = { ryot-db = "postgres" }
+project = "https://ryot.io"
+env = '''
+PORT=8011
+DATA={data}
+DB_PASSWORD={secret}
+ADMIN_TOKEN={secret}{secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  ryot:
+    image: ignisda/ryot:v10
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      TZ: ${TZ}
+      FRONTEND_URL: http://${HOST}:${PORT}
+      DATABASE_URL: postgres://ryot:${DB_PASSWORD}@ryot-db:5432/ryot
+      SERVER_ADMIN_ACCESS_TOKEN: ${ADMIN_TOKEN}
+    depends_on:
+      ryot-db:
+        condition: service_healthy
+    restart: unless-stopped
+  ryot-db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ryot
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ryot
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ryot -d ryot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

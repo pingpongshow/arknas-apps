@@ -1,0 +1,50 @@
+title = "Livrarr"
+kind = "Downloads"
+about = "An ebook and audiobook library manager for the arr family: finds, grabs and organises your books through your indexers and download client."
+note = "Alpha."
+maker = "kkodecs"
+licence = "GPL-3.0"
+source = "https://github.com/kkodecs/livrarr"
+docs = "https://github.com/kkodecs/livrarr#readme"
+
+[app]
+image = "ghcr.io/kkodecs/livrarr:0.1.0-alpha6"
+web = "http://[IP]:[PORT:8789]/"
+options = "--security-opt no-new-privileges --cap-drop ALL --cap-add CHOWN --cap-add SETUID --cap-add SETGID --cap-add DAC_OVERRIDE"
+[app.pages]
+project = "https://github.com/kkodecs/livrarr"
+[[app.ports]]
+outside = 8789
+inside = 8789
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and covers"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Books"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,53 @@
+title = "Casdoor"
+kind = "Server"
+about = "A single sign-on and identity server for your programs, with OAuth 2.0, OIDC, SAML, LDAP and CAS, users and groups, and sign-in by many outside providers."
+note = "It is two containers that belong together: Casdoor and its database. Sign in as admin with the password 123 and change it at once."
+maker = "Casbin"
+licence = "Apache-2.0"
+source = "https://github.com/casdoor/casdoor"
+docs = "https://casdoor.org/docs/basic/server-installation"
+
+[group]
+icons = { mariadb = "mariadb" }
+project = "https://casdoor.org"
+env = '''
+PORT=8009
+DATA={data}
+DB_PASSWORD={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  casdoor:
+    image: casbin/casdoor:latest
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      TZ: ${TZ}
+      RUNNING_IN_DOCKER: "true"
+      driverName: mysql
+      dataSourceName: casdoor:${DB_PASSWORD}@tcp(mariadb:3306)/
+      dbName: casdoor
+      origin: http://${HOST}:${PORT}
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    restart: unless-stopped
+  mariadb:
+    image: mariadb:11
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: casdoor
+      MARIADB_USER: casdoor
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+'''

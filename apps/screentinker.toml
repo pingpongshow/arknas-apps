@@ -1,0 +1,40 @@
+title = "ScreenTinker"
+kind = "Home"
+about = "Digital signage you host: playlists, a slide editor, multi-zone layouts, video walls, schedules and power schedules for TVs and kiosks, with players for Android TV, Fire TV, Tizen, webOS, Roku, Raspberry Pi or any browser."
+note = "Open its page and register; the first account becomes the administrator and must give the setup code printed in its log."
+maker = "ScreenTinker"
+licence = "MIT"
+source = "https://github.com/screentinker/screentinker"
+docs = "https://github.com/screentinker/screentinker/blob/main/docs/docker.md"
+
+[app]
+image = "ghcr.io/screentinker/screentinker:latest"
+web = "http://[IP]:[PORT:3001]/"
+options = "--init"
+[app.pages]
+project = "https://screentinker.com"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, uploads and keys"
+advanced = true
+[[app.variables]]
+name = "SELF_HOSTED"
+value = "true"
+title = "Self-hosted mode"
+advanced = true
+[[app.variables]]
+name = "DISABLE_HOMEPAGE"
+value = "true"
+title = "Skip the landing page"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,68 @@
+title = "WYGIWYH"
+kind = "Home"
+about = "Track your money by months instead of budgets: accounts in many currencies, transactions, recurring entries, installments, and clear monthly views of what you have."
+note = "It is two containers that belong together: WYGIWYH and its database. Sign in with the email address you give and the password from this group's settings (ADMIN_PASSWORD)."
+show = ["ADMIN_PASSWORD"]
+maker = "Herculino Trotta"
+licence = "AGPL-3.0"
+source = "https://github.com/eitchtee/WYGIWYH"
+docs = "https://github.com/eitchtee/WYGIWYH#readme"
+
+[group]
+icons = { wygiwyh-db = "postgres" }
+project = "https://github.com/eitchtee/WYGIWYH"
+env = '''
+PORT=8017
+DATA={data}
+DB_PASSWORD={secret}
+SECRET_KEY={secret}{secret}
+ADMIN_PASSWORD={secret}
+HOST={host}
+ADMIN_EMAIL=
+TZ={zone}
+'''
+compose = '''
+services:
+  wygiwyh:
+    image: eitchtee/wygiwyh:latest
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      TZ: ${TZ}
+      SQL_DATABASE: wygiwyh
+      SQL_USER: wygiwyh
+      SQL_PASSWORD: ${DB_PASSWORD}
+      SQL_HOST: wygiwyh-db
+      SQL_PORT: "5432"
+      SECRET_KEY: ${SECRET_KEY}
+      URL: http://${HOST}:${PORT}
+      DJANGO_ALLOWED_HOSTS: ${HOST} localhost 127.0.0.1
+      HTTPS_ENABLED: "false"
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    volumes:
+      - ${DATA}/attachments:/usr/src/app/attachments
+    depends_on:
+      wygiwyh-db:
+        condition: service_healthy
+    restart: unless-stopped
+  wygiwyh-db:
+    image: postgres:15-bookworm
+    environment:
+      POSTGRES_USER: wygiwyh
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: wygiwyh
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wygiwyh -d wygiwyh"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "Administrator's email address"
+kind = "text"

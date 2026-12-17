@@ -1,0 +1,46 @@
+title = "gPhotos2Immich"
+kind = "Media"
+about = "Syncs Google Photos shared albums into Immich on a schedule, without a Google API key: it reads public shared-album links and keeps dates and places."
+note = "Set the Immich address, API key and album links on its web page. The page has no password, so keep it on your home network."
+maker = "warreth"
+licence = "AGPL-3.0"
+source = "https://github.com/warreth/gPhotos2Immich"
+docs = "https://github.com/warreth/gPhotos2Immich#readme"
+
+[app]
+image = "ghcr.io/warreth/gphotos2immich:latest"
+web = "http://[IP]:[PORT:8228]/"
+[app.pages]
+project = "https://github.com/warreth/gPhotos2Immich"
+[[app.ports]]
+outside = 8228
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config.json"
+inside = "/app/config.json"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Sync state"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "8080"
+title = "Inside port"
+advanced = true
+
+[[files]]
+path = "config.json"
+owner = "1000:1000"
+text = """
+{}
+"""

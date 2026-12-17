@@ -1,0 +1,29 @@
+title = "SuggestArr"
+kind = "Media"
+about = "SuggestArr requests films and shows similar to what was watched lately on Jellyfin, Plex or Emby, through Jellyseerr or Overseerr, using TMDB's suggestions."
+note = "Set it up at the first visit with your media server, Jellyseerr or Overseerr, and a TMDB API key."
+maker = "giuseppe99barchetta"
+licence = "MIT"
+source = "https://github.com/giuseppe99barchetta/SuggestArr"
+docs = "https://giuseppe99barchetta.github.io/SuggestArr/"
+
+[app]
+image = "ciuse99/suggestarr:latest"
+web = "http://[IP]:[PORT:5016]/"
+[app.pages]
+project = "https://github.com/giuseppe99barchetta/SuggestArr"
+[[app.ports]]
+outside = 5016
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config/config_files"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

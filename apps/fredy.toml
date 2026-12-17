@@ -1,0 +1,34 @@
+title = "Fredy"
+kind = "Home"
+about = "Watches German property sites such as ImmoScout24, Immowelt, Kleinanzeigen and WG-Gesucht for new flats and houses matching your searches, and notifies you by Telegram, email, Slack, ntfy and more."
+note = "Sign in with admin / admin on first open and change it."
+maker = "orangecoding"
+licence = "Apache-2.0"
+source = "https://github.com/orangecoding/fredy"
+docs = "https://github.com/orangecoding/fredy#readme"
+
+[app]
+image = "ghcr.io/orangecoding/fredy:master"
+web = "http://[IP]:[PORT:9998]/"
+[app.pages]
+project = "https://fredy.orange-coding.net/"
+[[app.ports]]
+outside = 9998
+inside = 9998
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/conf"
+inside = "/conf"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/db"
+inside = "/db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

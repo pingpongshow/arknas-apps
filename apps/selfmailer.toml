@@ -1,0 +1,41 @@
+title = "SelfMailer"
+kind = "Home"
+about = "A multi-user web email client (not a mail server) for your existing IMAP, POP3 and SMTP accounts, with calendar, contacts and notes."
+note = "Create the admin account on its page on first open."
+maker = "s3lfcod3r"
+licence = "Proprietary"
+source = "https://github.com/s3lfcod3r/selfmailer"
+docs = "https://github.com/s3lfcod3r/selfmailer#readme"
+
+[app]
+image = "ghcr.io/s3lfcod3r/selfmailer:latest"
+web = "http://[IP]:[PORT:8090]/"
+options = "--memory=1g --security-opt=no-new-privileges"
+[app.pages]
+project = "https://github.com/s3lfcod3r/selfmailer"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "SELFMAILER_SECRET"
+value = "{secret}{secret}"
+title = "Master secret"
+secret = true
+[[app.variables]]
+name = "SELFMAILER_ADMIN_TOKEN"
+value = ""
+title = "Setup token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

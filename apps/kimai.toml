@@ -1,0 +1,57 @@
+title = "Kimai"
+kind = "Server"
+about = "Records working time for projects and customers, with timesheets, reports and invoices."
+note = "It is two containers that belong together: Kimai and its database. Sign in with the e-mail address you give and the password from this group's settings (ADMIN_PASSWORD)."
+show = ["ADMIN_PASSWORD"]
+maker = "Kimai"
+licence = "AGPL-3.0"
+source = "https://github.com/kimai/kimai"
+docs = "https://www.kimai.org/documentation/"
+
+[group]
+icons = { database = "mariadb" }
+project = "https://www.kimai.org"
+env = '''
+PORT=8001
+DATA={data}
+EMAIL=
+PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: kimai/kimai2:apache
+    ports: ["${PORT}:8001"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8001]/"
+    volumes:
+      - ${DATA}/data:/opt/kimai/var/data
+      - ${DATA}/plugins:/opt/kimai/var/plugins
+    environment:
+      TZ: ${TZ}
+      ADMINMAIL: ${EMAIL:?}
+      ADMINPASS: ${ADMIN_PASSWORD}
+      DATABASE_URL: mysql://kimai:${PASSWORD}@database/kimai?charset=utf8mb4&serverVersion=11.4.0-MariaDB
+      TRUSTED_HOSTS: ".*"
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: mariadb:lts
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: kimai
+      MARIADB_USER: kimai
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "EMAIL"
+title = "Your e-mail address"
+help = "To sign in with."
+kind = "text"

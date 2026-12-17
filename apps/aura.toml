@@ -1,0 +1,39 @@
+title = "aura"
+kind = "Media"
+about = "Browses, previews and applies MediUX poster and backdrop sets to your Plex, Emby or Jellyfin libraries, and keeps them up to date."
+note = "The first visit connects it to your media server, which needs that server's API token. A MediUX account is optional. Mount the media at the same paths your media server uses."
+maker = "MediUX"
+licence = "MIT"
+source = "https://github.com/mediux-team/AURA"
+docs = "https://mediux-team.github.io/aura/"
+
+[app]
+image = "ghcr.io/mediux-team/aura:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://mediux.io"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and cache"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data/media"
+title = "Media"
+required = true
+[[app.variables]]
+name = "UMASK"
+value = "022"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

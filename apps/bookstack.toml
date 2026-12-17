@@ -1,0 +1,61 @@
+title = "BookStack"
+kind = "Server"
+about = "A wiki for manuals and notes, ordered as shelves, books, chapters and pages, with an easy editor."
+note = "It is two containers that belong together: BookStack and its database. Sign in as admin@admin.com with the password password, then change both. If you open it by another address than this server's, change Its address."
+maker = "BookStack"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://codeberg.org/bookstack/bookstack"
+docs = "https://www.bookstackapp.com/docs/"
+
+[group]
+icons = { database = "mariadb" }
+project = "https://www.bookstackapp.com"
+env = '''
+PORT=6875
+DATA={data}
+URL=http://{host}:6875
+PASSWORD={secret}
+KEY={secret}arknas
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: lscr.io/linuxserver/bookstack:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    volumes:
+      - ${DATA}/site:/config
+    environment:
+      PUID: "99"
+      PGID: "100"
+      TZ: ${TZ}
+      APP_URL: ${URL}
+      APP_KEY: ${KEY}
+      DB_HOST: database
+      DB_PORT: "3306"
+      DB_USERNAME: bookstack
+      DB_PASSWORD: ${PASSWORD}
+      DB_DATABASE: bookstack
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: mariadb:lts
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: bookstack
+      MARIADB_USER: bookstack
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

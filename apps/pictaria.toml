@@ -1,0 +1,45 @@
+title = "Pictaria Server"
+kind = "Media"
+about = "Photo intelligence for your Immich library: explore, enrich, curate and automate your collection."
+note = "Needs Immich and an Immich API key."
+show = ["APP_PASSWORD"]
+maker = "Pictaria"
+licence = "AGPL-3.0"
+source = "https://github.com/pictaria-ai/pictaria-server"
+docs = "https://pictaria.ai/server"
+
+[app]
+image = "ghcr.io/pictaria-ai/pictaria-server:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:4080]/"
+[app.pages]
+project = "https://pictaria.ai/server"
+[[app.ports]]
+outside = 4080
+inside = 4080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and databases"
+advanced = true
+[[app.variables]]
+name = "IMMICH_BASE_URL"
+value = "http://{host}:2283"
+title = "Immich address"
+[[app.variables]]
+name = "IMMICH_API_KEY"
+value = ""
+title = "Immich API key"
+secret = true
+[[app.variables]]
+name = "APP_PASSWORD"
+value = "{secret}"
+title = "Page password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

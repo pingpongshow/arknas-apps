@@ -1,0 +1,34 @@
+title = "CinePlete"
+kind = "Media"
+about = "Scans your Plex, Jellyfin or Emby film library and shows what is missing from collections, directors and actors, plus metadata problems, with charts."
+note = "Set the media server and a TMDB key on its Config page."
+maker = "sdblepas"
+licence = "MIT"
+source = "https://github.com/sdblepas/CinePlete"
+docs = "https://github.com/sdblepas/CinePlete#readme"
+
+[app]
+image = "sdblepas/cineplete:latest"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://github.com/sdblepas/CinePlete"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Scan results"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

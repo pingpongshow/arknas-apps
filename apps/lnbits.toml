@@ -1,0 +1,61 @@
+title = "LNbits"
+kind = "Server"
+about = "A Bitcoin Lightning accounts system: separate wallets with API keys on top of one funding source, LNURL tools, a point-of-sale and many extensions."
+note = "Holds money once funded. Open its page for the first-install page that makes the super user. It starts with a test funding source (VoidWallet); choose your Lightning node in the Admin UI."
+show = ["FIRST_INSTALL_TOKEN"]
+maker = "lnbits"
+licence = "MIT"
+source = "https://github.com/lnbits/lnbits"
+docs = "https://docs.lnbits.org/"
+
+[app]
+image = "lnbits/lnbits:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://lnbits.com/"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database, extensions and backups"
+advanced = true
+[[app.variables]]
+name = "LNBITS_DATA_FOLDER"
+value = "/app/data"
+title = "Data path inside"
+advanced = true
+[[app.variables]]
+name = "LNBITS_EXTENSIONS_PATH"
+value = "/app/data/extensions"
+title = "Extensions path inside"
+advanced = true
+[[app.variables]]
+name = "LNBITS_ADMIN_UI"
+value = "true"
+title = "Admin UI"
+advanced = true
+[[app.variables]]
+name = "LNBITS_BACKEND_WALLET_CLASS"
+value = "VoidWallet"
+title = "Funding source"
+advanced = true
+[[app.variables]]
+name = "AUTH_SECRET_KEY"
+value = "{secret}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "FIRST_INSTALL_TOKEN"
+value = "{secret}"
+title = "First-install token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

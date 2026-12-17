@@ -1,0 +1,36 @@
+title = "UpSnap"
+kind = "Server"
+about = "Wakes computers on the network with Wake-on-LAN from a page, shows which are on, and can wake or shut them down by schedule."
+note = "It uses the server's own network, because Wake-on-LAN packets need it (its docs require this). Its page is at port 8220; the first visit makes the administrator."
+maker = "UpSnap"
+licence = "MIT"
+source = "https://github.com/seriousm4x/UpSnap"
+docs = "https://github.com/seriousm4x/UpSnap/wiki"
+
+[app]
+image = "seriousm4x/upsnap:5"
+web = "http://[IP]:8220/"
+network = "host"
+options = "--cap-add NET_RAW"
+[app.pages]
+project = "https://github.com/seriousm4x/UpSnap"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/pb_data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "UPSNAP_HTTP_LISTEN"
+value = "0.0.0.0:8220"
+title = "Address and port of its page"
+advanced = true
+[[app.variables]]
+name = "UPSNAP_SCAN_RANGE"
+value = ""
+title = "Network to scan"
+help = "Such as 192.168.1.0/24, for finding devices."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

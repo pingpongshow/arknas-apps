@@ -1,0 +1,35 @@
+title = "PlexBridge"
+kind = "Media"
+about = "Syncs watch history, ratings and playlists between two Plex servers."
+note = "Signs in to your Plex account. Point Libraries at the folder holding your Plex media."
+maker = "007darkmatter5"
+licence = "MIT"
+source = "https://github.com/007darkmatter5/plexbridge"
+docs = "https://github.com/007darkmatter5/plexbridge#readme"
+
+[app]
+image = "ghcr.io/007darkmatter5/plexbridge:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/007darkmatter5/plexbridge"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/libraries"
+title = "Media libraries"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

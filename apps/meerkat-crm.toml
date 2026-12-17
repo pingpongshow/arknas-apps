@@ -1,0 +1,77 @@
+title = "Meerkat CRM"
+kind = "Home"
+about = "A personal CRM for the people in your life: contacts grouped into circles, relationships, jobs, notes and an activity timeline, birthday and keep-in-touch reminders, a network graph, and CardDAV and calendar sync with your phone."
+note = "Open its page and register your account; set Turn off registration to true afterwards if only you should have one."
+maker = "fbuchner"
+licence = "MIT"
+source = "https://github.com/meerkatcrm/meerkat-crm"
+docs = "https://meerkatcrm.github.io/meerkat-crm/"
+
+[app]
+image = "ghcr.io/meerkatcrm/meerkat-crm:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://meerkatcrm.github.io/meerkat-crm/"
+[[app.ports]]
+outside = 7300
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/photos"
+inside = "/app/static/photos"
+title = "Photos"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET_KEY"
+value = "{secret}{secret}"
+title = "Sign-in secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "FRONTEND_URL"
+value = "*"
+title = "Allowed origin"
+advanced = true
+[[app.variables]]
+name = "CARDDAV_ENABLED"
+value = "true"
+title = "CardDAV server"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "COOKIE_SECURE"
+value = "false"
+title = "Secure cookies"
+advanced = true
+[[app.variables]]
+name = "REMINDER_TIMEZONE"
+value = "{zone}"
+title = "Time zone for reminders"
+advanced = true
+[[app.variables]]
+name = "DISABLE_REGISTRATION"
+value = "false"
+title = "Turn off registration"
+choices = ["false", "true"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

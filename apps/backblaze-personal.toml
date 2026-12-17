@@ -1,0 +1,50 @@
+title = "Backblaze Personal Backup"
+kind = "Files"
+about = "Runs the Windows Backblaze Personal Backup client under Wine, shown in the browser, to back up server folders to Backblaze's cloud."
+note = "Needs a Backblaze Personal account. Each folder mounted as /drive_d to /drive_z shows up as a drive letter."
+maker = "Backblaze"
+packer = "JonathanTreffler"
+licence = "Backblaze's own licence"
+source = "https://github.com/JonathanTreffler/backblaze-personal-wine-container"
+docs = "https://github.com/JonathanTreffler/backblaze-personal-wine-container#readme"
+
+[app]
+image = "tessypowder/backblaze-personal-wine:latest"
+web = "http://[IP]:[PORT:5800]/"
+[app.pages]
+project = "https://www.backblaze.com/cloud-backup/personal"
+[[app.ports]]
+outside = 5800
+inside = 5800
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Wine, the client and its state"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/drive_d"
+title = "Folder to back up, as drive D"
+required = true
+[[app.variables]]
+name = "VNC_PASSWORD"
+value = ""
+title = "Password for its page"
+secret = true
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

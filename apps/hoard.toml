@@ -1,0 +1,60 @@
+title = "Hoard"
+kind = "Games"
+about = "Backs up and syncs game saves between your PCs and handhelds, for Steam games and many emulators, keeping every version on your own server."
+note = "The first start makes the admin account below and prints a device token once in its log; give the desktop app this server's address and that token. More tokens and users are made on its page."
+show = ["HOARD_ADMIN_PASSWORD"]
+maker = "rleeon"
+licence = "AGPL-3.0"
+source = "https://github.com/rleeon/hoard"
+docs = "https://github.com/rleeon/hoard/blob/main/SELF-HOST_GUIDE.md"
+
+[app]
+image = "ghcr.io/rleeon/hoard:latest"
+web = "http://[IP]:[PORT:12421]/"
+[app.pages]
+project = "https://github.com/rleeon/hoard"
+[[app.ports]]
+outside = 12421
+inside = 12421
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/lib/hoard"
+title = "Saves and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/hoard"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "HOARD_ADMIN_USERNAME"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "HOARD_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "HOARD_ADMIN_DEVICE"
+value = "server"
+title = "First device name"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

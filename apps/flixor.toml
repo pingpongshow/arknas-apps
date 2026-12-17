@@ -1,0 +1,39 @@
+title = "Flixor"
+kind = "Media"
+about = "A fast, streaming-service style web app for your Plex library: browse rows, see IMDb and Rotten Tomatoes details, and play in the browser."
+note = "Sign in with your Plex account on its page."
+maker = "Flixorui"
+licence = "AGPL-3.0"
+source = "https://github.com/Flixorui/flixor"
+docs = "https://github.com/Flixorui/flixor#readme"
+
+[app]
+image = "ghcr.io/flixorui/flixor:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/Flixorui/flixor"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Config"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/app/cache"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

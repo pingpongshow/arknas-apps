@@ -1,0 +1,35 @@
+title = "NocoDB"
+kind = "Server"
+about = "Works with data in tables like a spreadsheet, with forms, views and an interface, on its own or on another database."
+note = "The first visit to its page makes the first account. It is free to use for yourself and inside a company, not to sell as a service."
+maker = "NocoDB"
+licence = "Sustainable Use License 1.0"
+source = "https://github.com/nocodb/nocodb"
+docs = "https://nocodb.com/docs/self-hosting/installation/docker"
+
+[app]
+image = "nocodb/nocodb:latest"
+web = "http://[IP]:[PORT:8080]/dashboard"
+[app.pages]
+project = "https://nocodb.com"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/usr/app/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "NC_AUTH_JWT_SECRET"
+value = "{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

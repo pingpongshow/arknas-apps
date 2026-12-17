@@ -1,0 +1,41 @@
+title = "SuperTokens"
+kind = "Server"
+about = "An open-source login and session service for your own apps, an alternative to Auth0 or Firebase Auth. This is the core API that your app's backend talks to."
+note = "It is two containers that belong together: SuperTokens and MySQL. It has no page; your app's backend connects on port 3567."
+show = ["API_KEY"]
+maker = "SuperTokens"
+licence = "Apache-2.0"
+source = "https://github.com/supertokens/supertokens-core"
+docs = "https://supertokens.com/docs"
+
+[group]
+no_page = true
+icons = { supertokens = "supertokens", supertokens_db = "mysql" }
+project = "https://supertokens.com"
+env = '''
+PORT=3567
+DATA={data}
+DB_PASSWORD={secret}
+API_KEY={secret}{secret}
+'''
+compose = '''
+services:
+  supertokens:
+    image: registry.supertokens.io/supertokens/supertokens-mysql:latest
+    ports: ["${PORT}:3567"]
+    environment:
+      MYSQL_CONNECTION_URI: mysql://supertokens:${DB_PASSWORD}@supertokens_db:3306/supertokens
+      API_KEYS: ${API_KEY}
+    depends_on: [supertokens_db]
+    restart: unless-stopped
+  supertokens_db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_USER: supertokens
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: supertokens
+    volumes:
+      - ${DATA}/mysql:/var/lib/mysql
+    restart: unless-stopped
+'''

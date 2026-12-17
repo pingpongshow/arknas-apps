@@ -1,0 +1,42 @@
+title = "Ombi"
+kind = "Media"
+about = "Lets your family and friends ask for films and series, and passes the wishes on to Sonarr and Radarr."
+note = "Seerr does the same, and is in this list too."
+maker = "Ombi"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/Ombi-app/Ombi"
+docs = "https://docs.ombi.app"
+help = "https://github.com/Ombi-app/Ombi/discussions"
+
+[app]
+image = "lscr.io/linuxserver/ombi:latest"
+web = "http://[IP]:[PORT:3579]/"
+[app.pages]
+project = "https://ombi.io"
+[[app.ports]]
+outside = 3579
+inside = 3579
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

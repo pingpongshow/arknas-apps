@@ -1,0 +1,32 @@
+title = "rimgo"
+kind = "Home"
+about = "A private, light front end for Imgur: view images, albums and galleries without ads, tracking or sign-up prompts, with JavaScript optional."
+note = "Open its page, or swap imgur.com for its address in any Imgur link."
+maker = "rimgo"
+licence = "AGPL-3.0"
+source = "https://codeberg.org/rimgo/rimgo"
+docs = "https://rimgo.codeberg.page/docs/getting-started/install/"
+
+[app]
+image = "codeberg.org/rimgo/rimgo:latest"
+user = "65534:65534"
+web = "http://[IP]:[PORT:3000]/"
+options = "--read-only"
+[app.pages]
+project = "https://codeberg.org/rimgo/rimgo"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "SECURE"
+value = "0"
+title = "Served over HTTPS"
+advanced = true
+choices = ["0", "1"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,35 @@
+title = "Toduck"
+kind = "Home"
+about = "A local-first task inbox where every task has a date, colored by how soon it is due. Installs as a web app and syncs between devices through this server."
+note = "Clients sign in to sync with the auth token."
+show = ["TODUCK_TOKEN"]
+maker = "catduckgnaf"
+licence = "MIT"
+source = "https://github.com/catduckgnaf/toduck"
+docs = "https://github.com/catduckgnaf/toduck#readme"
+
+[app]
+image = "ghcr.io/catduckgnaf/toduck:latest"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://github.com/catduckgnaf/toduck"
+[[app.ports]]
+outside = 8793
+inside = 8787
+protocol = "tcp"
+title = "Web page and sync"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Task state"
+advanced = true
+[[app.variables]]
+name = "TODUCK_TOKEN"
+value = "{secret}{secret}"
+title = "Auth token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

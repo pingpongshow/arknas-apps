@@ -1,0 +1,35 @@
+title = "Cloud Commander"
+kind = "Files"
+about = "A file manager with two panels in the browser, with an editor and a console."
+note = "Its console runs commands inside the container. Set a password at Config in its page, or only use it at home."
+maker = "Cloud Commander"
+licence = "MIT"
+source = "https://github.com/coderaiser/cloudcmd"
+docs = "https://cloudcmd.io"
+
+[app]
+image = "coderaiser/cloudcmd:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://cloudcmd.io"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/root"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/mnt/fs"
+title = "Files"
+help = "The folder it shows."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,33 @@
+title = "Freebox OS Ultra Dashboard"
+kind = "Server"
+about = "A modern web page to run a Freebox: live speed, connection state, devices, Wi-Fi, downloads, virtual machines and more."
+note = "Allow the app on the Freebox's screen the first time it connects."
+maker = "HGHugo"
+licence = "MIT"
+source = "https://github.com/HGHugo/FreeboxOS-Ultra-Dashboard"
+docs = "https://github.com/HGHugo/FreeboxOS-Ultra-Dashboard#readme"
+
+[app]
+image = "ghcr.io/hghugo/freeboxos-ultra-dashboard:latest"
+web = "http://[IP]:[PORT:7505]/"
+[app.pages]
+project = "https://github.com/HGHugo/FreeboxOS-Ultra-Dashboard"
+[[app.ports]]
+outside = 7505
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "FREEBOX_HOST"
+value = "mafreebox.freebox.fr"
+title = "Freebox address"
+[[app.variables]]
+name = "PORT"
+value = "3000"
+title = "Inside port"
+advanced = true

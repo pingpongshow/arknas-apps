@@ -1,0 +1,35 @@
+title = "InvokeAI"
+kind = "Media"
+about = "A creative engine for Stable Diffusion and FLUX image models: text-to-image, image-to-image, a canvas with inpainting, and node workflows."
+note = "Built for NVIDIA graphics cards; on the CPU it is very slow. Models are installed from its page."
+maker = "Invoke"
+licence = "Apache-2.0"
+source = "https://github.com/invoke-ai/InvokeAI"
+docs = "https://invoke-ai.github.io/InvokeAI/"
+
+[app]
+image = "ghcr.io/invoke-ai/invokeai:latest"
+web = "http://[IP]:[PORT:9090]/"
+[app.pages]
+project = "https://invoke.com"
+[[app.ports]]
+outside = 9090
+inside = 9090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/invokeai"
+title = "Models, images and settings"
+advanced = true
+[[app.variables]]
+name = "HUGGING_FACE_HUB_TOKEN"
+value = ""
+title = "Hugging Face token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,29 @@
+title = "BDInfo Web"
+kind = "Media"
+about = "Analyses Blu-ray folders and ISO images in the browser: playlists, streams and bitrates, with reports, using go-bdinfo."
+maker = "pegasbur"
+licence = "GPL-2.0"
+source = "https://github.com/pegasbur/bdinfo"
+docs = "https://github.com/pegasbur/bdinfo#readme"
+
+[app]
+image = "ghcr.io/pegasbur/bdinfo:latest"
+web = "http://[IP]:[PORT:4646]/"
+[app.pages]
+project = "https://github.com/pegasbur/bdinfo"
+[[app.ports]]
+outside = 4646
+inside = 4646
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Blu-ray folders and images"
+required = true
+read_only = true

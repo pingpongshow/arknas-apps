@@ -1,0 +1,74 @@
+title = "Forgejo Runner"
+kind = "Server"
+about = "Forgejo's own runner for Forgejo Actions: picks up the CI jobs of your repositories and runs them in containers on this server."
+note = "It can control Docker on this server. It has no page. Jobs can start containers, and so can anyone who can change your workflows. In Forgejo (15 or newer), make a runner in the settings under Actions, Runners, and copy its UUID and token here. Labels and the number of jobs at once are in runner-config.yml in its folder."
+maker = "Forgejo"
+licence = "GPL-3.0"
+source = "https://code.forgejo.org/forgejo/runner"
+docs = "https://forgejo.org/docs/latest/admin/actions/runner-installation/"
+needs = ["Forgejo 15 or newer."]
+
+[app]
+image = "data.forgejo.org/forgejo/runner:12"
+user = "0:0"
+command = "forgejo-runner daemon --config /data/runner-config.yml"
+[app.pages]
+project = "https://forgejo.org"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+advanced = true
+[[app.variables]]
+name = "FORGEJO_URL"
+value = "http://{host}:3000/"
+title = "Address of Forgejo"
+required = true
+[[app.variables]]
+name = "RUNNER_UUID"
+value = ""
+title = "Runner UUID"
+required = true
+[[app.variables]]
+name = "RUNNER_TOKEN"
+value = ""
+title = "Runner token"
+secret = true
+required = true
+[[app.variables]]
+name = "DOCKER_HOST"
+value = "unix:///var/run/docker.sock"
+title = "Docker address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "runner-config.yml"
+text = """
+log:
+  level: info
+runner:
+  file: .runner
+  capacity: 1
+  timeout: 3h
+  labels:
+    - "docker:docker://data.forgejo.org/oci/node:22-bookworm"
+    - "ubuntu-latest:docker://data.forgejo.org/oci/node:22-bookworm"
+container:
+  docker_host: "-"
+server:
+  connections:
+    forgejo:
+      url: {env:FORGEJO_URL}
+      uuid: {env:RUNNER_UUID}
+      token: {env:RUNNER_TOKEN}
+"""

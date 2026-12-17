@@ -1,0 +1,40 @@
+title = "Koito"
+kind = "Media"
+about = "Keeps a record of the music you play, with charts and statistics, and takes scrobbles from anything that speaks ListenBrainz."
+note = "Sign in with the admin name and password below."
+show = ["KOITO_DEFAULT_PASSWORD"]
+maker = "Koito"
+licence = "MIT"
+source = "https://github.com/gabehf/koito"
+docs = "https://koito.io"
+
+[app]
+image = "gabehf/koito:latest"
+web = "http://[IP]:[PORT:4110]/"
+[app.pages]
+project = "https://koito.io"
+[[app.ports]]
+outside = 4110
+inside = 4110
+protocol = "tcp"
+title = "Web page and scrobbles"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/koito"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "KOITO_DEFAULT_USERNAME"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "KOITO_DEFAULT_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+help = "It was made up for you. Keep a copy."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

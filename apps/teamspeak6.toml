@@ -1,0 +1,40 @@
+title = "TeamSpeak 6 server"
+kind = "Games"
+about = "A voice chat server for gaming groups and teams, with channels, rights and file transfer."
+note = "The admin key is printed once in its log at Docker after the first start."
+maker = "TeamSpeak"
+licence = "TeamSpeak's own licence"
+source = "https://github.com/teamspeak/teamspeak6-server"
+docs = "https://github.com/teamspeak/teamspeak6-server#readme"
+needs = ["An open port in your router, if people from outside should join too."]
+
+[app]
+image = "teamspeaksystems/teamspeak6-server:latest"
+[app.pages]
+project = "https://teamspeak.com"
+[[app.ports]]
+outside = 9987
+inside = 9987
+protocol = "udp"
+title = "Voice"
+[[app.ports]]
+outside = 30033
+inside = 30033
+protocol = "tcp"
+title = "File transfer"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/tsserver"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "TSSERVER_LICENSE_ACCEPTED"
+value = ""
+title = "Agree to TeamSpeak's licence"
+help = "Read it at teamspeak.com, and write accept if you agree."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

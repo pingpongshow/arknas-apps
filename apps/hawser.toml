@@ -1,0 +1,51 @@
+title = "Hawser"
+kind = "Server"
+about = "Lets Dockhand on another server manage the containers and stacks of this one, either by listening for it or by connecting out to it."
+note = "It can control Docker on this server. Anyone with its token who reaches its port can control the server. For edge mode, set the Dockhand address and close the port."
+show = ["TOKEN"]
+maker = "Finsys"
+licence = "MIT"
+source = "https://github.com/Finsys/hawser"
+docs = "https://github.com/Finsys/hawser#readme"
+needs = ["Dockhand on another server."]
+
+[app]
+image = "ghcr.io/finsys/hawser:latest"
+[app.pages]
+project = "https://dockhand.pro"
+[[app.ports]]
+outside = 2376
+inside = 2376
+protocol = "tcp"
+title = "For Dockhand"
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "What it manages."
+advanced = true
+[[app.folders]]
+outside = "{data}/stacks"
+inside = "/opt/hawser-stacks"
+title = "Stacks"
+advanced = true
+[[app.variables]]
+name = "STACKS_DIR"
+value = "/opt/hawser-stacks"
+title = "Stacks folder"
+advanced = true
+[[app.variables]]
+name = "TOKEN"
+value = "{secret}{secret}"
+title = "Token"
+secret = true
+[[app.variables]]
+name = "DOCKHAND_SERVER_URL"
+value = ""
+title = "Dockhand address (edge mode)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

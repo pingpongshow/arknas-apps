@@ -1,0 +1,40 @@
+title = "Channels DVR"
+kind = "Media"
+about = "The server behind the Channels app: watches and records live TV from HDHomeRun tuners, TV Everywhere and other sources, with a guide, and serves your own movies and shows to Channels apps."
+note = "Needs a paid Channels DVR subscription after its trial. Uses host networking, which its docs need so Channels apps find it."
+maker = "Fancy Bits"
+licence = "Proprietary, paid subscription"
+source = "https://hub.docker.com/r/fancybits/channels-dvr"
+docs = "https://hub.docker.com/r/fancybits/channels-dvr"
+
+[app]
+network = "host"
+image = "fancybits/channels-dvr:latest"
+web = "http://[IP]:[PORT:8089]/"
+[app.pages]
+project = "https://getchannels.com/dvr-server/"
+[[app.ports]]
+outside = 8089
+inside = 8089
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/shares/DVR"
+title = "Recordings"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/channels-dvr"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel or AMD GPU"
+advanced = true

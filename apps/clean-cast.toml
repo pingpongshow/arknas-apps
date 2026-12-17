@@ -1,0 +1,41 @@
+title = "CleanCast"
+kind = "Media"
+about = "Makes an audio-only podcast RSS feed from a YouTube playlist or channel, with sponsor sections cut out, for any podcast app."
+note = "It has no page of its own. Feeds are at /rss/PLAYLIST-ID or /channel/CHANNEL-ID on its port; with a token set, add ?token= to them. Settings such as notifications go in properties.yml in its folder."
+show = ["TOKEN"]
+maker = "ikoyhn"
+licence = "MIT"
+source = "https://github.com/ikoyhn/clean-cast"
+docs = "https://github.com/ikoyhn/clean-cast/blob/main/DOCKER-CONFIG.md"
+needs = ["A YouTube Data API v3 key from Google."]
+
+[app]
+image = "ikoyhn/clean-cast:latest"
+[app.pages]
+project = "https://github.com/ikoyhn/clean-cast"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Feeds"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Audio and settings"
+advanced = true
+[[app.variables]]
+name = "GOOGLE_API_KEY"
+value = ""
+title = "YouTube API key"
+secret = true
+required = true
+[[app.variables]]
+name = "TOKEN"
+value = "{secret}"
+title = "Feed token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,58 @@
+title = "Ubooquity"
+kind = "Media"
+about = "Shows your comics and books in the browser and to reading apps."
+note = "Its admin page is at port 2203, path /ubooquity/admin; the first visit sets its password."
+maker = "Vaemendis"
+packer = "LinuxServer.io"
+licence = "Proprietary, free to use"
+source = "https://vaemendis.net/ubooquity/"
+docs = "https://vaemendis.github.io/ubooquity-doc/"
+
+[app]
+image = "lscr.io/linuxserver/ubooquity:latest"
+web = "http://[IP]:[PORT:2202]/ubooquity/"
+[app.pages]
+project = "https://vaemendis.net/ubooquity/"
+[[app.ports]]
+outside = 2202
+inside = 2202
+protocol = "tcp"
+title = "Library"
+[[app.ports]]
+outside = 2203
+inside = 2203
+protocol = "tcp"
+title = "Admin page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Books"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/comics"
+title = "Comics"
+required = true
+read_only = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

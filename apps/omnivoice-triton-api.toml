@@ -1,0 +1,24 @@
+title = "OmniVoice Triton API"
+kind = "Server"
+about = "An OpenAI-compatible text-to-speech API with OmniVoice, sped up with Triton kernels and CUDA graphs: hundreds of languages, voice cloning and voice design."
+note = "Needs an Nvidia card and the Nvidia driver plugin. It has no page and no key; programs use its OpenAI-style API on port 8276, so keep it on your own network. The model downloads at first start. Unofficial: not made by the model's makers. The project states no licence."
+maker = "hsiang-han"
+licence = "No licence given"
+source = "https://github.com/hsiang-han/OmniVoice-Triton-API"
+docs = "https://github.com/hsiang-han/OmniVoice-Triton-API#readme"
+
+[app]
+image = "ghcr.io/hsiang-han/omnivoice-triton-api:latest"
+options = "--gpus all --shm-size=4g"
+[app.pages]
+project = "https://github.com/hsiang-han/OmniVoice-Triton-API"
+[[app.ports]]
+outside = 8276
+inside = 8080
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.cache/huggingface"
+title = "Model cache"
+advanced = true

@@ -1,0 +1,29 @@
+title = "Jembex Dedupe"
+kind = "Media"
+about = "Finds duplicate movies and TV episodes on Jellyfin, Emby and Plex: pick libraries to scan, compare the copies side by side and keep an ignore list."
+note = "Open its page to add your servers with their API keys."
+maker = "Aerowinder"
+licence = "MIT"
+source = "https://github.com/Aerowinder/jembex-dedupe"
+docs = "https://github.com/Aerowinder/jembex-dedupe#readme"
+
+[app]
+image = "ghcr.io/aerowinder/jembex-dedupe:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/Aerowinder/jembex-dedupe"
+[[app.ports]]
+outside = 3369
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Servers and ignore lists"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

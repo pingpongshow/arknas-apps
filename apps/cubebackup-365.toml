@@ -1,0 +1,49 @@
+title = "CubeBackup for Microsoft 365"
+kind = "Files"
+about = "Backs up Microsoft 365 OneDrive, Exchange Online mail and SharePoint Online sites to your own storage, with versioned restores from a web page."
+note = "Needs a paid CubeBackup licence after its trial, and a Microsoft 365 admin to approve it. Open its page to set it up."
+maker = "CubeBackup"
+licence = "Proprietary, paid licence"
+source = "https://hub.docker.com/r/cubebackup/cube365"
+docs = "https://www.cubebackup.com/docs/ms365/user_guide365/installation/#for-docker-users"
+
+[app]
+image = "cubebackup/cube365:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://www.cubebackup.com/en/product/microsoft-365-backup"
+[[app.ports]]
+outside = 8188
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/cubebackup_data"
+title = "Backups"
+required = true
+[[app.folders]]
+outside = "{data}/index"
+inside = "/cubebackup_index"
+title = "Backup index"
+advanced = true
+[[app.folders]]
+outside = "{data}/cfg"
+inside = "/opt/cubebackup365/etc"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/opt/cubebackup365/data"
+title = "Its own data"
+advanced = true
+[[app.folders]]
+outside = "{data}/log"
+inside = "/opt/cubebackup365/log"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

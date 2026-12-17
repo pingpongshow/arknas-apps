@@ -1,0 +1,31 @@
+title = "Unimus"
+kind = "Server"
+about = "Backs up the settings of switches, routers and firewalls of many makes, tells you what changed, and runs commands on them."
+note = "Its page asks for a licence key at the first visit; a free key for up to 5 devices comes from unimus.net."
+maker = "Unimus"
+packer = "docker-unimus"
+licence = "Unimus' own licence; free for up to 5 devices"
+source = "https://github.com/crocandr/docker-unimus"
+docs = "https://wiki.unimus.net"
+needs = ["A free account at unimus.net, for the licence key."]
+
+[app]
+image = "croc/unimus:latest"
+web = "http://[IP]:[PORT:8085]/"
+[app.pages]
+project = "https://unimus.net"
+[[app.ports]]
+outside = 8085
+inside = 8085
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/unimus"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

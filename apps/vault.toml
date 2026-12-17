@@ -1,0 +1,42 @@
+title = "Vault"
+kind = "Server"
+about = "Keeps passwords, keys and certificates for programs, and gives each only what it may have."
+note = "Its licence isn't open source, but it is free for your own use. After each start it is sealed: open its page and unseal it with your keys. The first visit makes those keys; keep them safe."
+maker = "HashiCorp"
+licence = "BUSL-1.1"
+source = "https://github.com/hashicorp/vault"
+docs = "https://developer.hashicorp.com/vault/docs"
+help = "https://discuss.hashicorp.com/c/vault/"
+
+[app]
+image = "hashicorp/vault:latest"
+web = "http://[IP]:[PORT:8200]/"
+command = "server"
+options = "--cap-add IPC_LOCK"
+[app.pages]
+project = "https://www.hashicorp.com/products/vault"
+[[app.ports]]
+outside = 8200
+inside = 8200
+protocol = "tcp"
+title = "Web page and interface"
+[[app.folders]]
+outside = "{data}"
+inside = "/vault/file"
+title = "Its secrets, locked"
+advanced = true
+[[app.variables]]
+name = "VAULT_LOCAL_CONFIG"
+value = '{"storage": {"file": {"path": "/vault/file"}}, "listener": [{"tcp": {"address": "0.0.0.0:8200", "tls_disable": true}}], "ui": true, "disable_mlock": true}'
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "VAULT_API_ADDR"
+value = "http://{host}:8200"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

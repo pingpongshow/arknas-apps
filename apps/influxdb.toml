@@ -1,0 +1,35 @@
+title = "InfluxDB"
+kind = "Server"
+about = "A database for measurements over time, such as temperatures, power use or the load of servers, with a web page."
+note = "The first visit to its page makes the administrator, an organisation and a first bucket."
+maker = "InfluxData"
+licence = "MIT"
+source = "https://github.com/influxdata/influxdb"
+docs = "https://docs.influxdata.com/influxdb/v2/"
+help = "https://community.influxdata.com"
+
+[app]
+image = "influxdb:2"
+web = "http://[IP]:[PORT:8086]/"
+[app.pages]
+project = "https://www.influxdata.com"
+[[app.ports]]
+outside = 8086
+inside = 8086
+protocol = "tcp"
+title = "Web page and interface for other programs"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/lib/influxdb2"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/influxdb2"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

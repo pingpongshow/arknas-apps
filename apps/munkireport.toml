@@ -1,0 +1,68 @@
+title = "MunkiReport"
+kind = "Server"
+about = "Collects reports from the Macs you manage (hardware, disks, software, security, Munki installs and more) and shows them on one page."
+note = "Sign in as admin with the password made up below. Macs report to it through the MunkiReport client, installed from its page."
+show = ["ADMIN_PASSWORD"]
+maker = "MunkiReport"
+licence = "MIT"
+source = "https://github.com/munkireport/munkireport-php"
+docs = "https://github.com/munkireport/munkireport-php/wiki"
+needs = ["Macs to report."]
+
+[app]
+image = "ghcr.io/munkireport/munkireport-php:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/munkireport/munkireport-php"
+[[app.ports]]
+outside = 8289
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/var/munkireport/app/db"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/users"
+inside = "/var/munkireport/local/users"
+title = "Its users"
+advanced = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Password of admin"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "AUTH_METHODS"
+value = "LOCAL"
+title = "Sign-in methods"
+advanced = true
+[[app.variables]]
+name = "SITENAME"
+value = "MunkiReport"
+title = "Site name"
+[[app.variables]]
+name = "WEBHOST"
+value = "http://{host}:8289"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "MODULES"
+value = "disk_report,munkireport,displays_info,network"
+title = "Modules"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "users/admin.yml"
+text = """
+password_hash: {hash:sha512crypt:ADMIN_PASSWORD}
+"""

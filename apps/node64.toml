@@ -1,0 +1,29 @@
+title = "Node64"
+kind = "Server"
+about = "A small homelab container from ipv64.net: health checks and status pages, an ipv64 DynDNS updater, a filtering DNS resolver, and reverse proxy and CDN through the ipv64 servers."
+note = "Opens over HTTPS with its own certificate. A first-start wizard sets the language and admin account. Its docs are in German."
+maker = "ipv64.net"
+licence = "Apache-2.0"
+source = "https://github.com/ipv64net/node64"
+docs = "https://github.com/ipv64net/node64#readme"
+
+[app]
+image = "ghcr.io/ipv64net/node64:latest"
+web = "https://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://ipv64.net"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, keys and certificates"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

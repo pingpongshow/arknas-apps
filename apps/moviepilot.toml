@@ -1,0 +1,72 @@
+title = "MoviePilot"
+kind = "Media"
+about = "An automation hub for a film and TV library: follows your subscriptions, searches your indexers and sites, hands releases to your torrent client, then renames, hardlinks and adds metadata to the finished files, with a large plugin store."
+note = "Open its page; the first start shows a setup page to make the administrator and save the API key. Mount the folder that holds both downloads and library at /media so hardlinks work. Its pages are mostly in Chinese. It downloads a browser engine into its core folder on first use."
+maker = "jxxghp"
+licence = "GPL-3.0"
+source = "https://github.com/jxxghp/MoviePilot"
+docs = "https://wiki.movie-pilot.org/"
+
+[app]
+image = "jxxghp/moviepilot-v3:latest"
+web = "http://[IP]:[PORT:3000]/"
+options = "--stop-timeout 120"
+[app.pages]
+project = "https://github.com/jxxghp/MoviePilot"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "API"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Downloads and library"
+required = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings, database and logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/core"
+inside = "/moviepilot/.cloakbrowser"
+title = "Browser engine"
+advanced = true
+[[app.variables]]
+name = "NGINX_PORT"
+value = "3000"
+title = "Web port inside"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "3001"
+title = "API port inside"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

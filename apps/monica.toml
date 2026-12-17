@@ -1,0 +1,57 @@
+title = "Monica"
+kind = "Home"
+about = "Remembers the people in your life: birthdays, talks, gifts, family and what you want to ask them next time."
+note = "It is two containers that belong together: Monica and its database. Register the first account at its page."
+maker = "Monica"
+licence = "AGPL-3.0"
+source = "https://github.com/monicahq/monica"
+docs = "https://github.com/monicahq/docker"
+
+[group]
+icons = { database = "mariadb" }
+project = "https://www.monicahq.com"
+env = '''
+PORT=8141
+DATA={data}
+URL=http://{host}:8141
+PASSWORD={secret}
+KEY={secret}arknas
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: monica:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    volumes:
+      - ${DATA}/storage:/var/www/html/storage
+    environment:
+      TZ: ${TZ}
+      APP_KEY: ${KEY}
+      APP_URL: ${URL}
+      DB_HOST: database
+      DB_DATABASE: monica
+      DB_USERNAME: monica
+      DB_PASSWORD: ${PASSWORD}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: mariadb:lts
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: monica
+      MARIADB_USER: monica
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

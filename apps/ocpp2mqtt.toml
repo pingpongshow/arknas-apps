@@ -1,0 +1,56 @@
+title = "ocpp2mqtt"
+kind = "Home"
+about = "A gateway between OCPP, the protocol of electric car chargers, and MQTT, so a charger can be watched and controlled from home automation."
+note = "Point the charger's OCPP server setting at ws://this-server:3085/. Needs an MQTT broker."
+maker = "gyzod"
+licence = "MIT"
+source = "https://github.com/gyzod/ocpp2mqtt"
+docs = "https://github.com/gyzod/ocpp2mqtt#readme"
+
+[app]
+image = "gyzod/ocpp2mqtt:latest"
+[app.pages]
+project = "https://github.com/gyzod/ocpp2mqtt"
+[[app.ports]]
+outside = 3085
+inside = 3000
+protocol = "tcp"
+title = "OCPP"
+[[app.variables]]
+name = "LISTEN_PORT"
+value = "3000"
+title = "Inside port"
+advanced = true
+[[app.variables]]
+name = "LISTEN_ADDR"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "MQTT_HOSTNAME"
+value = ""
+title = "MQTT broker address"
+required = true
+[[app.variables]]
+name = "MQTT_PORT"
+value = "1883"
+title = "MQTT port"
+[[app.variables]]
+name = "MQTT_USERNAME"
+value = ""
+title = "MQTT user name"
+[[app.variables]]
+name = "MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "MQTT_BASEPATH"
+value = "ocpp/charger1"
+title = "MQTT topic"
+[[app.variables]]
+name = "AUTHORIZED_TAG_ID_LIST"
+value = "[\"\"]"
+title = "Allowed RFID tags"
+help = "A JSON list, such as [\"tag1\",\"tag2\"]."
+advanced = true

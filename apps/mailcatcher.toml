@@ -1,0 +1,29 @@
+title = "MailCatcher"
+kind = "Server"
+about = "Catches the e-mail that your programs send and shows it on a web page instead of delivering it, for testing."
+note = "Point a program's SMTP settings at port 1027 of the server."
+maker = "Samuel Cochran"
+licence = "MIT"
+source = "https://github.com/sj26/mailcatcher"
+docs = "https://mailcatcher.me"
+
+[app]
+image = "sj26/mailcatcher:latest"
+web = "http://[IP]:[PORT:1084]/"
+[app.pages]
+project = "https://mailcatcher.me"
+[[app.ports]]
+outside = 1084
+inside = 1080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 1027
+inside = 1025
+protocol = "tcp"
+title = "SMTP"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

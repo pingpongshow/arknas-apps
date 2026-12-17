@@ -1,0 +1,69 @@
+title = "SillyTavern"
+kind = "Home"
+about = "A rich chat front end for AI models: characters and group chats, world info, prompt control, extensions, image generation and text-to-speech, connecting to OpenAI, Claude, Gemini, OpenRouter, KoboldCpp, Ollama and many other back ends."
+note = "Sign in with the name and password below. The address filter is turned off here so other devices on the network can reach it; the password protects it instead."
+maker = "SillyTavern"
+licence = "AGPL-3.0"
+source = "https://github.com/SillyTavern/SillyTavern"
+docs = "https://docs.sillytavern.app/installation/docker/"
+
+[app]
+image = "ghcr.io/sillytavern/sillytavern:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://sillytavern.app"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/home/node/app/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/home/node/app/data"
+title = "Characters and chats"
+advanced = true
+[[app.folders]]
+outside = "{data}/plugins"
+inside = "/home/node/app/plugins"
+title = "Server plugins"
+advanced = true
+[[app.folders]]
+outside = "{data}/extensions"
+inside = "/home/node/app/public/scripts/extensions/third-party"
+title = "Extensions"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "SILLYTAVERN_WHITELISTMODE"
+value = "false"
+title = "Address filter"
+advanced = true
+[[app.variables]]
+name = "SILLYTAVERN_BASICAUTHMODE"
+value = "true"
+title = "Require sign-in"
+advanced = true
+[[app.variables]]
+name = "SILLYTAVERN_BASICAUTHUSER_USERNAME"
+value = "admin"
+title = "User name"
+[[app.variables]]
+name = "SILLYTAVERN_BASICAUTHUSER_PASSWORD"
+value = ""
+title = "Password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

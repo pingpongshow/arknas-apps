@@ -1,0 +1,61 @@
+title = "BeamMP server"
+kind = "Games"
+about = "A server for BeamMP, the multiplayer mod for BeamNG.drive, so friends can drive together."
+note = "Get an auth key at beammp.com/keymaster and put it in ServerConfig.toml among its game files, then restart it. The server is downloaded at the first start. Its console is on the web page."
+maker = "BeamMP"
+packer = "ich777"
+licence = "AGPL-3.0"
+source = "https://github.com/ich777/docker-beamng-mp-server"
+docs = "https://wiki.beammp.com/en/home/server-maintenance"
+needs = ["A BeamMP account for the server key.", "An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/beamng-mp-server:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://beammp.com"
+[[app.ports]]
+outside = 9045
+inside = 8080
+protocol = "tcp"
+title = "Console page"
+[[app.ports]]
+outside = 30814
+inside = 30814
+protocol = "tcp"
+title = "For players"
+[[app.ports]]
+outside = 30814
+inside = 30814
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/beamngmp"
+title = "Game files and settings"
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = ""
+title = "Extra start options"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "0000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

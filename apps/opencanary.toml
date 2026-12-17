@@ -1,0 +1,103 @@
+title = "OpenCanary"
+kind = "Server"
+about = "A decoy that looks like a file server at home, with FTP, SSH, Telnet and a login page, and writes down everyone who tries to sign in to it."
+note = "It gets an address of its own at home, so its decoy ports don't touch the server's own. Nobody should ever connect to it: each line in its log is worth a look. Its services and alerts are set in opencanary.conf in its own folder."
+maker = "Thinkst"
+licence = "BSD-3-Clause"
+source = "https://github.com/thinkst/opencanary"
+docs = "https://opencanary.readthedocs.io"
+needs = ["A home network in Docker's settings."]
+
+[app]
+image = "thinkst/opencanary:latest"
+home = true
+[app.pages]
+project = "https://opencanary.org"
+[[app.ports]]
+outside = 21
+inside = 21
+protocol = "tcp"
+title = "Decoy FTP"
+[[app.ports]]
+outside = 22
+inside = 22
+protocol = "tcp"
+title = "Decoy SSH"
+[[app.ports]]
+outside = 23
+inside = 23
+protocol = "tcp"
+title = "Decoy Telnet"
+[[app.ports]]
+outside = 80
+inside = 80
+protocol = "tcp"
+title = "Decoy login page"
+[[app.folders]]
+outside = "{data}/opencanary.conf"
+inside = "/root/.opencanary.conf"
+title = "Its settings file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "opencanary.conf"
+text = """
+{
+ "device.node_id": "arknas-canary",
+ "ip.ignorelist": [],
+ "logtype.ignorelist": [],
+ "ftp.enabled": true,
+ "ftp.port": 21,
+ "ftp.banner": "FTP server ready",
+ "ftp.log_auth_attempt_initiated": false,
+ "http.banner": "Apache/2.2.22 (Ubuntu)",
+ "http.enabled": true,
+ "http.port": 80,
+ "http.skin": "nasLogin",
+ "http.log_unimplemented_method_requests": false,
+ "http.log_redirect_request": false,
+ "logger": {
+  "class": "PyLogger",
+  "kwargs": {
+   "formatters": {
+    "plain": {
+     "format": "%(message)s"
+    },
+    "syslog_rfc": {
+     "format": "opencanaryd[%(process)-5s:%(thread)d]: %(name)s %(levelname)-5s %(message)s"
+    }
+   },
+   "handlers": {
+    "console": {
+     "class": "logging.StreamHandler",
+     "stream": "ext://sys.stdout"
+    }
+   }
+  }
+ },
+ "ssh.enabled": true,
+ "ssh.port": 22,
+ "ssh.version": "SSH-2.0-OpenSSH_5.1p1 Debian-4",
+ "telnet.enabled": true,
+ "telnet.port": 23,
+ "telnet.banner": "",
+ "telnet.max_connections": 64,
+ "telnet.timeout": 120,
+ "telnet.honeycreds": [
+  {
+   "username": "admin",
+   "password": "$pbkdf2-sha512$19000$bG1NaY3xvjdGyBlj7N37Xw$dGrmBqqWa1okTCpN3QEmeo9j5DuV2u1EuVFD8Di0GxNiM64To5O/Y66f7UASvnQr8.LCzqTm6awC8Kj/aGKvwA"
+  },
+  {
+   "username": "admin",
+   "password": "admin1"
+  }
+ ],
+ "telnet.log_tcp_connection": false
+}
+"""

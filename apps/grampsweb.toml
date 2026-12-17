@@ -1,0 +1,53 @@
+title = "Gramps Web"
+kind = "Home"
+about = "A web app to browse and edit a family tree together, based on and compatible with the Gramps desktop genealogy program."
+note = "It is three containers that belong together: Gramps Web, its task worker and Valkey. Create the owner account on its page on first open."
+maker = "Gramps project"
+licence = "AGPL-3.0"
+source = "https://github.com/gramps-project/gramps-web"
+docs = "https://www.grampsweb.org"
+
+[group]
+icons = { grampsweb = "grampsweb", grampsweb_celery = "grampsweb", grampsweb_redis = "redis" }
+project = "https://www.grampsweb.org"
+env = '''
+PORT=5000
+HOST={host}
+DATA={data}
+TREE=Gramps Web
+TZ={zone}
+'''
+compose = '''
+x-gramps: &gramps
+  image: ghcr.io/gramps-project/grampsweb:latest
+  environment:
+    GRAMPSWEB_TREE: ${TREE}
+    GRAMPSWEB_BASE_URL: http://${HOST}:${PORT}
+    GRAMPSWEB_CELERY_CONFIG__broker_url: redis://grampsweb_redis:6379/0
+    GRAMPSWEB_CELERY_CONFIG__result_backend: redis://grampsweb_redis:6379/0
+    GRAMPSWEB_RATELIMIT_STORAGE_URI: redis://grampsweb_redis:6379/1
+    TZ: ${TZ}
+  volumes:
+    - ${DATA}/users:/app/users
+    - ${DATA}/index:/app/indexdir
+    - ${DATA}/thumbnails:/app/thumbnail_cache
+    - ${DATA}/cache:/app/cache
+    - ${DATA}/secret:/app/secret
+    - ${DATA}/grampsdb:/root/.gramps/grampsdb
+    - ${DATA}/media:/app/media
+  restart: unless-stopped
+services:
+  grampsweb:
+    <<: *gramps
+    ports: ["${PORT}:5000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:5000]/"
+    depends_on: [grampsweb_redis]
+  grampsweb_celery:
+    <<: *gramps
+    command: celery -A gramps_webapi.celery worker --loglevel=INFO --concurrency=2
+    depends_on: [grampsweb, grampsweb_redis]
+  grampsweb_redis:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+'''

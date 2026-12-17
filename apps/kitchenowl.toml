@@ -1,0 +1,35 @@
+title = "KitchenOwl"
+kind = "Home"
+about = "A shared shopping list and recipe book for a household, with meal plans and expenses, and apps for phones."
+note = "The first visit to its page makes the administrator."
+maker = "KitchenOwl"
+licence = "AGPL-3.0"
+source = "https://github.com/TomBursch/kitchenowl"
+docs = "https://docs.kitchenowl.org"
+
+[app]
+image = "tombursch/kitchenowl:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://kitchenowl.org"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page and apps"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database and pictures"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET_KEY"
+value = "{secret}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

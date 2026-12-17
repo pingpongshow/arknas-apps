@@ -1,0 +1,59 @@
+title = "Outpost"
+kind = "Home"
+about = "A themeable weather dashboard for wall displays, tablets and phones, with a retro terminal look: current conditions, hourly and daily forecasts."
+maker = "maxtrax04"
+licence = "MIT"
+source = "https://github.com/maxtrax04/outpost"
+docs = "https://github.com/maxtrax04/outpost#readme"
+
+[app]
+image = "ghcr.io/maxtrax04/outpost:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/maxtrax04/outpost"
+[[app.ports]]
+outside = 8088
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Weather data and settings"
+advanced = true
+[[app.variables]]
+name = "OUTPOST_PROVIDER"
+value = "openmeteo"
+title = "Weather source"
+[[app.variables]]
+name = "OUTPOST_LOCATION_NAME"
+value = ""
+title = "Location name"
+[[app.variables]]
+name = "OUTPOST_LATITUDE"
+value = ""
+title = "Latitude"
+[[app.variables]]
+name = "OUTPOST_LONGITUDE"
+value = ""
+title = "Longitude"
+[[app.variables]]
+name = "OUTPOST_UNITS"
+value = "metric"
+title = "Units"
+choices = ["metric", "imperial"]
+[[app.variables]]
+name = "OUTPOST_THEME"
+value = "retro-crt"
+title = "Theme"
+advanced = true
+[[app.variables]]
+name = "OUTPOST_CONTACT"
+value = ""
+title = "Contact email or website"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,34 @@
+title = "Ookla speed test exporter"
+kind = "Server"
+about = "A Prometheus exporter that runs Ookla's speed test and gives the results as metrics."
+note = "The image accepts Ookla's licence and privacy terms each time it runs; type yes in Accept terms to install it. Metrics are at /metrics. The project states no licence."
+maker = "ccmpbll"
+source = "https://github.com/ccmpbll/ookla-speedtest-exporter"
+docs = "https://github.com/ccmpbll/ookla-speedtest-exporter#readme"
+
+[app]
+image = "ccmpbll/ookla-speedtest-exporter:latest"
+web = "http://[IP]:[PORT:9142]/metrics"
+[app.pages]
+project = "https://github.com/ccmpbll/ookla-speedtest-exporter"
+[[app.ports]]
+outside = 9142
+inside = 9142
+protocol = "tcp"
+title = "Metrics"
+[[app.variables]]
+name = "ACCEPT_OOKLA_TERMS"
+value = ""
+title = "Accept terms"
+help = "Type yes to accept Ookla's licence (speedtest.net/about/eula) and privacy terms (speedtest.net/about/privacy)."
+required = true
+[[app.variables]]
+name = "SERVER_ID"
+value = ""
+title = "Speed test server ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,29 @@
+title = "DoH server"
+kind = "Server"
+about = "A DNS-over-HTTPS server (m13253's dns-over-https) that answers queries at /dns-query by asking your own DNS server, such as Pi-hole, for phones and browsers away from home."
+note = "Put it behind a reverse proxy with a certificate. Set the upstream DNS server in doh-server.conf in its folder."
+maker = "m13253"
+packer = "ich777"
+licence = "MIT"
+source = "https://github.com/ich777/docker-doh-server"
+docs = "https://github.com/ich777/docker-doh-server#readme"
+
+[app]
+image = "ghcr.io/ich777/doh-server:latest"
+[app.pages]
+project = "https://github.com/m13253/dns-over-https"
+[[app.ports]]
+outside = 8054
+inside = 8053
+protocol = "tcp"
+title = "DoH (http)"
+[[app.folders]]
+outside = "{data}"
+inside = "/DoH"
+title = "Program and settings"
+advanced = true
+[[app.variables]]
+name = "DoH_V"
+value = "latest"
+title = "Version"
+advanced = true

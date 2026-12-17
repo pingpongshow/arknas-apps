@@ -1,0 +1,25 @@
+title = "Valheim Kartograph"
+kind = "Games"
+about = "A shared map for Valheim played without the in-game map: draw biomes, paths, markers and notes together, with live updates for everyone."
+note = "Selling it is not allowed (Commons Clause)."
+maker = "auchotter"
+licence = "Commons Clause"
+source = "https://github.com/auchotter/valheim-kartograph"
+docs = "https://github.com/auchotter/valheim-kartograph#readme"
+
+[app]
+image = "ghcr.io/auchotter/valheim-kartograph:latest"
+web = "http://[IP]:[PORT:2998]/"
+user = "99:100"
+[app.pages]
+project = "https://github.com/auchotter/valheim-kartograph"
+[[app.ports]]
+outside = 2998
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Maps"
+advanced = true

@@ -1,0 +1,54 @@
+title = "Aperture"
+kind = "Media"
+about = "Builds personal recommendation libraries for each Emby or Jellyfin user, using AI embeddings and similarity search over what they watch."
+note = "It is two containers that belong together: Aperture and Postgres with pgvector. Set the AI key and media server on its page. Its libraries folder should sit inside your media."
+maker = "dgruhin-hrizn"
+licence = "AGPL-3.0"
+source = "https://github.com/dgruhin-hrizn/aperture"
+docs = "https://github.com/dgruhin-hrizn/aperture#readme"
+
+[group]
+icons = { db = "postgres" }
+project = "https://github.com/dgruhin-hrizn/aperture"
+env = '''
+PORT=3456
+HOST={host}
+DATA={data}
+MEDIA=/mnt/user/media
+DB_PASSWORD={secret}
+SESSION_SECRET={secret}{secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  aperture:
+    image: ghcr.io/dgruhin-hrizn/aperture:latest
+    user: "99:100"
+    ports: ["${PORT}:3456"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3456]/"
+    environment:
+      DATABASE_URL: postgresql://aperture:${DB_PASSWORD}@db:5432/aperture
+      APP_BASE_URL: http://${HOST}:${PORT}
+      SESSION_SECRET: ${SESSION_SECRET}
+      TZ: ${TZ}
+    volumes:
+      - ${MEDIA}:/media
+      - ${MEDIA}/aperture:/aperture-libraries
+    depends_on: [db]
+    restart: unless-stopped
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: aperture
+      POSTGRES_USER: aperture
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "MEDIA"
+title = "Media folder"
+kind = "folder"

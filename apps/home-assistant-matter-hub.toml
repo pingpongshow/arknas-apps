@@ -1,0 +1,56 @@
+title = "Home-Assistant-Matter-Hub"
+kind = "Home"
+about = "Publishes Home Assistant devices as Matter bridges, so Apple Home, Google Home, Alexa, SmartThings and other Matter controllers can use them over the local network."
+note = "Uses the server's own network, as its docs require for Matter's mDNS and IPv6; its page is on port 8482. Needs Home Assistant's address and a long-lived access token. Set the web login below, or its page only answers the server itself."
+maker = "RiDDiX"
+licence = "Apache-2.0"
+source = "https://github.com/RiDDiX/home-assistant-matter-hub"
+docs = "https://github.com/RiDDiX/home-assistant-matter-hub/blob/main/docs-site/docs/getting-started/installation.md"
+
+[app]
+network = "host"
+image = "ghcr.io/riddix/home-assistant-matter-hub:latest"
+web = "http://[IP]:[PORT:8482]/"
+[app.pages]
+project = "https://github.com/RiDDiX/home-assistant-matter-hub"
+[[app.ports]]
+outside = 8482
+inside = 8482
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Bridges and settings"
+advanced = true
+[[app.variables]]
+name = "HAMH_HOME_ASSISTANT_URL"
+value = "http://{host}:8123/"
+title = "Home Assistant address"
+required = true
+[[app.variables]]
+name = "HAMH_HOME_ASSISTANT_ACCESS_TOKEN"
+value = ""
+title = "Home Assistant access token"
+secret = true
+required = true
+[[app.variables]]
+name = "HAMH_HTTP_PORT"
+value = "8482"
+title = "Web page port"
+advanced = true
+[[app.variables]]
+name = "HAMH_HTTP_AUTH_USERNAME"
+value = "admin"
+title = "Web login user"
+[[app.variables]]
+name = "HAMH_HTTP_AUTH_PASSWORD"
+value = ""
+title = "Web login password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

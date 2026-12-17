@@ -1,0 +1,53 @@
+title = "MediaMTX"
+kind = "Media"
+about = "A media server and proxy for live video and audio: cameras and programs publish streams over RTSP, RTMP, SRT or WebRTC, and others watch, record or play them back in any of these or HLS."
+note = "No settings page. Settings go in variables (MTX_...) or a mediamtx.yml; see its docs. For WebRTC from outside your network, set MTX_WEBRTCADDITIONALHOSTS to your address."
+maker = "bluenviron"
+licence = "MIT"
+source = "https://github.com/bluenviron/mediamtx"
+docs = "https://mediamtx.org/docs/"
+
+[app]
+image = "bluenviron/mediamtx:latest"
+[app.pages]
+project = "https://mediamtx.org"
+[[app.ports]]
+outside = 8556
+inside = 8554
+protocol = "tcp"
+title = "RTSP"
+[[app.ports]]
+outside = 1938
+inside = 1935
+protocol = "tcp"
+title = "RTMP"
+[[app.ports]]
+outside = 8896
+inside = 8888
+protocol = "tcp"
+title = "HLS"
+[[app.ports]]
+outside = 8897
+inside = 8889
+protocol = "tcp"
+title = "WebRTC"
+[[app.ports]]
+outside = 8189
+inside = 8189
+protocol = "udp"
+title = "WebRTC media"
+[[app.ports]]
+outside = 8898
+inside = 8890
+protocol = "udp"
+title = "SRT"
+[[app.variables]]
+name = "MTX_WEBRTCADDITIONALHOSTS"
+value = "{host}"
+title = "Addresses for WebRTC"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

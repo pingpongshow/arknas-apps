@@ -1,0 +1,34 @@
+title = "OpenFamily"
+kind = "Home"
+about = "A family organiser: shopping lists, tasks and chores, a shared calendar, weekly planning, recipes and meal plans, a pantry and a household budget, with an Android app and a kiosk mode."
+note = "Make your account, then turn sign-up off."
+maker = "NexaFlow France"
+licence = "AGPL-3.0"
+source = "https://github.com/NexaFlowFrance/OpenFamily"
+docs = "https://github.com/NexaFlowFrance/OpenFamily/blob/main/INSTALLATION.md"
+
+[app]
+image = "ghcr.io/nexaflowfrance/openfamily:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://openfamily.fr/"
+[[app.ports]]
+outside = 8480
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and secrets"
+advanced = true
+[[app.variables]]
+name = "REGISTRATION_ENABLED"
+value = "true"
+title = "Allow sign-up"
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

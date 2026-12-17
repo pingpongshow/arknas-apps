@@ -1,0 +1,63 @@
+title = "Hoppscotch"
+kind = "Server"
+about = "Build and test API requests in the browser: REST, GraphQL, WebSocket and more, with collections, environments and teams, as an open alternative to Postman."
+note = "It is two containers that belong together: Hoppscotch and its database. Open /admin first to make the administrator and choose how people sign in. The app is at the address itself."
+maker = "Hoppscotch"
+licence = "MIT"
+source = "https://github.com/hoppscotch/hoppscotch"
+docs = "https://docs.hoppscotch.io/documentation/self-host/community-edition/install-and-build"
+needs = ["A mail server, or an OAuth app at GitHub, Google or Microsoft, for signing in."]
+
+[group]
+icons = { hoppscotch-db = "postgres" }
+project = "https://hoppscotch.com"
+env = '''
+PORT=3023
+DATA={data}
+DB_PASSWORD={secret}
+DATA_ENCRYPTION_KEY={secret}hoppsc
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  hoppscotch:
+    image: hoppscotch/hoppscotch:latest
+    command: ["sh", "-c", "pnpm exec prisma migrate deploy && node /usr/src/app/aio_run.mjs"]
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+      ENABLE_SUBPATH_BASED_ACCESS: "true"
+      DATABASE_URL: postgresql://hoppscotch:${DB_PASSWORD}@hoppscotch-db:5432/hoppscotch
+      DATA_ENCRYPTION_KEY: ${DATA_ENCRYPTION_KEY}
+      WHITELISTED_ORIGINS: http://${HOST}:${PORT},http://${HOST}:${PORT}/admin,http://${HOST}:${PORT}/backend,app://hoppscotch
+      TRUST_PROXY: "false"
+      VITE_BASE_URL: http://${HOST}:${PORT}
+      VITE_SHORTCODE_BASE_URL: http://${HOST}:${PORT}
+      VITE_ADMIN_URL: http://${HOST}:${PORT}/admin
+      VITE_BACKEND_GQL_URL: http://${HOST}:${PORT}/backend/graphql
+      VITE_BACKEND_WS_URL: ws://${HOST}:${PORT}/backend/graphql
+      VITE_BACKEND_API_URL: http://${HOST}:${PORT}/backend/v1
+      VITE_APP_TOS_LINK: https://docs.hoppscotch.io/support/terms
+      VITE_APP_PRIVACY_POLICY_LINK: https://docs.hoppscotch.io/support/privacy
+    depends_on:
+      hoppscotch-db:
+        condition: service_healthy
+    restart: unless-stopped
+  hoppscotch-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: hoppscotch
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: hoppscotch
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hoppscotch -d hoppscotch"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

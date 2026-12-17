@@ -1,0 +1,97 @@
+title = "ARK: Survival Evolved server"
+kind = "Games"
+about = "A dedicated server for ARK: Survival Evolved, run with SteamCMD."
+note = "The game files are downloaded at the first start and are large; the server then takes a long time to start. The admin password is in its settings. The project states no licence."
+show = ["SRV_ADMIN_PWD"]
+maker = "Studio Wildcard"
+packer = "Mainfrezzer"
+licence = "No licence given"
+source = "https://github.com/Mainfrezzer/ase-docker"
+docs = "https://github.com/Mainfrezzer/ase-docker#readme"
+needs = ["At least 8 GB of memory.", "An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ghcr.io/mainfrezzer/ase-docker:latest"
+options = "--ulimit nofile=2048:65530"
+[app.pages]
+project = "https://github.com/Mainfrezzer/ase-docker"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 7778
+inside = 7778
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 27015
+inside = 27015
+protocol = "udp"
+title = "Server list"
+[[app.ports]]
+outside = 27020
+inside = 27020
+protocol = "tcp"
+title = "RCON"
+advanced = true
+[[app.folders]]
+outside = "{data}/serverfiles"
+inside = "/serverdata/serverfiles"
+title = "Game files and saves"
+advanced = true
+[[app.folders]]
+outside = "{data}/steamcmd"
+inside = "/serverdata/steamcmd"
+title = "SteamCMD"
+advanced = true
+[[app.variables]]
+name = "MAP"
+value = "TheIsland"
+title = "Map"
+[[app.variables]]
+name = "SERVER_NAME"
+value = "ArkNAS ARK server"
+title = "Server name"
+[[app.variables]]
+name = "SRV_PWD"
+value = ""
+title = "Join password"
+help = "Empty for an open server."
+secret = true
+[[app.variables]]
+name = "SRV_ADMIN_PWD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = "?Port=7777?QueryPort=27015?MaxPlayers=50?RCONEnabled=True?RCONPort=27020"
+title = "Game parameters"
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS_EXTRA"
+value = "-server -log"
+title = "Extra game parameters"
+advanced = true
+[[app.variables]]
+name = "GAME_ID"
+value = "376030"
+title = "Steam app number"
+advanced = true
+[[app.variables]]
+name = "VALIDATE"
+value = ""
+title = "Check game files at start"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group ID"
+advanced = true

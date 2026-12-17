@@ -1,0 +1,70 @@
+title = "4ga Boards"
+kind = "Files"
+about = "Kanban boards for projects: projects hold boards, lists, cards and tasks, with real-time updates, a Markdown editor, shortcuts, dark mode, Trello import and sign-in through Google, GitHub, Microsoft or OIDC."
+note = "It is three containers that belong together: 4ga Boards, its database and a cache. Sign in as demo with password demo, then make your own account and remove that one."
+maker = "RARgames"
+licence = "MIT"
+source = "https://github.com/RARgames/4gaBoards"
+docs = "https://github.com/RARgames/4gaBoards#docker-compose-recommended"
+
+[group]
+icons = { db = "postgres", redis = "redis" }
+project = "https://github.com/RARgames/4gaBoards"
+env = '''
+PORT=3000
+DATA={data}
+DB_PASSWORD={secret}
+REDIS_PASSWORD={secret}
+SECRET_KEY={secret}{secret}
+BASE_URL=http://{host}:3000
+'''
+compose = '''
+services:
+  4gaboards:
+    image: ghcr.io/rargames/4gaboards:latest
+    ports: ["${PORT}:1337"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:1337]/"
+    environment:
+      BASE_URL: ${BASE_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@db/4gaBoards
+      UPLOAD_RATE_LIMIT_STORE: redis
+      UPLOAD_RATE_LIMIT_REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      NODE_ENV: production
+    volumes:
+      - ${DATA}/user-avatars:/app/public/user-avatars
+      - ${DATA}/project-background-images:/app/public/project-background-images
+      - ${DATA}/attachments:/app/private/attachments
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: 4gaBoards
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: "-A scram-sha-256"
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d 4gaBoards"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD}"]
+    volumes:
+      - ${DATA}/redis:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a ${REDIS_PASSWORD} ping | grep PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+'''

@@ -1,0 +1,67 @@
+title = "Crossfade"
+kind = "Media"
+about = "Keeps liked songs, libraries and playlists in step across music streaming services, one way, both ways or in groups, for several people."
+note = "Signs in to your music streaming accounts."
+maker = "tg099"
+licence = "PolyForm Strict 1.0.0"
+source = "https://github.com/tg099/crossfade"
+docs = "https://github.com/tg099/crossfade#readme"
+
+[app]
+image = "ghcr.io/tg099/crossfade:latest"
+web = "http://[IP]:[PORT:8765]/"
+[app.pages]
+project = "https://github.com/tg099/crossfade"
+[[app.ports]]
+outside = 8768
+inside = 8765
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, logins and backups"
+advanced = true
+[[app.variables]]
+name = "CROSSFADE_BASE_URL"
+value = ""
+title = "Public address"
+help = "The https address of your reverse proxy, if there is one."
+[[app.variables]]
+name = "SPOTIFY_CLIENT_ID"
+value = ""
+title = "Spotify client ID"
+advanced = true
+[[app.variables]]
+name = "SPOTIFY_CLIENT_SECRET"
+value = ""
+title = "Spotify client secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TIDAL_CLIENT_ID"
+value = ""
+title = "TIDAL client ID"
+advanced = true
+[[app.variables]]
+name = "TIDAL_CLIENT_SECRET"
+value = ""
+title = "TIDAL client secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "GOOGLE_CLIENT_ID"
+value = ""
+title = "Google client ID"
+advanced = true
+[[app.variables]]
+name = "GOOGLE_CLIENT_SECRET"
+value = ""
+title = "Google client secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

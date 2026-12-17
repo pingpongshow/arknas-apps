@@ -1,0 +1,139 @@
+title = "qbit-guard"
+kind = "Downloads"
+about = "Watches qBittorrent and stops TV episodes that appear before they air (checked with Sonarr, TVmaze or TheTVDB), deletes ISO/BDMV-only and blocked-extension torrents, and blocklists the bad releases in Sonarr and Radarr."
+note = "It has no page; it polls qBittorrent. Start with dry run on to see in its log what it would do. The project states no licence."
+maker = "GEngines"
+licence = "No licence given"
+source = "https://github.com/GEngines/qbit-guard"
+docs = "https://github.com/GEngines/qbit-guard#readme"
+
+[app]
+image = "ghcr.io/gengines/qbit-guard:latest"
+[app.pages]
+project = "https://github.com/GEngines/qbit-guard"
+[[app.variables]]
+name = "QBIT_HOST"
+value = ""
+title = "qBittorrent address"
+help = "Such as http://192.168.1.10:8080."
+required = true
+[[app.variables]]
+name = "QBIT_USER"
+value = ""
+title = "qBittorrent username"
+required = true
+[[app.variables]]
+name = "QBIT_PASS"
+value = ""
+title = "qBittorrent password"
+secret = true
+required = true
+[[app.variables]]
+name = "QBIT_ALLOWED_CATEGORIES"
+value = "radarr,tv-sonarr"
+title = "Categories it watches"
+[[app.variables]]
+name = "QBIT_DELETE_FILES"
+value = "true"
+title = "Delete files with removed torrents"
+choices = ["true", "false"]
+[[app.variables]]
+name = "QBIT_DRY_RUN"
+value = "1"
+title = "Dry run (only log)"
+choices = ["1", "0"]
+[[app.variables]]
+name = "ENABLE_PREAIR_CHECK"
+value = "1"
+title = "Stop episodes before they air"
+choices = ["1", "0"]
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+help = "Such as http://192.168.1.10:8989."
+[[app.variables]]
+name = "SONARR_APIKEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "SONARR_CATEGORIES"
+value = "tv-sonarr"
+title = "Sonarr categories"
+advanced = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+help = "Such as http://192.168.1.10:7878."
+[[app.variables]]
+name = "RADARR_APIKEY"
+value = ""
+title = "Radarr API key"
+secret = true
+[[app.variables]]
+name = "RADARR_CATEGORIES"
+value = "radarr"
+title = "Radarr categories"
+advanced = true
+[[app.variables]]
+name = "EARLY_GRACE_HOURS"
+value = "6"
+title = "Grace hours before airing"
+advanced = true
+[[app.variables]]
+name = "EARLY_HARD_LIMIT_HOURS"
+value = "72"
+title = "Hard limit hours before airing"
+advanced = true
+[[app.variables]]
+name = "INTERNET_CHECK_PROVIDER"
+value = "tvmaze"
+title = "Air date check"
+choices = ["tvmaze", "tvdb", "both", "off"]
+advanced = true
+[[app.variables]]
+name = "TVDB_APIKEY"
+value = ""
+title = "TheTVDB API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ENABLE_ISO_CHECK"
+value = "1"
+title = "Delete ISO/BDMV-only torrents"
+choices = ["1", "0"]
+[[app.variables]]
+name = "MIN_KEEPABLE_VIDEO_MB"
+value = "50"
+title = "Smallest video to keep (MB)"
+advanced = true
+[[app.variables]]
+name = "GUARD_EXT_STRATEGY"
+value = "block"
+title = "Extension rule"
+choices = ["block", "allow"]
+advanced = true
+[[app.variables]]
+name = "GUARD_BLOCKED_EXTS"
+value = ""
+title = "Blocked extensions"
+help = "Separated by commas."
+advanced = true
+[[app.variables]]
+name = "WATCH_POLL_SECONDS"
+value = "3.0"
+title = "Poll every (seconds)"
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "INFO"
+title = "Log level"
+choices = ["INFO", "DEBUG"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

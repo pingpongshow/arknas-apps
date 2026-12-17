@@ -1,0 +1,63 @@
+title = "Proxy Server"
+kind = "Downloads"
+about = "An HTTP/HTTPS and SOCKS5 proxy with sign-in, meant to run behind a VPN container so other devices can use its connection."
+note = "Clients sign in with the names and passwords set here. The project states no licence."
+show = ["HTTP_PROXY_PWD", "SOCKS5_PROXY_PWD"]
+maker = "ich777"
+licence = "No licence given"
+source = "https://github.com/ich777/docker-proxy-server"
+docs = "https://github.com/ich777/docker-proxy-server#readme"
+
+[app]
+image = "ghcr.io/ich777/proxy-server:latest"
+options = "--sysctl net.ipv6.conf.all.disable_ipv6=1"
+[app.pages]
+project = "https://github.com/ich777/docker-proxy-server"
+[[app.ports]]
+outside = 8261
+inside = 8118
+protocol = "tcp"
+title = "HTTP/HTTPS proxy"
+[[app.ports]]
+outside = 1086
+inside = 1080
+protocol = "tcp"
+title = "SOCKS5 proxy"
+[[app.variables]]
+name = "HTTP_PROXY"
+value = "true"
+title = "HTTP/HTTPS proxy"
+choices = ["true", "false"]
+[[app.variables]]
+name = "SOCKS5_PROXY"
+value = "true"
+title = "SOCKS5 proxy"
+choices = ["true", "false"]
+[[app.variables]]
+name = "HTTP_PROXY_USER"
+value = "proxy"
+title = "HTTP proxy user"
+[[app.variables]]
+name = "HTTP_PROXY_PWD"
+value = "{secret}"
+title = "HTTP proxy password"
+secret = true
+[[app.variables]]
+name = "SOCKS5_PROXY_USER"
+value = "proxy"
+title = "SOCKS5 user"
+[[app.variables]]
+name = "SOCKS5_PROXY_PWD"
+value = "{secret}"
+title = "SOCKS5 password"
+secret = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group ID"
+advanced = true

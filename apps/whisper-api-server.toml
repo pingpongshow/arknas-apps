@@ -1,0 +1,23 @@
+title = "Whisper API server"
+kind = "Server"
+about = "A local speech-to-text server with the same API as OpenAI's Whisper, so apps made for that API can use it."
+note = "The API is at port 8039, /v1/audio/transcriptions. The model downloads at first use."
+maker = "didmar"
+licence = "MIT"
+source = "https://github.com/didmar/whisper-api-server"
+docs = "https://github.com/didmar/whisper-api-server#readme"
+
+[app]
+image = "didmar/whisper-api-server:latest"
+[app.pages]
+project = "https://github.com/didmar/whisper-api-server"
+[[app.ports]]
+outside = 8039
+inside = 8000
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/root/.cache"
+title = "Model cache"
+advanced = true

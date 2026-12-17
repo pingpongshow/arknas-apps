@@ -1,0 +1,52 @@
+title = "Posteryard"
+kind = "Media"
+about = "Gives every film and series in Plex, Jellyfin or Emby a clean, consistent poster: picks the art, renders it and keeps it current each day."
+note = "It starts in dry run and only shows what it would change; set dry run to false when you like the result. It needs a TMDb API key."
+maker = "SandObserver"
+licence = "Apache-2.0"
+source = "https://github.com/SandObserver/Posteryard"
+docs = "https://github.com/SandObserver/Posteryard#readme"
+
+[app]
+image = "ghcr.io/sandobserver/posteryard:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8000]/"
+options = "--init"
+[app.pages]
+project = "https://github.com/SandObserver/Posteryard"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and posters"
+advanced = true
+[[app.variables]]
+name = "TMDB_API_KEY"
+value = ""
+title = "TMDb API key"
+secret = true
+required = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+help = "For example http://server:32400, not localhost."
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+[[app.variables]]
+name = "DRY_RUN"
+value = "true"
+title = "Dry run"
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,57 @@
+title = "Compressatorium"
+kind = "Games"
+about = "Converts and compresses your own game disc and cartridge images to CHD, RVZ, CSO, NSZ and other formats, from a web page with a queue."
+note = "Sign in as admin with the password below. Each game folder you mount under /data is found at start. Switch games need your own keys."
+show = ["COMPRESSATORIUM_AUTH_TOKEN"]
+maker = "pacnpal"
+licence = "No licence given"
+source = "https://github.com/pacnpal/compressatorium"
+docs = "https://github.com/pacnpal/compressatorium#readme"
+
+[app]
+image = "pacnpal/compressatorium:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/pacnpal/compressatorium"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, queue and temp files"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data/games"
+title = "Games"
+required = true
+[[app.variables]]
+name = "COMPRESSATORIUM_ENABLE_AUTH"
+value = "true"
+title = "Require sign-in"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "COMPRESSATORIUM_AUTH_TOKEN"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

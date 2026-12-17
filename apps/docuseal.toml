@@ -1,0 +1,29 @@
+title = "DocuSeal"
+kind = "Files"
+about = "Makes forms from PDF files and has them filled in and signed online, with e-mails and a record of who signed."
+note = "The first visit to its page makes the account. Sending e-mails needs a mail server, set in its settings."
+maker = "DocuSeal"
+licence = "AGPL-3.0"
+source = "https://github.com/docusealco/docuseal"
+docs = "https://www.docuseal.com/docs"
+
+[app]
+image = "docuseal/docuseal:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://www.docuseal.com"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its documents and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

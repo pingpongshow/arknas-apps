@@ -1,0 +1,46 @@
+title = "Peach"
+kind = "Media"
+about = "A local-first metadata scraper and media manager for video collections, mainly Japanese adult video: identifies files, fetches metadata, covers and actor details from many sites, and writes NFO files for Jellyfin, Emby and Plex."
+note = "Adult content. Open its page and set the access password on the first-run page. The media folder is read-only; make it writable only when you want Peach to rename and move files."
+maker = "peach-mitao"
+licence = "AGPL-3.0"
+source = "https://github.com/peach-mitao/peach"
+docs = "https://github.com/peach-mitao/peach/blob/main/docs/deploy/DOCKER.md"
+
+[app]
+image = "longmeidao/peach:latest"
+web = "http://[IP]:[PORT:8900]/"
+options = "--init --stop-timeout 75"
+[app.pages]
+project = "https://github.com/peach-mitao/peach"
+[[app.ports]]
+outside = 8900
+inside = 8900
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings, database and image cache"
+advanced = true
+[[app.variables]]
+name = "PEACH_UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PEACH_GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

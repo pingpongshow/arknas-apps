@@ -1,0 +1,57 @@
+title = "Mumble server"
+kind = "Games"
+about = "A voice chat server with low delay and good sound, for gaming groups and teams, with channels and rights."
+note = "Connect with the Mumble app. Sign in as SuperUser with the password below to manage it."
+show = ["MUMBLE_SUPERUSER_PASSWORD"]
+maker = "Mumble"
+licence = "BSD-3-Clause"
+source = "https://github.com/mumble-voip/mumble-docker"
+docs = "https://www.mumble.info/documentation/"
+needs = ["An open port in your router, if people from outside should join too."]
+
+[app]
+image = "mumblevoip/mumble-server:latest"
+[app.pages]
+project = "https://www.mumble.info"
+[[app.ports]]
+outside = 64738
+inside = 64738
+protocol = "tcp"
+title = "For the Mumble app"
+[[app.ports]]
+outside = 64738
+inside = 64738
+protocol = "udp"
+title = "For voices"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings and channels"
+advanced = true
+[[app.variables]]
+name = "MUMBLE_SUPERUSER_PASSWORD"
+value = "{secret}"
+title = "SuperUser password"
+help = "It was made up for you. Keep a copy."
+secret = true
+[[app.variables]]
+name = "MUMBLE_CONFIG_SERVER_PASSWORD"
+value = ""
+title = "Password to join"
+help = "Empty lets anyone join."
+secret = true
+[[app.variables]]
+name = "MUMBLE_UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "MUMBLE_GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

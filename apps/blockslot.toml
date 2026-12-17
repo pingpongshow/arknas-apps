@@ -1,0 +1,39 @@
+title = "BlockSlot"
+kind = "Games"
+about = "Save sync for the games Steam Cloud doesn't cover: keeps saves from PCs, Steam Decks and emulators on your server, with a web page for games, devices and settings."
+note = "A short guide on first open makes the admin account and pairs your first device."
+maker = "datbird"
+licence = "MIT"
+source = "https://github.com/datbird/blockslot"
+docs = "https://github.com/datbird/blockslot/blob/main/server/README.md"
+
+[app]
+image = "ghcr.io/datbird/blockslot-server:latest"
+web = "http://[IP]:[PORT:8761]/"
+[app.pages]
+project = "https://github.com/datbird/blockslot"
+[[app.ports]]
+outside = 8761
+inside = 8761
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 3900
+inside = 3900
+protocol = "tcp"
+title = "Save storage (S3)"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Saves and settings"
+advanced = true
+[[app.variables]]
+name = "BLOCKSLOT_PUBLIC_S3_PORT"
+value = "3900"
+title = "S3 port in setup codes"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

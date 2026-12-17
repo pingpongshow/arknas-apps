@@ -1,0 +1,58 @@
+title = "GenieACS"
+kind = "Server"
+about = "Manages routers, modems and other CPE devices over TR-069: see their settings, change them in bulk, push firmware, and run provisioning scripts."
+note = "It is two containers that belong together: GenieACS and its database. The first visit runs a setup wizard that makes the admin login with the password admin; change it at once. Point your devices' ACS address at http://this-server:7547/."
+maker = "GenieACS"
+packer = "GeiserX"
+licence = "AGPL-3.0"
+source = "https://github.com/GeiserX/genieacs-container"
+docs = "https://docs.genieacs.com"
+
+[group]
+icons = { genieacs-db = "mongodb" }
+project = "https://genieacs.com"
+env = '''
+PORT=3033
+CWMP_PORT=7547
+FS_PORT=7567
+DATA={data}
+JWT_SECRET={secret}{secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  genieacs:
+    image: drumsergio/genieacs:latest
+    ports: ["${PORT}:3000", "${CWMP_PORT}:7547", "${FS_PORT}:7567"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      GENIEACS_UI_JWT_SECRET: ${JWT_SECRET}
+      GENIEACS_CWMP_ACCESS_LOG_FILE: /var/log/genieacs/genieacs-cwmp-access.log
+      GENIEACS_NBI_ACCESS_LOG_FILE: /var/log/genieacs/genieacs-nbi-access.log
+      GENIEACS_FS_ACCESS_LOG_FILE: /var/log/genieacs/genieacs-fs-access.log
+      GENIEACS_UI_ACCESS_LOG_FILE: /var/log/genieacs/genieacs-ui-access.log
+      GENIEACS_DEBUG_FILE: /var/log/genieacs/genieacs-debug.yaml
+      GENIEACS_EXT_DIR: /opt/genieacs/ext
+      GENIEACS_MONGODB_CONNECTION_URL: mongodb://genieacs-db/genieacs?authSource=admin
+    volumes:
+      - ${DATA}/ext:/opt/genieacs/ext
+    depends_on:
+      genieacs-db:
+        condition: service_healthy
+    restart: unless-stopped
+  genieacs-db:
+    image: mongo:8.0
+    command: ["--quiet", "--logpath", "/dev/null"]
+    volumes:
+      - ${DATA}/db:/data/db
+      - ${DATA}/configdb:/data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    restart: unless-stopped
+'''

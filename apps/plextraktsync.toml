@@ -1,0 +1,45 @@
+title = "PlexTraktSync"
+kind = "Media"
+about = "Syncs Plex and Trakt both ways: watched status, ratings, collections and watchlists, and scrobbles what is played on Plex to Trakt as it happens."
+note = "It has no page. Signs in to your Plex server and your Trakt account; do both once with its setup step (below). It then runs watch, which scrobbles plays; the step Full sync syncs everything once."
+finish = "Run its setup step \"Sign in to Plex and Trakt\" and follow the questions."
+maker = "Taxel"
+licence = "MIT"
+source = "https://github.com/Taxel/PlexTraktSync"
+docs = "https://github.com/Taxel/PlexTraktSync#readme"
+
+[app]
+image = "ghcr.io/taxel/plextraktsync:latest"
+command = "watch"
+[app.pages]
+project = "https://github.com/Taxel/PlexTraktSync"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Its settings and sign-ins"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[setup]]
+title = "Sign in to Plex and Trakt"
+interactive = true
+command = ["login"]
+
+[[setup]]
+title = "Full sync"
+interactive = true
+command = ["sync"]

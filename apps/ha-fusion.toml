@@ -1,0 +1,35 @@
+title = "ha-fusion"
+kind = "Home"
+about = "A fast, easy custom dashboard for Home Assistant, arranged by dragging and dropping on its page."
+note = "This is the maintained fork (knowald/ha-fusion) of matt8707's original. Needs your Home Assistant address."
+maker = "knowald"
+licence = "MIT"
+source = "https://github.com/knowald/ha-fusion"
+docs = "https://github.com/knowald/ha-fusion#readme"
+
+[app]
+image = "ghcr.io/knowald/ha-fusion:latest"
+web = "http://[IP]:[PORT:5050]/"
+[app.pages]
+project = "https://github.com/knowald/ha-fusion"
+[[app.ports]]
+outside = 5050
+inside = 5050
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Dashboard settings"
+advanced = true
+[[app.variables]]
+name = "HASS_URL"
+value = ""
+title = "Home Assistant address"
+help = "Such as http://192.168.1.10:8123."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

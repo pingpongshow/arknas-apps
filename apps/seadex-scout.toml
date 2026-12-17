@@ -1,0 +1,49 @@
+title = "SeaDex Scout"
+kind = "Media"
+about = "Compares the anime in Sonarr and Radarr with SeaDex, the community list of the best release of each show, and tells you or fetches when a better release is listed; it also offers those releases as a Torznab indexer."
+note = "Add it to Sonarr or Radarr as a Torznab indexer at port 9118 if wanted."
+maker = "cplieger"
+licence = "GPL-3.0"
+source = "https://github.com/cplieger/seadex-scout"
+docs = "https://github.com/cplieger/seadex-scout#readme"
+
+[app]
+image = "cplieger/seadex-scout:latest"
+user = "99:100"
+[app.pages]
+project = "https://github.com/cplieger/seadex-scout"
+[[app.ports]]
+outside = 9118
+inside = 9118
+protocol = "tcp"
+title = "Torznab"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+help = "Such as http://192.168.1.10:8989; empty to skip."
+[[app.variables]]
+name = "SONARR_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+help = "Such as http://192.168.1.10:7878; empty to skip."
+[[app.variables]]
+name = "RADARR_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

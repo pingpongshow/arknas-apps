@@ -1,0 +1,40 @@
+title = "Ontime"
+kind = "Server"
+about = "Keeps time for live events: a rundown of cues, countdown timers and views for the stage, the presenter and the crew, on any browser."
+note = "Its page has no password unless one is set in its settings. Other show equipment can control it by OSC on UDP 8888."
+maker = "Carlos Valente"
+licence = "GPL-3.0"
+source = "https://github.com/cpvalente/ontime"
+docs = "https://docs.getontime.no"
+
+[app]
+image = "getontime/ontime:latest"
+web = "http://[IP]:[PORT:4001]/"
+[app.pages]
+project = "https://www.getontime.no"
+[[app.ports]]
+outside = 4001
+inside = 4001
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8888
+inside = 8888
+protocol = "udp"
+title = "OSC in"
+[[app.ports]]
+outside = 9999
+inside = 9999
+protocol = "udp"
+title = "OSC out"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its rundowns and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,44 @@
+title = "Soularr"
+kind = "Downloads"
+about = "Connects Lidarr with Soulseek: reads the albums Lidarr wants, searches and downloads them through slskd, then has Lidarr import them, on a schedule, with a web page for logs and settings."
+note = "Needs Lidarr and slskd. Fill in config.ini on its page (addresses, API keys, download folders), then it runs every few minutes. Mount slskd's download folder at /downloads."
+maker = "mrusse"
+licence = "GPL-3.0"
+source = "https://github.com/mrusse/soularr"
+docs = "https://soularr.net/"
+
+[app]
+image = "mrusse08/soularr:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8265]/"
+[app.pages]
+project = "https://soularr.net/"
+[[app.ports]]
+outside = 8265
+inside = 8265
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "slskd downloads"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "config.ini and state"
+advanced = true
+[[app.variables]]
+name = "SCRIPT_INTERVAL"
+value = "300"
+title = "Run every (seconds)"
+[[app.variables]]
+name = "WEBUI_ENABLED"
+value = "true"
+title = "Web page"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,36 @@
+title = "Mysterium node"
+kind = "Server"
+about = "A node of the Mysterium decentralised VPN: other people's VPN, scraping and data-transfer traffic goes out through your connection, and you are paid in MYST tokens."
+note = "Shares your internet connection with the vendor's paying customers. Uses host networking, which its docs need. It runs only after you type --agreed-terms-and-conditions in Accept terms, which accepts Mysterium's terms and conditions. Open its page to set a password and set up payouts."
+maker = "Mysterium Network"
+licence = "GPL-3.0"
+source = "https://github.com/mysteriumnetwork/node"
+docs = "https://github.com/mysteriumnetwork/node/blob/master/INSTALL.md"
+
+[group]
+project = "https://mystnodes.com/"
+env = '''
+DATA={data}
+TOU=
+'''
+compose = '''
+services:
+  myst:
+    image: mysteriumnetwork/myst:latest
+    command: ["service", "${TOU}"]
+    network_mode: host
+    cap_add: [NET_ADMIN]
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:4449]/"
+    volumes:
+      - ${DATA}:/var/lib/mysterium-node
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "TOU"
+title = "Accept terms"
+kind = "text"
+help = "Type --agreed-terms-and-conditions to accept Mysterium's terms and conditions."

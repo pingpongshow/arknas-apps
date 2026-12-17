@@ -1,0 +1,18 @@
+title = "Fast Music Remover"
+kind = "Media"
+about = "Removes music, sound effects and noise from videos and audio, leaving the speech, in about a tenth of the source's length."
+maker = "omeryusufyagci"
+licence = "MIT"
+source = "https://github.com/omeryusufyagci/fast-music-remover"
+docs = "https://github.com/omeryusufyagci/fast-music-remover#readme"
+
+[app]
+image = "ghcr.io/omeryusufyagci/fast-music-remover:latest"
+web = "http://[IP]:[PORT:8242]/"
+[app.pages]
+project = "https://github.com/omeryusufyagci/fast-music-remover"
+[[app.ports]]
+outside = 8242
+inside = 8080
+protocol = "tcp"
+title = "Web page"

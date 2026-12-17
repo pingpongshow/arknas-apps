@@ -1,0 +1,88 @@
+title = "makershelf"
+kind = "Files"
+about = "A 3D-print file and project manager for makers, workshops and teams: organise models, track print runs and filament, and manage creators and categories."
+note = "It is two containers that belong together: makershelf and Postgres. Sign in with the admin email and password you give below. Only a beta image is published."
+maker = "NilsN3DP"
+licence = "AGPL-3.0"
+source = "https://github.com/NilsN3DP/makershelf"
+docs = "https://github.com/NilsN3DP/makershelf#readme"
+
+[group]
+icons = { postgres = "postgres" }
+project = "https://github.com/NilsN3DP/makershelf"
+env = '''
+PORT=3000
+DATA={data}
+PROJECTS=/mnt/user/Makershelf/Projects
+IMPORT=/mnt/user/Makershelf/Import
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=
+DB_PASSWORD={secret}
+AUTH_SECRET={secret}{secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  makershelf:
+    image: ghcr.io/nilsn3dp/makershelf-server:beta
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      PORT: "3000"
+      MAKERSHELF_APP_NAME: makershelf Server
+      MAKERSHELF_AUTH_SECRET: ${AUTH_SECRET}
+      MAKERSHELF_BOOTSTRAP_EMAIL: ${ADMIN_EMAIL}
+      MAKERSHELF_BOOTSTRAP_PASSWORD: ${ADMIN_PASSWORD}
+      DATABASE_PROVIDER: postgresql
+      DATABASE_URL: postgresql://makershelf:${DB_PASSWORD}@postgres:5432/makershelf
+      MAKERSHELF_PRODUCT_PROFILE: server
+      MAKERSHELF_DEPLOYMENT_MODE: docker-team
+      MAKERSHELF_DATA_BACKEND: postgres
+      MAKERSHELF_STORAGE_DRIVER: filesystem
+      MAKERSHELF_STORAGE_ROOT: /storage
+      MAKERSHELF_IMPORT_ROOT: /import
+      MAKERSHELF_LICENSE_TIER: community
+      MAKERSHELF_LICENSE_KEY: MAKERSHELF-COMMUNITY-local
+      TZ: ${TZ}
+    volumes:
+      - ${PROJECTS}:/storage
+      - ${IMPORT}:/import
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: makershelf
+      POSTGRES_USER: makershelf
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U makershelf -d makershelf"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "PROJECTS"
+title = "Project files"
+kind = "folder"
+help = "Where imported projects are kept."
+[[group.asks]]
+name = "IMPORT"
+title = "Import folder"
+kind = "folder"
+help = "Drop files here to import them."
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "Admin email"
+kind = "text"
+[[group.asks]]
+name = "ADMIN_PASSWORD"
+title = "Admin password"
+kind = "secret"
+help = "Used for the first sign-in."

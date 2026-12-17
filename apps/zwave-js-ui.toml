@@ -1,0 +1,46 @@
+title = "Z-Wave JS UI"
+kind = "Home"
+about = "Runs a Z-Wave network from a USB stick with a control page, and passes it to Home Assistant or MQTT."
+note = "The Z-Wave stick has to be added at Devices, such as /dev/serial/by-id/…. Home Assistant connects at port 3000."
+maker = "Z-Wave JS"
+licence = "MIT"
+source = "https://github.com/zwave-js/zwave-js-ui"
+docs = "https://zwave-js.github.io/zwave-js-ui/"
+needs = ["A Z-Wave USB stick."]
+
+[app]
+image = "zwavejs/zwave-js-ui:latest"
+web = "http://[IP]:[PORT:8091]/"
+[app.pages]
+project = "https://zwave-js.github.io/zwave-js-ui/"
+[[app.ports]]
+outside = 8091
+inside = 8091
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "For Home Assistant"
+[[app.folders]]
+outside = "{data}"
+inside = "/usr/src/app/store"
+title = "Its settings and network"
+advanced = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ZWAVEJS_EXTERNAL_CONFIG"
+value = "/usr/src/app/store/.config-db"
+title = "Where device files are kept"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

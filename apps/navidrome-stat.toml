@@ -1,0 +1,57 @@
+title = "Navidrome Stat"
+kind = "Media"
+about = "Listening statistics for Navidrome: rankings, trends, heatmaps and monthly or yearly reviews, across clients and several servers."
+note = "Sign in with the admin token below. More servers can be added under Settings, Connections."
+show = ["STATS_API_TOKEN"]
+maker = "StepaniaH"
+licence = "MIT"
+source = "https://github.com/StepaniaH/navidrome-stat"
+docs = "https://github.com/StepaniaH/navidrome-stat#quick-start"
+
+[app]
+image = "stepaniah/navidrome-statistic:latest"
+web = "http://[IP]:[PORT:39421]/"
+[app.pages]
+project = "https://navidrome-stat.stepaniah.me"
+[[app.ports]]
+outside = 39421
+inside = 39421
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its history database"
+advanced = true
+[[app.variables]]
+name = "NAVIDROME_URL"
+value = ""
+title = "Navidrome address"
+required = true
+[[app.variables]]
+name = "NAVIDROME_USER"
+value = ""
+title = "Navidrome user"
+required = true
+[[app.variables]]
+name = "NAVIDROME_PASS"
+value = ""
+title = "Navidrome password"
+secret = true
+required = true
+[[app.variables]]
+name = "STATS_API_TOKEN"
+value = "{secret}"
+title = "Admin token"
+secret = true
+required = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = "/data/navidrome_stats.db"
+title = "Database file inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

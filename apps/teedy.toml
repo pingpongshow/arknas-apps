@@ -1,0 +1,34 @@
+title = "Teedy"
+kind = "Files"
+about = "Keeps scanned papers and documents with text search, tags, versions and sharing."
+note = "Sign in as admin with the password admin, then change it."
+maker = "Sismics"
+licence = "GPL-2.0"
+source = "https://github.com/sismics/docs"
+docs = "https://github.com/sismics/docs#readme"
+
+[app]
+image = "sismics/docs:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://teedy.io"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its documents and database"
+advanced = true
+[[app.variables]]
+name = "DOCS_BASE_URL"
+value = "http://{host}:8080"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,54 @@
+title = "DumbDrop"
+kind = "Files"
+about = "A page to drop files onto: drag them in and they land in a folder on the server, with an optional PIN."
+note = "Set a PIN below unless only people at home can reach it."
+maker = "DumbWare"
+licence = "GPL-3.0"
+source = "https://github.com/DumbWareio/DumbDrop"
+docs = "https://github.com/DumbWareio/DumbDrop#readme"
+
+[app]
+image = "dumbwareio/dumbdrop:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/DumbWareio/DumbDrop"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/app/uploads"
+title = "Where files land"
+required = true
+[[app.variables]]
+name = "DUMBDROP_PIN"
+value = ""
+title = "PIN"
+help = "4 to 10 digits; empty needs none."
+secret = true
+[[app.variables]]
+name = "MAX_FILE_SIZE"
+value = "1024"
+title = "Largest file in MB"
+[[app.variables]]
+name = "BASE_URL"
+value = "http://{host}:3000"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "UPLOAD_DIR"
+value = "/app/uploads"
+title = "Folder inside"
+advanced = true
+[[app.variables]]
+name = "DUMBDROP_TITLE"
+value = "DumbDrop"
+title = "Title"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

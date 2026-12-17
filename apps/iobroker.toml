@@ -1,0 +1,41 @@
+title = "ioBroker"
+kind = "Home"
+about = "Connects devices and services of the home from many makers, with rules, visualisations and hundreds of adapters."
+note = "Its admin page sets it up. Sticks for Zigbee or Z-Wave have to be added at Devices."
+maker = "ioBroker"
+packer = "buanet"
+licence = "MIT"
+source = "https://github.com/buanet/ioBroker.docker"
+docs = "https://docs.buanet.de/iobroker-docker-image/"
+help = "https://forum.iobroker.net"
+
+[app]
+image = "buanet/iobroker:latest"
+web = "http://[IP]:[PORT:8081]/"
+[app.pages]
+project = "https://www.iobroker.net"
+[[app.ports]]
+outside = 8081
+inside = 8081
+protocol = "tcp"
+title = "Admin page"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/iobroker"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "SETUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "SETGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -2,6 +2,7 @@ title = "Pi-hole"
 kind = "Server"
 about = "Blocks advertisements and trackers for every device at home, and can give names to devices."
 note = "Give the server a fixed address first, on the page Network. Then enter that address as the name server in your router. While this program or the storage is stopped, devices that use only this name server can't open pages."
+show = ["FTLCONF_webserver_api_password"]
 maker = "Pi-hole"
 licence = "EUPL-1.2"
 source = "https://github.com/pi-hole/pi-hole"

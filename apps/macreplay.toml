@@ -1,0 +1,39 @@
+title = "MacReplay V2"
+kind = "Media"
+about = "An IPTV portal proxy: manages MAC-address portals with MAC rotation, channel editing and EPG, and serves the channels to media servers such as Plex and Jellyfin."
+note = "The author calls it a test sandbox with no formal support."
+maker = "T4s3rF4c3"
+licence = "MIT"
+source = "https://github.com/T4s3rF4c3/macreplay_v2"
+docs = "https://github.com/T4s3rF4c3/macreplay_v2#readme"
+
+[app]
+image = "ghcr.io/t4s3rf4c3/macreplay_v2:latest"
+web = "http://[IP]:[PORT:8001]/"
+[app.pages]
+project = "https://github.com/T4s3rF4c3/macreplay_v2"
+[[app.ports]]
+outside = 8001
+inside = 8001
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Data"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "PYTHONUNBUFFERED"
+value = "1"
+title = "Unbuffered log"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

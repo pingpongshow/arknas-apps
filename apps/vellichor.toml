@@ -1,0 +1,63 @@
+title = "Vellichor"
+kind = "Media"
+about = "Turns your written stories and ebooks into narrated audiobooks with the Kokoro text-to-speech model, with voices for each character, ambience and chapters."
+note = "Needs an Nvidia card and the Nvidia driver plugin."
+show = ["VELLICHOR_PASSWORD"]
+maker = "woodscode"
+licence = "MIT"
+source = "https://github.com/woodscode/vellichor-web"
+docs = "https://github.com/woodscode/vellichor-web#readme"
+
+[app]
+image = "ghcr.io/woodscode/vellichor-web:latest"
+web = "http://[IP]:[PORT:7777]/"
+options = "--gpus all"
+[app.pages]
+project = "https://github.com/woodscode/vellichor-web"
+[[app.ports]]
+outside = 7779
+inside = 7777
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Accounts, libraries and model"
+advanced = true
+[[app.variables]]
+name = "VELLICHOR_ADMIN_USER"
+value = "admin"
+title = "Admin name"
+advanced = true
+[[app.variables]]
+name = "VELLICHOR_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "OLLAMA_URL"
+value = ""
+title = "Ollama address"
+help = "Optional, for casting voices with AI."
+advanced = true
+[[app.variables]]
+name = "NVIDIA_VISIBLE_DEVICES"
+value = "all"
+title = "Nvidia cards"
+advanced = true
+[[app.variables]]
+name = "NVIDIA_DRIVER_CAPABILITIES"
+value = "compute,utility"
+title = "Nvidia driver features"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

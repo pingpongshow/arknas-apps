@@ -1,0 +1,39 @@
+title = "Yamtrack"
+kind = "Media"
+about = "Tracks what you watch, read and play: films, shows by season and episode, anime, manga, games, books, comics and board games, with lists, a calendar, statistics and imports from Trakt, MyAnimeList and others."
+note = "It is two containers that belong together: Yamtrack and a cache. Open its page and make an account. Jellyfin, Plex and Emby can report what you watch to it."
+maker = "FuzzyGrim"
+licence = "AGPL-3.0"
+source = "https://github.com/FuzzyGrim/Yamtrack"
+docs = "https://fuzzygrim.github.io/Yamtrack/release/setup/"
+
+[group]
+icons = { redis = "redis" }
+project = "https://github.com/FuzzyGrim/Yamtrack"
+env = '''
+PORT=8000
+DATA={data}
+SECRET={secret}{secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  yamtrack:
+    image: ghcr.io/fuzzygrim/yamtrack:latest
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    environment:
+      TZ: ${TZ}
+      SECRET: ${SECRET}
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ${DATA}/db:/yamtrack/db
+    depends_on: [redis]
+    restart: unless-stopped
+  redis:
+    image: redis:8-alpine
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''

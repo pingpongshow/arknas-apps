@@ -1,0 +1,31 @@
+title = "VictoriaMetrics"
+kind = "Server"
+about = "Keeps measurements for a long time with little room and memory, and answers Grafana like Prometheus does."
+maker = "VictoriaMetrics"
+licence = "Apache-2.0"
+source = "https://github.com/VictoriaMetrics/VictoriaMetrics"
+docs = "https://docs.victoriametrics.com"
+help = "https://github.com/VictoriaMetrics/VictoriaMetrics/discussions"
+
+[app]
+image = "victoriametrics/victoria-metrics:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8428]/vmui/"
+command = "-storageDataPath=/storage -retentionPeriod=1y"
+[app.pages]
+project = "https://victoriametrics.com"
+[[app.ports]]
+outside = 8428
+inside = 8428
+protocol = "tcp"
+title = "Web page and interface"
+[[app.folders]]
+outside = "{data}"
+inside = "/storage"
+title = "The measurements"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

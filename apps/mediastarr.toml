@@ -1,0 +1,29 @@
+title = "Mediastarr"
+kind = "Downloads"
+about = "Has Sonarr and Radarr search for missing items and quality upgrades on a schedule, a few at a time, with a web page and history."
+note = "A setup wizard starts at the first visit."
+maker = "kroeberd"
+licence = "MIT"
+source = "https://github.com/kroeberd/mediastarr"
+docs = "https://github.com/kroeberd/mediastarr#readme"
+
+[app]
+image = "kroeberd/mediastarr:latest"
+web = "http://[IP]:[PORT:7979]/"
+[app.pages]
+project = "https://mediastarr.de"
+[[app.ports]]
+outside = 7979
+inside = 7979
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

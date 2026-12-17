@@ -1,0 +1,40 @@
+title = "NzbDav"
+kind = "Downloads"
+about = "Mounts NZB files as a WebDAV library that streams from your Usenet provider without downloading first, with a SABnzbd-like API for Sonarr and Radarr."
+note = "Set the Usenet provider and a WebDAV user and password in its settings."
+maker = "nzbdav-dev"
+licence = "MIT"
+source = "https://github.com/nzbdav-dev/nzbdav"
+docs = "https://github.com/nzbdav-dev/nzbdav#readme"
+
+[app]
+image = "nzbdav/nzbdav:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/nzbdav-dev/nzbdav"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page and WebDAV"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

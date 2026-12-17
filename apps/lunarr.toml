@@ -1,0 +1,46 @@
+title = "Lunarr"
+kind = "Media"
+about = "A media server for your films and series: scans libraries, fetches artwork and details, and streams to the browser with HLS."
+note = "Make the first admin at the first visit, add a library with a folder under /media, then scan it. If you change its port, change the address in its settings too."
+maker = "Lunarr"
+licence = "Apache-2.0"
+source = "https://github.com/lunarr-app/lunarr-go"
+docs = "https://github.com/lunarr-app/lunarr-go#readme"
+
+[app]
+image = "sayem314/lunarr:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/lunarr-app/lunarr-go"
+[[app.ports]]
+outside = 3059
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "ORIGIN"
+value = "http://{host}:3059"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "AUTH_SECRET"
+value = "{secret:len48}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

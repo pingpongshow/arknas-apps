@@ -1,0 +1,35 @@
+title = "OpenScrub"
+kind = "Media"
+about = "Blurs faces, whole people, licence plates and on-screen text in videos and screen recordings, with a review step before the final render."
+note = "Its page is https with its own certificate. Uses an Intel GPU if one is given below; it works on the processor too."
+maker = "austinmabry"
+licence = "Apache-2.0"
+source = "https://github.com/austinmabry/OpenScrub"
+docs = "https://github.com/austinmabry/OpenScrub#readme"
+
+[app]
+image = "pharmhero/openscrub:intel"
+web = "https://[IP]:[PORT:8384]/"
+[app.pages]
+project = "https://github.com/austinmabry/OpenScrub"
+[[app.ports]]
+outside = 8384
+inside = 8384
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.local/share/OpenScrub"
+title = "Projects and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel GPU"
+advanced = true

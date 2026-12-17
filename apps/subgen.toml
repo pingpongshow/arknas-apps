@@ -1,0 +1,80 @@
+title = "Subgen"
+kind = "Media"
+about = "Makes subtitles with Whisper for new or played films and episodes from Plex, Jellyfin, Emby or Tautulli, or for Bazarr."
+note = "This image runs on the processor; the makers also offer tags for NVIDIA (latest) and Intel or AMD (vulkan). Media folders must have the same paths as in your media server. Speech models are downloaded at the first start and can be large."
+maker = "Subgen"
+licence = "MIT"
+source = "https://github.com/McCloudS/subgen"
+docs = "https://github.com/McCloudS/subgen#readme"
+
+[app]
+image = "mccloud/subgen:cpu"
+[app.pages]
+project = "https://github.com/McCloudS/subgen"
+[[app.ports]]
+outside = 9000
+inside = 9000
+protocol = "tcp"
+title = "Webhooks and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/subgen/models"
+title = "Speech models"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/tv"
+title = "TV shows"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/movies"
+title = "Films"
+required = true
+[[app.variables]]
+name = "WHISPER_MODEL"
+value = "large-v3-turbo-q5_0"
+title = "Speech model"
+[[app.variables]]
+name = "PLEXSERVER"
+value = ""
+title = "Plex address"
+[[app.variables]]
+name = "PLEXTOKEN"
+value = ""
+title = "Plex token"
+secret = true
+[[app.variables]]
+name = "JELLYFINSERVER"
+value = ""
+title = "Jellyfin address"
+[[app.variables]]
+name = "JELLYFINTOKEN"
+value = ""
+title = "Jellyfin API key"
+secret = true
+[[app.variables]]
+name = "PROCADDEDMEDIA"
+value = "True"
+title = "Subtitle new media"
+choices = ["True", "False"]
+[[app.variables]]
+name = "PROCMEDIAONPLAY"
+value = "False"
+title = "Subtitle media when played"
+choices = ["True", "False"]
+[[app.variables]]
+name = "CONCURRENT_TRANSCRIPTIONS"
+value = "2"
+title = "Jobs at once"
+advanced = true
+[[app.variables]]
+name = "MODEL_PATH"
+value = "/subgen/models"
+title = "Models folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

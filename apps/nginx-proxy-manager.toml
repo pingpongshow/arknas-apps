@@ -1,0 +1,45 @@
+title = "Nginx Proxy Manager"
+kind = "Server"
+about = "Gives web pages of your programs names and https certificates, set up on a simple web page."
+note = "The server keeps ports 80 and 443, so it takes 8000 and 8443; forward 80 and 443 from your router to these. Its admin page is on port 81; the first visit makes the administrator."
+maker = "jc21"
+licence = "MIT"
+source = "https://github.com/NginxProxyManager/nginx-proxy-manager"
+docs = "https://nginxproxymanager.com/guide/"
+help = "https://github.com/NginxProxyManager/nginx-proxy-manager/discussions"
+
+[app]
+image = "jc21/nginx-proxy-manager:latest"
+web = "http://[IP]:[PORT:81]/"
+[app.pages]
+project = "https://nginxproxymanager.com"
+[[app.ports]]
+outside = 8000
+inside = 80
+protocol = "tcp"
+title = "http, instead of 80"
+[[app.ports]]
+outside = 8443
+inside = 443
+protocol = "tcp"
+title = "https, instead of 443"
+[[app.ports]]
+outside = 81
+inside = 81
+protocol = "tcp"
+title = "Admin page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/letsencrypt"
+inside = "/etc/letsencrypt"
+title = "Certificates"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

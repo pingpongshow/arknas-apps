@@ -1,0 +1,56 @@
+title = "AmberSight"
+kind = "Home"
+about = "Records your IP cameras and detects people, vehicles and animals with AI: live view, timeline playback, motion and detection events, camera discovery, notifications, and Home Assistant and Apple Home links."
+note = "Free for non-commercial use. Uses host networking, which its docs need for finding cameras and for Apple Home. Open its page on port 8090 and add the first user under Settings, Users & security before anything else; until then anyone on the network can watch the cameras."
+maker = "huskerminion"
+licence = "PolyForm Noncommercial 1.0.0"
+source = "https://github.com/huskerminion/ambersight"
+docs = "https://github.com/huskerminion/ambersight/blob/master/docs/docker.md"
+
+[app]
+network = "host"
+image = "ghcr.io/huskerminion/ambersight:latest"
+web = "http://[IP]:[PORT:8090]/"
+options = "--stop-timeout 30"
+[app.pages]
+project = "https://github.com/huskerminion/ambersight"
+[[app.ports]]
+outside = 8090
+inside = 8090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Database, recordings and models"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User id"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group id"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel or AMD GPU"
+advanced = true

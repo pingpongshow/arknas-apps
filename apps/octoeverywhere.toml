@@ -1,0 +1,68 @@
+title = "OctoEverywhere Companion"
+kind = "Home"
+about = "Connects a Bambu Lab, Prusa, Elegoo or Klipper 3D printer to OctoEverywhere, for remote access, webcam, alerts and AI failure detection."
+note = "After the first start, the log shows a link to tie it to your OctoEverywhere account. Fill in only the settings for your printer's mode."
+maker = "QuinnDamerell"
+licence = "AGPL-3.0"
+source = "https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere"
+docs = "https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere/blob/master/docker-readme.md"
+
+[app]
+image = "octoeverywhere/octoeverywhere:latest"
+[app.pages]
+project = "https://octoeverywhere.com"
+[[app.ports]]
+outside = 1883
+inside = 1883
+protocol = "tcp"
+title = "MQTT relay"
+advanced = true
+[[app.ports]]
+outside = 8883
+inside = 8883
+protocol = "tcp"
+title = "MQTT relay, TLS"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its link to your account"
+advanced = true
+[[app.variables]]
+name = "COMPANION_MODE"
+value = "bambu"
+title = "Printer kind"
+choices = ["bambu", "prusalink", "klipper", "elegoo", "elegoo_cc2"]
+[[app.variables]]
+name = "PRINTER_IP"
+value = ""
+title = "Printer address"
+required = true
+[[app.variables]]
+name = "ACCESS_CODE"
+value = ""
+title = "Access code"
+help = "Bambu Lab and Elegoo CC2."
+secret = true
+[[app.variables]]
+name = "SERIAL_NUMBER"
+value = ""
+title = "Serial number"
+help = "Bambu Lab."
+[[app.variables]]
+name = "API_KEY"
+value = ""
+title = "PrusaLink API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "MOONRAKER_API_KEY"
+value = ""
+title = "Moonraker API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,54 @@
+title = "ebook2audiobook"
+kind = "Media"
+about = "Turns e-books into audiobooks with chapters, using more than 50 text-to-speech engines, voice cloning and over 1,600 languages."
+note = "This is the CPU build, which is slow on long books. The first run downloads the speech models into its folder, which can take many gigabytes."
+maker = "DrewThomasson"
+licence = "Apache-2.0"
+source = "https://github.com/DrewThomasson/ebook2audiobook"
+docs = "https://github.com/DrewThomasson/ebook2audiobook#readme"
+
+[app]
+image = "athomasson2/ebook2audiobook:cpu"
+web = "http://[IP]:[PORT:7860]/"
+[app.pages]
+project = "https://github.com/DrewThomasson/ebook2audiobook"
+[[app.ports]]
+outside = 7860
+inside = 7860
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/app/ebooks"
+title = "E-books"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/app/audiobooks"
+title = "Audiobooks"
+required = true
+[[app.folders]]
+outside = "{data}/models"
+inside = "/app/models"
+title = "Speech models"
+advanced = true
+[[app.folders]]
+outside = "{data}/voices"
+inside = "/app/voices"
+title = "Voices"
+advanced = true
+[[app.folders]]
+outside = "{data}/tmp"
+inside = "/app/tmp"
+title = "Work folder"
+advanced = true
+[[app.folders]]
+outside = "{data}/venvs"
+inside = "/app/lib/classes/tts_engines/venvs"
+title = "Engine files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

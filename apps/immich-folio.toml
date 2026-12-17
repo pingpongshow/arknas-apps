@@ -1,0 +1,29 @@
+title = "Immich Folio"
+kind = "Media"
+about = "Turns chosen Immich albums into a public photo portfolio, acting as a proxy so your Immich server is never exposed: album pages, password-protected client galleries, proofing and downloads."
+note = "Open /install first; the setup token is in its log. Needs an Immich server and API key."
+maker = "phareworks"
+licence = "MIT"
+source = "https://github.com/phareworks/immich-folio"
+docs = "https://github.com/phareworks/immich-folio/blob/main/docs/deployment.md"
+
+[app]
+image = "ghcr.io/phareworks/immich-folio:latest"
+web = "http://[IP]:[PORT:7211]/"
+[app.pages]
+project = "https://github.com/phareworks/immich-folio"
+[[app.ports]]
+outside = 7211
+inside = 7211
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/content"
+title = "Gallery settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

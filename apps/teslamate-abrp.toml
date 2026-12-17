@@ -1,0 +1,55 @@
+title = "TeslaMate ABRP"
+kind = "Home"
+about = "Sends your car's live data from TeslaMate to A Better Route Planner, for route plans that know the real charge."
+note = "It has no page of its own. It needs TeslaMate's MQTT broker and a user token from A Better Route Planner's live data settings."
+maker = "fetzu"
+licence = "MIT"
+source = "https://github.com/fetzu/teslamate-abrp"
+docs = "https://github.com/fetzu/teslamate-abrp#readme"
+
+[app]
+image = "fetzu/teslamate-abrp:latest"
+[app.pages]
+project = "https://github.com/fetzu/teslamate-abrp"
+[[app.variables]]
+name = "MQTT_SERVER"
+value = ""
+title = "MQTT broker address"
+required = true
+[[app.variables]]
+name = "USER_TOKEN"
+value = ""
+title = "ABRP user token"
+secret = true
+required = true
+[[app.variables]]
+name = "CAR_NUMBER"
+value = "1"
+title = "Car number in TeslaMate"
+[[app.variables]]
+name = "CAR_MODEL"
+value = ""
+title = "ABRP car model"
+help = "For example tesla:m3:20:bt37:heatpump; blank lets ABRP guess."
+advanced = true
+[[app.variables]]
+name = "MQTT_PORT"
+value = "1883"
+title = "MQTT port"
+advanced = true
+[[app.variables]]
+name = "MQTT_USERNAME"
+value = ""
+title = "MQTT user"
+advanced = true
+[[app.variables]]
+name = "MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

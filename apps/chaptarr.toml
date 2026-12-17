@@ -1,0 +1,45 @@
+title = "Chaptarr"
+kind = "Downloads"
+about = "Keeps a collection of audiobooks and e-books in one place, with narrators and editions, and fetches new ones through your download programs."
+note = "Beta software from its makers; keep backups of your library. Set the sign-in on its page."
+maker = "Chaptarr"
+licence = "GPL-3.0"
+source = "https://github.com/Chaptarr/chaptarr"
+docs = "https://github.com/Chaptarr/chaptarr#readme"
+
+[app]
+image = "chaptarr/chaptarr:latest"
+web = "http://[IP]:[PORT:8789]/"
+[app.pages]
+project = "https://github.com/Chaptarr/chaptarr"
+[[app.ports]]
+outside = 8789
+inside = 8789
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Books and downloads"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

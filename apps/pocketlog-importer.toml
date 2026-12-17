@@ -1,0 +1,41 @@
+title = "PocketLog Importer"
+kind = "Home"
+about = "A companion for PocketLog that turns bank CSV exports into PocketLog transactions on a schedule, sorting them with your own rules."
+note = "No web page. The first start writes config.yaml and rules.yaml in its config folder; set PocketLog's address and your rules there, and drop bank CSV files into data/input."
+maker = "anym001"
+licence = "AGPL-3.0"
+source = "https://github.com/anym001/pocketlog-importer"
+docs = "https://github.com/anym001/pocketlog-importer#readme"
+
+[app]
+image = "ghcr.io/anym001/pocketlog-importer:latest"
+[app.pages]
+project = "https://github.com/anym001/pocketlog-importer"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Bank files"
+[[app.variables]]
+name = "POCKETLOG_API_KEY"
+value = ""
+title = "PocketLog API key"
+help = "A key with the import scope, made in PocketLog."
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

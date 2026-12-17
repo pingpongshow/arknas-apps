@@ -1,0 +1,36 @@
+title = "Linkdinger"
+kind = "Server"
+about = "A Telegram bot that saves links to a Linkding bookmark manager, with tags and notes, and searches the bookmarks."
+note = "Needs a Telegram bot token from BotFather and a Linkding API token."
+maker = "lmmendes"
+licence = "MIT"
+source = "https://github.com/lmmendes/linkdinger"
+docs = "https://github.com/lmmendes/linkdinger#readme"
+
+[app]
+image = "ghcr.io/lmmendes/linkdinger:latest"
+[app.pages]
+project = "https://github.com/lmmendes/linkdinger"
+[[app.variables]]
+name = "LINKDING_TELEGRAM_BOT_TOKEN"
+value = ""
+title = "Telegram bot token"
+required = true
+secret = true
+[[app.variables]]
+name = "LINKDING_URL"
+value = ""
+title = "Linkding address"
+help = "Such as http://192.168.1.10:9090"
+required = true
+[[app.variables]]
+name = "LINKDING_API_TOKEN"
+value = ""
+title = "Linkding API token"
+required = true
+secret = true
+[[app.variables]]
+name = "LINKDING_ALLOWED_USERS"
+value = ""
+title = "Allowed Telegram user IDs"
+help = "Separated by commas. Empty allows everyone."

@@ -1,0 +1,29 @@
+title = "Double Take"
+kind = "Home"
+about = "Recognises faces in snapshots from Frigate and other cameras with CompreFace, DeepStack and others, and sends the result over MQTT to Home Assistant."
+note = "Its settings are edited on its page."
+maker = "Double Take"
+licence = "MIT"
+source = "https://github.com/skrashevich/double-take"
+docs = "https://github.com/skrashevich/double-take#readme"
+
+[app]
+image = "skrashevich/double-take:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/skrashevich/double-take"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/.storage"
+title = "Its settings, faces and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

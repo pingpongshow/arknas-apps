@@ -1,0 +1,64 @@
+title = "ecoDMS"
+kind = "Files"
+about = "Archives documents and finds them again: scans and imports files, recognises their text, fills in their classification from templates and keeps every version."
+note = "Needs a paid licence after a 30-day trial (from 89 euros). Use its web client or desktop clients; sign in as ecodms with the password ecodms and change it. Put scans in the scan folder to have them picked up."
+maker = "ecoDMS"
+licence = "Proprietary"
+source = "https://hub.docker.com/r/ecodms/ecodms"
+docs = "https://www.ecodms.de/index.php/en/support/manuals"
+
+[app]
+image = "ecodms/ecodms:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.ecodms.de"
+[[app.ports]]
+outside = 17004
+inside = 8080
+protocol = "tcp"
+title = "Web client"
+[[app.ports]]
+outside = 17001
+inside = 17001
+protocol = "tcp"
+title = "Desktop clients"
+[[app.ports]]
+outside = 17005
+inside = 8180
+protocol = "tcp"
+title = "Second web port"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/srv/data"
+title = "Archive and database"
+[[app.folders]]
+outside = ""
+inside = "/srv/scaninput"
+title = "Scan folder"
+required = true
+[[app.folders]]
+outside = "{data}/fileimport"
+inside = "/srv/fileimport"
+title = "Import folder"
+advanced = true
+[[app.folders]]
+outside = "{data}/fileimport_move"
+inside = "/srv/fileimport_move"
+title = "Imported files"
+advanced = true
+[[app.folders]]
+outside = "{data}/backup"
+inside = "/srv/backup"
+title = "Backups"
+advanced = true
+[[app.folders]]
+outside = "{data}/restore"
+inside = "/srv/restore"
+title = "Restore folder"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

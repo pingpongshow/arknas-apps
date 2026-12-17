@@ -1,0 +1,66 @@
+title = "Headendarr"
+kind = "Media"
+about = "Sets up TVHeadend for IPTV playlists for you: sources, channel mapping, EPG guides and filtered playlists, then serves them to Jellyfin, Emby, Plex, Kodi and IPTV apps."
+note = "It has TVHeadend inside. Sign in as admin with the password admin, then change it at once under Users."
+maker = "Headendarr"
+licence = "Apache-2.0"
+source = "https://github.com/Headendarr/Headendarr"
+docs = "https://headendarr.github.io/Headendarr/"
+
+[app]
+image = "ghcr.io/headendarr/headendarr:latest"
+web = "http://[IP]:[PORT:9985]/"
+[app.pages]
+project = "https://headendarr.github.io/Headendarr/"
+[[app.ports]]
+outside = 9985
+inside = 9985
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 9983
+inside = 9981
+protocol = "tcp"
+title = "TVHeadend web and streams"
+advanced = true
+[[app.ports]]
+outside = 9984
+inside = 9982
+protocol = "tcp"
+title = "TVHeadend HTSP"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its settings"
+[[app.folders]]
+outside = ""
+inside = "/recordings"
+title = "Recordings"
+required = true
+[[app.folders]]
+outside = "{data}/timeshift"
+inside = "/timeshift"
+title = "Timeshift"
+advanced = true
+[[app.folders]]
+outside = "{data}/library"
+inside = "/library"
+title = "Library"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

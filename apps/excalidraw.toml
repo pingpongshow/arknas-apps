@@ -1,0 +1,24 @@
+title = "Excalidraw"
+kind = "Files"
+about = "A whiteboard for sketching diagrams that look hand-drawn, in the browser."
+note = "Drawings are kept in the browser; save them as files to keep them. Its page has no password."
+maker = "Excalidraw"
+licence = "MIT"
+source = "https://github.com/excalidraw/excalidraw"
+docs = "https://docs.excalidraw.com"
+
+[app]
+image = "excalidraw/excalidraw:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://excalidraw.com"
+[[app.ports]]
+outside = 3000
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

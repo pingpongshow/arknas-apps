@@ -1,0 +1,39 @@
+title = "Duplicatearr"
+kind = "Media"
+about = "Finds the same film, episode or poster stored more than once in your library, even as different encodes, and helps you keep the best copy."
+note = "Make your login with the setup code from the app's log."
+maker = "p1zzm1ssile"
+licence = "MIT"
+source = "https://github.com/p1zzm1ssile/Duplicatearr"
+docs = "https://github.com/p1zzm1ssile/Duplicatearr#readme"
+
+[app]
+image = "ghcr.io/p1zzm1ssile/duplicatearr:latest"
+web = "http://[IP]:[PORT:9894]/"
+[app.pages]
+project = "https://github.com/p1zzm1ssile/Duplicatearr"
+[[app.ports]]
+outside = 9894
+inside = 9894
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/movies"
+title = "Films"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/tv"
+title = "TV"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

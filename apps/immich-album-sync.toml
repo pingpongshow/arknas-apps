@@ -1,0 +1,34 @@
+title = "Immich Album Sync"
+kind = "Files"
+about = "One-way album sync between two Immich servers with a web page: copies chosen albums from one server to another on a schedule, using immich-go."
+note = "Sign in as admin / admin and change the password."
+maker = "NightCrawler1016"
+licence = "MIT"
+source = "https://github.com/NightCrawler1016/immich-album-sync"
+docs = "https://github.com/NightCrawler1016/immich-album-sync#readme"
+
+[app]
+image = "ghcr.io/nightcrawler1016/immich-album-sync:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/NightCrawler1016/immich-album-sync"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/appdata"
+title = "Database, cache and logs"
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,29 @@
+title = "KodBox"
+kind = "Files"
+about = "A file manager and online office in the browser, like a desktop: browse, share, preview and edit documents, with users and groups."
+note = "The first visit runs the setup; pick SQLite unless you have a MySQL server. The pages are in Chinese and English."
+maker = "kodcloud"
+licence = "GPL-3.0"
+source = "https://github.com/kalcaddle/kodbox"
+docs = "https://github.com/KodCloud-dev/docker#readme"
+
+[app]
+image = "kodcloud/kodbox:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://kodcloud.com"
+[[app.ports]]
+outside = 8000
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/www/html"
+title = "Program, settings and files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

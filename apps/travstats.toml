@@ -1,0 +1,72 @@
+title = "TravStats"
+kind = "Home"
+about = "A travel logbook for a household or small group: flights, cruises, stays, rail, bus, ferries and rentals on one timeline and map, with statistics."
+note = "It is two containers that belong together: TravStats and its PostgreSQL database. A setup wizard runs at the first visit. Reading bookings with AI needs an Ollama server, set in the admin area."
+maker = "Dennis Wittke"
+licence = "AGPL-3.0"
+source = "https://github.com/Abrechen2/TravStats"
+docs = "https://travstats.de/docs/"
+
+[group]
+icons = { db = "postgres" }
+project = "https://travstats.de"
+env = '''
+PORT=3082
+DATA={data}
+DB_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  db:
+    image: postgis/postgis:15-3.4
+    environment:
+      POSTGRES_DB: flights
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      APP_DB_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+      - ${DATA}/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d flights"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  app:
+    image: ghcr.io/abrechen2/travstats:latest
+    working_dir: /app/backend
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      NODE_ENV: production
+      TZ: ${TZ}
+      DATABASE_URL: postgresql://flights:${DB_PASSWORD}@db:5432/flights
+      OLLAMA_URL: ""
+      DOCKER: "true"
+    volumes:
+      - ${DATA}/data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+'''
+
+[[files]]
+path = "initdb/20-app-role.sh"
+text = """
+set -e
+psql -v ON_ERROR_STOP=1 -v pw="$APP_DB_PASSWORD" -v db="$POSTGRES_DB" -v su="$POSTGRES_USER" \\
+  --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<'SQL'
+CREATE ROLE flights LOGIN PASSWORD :'pw' NOSUPERUSER NOCREATEDB NOCREATEROLE;
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS unaccent;
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+ALTER DATABASE :"db" OWNER TO flights;
+ALTER SCHEMA public OWNER TO flights;
+ALTER ROLE :"su" PASSWORD NULL;
+SQL
+"""

@@ -1,0 +1,70 @@
+title = "PushBits"
+kind = "Server"
+about = "A push notification relay for Matrix: scripts and apps send a message to one HTTP address, and it reaches you in a Matrix room, like Gotify or Pushover but over Matrix."
+note = "No web page; manage users and applications with its pbcli command-line tool. Put a Matrix account for the bot and your own Matrix ID into config.yml in its folder, then restart it. The admin password is in its settings."
+maker = "PushBits"
+licence = "ISC"
+source = "https://github.com/pushbits/server"
+docs = "https://github.com/pushbits/server#readme"
+
+[app]
+image = "ghcr.io/pushbits/server:latest"
+[app.pages]
+project = "https://github.com/pushbits/server"
+[[app.ports]]
+outside = 8155
+inside = 8080
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and database"
+[[app.variables]]
+name = "PUSHBITS_ADMIN_PASSWORD"
+value = "{secret#admin}"
+title = "Admin password"
+help = "For the user admin."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yml"
+owner = "1000:1000"
+text = """
+debug: false
+http:
+    listenaddress: ''
+    port: 8080
+    trustedproxies: []
+    certfile: ''
+    keyfile: ''
+database:
+    dialect: 'sqlite3'
+    connection: '/data/pushbits.db'
+admin:
+    name: 'admin'
+    password: '{secret#admin}'
+    matrixid: '@you:matrix.org'
+matrix:
+    homeserver: 'https://matrix.org'
+    username: 'your-bot-account'
+    password: 'your-bot-password'
+security:
+    checkhibp: false
+crypto:
+    argon2:
+        memory: 131072
+        iterations: 4
+        parallelism: 4
+        saltlength: 16
+        keylength: 32
+formatting:
+    coloredtitle: false
+"""
+
+[owners]
+"." = "1000:1000"

@@ -1,0 +1,62 @@
+title = "Kometa"
+kind = "Media"
+about = "Builds collections, overlays and playlists and fixes metadata in a Plex server, from lists, charts and rules, on a schedule."
+note = "Its starting config.yml uses a library named Movies; change the names and add more in config.yml in its folder, or build one with Kometa Quickstart. It runs every day at 05:00."
+maker = "Kometa-Team"
+licence = "MIT"
+source = "https://github.com/Kometa-Team/Kometa"
+docs = "https://kometa.wiki/en/latest/"
+
+[app]
+image = "kometateam/kometa:latest"
+[app.pages]
+project = "https://kometa.wiki"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+help = "Such as http://192.168.1.10:32400"
+required = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+required = true
+secret = true
+[[app.variables]]
+name = "TMDB_KEY"
+value = ""
+title = "TMDb API key"
+required = true
+secret = true
+[[app.variables]]
+name = "KOMETA_TIMES"
+value = "05:00"
+title = "Run times"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yml"
+text = """
+libraries:
+  Movies:
+    collection_files:
+      - default: basic
+      - default: imdb
+plex:
+  url: {env:PLEX_URL}
+  token: {env:PLEX_TOKEN}
+  timeout: 60
+tmdb:
+  apikey: {env:TMDB_KEY}
+  language: en
+"""

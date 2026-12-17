@@ -1,0 +1,32 @@
+title = "ZooKeeper"
+kind = "Server"
+about = "Keeps settings and names for programs that run on several servers together, such as Kafka."
+maker = "Apache Software Foundation"
+licence = "Apache-2.0"
+source = "https://github.com/apache/zookeeper"
+docs = "https://zookeeper.apache.org/documentation.html"
+
+[app]
+image = "zookeeper:latest"
+[app.pages]
+project = "https://zookeeper.apache.org"
+[[app.ports]]
+outside = 2181
+inside = 2181
+protocol = "tcp"
+title = "For other programs"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/datalog"
+inside = "/datalog"
+title = "Its log of changes"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,49 @@
+title = "Grafana MCP"
+kind = "Server"
+about = "Lets AI assistants search and read your Grafana dashboards, query Prometheus and Loki, and look at alerts and incidents, over the Model Context Protocol."
+note = "It has no page; AI programs connect to its address with /mcp at the end, and send the caller token as a Bearer token. Make a service account with a token in Grafana first."
+show = ["SERVER_TOKEN"]
+maker = "Grafana Labs"
+licence = "Apache-2.0"
+source = "https://github.com/grafana/mcp-grafana"
+docs = "https://github.com/grafana/mcp-grafana#readme"
+needs = ["A Grafana server and a service account token from it."]
+
+[group]
+no_page = true
+project = "https://github.com/grafana/mcp-grafana"
+env = '''
+PORT=8007
+SERVER_TOKEN={secret}
+HOST={host}
+GRAFANA_URL=
+GRAFANA_TOKEN=
+TZ={zone}
+'''
+compose = '''
+services:
+  mcp-grafana:
+    image: grafana/mcp-grafana:latest
+    command: ["-t", "streamable-http", "--address", "0.0.0.0:8000", "--allowed-hosts", "${HOST}:${PORT},localhost:${PORT},127.0.0.1:${PORT}"]
+    ports: ["${PORT}:8000"]
+    environment:
+      TZ: ${TZ}
+      GRAFANA_URL: ${GRAFANA_URL}
+      GRAFANA_SERVICE_ACCOUNT_TOKEN: ${GRAFANA_TOKEN}
+      MCP_GRAFANA_SERVER_TOKEN: ${SERVER_TOKEN}
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "GRAFANA_URL"
+title = "Address of Grafana"
+help = "Such as http://192.168.1.10:3000."
+kind = "text"
+[[group.asks]]
+name = "GRAFANA_TOKEN"
+title = "Service account token"
+kind = "secret"
+[[group.asks]]
+name = "SERVER_TOKEN"
+title = "Caller token"
+help = "AI programs send it to use this server."
+kind = "secret"

@@ -1,0 +1,83 @@
+title = "Ethereum node (Geth and Prysm)"
+kind = "Server"
+about = "A full Ethereum mainnet node of your own: Geth as the execution client and Prysm as the consensus client, paired by a shared secret, with a JSON-RPC address for wallets and tools on your network."
+note = "It is two containers that belong together. It needs a fast SSD with at least 2 TB free and takes a day or more to sync; Prysm starts from a checkpoint. Forward ports 30303 and 13000 TCP and 12000 UDP in your router for good peering. Wallets on your network use port 8545."
+maker = "Ethereum Foundation and Prysmatic Labs"
+licence = "LGPL-3.0 and GPL-3.0"
+source = "https://github.com/ethereum/go-ethereum"
+docs = "https://geth.ethereum.org/docs"
+
+[group]
+project = "https://geth.ethereum.org"
+no_page = true
+env = '''
+RPC_PORT=8545
+GETH_P2P=30303
+PRYSM_TCP=13000
+PRYSM_UDP=12000
+DATA={data}
+PRYSM_TERMS=
+TZ={zone}
+'''
+compose = '''
+services:
+  geth:
+    image: ethereum/client-go:stable
+    command:
+      - --mainnet
+      - --datadir=/data
+      - --syncmode=snap
+      - --port=${GETH_P2P}
+      - --http
+      - --http.addr=0.0.0.0
+      - --http.vhosts=*
+      - --http.api=eth,net,web3
+      - --authrpc.addr=0.0.0.0
+      - --authrpc.port=8551
+      - --authrpc.vhosts=*
+      - --authrpc.jwtsecret=/secrets/jwt.hex
+    ports:
+      - "${RPC_PORT}:8545"
+      - "${GETH_P2P}:${GETH_P2P}/tcp"
+      - "${GETH_P2P}:${GETH_P2P}/udp"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/geth:/data
+      - ${DATA}/secrets:/secrets:ro
+    stop_grace_period: 3m
+    restart: unless-stopped
+  prysm:
+    image: gcr.io/prysmaticlabs/prysm/beacon-chain:stable
+    command:
+      - --mainnet
+      - --datadir=/data
+      - --execution-endpoint=http://geth:8551
+      - --jwt-secret=/secrets/jwt.hex
+      - --checkpoint-sync-url=https://beaconstate.info
+      - --genesis-beacon-api-url=https://beaconstate.info
+      - --p2p-tcp-port=${PRYSM_TCP}
+      - --p2p-udp-port=${PRYSM_UDP}
+      - ${PRYSM_TERMS}
+    ports:
+      - "${PRYSM_TCP}:${PRYSM_TCP}/tcp"
+      - "${PRYSM_UDP}:${PRYSM_UDP}/udp"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/prysm:/data
+      - ${DATA}/secrets:/secrets:ro
+    depends_on:
+      - geth
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "PRYSM_TERMS"
+title = "Accept terms"
+kind = "text"
+help = "Type --accept-terms-of-use to accept Prysm's terms of use."
+
+[[files]]
+path = "secrets/jwt.hex"
+text = "{secret:hex64}"

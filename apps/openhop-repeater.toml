@@ -1,0 +1,40 @@
+title = "openHop Repeater"
+kind = "Home"
+about = "A MeshCore LoRa repeater with a web dashboard: relays messages of the mesh radio network through a LoRa radio connected to the server."
+note = "Needs a LoRa radio on USB; pick it below. Inside it is /dev/openhop-modem; name that port in its radio settings."
+maker = "openHop"
+licence = "MIT"
+source = "https://github.com/openhop-dev/openhop_repeater"
+docs = "https://github.com/openhop-dev/openhop_repeater#readme"
+
+[app]
+image = "openhop/openhop-repeater:main"
+web = "http://[IP]:[PORT:8000]/"
+options = "--cap-add SYS_RAWIO --group-add 20"
+[app.pages]
+project = "https://github.com/openhop-dev/openhop_repeater"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/openhop_repeater"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/lib/openhop_repeater"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[app.devices]]
+outside = "/dev/ttyACM0"
+inside = "/dev/openhop-modem"
+title = "LoRa radio"

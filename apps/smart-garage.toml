@@ -1,0 +1,45 @@
+title = "Smart Garage"
+kind = "Home"
+about = "Vehicle management: maintenance, fuel analytics, expenses, documents and reminders, with optional German fuel prices and single sign-on."
+maker = "flizzy27"
+note = "The first account to register becomes the admin."
+licence = "MIT"
+source = "https://github.com/flizzy27/smart-garage"
+docs = "https://github.com/flizzy27/smart-garage#readme"
+
+[app]
+image = "ghcr.io/flizzy27/smart-garage:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/flizzy27/smart-garage"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and uploads"
+advanced = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = "file:/data/smart-garage.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "UPLOAD_DIR"
+value = "/data/uploads"
+title = "Upload folder"
+advanced = true
+[[app.variables]]
+name = "TANKERKOENIG_API_KEY"
+value = ""
+title = "Tankerkoenig API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

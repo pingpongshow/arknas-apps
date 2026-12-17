@@ -1,0 +1,40 @@
+title = "Easy Reader"
+kind = "Media"
+about = "A novel reader for TXT, EPUB, PDF and UMD books in the browser, with reading sync, OPDS for reading apps, read-aloud and optional AI book details. Its pages are in Chinese."
+note = "Sign in as admin with the password admin123; it asks for a new password at once. Then scan the books folder from the library page. It converts non-UTF-8 TXT files in the books folder to UTF-8 in place."
+maker = "zmfy"
+licence = "MIT"
+source = "https://github.com/zmfy/easy-Reader"
+docs = "https://easyreader.ucool.uk/guides"
+
+[app]
+image = "dls7788/easy-reader:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://easyreader.ucool.uk"
+[[app.ports]]
+outside = 8080
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8443
+inside = 3443
+protocol = "tcp"
+title = "Web page over https"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/app/books"
+title = "Books"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database, covers and cache"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

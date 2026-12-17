@@ -1,0 +1,49 @@
+title = "Traefik"
+kind = "Server"
+about = "Gives web pages of programs names and https, and passes each request on to the right container."
+note = "It can control Docker on this server. It reads Docker itself, to find containers with Traefik's labels, and could control Docker through that. The server keeps ports 80 and 443, so Traefik takes 8000 and 8443; forward 80 and 443 from your router to these. Its dashboard has no password."
+maker = "Traefik Labs"
+licence = "MIT"
+source = "https://github.com/traefik/traefik"
+docs = "https://doc.traefik.io/traefik/"
+help = "https://community.traefik.io"
+
+[app]
+image = "traefik:v3"
+web = "http://[IP]:[PORT:8080]/dashboard/"
+command = "--api.insecure=true --providers.docker=true --providers.docker.exposedbydefault=false --providers.file.directory=/etc/traefik/dynamic --entrypoints.web.address=:80 --entrypoints.websecure.address=:443"
+[app.pages]
+project = "https://traefik.io/traefik/"
+[[app.ports]]
+outside = 8000
+inside = 80
+protocol = "tcp"
+title = "http, instead of 80"
+[[app.ports]]
+outside = 8443
+inside = 443
+protocol = "tcp"
+title = "https, instead of 443"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Dashboard"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/traefik"
+title = "Its own settings"
+help = "Rules of your own go into the folder dynamic."
+advanced = true
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "Where containers are found."
+read_only = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

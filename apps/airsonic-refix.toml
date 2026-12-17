@@ -1,0 +1,30 @@
+title = "Airsonic Refix"
+kind = "Media"
+about = "A modern web player for Subsonic servers such as Navidrome, Gonic and Airsonic."
+note = "It keeps nothing itself; sign in with your music server's address and account."
+maker = "Airsonic Refix"
+licence = "AGPL-3.0"
+source = "https://github.com/tamland/airsonic-refix"
+docs = "https://github.com/tamland/airsonic-refix#readme"
+needs = ["A Subsonic server such as Navidrome."]
+
+[app]
+image = "tamland/airsonic-refix:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/tamland/airsonic-refix"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.variables]]
+name = "SERVER_URL"
+value = ""
+title = "Music server address"
+help = "When set, the sign-in page doesn't ask for it."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

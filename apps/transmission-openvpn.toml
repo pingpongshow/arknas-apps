@@ -1,0 +1,76 @@
+title = "Transmission with VPN"
+kind = "Downloads"
+about = "Loads files with BitTorrent, only through your VPN provider, and stops when the VPN is down."
+note = "It may change its own network settings, to build the VPN. Its page is only reached from the network you give under Home network."
+maker = "haugene"
+licence = "GPL-3.0"
+source = "https://github.com/haugene/docker-transmission-openvpn"
+docs = "https://haugene.github.io/docker-transmission-openvpn/"
+help = "https://github.com/haugene/docker-transmission-openvpn/discussions"
+needs = ["An account at a VPN provider."]
+
+[app]
+image = "haugene/transmission-openvpn:latest"
+web = "http://[IP]:[PORT:9091]/"
+options = "--cap-add NET_ADMIN"
+[app.pages]
+project = "https://haugene.github.io/docker-transmission-openvpn/"
+[[app.ports]]
+outside = 9091
+inside = 9091
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "OPENVPN_PROVIDER"
+value = ""
+title = "VPN provider"
+help = "Its short name from the list in the manual, such as PIA or MULLVAD."
+required = true
+[[app.variables]]
+name = "OPENVPN_CONFIG"
+value = ""
+title = "Server of the provider"
+help = "Several with commas between them; empty takes the provider's usual one."
+[[app.variables]]
+name = "OPENVPN_USERNAME"
+value = ""
+title = "Name at the VPN provider"
+required = true
+[[app.variables]]
+name = "OPENVPN_PASSWORD"
+value = ""
+title = "Password at the VPN provider"
+secret = true
+required = true
+[[app.variables]]
+name = "LOCAL_NETWORK"
+value = ""
+title = "Home network"
+help = "Such as 192.168.1.0/24. From there its page can be reached."
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

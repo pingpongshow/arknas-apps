@@ -1,0 +1,43 @@
+title = "GroveMap"
+kind = "Files"
+about = "A disk-usage analyser with an interactive treemap: see what fills your storage and drill into folders."
+maker = "robsmallridge"
+licence = "MIT"
+source = "https://github.com/robsmallridge/GroveMap"
+docs = "https://github.com/robsmallridge/GroveMap#readme"
+
+[app]
+image = "ghcr.io/robsmallridge/grovemap:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/robsmallridge/GroveMap"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/data/share1"
+title = "Folder 1"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/data/share2"
+title = "Folder 2"
+required = true
+advanced = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/data/share3"
+title = "Folder 3"
+required = true
+advanced = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

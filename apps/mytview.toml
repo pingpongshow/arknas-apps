@@ -1,0 +1,40 @@
+title = "MytView"
+kind = "Media"
+about = "A media server for films, series and creator channels, read-only on your library, with live transcoding, federation between servers and two-way watched sync with Plex."
+note = "The first account becomes the owner; after that sign-up needs an invite. Add a library under Server, Libraries; nothing is indexed until then."
+maker = "mytview"
+licence = "GPL-3.0"
+source = "https://github.com/mytview/mytview-server"
+docs = "https://mytview.com/docs/install/"
+
+[app]
+image = "ghcr.io/mytview/mytview:latest"
+web = "http://[IP]:[PORT:8700]/"
+[app.pages]
+project = "https://mytview.com"
+[[app.ports]]
+outside = 8700
+inside = 8700
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Accounts, watch state and index"
+advanced = true
+[[app.folders]]
+outside = "{data}/transcodes"
+inside = "/transcodes"
+title = "Scratch space for transcoding"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,34 @@
+title = "LubeLogger"
+kind = "Home"
+about = "Keeps the service records, fuel, repairs and reminders for your cars and other vehicles."
+note = "Its page has no password until you turn on sign-in in its settings."
+maker = "LubeLogger"
+licence = "MIT"
+source = "https://github.com/hargata/lubelog"
+docs = "https://docs.lubelogger.com"
+
+[app]
+image = "ghcr.io/hargata/lubelogger:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://lubelogger.com"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/App/data"
+title = "Its database and files"
+advanced = true
+[[app.folders]]
+outside = "{data}/keys"
+inside = "/root/.aspnet/DataProtection-Keys"
+title = "Its sign-in keys"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

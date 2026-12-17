@@ -1,0 +1,57 @@
+title = "netboot.xyz"
+kind = "Server"
+about = "Starts computers on your network from the network, with a menu of many Linux installers and tools, and keeps installer files close."
+note = "Point your router's DHCP network boot setting at this server, with the file netboot.xyz.kpxe or netboot.xyz.efi."
+maker = "netboot.xyz"
+licence = "Apache-2.0"
+source = "https://github.com/netbootxyz/docker-netbootxyz"
+docs = "https://netboot.xyz/docs/docker"
+needs = ["A router where the network boot server can be set."]
+
+[app]
+image = "netbootxyz/netbootxyz:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://netboot.xyz"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 69
+inside = 69
+protocol = "udp"
+title = "TFTP"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Installer files"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Menus"
+advanced = true
+[[app.folders]]
+outside = "{data}/assets"
+inside = "/assets"
+title = "Installer files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

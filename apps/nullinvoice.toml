@@ -1,0 +1,56 @@
+title = "nullInvoice"
+kind = "Server"
+about = "Makes invoices for web shops and other programs: suppliers, tax rates and HTML templates are set on its page, and invoices are made as PDFs through its REST API."
+note = "It is two containers that belong together: nullInvoice and its MariaDB database. The first visit asks you to make the admin account. API keys are made under Admin, API Keys."
+maker = "nullata"
+licence = "Elastic-2.0"
+source = "https://github.com/nullata/nullInvoice"
+docs = "https://github.com/nullata/nullInvoice/tree/main/docs/extended"
+
+[group]
+icons = { mariadb = "mariadb" }
+project = "https://github.com/nullata/nullInvoice"
+env = '''
+PORT=8162
+DATA={data}
+DB_PASSWORD={secret}
+DB_ROOT_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  mariadb:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: nullinvoice
+      MARIADB_USER: nullinvoice
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  nullinvoice:
+    image: nullata/nullinvoice:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      TZ: ${TZ}
+      APP_PORT: "8080"
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_USER: nullinvoice
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: nullinvoice
+      QUEUE_ENABLED: "true"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    restart: unless-stopped
+'''

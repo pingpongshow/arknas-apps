@@ -1,0 +1,37 @@
+title = "ErsatzTV"
+kind = "Media"
+about = "Makes live TV channels from your own films and series, with a programme guide, for Plex, Jellyfin, Emby and IPTV players."
+note = "Add your media servers or folders on its page, then make channels and schedules."
+maker = "ErsatzTV"
+licence = "Zlib"
+source = "https://github.com/ErsatzTV/ErsatzTV"
+docs = "https://ersatztv.org/docs/"
+
+[app]
+image = "ghcr.io/ersatztv/ersatztv:latest"
+web = "http://[IP]:[PORT:8409]/"
+options = "--tmpfs /transcode"
+[app.pages]
+project = "https://ersatztv.org"
+[[app.ports]]
+outside = 8409
+inside = 8409
+protocol = "tcp"
+title = "Web page and channels"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Films and series"
+help = "Only needed for local folders; media from Plex, Jellyfin or Emby is reached through them."
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

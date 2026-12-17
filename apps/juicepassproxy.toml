@@ -1,0 +1,62 @@
+title = "JuicePass Proxy"
+kind = "Home"
+about = "Sits between an Enel X JuiceBox car charger and its cloud server, and publishes the charger's data to MQTT for Home Assistant."
+note = "The JuiceBox must send its UDP traffic to this server instead of Enel X's (by local DNS or by setting it with Update UDPC). Needs an MQTT broker."
+maker = "JuiceRescue"
+licence = "Apache-2.0"
+source = "https://github.com/JuiceRescue/juicepassproxy"
+docs = "https://github.com/JuiceRescue/juicepassproxy#readme"
+
+[app]
+image = "ghcr.io/snicker/juicepassproxy:latest"
+[app.pages]
+project = "https://github.com/JuiceRescue/juicepassproxy"
+[[app.ports]]
+outside = 8047
+inside = 8047
+protocol = "udp"
+title = "From the JuiceBox"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "JUICEBOX_LOCAL_IP"
+value = ""
+title = "JuiceBox address"
+required = true
+[[app.variables]]
+name = "UPDATE_UDPC"
+value = "false"
+title = "Update UDPC"
+help = "true points the JuiceBox at this server over telnet, again and again."
+choices = ["false", "true"]
+[[app.variables]]
+name = "JPP_HOST"
+value = ""
+title = "This server's address"
+help = "Needed when Update UDPC is true."
+[[app.variables]]
+name = "MQTT_HOST"
+value = ""
+title = "MQTT broker address"
+required = true
+[[app.variables]]
+name = "MQTT_PORT"
+value = "1883"
+title = "MQTT port"
+[[app.variables]]
+name = "MQTT_USER"
+value = ""
+title = "MQTT user name"
+[[app.variables]]
+name = "MQTT_PASS"
+value = ""
+title = "MQTT password"
+secret = true

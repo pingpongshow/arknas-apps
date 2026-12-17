@@ -1,0 +1,81 @@
+title = "Invidious"
+kind = "Media"
+about = "A private front end for YouTube: watch, search and subscribe without a Google account or ads, with playlists, subscriptions imported from YouTube, audio-only mode and an API."
+note = "It is three containers that belong together: Invidious, its companion that fetches the videos, and its database. Make your account at the first visit to keep subscriptions. Its docs advise restarting it now and then."
+maker = "iv-org"
+licence = "AGPL-3.0"
+source = "https://github.com/iv-org/invidious"
+docs = "https://docs.invidious.io"
+
+[group]
+icons = { invidious-db = "postgres" }
+project = "https://invidious.io"
+env = '''
+PORT=3052
+DATA={data}
+DB_PASSWORD={secret}
+HMAC_KEY={secret:len32}
+COMPANION_KEY={secret:len16}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  invidious:
+    image: quay.io/invidious/invidious:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    environment:
+      TZ: ${TZ}
+      INVIDIOUS_CONFIG: |
+        db:
+          dbname: invidious
+          user: kemal
+          password: ${DB_PASSWORD}
+          host: invidious-db
+          port: 5432
+        check_tables: true
+        invidious_companion:
+          - private_url: "http://invidious-companion:8282/companion"
+        invidious_companion_key: "${COMPANION_KEY}"
+        hmac_key: "${HMAC_KEY}"
+        external_port: ${PORT}
+        domain: ${HOST}
+        https_only: false
+        statistics_enabled: false
+    depends_on:
+      invidious-db:
+        condition: service_healthy
+    restart: unless-stopped
+  invidious-companion:
+    image: quay.io/invidious/invidious-companion:latest
+    environment:
+      TZ: ${TZ}
+      SERVER_SECRET_KEY: ${COMPANION_KEY}
+    cap_drop:
+      - ALL
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ${DATA}/companion:/var/tmp/youtubei.js:rw
+    restart: unless-stopped
+  invidious-db:
+    image: postgres:14
+    environment:
+      POSTGRES_DB: invidious
+      POSTGRES_USER: kemal
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kemal -d invidious"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+
+[owners]
+"companion" = "10001:65534"

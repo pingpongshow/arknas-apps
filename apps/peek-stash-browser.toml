@@ -1,0 +1,29 @@
+title = "Peek"
+kind = "Media"
+about = "A modern browser and player for a Stash library: responsive pages for scenes, performers and galleries, playlists, multiple users and adaptive-quality streaming through Stash."
+note = "Adult content. Needs Stash. Open its page and the setup wizard asks for Stash's address and API key, then makes the first user."
+maker = "carrotwaxr"
+licence = "MIT"
+source = "https://github.com/carrotwaxr/peek-stash-browser"
+docs = "https://github.com/carrotwaxr/peek-stash-browser#readme"
+
+[app]
+image = "carrotwaxr/peek-stash-browser:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/carrotwaxr/peek-stash-browser"
+[[app.ports]]
+outside = 6970
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

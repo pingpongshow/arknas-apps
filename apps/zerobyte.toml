@@ -1,0 +1,46 @@
+title = "Zerobyte"
+kind = "Files"
+about = "Backup automation built on restic: schedule encrypted, deduplicated backups of folders to local disks, S3, Google Cloud, Azure or any rclone remote, and restore in a few clicks."
+note = "Open its page and make the admin account. This setup backs up the folder mounted below and can't mount network shares itself. Keep it off the internet."
+maker = "nicotsx"
+licence = "AGPL-3.0"
+source = "https://github.com/nicotsx/zerobyte"
+docs = "https://zerobyte.app/docs/installation"
+
+[app]
+image = "ghcr.io/nicotsx/zerobyte:latest"
+web = "http://[IP]:[PORT:4096]/"
+[app.pages]
+project = "https://zerobyte.app"
+[[app.ports]]
+outside = 4096
+inside = 4096
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/zerobyte"
+title = "Settings, database and local repositories"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/mydata"
+title = "Folder to back up"
+required = true
+[[app.variables]]
+name = "BASE_URL"
+value = "http://{host}:4096"
+title = "Address you open it by"
+required = true
+[[app.variables]]
+name = "APP_SECRET"
+value = "{secret}{secret}"
+title = "Encryption secret"
+help = "Keep a copy: it encrypts the stored passwords."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

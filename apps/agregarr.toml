@@ -1,0 +1,30 @@
+title = "Agregarr"
+kind = "Media"
+about = "Keeps the Plex home screen fresh with collections from Trakt, IMDb, Letterboxd, Tautulli and Overseerr, and can fetch what is missing."
+note = "The first visit to its page signs in with Plex."
+maker = "Agregarr"
+licence = "GPL-3.0"
+source = "https://github.com/agregarr/agregarr"
+docs = "https://github.com/agregarr/agregarr#readme"
+needs = ["Plex."]
+
+[app]
+image = "agregarr/agregarr:latest"
+web = "http://[IP]:[PORT:7171]/"
+[app.pages]
+project = "https://github.com/agregarr/agregarr"
+[[app.ports]]
+outside = 7171
+inside = 7171
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Its settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

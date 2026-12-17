@@ -1,0 +1,119 @@
+title = "UglyFeed"
+kind = "Media"
+about = "Gathers news from RSS feeds, groups similar articles, has a language model rewrite each group into one article, and publishes the results as a new RSS feed."
+note = "Set the feeds and the language model (a local Ollama or an API key) in its page. Its feed is served on the API port."
+maker = "Fabrizio Salmi"
+licence = "AGPL-3.0"
+source = "https://github.com/fabriziosalmi/UglyFeed"
+docs = "https://github.com/fabriziosalmi/UglyFeed/blob/main/docs/docker.md"
+
+[app]
+image = "fabriziosalmi/uglyfeed:latest"
+web = "http://[IP]:[PORT:8501]/"
+[app.pages]
+project = "https://github.com/fabriziosalmi/UglyFeed"
+[[app.ports]]
+outside = 8503
+inside = 8501
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8023
+inside = 8001
+protocol = "tcp"
+title = "Feed and API"
+[[app.folders]]
+outside = "{data}/config.yaml"
+inside = "/app/config.yaml"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = "{data}/input"
+inside = "/app/input"
+title = "Feed list"
+advanced = true
+[[app.folders]]
+outside = "{data}/output"
+inside = "/app/output"
+title = "Grouped articles"
+advanced = true
+[[app.folders]]
+outside = "{data}/rewritten"
+inside = "/app/rewritten"
+title = "Rewritten articles"
+[[app.variables]]
+name = "PYTHONPATH"
+value = "/app"
+title = "Python path"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yaml"
+text = """
+input_feeds_path: "input/feeds.txt"
+similarity_threshold: 0.50 
+preprocessing:
+  remove_html: true 
+  lowercase: true 
+  remove_punctuation: true 
+  lemmatization: true 
+  use_stemming: false 
+  additional_stopwords: [] 
+vectorization:
+  method: 'tfidf' 
+  ngram_range: [1, 2] 
+  max_df: 0.85 
+  min_df: 0.01 
+  max_features: 5000 
+api_config:
+  selected_api: "Groq" 
+  groq_api_url: "https://api.groq.com/openai/v1"
+  groq_api_key: ""
+  groq_model: "llama3-8b-8192"
+  gemini_api_url: "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+  gemini_api_key: ""
+  gemini_model: "gemini-2.0-flash-exp" 
+folders:
+  output_folder: "output" 
+  rewritten_folder: "rewritten" 
+prompt_file: "prompt_IT.txt"
+max_items: 50 
+max_age_days: 10 
+feed_title: "UglyFeed RSS"
+feed_link: "https://github.com/fabriziosalmi/UglyFeed"
+feed_description: "A dynamically generated feed using UglyFeed."
+feed_language: "it"
+feed_self_link: "https://raw.githubusercontent.com/fabriziosalmi/UglyFeed/main/examples/uglyfeed-source-1.xml"
+author: "UglyFeed"
+category: "Technology"
+copyright: "UglyFeed"
+moderation:
+  enabled: false 
+  words_file: 'moderation/IT.txt' 
+  allow_duplicates: false 
+scheduling_enabled: false 
+scheduling_interval: 4 
+scheduling_period: hours 
+http_server_port: 8001 
+github_token: "github_token"
+gitlab_token: "gitlab_token"
+github_repo: "github_username/uglyfeed-cdn"
+gitlab_repo: "gitlab_username/uglyfeed-cdn"
+enable_github: false 
+enable_gitlab: false 
+tts_input: "rewritten"
+tts_output: "media"
+tts_language: "it"
+speed_factor: 1.25
+enable_tts: false
+"""
+[[files]]
+path = "input/feeds.txt"
+text = """
+https://raw.githubusercontent.com/fabriziosalmi/UglyFeed/main/examples/uglyfeed-source-1.xml
+"""

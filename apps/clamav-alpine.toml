@@ -1,0 +1,29 @@
+title = "ClamAV scan"
+kind = "Server"
+about = "Scans a folder for viruses with ClamAV: it updates the virus signatures, scans everything below the folder and writes the infected files into its log."
+note = "It does one scan and stops; start it again for the next scan. The result is in its log."
+maker = "tquizzle"
+licence = "MIT"
+source = "https://github.com/tquizzle/clamav-alpine"
+docs = "https://github.com/tquizzle/clamav-alpine#readme"
+
+[app]
+image = "tquinnelly/clamav-alpine:latest"
+restart = "never"
+[app.pages]
+project = "https://github.com/tquizzle/clamav-alpine"
+[[app.folders]]
+outside = ""
+inside = "/scan"
+title = "Folder to scan"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/clamav"
+title = "Virus signatures"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

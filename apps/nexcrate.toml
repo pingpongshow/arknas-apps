@@ -1,0 +1,56 @@
+title = "nexcrate"
+kind = "Downloads"
+about = "Films, series and music in one app that does the work of Radarr, Sonarr and Lidarr: several versions per title, profiles with TRaSH Guides rules, indexers and download clients."
+note = "Make the account right after the first start: until it exists, whoever reaches the page first can claim it. Mount downloads and media under one folder so hardlinks work."
+maker = "DerKezorm"
+licence = "AGPL-3.0"
+source = "https://github.com/DerKezorm/nexcrate"
+docs = "https://github.com/DerKezorm/nexcrate#readme"
+
+[app]
+image = "ghcr.io/derkezorm/nexcrate:latest"
+web = "http://[IP]:[PORT:8390]/"
+[app.pages]
+project = "https://github.com/DerKezorm/nexcrate"
+[[app.ports]]
+outside = 8390
+inside = 8390
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, key and backups"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Downloads and media"
+required = true
+[[app.variables]]
+name = "NEXCRATE_COOKIE_SECURE"
+value = "auto"
+title = "Secure cookies"
+advanced = true
+choices = ["auto", "true", "false"]
+[[app.variables]]
+name = "NEXCRATE_PUBLIC_URL"
+value = ""
+title = "Public address"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

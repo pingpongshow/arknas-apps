@@ -1,0 +1,29 @@
+title = "Deckarr"
+kind = "Media"
+about = "A phone and tablet web app for your media server apps: controls Sonarr, Radarr, Lidarr and others from one page you can add to your home screen."
+note = "Create a password on first open, then add your services in Settings."
+maker = "bjaane"
+licence = "MIT"
+source = "https://github.com/bjaane/deckarr"
+docs = "https://github.com/bjaane/deckarr#readme"
+
+[app]
+image = "ghcr.io/bjaane/deckarr:latest"
+web = "http://[IP]:[PORT:8484]/"
+[app.pages]
+project = "https://github.com/bjaane/deckarr"
+[[app.ports]]
+outside = 8484
+inside = 8484
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and keys"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,40 @@
+title = "ViniPlay"
+kind = "Media"
+about = "Watches IPTV in the browser from your M3U, Xtream Codes and EPG sources: TV guide, multi-view, recording, and transcoding with FFmpeg."
+note = "Add your channel and guide sources in its settings."
+maker = "ardoviniandrea"
+licence = "CC BY-NC-SA 4.0"
+source = "https://github.com/ardoviniandrea/ViniPlay"
+docs = "https://github.com/ardoviniandrea/ViniPlay#readme"
+
+[app]
+image = "ardovini/viniplay:latest"
+web = "http://[IP]:[PORT:8998]/"
+[app.pages]
+project = "https://github.com/ardoviniandrea/ViniPlay"
+[[app.ports]]
+outside = 8998
+inside = 8998
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, settings and logos"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/dvr"
+title = "Recordings"
+required = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

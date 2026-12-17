@@ -1,0 +1,41 @@
+title = "Video2X WebGUI"
+kind = "Media"
+about = "A web page for Video2X: AI upscaling (Real-ESRGAN, Real-CUGAN, Anime4K) and frame interpolation (RIFE) of videos on your graphics card."
+note = "Needs a graphics card with Vulkan; for Nvidia, the Nvidia driver plugin."
+maker = "sognix"
+licence = "AGPL-3.0"
+source = "https://github.com/sognix/video2x-webgui"
+docs = "https://github.com/sognix/video2x-webgui#readme"
+
+[app]
+image = "ghcr.io/sognix/video2x-webgui:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/sognix/video2x-webgui"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/videos"
+title = "Videos"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/batch"
+title = "Batch folders"
+required = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel or AMD GPU"
+advanced = true

@@ -1,0 +1,35 @@
+title = "Roon Server"
+kind = "Media"
+about = "Roon Server, the headless core of a Roon music system: it manages your library and streams to Roon players and endpoints around the house."
+note = "It isn't open source and needs a Roon subscription. Uses host networking, which its docs need for finding devices. Connect with the Roon app."
+maker = "Roon Labs"
+licence = "Proprietary, paid subscription"
+source = "https://github.com/RoonLabs/roon-docker"
+docs = "https://roonlabs.github.io/roon-docker/"
+
+[app]
+network = "host"
+image = "ghcr.io/roonlabs/roonserver:latest"
+[app.pages]
+project = "https://roon.app"
+[[app.folders]]
+outside = "{data}"
+inside = "/Roon"
+title = "Database, settings and program"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/Music"
+title = "Music"
+required = true
+[[app.variables]]
+name = "ROON_INSTALL_BRANCH"
+value = "production"
+title = "Release branch"
+advanced = true
+choices = ["production", "earlyaccess"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

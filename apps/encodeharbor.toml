@@ -1,0 +1,44 @@
+title = "EncodeHarbor"
+kind = "Media"
+about = "Compresses videos automatically with FFmpeg: watch folders, quality profiles and working hours, with progress in a web page. Originals are never overwritten."
+maker = "marcvandecoevering"
+licence = "MIT"
+source = "https://github.com/marcvandecoevering/EncodeHarbor"
+docs = "https://github.com/marcvandecoevering/EncodeHarbor#readme"
+
+[app]
+image = "ghcr.io/marcvandecoevering/encodeharbor:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--cap-drop ALL --cap-add CHOWN --cap-add SETUID --cap-add SETGID --security-opt no-new-privileges --stop-timeout 30"
+[app.pages]
+project = "https://github.com/marcvandecoevering/EncodeHarbor"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Queue and settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/work"
+inside = "/work"
+title = "Working space"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/input"
+title = "Input videos"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/output"
+title = "Output videos"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

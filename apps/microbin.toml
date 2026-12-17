@@ -1,0 +1,56 @@
+title = "MicroBin"
+kind = "Files"
+about = "Shares text, code, files and short links by link, with expiry, passwords and QR codes."
+note = "Anyone who reaches it can upload, unless Uploader password is set. Its admin page is at /admin."
+show = ["MICROBIN_ADMIN_PASSWORD", "MICROBIN_UPLOADER_PASSWORD"]
+maker = "MicroBin"
+licence = "BSD-3-Clause"
+source = "https://github.com/szabodanika/microbin"
+docs = "https://microbin.eu/docs/intro"
+
+[app]
+image = "danielszabo99/microbin:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://microbin.eu"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/microbin_data"
+title = "Shared items"
+advanced = true
+[[app.variables]]
+name = "MICROBIN_ADMIN_USERNAME"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "MICROBIN_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+help = "It was made up for you. Keep a copy."
+secret = true
+[[app.variables]]
+name = "MICROBIN_UPLOADER_PASSWORD"
+value = "{secret}"
+title = "Uploader password"
+help = "Needed to upload. It was made up for you; empty lets anyone upload."
+secret = true
+[[app.variables]]
+name = "MICROBIN_PUBLIC_PATH"
+value = "http://{host}:8080/"
+title = "Its address"
+[[app.variables]]
+name = "MICROBIN_QR"
+value = "true"
+title = "QR codes"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

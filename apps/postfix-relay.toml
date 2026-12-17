@@ -1,0 +1,54 @@
+title = "Postfix Relay"
+kind = "Server"
+about = "Passes mail from programs at home on to the internet or to your mail provider, with DKIM signing."
+note = "Programs send to this server at port 25 without a password, so only devices at home may use it. Set your provider with POSTFIX_relayhost and the variables in its docs."
+maker = "postfix-relay"
+licence = "MIT"
+source = "https://github.com/wader/postfix-relay"
+docs = "https://github.com/wader/postfix-relay#readme"
+
+[app]
+image = "mwader/postfix-relay:latest"
+[app.pages]
+project = "https://www.postfix.org"
+[[app.ports]]
+outside = 25
+inside = 25
+protocol = "tcp"
+title = "For programs"
+[[app.folders]]
+outside = "{data}/spool"
+inside = "/var/spool/postfix"
+title = "Mail waiting"
+advanced = true
+[[app.folders]]
+outside = "{data}/dkim"
+inside = "/etc/opendkim/keys"
+title = "DKIM keys"
+advanced = true
+[[app.variables]]
+name = "POSTFIX_myhostname"
+value = ""
+title = "Its full name"
+help = "Such as smtp.example.org."
+required = true
+[[app.variables]]
+name = "POSTFIX_mynetworks"
+value = "127.0.0.0/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16"
+title = "Who may send"
+advanced = true
+[[app.variables]]
+name = "POSTFIX_relayhost"
+value = ""
+title = "Mail provider"
+help = "Such as [smtp.example.org]:587; empty sends directly."
+[[app.variables]]
+name = "OPENDKIM_DOMAINS"
+value = ""
+title = "Domains to sign"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

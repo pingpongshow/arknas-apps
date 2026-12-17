@@ -1,0 +1,33 @@
+title = "Hivekeep"
+kind = "Home"
+about = "A team of persistent personal AI agents on your own server, each with its own memory, tools and schedule, that you talk to on the web or through WhatsApp, Telegram and other chats."
+note = "Needs an AI provider key or account. Set Its address to how you open it. Linking WhatsApp uses an unofficial client that signs in to your personal account."
+maker = "MarlBurroW"
+licence = "MIT"
+source = "https://github.com/MarlBurroW/hivekeep"
+docs = "https://github.com/MarlBurroW/hivekeep#readme"
+
+[app]
+image = "ghcr.io/marlburrow/hivekeep:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/MarlBurroW/hivekeep"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database, vault and workspaces"
+advanced = true
+[[app.variables]]
+name = "PUBLIC_URL"
+value = "http://{host}:3000"
+title = "Its address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

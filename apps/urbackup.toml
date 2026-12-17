@@ -1,0 +1,62 @@
+title = "UrBackup"
+kind = "Server"
+about = "Backs up the files and whole disks of the computers at home to this server, at set times."
+note = "Install the UrBackup client on each computer. Clients in the home find it by themselves only with the server's own network; otherwise give them its address. Set a password at Settings."
+maker = "UrBackup"
+licence = "AGPL-3.0"
+source = "https://github.com/uroni/urbackup_backend"
+docs = "https://www.urbackup.org/administration_manual.html"
+
+[app]
+image = "uroni/urbackup-server:latest"
+web = "http://[IP]:[PORT:55414]/"
+[app.pages]
+project = "https://www.urbackup.org"
+[[app.ports]]
+outside = 55414
+inside = 55414
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 55413
+inside = 55413
+protocol = "tcp"
+title = "For clients"
+[[app.ports]]
+outside = 55415
+inside = 55415
+protocol = "tcp"
+title = "For clients over the internet"
+advanced = true
+[[app.ports]]
+outside = 35623
+inside = 35623
+protocol = "udp"
+title = "To be found"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/var/urbackup"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/backups"
+title = "Backups"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

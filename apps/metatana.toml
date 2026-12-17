@@ -1,0 +1,33 @@
+title = "MetaTana"
+kind = "Media"
+about = "Turns the film, TV and anime folders you already have into a clean media library: identifies each title, fills in artwork and details, and shows what is missing."
+maker = "MetaTana"
+licence = "Proprietary"
+source = "https://metatana.com"
+docs = "https://metatana.com"
+
+[app]
+image = "ghcr.io/metatana/metatana-app:stable"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://metatana.com"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database, settings and thumbnails"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

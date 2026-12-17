@@ -1,0 +1,50 @@
+title = "AllDebrid Client"
+kind = "Downloads"
+about = "Sends magnets and torrent files to your AllDebrid account and downloads the finished files to your server with built-in aria2, with a watch folder, Jackett search and a qBittorrent-compatible API for Sonarr and Radarr."
+note = "Signs in to your AllDebrid account, which is paid; enter its API key under Settings on its page."
+maker = "kroeberd"
+licence = "MIT"
+source = "https://github.com/kroeberd/alldebrid-client"
+docs = "https://github.com/kroeberd/alldebrid-client#readme"
+
+[app]
+image = "kroeberd/alldebrid-client:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/kroeberd/alldebrid-client"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/download"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

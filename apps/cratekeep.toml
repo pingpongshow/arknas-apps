@@ -1,0 +1,39 @@
+title = "Cratekeep"
+kind = "Media"
+about = "A web interface for a beets music library: review MusicBrainz matches, import music from an inbox, and edit metadata and tags."
+maker = "kylejschultz"
+licence = "GPL-3.0"
+source = "https://github.com/kylejschultz/cratekeep"
+docs = "https://github.com/kylejschultz/cratekeep#readme"
+
+[app]
+image = "ghcr.io/kylejschultz/cratekeep:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8788]/"
+[app.pages]
+project = "https://github.com/kylejschultz/cratekeep"
+[[app.ports]]
+outside = 8788
+inside = 8788
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data/config"
+title = "Config and databases"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data/inbox"
+title = "Inbox"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/data/library"
+title = "Music library"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

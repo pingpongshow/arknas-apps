@@ -1,0 +1,29 @@
+title = "Reddit Chat Bridge"
+kind = "Server"
+about = "Bridges Reddit Chat and a private Discord server: Reddit DMs land in their own Discord channels, and replies go back to Reddit."
+note = "Create the admin account and connect Reddit and Discord on its page."
+maker = "mmenanno"
+licence = "MIT"
+source = "https://github.com/mmenanno/reddit_chat_bridge"
+docs = "https://github.com/mmenanno/reddit_chat_bridge#readme"
+
+[app]
+image = "ghcr.io/mmenanno/reddit_chat_bridge:latest"
+web = "http://[IP]:[PORT:4567]/"
+[app.pages]
+project = "https://github.com/mmenanno/reddit_chat_bridge"
+[[app.ports]]
+outside = 4567
+inside = 4567
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/state"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,45 @@
+title = "GoogleFindMyTools Web UI"
+kind = "Home"
+about = "Signs in to your Google account, polls your Find Hub trackers and Android phones, and forwards each new location to your own Traccar or similar server, from a web page."
+note = "Signs in to your Google account. Sign in from its Config page."
+maker = "P6g9YHK6"
+licence = "GPL-3.0"
+source = "https://github.com/P6g9YHK6/GoogleFindMyToolsWebUi"
+docs = "https://github.com/P6g9YHK6/GoogleFindMyToolsWebUi#readme"
+
+[app]
+image = "ghcr.io/p6g9yhk6/googlefindmytools:latest"
+web = "http://[IP]:[PORT:4321]/"
+options = "--shm-size 1g --tmpfs /run/gfmt-browser:rw,exec,nosuid,size=1g"
+[app.pages]
+project = "https://github.com/P6g9YHK6/GoogleFindMyToolsWebUi"
+[[app.ports]]
+outside = 4321
+inside = 4321
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Sign-in tokens and settings"
+advanced = true
+[[app.variables]]
+name = "HTTP_USER"
+value = "admin"
+title = "Page user"
+[[app.variables]]
+name = "HTTP_PASSWORD"
+value = ""
+title = "Page password"
+secret = true
+[[app.variables]]
+name = "SECRETS_ENCRYPTION_KEY"
+value = "{secret}{secret}"
+title = "Encryption key for stored sign-ins"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,49 @@
+title = "JustDNS"
+kind = "Server"
+about = "A filtering DNS resolver for your whole network: blocks ads, trackers and malware, with a privacy dashboard of which companies each device contacts."
+note = "Open the HTTPS port; a first-run wizard sets up the admin account. Keep the keys folder in your backups."
+maker = "bonderaustriaat"
+licence = "AGPL-3.0"
+source = "https://github.com/bonderaustriaat/justdns"
+docs = "https://github.com/bonderaustriaat/justdns#readme"
+
+[app]
+image = "ghcr.io/bonderaustriaat/justdns:latest"
+web = "https://[IP]:[PORT:9443]/"
+[app.pages]
+project = "https://github.com/bonderaustriaat/justdns"
+[[app.ports]]
+outside = 9443
+inside = 9443
+protocol = "tcp"
+title = "Web page (HTTPS)"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page (HTTP)"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "udp"
+title = "Name server"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "tcp"
+title = "Name server"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Query log, lists and settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/keys"
+inside = "/keys"
+title = "Encryption key"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

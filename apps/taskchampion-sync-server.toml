@@ -1,0 +1,34 @@
+title = "TaskChampion Sync Server"
+kind = "Server"
+about = "The official sync server for Taskwarrior 3: keeps tasks in step across devices, encrypted on each device before they're sent."
+note = "Set Taskwarrior's sync.server.url to this server's address and port 8058."
+maker = "Gothenburg Bit Factory"
+licence = "MIT"
+source = "https://github.com/GothenburgBitFactory/taskchampion-sync-server"
+docs = "https://gothenburgbitfactory.org/taskchampion-sync-server/"
+
+[app]
+image = "ghcr.io/gothenburgbitfactory/taskchampion-sync-server:latest"
+[app.pages]
+project = "https://gothenburgbitfactory.org/taskchampion-sync-server/"
+[[app.ports]]
+outside = 8058
+inside = 8080
+protocol = "tcp"
+title = "Sync"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/taskchampion-sync-server"
+title = "Task data"
+advanced = true
+[[app.variables]]
+name = "CLIENT_ID"
+value = ""
+title = "Allowed client IDs"
+help = "Empty allows any; or a comma-separated list."
+advanced = true
+[[app.variables]]
+name = "LISTEN"
+value = "0.0.0.0:8080"
+title = "Listen address"
+advanced = true

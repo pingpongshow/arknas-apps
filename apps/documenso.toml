@@ -1,0 +1,85 @@
+title = "Documenso"
+kind = "Files"
+about = "Sends documents to be signed and signs them: people sign in the browser by link, and each finished PDF is sealed with a digital signature and an audit log."
+note = "It is two containers that belong together: Documenso and its database. Its signing certificate is made for it at install (self-signed, ten years). It sends sign-up checks and signing requests by e-mail, so it needs an SMTP server; sign up at the first visit."
+maker = "Documenso"
+licence = "AGPL-3.0"
+source = "https://github.com/documenso/documenso"
+docs = "https://docs.documenso.com/developers/self-hosting"
+needs = ["An e-mail account it can send from (SMTP)."]
+
+[group]
+icons = { db = "postgres" }
+project = "https://documenso.com"
+env = '''
+PORT=3122
+DATA={data}
+TZ={zone}
+DB_PASSWORD={secret}
+NEXTAUTH_SECRET={secret:len48}
+ENCRYPTION_KEY={secret:len48}
+ENCRYPTION_SECONDARY_KEY={secret:len48}
+WEBAPP_URL=http://{host}:3122
+SIGNING_PASSPHRASE={secret:len24#PASS}
+SIGNING_P12={secret:cert:Documenso#sign.p12:PASS}
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USERNAME=
+SMTP_PASSWORD=
+SMTP_FROM_ADDRESS=
+'''
+asks = [
+  { name = "SMTP_HOST", title = "SMTP server", kind = "text", help = "Such as smtp.example.com." },
+  { name = "SMTP_PORT", title = "SMTP port", kind = "text", help = "587 for STARTTLS, 465 for TLS." },
+  { name = "SMTP_USERNAME", title = "SMTP user name", kind = "text", optional = true },
+  { name = "SMTP_PASSWORD", title = "SMTP password", kind = "secret", optional = true },
+  { name = "SMTP_FROM_ADDRESS", title = "Sender address", kind = "text", help = "Such as documenso@example.com." },
+]
+compose = '''
+services:
+  documenso:
+    image: documenso/documenso:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      PORT: "3000"
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      NEXT_PRIVATE_ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      NEXT_PRIVATE_ENCRYPTION_SECONDARY_KEY: ${ENCRYPTION_SECONDARY_KEY}
+      NEXT_PUBLIC_WEBAPP_URL: ${WEBAPP_URL}
+      NEXT_PRIVATE_INTERNAL_WEBAPP_URL: http://localhost:3000
+      NEXT_PRIVATE_DATABASE_URL: postgresql://documenso:${DB_PASSWORD}@db:5432/documenso
+      NEXT_PRIVATE_DIRECT_DATABASE_URL: postgresql://documenso:${DB_PASSWORD}@db:5432/documenso
+      NEXT_PUBLIC_UPLOAD_TRANSPORT: database
+      NEXT_PRIVATE_SMTP_TRANSPORT: smtp-auth
+      NEXT_PRIVATE_SMTP_HOST: ${SMTP_HOST}
+      NEXT_PRIVATE_SMTP_PORT: ${SMTP_PORT}
+      NEXT_PRIVATE_SMTP_USERNAME: ${SMTP_USERNAME}
+      NEXT_PRIVATE_SMTP_PASSWORD: ${SMTP_PASSWORD}
+      NEXT_PRIVATE_SMTP_FROM_NAME: Documenso
+      NEXT_PRIVATE_SMTP_FROM_ADDRESS: ${SMTP_FROM_ADDRESS}
+      NEXT_PRIVATE_SIGNING_TRANSPORT: local
+      NEXT_PRIVATE_SIGNING_LOCAL_FILE_CONTENTS: ${SIGNING_P12}
+      NEXT_PRIVATE_SIGNING_PASSPHRASE: ${SIGNING_PASSPHRASE}
+      TZ: ${TZ}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: documenso
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: documenso
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U documenso -d documenso"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''

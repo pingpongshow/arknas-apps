@@ -1,0 +1,45 @@
+title = "Hindsight"
+kind = "Server"
+about = "A memory server for AI agents: it keeps what agents learn across sessions and recalls it for later tasks, with a web console and an API, using any of 25+ AI providers or a local model."
+note = "Set the AI provider and its key. The console is on the web page; agents and clients connect to the API port. It has no sign-in of its own, so keep it on the home network."
+maker = "Hindsight AI"
+licence = "MIT"
+source = "https://github.com/hindsightai/hindsight"
+docs = "https://hindsight.ai/oss/developer/configuration"
+
+[app]
+image = "ghcr.io/vectorize-io/hindsight:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:9999]/"
+[app.pages]
+project = "https://hindsight.ai"
+[[app.ports]]
+outside = 9999
+inside = 9999
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8888
+inside = 8888
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/hindsight/.pg0"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "HINDSIGHT_API_LLM_PROVIDER"
+value = "openai"
+title = "AI provider"
+help = "For example openai, anthropic, gemini, groq or ollama."
+[[app.variables]]
+name = "HINDSIGHT_API_LLM_API_KEY"
+value = ""
+title = "AI provider key"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

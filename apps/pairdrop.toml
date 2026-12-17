@@ -1,0 +1,47 @@
+title = "PairDrop"
+kind = "Files"
+about = "Sends files and text between your phones and computers in the browser, like AirDrop, directly from device to device."
+maker = "PairDrop"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/schlagmichdoch/PairDrop"
+docs = "https://github.com/schlagmichdoch/PairDrop/tree/master/docs"
+
+[app]
+image = "lscr.io/linuxserver/pairdrop:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://pairdrop.net"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "WS_FALLBACK"
+value = "false"
+title = "Relay through the server"
+help = "true sends files through the server when devices can't reach each other."
+choices = ["false", "true"]
+[[app.variables]]
+name = "RATE_LIMIT"
+value = "false"
+title = "Limit requests"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

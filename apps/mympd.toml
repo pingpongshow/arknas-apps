@@ -1,0 +1,61 @@
+title = "myMPD"
+kind = "Media"
+about = "A fast, phone-friendly web client for the Music Player Daemon (MPD): browse and search the library, playlists, album art, lyrics, a jukebox mode and scripts."
+note = "It needs an MPD server; set its address below or later under MPD connection. Mount the same music folder MPD uses, at the same path, for cover art and lyrics."
+maker = "jcorporation"
+licence = "GPL-3.0"
+source = "https://github.com/jcorporation/myMPD"
+docs = "https://jcorporation.github.io/myMPD/"
+
+[app]
+image = "ghcr.io/jcorporation/mympd/mympd:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://jcorporation.github.io/myMPD/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8443
+inside = 8443
+protocol = "tcp"
+title = "Web page, HTTPS"
+advanced = true
+[[app.folders]]
+outside = "{data}/workdir"
+inside = "/var/lib/mympd"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/var/cache/mympd"
+title = "Cache"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/var/lib/mpd/music"
+title = "Music (read-only)"
+required = true
+read_only = true
+[[app.variables]]
+name = "MPD_HOST"
+value = ""
+title = "MPD address"
+help = "Host name or IP of the MPD server; it can also be set on its page later."
+[[app.variables]]
+name = "MPD_PORT"
+value = "6600"
+title = "MPD port"
+[[app.variables]]
+name = "MYMPD_MYMPD_URI"
+value = "http://{host}:8080"
+title = "Address of its page"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

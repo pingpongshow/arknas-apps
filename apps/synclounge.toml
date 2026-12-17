@@ -1,0 +1,31 @@
+title = "SyncLounge"
+kind = "Media"
+about = "Lets friends watch Plex together, in step, from different places, with a chat."
+note = "Anyone who reaches it can use it; list who may in Allowed users."
+maker = "SyncLounge"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://github.com/synclounge/synclounge"
+docs = "https://docs.linuxserver.io/images/docker-synclounge/"
+needs = ["Plex."]
+
+[app]
+image = "lscr.io/linuxserver/synclounge:latest"
+web = "http://[IP]:[PORT:8088]/"
+[app.pages]
+project = "https://synclounge.tv"
+[[app.ports]]
+outside = 8088
+inside = 8088
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "AUTH_LIST"
+value = ""
+title = "Allowed users"
+help = "Plex names, e-mail addresses or Plex servers, with commas. Empty lets anyone in."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

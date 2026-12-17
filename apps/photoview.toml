@@ -1,0 +1,63 @@
+title = "Photoview"
+kind = "Media"
+about = "A photo gallery for the folders of pictures and videos on your server, with faces, places, albums and sharing."
+note = "The first visit to its page makes the administrator; give /photos as the photo path."
+maker = "Photoview"
+licence = "AGPL-3.0"
+source = "https://github.com/photoview/photoview"
+docs = "https://photoview.github.io/en/docs/"
+
+[app]
+image = "photoview/photoview:2"
+user = "99:100"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://photoview.github.io"
+[[app.ports]]
+outside = 8167
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = ""
+inside = "/photos"
+title = "Pictures"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/home/photoview/media-cache"
+title = "Thumbnails"
+advanced = true
+[[app.folders]]
+outside = "{data}/db"
+inside = "/home/photoview/database"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "PHOTOVIEW_DATABASE_DRIVER"
+value = "sqlite"
+title = "Kind of database"
+advanced = true
+[[app.variables]]
+name = "PHOTOVIEW_SQLITE_PATH"
+value = "/home/photoview/database/photoview.db"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "PHOTOVIEW_LISTEN_IP"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "MAPBOX_TOKEN"
+value = ""
+title = "Mapbox token"
+help = "For maps; optional."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

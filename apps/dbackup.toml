@@ -1,0 +1,55 @@
+title = "DBackup"
+kind = "Server"
+about = "Backs up databases (MySQL, MariaDB, PostgreSQL, MongoDB, SQLite and more) and folders on a schedule, encrypted and compressed, to local disks or the cloud, and restores them."
+note = "The page uses its own certificate. The first visit makes the admin account."
+maker = "Skyfay"
+licence = "GPL-3.0"
+source = "https://github.com/Skyfay/DBackup"
+docs = "https://docs.dbackup.app/user-guide/installation"
+
+[app]
+image = "skyfay/dbackup:latest"
+web = "https://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://dbackup.app"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/backups"
+title = "Local backups"
+[[app.variables]]
+name = "ENCRYPTION_KEY"
+value = ""
+title = "Encryption key"
+help = "64 hex characters, for example from: openssl rand -hex 32. Keep a copy; backups need it."
+secret = true
+required = true
+[[app.variables]]
+name = "BETTER_AUTH_SECRET"
+value = "{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "BETTER_AUTH_URL"
+value = "https://{host}:3000"
+title = "Its address"
+[[app.variables]]
+name = "TRUSTED_PROXIES"
+value = "none"
+title = "Reverse proxies in front"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

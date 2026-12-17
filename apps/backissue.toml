@@ -1,0 +1,56 @@
+title = "BackIssue"
+kind = "Media"
+about = "A comic library manager: follow series, download new issues as they come out through built-in sources or your download client, tag them with metadata and keep the library tidy."
+note = "Open its page to make the first account, then add /comics under Settings, Library."
+maker = "backissueapp"
+licence = "GPL-3.0"
+source = "https://github.com/backissueapp/backissue"
+docs = "https://backissue.app"
+
+[app]
+image = "ghcr.io/backissueapp/backissue:latest"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://backissue.app"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/comics"
+title = "Comics"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Finished downloads"
+required = true
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "022"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

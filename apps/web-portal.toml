@@ -1,0 +1,35 @@
+title = "Web Portal"
+kind = "Home"
+about = "A personal start page built from widgets: links, groups, search, clocks, RSS and more through plugins, with optional user accounts."
+note = "Open its page; a setup wizard makes the admin account."
+maker = "enchant97"
+licence = "AGPL-3.0"
+source = "https://github.com/enchant97/web-portal"
+docs = "https://github.com/enchant97/web-portal/blob/main/docs/users/install.md"
+
+[app]
+image = "ghcr.io/enchant97/web-portal:2"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/enchant97/web-portal"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and uploads"
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

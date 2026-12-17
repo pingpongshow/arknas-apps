@@ -1,0 +1,44 @@
+title = "CookDex"
+kind = "Home"
+about = "Keeps a Mealie recipe library tidy: a health score, finds duplicates, non-recipes, messy names and missing categories, organizes tags, foods and units, imports recipes from sites you choose, and runs scheduled backups and checks."
+note = "Open its page (https, with a certificate of its own, so the browser warns once), make the first admin account and connect Mealie. Changes are previewed and backed up first."
+maker = "thekannen"
+licence = "AGPL-3.0"
+source = "https://github.com/thekannen/cookdex"
+docs = "https://knownframe.com/cookdex/docs/getting-started/"
+
+[app]
+image = "ghcr.io/thekannen/cookdex:latest"
+web = "https://[IP]:[PORT:4820]/cookdex"
+[app.pages]
+project = "https://knownframe.com/cookdex/docs/"
+[[app.ports]]
+outside = 4820
+inside = 4820
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/app/cache"
+title = "Settings and cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/reports"
+inside = "/app/reports"
+title = "Reports"
+advanced = true
+[[app.variables]]
+name = "WEB_BIND_PORT"
+value = "4820"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

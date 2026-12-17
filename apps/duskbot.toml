@@ -1,0 +1,45 @@
+title = "dusk bot"
+kind = "Server"
+about = "AI bots you text like contacts: each has its own memory, files, a browser it can drive and scheduled routines, running on your AI subscriptions or API keys."
+note = "Free for personal use; commercial use needs a licence from its makers. Set it up on its page on first open."
+maker = "dusk bot"
+licence = "PolyForm-Noncommercial-1.0.0"
+source = "https://github.com/DuskBotAI/duskbot"
+docs = "https://dusk.bot/docs"
+
+[app]
+image = "ghcr.io/duskbotai/duskbot:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--init --shm-size 512m"
+[app.pages]
+project = "https://dusk.bot"
+[[app.ports]]
+outside = 8799
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Bots, chats and files"
+advanced = true
+[[app.variables]]
+name = "DUSK_PUBLIC_URL"
+value = ""
+title = "Public HTTPS address"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,46 @@
+title = "nexmail"
+kind = "Home"
+about = "A web mail client that brings several IMAP mailboxes together, with tasks and tags, in one container with one SQLite file."
+note = "The first visit makes the operator account and asks for the setup code set below."
+show = ["NEXMAIL_SETUP_TOKEN"]
+maker = "DerKezorm"
+licence = "AGPL-3.0"
+source = "https://github.com/DerKezorm/nexmail"
+docs = "https://github.com/DerKezorm/nexmail#readme"
+
+[app]
+image = "ghcr.io/derkezorm/nexmail:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/DerKezorm/nexmail"
+[[app.ports]]
+outside = 5174
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "NEXMAIL_SETUP_TOKEN"
+value = "{secret}"
+title = "Setup code"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

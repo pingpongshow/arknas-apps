@@ -1,0 +1,36 @@
+title = "TeamCity"
+kind = "Server"
+about = "Builds, tests and delivers code from your repositories, with build chains and many tools built in."
+note = "The first visit to its page sets it up. It needs build agents to do the work. It is free for up to 3 agents and 100 build settings."
+maker = "JetBrains"
+licence = "Proprietary, free for small use"
+source = "https://hub.docker.com/r/jetbrains/teamcity-server"
+docs = "https://www.jetbrains.com/help/teamcity/"
+needs = ["At least 4 GB of memory.", "A TeamCity build agent."]
+
+[app]
+image = "jetbrains/teamcity-server:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8111]/"
+[app.pages]
+project = "https://www.jetbrains.com/teamcity/"
+[[app.ports]]
+outside = 8111
+inside = 8111
+protocol = "tcp"
+title = "Web page and agents"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data/teamcity_server/datadir"
+title = "Its settings and builds"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/opt/teamcity/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

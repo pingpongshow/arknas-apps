@@ -1,0 +1,51 @@
+title = "Ampache"
+kind = "Media"
+about = "Streams your music and videos to the browser and to many apps, with playlists, sharing and Subsonic support."
+note = "The first visit to its page runs the setup. Its database is inside the container: give localhost, the name admin and the database password below."
+maker = "Ampache"
+licence = "AGPL-3.0"
+source = "https://github.com/ampache/ampache-docker"
+docs = "https://github.com/ampache/ampache/wiki"
+
+[app]
+image = "ampache/ampache:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://ampache.org"
+[[app.ports]]
+outside = 8186
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Music"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/var/www/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/mysql"
+inside = "/var/lib/mysql"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "MYSQL_USER"
+value = "admin"
+title = "Database name to sign in with"
+advanced = true
+[[app.variables]]
+name = "MYSQL_PASS"
+value = "{secret}"
+title = "Database password"
+help = "For the setup. It was made up for you."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

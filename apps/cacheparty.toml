@@ -1,0 +1,62 @@
+title = "CacheParty"
+kind = "Downloads"
+about = "Keeps a copy of game and update downloads (Steam, Battle.net, Epic, Riot, Xbox and more) as a single program that works like Lancache, with a page that shows what was kept."
+note = "It gets an address of its own at home and answers on its ports 80 and 443 there. Devices use it only when their name server sends the game shops' names to that address, as Lancache DNS does. Use an empty cache folder; it can't read Lancache's cache."
+show = ["DASHBOARD_PASSWORD"]
+maker = "antiremy"
+licence = "MIT"
+source = "https://github.com/antiremy/CacheParty"
+docs = "https://github.com/antiremy/CacheParty/blob/main/docs/configuration.md"
+needs = ["A home network in Docker's settings.", "A name server that sends the game shops to it, such as Lancache DNS.", "A large empty folder for the cache."]
+
+[app]
+image = "ghcr.io/antiremy/cacheparty:latest"
+home = true
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/antiremy/CacheParty"
+[[app.ports]]
+outside = 80
+inside = 80
+protocol = "tcp"
+title = "Downloads"
+[[app.ports]]
+outside = 443
+inside = 443
+protocol = "tcp"
+title = "Secure downloads (passed through)"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/data/cache"
+title = "Cache"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its logs, settings and statistics"
+advanced = true
+[[app.variables]]
+name = "DASHBOARD_PASSWORD"
+value = "{secret}"
+title = "Password for changes on its page"
+help = "It was made up for you. Without it the page only shows."
+secret = true
+[[app.variables]]
+name = "CACHE_DISK_SIZE"
+value = "1000g"
+title = "Largest size of the cache"
+[[app.variables]]
+name = "UPSTREAM_DNS"
+value = "8.8.8.8 8.8.4.4"
+title = "Name servers it asks"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,47 @@
+title = "GameVault"
+kind = "Games"
+about = "Your own game library server: put your DRM-free PC games in a folder, and friends browse, download and start them in the GameVault client for Windows."
+note = "Register in the client; to make that account the admin, put its name below and restart."
+maker = "Phalcode"
+licence = "CC BY-NC-SA 4.0"
+source = "https://github.com/Phalcode/gamevault-backend"
+docs = "https://gamevau.lt/docs/server/setup/docker-compose"
+
+[app]
+image = "phalcode/gamevault-backend:latest"
+[app.pages]
+project = "https://gamevau.lt"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "For the client"
+[[app.folders]]
+outside = ""
+inside = "/files"
+title = "Games"
+required = true
+[[app.folders]]
+outside = "{data}/media"
+inside = "/media"
+title = "Cover art and pictures"
+advanced = true
+[[app.folders]]
+outside = "{data}/db"
+inside = "/db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "DB_SYSTEM"
+value = "SQLITE"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "SERVER_ADMIN_USERNAME"
+value = ""
+title = "Admin account name"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

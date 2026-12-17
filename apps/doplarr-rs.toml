@@ -1,0 +1,35 @@
+title = "Doplarr_rs"
+kind = "Media"
+about = "A Discord bot for asking for films and series: people request them in chat and it adds them to Sonarr, Radarr or Seerr."
+note = "It has no page of its own. At the first start it writes config.toml in its folder; stop it, fill in the Discord bot token and the addresses and keys there, and start it again."
+maker = "activexray"
+packer = "LinuxServer.io"
+licence = "Apache-2.0"
+source = "https://github.com/activexray/doplarr_rs"
+docs = "https://docs.linuxserver.io/images/docker-doplarr_rs"
+
+[app]
+image = "lscr.io/linuxserver/doplarr_rs:latest"
+[app.pages]
+project = "https://github.com/activexray/doplarr_rs"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its config.toml"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

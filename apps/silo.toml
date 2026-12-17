@@ -1,0 +1,45 @@
+title = "Silo"
+kind = "Files"
+about = "An S3-compatible object store with a web console, a maintained fork of the open-source MinIO server."
+note = "Sign in as admin with the password made up for you."
+maker = "Pigsty"
+licence = "AGPL-3.0"
+source = "https://github.com/pgsty/silo"
+docs = "https://silo.pgsty.com"
+
+[app]
+image = "pgsty/silo:latest"
+web = "http://[IP]:[PORT:9007]/"
+command = "server /data --console-address :9001"
+[app.pages]
+project = "https://silo.pgsty.com"
+[[app.ports]]
+outside = 9006
+inside = 9000
+protocol = "tcp"
+title = "S3 API"
+[[app.ports]]
+outside = 9007
+inside = 9001
+protocol = "tcp"
+title = "Web console"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "The objects"
+[[app.variables]]
+name = "MINIO_ROOT_USER"
+value = "admin"
+title = "User"
+[[app.variables]]
+name = "MINIO_ROOT_PASSWORD"
+value = "{secret}"
+title = "Password"
+help = "It was made up for you."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

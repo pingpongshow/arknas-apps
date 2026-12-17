@@ -1,0 +1,47 @@
+title = "sing-box"
+kind = "Server"
+about = "A universal proxy platform: SOCKS, HTTP, Shadowsocks, VMess, VLESS, Trojan, Hysteria, WireGuard and more, with rule-based routing and its own DNS."
+note = "No web page. It starts as a plain SOCKS and HTTP proxy on port 1082 that goes straight out; set your own inbounds, outbounds and rules in config.json in its folder, then restart it. Only use it on your home network: the starting proxy has no password."
+maker = "SagerNet"
+licence = "GPL-3.0-or-later"
+source = "https://github.com/SagerNet/sing-box"
+docs = "https://sing-box.sagernet.org/configuration/"
+
+[app]
+image = "ghcr.io/sagernet/sing-box:latest"
+command = "-D /var/lib/sing-box -C /etc/sing-box/ run"
+[app.pages]
+project = "https://sing-box.sagernet.org"
+[[app.ports]]
+outside = 1082
+inside = 1080
+protocol = "tcp"
+title = "Proxy (SOCKS and HTTP)"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/sing-box"
+title = "Settings"
+[[app.folders]]
+outside = "{data}/state"
+inside = "/var/lib/sing-box"
+title = "State"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config/config.json"
+text = """
+{
+  "log": { "level": "info" },
+  "inbounds": [
+    { "type": "mixed", "tag": "mixed-in", "listen": "::", "listen_port": 1080 }
+  ],
+  "outbounds": [
+    { "type": "direct", "tag": "direct" }
+  ]
+}
+"""

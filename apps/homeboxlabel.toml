@@ -1,0 +1,27 @@
+title = "HomeboxLabel"
+kind = "Home"
+about = "A label service for Homebox that makes 4 by 6 inch location labels, keeps compact item labels, and adds QR links back to Homebox."
+note = "Point Homebox's external label service at this app's port."
+maker = "kevinatlee"
+licence = "MIT"
+source = "https://github.com/kevinatlee/HomeboxLabel"
+docs = "https://github.com/kevinatlee/HomeboxLabel#readme"
+
+[app]
+image = "ghcr.io/kevinatlee/homeboxlabel:latest"
+[app.pages]
+project = "https://github.com/kevinatlee/HomeboxLabel"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Label service"
+[[app.variables]]
+name = "PUBLIC_BASE_URL"
+value = ""
+title = "Homebox public address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,50 @@
+title = "Analysarr"
+kind = "Media"
+about = "A health dashboard for a media stack: brings together Emby or Jellyfin, Sonarr, Radarr, your torrent client and optionally Seerr and cross-seed to show what is missing, stuck, unseeded or orphaned."
+note = "Mount the same media and downloads folder at /data as your other media apps use."
+maker = "sec844"
+licence = "AGPL-3.0"
+source = "https://github.com/sec844/analysarr"
+docs = "https://github.com/sec844/analysarr#readme"
+
+[app]
+image = "ghcr.io/sec844/analysarr:latest"
+web = "http://[IP]:[PORT:1818]/"
+[app.pages]
+project = "https://github.com/sec844/analysarr"
+[[app.ports]]
+outside = 1818
+inside = 1818
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Media and downloads"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "DATABASE_PATH"
+value = "/config/analysarr.db"
+title = "Database path"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

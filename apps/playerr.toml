@@ -1,0 +1,34 @@
+title = "Playerr"
+kind = "Downloads"
+about = "Manages a video game library like Sonarr does series: scans your games, adds IGDB and Steam details, and searches your indexers through Prowlarr or Jackett for your download client."
+note = "Add indexers and a download client in its settings."
+maker = "Maikboarder"
+licence = "MIT"
+source = "https://github.com/Maikboarder/Playerr"
+docs = "https://github.com/Maikboarder/Playerr#readme"
+
+[app]
+image = "maikboarder/playerr:latest"
+web = "http://[IP]:[PORT:2727]/"
+[app.pages]
+project = "https://github.com/Maikboarder/Playerr"
+[[app.ports]]
+outside = 2727
+inside = 2727
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Games"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

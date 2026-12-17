@@ -1,0 +1,54 @@
+title = "Paper Folk"
+kind = "Home"
+about = "Makes a printable family birthday calendar from your Immich library: everyone with a date of birth gets their face on their birthday, with a photo collage for each month."
+maker = "welshstew"
+licence = "MIT"
+source = "https://github.com/welshstew/paper-folk"
+docs = "https://github.com/welshstew/paper-folk#readme"
+
+[app]
+image = "ghcr.io/welshstew/paper-folk:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/welshstew/paper-folk"
+[[app.ports]]
+outside = 8106
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and image cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/output"
+inside = "/output"
+title = "Exports"
+advanced = true
+[[app.variables]]
+name = "IMMICH_URL"
+value = ""
+title = "Immich address"
+help = "For example http://192.168.1.20:2283"
+[[app.variables]]
+name = "IMMICH_API_KEY"
+value = ""
+title = "Immich API key"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

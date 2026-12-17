@@ -1,0 +1,67 @@
+title = "Obsidian Vault MCP"
+kind = "Files"
+about = "Keeps a live copy of your Obsidian vault through Obsidian Sync (obsidian-headless) and offers it to AI assistants and other MCP clients."
+note = "Signs in to your Obsidian account; needs an Obsidian Sync subscription. MCP clients connect to port 3104 with the token set here."
+show = ["MCP_TOKEN"]
+maker = "jakergirard"
+licence = "MIT"
+source = "https://github.com/jakergirard/obsidian-vault-mcp"
+docs = "https://github.com/jakergirard/obsidian-vault-mcp#readme"
+
+[app]
+image = "ghcr.io/jakergirard/obsidian-vault-mcp:latest"
+[app.pages]
+project = "https://github.com/jakergirard/obsidian-vault-mcp"
+[[app.ports]]
+outside = 3104
+inside = 3000
+protocol = "tcp"
+title = "MCP server"
+[[app.folders]]
+outside = "{data}/vault"
+inside = "/vault"
+title = "Vault copy"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "OBSIDIAN_EMAIL"
+value = ""
+title = "Obsidian email"
+required = true
+[[app.variables]]
+name = "OBSIDIAN_PASSWORD"
+value = ""
+title = "Obsidian password"
+secret = true
+required = true
+[[app.variables]]
+name = "OBSIDIAN_TOTP_SECRET"
+value = ""
+title = "Two-factor secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "OBSIDIAN_VAULT"
+value = ""
+title = "Vault name"
+required = true
+[[app.variables]]
+name = "OBSIDIAN_VAULT_PASSWORD"
+value = ""
+title = "Vault encryption password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "MCP_TOKEN"
+value = "{secret}"
+title = "MCP token"
+secret = true
+[[app.variables]]
+name = "READ_ONLY"
+value = "false"
+title = "Read only"
+choices = ["false", "true"]
+advanced = true

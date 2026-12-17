@@ -1,0 +1,41 @@
+title = "Amcrest PTZ Bridge"
+kind = "Home"
+about = "Exposes the local pan and tilt controls of an Amcrest SmartHome camera as an ONVIF PTZ service for Frigate. Video stays direct between camera and Frigate."
+note = "Use one container per camera, each on its own port."
+maker = "gaming09"
+licence = "MIT"
+source = "https://github.com/gaming09/amcrest-ptz-bridge"
+docs = "https://github.com/gaming09/amcrest-ptz-bridge#readme"
+
+[app]
+image = "ghcr.io/gaming09/amcrest-ptz-bridge:latest"
+options = "--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/gaming09/amcrest-ptz-bridge"
+[[app.ports]]
+outside = 18880
+inside = 18880
+protocol = "tcp"
+title = "ONVIF"
+[[app.variables]]
+name = "CAMERA_NAME"
+value = "amcrest-camera"
+title = "Camera name"
+[[app.variables]]
+name = "CAMERA_HOST"
+value = ""
+title = "Camera address"
+[[app.variables]]
+name = "CAMERA_USERNAME"
+value = "admin"
+title = "Camera user"
+[[app.variables]]
+name = "CAMERA_PASSWORD"
+value = ""
+title = "Camera password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

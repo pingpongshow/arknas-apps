@@ -1,0 +1,70 @@
+title = "Camofox MCP"
+kind = "Server"
+about = "The Camofox (Camoufox) web browser for AI agents with its MCP adapter in one container: one port serves the browser's REST API and a Streamable HTTP /mcp endpoint, each with its own key."
+note = "It has no page. MCP clients connect to http://this-server:9378/mcp and send the MCP key from its settings as a Bearer token; REST callers use the access key. Browser profiles and cookies stay in its data folder, so keep it private. A noVNC view on port 6084 can be turned on (its password is in its settings). The project states no licence."
+show = ["CAMOFOX_HTTP_API_KEY", "CAMOFOX_ACCESS_KEY", "VNC_PASSWORD"]
+maker = "MircoBlitz (on jo-inc's Camofox Browser)"
+licence = "No licence given"
+source = "https://github.com/MircoBlitz/camofox-mcp-standalone"
+docs = "https://github.com/MircoBlitz/camofox-mcp-standalone#readme"
+
+[app]
+image = "ghcr.io/mircoblitz/camofox-mcp-standalone:0.1.0"
+options = "--shm-size=1g --security-opt no-new-privileges=true --stop-timeout=55"
+[app.pages]
+project = "https://github.com/MircoBlitz/camofox-mcp-standalone"
+[[app.ports]]
+outside = 9378
+inside = 9377
+protocol = "tcp"
+title = "REST and MCP"
+[[app.ports]]
+outside = 6084
+inside = 6080
+protocol = "tcp"
+title = "noVNC"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Profiles, cookies and uploads"
+advanced = true
+[[app.variables]]
+name = "CAMOFOX_HTTP_API_KEY"
+value = "{secret:hex64}"
+title = "MCP key"
+secret = true
+[[app.variables]]
+name = "CAMOFOX_ACCESS_KEY"
+value = "{secret:hex64}"
+title = "REST access key"
+secret = true
+[[app.variables]]
+name = "CAMOFOX_API_KEY"
+value = ""
+title = "Cookie import key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "CAMOFOX_CRASH_REPORT_ENABLED"
+value = "false"
+title = "Send crash reports"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "ENABLE_VNC"
+value = "0"
+title = "noVNC view"
+choices = ["0", "1"]
+advanced = true
+[[app.variables]]
+name = "VNC_BIND"
+value = "0.0.0.0"
+title = "noVNC listens on"
+advanced = true
+[[app.variables]]
+name = "VNC_PASSWORD"
+value = "{secret}"
+title = "noVNC password"
+secret = true
+advanced = true

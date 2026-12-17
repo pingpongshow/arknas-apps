@@ -1,0 +1,50 @@
+title = "SFTP with Fail2Ban"
+kind = "Files"
+about = "An SFTP server on Debian that shares a folder, with Fail2Ban banning addresses that keep failing to sign in."
+note = "It listens on port 2222, as ArkNAS has port 22. Set the admin password below; more accounts go in sshd/users.conf in its folder. It needs network admin rights for Fail2Ban's bans inside the container."
+maker = "bmartino1"
+licence = "MIT"
+source = "https://github.com/bmartino1/sftp-debian"
+docs = "https://github.com/bmartino1/sftp-debian#readme"
+
+[app]
+image = "bmmbmm01/sftp2:latest"
+options = "--cap-add NET_ADMIN --cap-add NET_RAW --hostname SFTP"
+[app.pages]
+project = "https://github.com/bmartino1/sftp-debian"
+[[app.ports]]
+outside = 2222
+inside = 22
+protocol = "tcp"
+title = "SFTP"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, accounts and logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/home/admin/sftp"
+title = "Shared folder"
+required = true
+[[app.variables]]
+name = "ADMIN_USER"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "ADMIN_PASS"
+value = ""
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "AUTO_UPDATE"
+value = "suite"
+title = "Updates at start"
+advanced = true
+choices = ["suite", "none"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

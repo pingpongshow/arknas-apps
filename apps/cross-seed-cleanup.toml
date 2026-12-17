@@ -1,0 +1,77 @@
+title = "Cross-seed Cleanup"
+kind = "Downloads"
+about = "Finds torrents kept only for cross-seeding and not hardlinked into your Sonarr or Radarr library, by comparing hardlink counts with qBittorrent, and tags them for removal."
+note = "Starts in dry run; set Dry run to false to tag torrents."
+maker = "mcreekmore"
+licence = "Apache-2.0"
+source = "https://github.com/mcreekmore/cross-seed-cleanup"
+docs = "https://github.com/mcreekmore/cross-seed-cleanup#readme"
+
+[app]
+image = "ghcr.io/mcreekmore/cross-seed-cleanup:latest"
+[app.pages]
+project = "https://github.com/mcreekmore/cross-seed-cleanup"
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Torrent and media folder (same paths as qBittorrent)"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "QB_HOST"
+value = ""
+title = "qBittorrent address"
+required = true
+[[app.variables]]
+name = "QB_PORT"
+value = "8080"
+title = "qBittorrent port"
+[[app.variables]]
+name = "QB_USERNAME"
+value = "admin"
+title = "qBittorrent username"
+[[app.variables]]
+name = "QB_PASSWORD"
+value = ""
+title = "qBittorrent password"
+secret = true
+[[app.variables]]
+name = "TAG_REMOVABLE"
+value = "cross-seed-only"
+title = "Tag for removable torrents"
+advanced = true
+[[app.variables]]
+name = "EXCLUDE_TAGS"
+value = "pinned,keep"
+title = "Skip tags"
+advanced = true
+[[app.variables]]
+name = "MIN_AGE_DAYS"
+value = "0"
+title = "Minimum age (days)"
+advanced = true
+[[app.variables]]
+name = "SCHEDULE"
+value = "0 */6 * * *"
+title = "Schedule (cron)"
+[[app.variables]]
+name = "RUN_ON_START"
+value = "true"
+title = "Run at start"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "DRY_RUN"
+value = "true"
+title = "Dry run"
+choices = ["true", "false"]
+[[app.variables]]
+name = "LOG_FILE"
+value = "/logs/cross-seed-cleanup.log"
+title = "Log file"
+advanced = true

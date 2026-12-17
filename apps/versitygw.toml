@@ -1,0 +1,103 @@
+title = "Versity S3 Gateway"
+kind = "Files"
+about = "Serves a folder as S3 object storage, with versioning, user accounts and a web page to manage buckets and users."
+note = "Sign in on its page with the root access key and secret below. Change the server address in the two gateway settings if its page is opened from another computer, and their ports if the ports are changed at install."
+maker = "Versity"
+licence = "Apache-2.0"
+source = "https://github.com/versity/versitygw"
+docs = "https://github.com/versity/versitygw/wiki/Docker"
+
+[app]
+image = "versity/versitygw:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.versity.com/products/versitygw/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 7070
+inside = 7070
+protocol = "tcp"
+title = "S3 API"
+[[app.ports]]
+outside = 7071
+inside = 7071
+protocol = "tcp"
+title = "Admin API"
+[[app.folders]]
+outside = ""
+inside = "/data/s3"
+title = "Storage for buckets"
+required = true
+[[app.folders]]
+outside = "{data}/versioning"
+inside = "/data/versioning"
+title = "Older versions of objects"
+advanced = true
+[[app.folders]]
+outside = "{data}/iam"
+inside = "/data/iam"
+title = "User accounts"
+advanced = true
+[[app.variables]]
+name = "ROOT_ACCESS_KEY"
+value = "admin"
+title = "Root access key"
+required = true
+[[app.variables]]
+name = "ROOT_SECRET_KEY"
+value = "{secret}"
+title = "Root secret key"
+secret = true
+required = true
+[[app.variables]]
+name = "VGW_WEBUI_GATEWAYS"
+value = "http://{host}:7070"
+title = "S3 address used by its page"
+[[app.variables]]
+name = "VGW_WEBUI_ADMIN_GATEWAYS"
+value = "http://{host}:7071"
+title = "Admin address used by its page"
+[[app.variables]]
+name = "VGW_PORT"
+value = ":7070"
+title = "S3 listen address"
+advanced = true
+[[app.variables]]
+name = "VGW_ADMIN_PORT"
+value = ":7071"
+title = "Admin listen address"
+advanced = true
+[[app.variables]]
+name = "VGW_WEBUI_PORT"
+value = ":8080"
+title = "Page listen address"
+advanced = true
+[[app.variables]]
+name = "VGW_IAM_DIR"
+value = "/data/iam"
+title = "Accounts folder inside"
+advanced = true
+[[app.variables]]
+name = "VGW_VERSIONING_DIR"
+value = "/data/versioning"
+title = "Versions folder inside"
+advanced = true
+[[app.variables]]
+name = "VGW_BACKEND"
+value = "posix"
+title = "Storage backend"
+advanced = true
+[[app.variables]]
+name = "VGW_BACKEND_ARGS"
+value = "/data/s3"
+title = "Storage folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

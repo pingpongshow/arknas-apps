@@ -1,0 +1,34 @@
+title = "Tracktor"
+kind = "Home"
+about = "Keeps the records of your vehicles: fuel fill-ups and mileage, maintenance history, insurance and certificate renewals, reminders, expenses and reports."
+note = "Open its page and make the account; only one is allowed."
+maker = "javedh-dev"
+licence = "MIT"
+source = "https://github.com/javedh-dev/tracktor"
+docs = "https://github.com/javedh-dev/tracktor/blob/dev/docs/installation.md"
+
+[app]
+image = "ghcr.io/javedh-dev/tracktor:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/javedh-dev/tracktor"
+[[app.ports]]
+outside = 3333
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and uploads"
+advanced = true
+[[app.variables]]
+name = "CORS_ORIGINS"
+value = "http://{host}:3333"
+title = "Address you open it by"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

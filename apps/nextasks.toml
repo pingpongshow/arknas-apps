@@ -1,0 +1,52 @@
+title = "nextasks"
+kind = "Home"
+about = "Tasks for families and small groups: shared spaces, lists and columns, Markdown notes, and reminders by mail or in the browser."
+note = "The first account made is the operator; it needs the setup code below, or the one in its log."
+show = ["NEXTASKS_SETUP_TOKEN"]
+maker = "DerKezorm"
+licence = "AGPL-3.0"
+source = "https://github.com/DerKezorm/nextasks"
+docs = "https://github.com/DerKezorm/nextasks#readme"
+
+[app]
+image = "derkezorm/nextasks:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/DerKezorm/nextasks"
+[[app.ports]]
+outside = 8510
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Tasks and settings"
+advanced = true
+[[app.variables]]
+name = "NEXTASKS_SETUP_TOKEN"
+value = "{secret}"
+title = "Setup code"
+secret = true
+[[app.variables]]
+name = "NEXTASKS_SECRET_KEY"
+value = "{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

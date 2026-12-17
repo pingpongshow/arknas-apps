@@ -1,0 +1,38 @@
+title = "CastSponsorSkip"
+kind = "Media"
+about = "Watches the Google Cast devices on your network and, when one plays a YouTube video, skips sponsored segments listed in SponsorBlock and presses skip on skippable ads."
+note = "Uses the server's own network, as its docs require to find Cast devices. It has no page; it works on its own once started."
+maker = "gabe565"
+licence = "Apache-2.0"
+source = "https://github.com/gabe565/castsponsorskip"
+docs = "https://github.com/gabe565/castsponsorskip#configuration"
+
+[app]
+network = "host"
+image = "ghcr.io/gabe565/castsponsorskip:latest"
+[app.pages]
+project = "https://github.com/gabe565/castsponsorskip"
+[[app.variables]]
+name = "CSS_CATEGORIES"
+value = "sponsor"
+title = "Segment types to skip"
+help = "Comma-separated SponsorBlock categories."
+advanced = true
+[[app.variables]]
+name = "CSS_MUTE_ADS"
+value = "true"
+title = "Mute ads"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "CSS_YOUTUBE_API_KEY"
+value = ""
+title = "YouTube API key"
+help = "Needed on some Chromecast devices."
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

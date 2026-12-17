@@ -1,0 +1,49 @@
+title = "XWiki"
+kind = "Server"
+about = "A wiki for teams and companies, with structured pages, rights, many extensions and an office import."
+note = "It is two containers that belong together: XWiki and its database. The first visit to its page sets it up and makes the administrator."
+maker = "XWiki"
+licence = "LGPL-2.1"
+source = "https://github.com/xwiki/xwiki-platform"
+docs = "https://www.xwiki.org/xwiki/bin/view/Documentation/"
+help = "https://forum.xwiki.org"
+needs = ["At least 2 GB of memory."]
+
+[group]
+icons = { database = "postgres" }
+project = "https://www.xwiki.org"
+env = '''
+PORT=8080
+DATA={data}
+PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: xwiki:lts-postgres-tomcat
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    volumes:
+      - ${DATA}/xwiki:/usr/local/xwiki
+    environment:
+      TZ: ${TZ}
+      DB_HOST: database
+      DB_DATABASE: xwiki
+      DB_USER: xwiki
+      DB_PASSWORD: ${PASSWORD}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: postgres:17
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: xwiki
+      POSTGRES_USER: xwiki
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+    restart: unless-stopped
+'''

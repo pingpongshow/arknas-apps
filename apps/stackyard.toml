@@ -1,0 +1,34 @@
+title = "Stackyard"
+kind = "Home"
+about = "A calm start page: a launcher-style grid of app tiles and folders with a few status widgets, instead of a wall of numbers."
+note = "Set it up at /admin, which has no sign-in; keep it at home or put a sign-in in front of it."
+maker = "SandObserver"
+licence = "Apache-2.0"
+source = "https://github.com/SandObserver/Stackyard"
+docs = "https://github.com/SandObserver/Stackyard#readme"
+
+[app]
+image = "ghcr.io/sandobserver/stackyard:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/SandObserver/Stackyard"
+[[app.ports]]
+outside = 8700
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/icons"
+inside = "/icons"
+title = "Uploaded icons"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

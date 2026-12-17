@@ -1,0 +1,30 @@
+title = "evcc"
+kind = "Home"
+about = "Charges your electric car with the sun from your solar panels, or when power is cheap, for many chargers and cars."
+note = "The first visit to its page sets it up with your charger, meters and car."
+maker = "evcc"
+licence = "MIT"
+source = "https://github.com/evcc-io/evcc"
+docs = "https://docs.evcc.io"
+needs = ["A wallbox or charger that evcc knows."]
+
+[app]
+image = "evcc/evcc:latest"
+web = "http://[IP]:[PORT:7070]/"
+[app.pages]
+project = "https://evcc.io"
+[[app.ports]]
+outside = 7070
+inside = 7070
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.evcc"
+title = "Its settings and data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

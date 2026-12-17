@@ -1,0 +1,46 @@
+title = "KOReader PyLink"
+kind = "Files"
+about = "A light KOReader progress sync server in Python, with a switch to close sign-ups and an optional Discord notice for new accounts."
+note = "It has no page. In KOReader, under Progress sync, set the custom sync server to http://this-server:8271 and register; then close sign-ups in its settings if you like. The project states no licence."
+maker = "donkevlar"
+licence = "No licence given"
+source = "https://github.com/donkevlar/KOReaderPyLink"
+docs = "https://github.com/donkevlar/KOReaderPyLink#readme"
+
+[app]
+image = "ghcr.io/donkevlar/koreaderpylink:main"
+[app.pages]
+project = "https://github.com/donkevlar/KOReaderPyLink"
+[[app.ports]]
+outside = 8271
+inside = 8081
+protocol = "tcp"
+title = "Sync API"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "OPEN_REGISTRATIONS"
+value = "True"
+title = "Allow new accounts"
+choices = ["True", "False"]
+[[app.variables]]
+name = "RECEIVE_RANDOM_DEVICE_ID"
+value = "False"
+title = "Random device ID (always sync)"
+choices = ["False", "True"]
+advanced = true
+[[app.variables]]
+name = "WEBHOOK_ENABLED"
+value = "False"
+title = "Discord notice for new accounts"
+choices = ["False", "True"]
+advanced = true
+[[app.variables]]
+name = "WEBHOOK_URL"
+value = ""
+title = "Discord webhook address"
+secret = true
+advanced = true

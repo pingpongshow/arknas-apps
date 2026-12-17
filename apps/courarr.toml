@@ -1,0 +1,35 @@
+title = "Courarr"
+kind = "Media"
+about = "Auto-updating lists for Sonarr and Radarr: anime lists from AniList by season, genre, studio or streaming site, plus TV and film lists, as feeds the apps read."
+note = "Create the login on first open."
+maker = "jpjoseph12"
+licence = "MIT"
+source = "https://github.com/jpjoseph12/courarr"
+docs = "https://github.com/jpjoseph12/courarr#readme"
+
+[app]
+image = "ghcr.io/jpjoseph12/courarr:latest"
+web = "http://[IP]:[PORT:6161]/"
+[app.pages]
+project = "https://github.com/jpjoseph12/courarr"
+[[app.ports]]
+outside = 6161
+inside = 6161
+protocol = "tcp"
+title = "Web page and feeds"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and caches"
+advanced = true
+[[app.variables]]
+name = "COURARR_RESET_AUTH"
+value = "false"
+title = "Reset login"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

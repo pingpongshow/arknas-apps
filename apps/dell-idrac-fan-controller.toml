@@ -1,0 +1,49 @@
+title = "Dell iDRAC Fan Controller"
+kind = "Server"
+about = "Holds the fans of a Dell PowerEdge at a quiet speed over IPMI, and gives control back to the server when the processor gets hot."
+note = "It has no page. Turn on IPMI over LAN in the iDRAC first. Untested here; watch the temperatures after starting it."
+maker = "Dell iDRAC fan controller"
+licence = "AGPL-3.0"
+source = "https://github.com/tigerblue77/Dell_iDRAC_fan_controller_Docker"
+docs = "https://github.com/tigerblue77/Dell_iDRAC_fan_controller_Docker#readme"
+needs = ["A Dell PowerEdge with iDRAC."]
+
+[app]
+image = "tigerblue77/dell_idrac_fan_controller:latest"
+[app.pages]
+project = "https://github.com/tigerblue77/Dell_iDRAC_fan_controller_Docker"
+[[app.variables]]
+name = "IDRAC_HOST"
+value = ""
+title = "iDRAC address"
+required = true
+[[app.variables]]
+name = "IDRAC_USERNAME"
+value = "root"
+title = "iDRAC user"
+required = true
+[[app.variables]]
+name = "IDRAC_PASSWORD"
+value = ""
+title = "iDRAC password"
+secret = true
+required = true
+[[app.variables]]
+name = "FAN_SPEED"
+value = "5"
+title = "Fan speed in %"
+[[app.variables]]
+name = "CPU_TEMPERATURE_THRESHOLD"
+value = "auto"
+title = "Hand back above °C"
+help = "auto or 20 to 125."
+[[app.variables]]
+name = "CHECK_INTERVAL"
+value = "60"
+title = "Seconds between checks"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

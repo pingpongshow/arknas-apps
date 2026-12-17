@@ -1,0 +1,159 @@
+title = "Jellyfin Newsletter"
+kind = "Media"
+about = "Emails your Jellyfin users a newsletter of the films and series added lately, with posters and descriptions from TMDB, on a schedule and in several languages and themes."
+note = "No web page. Fill in config.yml in its folder (Jellyfin address and API key, TMDB key, mail server and recipients), then restart it. It sends on the 1st of each month at 08:00."
+maker = "SeaweedbrainCY"
+licence = "AGPL-3.0"
+source = "https://github.com/SeaweedbrainCY/jellyfin-newsletter"
+docs = "https://github.com/SeaweedbrainCY/jellyfin-newsletter#readme"
+
+[app]
+image = "ghcr.io/seaweedbraincy/jellyfin-newsletter:latest"
+[app.pages]
+project = "https://github.com/SeaweedbrainCY/jellyfin-newsletter"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Settings"
+[[app.variables]]
+name = "USER_UID"
+value = "99"
+title = "Run as user"
+advanced = true
+[[app.variables]]
+name = "GROUP_GID"
+value = "100"
+title = "Run as group"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.yml"
+text = '''
+### Example configuration file.
+## All values are mandatory, except for the ones that are commented out.
+## Read the docs at: https://jellyfin-newsletter.seaweedbrain.xyz/docs/
+
+scheduler:
+  # Crontab expression to send the newsletter.
+  # Comment the scheduler section to disable the automatic sending of the newsletter. WARNING: IF COMMENTED, THE NEWSLETTER WILL BE RAN ONCE AT THE START OF THE CONTAINER.
+  # Test your crontab expression here: https://crontab.guru/
+  # This example will send the newsletter on the first day of every month at 8:00 AM
+  cron: "0 8 1 * *"
+
+jellyfin:
+  # URL of your jellyfin server
+  url: ""
+
+  # API token of your jellyfin server, see requirements for more info
+  api_token: ""
+
+  # List of folders to watch for new movies
+  # You can find them in your Jellyfin Dashboard -> Libraries -> Select a library -> Folder **ONLY ADD THE LAST FOLDER NAME, WITHOUT ANY '/'**
+  watched_film_folders:
+    - ""
+    # example for /media/movies folder add "movies"
+
+  # List of folders to watch for new shows
+  # You can find them in your Jellyfin Dashboard -> Libraries -> Select a library -> Folder **ONLY ADD THE LAST FOLDER NAME, WITHOUT ANY '/'**
+  watched_tv_folders:
+    - ""
+    # example for /media/tv folder add "tv"
+
+  # Number of days to look back for new items
+  observed_period_days: 30
+
+  # (Optional, default: false)
+  # If true, the newsletter will ignore items that were added before the last newsletter was sent, even if they were added during the observed period.
+  # This is useful if you want to avoid sending the same items multiple times.
+  #ignore_item_added_before_last_newsletter: false
+
+tmdb:
+  # TMDB API key, see requirements for more info
+  api_key: ""
+
+# Email template to use for the newsletter
+# You can use placeholders to dynamically insert values. See available placeholders here : https://jellyfin-newsletter.seaweedbrain.xyz/docs/placeholders
+email_template:
+  # See https://jellyfin-newsletter.seaweedbrain.xyz/docs/themes for available themes
+  theme: "classic"
+  # Language code of the email.
+  # Available lang are: https://jellyfin-newsletter.seaweedbrain.xyz/docs/i18n
+  # Use the ISO 639 (2 letter code). For example, fr for french, el for greek, ...
+  language: "en"
+  # Subject of the email
+  subject: ""
+  # Title of the email
+  title: ""
+  # Subtitle of the email
+  subtitle: ""
+  # Will be used to redirect the user to your Jellyfin instance
+  jellyfin_url: ""
+  # For the legal notice in the footer
+  unsubscribe_email: ""
+  # Used in the footer
+  jellyfin_owner_name: ""
+
+  # OPTIONAL : If the number of new items if greater than this number, all the summaries will be hidden
+  # Default: 10
+  # Always show summaries : set to 0
+  # Always hide summaries : set to -1
+  #display_overview_max_items: 10
+
+  # OPTIONAL: Maximum items displayed in the email.
+  # If there is more items than this number, the first x items will be displayed and a '... and y more' will be added
+  # Comment out the line to disable this feature
+  #max_displayed_items: 10
+
+  # OPTIONAL: Sorting mode for items in the email
+  # Allowed values: "date_asc" (default), "date_desc", "name_asc", "name_desc"
+  # - date_asc: sort by date (oldest first)
+  # - date_desc: sort by date (newest first)
+  # - name_asc: sort entirely by name (A->Z), ignore date
+  # - name_desc: sort entirely by name (Z->A), ignore date
+  #sort_mode: "date_asc"
+
+  # OPTIONAL : Ignore items by id or name
+  # You can provide a list of items id (prefered) or name (movie name, series name, series episode, etc..), spelled as in Jellyfin.
+  # Those items will be ignored even if they were added recently
+  #ignored_items
+  #  - "23ec50dd52f0ed9077cc2c8913206a76"
+  #  - "Heaven's Half Hour"
+
+# SMTP server configuration, TLS is required for now
+# Check your email provider for more information
+email:
+  # TLS Type for the SMTP connection
+  smtp_tls_type: "STARTTLS" # "STARTTLS" or "TLS" (implicit TLS) or "NONE"
+  # Example: GMail: smtp.gmail.com
+  smtp_server: ""
+  # Usually 587 (STARTTLS) or 465 (implicit TLS)
+  smtp_port:
+  # The username of your SMTP account for TLS connections
+  smtp_username: ""
+  # The password of your SMTP account for TLS connections
+  smtp_password: ""
+  # Example: "jellyfin@example.com" or to set display username "Jellyfin <jellyfin@example.com>"
+  smtp_sender_email: ""
+
+#log:
+# Minimum log level. Can be DEBUG INFO WARN ERROR. Default: INFO
+#   level: INFO
+# Log format. Can be console or json. Default: console
+#   format: console
+
+# You can run the newsletter as dry-run to test the rendered HTML and test the SMTP connection
+# More information : https://jellyfin-newsletter.seaweedbrain.xyz/docs/troubleshooting
+#dry-run:
+#    enabled: false
+#    output_directory: /app/config/
+
+# List of users to send the newsletter to
+recipients:
+  - ""
+  # Example: "name@example.com" or to set username "Name <name@example.com>"
+'''

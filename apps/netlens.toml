@@ -1,0 +1,30 @@
+title = "NetLens"
+kind = "Server"
+about = "A dashboard for a UniFi network: traffic per device and app, Wi-Fi quality, equipment health and security events, with history kept longer than UniFi keeps it."
+note = "The first visit asks for the UniFi console's address, a local API key from its Integrations settings, and a login password; set one, as it can block devices."
+maker = "GeorgeAL78"
+licence = "GPL-3.0"
+source = "https://github.com/GeorgeAL78/netlens"
+docs = "https://github.com/GeorgeAL78/netlens#readme"
+needs = ["A UniFi OS console, such as a UDM or Cloud Key Gen2+."]
+
+[app]
+image = "gjergjk/netlens:latest"
+web = "http://[IP]:[PORT:3780]/"
+[app.pages]
+project = "https://github.com/GeorgeAL78/netlens"
+[[app.ports]]
+outside = 3780
+inside = 3780
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings and history"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

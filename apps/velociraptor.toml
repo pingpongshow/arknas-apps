@@ -1,0 +1,45 @@
+title = "Velociraptor"
+kind = "Server"
+about = "Collects evidence from and hunts across many computers at once for incident response and forensics, with agents on the computers and a web console here."
+note = "Its page is https with its own certificate. Sign in as admin with the password below and change it. Agents connect to the client port; set the address they use below. Repacked agents land in its folder."
+show = ["VELOX_DEFAULT_PASSWORD"]
+maker = "Velocidex"
+packer = "Xboarder56"
+licence = "AGPL-3.0"
+source = "https://github.com/Velocidex/velociraptor"
+docs = "https://github.com/Xboarder56/velociraptor-docker#readme"
+
+[app]
+image = "xboarder56/velociraptor:latest"
+web = "https://[IP]:[PORT:8889]/"
+[app.pages]
+project = "https://docs.velociraptor.app"
+[[app.ports]]
+outside = 8889
+inside = 8889
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Agents"
+[[app.folders]]
+outside = "{data}"
+inside = "/velociraptor"
+title = "Settings, collections and agents"
+advanced = true
+[[app.variables]]
+name = "VELOX_DEFAULT_PASSWORD"
+value = "{secret}"
+title = "First admin password"
+secret = true
+[[app.variables]]
+name = "VELOX_FRONTEND_HOSTNAME"
+value = "{host}"
+title = "Address agents connect to"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

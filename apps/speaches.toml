@@ -1,0 +1,24 @@
+title = "speaches"
+kind = "Server"
+about = "An OpenAI API-compatible speech server: transcription and translation with faster-whisper, and speech generation with Piper and Kokoro, including streaming."
+note = "Models download at first use. This is the CPU build."
+maker = "speaches-ai"
+licence = "MIT"
+source = "https://github.com/speaches-ai/speaches"
+docs = "https://speaches.ai/"
+
+[app]
+image = "ghcr.io/speaches-ai/speaches:latest-cpu"
+web = "http://[IP]:[PORT:8049]/"
+[app.pages]
+project = "https://speaches.ai/"
+[[app.ports]]
+outside = 8049
+inside = 8000
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/ubuntu/.cache/huggingface/hub"
+title = "Models"
+advanced = true

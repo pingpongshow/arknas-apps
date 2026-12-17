@@ -1,0 +1,52 @@
+title = "Faridoon"
+kind = "Home"
+about = "Saves and publishes your favourite chat quotes, like a small quote board of your own: users, voting, moderation and an approval queue for guest submissions."
+note = "It is two containers that belong together: Faridoon and its database. Open its page and register; the first account becomes the administrator. Then turn off registration under Account, Settings if others should not join."
+maker = "jamesread"
+licence = "AGPL-3.0"
+source = "https://github.com/jamesread/Faridoon"
+docs = "https://jamesread.github.io/Faridoon/"
+
+[group]
+icons = { db = "mysql" }
+project = "https://jamesread.github.io/Faridoon/"
+env = '''
+PORT=8080
+DATA={data}
+DB_PASSWORD={secret}
+DB_ROOT_PASSWORD={secret}
+'''
+compose = '''
+services:
+  app:
+    image: ghcr.io/jamesread/faridoon:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      DB_HOST: db
+      DB_NAME: faridoon
+      DB_USER: faridoon
+      DB_PASS: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/config:/config
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: faridoon
+      MYSQL_USER: faridoon
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ${DATA}/db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

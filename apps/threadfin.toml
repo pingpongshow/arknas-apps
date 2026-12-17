@@ -1,0 +1,46 @@
+title = "Threadfin"
+kind = "Media"
+about = "Turns IPTV playlists and guides into a tuner that Plex, Jellyfin and Emby see, with filters and channel mapping."
+note = "Its page is at /web. Add your M3U playlist and XMLTV guide there."
+maker = "Threadfin"
+licence = "MIT"
+source = "https://github.com/Threadfin/Threadfin"
+docs = "https://github.com/Threadfin/Threadfin#readme"
+needs = ["An IPTV playlist."]
+
+[app]
+image = "fyb3roptik/threadfin:latest"
+web = "http://[IP]:[PORT:34400]/web/"
+[app.pages]
+project = "https://github.com/Threadfin/Threadfin"
+[[app.ports]]
+outside = 34400
+inside = 34400
+protocol = "tcp"
+title = "Web page and tuner"
+[[app.folders]]
+outside = "{data}/conf"
+inside = "/home/threadfin/conf"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/tmp"
+inside = "/tmp/threadfin"
+title = "Buffer"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

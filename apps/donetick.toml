@@ -1,0 +1,78 @@
+title = "Donetick"
+kind = "Home"
+about = "Shares tasks and chores in a household or group: repeating schedules, rotating assignees, points, labels, reminders by Telegram or Pushover, and apps for phones."
+note = "Make your account at the first visit. Settings are in config/selfhosted.yaml in its folder."
+maker = "Donetick"
+licence = "AGPL-3.0"
+source = "https://github.com/donetick/donetick"
+docs = "https://docs.donetick.com/"
+
+[app]
+image = "donetick/donetick:latest"
+web = "http://[IP]:[PORT:2021]/"
+[app.pages]
+project = "https://donetick.com"
+[[app.ports]]
+outside = 2023
+inside = 2021
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+[[app.folders]]
+outside = "{data}/database"
+inside = "/usr/src/app/data"
+title = "Database"
+[[app.variables]]
+name = "DT_ENV"
+value = "selfhosted"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "DT_SQLITE_PATH"
+value = "/usr/src/app/data/donetick.db"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config/selfhosted.yaml"
+text = """
+name: "selfhosted"
+is_done_tick_dot_com: false
+is_user_creation_disabled: false
+telegram:
+  token: ""
+pushover:
+  token: ""
+database:
+  type: "sqlite"
+  migration: true
+jwt:
+  secret: "{secret:len32}"
+  session_time: 168h
+  max_refresh: 1440h
+server:
+  port: 2021
+  read_timeout: 10s
+  write_timeout: 10s
+  rate_period: 60s
+  rate_limit: 300
+  serve_frontend: true
+logging:
+  level: "info"
+  encoding: "json"
+  development: false
+scheduler_jobs:
+  due_job: 30m
+  overdue_job: 3h
+  pre_due_job: 3h
+email:
+  log_raw_url: true
+"""

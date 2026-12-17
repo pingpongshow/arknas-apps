@@ -1,0 +1,72 @@
+title = "Telethon Downloader"
+kind = "Downloads"
+about = "A Telegram bot that saves the files, videos and links sent to it, up to 2 GB each, into download folders sorted by type."
+note = "Needs a Telegram API ID and hash from my.telegram.org, a bot token from @BotFather, and your own Telegram user ID."
+maker = "jsavargas"
+licence = "GPL-3.0"
+source = "https://github.com/jsavargas/telethon_downloader"
+docs = "https://github.com/jsavargas/telethon_downloader#readme"
+
+[app]
+image = "jsavargas/telethon_downloader:latest"
+[app.pages]
+project = "https://github.com/jsavargas/telethon_downloader"
+[[app.folders]]
+outside = ""
+inside = "/download"
+title = "Downloads"
+required = true
+[[app.folders]]
+outside = "{data}/watch"
+inside = "/watch"
+title = "Watch folder"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "TG_API_ID"
+value = ""
+title = "Telegram API ID"
+required = true
+[[app.variables]]
+name = "TG_API_HASH"
+value = ""
+title = "Telegram API hash"
+required = true
+secret = true
+[[app.variables]]
+name = "TG_BOT_TOKEN"
+value = ""
+title = "Bot token"
+required = true
+secret = true
+[[app.variables]]
+name = "TG_AUTHORIZED_USER_ID"
+value = ""
+title = "Your Telegram user ID"
+help = "Several separated by commas."
+required = true
+[[app.variables]]
+name = "TG_PROGRESS_DOWNLOAD"
+value = "False"
+title = "Show progress"
+choices = ["False", "True"]
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

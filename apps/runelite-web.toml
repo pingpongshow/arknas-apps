@@ -1,0 +1,56 @@
+title = "RuneLite Web"
+kind = "Games"
+about = "Plays Old School RuneScape with the RuneLite client from any web browser: the game runs on your server and is streamed to the browser."
+note = "Signs in to your game account. Its page is at https, with its own certificate, and asks for the name and password set here."
+maker = "GrantM28"
+licence = "MIT"
+source = "https://github.com/GrantM28/runelite-web"
+docs = "https://github.com/GrantM28/runelite-web#readme"
+
+[app]
+image = "ghcr.io/grantm28/runelite-web:latest"
+web = "https://[IP]:[PORT:38443]/"
+options = "--security-opt seccomp=unconfined --shm-size=1g"
+[app.pages]
+project = "https://github.com/GrantM28/runelite-web"
+[[app.ports]]
+outside = 38443
+inside = 3001
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and home folder"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = "runelite"
+title = "Name to sign in with"
+required = true
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+required = true
+[[app.variables]]
+name = "LAUNCH_MODE"
+value = "bolt"
+title = "Launch mode"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

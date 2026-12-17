@@ -1,0 +1,61 @@
+title = "Dockkeep"
+kind = "Files"
+about = "Scheduled Restic backups and Rclone syncs in one container with a web page: describe what to back up, where to and when, then follow runs, browse snapshots and restore."
+note = "Its page has no login. The repository password is set below."
+maker = "DavidKrGH"
+licence = "MIT"
+source = "https://github.com/DavidKrGH/Dockkeep"
+docs = "https://github.com/DavidKrGH/Dockkeep#readme"
+
+[app]
+image = "ghcr.io/davidkrgh/dockkeep:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/DavidKrGH/Dockkeep"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/source"
+title = "Folder to back up"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/backups"
+title = "Local repositories"
+required = true
+[[app.folders]]
+outside = "{data}/restore"
+inside = "/restore"
+title = "Restore target"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "config.toml and rclone.conf"
+advanced = true
+[[app.folders]]
+outside = "{data}/appdata"
+inside = "/appdata"
+title = "Run history and cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "DK_RESTIC_PASSWORD"
+value = ""
+title = "Repository password"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

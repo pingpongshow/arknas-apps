@@ -1,0 +1,24 @@
+title = "CyberChef"
+kind = "Server"
+about = "The cyber Swiss Army knife: encode, decode, encrypt, compress and analyse data in the browser, by chaining recipes."
+note = "Everything runs in the browser; its page has no password."
+maker = "GCHQ"
+licence = "Apache-2.0"
+source = "https://github.com/gchq/CyberChef"
+docs = "https://github.com/gchq/CyberChef/wiki"
+
+[app]
+image = "ghcr.io/gchq/cyberchef:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://gchq.github.io/CyberChef/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,59 @@
+title = "Telegraf"
+kind = "Server"
+about = "Collects measurements of this server, its containers and many devices, and sends them to InfluxDB or Prometheus."
+note = "It can control Docker on this server. It does nothing useful before you write its file telegraf.conf into its folder. It reads the server's hardware and Docker, so it could control Docker."
+maker = "InfluxData"
+licence = "MIT"
+source = "https://github.com/influxdata/telegraf"
+docs = "https://docs.influxdata.com/telegraf/v1/"
+help = "https://community.influxdata.com"
+needs = ["A database for the measurements, such as InfluxDB."]
+
+[app]
+image = "telegraf:latest"
+[app.pages]
+project = "https://www.influxdata.com/time-series-platform/telegraf/"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/telegraf"
+title = "Its settings"
+help = "Put telegraf.conf here."
+[[app.folders]]
+outside = "/proc"
+inside = "/hostfs/proc"
+title = "Running programs"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/sys"
+inside = "/hostfs/sys"
+title = "The server's hardware"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/etc/os-release"
+inside = "/hostfs/etc/os-release"
+title = "System of the server"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "For measurements of containers."
+advanced = true
+[[app.variables]]
+name = "HOST_PROC"
+value = "/hostfs/proc"
+title = "Where the server's /proc is"
+advanced = true
+[[app.variables]]
+name = "HOST_SYS"
+value = "/hostfs/sys"
+title = "Where the server's /sys is"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

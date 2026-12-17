@@ -1,0 +1,37 @@
+title = "ESPHome"
+kind = "Home"
+about = "Makes the programs for ESP32 and ESP8266 boards from short settings files, and sends them over Wi-Fi, for sensors and switches in Home Assistant."
+note = "It uses the server's own network, to find the boards. Its page has no password; set one with the variables below, or only use it at home. A board on USB has to be added at Devices, for the first upload."
+maker = "ESPHome"
+licence = "MIT and GPL-3.0"
+source = "https://github.com/esphome/esphome"
+docs = "https://esphome.io/guides/getting_started_hassio/"
+help = "https://github.com/esphome/esphome/discussions"
+
+[app]
+image = "esphome/esphome:stable"
+web = "http://[IP]:6052/"
+network = "host"
+[app.pages]
+project = "https://esphome.io"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and boards"
+advanced = true
+[[app.variables]]
+name = "USERNAME"
+value = ""
+title = "Name to sign in with"
+advanced = true
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

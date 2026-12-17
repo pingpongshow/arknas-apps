@@ -1,0 +1,34 @@
+title = "Recyclarr"
+kind = "Media"
+about = "Syncs the TRaSH Guides' quality definitions, custom formats and quality profiles into Sonarr and Radarr on a schedule."
+note = "It makes a sample recyclarr.yml in its folder at first start; write your Sonarr and Radarr addresses, API keys and templates into it. It runs once a day."
+maker = "Recyclarr"
+licence = "MIT"
+source = "https://github.com/recyclarr/recyclarr"
+docs = "https://recyclarr.dev/wiki/"
+
+[app]
+image = "ghcr.io/recyclarr/recyclarr:8"
+user = "99:100"
+[app.pages]
+project = "https://recyclarr.dev"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+[[app.variables]]
+name = "CRON_SCHEDULE"
+value = "@daily"
+title = "Schedule"
+help = "Cron syntax."
+advanced = true
+[[app.variables]]
+name = "RECYCLARR_CREATE_CONFIG"
+value = "true"
+title = "Make a sample config"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,45 @@
+title = "OneDrive client"
+kind = "Files"
+about = "Keeps a folder in sync with OneDrive, both ways: Personal, Business and SharePoint."
+note = "Signs in to your Microsoft account. At the first start its log shows a sign-in address: open it, sign in, copy the address you land on into Sign-in answer, and restart it."
+maker = "abraunegg"
+licence = "GPL-3.0"
+source = "https://github.com/abraunegg/onedrive"
+docs = "https://github.com/abraunegg/onedrive/blob/master/docs/docker.md"
+needs = ["A Microsoft account."]
+
+[app]
+image = "driveone/onedrive:latest"
+[app.pages]
+project = "https://abraunegg.github.io"
+[[app.folders]]
+outside = "{data}"
+inside = "/onedrive/conf"
+title = "Its settings and sign-in"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/onedrive/data"
+title = "Synced folder"
+required = true
+[[app.variables]]
+name = "ONEDRIVE_AUTHRESPONSE"
+value = ""
+title = "Sign-in answer"
+help = "The address you land on after signing in; only needed once."
+secret = true
+[[app.variables]]
+name = "ONEDRIVE_UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "ONEDRIVE_GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

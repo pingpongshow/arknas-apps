@@ -1,0 +1,50 @@
+title = "AoNarr"
+kind = "Downloads"
+about = "One media manager for every library the arr apps split up: films, shows, anime, music, books, audiobooks, comics, games and adult content, searching your indexers and sending releases to your download clients."
+note = "Open its page to make the administrator, then add root folders under /media and your download clients. Its download client must save to the folder mounted at /downloads."
+maker = "aon082910"
+licence = "MIT"
+source = "https://github.com/aon082910/AoNarr"
+docs = "https://github.com/aon082910/AoNarr#readme"
+
+[app]
+image = "allornothing/aonarr:combined"
+web = "http://[IP]:[PORT:9876]/"
+[app.pages]
+project = "https://github.com/aon082910/AoNarr"
+[[app.ports]]
+outside = 9876
+inside = 9876
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Finished downloads"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

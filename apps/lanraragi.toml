@@ -1,0 +1,49 @@
+title = "LANraragi"
+kind = "Media"
+about = "Keeps and shows your comics and manga archives, with tags, search and a reader in the browser."
+note = "Sign in to change settings with the password kamui, then change it."
+maker = "LANraragi"
+licence = "MIT"
+source = "https://github.com/Difegue/LANraragi"
+docs = "https://sugoi.gitbook.io/lanraragi/"
+
+[app]
+image = "difegue/lanraragi:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/Difegue/LANraragi"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/home/koyomi/lanraragi/content"
+title = "Archives"
+required = true
+[[app.folders]]
+outside = "{data}/database"
+inside = "/home/koyomi/lanraragi/database"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/thumb"
+inside = "/home/koyomi/lanraragi/thumb"
+title = "Thumbnails"
+advanced = true
+[[app.variables]]
+name = "LRR_UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "LRR_GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

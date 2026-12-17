@@ -1,0 +1,45 @@
+title = "Canticle"
+kind = "Media"
+about = "Fetches time-synced lyrics (.lrc) for a music library from several providers, on a schedule, when files change and from Lidarr webhooks, and writes them next to the audio files."
+note = "Set the providers in its page. It writes into the music folder."
+maker = "sydlexius"
+licence = "GPL-3.0"
+source = "https://github.com/sydlexius/canticle"
+docs = "https://sydlexius.github.io/canticle/"
+
+[app]
+image = "ghcr.io/sydlexius/canticle:latest"
+web = "http://[IP]:[PORT:50705]/"
+[app.pages]
+project = "https://sydlexius.github.io/canticle/"
+[[app.ports]]
+outside = 50705
+inside = 50705
+protocol = "tcp"
+title = "Web page and webhook"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+required = true
+[[app.variables]]
+name = "MXLRC_MASTER_KEY"
+value = "{secret:base64:32}"
+title = "Master key"
+help = "Encrypts saved keys; keep it."
+secret = true
+advanced = true
+[[app.variables]]
+name = "MXLRCGO_WATCH_ENABLED"
+value = "false"
+title = "Watch the library"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

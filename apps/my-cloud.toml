@@ -1,0 +1,34 @@
+title = "My Cloud"
+kind = "Files"
+about = "A light file-sharing platform in the spirit of Nextcloud with no database: several users, a fast web file browser with previews, and share links."
+note = "Create the admin account on first open."
+maker = "evilgenius79"
+licence = "MIT"
+source = "https://github.com/evilgenius79/My-Cloud"
+docs = "https://github.com/evilgenius79/My-Cloud#readme"
+
+[app]
+image = "ghcr.io/evilgenius79/my-cloud:latest"
+web = "http://[IP]:[PORT:8686]/"
+[app.pages]
+project = "https://github.com/evilgenius79/My-Cloud"
+[[app.ports]]
+outside = 8686
+inside = 8686
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings, users and links"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "User files"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

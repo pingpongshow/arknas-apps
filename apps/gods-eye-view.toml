@@ -1,0 +1,38 @@
+title = "God's Eye View"
+kind = "Server"
+about = "A 3D globe in the browser for exploring public live data: aircraft, ships, satellites, earthquakes, traffic, cameras, radio, fires and more; extra layers with your own API keys."
+note = "Its page has no login."
+maker = "Bilawal Sidhu"
+packer = "MircoBlitz"
+licence = "MIT"
+source = "https://github.com/bilawalsidhu/gods-eye-view"
+docs = "https://github.com/MircoBlitz/gods-eye-view#readme"
+
+[app]
+image = "ghcr.io/mircoblitz/gods-eye-view:latest"
+web = "http://[IP]:[PORT:4173]/"
+options = "--init --stop-timeout 15"
+[app.pages]
+project = "https://github.com/bilawalsidhu/gods-eye-view"
+[[app.ports]]
+outside = 4173
+inside = 4173
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "CESIUM_ION_TOKEN"
+value = ""
+title = "Cesium ion token"
+secret = true
+advanced = true
+[[app.variables]]
+name = "GOOGLE_MAPS_API_KEY"
+value = ""
+title = "Google Maps key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

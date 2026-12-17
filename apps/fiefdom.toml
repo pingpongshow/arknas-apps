@@ -1,0 +1,28 @@
+title = "Fiefdom"
+kind = "Games"
+about = "An isometric castle-builder in the browser: build a desert settlement, run food, ale and weapon chains, raise an army and defend your keep."
+maker = "halvar20000"
+licence = "AGPL-3.0"
+source = "https://github.com/halvar20000/fiefdom"
+docs = "https://github.com/halvar20000/fiefdom#readme"
+
+[app]
+image = "ghcr.io/halvar20000/fiefdom:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/halvar20000/fiefdom"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Saves, maps and accounts"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

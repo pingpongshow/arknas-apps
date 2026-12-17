@@ -1,0 +1,46 @@
+title = "Popcorn"
+kind = "Media"
+about = "Turns your Plex film library into old-style cable TV: genre and holiday channels with 24-hour schedules in a TV guide."
+note = "Sign in as admin with the password admin and change it at once. The Plex address and token can also be set later under Admin, Settings."
+maker = "netpersona"
+licence = "GPL-3.0"
+source = "https://github.com/netpersona/Popcorn"
+docs = "https://github.com/netpersona/Popcorn#readme"
+
+[app]
+image = "netpersona/popcorn:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/netpersona/Popcorn"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret}"
+title = "Session secret"
+secret = true
+required = true
+advanced = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+help = "Such as http://server:32400."
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

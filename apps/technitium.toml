@@ -1,0 +1,47 @@
+title = "Technitium DNS Server"
+kind = "Server"
+about = "Answers the home network's name lookups itself, blocks ads and trackers, and can serve DHCP and local names."
+note = "Sign in as admin with the password below. Point your router's DNS to this server. Only one program can answer DNS on port 53."
+show = ["DNS_SERVER_ADMIN_PASSWORD"]
+maker = "Technitium"
+licence = "GPL-3.0"
+source = "https://github.com/TechnitiumSoftware/DnsServer"
+docs = "https://technitium.com/dns/help.html"
+
+[app]
+image = "technitium/dns-server:latest"
+web = "http://[IP]:[PORT:5380]/"
+[app.pages]
+project = "https://technitium.com/dns/"
+[[app.ports]]
+outside = 5380
+inside = 5380
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "udp"
+title = "DNS"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "tcp"
+title = "DNS"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/dns"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "DNS_SERVER_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Password of admin"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

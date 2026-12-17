@@ -1,0 +1,49 @@
+title = "Ordnung!"
+kind = "Files"
+about = "A document archive for homes and small offices that works on your existing folders: indexes and searches your PDFs and files new scans by rules."
+maker = "orohde"
+licence = "AGPL-3.0"
+source = "https://github.com/orohde/Ordnung"
+docs = "https://github.com/orohde/Ordnung#readme"
+
+[app]
+image = "ghcr.io/orohde/ordnung:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://worldgate.de/en/ordnung-en/"
+[[app.ports]]
+outside = 8440
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Index and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/archiv"
+title = "Documents"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/eingang/scanner"
+title = "Scanner inbox"
+required = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

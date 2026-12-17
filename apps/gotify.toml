@@ -1,0 +1,37 @@
+title = "Gotify"
+kind = "Server"
+about = "Sends messages from your programs and scripts to your phone and browser, without a cloud."
+note = "Sign in as admin with the password below."
+show = ["GOTIFY_DEFAULTUSER_PASS"]
+maker = "Gotify"
+licence = "MIT"
+source = "https://github.com/gotify/server"
+docs = "https://gotify.net/docs/"
+
+[app]
+image = "gotify/server:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://gotify.net"
+[[app.ports]]
+outside = 8092
+inside = 80
+protocol = "tcp"
+title = "Web page and interface, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "GOTIFY_DEFAULTUSER_PASS"
+value = "{secret}"
+title = "Password of admin"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

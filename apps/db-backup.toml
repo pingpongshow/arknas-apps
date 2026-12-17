@@ -1,0 +1,77 @@
+title = "db-backup"
+kind = "Server"
+about = "Backs up databases on a schedule: MariaDB and MySQL, Postgres, MongoDB, Redis, SQLite, InfluxDB and more, compressed, with old copies cleaned up."
+note = "The values below set up one database; more go in as DB02_ and up variables. Some features need a paid licence key from its maker."
+maker = "nfrastack"
+licence = "AGPL-3.0"
+source = "https://github.com/nfrastack/container-db-backup"
+docs = "https://github.com/nfrastack/container-db-backup#readme"
+
+[app]
+image = "nfrastack/db-backup:latest"
+[app.pages]
+project = "https://github.com/nfrastack/container-db-backup"
+[[app.folders]]
+outside = ""
+inside = "/backup"
+title = "Backups"
+required = true
+[[app.variables]]
+name = "DB01_TYPE"
+value = "mysql"
+title = "Database type"
+choices = ["mysql", "mariadb", "postgres", "mongo", "redis", "sqlite3", "influx", "mssql", "couch"]
+[[app.variables]]
+name = "DB01_HOST"
+value = ""
+title = "Database address"
+help = "Such as 192.168.1.10, or a file path for SQLite."
+required = true
+[[app.variables]]
+name = "DB01_NAME"
+value = "ALL"
+title = "Database name"
+help = "ALL backs up every one."
+[[app.variables]]
+name = "DB01_USER"
+value = ""
+title = "Database user"
+[[app.variables]]
+name = "DB01_PASS"
+value = ""
+title = "Database password"
+secret = true
+[[app.variables]]
+name = "DEFAULT_BACKUP_INTERVAL"
+value = "1440"
+title = "Every N minutes"
+[[app.variables]]
+name = "DEFAULT_BACKUP_BEGIN"
+value = "0300"
+title = "First backup at"
+[[app.variables]]
+name = "DEFAULT_CLEANUP_TIME"
+value = "10080"
+title = "Keep backups for N minutes"
+advanced = true
+[[app.variables]]
+name = "DEFAULT_COMPRESSION"
+value = "ZSTD"
+title = "Compression"
+choices = ["ZSTD", "GZ", "XZ", "BZ", "NONE"]
+advanced = true
+[[app.variables]]
+name = "USER_DBBACKUP"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_DBBACKUP"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

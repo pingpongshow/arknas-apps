@@ -1,0 +1,54 @@
+title = "Duck DNS"
+kind = "Server"
+about = "Keeps a free name at duckdns.org pointing to your home, also when your provider changes its address."
+note = "It has no page. It updates the name every five minutes."
+maker = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/linuxserver/docker-duckdns"
+docs = "https://docs.linuxserver.io/images/docker-duckdns/"
+needs = ["An account at duckdns.org."]
+
+[app]
+image = "lscr.io/linuxserver/duckdns:latest"
+[app.pages]
+project = "https://www.duckdns.org"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "SUBDOMAINS"
+value = ""
+title = "Your names"
+help = "Without .duckdns.org, several with commas between them."
+required = true
+[[app.variables]]
+name = "TOKEN"
+value = ""
+title = "Your token"
+help = "From your page at duckdns.org."
+secret = true
+required = true
+[[app.variables]]
+name = "UPDATE_IP"
+value = "ipv4"
+title = "Which address"
+choices = ["ipv4", "ipv6", "both"]
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

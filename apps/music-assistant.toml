@@ -1,0 +1,41 @@
+title = "Music Assistant"
+kind = "Media"
+about = "A music library manager that joins your own files and streaming services into one library and plays to speakers around the home: AirPlay, Chromecast, Sonos, DLNA, Squeezebox and more."
+note = "Uses the server's own network, as its docs require, so it can find players and stream to them; its page is on port 8095. Works side by side with Home Assistant. Needs at least 2 GB of memory."
+maker = "Music Assistant"
+licence = "Apache-2.0"
+source = "https://github.com/music-assistant/server"
+docs = "https://www.music-assistant.io/installation/"
+
+[app]
+network = "host"
+image = "ghcr.io/music-assistant/server:latest"
+web = "http://[IP]:[PORT:8095]/"
+[app.pages]
+project = "https://www.music-assistant.io"
+[[app.ports]]
+outside = 8095
+inside = 8095
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8097
+inside = 8097
+protocol = "tcp"
+title = "Stream server"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Music folder"
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

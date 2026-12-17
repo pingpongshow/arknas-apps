@@ -1,0 +1,29 @@
+title = "Kometa Quickstart"
+kind = "Media"
+about = "A step-by-step page that builds a Kometa config for Plex: libraries, collections, overlays and connected services, and can run Kometa from there."
+note = "Its folder is its own; it is not the Kometa config folder."
+maker = "Kometa-Team"
+licence = "MIT"
+source = "https://github.com/Kometa-Team/Quickstart"
+docs = "https://github.com/Kometa-Team/Quickstart#readme"
+
+[app]
+image = "kometateam/quickstart:latest"
+web = "http://[IP]:[PORT:7171]/"
+[app.pages]
+project = "https://kometa.wiki"
+[[app.ports]]
+outside = 7171
+inside = 7171
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and the configs it makes"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

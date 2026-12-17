@@ -1,0 +1,51 @@
+title = "NoteTrace"
+kind = "Files"
+about = "Notes, checklists and reminders, in place of Google Keep or Apple Notes, with labels, colours and imports from Keep or Evernote, and it works offline."
+note = "The first visit runs a setup wizard to make the admin account."
+maker = "TraceApps"
+licence = "AGPL-3.0"
+source = "https://github.com/TraceApps/notetrace"
+docs = "https://github.com/TraceApps/notetrace/blob/main/DEPLOY.md"
+
+[app]
+image = "ghcr.io/traceapps/notetrace:latest"
+web = "http://[IP]:[PORT:3004]/"
+[app.pages]
+project = "https://github.com/TraceApps/notetrace"
+[[app.ports]]
+outside = 3004
+inside = 3004
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/data/db"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/data/uploads"
+title = "Attachments"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret}"
+title = "Sign-in secret"
+secret = true
+required = true
+advanced = true
+[[app.variables]]
+name = "DB_PATH"
+value = "/data/db/notetrace.db"
+title = "Database file inside"
+advanced = true
+[[app.variables]]
+name = "UPLOADS_PATH"
+value = "/data/uploads"
+title = "Upload folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

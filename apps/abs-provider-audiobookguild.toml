@@ -1,0 +1,29 @@
+title = "Audiobook Guild Provider"
+kind = "Media"
+about = "A custom metadata provider for Audiobookshelf that looks books up on Audiobook Guild."
+note = "Add it in Audiobookshelf's custom metadata providers with this server's address, port 8792 and the token set here."
+show = ["AUTHORIZATION_TOKEN"]
+maker = "kazrans-vibes"
+licence = "MIT"
+source = "https://github.com/kazrans-vibes/audiobookshelf-provider-audiobookguild"
+docs = "https://github.com/kazrans-vibes/audiobookshelf-provider-audiobookguild#readme"
+
+[app]
+image = "ghcr.io/kazrans-vibes/audiobookshelf-provider-audiobookguild:latest"
+[app.pages]
+project = "https://github.com/kazrans-vibes/audiobookshelf-provider-audiobookguild"
+[[app.ports]]
+outside = 8792
+inside = 8787
+protocol = "tcp"
+title = "Provider"
+[[app.variables]]
+name = "AUTHORIZATION_TOKEN"
+value = "{secret}"
+title = "Token"
+secret = true
+[[app.variables]]
+name = "SEARCH_RESULT_LIMIT"
+value = "10"
+title = "Search results"
+advanced = true

@@ -1,0 +1,58 @@
+title = "Wireshark"
+kind = "Server"
+about = "Captures and inspects the traffic on the server's network, packet by packet, in a window in the browser."
+note = "It uses the server's own network, to capture the server's traffic (its docs require this). Its page is at https port 3032, with its own certificate, and has no password unless set below."
+maker = "Wireshark"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://gitlab.com/wireshark/wireshark"
+docs = "https://www.wireshark.org/docs/"
+
+[app]
+image = "lscr.io/linuxserver/wireshark:latest"
+web = "https://[IP]:3032/"
+network = "host"
+options = "--cap-add NET_ADMIN --shm-size 1g"
+[app.pages]
+project = "https://www.wireshark.org"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings and captures"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_PORT"
+value = "3031"
+title = "http port"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_HTTPS_PORT"
+value = "3032"
+title = "https port"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+advanced = true
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

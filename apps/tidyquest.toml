@@ -1,0 +1,36 @@
+title = "TidyQuest"
+kind = "Home"
+about = "Turns household chores into a game, where each chore has a health bar that drops until done, and coins buy rewards the family picks."
+note = "The first account registered is the parent (admin); a setup wizard follows."
+maker = "TidyQuest"
+licence = "AGPL-3.0"
+source = "https://github.com/TidyQuest/TidyQuest"
+docs = "https://github.com/TidyQuest/TidyQuest#readme"
+
+[app]
+image = "tidyquest/tidyquest:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/TidyQuest/TidyQuest"
+[[app.ports]]
+outside = 3020
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret}"
+title = "Sign-in secret"
+secret = true
+required = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

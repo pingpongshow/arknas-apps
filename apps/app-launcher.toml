@@ -1,0 +1,72 @@
+title = "App Launcher"
+kind = "Server"
+about = "A clean app launcher page for family and friends that signs in through your Pocket ID and shows each person the apps they may use, with Uptime Kuma status."
+note = "Needs a Pocket ID server, an API key and an OIDC client made in it."
+maker = "kc9wwh"
+licence = "MIT"
+source = "https://github.com/kc9wwh/app-launcher"
+docs = "https://github.com/kc9wwh/app-launcher#readme"
+
+[app]
+image = "ghcr.io/kc9wwh/app-launcher:latest"
+web = "http://[IP]:[PORT:3103]/"
+[app.pages]
+project = "https://github.com/kc9wwh/app-launcher"
+[[app.ports]]
+outside = 3103
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "POCKET_ID_URL"
+value = ""
+title = "Pocket ID address"
+required = true
+[[app.variables]]
+name = "POCKET_ID_API_KEY"
+value = ""
+title = "Pocket ID API key"
+secret = true
+required = true
+[[app.variables]]
+name = "OIDC_CLIENT_ID"
+value = ""
+title = "OIDC client ID"
+required = true
+[[app.variables]]
+name = "OIDC_CLIENT_SECRET"
+value = ""
+title = "OIDC client secret"
+secret = true
+required = true
+[[app.variables]]
+name = "PUBLIC_APP_URL"
+value = ""
+title = "Its public address"
+required = true
+[[app.variables]]
+name = "AUTH_SECRET"
+value = "{secret:len32}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUBLIC_LAUNCHER_TITLE"
+value = ""
+title = "Page title"
+advanced = true
+[[app.variables]]
+name = "UPTIME_KUMA_URL"
+value = ""
+title = "Uptime Kuma address"
+advanced = true
+[[app.variables]]
+name = "UPTIME_KUMA_SLUG"
+value = ""
+title = "Uptime Kuma status page slug"
+advanced = true

@@ -1,0 +1,51 @@
+title = "CrushFTP"
+kind = "Files"
+about = "A file transfer server for FTP, FTPS, SFTP, HTTPS and WebDAV, with a web file manager, user and group rights, sharing links, jobs and an admin page."
+note = "Needs a paid CrushFTP licence after its trial. It downloads the CrushFTP version chosen below at its first start. The admin page is on the web port; the first admin password is in its log unless set below. FTP needs the passive ports reachable too."
+show = ["ADMIN_PASSWORD"]
+maker = "CrushFTP"
+packer = "MarkusMcNugen"
+licence = "Proprietary, paid licence"
+source = "https://github.com/MarkusMcNugen/docker-CrushFTP"
+docs = "https://github.com/MarkusMcNugen/docker-CrushFTP#readme"
+
+[group]
+project = "https://www.crushftp.com/"
+env = '''
+PORT=8080
+SFTP=2222
+FTP=21
+PASSIVE=2000-2100
+DATA={data}
+FILES=/mnt/user/Files
+VERSION=11
+TZ={zone}
+ADMIN_PASSWORD={secret}
+'''
+compose = '''
+services:
+  crushftp:
+    image: markusmcnugen/crushftp:2
+    stop_grace_period: 120s
+    ports:
+      - "${PORT}:8080"
+      - "${SFTP}:2222"
+      - "${FTP}:21"
+      - "${PASSIVE}:${PASSIVE}"
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      CRUSHFTP_VERSION: ${VERSION}
+      CRUSH_ADMIN_USER: crushadmin
+      CRUSH_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}:/config
+      - ${FILES}:/mnt/FTP/Shared
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "FILES"
+title = "Files to share"
+kind = "folder"

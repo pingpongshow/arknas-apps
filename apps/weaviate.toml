@@ -1,0 +1,76 @@
+title = "Weaviate"
+kind = "Server"
+about = "A vector database for AI programs: it keeps objects with their embeddings and searches them by meaning, by keywords or both."
+note = "Programs sign in with the API key made up for you. Vectorizer modules are off; programs send their own vectors."
+show = ["AUTHENTICATION_APIKEY_ALLOWED_KEYS"]
+maker = "Weaviate"
+licence = "BSD-3-Clause"
+source = "https://github.com/weaviate/weaviate"
+docs = "https://docs.weaviate.io/deploy/installation-guides/docker-installation"
+
+[app]
+image = "semitechnologies/weaviate:latest"
+[app.pages]
+project = "https://weaviate.io"
+[[app.ports]]
+outside = 8168
+inside = 8080
+protocol = "tcp"
+title = "REST and GraphQL API"
+[[app.ports]]
+outside = 50052
+inside = 50051
+protocol = "tcp"
+title = "gRPC API"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/weaviate"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "AUTHENTICATION_APIKEY_ENABLED"
+value = "true"
+title = "API key needed"
+advanced = true
+[[app.variables]]
+name = "AUTHENTICATION_APIKEY_ALLOWED_KEYS"
+value = "{secret}"
+title = "API key"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "AUTHENTICATION_APIKEY_USERS"
+value = "admin"
+title = "User of the key"
+advanced = true
+[[app.variables]]
+name = "AUTHORIZATION_ADMINLIST_ENABLED"
+value = "true"
+title = "Admin list"
+advanced = true
+[[app.variables]]
+name = "AUTHORIZATION_ADMINLIST_USERS"
+value = "admin"
+title = "Admins"
+advanced = true
+[[app.variables]]
+name = "PERSISTENCE_DATA_PATH"
+value = "/var/lib/weaviate"
+title = "Data folder inside"
+advanced = true
+[[app.variables]]
+name = "DEFAULT_VECTORIZER_MODULE"
+value = "none"
+title = "Vectorizer"
+advanced = true
+[[app.variables]]
+name = "CLUSTER_HOSTNAME"
+value = "node1"
+title = "Node name"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

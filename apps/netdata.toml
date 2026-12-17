@@ -1,0 +1,86 @@
+title = "Netdata"
+kind = "Server"
+about = "Shows live, second by second, what this server and its containers do: processor, memory, disks, network and much more."
+note = "It can control Docker on this server. It uses the server's own network and sees all its programs, reads the server's files and Docker, and may do more than a usual container, to measure everything. ArkNAS shows the main values on its own dashboard too."
+maker = "Netdata"
+licence = "GPL-3.0"
+source = "https://github.com/netdata/netdata"
+docs = "https://learn.netdata.cloud"
+help = "https://community.netdata.cloud"
+
+[app]
+image = "netdata/netdata:stable"
+web = "http://[IP]:19999/"
+network = "host"
+options = "--pid host --cap-add SYS_PTRACE --cap-add SYS_ADMIN --security-opt apparmor=unconfined"
+[app.pages]
+project = "https://www.netdata.cloud"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/netdata"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/lib"
+inside = "/var/lib/netdata"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/var/cache/netdata"
+title = "Measurements"
+advanced = true
+[[app.folders]]
+outside = "/etc/passwd"
+inside = "/host/etc/passwd"
+title = "Users of the server"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/etc/group"
+inside = "/host/etc/group"
+title = "Groups of the server"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/etc/os-release"
+inside = "/host/etc/os-release"
+title = "System of the server"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/proc"
+inside = "/host/proc"
+title = "Running programs"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/sys"
+inside = "/host/sys"
+title = "The server's hardware"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/var/log"
+inside = "/host/var/log"
+title = "The server's logs"
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+help = "For the names of containers."
+read_only = true
+advanced = true
+[[app.folders]]
+outside = "/run/dbus"
+inside = "/run/dbus"
+title = "System messages"
+read_only = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

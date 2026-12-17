@@ -1,0 +1,61 @@
+title = "BeoRadio Scrobbler"
+kind = "Media"
+about = "Sends the songs played on the radio of a Bang & Olufsen speaker to your Last.fm account, so radio listening shows up in your statistics."
+note = "It has no page of its own; follow it in its log. It needs a Last.fm API account and signs in to your Last.fm account."
+maker = "CaptainPimpJr"
+licence = "Apache-2.0"
+source = "https://github.com/CaptainPimpJr/beo_radio_scrobbler"
+docs = "https://github.com/CaptainPimpJr/beo_radio_scrobbler#readme"
+needs = ["A Bang & Olufsen speaker on the network.", "A Last.fm account and API key."]
+
+[app]
+image = "cptpijun/beo_radio_scrobbler:latest"
+[app.pages]
+project = "https://github.com/CaptainPimpJr/beo_radio_scrobbler"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/appdata"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "BEO_IP"
+value = ""
+title = "Speaker address"
+required = true
+[[app.variables]]
+name = "LASTFM_API_KEY"
+value = ""
+title = "Last.fm API key"
+required = true
+[[app.variables]]
+name = "LASTFM_API_SECRET"
+value = ""
+title = "Last.fm API secret"
+secret = true
+required = true
+[[app.variables]]
+name = "LASTFM_USERNAME"
+value = ""
+title = "Last.fm user name"
+required = true
+[[app.variables]]
+name = "LASTFM_PASSWORD"
+value = ""
+title = "Last.fm password"
+secret = true
+required = true
+[[app.variables]]
+name = "RUN_MODE"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "LOCAL_TIMEZONE"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "LOGLEVEL"
+value = "INFO"
+title = "Log level"
+advanced = true

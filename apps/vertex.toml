@@ -1,0 +1,45 @@
+title = "Vertex"
+kind = "Downloads"
+about = "An all-in-one manager for private-tracker users: watches servers and download clients, follows sites, adds and removes torrents by RSS and rules to build ratio, and follows shows into your media library."
+note = "Sign in as admin; the first password is in data/password in its folder. Change it in the global settings. Its pages are in Chinese."
+maker = "vertex-app"
+licence = "MIT"
+source = "https://github.com/vertex-app/vertex"
+docs = "https://wiki.vertex-app.top/"
+
+[app]
+image = "lswl/vertex:stable"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/vertex-app/vertex"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/vertex"
+title = "Settings and data"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "3000"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

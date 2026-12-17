@@ -1,0 +1,62 @@
+title = "Pirarara AI"
+kind = "Server"
+about = "A page for local AI models through Ollama: chat, agents that read and write code, and a code workspace in the browser; Anthropic and OpenAI keys are optional."
+note = "Sign in as admin with the password pirarara, and change it. It needs an Ollama server; give its address."
+maker = "caiquebrito"
+licence = "MIT"
+source = "https://github.com/caiquebrito/PirararaAI"
+docs = "https://github.com/caiquebrito/PirararaAI#readme"
+needs = ["An Ollama server."]
+
+[app]
+image = "caiquebrito/pirarara-ai:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/caiquebrito/PirararaAI"
+[[app.ports]]
+outside = 3064
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/workspace"
+inside = "/workspace"
+title = "Code workspace"
+advanced = true
+[[app.variables]]
+name = "OLLAMA_URL"
+value = "http://{host}:11434"
+title = "Ollama address"
+required = true
+[[app.variables]]
+name = "OLLAMA_DEFAULT_MODEL"
+value = "qwen2.5-coder:7b-instruct-q4_K_M"
+title = "Default model"
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret:len32}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ANTHROPIC_API_KEY"
+value = ""
+title = "Anthropic API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "OPENAI_API_KEY"
+value = ""
+title = "OpenAI API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

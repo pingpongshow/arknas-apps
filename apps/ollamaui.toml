@@ -1,0 +1,36 @@
+title = "OllamaUI"
+kind = "Server"
+about = "Ollama and a chat page for it in one container: download and manage local language models and chat with them."
+note = "Needs an Nvidia card and the Nvidia driver plugin. Its page has no sign-in."
+maker = "chrizzo84"
+licence = "MIT"
+source = "https://github.com/chrizzo84/OllamaUI"
+docs = "https://github.com/chrizzo84/OllamaUI#readme"
+
+[app]
+image = "ghcr.io/chrizzo84/ollamaui:latest"
+web = "http://[IP]:[PORT:3108]/"
+options = "--gpus all"
+[app.pages]
+project = "https://github.com/chrizzo84/OllamaUI"
+[[app.ports]]
+outside = 3108
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 11435
+inside = 11434
+protocol = "tcp"
+title = "Ollama API"
+advanced = true
+[[app.folders]]
+outside = "{data}/models"
+inside = "/root/.ollama"
+title = "Models"
+advanced = true
+[[app.folders]]
+outside = "{data}/ui"
+inside = "/app/data"
+title = "Chat database"
+advanced = true

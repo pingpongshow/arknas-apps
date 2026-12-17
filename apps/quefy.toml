@@ -1,0 +1,60 @@
+title = "Quefy"
+kind = "Media"
+about = "Shared listening rooms: the host opens a room and shares its code, the others queue songs from YouTube, Spotify or SoundCloud, and the host's device plays them."
+note = "Spotify needs your own Spotify app's client ID and secret, with its redirect address set to this page's /api/spotify/callback. YouTube may ask for a cookies file, which can be uploaded in a room."
+maker = "Snoozyman"
+licence = "MIT"
+source = "https://github.com/Snoozyman/quefy"
+docs = "https://github.com/Snoozyman/quefy#readme"
+
+[app]
+image = "snoozyman/quefy:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/Snoozyman/quefy"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Rooms and cookies"
+advanced = true
+[[app.variables]]
+name = "SPOTIFY_CLIENT_ID"
+value = ""
+title = "Spotify client ID"
+[[app.variables]]
+name = "SPOTIFY_CLIENT_SECRET"
+value = ""
+title = "Spotify client secret"
+secret = true
+[[app.variables]]
+name = "SPOTIFY_REDIRECT_URI"
+value = ""
+title = "Spotify redirect address"
+help = "For example http://server:3000/api/spotify/callback, the same as in the Spotify app."
+advanced = true
+[[app.variables]]
+name = "QUEFY_PUBLIC_URL"
+value = ""
+title = "Address phones open"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

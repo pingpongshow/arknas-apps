@@ -1,0 +1,54 @@
+title = "Quasarr"
+kind = "Downloads"
+about = "Connects JDownloader with Radarr, Sonarr, Lidarr and LazyLibrarian by acting as both a Newznab indexer and a SABnzbd client."
+note = "Needs JDownloader. Some sites need CAPTCHAs solved by hand on its page."
+show = ["PASS"]
+maker = "rix1337"
+licence = "MIT"
+source = "https://github.com/rix1337/Quasarr"
+docs = "https://github.com/rix1337/Quasarr#readme"
+
+[app]
+image = "ghcr.io/rix1337/quasarr:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/rix1337/Quasarr"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config"
+advanced = true
+[[app.variables]]
+name = "INTERNAL_ADDRESS"
+value = "http://{host}:8080"
+title = "Address the arr apps reach it at"
+[[app.variables]]
+name = "USER"
+value = "admin"
+title = "User"
+[[app.variables]]
+name = "PASS"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "AUTH"
+value = "form"
+title = "Sign-in type"
+advanced = true
+choices = ["form", "basic"]
+[[app.variables]]
+name = "EXTERNAL_ADDRESS"
+value = ""
+title = "Public address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,52 @@
+title = "auto-mcs"
+kind = "Games"
+about = "Makes and runs Minecraft servers (Paper, Purpur, Fabric, Forge, Spigot, Vanilla) with updates, backups, modpacks, add-ons and access control."
+note = "Its page is a terminal: sign in as root with the password below, then make and start servers there (press ? for help). The auto-mcs desktop app can manage it through Telepath. Server files download when a server is made."
+show = ["WEB_PASSWORD"]
+maker = "Kaleb Efflandt"
+licence = "GPL-3.0"
+source = "https://github.com/macarooni-man/auto-mcs"
+docs = "https://hub.docker.com/r/macarooniman/auto-mcs"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "macarooniman/auto-mcs:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--tty --interactive"
+[app.pages]
+project = "https://www.auto-mcs.com"
+[[app.ports]]
+outside = 8139
+inside = 8080
+protocol = "tcp"
+title = "Web terminal"
+[[app.ports]]
+outside = 25566
+inside = 25565
+protocol = "tcp"
+title = "Minecraft"
+[[app.ports]]
+outside = 7001
+inside = 7001
+protocol = "tcp"
+title = "Telepath, for the desktop app"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.auto-mcs"
+title = "Servers and settings"
+[[app.variables]]
+name = "WEB_USERNAME"
+value = "root"
+title = "Terminal name"
+advanced = true
+[[app.variables]]
+name = "WEB_PASSWORD"
+value = "{secret}"
+title = "Terminal password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

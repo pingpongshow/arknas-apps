@@ -1,0 +1,50 @@
+title = "Deemix"
+kind = "Downloads"
+about = "Downloads music from Deezer in the browser: search or paste links for tracks, albums and playlists, saved with tags and artwork."
+note = "Needs a Deezer account; sign in on its page."
+maker = "bambanah"
+licence = "GPL-3.0"
+source = "https://github.com/bambanah/deemix"
+docs = "https://github.com/bambanah/deemix#readme"
+
+[app]
+image = "ghcr.io/bambanah/deemix:latest"
+web = "http://[IP]:[PORT:6595]/"
+[app.pages]
+project = "https://github.com/bambanah/deemix"
+[[app.ports]]
+outside = 6595
+inside = 6595
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Music"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "DEEMIX_SINGLE_USER"
+value = "true"
+title = "Single user"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,62 @@
+title = "ecowitt2mqtt"
+kind = "Home"
+about = "Takes readings from Ecowitt, Ambient Weather, Froggit and other Fine Offset weather stations and sends them to MQTT, optionally with Home Assistant discovery."
+note = "It has no page of its own. Set the station's custom upload to this server, its port and the path /data/report."
+maker = "Aaron Bach"
+licence = "MIT"
+source = "https://github.com/bachya/ecowitt2mqtt"
+docs = "https://github.com/bachya/ecowitt2mqtt#readme"
+
+[app]
+image = "bachya/ecowitt2mqtt:latest"
+[app.pages]
+project = "https://github.com/bachya/ecowitt2mqtt"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Station uploads"
+[[app.variables]]
+name = "ECOWITT2MQTT_MQTT_BROKER"
+value = ""
+title = "MQTT broker address"
+required = true
+[[app.variables]]
+name = "ECOWITT2MQTT_MQTT_USERNAME"
+value = ""
+title = "MQTT user"
+[[app.variables]]
+name = "ECOWITT2MQTT_MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "ECOWITT2MQTT_MQTT_TOPIC"
+value = ""
+title = "MQTT topic"
+help = "Blank when Home Assistant discovery is on."
+[[app.variables]]
+name = "ECOWITT2MQTT_HASS_DISCOVERY"
+value = "false"
+title = "Home Assistant discovery"
+choices = ["true", "false"]
+[[app.variables]]
+name = "ECOWITT2MQTT_OUTPUT_UNIT_SYSTEM"
+value = "metric"
+title = "Units sent"
+choices = ["metric", "imperial"]
+[[app.variables]]
+name = "ECOWITT2MQTT_MQTT_PORT"
+value = "1883"
+title = "MQTT port"
+advanced = true
+[[app.variables]]
+name = "ECOWITT2MQTT_ENDPOINT"
+value = "/data/report"
+title = "Upload path"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,49 @@
+title = "RSS to Telegram"
+kind = "Home"
+about = "A Telegram bot that posts new items from RSS feeds to a Telegram chat; feeds are added and removed with bot commands."
+note = "It is two containers that belong together: the bot and a Redis queue. Needs a bot token from @BotFather."
+maker = "BoKKeR"
+licence = "GPL-3.0"
+source = "https://github.com/BoKKeR/RSS-to-Telegram-Bot"
+docs = "https://github.com/BoKKeR/RSS-to-Telegram-Bot#readme"
+
+[group]
+icons = { rss-to-telegram-redis = "redis" }
+no_page = true
+project = "https://github.com/BoKKeR/RSS-to-Telegram-Bot"
+env = '''
+DATA={data}
+TOKEN=
+REDIS_PASSWORD={secret}
+MUTEX={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  rss-to-telegram:
+    image: bokker/rss.to.telegram:latest
+    environment:
+      TZ: ${TZ}
+      TOKEN: ${TOKEN}
+      DEBUG: "false"
+      REDIS_HOST: rss-to-telegram-redis
+      REDIS_PORT: "6379"
+      REDIS_USER: default
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_MUTEX: ${MUTEX}
+    volumes:
+      - ${DATA}/config:/config
+    depends_on:
+      - rss-to-telegram-redis
+    restart: unless-stopped
+  rss-to-telegram-redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "TOKEN"
+title = "Telegram bot token"
+kind = "secret"

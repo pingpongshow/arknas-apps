@@ -1,0 +1,46 @@
+title = "OwnTone"
+kind = "Media"
+about = "Plays your music and radio to AirPlay speakers in several rooms, Chromecast and more, and serves it to iTunes, Roku and MPD apps."
+note = "It uses the server's own network, because finding AirPlay and Chromecast speakers needs it (its docs require this). Its page is at port 3689. It announces itself on the network next to the server's own discovery."
+maker = "OwnTone"
+licence = "GPL-2.0"
+source = "https://github.com/owntone/owntone-server"
+docs = "https://github.com/owntone/owntone-container#readme"
+
+[app]
+image = "owntone/owntone:latest"
+web = "http://[IP]:3689/"
+network = "host"
+[app.pages]
+project = "https://owntone.github.io/owntone-server/"
+[[app.folders]]
+outside = "{data}/etc"
+inside = "/etc/owntone"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/var/cache/owntone"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/srv/media"
+title = "Music"
+required = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

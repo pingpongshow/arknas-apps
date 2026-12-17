@@ -1,0 +1,57 @@
+title = "LinkAce"
+kind = "Files"
+about = "A bookmark archive: saves links with tags and lists, checks them for dead links, keeps copies on the Internet Archive, and has a browser add-on and an API."
+note = "Finish the setup and make the first user at the first visit. It keeps its links in an SQLite file in its folder."
+maker = "Kevin Woblick"
+licence = "GPL-3.0"
+source = "https://github.com/Kovah/LinkAce"
+docs = "https://www.linkace.org/docs/v2/"
+
+[app]
+image = "linkace/linkace:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://www.linkace.org"
+[[app.ports]]
+outside = 4256
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/.env"
+inside = "/app/.env"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = "{data}/database.sqlite"
+inside = "/app/database/database.sqlite"
+title = "Database file"
+advanced = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/app/storage/app/backups"
+title = "Backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = ".env"
+owner = "82:82"
+text = """
+APP_KEY=base64:{secret:base64:32}
+APP_URL=http://{host}:4256
+TRUSTED_PROXIES=*
+DB_CONNECTION=sqlite
+DB_DATABASE=/app/database/database.sqlite
+"""
+[[files]]
+path = "database.sqlite"
+owner = "82:82"
+text = ""
+
+[owners]
+"backups" = "82:82"

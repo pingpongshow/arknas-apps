@@ -1,0 +1,56 @@
+title = "SOP-Hub"
+kind = "Files"
+about = "Turns a workflow into a step-by-step picture guide: record it with its browser extension or upload screenshots, blur private parts, and share it as a link, PDF, HTML or Markdown."
+note = "The first visit makes the admin account. AI help with steps and titles uses Ollama at the address below, or another AI service chosen in its settings."
+maker = "aon082910"
+licence = "MIT"
+source = "https://github.com/aon082910/sop-hub"
+docs = "https://github.com/aon082910/sop-hub#readme"
+
+[app]
+image = "allornothing/sop-hub:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/aon082910/sop-hub"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and uploads"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret}{secret}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "AI_DEFAULT_PROVIDER"
+value = "ollama"
+title = "AI service"
+choices = ["ollama", "anthropic", "openai", "custom"]
+[[app.variables]]
+name = "OLLAMA_BASE_URL"
+value = ""
+title = "Ollama address"
+help = "For example http://server:11434."
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

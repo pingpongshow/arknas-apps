@@ -1,0 +1,54 @@
+title = "Groly"
+kind = "Home"
+about = "Grocery lists, checklists, recipes and meal plans for a household, with shared lists that sync live and work offline, barcode scanning, recipe import, and tracking of calories, nutrients, water, mood and more."
+note = "Sign in as admin with the password below and invite others by one-time link. Offline use, home-screen install, push and barcode scanning need HTTPS through a reverse proxy."
+maker = "peterthepeter"
+licence = "AGPL-3.0"
+source = "https://github.com/peterthepeter/groly"
+docs = "https://github.com/peterthepeter/groly#deployment"
+
+[app]
+image = "ghcr.io/peterthepeter/groly:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/peterthepeter/groly"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "DATABASE_URL"
+value = "/app/data/groly.db"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "ADMIN_USERNAME"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+secret = true
+required = true
+[[app.variables]]
+name = "ORIGIN"
+value = "http://{host}:3000"
+title = "Its address"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

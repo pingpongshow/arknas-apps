@@ -1,0 +1,50 @@
+title = "Kutt"
+kind = "Server"
+about = "Makes short links, with your own domain, statistics and an interface."
+note = "The first visit to its page makes the administrator. Set Its address to the domain the short links should use."
+maker = "Kutt"
+licence = "MIT"
+source = "https://github.com/thedevs-network/kutt"
+docs = "https://github.com/thedevs-network/kutt#readme"
+
+[app]
+image = "kutt/kutt:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://kutt.it"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/var/lib/kutt"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/custom"
+inside = "/kutt/custom"
+title = "Own look"
+advanced = true
+[[app.variables]]
+name = "DB_FILENAME"
+value = "/var/lib/kutt/data.sqlite"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DEFAULT_DOMAIN"
+value = "{host}:3000"
+title = "Its address"
+help = "The domain of the short links, such as s.example.org."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

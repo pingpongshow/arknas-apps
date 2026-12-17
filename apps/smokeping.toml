@@ -1,0 +1,45 @@
+title = "SmokePing"
+kind = "Server"
+about = "Measures over days how fast and how reliably hosts on the internet answer, and draws it."
+maker = "SmokePing"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/oetiker/SmokePing"
+docs = "https://oss.oetiker.ch/smokeping/doc/"
+
+[app]
+image = "lscr.io/linuxserver/smokeping:latest"
+web = "http://[IP]:[PORT:80]/smokeping/smokeping.cgi"
+[app.pages]
+project = "https://oss.oetiker.ch/smokeping/"
+[[app.ports]]
+outside = 8095
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "The measurements"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

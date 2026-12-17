@@ -1,0 +1,50 @@
+title = "PiGallery 2"
+kind = "Media"
+about = "A fast photo gallery for a folder of pictures and videos, with search, maps, faces and albums, that leaves the folder as it is."
+note = "Sign in as admin with the password admin, then change it in its settings."
+maker = "PiGallery 2"
+licence = "MIT"
+source = "https://github.com/bpatrik/pigallery2"
+docs = "https://bpatrik.github.io/pigallery2/"
+
+[app]
+image = "bpatrik/pigallery2:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://bpatrik.github.io/pigallery2/"
+[[app.ports]]
+outside = 8166
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = ""
+inside = "/app/data/images"
+title = "Pictures"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/data/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/db"
+inside = "/app/data/db"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/tmp"
+inside = "/app/data/tmp"
+title = "Thumbnails"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

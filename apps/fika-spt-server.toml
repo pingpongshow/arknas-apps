@@ -1,0 +1,60 @@
+title = "SPT server with Fika"
+kind = "Games"
+about = "A server for SPT, the single-player Escape from Tarkov mod, with the Fika co-op mod, mods download and profile backups."
+note = "The server files download at first start. The SPT and Fika versions must match the players' ones. Needs a copy of Escape from Tarkov for each player."
+maker = "zhliau"
+licence = "CC BY-NC-SA 4.0"
+source = "https://github.com/zhliau/fika-spt-server-docker"
+docs = "https://github.com/zhliau/fika-spt-server-docker#readme"
+
+[app]
+image = "ghcr.io/zhliau/fika-spt-server-docker:latest"
+[app.pages]
+project = "https://github.com/zhliau/fika-spt-server-docker"
+[[app.ports]]
+outside = 6972
+inside = 6969
+protocol = "tcp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/server"
+title = "Server files"
+[[app.variables]]
+name = "FIKA_MODE"
+value = "install"
+title = "Fika"
+choices = ["install", "disabled"]
+[[app.variables]]
+name = "LISTEN_ALL_NETWORKS"
+value = "true"
+title = "Listen on the network"
+advanced = true
+[[app.variables]]
+name = "AUTO_UPDATE_SPT"
+value = "false"
+title = "Update SPT"
+choices = ["false", "true"]
+[[app.variables]]
+name = "ENABLE_PROFILE_BACKUP"
+value = "true"
+title = "Back up profiles"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "INSTALL_OTHER_MODS"
+value = "false"
+title = "Install other mods"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "MOD_URLS_TO_DOWNLOAD"
+value = ""
+title = "Mod addresses"
+help = "Separated by spaces."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

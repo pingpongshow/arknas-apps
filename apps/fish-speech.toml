@@ -1,0 +1,40 @@
+title = "Fish Speech"
+kind = "Server"
+about = "Text to speech that can copy a voice: give it a 10 to 30 second recording and its words, and it reads anything in that voice. Has a web page and an API."
+note = "The model is not included: put fishaudio/s2-pro from Hugging Face in checkpoints/s2-pro before the first start. Its own licence limits commercial use."
+maker = "Fish Audio"
+licence = "Fish Audio Community License"
+source = "https://github.com/fishaudio/fish-speech"
+docs = "https://github.com/fishaudio/fish-speech/blob/main/docs/en/install.md"
+needs = ["An NVIDIA graphics card with about 24 GB of memory."]
+
+[app]
+image = "fishaudio/fish-speech:server-cuda"
+web = "http://[IP]:[PORT:8080]/"
+options = "--gpus all"
+[app.pages]
+project = "https://fish.audio"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}/checkpoints"
+inside = "/app/checkpoints"
+title = "Models"
+advanced = true
+[[app.variables]]
+name = "LLAMA_CHECKPOINT_PATH"
+value = "checkpoints/s2-pro"
+title = "Model folder"
+[[app.variables]]
+name = "DECODER_CHECKPOINT_PATH"
+value = "checkpoints/s2-pro/codec.pth"
+title = "Codec file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,49 @@
+title = "AutoDate"
+kind = "Files"
+about = "Scans a folder on a schedule and reads the original dates of files inside every archive (zip, rar, 7z, tar), so you can sort by real age."
+maker = "rcodehub"
+licence = "MIT"
+source = "https://github.com/rcodehub/AutoDate"
+docs = "https://github.com/rcodehub/AutoDate#readme"
+
+[app]
+image = "ghcr.io/rcodehub/autodate:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--security-opt=no-new-privileges:true"
+[app.pages]
+project = "https://github.com/rcodehub/AutoDate"
+[[app.ports]]
+outside = 8846
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and index"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Folder to scan"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/trash"
+title = "Trash"
+required = true
+advanced = true
+[[app.variables]]
+name = "UI_USERNAME"
+value = "admin"
+title = "User"
+[[app.variables]]
+name = "UI_PASSWORD"
+value = ""
+title = "Password (blank for no sign-in)"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

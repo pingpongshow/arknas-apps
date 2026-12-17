@@ -1,0 +1,46 @@
+title = "mStream"
+kind = "Media"
+about = "Plays your music collection in the browser and its apps, with playlists, sharing and downloads."
+note = "Set a user and password on its admin page; until then anyone at home can use it."
+maker = "mStream"
+packer = "LinuxServer.io"
+licence = "GPL-3.0"
+source = "https://github.com/IrosTheBeggar/mStream"
+docs = "https://mstream.io"
+
+[app]
+image = "lscr.io/linuxserver/mstream:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://mstream.io"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

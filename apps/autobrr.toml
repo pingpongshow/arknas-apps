@@ -1,0 +1,30 @@
+title = "autobrr"
+kind = "Downloads"
+about = "Watches tracker announce channels and RSS, and grabs new releases that match your filters right away, for your torrent program or the arrs."
+note = "The first visit to its page makes the account. Untested: user override."
+maker = "autobrr"
+licence = "GPL-2.0"
+source = "https://github.com/autobrr/autobrr"
+docs = "https://autobrr.com"
+
+[app]
+image = "ghcr.io/autobrr/autobrr:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:7474]/"
+[app.pages]
+project = "https://autobrr.com"
+[[app.ports]]
+outside = 7474
+inside = 7474
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,29 @@
+title = "PrintSpy"
+kind = "Home"
+about = "One dashboard for several 3D printers on PrusaLink or OctoPrint: progress, temperatures, cameras, print history and smart plugs."
+note = "The first visit makes the first account; add the others under Settings, Account and backup. Every account has full access."
+maker = "ccmpbll"
+licence = "AGPL-3.0"
+source = "https://github.com/ccmpbll/printspy"
+docs = "https://github.com/ccmpbll/printspy#readme"
+
+[app]
+image = "ccmpbll/printspy:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/ccmpbll/printspy"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and history"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

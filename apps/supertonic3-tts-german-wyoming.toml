@@ -1,0 +1,55 @@
+title = "Supertonic 3 German TTS (Wyoming)"
+kind = "Home"
+about = "Local German text-to-speech for Home Assistant with Supertonic 3, through the Wyoming protocol, on a fast Rust and ONNX Runtime backend."
+note = "Add it in Home Assistant's Wyoming integration with this server's address and port 10201. The model downloads at first start."
+maker = "marco-taylor"
+licence = "MIT"
+source = "https://github.com/marco-taylor/supertonic3-tts-german-wyoming"
+docs = "https://github.com/marco-taylor/supertonic3-tts-german-wyoming#readme"
+
+[app]
+image = "ghcr.io/marco-taylor/supertonic3-tts-german-wyoming:latest"
+user = "99:100"
+options = "--stop-timeout=35"
+[app.pages]
+project = "https://github.com/marco-taylor/supertonic3-tts-german-wyoming"
+[[app.ports]]
+outside = 10201
+inside = 10200
+protocol = "tcp"
+title = "Wyoming"
+[[app.ports]]
+outside = 8881
+inside = 8881
+protocol = "tcp"
+title = "HTTP"
+advanced = true
+[[app.folders]]
+outside = "{data}/models"
+inside = "/app/models"
+title = "Models"
+advanced = true
+[[app.folders]]
+outside = "{data}/voices"
+inside = "/app/voices"
+title = "Voices"
+advanced = true
+[[app.variables]]
+name = "TTS_VOICE"
+value = "F1"
+title = "Default voice"
+[[app.variables]]
+name = "TTS_SPEED"
+value = "1.0"
+title = "Speed"
+advanced = true
+[[app.variables]]
+name = "TTS_THREADS"
+value = "4"
+title = "Threads"
+advanced = true
+[[app.variables]]
+name = "RUST_LOG"
+value = "info"
+title = "Log level"
+advanced = true

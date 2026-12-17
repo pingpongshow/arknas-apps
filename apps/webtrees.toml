@@ -1,0 +1,45 @@
+title = "webtrees"
+kind = "Home"
+about = "Builds your family tree together online, with sources, pictures, charts and reports, and reads GEDCOM files."
+note = "The first visit to its page runs the setup; choose SQLite, then make the administrator."
+maker = "webtrees"
+packer = "docker-webtrees"
+licence = "GPL-3.0"
+source = "https://github.com/fisharebest/webtrees"
+docs = "https://webtrees.net/install/"
+
+[app]
+image = "dtjs48jkt/webtrees:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://webtrees.net"
+[[app.ports]]
+outside = 8199
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/www/html/data"
+title = "Its settings, database and pictures"
+advanced = true
+[[app.variables]]
+name = "DISABLE_SSL"
+value = "TRUE"
+title = "Without its own https"
+advanced = true
+[[app.variables]]
+name = "PORT"
+value = "80"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,35 @@
+title = "Proton Mail Bridge"
+kind = "Server"
+about = "Proton Mail Bridge on the server, so mail programs and other apps read and send Proton Mail over plain IMAP and SMTP."
+note = "Unofficial: not made by Proton. It signs in to your Proton account; mail programs sign in to it with the name and password the bridge shows after its sign-in (info). Keep its ports on your own network."
+finish = "In its console run: ./entrypoint.sh init, then login and follow the steps; info shows the name and password for mail programs; exit, then restart it."
+maker = "shenxn"
+licence = "GPL-3.0"
+source = "https://github.com/shenxn/protonmail-bridge-docker"
+docs = "https://github.com/shenxn/protonmail-bridge-docker#readme"
+needs = ["A paid Proton Mail account (Bridge needs one)."]
+
+[app]
+image = "shenxn/protonmail-bridge:latest"
+[app.pages]
+project = "https://proton.me/mail/bridge"
+[[app.ports]]
+outside = 1028
+inside = 25
+protocol = "tcp"
+title = "SMTP"
+[[app.ports]]
+outside = 1144
+inside = 143
+protocol = "tcp"
+title = "IMAP"
+[[app.folders]]
+outside = "{data}"
+inside = "/root"
+title = "Its sign-in and mail index"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

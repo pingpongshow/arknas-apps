@@ -1,0 +1,35 @@
+title = "DiscordGSM"
+kind = "Games"
+about = "A Discord bot that shows live status of your game servers in a channel: online or not, map, players, and more, for hundreds of games."
+note = "Make a bot in the Discord developer portal, give its token below, and invite it to your server; then add game servers with its slash commands."
+maker = "DiscordGSM"
+licence = "MIT"
+source = "https://github.com/DiscordGSM/GameServerMonitor"
+docs = "https://github.com/DiscordGSM/GameServerMonitor#readme"
+
+[app]
+image = "discordgsm/discord-game-server-monitor:latest"
+[app.pages]
+project = "https://discordgsm.com"
+[[app.folders]]
+outside = "{data}"
+inside = "/usr/src/app/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "APP_TOKEN"
+value = ""
+title = "Bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "WHITELIST_GUILDS"
+value = ""
+title = "Discord server IDs"
+help = "Server IDs where the bot may work, separated by semicolons."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

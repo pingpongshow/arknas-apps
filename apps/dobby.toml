@@ -1,0 +1,53 @@
+title = "Dobby"
+kind = "Media"
+about = "Merges a Dolby Vision video with the HDR version of the same title into one BL+RPU MKV that plays as Dolby Vision or HDR."
+note = "It has no page and runs once each time it's started: put the pairs of files in its workspace folder, start it, and the merged files land in dobbyResults there (the log is dobby.log). It needs about three times the space of the files. The project states no licence."
+maker = "Zggis"
+licence = "No licence given"
+source = "https://github.com/Zggis/dobby"
+docs = "https://github.com/Zggis/dobby#readme"
+
+[app]
+image = "zggis/dobby:latest"
+restart = "never"
+[app.pages]
+project = "https://github.com/Zggis/dobby"
+[[app.folders]]
+outside = ""
+inside = "/data/media"
+title = "Workspace"
+help = "Best an empty folder you move files into."
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "0000"
+title = "Umask"
+advanced = true
+[[app.variables]]
+name = "AAVALIDATE"
+value = "true"
+title = "Check the active area"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "ACCEPTBLRPUINPUT"
+value = "false"
+title = "Accept files that already have DV and HDR"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "CLEANUP"
+value = "true"
+title = "Delete temporary files after the job"
+choices = ["true", "false"]
+advanced = true

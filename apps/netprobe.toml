@@ -1,0 +1,40 @@
+title = "NetProbe"
+kind = "Server"
+about = "NetProbe watches the quality of the internet connection: packet loss, latency, jitter, DNS answer times and speed tests, with a dashboard of the history."
+note = "Its page is at https, with its own certificate. Make the administrator at the first visit. Ookla's speed test needs its terms: write I_ACCEPT below and pick ookla."
+maker = "bmartino1"
+licence = "MIT"
+source = "https://github.com/bmartino1/NetProbe_Python"
+docs = "https://github.com/bmartino1/NetProbe_Python#readme"
+
+[app]
+image = "bmmbmm01/netprobe:latest"
+web = "https://[IP]:[PORT:8461]/"
+options = "--cap-add NET_RAW"
+[app.pages]
+project = "https://github.com/bmartino1/NetProbe_Python"
+[[app.ports]]
+outside = 8461
+inside = 8443
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "SPEEDTEST_BACKEND"
+value = "python"
+title = "Speed test"
+choices = ["python", "ookla"]
+[[app.variables]]
+name = "SPEEDTEST_OOKLA_ACCEPT_LICENSE"
+value = ""
+title = "Accept Ookla's terms"
+help = "Write I_ACCEPT if you agree to Ookla's terms, only for the ookla speed test."
+[[app.variables]]
+name = "APP_TIMEZONE"
+value = "{zone}"
+title = "Time zone"
+advanced = true

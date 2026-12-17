@@ -1,0 +1,56 @@
+title = "ddns-route53"
+kind = "Server"
+about = "Keeps a DNS record at Amazon Route 53 pointing at your home's changing internet address."
+note = "No web page. Needs an AWS access key allowed to change the hosted zone."
+maker = "CrazyMax"
+licence = "MIT"
+source = "https://github.com/crazy-max/ddns-route53"
+docs = "https://crazymax.dev/ddns-route53/"
+needs = ["A domain at Amazon Route 53."]
+
+[app]
+image = "crazymax/ddns-route53:latest"
+[app.pages]
+project = "https://crazymax.dev/ddns-route53/"
+[[app.variables]]
+name = "SCHEDULE"
+value = "*/30 * * * *"
+title = "When it checks"
+help = "A cron schedule."
+[[app.variables]]
+name = "DDNSR53_CREDENTIALS_ACCESSKEYID"
+value = ""
+title = "AWS access key ID"
+required = true
+[[app.variables]]
+name = "DDNSR53_CREDENTIALS_SECRETACCESSKEY"
+value = ""
+title = "AWS secret access key"
+secret = true
+required = true
+[[app.variables]]
+name = "DDNSR53_ROUTE53_HOSTEDZONEID"
+value = ""
+title = "Hosted zone ID"
+required = true
+[[app.variables]]
+name = "DDNSR53_ROUTE53_RECORDSSET_0_NAME"
+value = ""
+title = "Record name"
+help = "Such as home.example.com. (with the dot at the end)."
+required = true
+[[app.variables]]
+name = "DDNSR53_ROUTE53_RECORDSSET_0_TYPE"
+value = "A"
+title = "Record type"
+advanced = true
+[[app.variables]]
+name = "DDNSR53_ROUTE53_RECORDSSET_0_TTL"
+value = "300"
+title = "Record TTL"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

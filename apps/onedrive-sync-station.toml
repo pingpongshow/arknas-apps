@@ -1,0 +1,51 @@
+title = "OneDrive Sync Station"
+kind = "Files"
+about = "Syncs OneDrive Personal, Business and SharePoint libraries to your server, with a web page to add accounts, pick folders and watch the sync."
+note = "Signs in to your Microsoft account. Sign in to its page with the password set here."
+maker = "benjaminmue"
+licence = "MIT"
+source = "https://github.com/benjaminmue/OneDrive-Sync-Station"
+docs = "https://github.com/benjaminmue/OneDrive-Sync-Station#readme"
+
+[app]
+image = "ghcr.io/benjaminmue/onedrive-sync-station:latest"
+web = "http://[IP]:[PORT:8495]/"
+[app.pages]
+project = "https://github.com/benjaminmue/OneDrive-Sync-Station"
+[[app.ports]]
+outside = 8495
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Accounts and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Synced files"
+required = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = ""
+title = "Page password"
+help = "Set on every start."
+secret = true
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,46 @@
+title = "Lancache DNS"
+kind = "Server"
+about = "A name server that sends the game shops' and update services' download names to your Lancache, and everything else to the usual name servers."
+note = "It gets an address of its own at home and answers on port 53 there. Enter that address as the name server in your router, or in the computers that should use the cache."
+maker = "Lancache"
+licence = "MIT"
+source = "https://github.com/lancachenet/lancache-dns"
+docs = "https://lancache.net/docs/"
+needs = ["A home network in Docker's settings.", "Lancache, and its address."]
+
+[app]
+image = "lancachenet/lancache-dns:latest"
+home = true
+[app.pages]
+project = "https://lancache.net"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "udp"
+title = "Name server"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "tcp"
+title = "Name server"
+[[app.variables]]
+name = "LANCACHE_IP"
+value = ""
+title = "Address of Lancache"
+help = "The home address you gave Lancache, such as 192.168.1.50."
+required = true
+[[app.variables]]
+name = "USE_GENERIC_CACHE"
+value = "true"
+title = "One cache for all services"
+advanced = true
+[[app.variables]]
+name = "UPSTREAM_DNS"
+value = "8.8.8.8"
+title = "Name server it asks for other names"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,81 @@
+title = "Attic"
+kind = "Server"
+about = "A binary cache for Nix: build once, and every machine and CI job fetches the result from the server instead of building it again, with deduplication and garbage collection."
+note = "Its administrator token is made at install and shown after it is installed; make more tokens in its console with atticadm -f /data/server.toml make-token. Then: attic login home http://this-server:8290/ and the token."
+maker = "Zhaofeng Li"
+licence = "Apache-2.0"
+source = "https://github.com/zhaofengli/attic"
+docs = "https://docs.attic.rs"
+needs = ["Nix on the machines that use it."]
+
+[app]
+image = "ghcr.io/zhaofengli/attic:latest"
+command = "-f /data/server.toml --mode monolithic"
+[app.pages]
+project = "https://docs.attic.rs"
+[[app.ports]]
+outside = 8290
+inside = 8080
+protocol = "tcp"
+title = "Cache"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings, database and cache"
+advanced = true
+[[app.variables]]
+name = "TOKEN_SECRET"
+value = "{secret:base64:64}"
+title = "Token signing key"
+secret = true
+required = true
+advanced = true
+[[app.variables]]
+name = "API_ENDPOINT"
+value = "http://{host}:8290/"
+title = "Its address for Nix"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "server.toml"
+mode = "0600"
+text = """
+listen = "[::]:8080"
+allowed-hosts = []
+api-endpoint = "{env:API_ENDPOINT}"
+
+[database]
+url = "sqlite:///data/server.db?mode=rwc"
+
+[storage]
+type = "local"
+path = "/data/storage"
+
+[chunking]
+nar-size-threshold = 65536
+min-size = 16384
+avg-size = 65536
+max-size = 262144
+
+[compression]
+type = "zstd"
+
+[garbage-collection]
+interval = "12 hours"
+
+[jwt.signing]
+token-hs256-secret-base64 = "{env:TOKEN_SECRET}"
+"""
+
+[[setup]]
+title = "Make the administrator token"
+command = ["atticadm", "-f", "/data/server.toml", "make-token", "--sub", "admin", "--validity", "10y", "--pull", "*", "--push", "*", "--delete", "*", "--create-cache", "*", "--configure-cache", "*", "--configure-cache-retention", "*", "--destroy-cache", "*"]
+show = "Admin token"
+
+[owners]
+"storage" = "0:0"

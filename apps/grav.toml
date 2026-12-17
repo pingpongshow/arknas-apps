@@ -1,0 +1,40 @@
+title = "Grav"
+kind = "Server"
+about = "A website builder that keeps pages in Markdown files, without a database, with themes, plugins and an admin page."
+note = "The first visit to its page makes the administrator."
+maker = "Grav"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://github.com/getgrav/grav"
+docs = "https://learn.getgrav.org"
+
+[app]
+image = "lscr.io/linuxserver/grav:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://getgrav.org"
+[[app.ports]]
+outside = 8211
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its site and settings"
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

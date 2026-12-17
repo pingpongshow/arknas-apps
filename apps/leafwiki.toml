@@ -1,0 +1,49 @@
+title = "LeafWiki"
+kind = "Files"
+about = "A light wiki in one small program: Markdown pages kept as files, a page tree, search, revisions, users with roles, and optional Git backups."
+note = "Sign in as admin with the password set below. Plain HTTP is allowed here; turn that off once it is served over HTTPS."
+maker = "perber"
+licence = "MIT"
+source = "https://github.com/perber/leafwiki"
+docs = "https://github.com/perber/leafwiki#readme"
+
+[app]
+image = "ghcr.io/perber/leafwiki:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/perber/leafwiki"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Pages and database"
+advanced = true
+[[app.variables]]
+name = "LEAFWIKI_ADMIN_PASSWORD"
+value = ""
+title = "Admin password"
+help = "Used only when no admin exists yet."
+secret = true
+required = true
+[[app.variables]]
+name = "LEAFWIKI_JWT_SECRET"
+value = "{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "LEAFWIKI_ALLOW_INSECURE"
+value = "true"
+title = "Allow plain HTTP"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

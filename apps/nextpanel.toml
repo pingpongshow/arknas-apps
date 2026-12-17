@@ -1,0 +1,34 @@
+title = "NextPanel"
+kind = "Media"
+about = "A request page for manga and comics: users search and ask for titles, an administrator approves them, and approved titles go to Mangarr or Pullarr."
+note = "Open its page to make the first account, then add Mangarr's and Pullarr's addresses and API keys in its settings."
+maker = "KiranTheRam"
+licence = "GPL-3.0"
+source = "https://github.com/KiranTheRam/NextPanel"
+docs = "https://github.com/KiranTheRam/NextPanel#readme"
+
+[app]
+image = "kirantheram/nextpanel:latest"
+web = "http://[IP]:[PORT:6995]/"
+[app.pages]
+project = "https://github.com/KiranTheRam/NextPanel"
+[[app.ports]]
+outside = 6995
+inside = 6995
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "NEXTPANEL_SESSION_COOKIE_SECURE"
+value = "false"
+title = "Secure cookie (HTTPS only)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

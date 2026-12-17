@@ -1,0 +1,70 @@
+title = "Packwright"
+kind = "Games"
+about = "Manages PS5 dump, image and package collections from the browser: a searchable library, conversion between folder, exFAT and other formats, and installing on the console by URL."
+note = "Its page is https with its own certificate and asks for the name and password set below. For installing by URL, set Server address to this server's address."
+maker = "itsmemac"
+licence = "GPL-3.0"
+source = "https://github.com/itsmemac/Packwright"
+docs = "https://github.com/itsmemac/Packwright#readme"
+
+[app]
+image = "ghcr.io/itsmemac/packwright:latest"
+web = "https://[IP]:[PORT:5800]/"
+options = "--hostname packwright"
+[app.pages]
+project = "https://github.com/itsmemac/Packwright"
+[[app.ports]]
+outside = 5800
+inside = 5800
+protocol = "tcp"
+title = "Web page (https)"
+[[app.ports]]
+outside = 5810
+inside = 5810
+protocol = "tcp"
+title = "Console downloads"
+[[app.folders]]
+outside = ""
+inside = "/games"
+title = "Games"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings, cache and certificate"
+advanced = true
+[[app.folders]]
+outside = "{data}/temp"
+inside = "/temp"
+title = "Work space for conversions"
+advanced = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_USERNAME"
+value = ""
+title = "Name to sign in with"
+required = true
+[[app.variables]]
+name = "WEB_AUTHENTICATION_PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+required = true
+[[app.variables]]
+name = "PACKWRIGHT_SERVE_ADDRESS"
+value = "{host}"
+title = "Server address"
+[[app.variables]]
+name = "USER_ID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GROUP_ID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

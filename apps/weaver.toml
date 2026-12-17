@@ -1,0 +1,43 @@
+title = "Weaver"
+kind = "Downloads"
+about = "A fast Usenet downloader with a native Rust core: downloads NZBs, decodes, verifies and repairs with PAR2, and unpacks."
+show = ["WEAVER_BOOTSTRAP_LOGIN_PASSWORD"]
+maker = "Scryer"
+licence = "GPL-3.0-or-later"
+source = "https://github.com/scryer-media/weaver"
+docs = "https://www.scryer.media/weaver/"
+
+[app]
+image = "ghcr.io/scryer-media/weaver:latest"
+web = "http://[IP]:[PORT:9090]/"
+[app.pages]
+project = "https://www.scryer.media/weaver/"
+[[app.ports]]
+outside = 9090
+inside = 9090
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "WEAVER_BOOTSTRAP_LOGIN_USERNAME"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "WEAVER_BOOTSTRAP_LOGIN_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

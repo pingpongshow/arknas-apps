@@ -1,0 +1,49 @@
+title = "SelfDashboard"
+kind = "Server"
+about = "A modular homelab dashboard with widgets from a plugin store: calendars, mail, network devices and more. Its pages are in German."
+note = "Create the admin account on its page on first open."
+maker = "s3lfcod3r"
+licence = "Proprietary"
+source = "https://github.com/s3lfcod3r/selfdashboard"
+docs = "https://github.com/s3lfcod3r/selfdashboard#readme"
+
+[app]
+image = "ghcr.io/s3lfcod3r/selfdashboard:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/s3lfcod3r/selfdashboard"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Data"
+advanced = true
+[[app.folders]]
+outside = "{data}/plugins"
+inside = "/app/plugins/custom"
+title = "Plugins"
+advanced = true
+[[app.variables]]
+name = "SELFDASHBOARD_SECRET_KEY"
+value = "{secret}{secret}"
+title = "Secret key"
+secret = true
+[[app.variables]]
+name = "SELFDASHBOARD_ALLOW_PRIVATE_URLS"
+value = "1"
+title = "Allow home-network addresses"
+advanced = true
+[[app.variables]]
+name = "SELFDASHBOARD_SECURE_COOKIES"
+value = ""
+title = "Secure cookies (HTTPS only)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

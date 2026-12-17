@@ -1,0 +1,46 @@
+title = "PosterView"
+kind = "Media"
+about = "Manages the artwork of Plex, Jellyfin and Emby: browse libraries and collections and replace posters, backgrounds and logos from several artwork sources."
+note = "Sign in as admin with the password set here."
+show = ["POSTERVIEW_PASSWORD"]
+maker = "bamcel"
+licence = "MIT"
+source = "https://github.com/bamcel/poster-view"
+docs = "https://github.com/bamcel/poster-view#readme"
+
+[app]
+image = "ghcr.io/bamcel/poster-view:latest"
+web = "http://[IP]:[PORT:7981]/"
+options = "--add-host=host.docker.internal:host-gateway"
+[app.pages]
+project = "https://github.com/bamcel/poster-view"
+[[app.ports]]
+outside = 7981
+inside = 7979
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+[[app.variables]]
+name = "POSTERVIEW_AUTH_ENABLED"
+value = "true"
+title = "Require sign-in"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "POSTERVIEW_USERNAME"
+value = "admin"
+title = "Admin name"
+[[app.variables]]
+name = "POSTERVIEW_PASSWORD"
+value = "{secret}"
+title = "Admin password"
+secret = true

@@ -1,0 +1,37 @@
+title = "Neko: KDE desktop"
+kind = "Home"
+about = "KDE desktop running on the server and shared over WebRTC: use it from any browser, with sound, and share the session so several people can watch and take turns at the controls."
+note = "Sign in with any name and the admin password below (or the user password to watch). The UDP ports carry the video and must be reachable from your devices."
+show = ["USER_PASSWORD", "ADMIN_PASSWORD"]
+maker = "m1k1o"
+licence = "Apache-2.0"
+source = "https://github.com/m1k1o/neko"
+docs = "https://neko.m1k1o.net/docs/v3/installation"
+
+[group]
+project = "https://neko.m1k1o.net/"
+env = '''
+PORT=8237
+WEBRTC=52300-52350
+HOST={host}
+USER_PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+'''
+compose = '''
+services:
+  neko:
+    image: ghcr.io/m1k1o/neko/kde:latest
+    shm_size: "2gb"
+    ports:
+      - "${PORT}:8080"
+      - "${WEBRTC}:${WEBRTC}/udp"
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      NEKO_WEBRTC_EPR: ${WEBRTC}
+      NEKO_WEBRTC_NAT1TO1: ${HOST}
+      NEKO_DESKTOP_SCREEN: 1920x1080@30
+      NEKO_MEMBER_MULTIUSER_USER_PASSWORD: ${USER_PASSWORD}
+      NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    restart: unless-stopped
+'''

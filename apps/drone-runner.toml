@@ -1,0 +1,52 @@
+title = "Drone Runner"
+kind = "Server"
+about = "Does the builds of Drone, each step in its own container."
+note = "It can control Docker on this server. It has no page. It controls Docker, so builds can start containers, and so can anyone who can change your build files."
+maker = "Harness"
+licence = "PolyForm Small Business 1.0.0"
+source = "https://github.com/drone-runners/drone-runner-docker"
+docs = "https://docs.drone.io/runner/docker/installation/linux/"
+needs = ["Drone."]
+
+[app]
+image = "drone/drone-runner-docker:1"
+[app.pages]
+project = "https://www.drone.io"
+[[app.folders]]
+outside = "/var/run/docker.sock"
+inside = "/var/run/docker.sock"
+title = "Docker"
+advanced = true
+[[app.variables]]
+name = "DRONE_RPC_HOST"
+value = "{host}:8090"
+title = "Address of Drone"
+required = true
+[[app.variables]]
+name = "DRONE_RPC_PROTO"
+value = "http"
+title = "http or https"
+choices = ["http", "https"]
+advanced = true
+[[app.variables]]
+name = "DRONE_RPC_SECRET"
+value = ""
+title = "Secret shared with Drone"
+help = "The same as at Drone."
+secret = true
+required = true
+[[app.variables]]
+name = "DRONE_RUNNER_CAPACITY"
+value = "2"
+title = "Builds at the same time"
+advanced = true
+[[app.variables]]
+name = "DRONE_RUNNER_NAME"
+value = "arknas"
+title = "Name of the runner"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

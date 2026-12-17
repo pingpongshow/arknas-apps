@@ -1,0 +1,29 @@
+title = "qui"
+kind = "Downloads"
+about = "A fast page for one or many qBittorrent programs, with search, bulk actions, rules and cross-seeding."
+note = "The first visit to its page makes the account."
+maker = "autobrr"
+licence = "GPL-2.0"
+source = "https://github.com/autobrr/qui"
+docs = "https://getqui.com"
+
+[app]
+image = "ghcr.io/autobrr/qui:latest"
+web = "http://[IP]:[PORT:7476]/"
+[app.pages]
+project = "https://getqui.com"
+[[app.ports]]
+outside = 7476
+inside = 7476
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

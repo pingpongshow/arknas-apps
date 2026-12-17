@@ -1,0 +1,76 @@
+title = "Operation: Harsh Doorstop server"
+kind = "Games"
+about = "A server for Operation: Harsh Doorstop, the large-scale military shooter."
+note = "The game files are downloaded at the first start and can be large; that start takes a while."
+maker = "Bohemia Interactive"
+packer = "docker-steamcmd-server"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-steamcmd-server/tree/ohds"
+docs = "https://github.com/ich777/docker-steamcmd-server/tree/ohds#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ghcr.io/ich777/steamcmd:ohds"
+[app.pages]
+project = "https://www.operationharshdoorstop.com"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 7778
+inside = 7778
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 27005
+inside = 27005
+protocol = "udp"
+title = "Steam query"
+[[app.ports]]
+outside = 7779
+inside = 7779
+protocol = "tcp"
+title = "RCON"
+[[app.folders]]
+outside = "{data}/serverfiles"
+inside = "/serverdata/serverfiles"
+title = "Game files and worlds"
+advanced = true
+[[app.folders]]
+outside = "{data}/steamcmd"
+inside = "/serverdata/steamcmd"
+title = "SteamCMD"
+advanced = true
+[[app.variables]]
+name = "GAME_ID"
+value = "950900"
+title = "Steam app number"
+help = "Add -beta and a branch name for another version."
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = "LamDong?MaxPlayers=34?AutoAssignHuman=1?bBotAutofill?BluforNumBots=6?OpforNumBots=6"
+title = "Start options"
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS_EXTRA"
+value = "-server -log -SteamServerName=OHD"
+title = "More start options"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

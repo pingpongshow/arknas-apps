@@ -1,0 +1,95 @@
+title = "MediaOps"
+kind = "Media"
+about = "A Discord bot for media-server communities using your own Discord app: Emby or Jellyfin panels, requests through Ombi or Seerr, and watch parties."
+note = "Needs your own Discord application and bot."
+maker = "miakkia"
+licence = "GPL-3.0"
+source = "https://github.com/miakkia/MediaOps"
+docs = "https://github.com/miakkia/MediaOps#readme"
+
+[app]
+image = "ghcr.io/miakkia/mediaops:latest"
+[app.pages]
+project = "https://github.com/miakkia/MediaOps"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "DISCORD_TOKEN"
+value = ""
+title = "Discord bot token"
+secret = true
+[[app.variables]]
+name = "DISCORD_CLIENT_ID"
+value = ""
+title = "Discord client ID"
+[[app.variables]]
+name = "DISCORD_GUILD_ID"
+value = ""
+title = "Discord server ID"
+[[app.variables]]
+name = "MEDIA_PROVIDER"
+value = "jellyfin"
+title = "Media server"
+choices = ["jellyfin", "emby"]
+[[app.variables]]
+name = "JELLYFIN_URL"
+value = ""
+title = "Jellyfin address"
+[[app.variables]]
+name = "JELLYFIN_API_KEY"
+value = ""
+title = "Jellyfin API key"
+secret = true
+[[app.variables]]
+name = "EMBY_URL"
+value = ""
+title = "Emby address"
+advanced = true
+[[app.variables]]
+name = "EMBY_API_KEY"
+value = ""
+title = "Emby API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "REQUEST_PROVIDER"
+value = "none"
+title = "Requests"
+advanced = true
+choices = ["none", "seerr", "ombi"]
+[[app.variables]]
+name = "SEERR_URL"
+value = ""
+title = "Seerr address"
+advanced = true
+[[app.variables]]
+name = "SEERR_API_KEY"
+value = ""
+title = "Seerr API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "OMBI_URL"
+value = ""
+title = "Ombi address"
+advanced = true
+[[app.variables]]
+name = "OMBI_API_KEY"
+value = ""
+title = "Ombi API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "MEDIAOPS_LOCALE"
+value = "en"
+title = "Language"
+advanced = true
+choices = ["en", "fr"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

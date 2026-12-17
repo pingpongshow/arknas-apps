@@ -1,0 +1,56 @@
+title = "OpenProject"
+kind = "Server"
+about = "Project management for teams: work packages, Gantt charts, boards, time and cost tracking, wikis, meetings and documents."
+note = "The all-in-one image, with its own database. Sign in as admin with the password admin and change it at once. The host name must match how you open it."
+maker = "OpenProject"
+licence = "GPL-3.0"
+source = "https://github.com/opf/openproject"
+docs = "https://www.openproject.org/docs/installation-and-operations/installation/docker/"
+
+[app]
+image = "openproject/openproject:17"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://www.openproject.org"
+[[app.ports]]
+outside = 8115
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/pgdata"
+inside = "/var/openproject/pgdata"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/assets"
+inside = "/var/openproject/assets"
+title = "Attachments"
+advanced = true
+[[app.variables]]
+name = "OPENPROJECT_HOST__NAME"
+value = "{host}:8115"
+title = "Host name and port"
+help = "As in the browser's address bar."
+[[app.variables]]
+name = "OPENPROJECT_HTTPS"
+value = "false"
+title = "Served over https"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "OPENPROJECT_SECRET_KEY_BASE"
+value = "{secret}{secret}{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "OPENPROJECT_DEFAULT__LANGUAGE"
+value = "en"
+title = "Language"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,55 @@
+title = "GitLab"
+kind = "Server"
+about = "Keeps Git repositories, with issues, merge requests, a wiki and pipelines that build and test code."
+note = "It needs much memory and takes some minutes to start. Sign in as root; its first password is in the file initial_root_password in its settings folder, which is deleted after a day. The server keeps port 22, so Git over SSH uses 2424."
+maker = "GitLab"
+licence = "MIT"
+source = "https://gitlab.com/gitlab-org/gitlab"
+docs = "https://docs.gitlab.com"
+help = "https://forum.gitlab.com"
+needs = ["At least 4 GB of memory."]
+
+[app]
+image = "gitlab/gitlab-ce:latest"
+web = "http://[IP]:[PORT:8929]/"
+options = "--shm-size 256m"
+[app.pages]
+project = "https://about.gitlab.com"
+[[app.ports]]
+outside = 8929
+inside = 8929
+protocol = "tcp"
+title = "Web page"
+help = "Only change it together with the address below."
+[[app.ports]]
+outside = 2424
+inside = 22
+protocol = "tcp"
+title = "Git over SSH"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/gitlab"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/var/log/gitlab"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/opt/gitlab"
+title = "Repositories and database"
+advanced = true
+[[app.variables]]
+name = "GITLAB_OMNIBUS_CONFIG"
+value = "external_url 'http://{host}:8929'; gitlab_rails['gitlab_shell_ssh_port'] = 2424"
+title = "Its address and SSH port"
+help = "As it shows them in links. Change them together with the ports."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

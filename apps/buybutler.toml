@@ -1,0 +1,51 @@
+title = "Buybutler"
+kind = "Home"
+about = "Remembers which groceries to buy again and which not: a reason, 1 to 5 stars, the shop, the date, a photo and the price, with names and pictures by barcode from Open Food Facts, and shared shopping lists."
+note = "Make the first user in its console (below); it becomes the administrator. Everything works over plain http at home except the phone camera for barcodes, which needs HTTPS."
+finish = "In its console run: buybutler user add yourname, and type a password of 10 characters or more twice."
+maker = "Tom-Joad"
+licence = "MIT"
+source = "https://github.com/Tom-Joad/buybutler"
+docs = "https://github.com/Tom-Joad/buybutler#readme"
+
+[app]
+image = "ghcr.io/tom-joad/buybutler:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/Tom-Joad/buybutler"
+[[app.ports]]
+outside = 8285
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its database and pictures"
+advanced = true
+[[app.variables]]
+name = "BUYBUTLER_CURRENCY"
+value = "EUR"
+title = "Currency"
+help = "A three-letter code such as EUR, CHF or USD."
+[[app.variables]]
+name = "BUYBUTLER_OFF_LANGUAGE"
+value = "en"
+title = "Language of product names"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

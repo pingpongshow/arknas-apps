@@ -1,0 +1,51 @@
+title = "Indexarr"
+kind = "Downloads"
+about = "A dashboard for the indexers in Prowlarr: checks their health on demand or on a schedule, turns off broken ones and backs up Prowlarr's settings first."
+note = "Starts in dry run: it only reports until you choose Apply in its settings. Give it Prowlarr's address and API key below."
+maker = "gabryk91"
+licence = "MIT"
+source = "https://github.com/gabryk91/Indexarr"
+docs = "https://github.com/gabryk91/Indexarr#readme"
+
+[app]
+image = "gabryk83/indexarr:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/gabryk91/Indexarr"
+[[app.ports]]
+outside = 9697
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/backups"
+title = "Backups of Prowlarr's settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "Indexarr__Prowlarr__Url"
+value = ""
+title = "Prowlarr address"
+help = "For example http://server:9696."
+required = true
+[[app.variables]]
+name = "Indexarr__Prowlarr__ApiKey"
+value = ""
+title = "Prowlarr API key"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

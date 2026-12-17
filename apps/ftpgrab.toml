@@ -1,0 +1,60 @@
+title = "FTPGrab"
+kind = "Downloads"
+about = "Fetches new files from a remote FTP or SFTP server on a schedule, and remembers what it already has."
+note = "No web page. Its settings go in ftpgrab.yml in its folder; see its docs."
+maker = "CrazyMax"
+licence = "MIT"
+source = "https://github.com/crazy-max/ftpgrab"
+docs = "https://crazymax.dev/ftpgrab/"
+
+[app]
+image = "crazymax/ftpgrab:latest"
+[app.pages]
+project = "https://crazymax.dev/ftpgrab/"
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/ftpgrab"
+title = "Its settings"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/db"
+title = "What it has fetched"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/download"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "SCHEDULE"
+value = "0 */6 * * *"
+title = "When it fetches"
+help = "A cron schedule."
+[[app.variables]]
+name = "FTPGRAB_CONFIG"
+value = "/etc/ftpgrab/ftpgrab.yml"
+title = "Settings file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "ftpgrab.yml"
+text = """
+db:
+  path: /db/ftpgrab.db
+server:
+  ftp:
+    host: ftp.example.com
+    port: 21
+    username: user
+    password: secret
+    sources:
+      - /
+download:
+  output: /download
+  retry: 3
+"""

@@ -1,0 +1,40 @@
+title = "Alby Hub"
+kind = "Server"
+about = "A self-custodial Bitcoin Lightning wallet and node with an easy web page: send and receive, manage channels, and connect apps through Nostr Wallet Connect."
+note = "Holds money once funded. Open its page to set the unlock password and choose a node."
+maker = "getalby"
+licence = "Apache-2.0"
+source = "https://github.com/getalby/hub"
+docs = "https://guides.getalby.com/user-guide/alby-hub"
+
+[app]
+image = "ghcr.io/getalby/hub:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://albyhub.com/"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Wallet and node data"
+advanced = true
+[[app.variables]]
+name = "WORK_DIR"
+value = "/data"
+title = "Data path inside"
+advanced = true
+[[app.variables]]
+name = "AUTO_UNLOCK_PASSWORD"
+value = ""
+title = "Unlock at start with"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

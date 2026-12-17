@@ -1,0 +1,71 @@
+title = "ReadMeABook"
+kind = "Media"
+about = "Audiobook requests and automation in one container: users request a book, it searches your indexers, sends it to your download client, then files and tags it for Audiobookshelf or Plex."
+note = "Includes its own database. Open its page and follow the setup wizard. The download client and ReadMeABook must see finished files at the same /downloads path."
+maker = "kikootwo"
+licence = "AGPL-3.0"
+source = "https://github.com/kikootwo/ReadMeABook"
+docs = "https://github.com/kikootwo/ReadMeABook#readme"
+
+[app]
+image = "ghcr.io/kikootwo/readmeabook:latest"
+web = "http://[IP]:[PORT:3030]/"
+[app.pages]
+project = "https://github.com/kikootwo/ReadMeABook"
+[[app.ports]]
+outside = 3030
+inside = 3030
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Audiobook library"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Finished downloads"
+required = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/app/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/pgdata"
+inside = "/var/lib/postgresql/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/redis"
+inside = "/var/lib/redis"
+title = "Cache database"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/app/cache"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "PUBLIC_URL"
+value = ""
+title = "Public address"
+help = "Only needed for sign-in through another provider."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,52 @@
+title = "OpenCode"
+kind = "Server"
+about = "An open-source AI coding agent with a browser interface. Bring your own model provider, or a local one such as Ollama."
+note = "Sign in with user opencode and the password set here. It can change any file in the workspace folder."
+show = ["OPENCODE_SERVER_PASSWORD"]
+maker = "Anomaly"
+licence = "MIT"
+source = "https://github.com/anomalyco/opencode"
+docs = "https://opencode.ai/docs/"
+
+[app]
+command = "serve --hostname 0.0.0.0 --port 4096"
+image = "ghcr.io/anomalyco/opencode:latest"
+web = "http://[IP]:[PORT:4096]/"
+options = "--entrypoint opencode --workdir /workspace"
+[app.pages]
+project = "https://opencode.ai"
+[[app.ports]]
+outside = 4096
+inside = 4096
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/root/.config/opencode"
+title = "Settings and providers"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/root/.local/share/opencode"
+title = "Accounts and data"
+advanced = true
+[[app.folders]]
+outside = "{data}/state"
+inside = "/root/.local/state/opencode"
+title = "State"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/workspace"
+title = "Workspace"
+required = true
+[[app.variables]]
+name = "OPENCODE_SERVER_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

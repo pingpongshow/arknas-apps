@@ -1,0 +1,61 @@
+title = "Unreal Tournament (1999) server"
+kind = "Games"
+about = "A dedicated server for the original Unreal Tournament, with the community patch, for deathmatch, CTF and other game types."
+note = "The game files are downloaded at the first start. Settings are in UnrealTournament.ini among its files."
+maker = "Epic Games"
+licence = "The game's own licence"
+source = "https://github.com/PhasecoreX/docker-ut99-server"
+docs = "https://github.com/PhasecoreX/docker-ut99-server#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ghcr.io/phasecorex/ut99-server:latest"
+[app.pages]
+project = "https://github.com/PhasecoreX/docker-ut99-server"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 7778
+inside = 7778
+protocol = "udp"
+title = "Query"
+advanced = true
+[[app.ports]]
+outside = 7779
+inside = 7779
+protocol = "udp"
+title = "Query 2"
+advanced = true
+[[app.ports]]
+outside = 7780
+inside = 7780
+protocol = "udp"
+title = "GameSpy query"
+advanced = true
+[[app.ports]]
+outside = 7781
+inside = 7781
+protocol = "udp"
+title = "GameSpy query 2"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Game files and settings"
+advanced = true
+[[app.variables]]
+name = "MAP_NAME"
+value = "DM-Agony"
+title = "First map"
+[[app.variables]]
+name = "GAME_TYPE"
+value = "Botpack.DeathMatchPlus"
+title = "Game type"
+[[app.variables]]
+name = "MUTATORS"
+value = ""
+title = "Mutators"
+advanced = true

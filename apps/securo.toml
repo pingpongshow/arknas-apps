@@ -1,0 +1,62 @@
+title = "Securo"
+kind = "Home"
+about = "A personal and small-business finance manager: accounts, budgets, goals, reports and bank sync, with its database inside the same container."
+note = "The first start sets up the database and takes about a minute. Make your account, then set Registration to false. Set its address to the one you open it by."
+maker = "Securo"
+packer = "junkerderprovinz"
+licence = "AGPL-3.0"
+source = "https://github.com/junkerderprovinz/securo"
+docs = "https://github.com/junkerderprovinz/securo#readme"
+
+[app]
+image = "junkerderprovinz/securo:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/securo-finance/securo"
+[[app.ports]]
+outside = 3000
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "FRONTEND_URL"
+value = "http://{host}:3000"
+title = "Its address"
+[[app.variables]]
+name = "BUILTIN_POSTGRES"
+value = "true"
+title = "Built-in database"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "BUILTIN_REDIS"
+value = "true"
+title = "Built-in Redis"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "REGISTRATION_ENABLED"
+value = "true"
+title = "Registration"
+choices = ["true", "false"]
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

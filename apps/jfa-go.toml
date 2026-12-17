@@ -1,0 +1,29 @@
+title = "jfa-go"
+kind = "Media"
+about = "jfa-go manages users of Jellyfin and Emby: invite links that make accounts, password resets, expiry, notices by mail, Discord, Telegram or Matrix, and a page for users."
+note = "Set it up at the first visit with your Jellyfin or Emby address and an administrator's name and password."
+maker = "hrfee"
+licence = "MIT"
+source = "https://github.com/hrfee/jfa-go"
+docs = "https://wiki.jfa-go.com"
+
+[app]
+image = "hrfee/jfa-go:latest"
+web = "http://[IP]:[PORT:8056]/"
+[app.pages]
+project = "https://jfa-go.com"
+[[app.ports]]
+outside = 8056
+inside = 8056
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

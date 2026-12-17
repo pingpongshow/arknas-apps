@@ -1,0 +1,280 @@
+title = "YAHLP"
+kind = "Server"
+about = "Yet Another HomeLab Portal: one dashboard and reverse proxy for download, *arr and media apps, with basic, Entra ID or Google sign-in."
+note = "Turn on each app and give its address below. Its page is on port 8255 here; for internet access with Let's Encrypt it needs ports 80 and 443, which are moved."
+show = ["BASIC_AUTH_CREDENTIALS"]
+maker = "auskento"
+licence = "MIT"
+source = "https://github.com/auskento/YAHLP"
+docs = "https://github.com/auskento/YAHLP#readme"
+
+[app]
+image = "ghcr.io/auskento/yahlp:latest"
+web = "http://[IP]:[PORT:8255]/"
+[app.pages]
+project = "https://github.com/auskento/YAHLP"
+[[app.ports]]
+outside = 8255
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8464
+inside = 443
+protocol = "tcp"
+title = "Web page (https)"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/yahlp"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "ACCESS_MODE"
+value = "private"
+title = "Access mode"
+choices = ["private", "public"]
+[[app.variables]]
+name = "IP"
+value = "{host}"
+title = "Server address"
+advanced = true
+[[app.variables]]
+name = "AUTHTYPE"
+value = "basic"
+title = "Sign-in"
+choices = ["basic", "entra", "google"]
+advanced = true
+[[app.variables]]
+name = "BASIC_AUTH_CREDENTIALS"
+value = "admin:{secret}"
+title = "Name and password (name:password)"
+secret = true
+[[app.variables]]
+name = "DOMAIN"
+value = ""
+title = "Domain (public mode)"
+advanced = true
+[[app.variables]]
+name = "EMAIL"
+value = ""
+title = "Email for Let's Encrypt (public mode)"
+advanced = true
+[[app.variables]]
+name = "DASHBOARD_NAME"
+value = "YAHLP"
+title = "Dashboard name"
+advanced = true
+[[app.variables]]
+name = "SABNZBD_ENABLED"
+value = "false"
+title = "SABnzbd"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "SABNZBD_URL"
+value = "http://sabnzbd:8080"
+title = "SABnzbd address"
+advanced = true
+[[app.variables]]
+name = "NZBGET_ENABLED"
+value = "false"
+title = "NZBGet"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "NZBGET_URL"
+value = "http://nzbget:6789"
+title = "NZBGet address"
+advanced = true
+[[app.variables]]
+name = "NZBHYDRA_ENABLED"
+value = "false"
+title = "NZBHydra"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "NZBHYDRA_URL"
+value = "http://nzbhydra:5076"
+title = "NZBHydra address"
+advanced = true
+[[app.variables]]
+name = "TRANSMISSION_ENABLED"
+value = "false"
+title = "Transmission"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "TRANSMISSION_URL"
+value = "http://transmission:9091"
+title = "Transmission address"
+advanced = true
+[[app.variables]]
+name = "QBITTORRENT_ENABLED"
+value = "false"
+title = "qBittorrent"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "QBITTORRENT_URL"
+value = "http://qbittorrent:8080"
+title = "qBittorrent address"
+advanced = true
+[[app.variables]]
+name = "DELUGE_ENABLED"
+value = "false"
+title = "Deluge"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "DELUGE_URL"
+value = "http://deluge:8112"
+title = "Deluge address"
+advanced = true
+[[app.variables]]
+name = "SONARR_ENABLED"
+value = "false"
+title = "Sonarr"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "SONARR_URL"
+value = "http://sonarr:8989"
+title = "Sonarr address"
+advanced = true
+[[app.variables]]
+name = "RADARR_ENABLED"
+value = "false"
+title = "Radarr"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "RADARR_URL"
+value = "http://radarr:7878"
+title = "Radarr address"
+advanced = true
+[[app.variables]]
+name = "LIDARR_ENABLED"
+value = "false"
+title = "Lidarr"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "LIDARR_URL"
+value = "http://lidarr:8686"
+title = "Lidarr address"
+advanced = true
+[[app.variables]]
+name = "PROWLARR_ENABLED"
+value = "false"
+title = "Prowlarr"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "PROWLARR_URL"
+value = "http://prowlarr:9696"
+title = "Prowlarr address"
+advanced = true
+[[app.variables]]
+name = "JACKETT_ENABLED"
+value = "false"
+title = "Jackett"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "JACKETT_URL"
+value = "http://jackett:9117"
+title = "Jackett address"
+advanced = true
+[[app.variables]]
+name = "SEERR_ENABLED"
+value = "false"
+title = "Seerr"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "SEERR_URL"
+value = "http://seerr:5055"
+title = "Seerr address"
+advanced = true
+[[app.variables]]
+name = "BAZARR_ENABLED"
+value = "false"
+title = "Bazarr"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "BAZARR_URL"
+value = "http://bazarr:6767"
+title = "Bazarr address"
+advanced = true
+[[app.variables]]
+name = "JELLYFIN_ENABLED"
+value = "false"
+title = "Jellyfin"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "JELLYFIN_URL"
+value = "http://jellyfin:8096"
+title = "Jellyfin address"
+advanced = true
+[[app.variables]]
+name = "EMBY_ENABLED"
+value = "false"
+title = "Emby"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "EMBY_URL"
+value = "http://emby:8096"
+title = "Emby address"
+advanced = true
+[[app.variables]]
+name = "PLEX_ENABLED"
+value = "false"
+title = "Plex"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "PLEX_URL"
+value = "http://plex:32400"
+title = "Plex address"
+advanced = true
+[[app.variables]]
+name = "TAUTULLI_ENABLED"
+value = "false"
+title = "Tautulli"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "TAUTULLI_URL"
+value = "http://tautulli:8181"
+title = "Tautulli address"
+advanced = true
+[[app.variables]]
+name = "MAINTAINERR_ENABLED"
+value = "false"
+title = "Maintainerr"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "MAINTAINERR_URL"
+value = "http://maintainerr:6246"
+title = "Maintainerr address"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

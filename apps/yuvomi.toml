@@ -1,0 +1,77 @@
+title = "Yuvomi"
+kind = "Home"
+about = "A family organizer with twenty modules that work together: calendar, tasks, shopping lists, meal plans and recipes, budget, documents, chores, health and more, for every member with roles and invite links."
+note = "Open its page and make the admin account, then invite the family. It makes a database encryption key on first start; an admin finds it under Settings, Household, Backup and restore. Write it down."
+maker = "ulsklyc"
+licence = "MIT"
+source = "https://github.com/ulsklyc/yuvomi"
+docs = "https://yuvomi.cloud/install.html"
+
+[app]
+image = "ghcr.io/ulsklyc/yuvomi:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://yuvomi.cloud"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/backups"
+title = "Backups"
+advanced = true
+[[app.folders]]
+outside = "{data}/modules"
+inside = "/app/modules"
+title = "Extra modules"
+advanced = true
+[[app.folders]]
+outside = "{data}/documents"
+inside = "/documents"
+title = "Documents"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "DB_PATH"
+value = "/data/yuvomi.db"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "BACKUP_DIR"
+value = "/backups"
+title = "Backup path inside"
+advanced = true
+[[app.variables]]
+name = "MODULES_DIR"
+value = "/app/modules"
+title = "Modules path inside"
+advanced = true
+[[app.variables]]
+name = "SESSION_SECRET"
+value = "{secret}{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "SESSION_SECURE"
+value = "false"
+title = "Secure cookies"
+help = "Set true behind HTTPS."
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

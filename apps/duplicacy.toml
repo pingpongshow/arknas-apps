@@ -1,0 +1,62 @@
+title = "Duplicacy"
+kind = "Files"
+about = "The Duplicacy web edition: backs up folders to local disks, SFTP and cloud storage with client-side encryption and lock-free deduplication, on a schedule, from a web page."
+note = "Needs a paid Duplicacy licence after its trial; restoring is always free."
+maker = "Acrosync"
+packer = "hotio"
+licence = "Proprietary, paid licence"
+source = "https://github.com/hotio/duplicacy"
+docs = "https://hotio.dev/containers/duplicacy/"
+
+[app]
+image = "ghcr.io/hotio/duplicacy:latest"
+web = "http://[IP]:[PORT:3875]/"
+options = "--hostname duplicacy.internal"
+[app.pages]
+project = "https://duplicacy.com/"
+[[app.ports]]
+outside = 3875
+inside = 3875
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Folders to back up"
+required = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings and licence"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/cache"
+title = "Cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "002"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

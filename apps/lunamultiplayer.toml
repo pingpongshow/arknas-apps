@@ -1,0 +1,55 @@
+title = "Luna Multiplayer for KSP"
+kind = "Games"
+about = "A server for Luna Multiplayer, the mod that lets people play Kerbal Space Program together."
+note = "Each player needs Kerbal Space Program and the Luna Multiplayer mod. Its settings are in its folder after the first start."
+maker = "Luna Multiplayer"
+packer = "ich777"
+licence = "MIT"
+source = "https://github.com/ich777/docker-lunamultiplayer-ksp"
+docs = "https://github.com/LunaMultiplayer/LunaMultiplayer/wiki"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/lunamultiplayer-ksp:latest"
+[app.pages]
+project = "https://github.com/LunaMultiplayer/LunaMultiplayer"
+[[app.ports]]
+outside = 8800
+inside = 8800
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/lunamultiplayer"
+title = "Server files and universe"
+advanced = true
+[[app.variables]]
+name = "LMP_V"
+value = "latest"
+title = "Version"
+choices = ["latest", "nightly"]
+[[app.variables]]
+name = "UMASK"
+value = "0000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "DATA_PERM"
+value = "770"
+title = "Rights of its folder"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

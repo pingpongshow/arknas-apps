@@ -1,0 +1,79 @@
+title = "UCG config backup"
+kind = "Server"
+about = "Signs in to a UniFi OS console (such as a UCG Ultra) on the local network and downloads its Network and system backups on a schedule, keeping them for a set time."
+note = "Make a local admin user on the console for backups, without cloud sign-in or two-factor."
+maker = "Tom-Joad"
+licence = "MIT"
+source = "https://github.com/Tom-Joad/ucg-config-backup"
+docs = "https://github.com/Tom-Joad/ucg-config-backup#readme"
+
+[app]
+image = "ghcr.io/tom-joad/ucg-config-backup:latest"
+options = "--security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/Tom-Joad/ucg-config-backup"
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/backups"
+title = "Backups"
+[[app.variables]]
+name = "UCG_HOST"
+value = ""
+title = "Console address"
+required = true
+[[app.variables]]
+name = "UCG_USERNAME"
+value = ""
+title = "User name"
+required = true
+[[app.variables]]
+name = "UCG_PASSWORD"
+value = ""
+title = "Password"
+required = true
+secret = true
+[[app.variables]]
+name = "UCG_SITE"
+value = "default"
+title = "Site"
+advanced = true
+[[app.variables]]
+name = "NETWORK_BACKUP"
+value = "true"
+title = "Network backup"
+choices = ["true", "false"]
+[[app.variables]]
+name = "SYSTEM_BACKUP"
+value = "true"
+title = "System backup"
+choices = ["true", "false"]
+[[app.variables]]
+name = "CRON_SCHEDULE"
+value = "0 3 * * *"
+title = "Schedule"
+[[app.variables]]
+name = "RETENTION_DAYS"
+value = "30"
+title = "Days to keep"
+help = "0 keeps everything."
+[[app.variables]]
+name = "VERIFY_SSL"
+value = "false"
+title = "Check the console's certificate"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

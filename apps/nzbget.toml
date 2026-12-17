@@ -1,6 +1,7 @@
 title = "NZBGet"
 kind = "Downloads"
 about = "Loads files from Usenet, quickly and with little memory."
+show = ["NZBGET_PASS"]
 maker = "NZBGet"
 packer = "LinuxServer.io"
 licence = "GPL-2.0"

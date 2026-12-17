@@ -1,0 +1,46 @@
+title = "wallabag"
+kind = "Server"
+about = "Keeps web articles to read later, without ads, on any device and in e-readers."
+note = "Sign in as wallabag with the password wallabag, then change it. If you open it by another address than this server's, change Its address."
+maker = "wallabag"
+licence = "MIT"
+source = "https://github.com/wallabag/wallabag"
+docs = "https://doc.wallabag.org"
+
+[app]
+image = "wallabag/wallabag:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://wallabag.org"
+[[app.ports]]
+outside = 8098
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/www/wallabag/data"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/images"
+inside = "/var/www/wallabag/web/assets/images"
+title = "Pictures of the articles"
+advanced = true
+[[app.variables]]
+name = "SYMFONY__ENV__DOMAIN_NAME"
+value = "http://{host}:8098"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+required = true
+[[app.variables]]
+name = "SYMFONY__ENV__SECRET"
+value = "{secret}"
+title = "Secret key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

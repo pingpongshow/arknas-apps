@@ -1,0 +1,82 @@
+title = "Overture"
+kind = "Media"
+about = "Chooses the posters, backgrounds, theme music and collections of Plex, Jellyfin and Emby libraries, by hand or from OvertureDB, the community catalogue of art and themes."
+note = "It keeps your media server's key. Its page signs in with the password made up below."
+show = ["APP_PASSWORD"]
+maker = "AutoGitr"
+licence = "AGPL-3.0"
+source = "https://github.com/AutoGitr/Overture"
+docs = "https://autogitr.github.io/Overture/"
+needs = ["Plex, Jellyfin or Emby, and its key."]
+
+[app]
+image = "ghcr.io/autogitr/overture:latest"
+web = "http://[IP]:[PORT:5885]/"
+user = "1000:1000"
+options = "--init --cap-drop ALL --security-opt no-new-privileges:true --stop-timeout 60"
+[app.pages]
+project = "https://autogitr.github.io/Overture/"
+[[app.ports]]
+outside = 5885
+inside = 5885
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+help = "The same media the server has, so theme music and art can be saved next to it."
+required = true
+[[app.variables]]
+name = "APP_PASSWORD"
+value = "{secret}"
+title = "Password of its page"
+help = "It was made up for you. Keep a copy."
+secret = true
+required = true
+[[app.variables]]
+name = "APP_PASSWORD_HASH"
+value = "{hash:argon2id:APP_PASSWORD}"
+title = "Password hash"
+advanced = true
+[[app.variables]]
+name = "MEDIA_SERVERS"
+value = "main"
+title = "Media server names"
+advanced = true
+[[app.variables]]
+name = "MEDIA_SERVER_MAIN_TYPE"
+value = "jellyfin"
+title = "Media server kind"
+help = "plex, jellyfin or emby."
+[[app.variables]]
+name = "MEDIA_SERVER_MAIN_URL"
+value = ""
+title = "Media server address"
+help = "With http:// and port, such as http://192.168.1.10:8096."
+required = true
+[[app.variables]]
+name = "MEDIA_SERVER_MAIN_API_KEY"
+value = ""
+title = "Media server key or token"
+secret = true
+required = true
+[[app.variables]]
+name = "TMDB_READ_ACCESS_TOKEN"
+value = ""
+title = "TMDB read access token"
+help = "Optional: art, titles and lists from TMDB."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[owners]
+"." = "1000:1000"

@@ -1,0 +1,51 @@
+title = "Glance Editor"
+kind = "Server"
+about = "Your Glance dashboard and a no-code editor for it in one container: build pages, columns and widgets, pick a theme, icons and a background, all in the browser."
+note = "The Docker containers widget is left out, as it needs Docker's socket."
+maker = "gcarstoiu"
+licence = "GPL-3.0"
+source = "https://github.com/gcarstoiu/glance-ui"
+docs = "https://github.com/gcarstoiu/glance-ui#readme"
+
+[app]
+image = "ghcr.io/gcarstoiu/glance-editor:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/gcarstoiu/glance-ui"
+[[app.ports]]
+outside = 8090
+inside = 3000
+protocol = "tcp"
+title = "Editor"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Dashboard"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Dashboard config and assets"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/photos"
+title = "Background photos"
+required = true
+advanced = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true

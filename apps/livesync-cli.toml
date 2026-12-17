@@ -1,0 +1,64 @@
+title = "LiveSync CLI"
+kind = "Files"
+about = "A headless Self-hosted LiveSync client: keeps an Obsidian vault folder on the server in step with a LiveSync CouchDB, without running Obsidian."
+note = "No web page. Fill in a Setup URI and its passphrase from a working LiveSync device; at first start it imports them, pulls the remote into the vault folder (which must be empty) and then syncs both ways. Until then it waits."
+maker = "vorotamoroz"
+licence = "MIT"
+source = "https://github.com/vrtmrz/obsidian-livesync"
+docs = "https://github.com/vrtmrz/obsidian-livesync/blob/main/src/apps/cli/README.md"
+
+[app]
+image = "ghcr.io/vrtmrz/livesync-cli:latest"
+user = "99:100"
+options = "--entrypoint /bin/sh"
+command = "/opt/start.sh"
+[app.pages]
+project = "https://github.com/vrtmrz/obsidian-livesync"
+[[app.folders]]
+outside = ""
+inside = "/vault"
+title = "Vault"
+required = true
+[[app.folders]]
+outside = "{data}/db"
+inside = "/data"
+title = "Local database"
+advanced = true
+[[app.folders]]
+outside = "{data}/start.sh"
+inside = "/opt/start.sh"
+title = "Start script"
+advanced = true
+read_only = true
+[[app.variables]]
+name = "SETUP_URI"
+value = ""
+title = "Setup URI"
+help = "Made by \"Copy setup URI\" in LiveSync on another device. Only read at first start."
+[[app.variables]]
+name = "SETUP_PASSPHRASE"
+value = ""
+title = "Setup URI passphrase"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "start.sh"
+text = """
+s=/data/.livesync/settings.json
+if ! grep -Eq '"isConfigured"[[:space:]]*:[[:space:]]*true' "$s" 2>/dev/null; then
+  if [ -z "$SETUP_URI" ] || [ -z "$SETUP_PASSPHRASE" ]; then
+    echo "Fill in the Setup URI and its passphrase, then restart."; exec sleep infinity
+  fi
+  printf '%s\\n' "$SETUP_PASSPHRASE" | livesync-cli setup "$SETUP_URI" || exec sleep infinity
+  livesync-cli mark-resolved && livesync-cli sync || exec sleep infinity
+fi
+exec livesync-cli --vault /vault daemon
+"""
+
+[owners]
+"db" = "99:100"

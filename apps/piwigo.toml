@@ -1,0 +1,54 @@
+title = "Piwigo"
+kind = "Media"
+about = "A photo gallery on the web, with albums, tags, rights for each album and apps for phones."
+note = "It is two containers that belong together: Piwigo and its database. At the first visit give the database: host database, user piwigo, database piwigo, and the password PASSWORD from this group's settings."
+maker = "Piwigo"
+packer = "LinuxServer.io"
+licence = "GPL-2.0"
+source = "https://github.com/Piwigo/Piwigo"
+docs = "https://piwigo.org/doc/"
+
+[group]
+icons = { database = "mariadb" }
+project = "https://piwigo.org"
+env = '''
+PORT=8104
+DATA={data}
+PHOTOS=/mnt/user/Photos
+PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: lscr.io/linuxserver/piwigo:latest
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    volumes:
+      - ${DATA}/site:/config
+      - ${PHOTOS}:/gallery
+    environment:
+      PUID: "99"
+      PGID: "100"
+      TZ: ${TZ}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: mariadb:lts
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: piwigo
+      MARIADB_USER: piwigo
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "PHOTOS"
+title = "Photos"
+help = "The folder where its photos are kept."
+kind = "folder"

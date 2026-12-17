@@ -1,0 +1,29 @@
+title = "Newsletterr"
+kind = "Media"
+about = "Newsletterr makes newsletters from your Plex statistics in Tautulli, with charts, recently added items and recommendations, and mails them to your users."
+note = "Set up Tautulli and the mail server on its settings page."
+maker = "jma1ice"
+licence = "MIT"
+source = "https://github.com/jma1ice/newsletterr"
+docs = "https://www.newsletterr.org/"
+
+[app]
+image = "jma1ice/newsletterr:latest"
+web = "http://[IP]:[PORT:6397]/"
+[app.pages]
+project = "https://www.newsletterr.org/"
+[[app.ports]]
+outside = 6397
+inside = 6397
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/database"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "PUBLIC_BASE_URL"
+value = "http://{host}:6397"
+title = "Its own address"
+advanced = true

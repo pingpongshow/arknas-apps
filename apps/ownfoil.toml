@@ -1,0 +1,39 @@
+title = "Ownfoil"
+kind = "Games"
+about = "Ownfoil manages a library of Switch game files: it names and sorts them, shows missing updates and add-ons, and serves the library as a shop for Tinfoil."
+note = "Make the administrator at the first visit."
+maker = "a1ex4"
+licence = "AGPL-3.0"
+source = "https://github.com/a1ex4/ownfoil"
+docs = "https://github.com/a1ex4/ownfoil#readme"
+
+[app]
+image = "a1ex4/ownfoil:latest"
+web = "http://[IP]:[PORT:8466]/"
+[app.pages]
+project = "https://github.com/a1ex4/ownfoil"
+[[app.ports]]
+outside = 8466
+inside = 8465
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/games"
+title = "Game files"
+required = true
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

@@ -1,0 +1,49 @@
+title = "Steam Workshop Archiver"
+kind = "Games"
+about = "Archives a game's Steam Workshop, a collection or an item list: downloads it with SteamCMD or DepotDownloader and keeps it up to date."
+note = "Anonymous downloads by default; some games need a cached Steam login."
+maker = "pairofcrocs"
+licence = "Unlicense"
+source = "https://github.com/pairofcrocs/steam-workshop-archiver"
+docs = "https://github.com/pairofcrocs/steam-workshop-archiver#readme"
+
+[app]
+image = "ghcr.io/pairofcrocs/steam-workshop-archiver:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/pairofcrocs/steam-workshop-archiver"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/meta"
+title = "Database and SteamCMD"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "AUTH_PASSWORD"
+value = ""
+title = "Page password"
+secret = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

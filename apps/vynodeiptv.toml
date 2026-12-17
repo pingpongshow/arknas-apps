@@ -1,0 +1,40 @@
+title = "VynodeIPTV"
+kind = "Media"
+about = "An IPTV server for Xtream providers, with guide grids, channel groups, browser video walls, recordings and a companion app for Android TV."
+note = "A preview release. Make the admin name and password on its page at first start."
+maker = "minerport"
+licence = "MIT"
+source = "https://github.com/minerport/VynodeIPTV"
+docs = "https://github.com/minerport/VynodeIPTV#readme"
+
+[app]
+image = "ghcr.io/minerport/vynodeiptv:latest"
+web = "http://[IP]:[PORT:8580]/"
+options = "--security-opt=no-new-privileges --cap-drop=ALL --pids-limit=128"
+[app.pages]
+project = "https://github.com/minerport/VynodeIPTV"
+[[app.ports]]
+outside = 8580
+inside = 8080
+protocol = "tcp"
+title = "Web page and streams"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings and keys"
+advanced = true
+[[app.folders]]
+outside = "{data}/transcode"
+inside = "/transcode"
+title = "Scratch"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/recordings"
+title = "Recordings"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

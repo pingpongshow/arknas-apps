@@ -1,0 +1,35 @@
+title = "Password Pusher"
+kind = "Server"
+about = "Passes passwords and other secrets by a link that stops working after some views or days."
+note = "Without an account anyone who reaches it can make links; set it up at its page, or only use it at home."
+maker = "Password Pusher"
+licence = "Apache-2.0"
+source = "https://github.com/pglombardo/PasswordPusher"
+docs = "https://docs.pwpush.com"
+
+[app]
+image = "pglombardo/pwpush:stable"
+user = "99:100"
+web = "http://[IP]:[PORT:5100]/"
+[app.pages]
+project = "https://pwpush.com"
+[[app.ports]]
+outside = 5100
+inside = 5100
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/PasswordPusher/storage"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "PWP__FILES__STORAGE"
+value = "local"
+title = "Where files are kept"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

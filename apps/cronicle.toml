@@ -1,0 +1,40 @@
+title = "Cronicle"
+kind = "Server"
+about = "Runs scheduled jobs from a page, like cron with history, live logs, retries, chains and notifications."
+note = "Sign in as admin with the password admin, then change it."
+maker = "Cronicle"
+packer = "docker-cronicle"
+licence = "MIT"
+source = "https://github.com/jhuckaby/Cronicle"
+docs = "https://github.com/jhuckaby/Cronicle/blob/master/docs/README.md"
+
+[app]
+image = "soulteary/cronicle:latest"
+web = "http://[IP]:[PORT:3012]/"
+[app.pages]
+project = "https://cronicle.net"
+[[app.ports]]
+outside = 3012
+inside = 3012
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/opt/cronicle/data"
+title = "Its jobs and history"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/opt/cronicle/logs"
+title = "Its logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/plugins"
+inside = "/opt/cronicle/plugins"
+title = "Plugins"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

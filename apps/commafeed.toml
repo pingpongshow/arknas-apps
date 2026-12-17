@@ -1,0 +1,29 @@
+title = "CommaFeed"
+kind = "Home"
+about = "A news reader for RSS and Atom feeds, in the style of Google Reader, for several users."
+note = "Sign in as admin with the password admin, then change it."
+maker = "CommaFeed"
+licence = "Apache-2.0"
+source = "https://github.com/Athou/commafeed"
+docs = "https://github.com/Athou/commafeed#readme"
+
+[app]
+image = "athou/commafeed:latest-jvm"
+web = "http://[IP]:[PORT:8082]/"
+[app.pages]
+project = "https://www.commafeed.com"
+[[app.ports]]
+outside = 8082
+inside = 8082
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/commafeed/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

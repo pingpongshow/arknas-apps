@@ -1,0 +1,56 @@
+title = "Tor obfs4 bridge"
+kind = "Server"
+about = "Runs a Tor bridge, which helps people in censored countries reach the open internet, hidden as ordinary traffic."
+note = "Both ports must be open in your router, with the same numbers outside. A bridge is not an exit: traffic does not leave the Tor network from your address."
+maker = "The Tor Project"
+licence = "BSD-3-Clause"
+source = "https://gitlab.torproject.org/tpo/anti-censorship/docker-obfs4-bridge"
+docs = "https://community.torproject.org/relay/setup/bridge/docker/"
+needs = ["Two ports open in your router."]
+
+[app]
+image = "thetorproject/obfs4-bridge:latest"
+[app.pages]
+project = "https://www.torproject.org"
+[[app.ports]]
+outside = 9301
+inside = 9301
+protocol = "tcp"
+title = "Onion routing (OR_PORT)"
+[[app.ports]]
+outside = 9302
+inside = 9302
+protocol = "tcp"
+title = "obfs4 (PT_PORT)"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/tor"
+title = "Its keys"
+advanced = true
+[[app.variables]]
+name = "OR_PORT"
+value = "9301"
+title = "Onion routing port"
+help = "The same as outside."
+required = true
+[[app.variables]]
+name = "PT_PORT"
+value = "9302"
+title = "obfs4 port"
+help = "The same as outside."
+required = true
+[[app.variables]]
+name = "EMAIL"
+value = ""
+title = "Contact e-mail"
+help = "Published, so the Tor Project can reach you."
+required = true
+[[app.variables]]
+name = "NICKNAME"
+value = "ArkNASBridge"
+title = "Bridge name"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

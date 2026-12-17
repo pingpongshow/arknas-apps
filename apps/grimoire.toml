@@ -1,0 +1,36 @@
+title = "Grimoire"
+kind = "Files"
+about = "Keeps your bookmarks with their pages' text, tags and notes, finds them with full-text search, and can sort and summarise them with AI."
+note = "Its page has no sign-in and is only at 127.0.0.1:3211 on the server, as its makers want: reach it through an SSH tunnel (ssh -L 3211:127.0.0.1:3211 you@server) and open http://127.0.0.1:3211/."
+maker = "goniszewski"
+licence = "MIT"
+source = "https://github.com/goniszewski/grimoire"
+docs = "https://grimoire.pro/docs"
+
+[app]
+image = "goniszewski/grimoire:latest"
+user = "99:100"
+[app.pages]
+project = "https://grimoire.pro"
+[[app.ports]]
+outside = 3211
+inside = 3210
+protocol = "tcp"
+title = "Web page (127.0.0.1 only)"
+local = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its bookmarks and settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "CORS_ORIGINS"
+value = "http://127.0.0.1:3211,http://localhost:3211"
+title = "Browser addresses it accepts"
+help = "Change the port here too if you change it."
+advanced = true

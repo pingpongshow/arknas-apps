@@ -1,0 +1,30 @@
+title = "WatchState"
+kind = "Media"
+about = "Keeps watched marks and play progress the same between Plex, Jellyfin and Emby, for each user, and keeps a backup of them."
+note = "Add your media servers on its page."
+maker = "arabcoders"
+licence = "MIT"
+source = "https://github.com/arabcoders/watchstate"
+docs = "https://github.com/arabcoders/watchstate#readme"
+
+[app]
+image = "ghcr.io/arabcoders/watchstate:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/arabcoders/watchstate"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its database, settings and backups"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

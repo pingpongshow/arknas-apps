@@ -1,0 +1,60 @@
+title = "Wolfenstein: Enemy Territory in the browser"
+kind = "Games"
+about = "Plays Wolfenstein: Enemy Territory in a web browser: a WebAssembly client and a shared ET: Legacy server with the official maps and optional bots."
+note = "The game files download at first start. Desktop ET: Legacy players can join on the UDP port."
+show = ["ETJS_RCON"]
+maker = "BuiltByTed"
+licence = "GPL-3.0"
+source = "https://github.com/BuiltByTed/wolfet-wasm"
+docs = "https://github.com/BuiltByTed/wolfet-wasm#readme"
+
+[app]
+image = "tedcharles/wolfet-wasm:latest"
+web = "http://[IP]:[PORT:8219]/"
+[app.pages]
+project = "https://github.com/BuiltByTed/wolfet-wasm"
+[[app.ports]]
+outside = 8219
+inside = 8088
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 27964
+inside = 27960
+protocol = "udp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Game data and settings"
+advanced = true
+[[app.variables]]
+name = "ETJS_MODE"
+value = "arcade"
+title = "Game mode"
+help = "arcade or classic"
+[[app.variables]]
+name = "ETJS_SLOTS"
+value = "12"
+title = "Players and bots"
+[[app.variables]]
+name = "ETJS_OMNIBOT"
+value = "1"
+title = "Fill with bots"
+choices = ["1", "0"]
+[[app.variables]]
+name = "KEEP_ALIVE"
+value = "false"
+title = "Keep the match running"
+choices = ["false", "true"]
+[[app.variables]]
+name = "IDLE_TIMEOUT"
+value = "15m"
+title = "Stop when idle after"
+advanced = true
+[[app.variables]]
+name = "ETJS_RCON"
+value = "{secret}"
+title = "RCON password"
+secret = true
+advanced = true

@@ -1,0 +1,66 @@
+title = "Automatic Ripping Machine"
+kind = "Media"
+about = "Rips each disc you put in: films and TV from DVDs and Blu-rays with MakeMKV and HandBrake, music CDs to files, and data discs to images, with a web page."
+note = "Needs an optical drive; set the drives below (usually /dev/sr0 and /dev/sg0). Its docs run it privileged for full drive control; this uses only the drives, so eject may not work. Sign in as admin with the password password and change it. MakeMKV needs a licence key or the free beta key."
+maker = "Automatic Ripping Machine"
+licence = "MIT"
+source = "https://github.com/automatic-ripping-machine/automatic-ripping-machine"
+docs = "https://github.com/automatic-ripping-machine/automatic-ripping-machine/wiki"
+
+[app]
+image = "automaticrippingmachine/automatic-ripping-machine:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/automatic-ripping-machine/automatic-ripping-machine"
+[[app.ports]]
+outside = 8119
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/home/arm/media"
+title = "Rips of films and TV"
+required = true
+[[app.folders]]
+outside = "{data}/music"
+inside = "/home/arm/Music"
+title = "Rips of music CDs"
+[[app.folders]]
+outside = "{data}/home"
+inside = "/home/arm"
+title = "Database and work files"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/arm/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/home/arm/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "ARM_UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "ARM_GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/sr0"
+inside = "/dev/sr0"
+title = "Optical drive"
+[[app.devices]]
+outside = "/dev/sg0"
+inside = "/dev/sg0"
+title = "Optical drive (SCSI)"

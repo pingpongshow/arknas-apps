@@ -1,0 +1,62 @@
+title = "Build-Hub"
+kind = "Home"
+about = "Finds parts for electronics and 3D-printer builds: paste a parts list, or let an AI model draft one, and it searches marketplaces and distributors for the cheapest sources."
+note = "Its own browser crawls the shops slowly; some shops forbid crawling in their terms or need a signed-in session. AI drafts and distributor keys (Octopart, Mouser, Digi-Key, eBay) are optional."
+maker = "aon082910"
+licence = "MIT"
+source = "https://github.com/aon082910/build-hub"
+docs = "https://github.com/aon082910/build-hub#readme"
+
+[app]
+image = "allornothing/build-hub:latest"
+options = "--shm-size 1g"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/aon082910/build-hub"
+[[app.ports]]
+outside = 8032
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and settings"
+advanced = true
+[[app.variables]]
+name = "BUILDHUB_ADMIN_TOKEN"
+value = ""
+title = "Admin token"
+help = "A password of your choice for its admin pages."
+secret = true
+required = true
+[[app.variables]]
+name = "BUILDHUB_MODE"
+value = "serve"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "AI_PROVIDER"
+value = "none"
+title = "AI provider"
+advanced = true
+[[app.variables]]
+name = "TRANSLATE_PROVIDER"
+value = "none"
+title = "Translation provider"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

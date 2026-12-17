@@ -1,0 +1,40 @@
+title = "Profilarr"
+kind = "Media"
+about = "Manages and syncs quality profiles and custom formats for Radarr and Sonarr, from shared lists or your own."
+note = "The first visit to its page makes the account. Testing custom formats needs its separate parser, which isn't included."
+maker = "Dictionarry"
+licence = "AGPL-3.0"
+source = "https://github.com/Dictionarry-Hub/profilarr"
+docs = "https://dictionarry.dev"
+
+[app]
+image = "ghcr.io/dictionarry-hub/profilarr:latest"
+web = "http://[IP]:[PORT:6868]/"
+[app.pages]
+project = "https://dictionarry.dev"
+[[app.ports]]
+outside = 6868
+inside = 6868
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

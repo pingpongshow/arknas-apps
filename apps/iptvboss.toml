@@ -1,0 +1,66 @@
+title = "IPTVBoss"
+kind = "Media"
+about = "IPTV playlist and EPG management: edit, filter and merge M3U playlists and guides, on a remote desktop in the browser, with a built-in XC server and scheduled updates."
+note = "Open its page and sign in with the VNC password in its settings. IPTVBoss itself is free but closed source; the packer's repo states no licence."
+show = ["VNC_PW"]
+maker = "walrusone (IPTVBoss)"
+packer = "groenator"
+licence = "No licence given"
+source = "https://github.com/groenator/iptvboss-docker"
+docs = "https://github.com/groenator/iptvboss-docker/wiki"
+
+[app]
+image = "ghcr.io/groenator/iptvboss-docker:latest"
+web = "http://[IP]:[PORT:6901]/vnc.html?autoconnect=true&resize=scale"
+[app.pages]
+project = "https://github.com/walrusone/iptvboss-release"
+[[app.ports]]
+outside = 6901
+inside = 6901
+protocol = "tcp"
+title = "Remote desktop page"
+[[app.ports]]
+outside = 8061
+inside = 8001
+protocol = "tcp"
+title = "XC server"
+[[app.folders]]
+outside = "{data}"
+inside = "/headless/IPTVBoss"
+title = "IPTVBoss data"
+advanced = true
+[[app.variables]]
+name = "VNC_PW"
+value = "{secret}"
+title = "VNC password"
+secret = true
+[[app.variables]]
+name = "CRON_SCHEDULE"
+value = "0 3,15 * * *"
+title = "Update schedule (cron)"
+[[app.variables]]
+name = "XC_SERVER"
+value = "true"
+title = "XC server"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "VNC_RESOLUTION"
+value = "1920x1080"
+title = "Screen size"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

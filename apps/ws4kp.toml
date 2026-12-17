@@ -1,0 +1,29 @@
+title = "WeatherStar 4000+"
+kind = "Home"
+about = "A weather forecast in the look of The Weather Channel's 1990s WeatherStar 4000: current conditions, forecasts, radar and more, with music and a kiosk mode for a spare screen."
+note = "Works for places in the United States only, as it uses the NOAA weather service. Open its page and pick a place; the variables below set defaults."
+maker = "netbymatt"
+licence = "MIT"
+source = "https://github.com/netbymatt/ws4kp"
+docs = "https://github.com/netbymatt/ws4kp#docker-deployments"
+
+[app]
+image = "ghcr.io/netbymatt/ws4kp:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://weatherstar.netbymatt.com"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "WSQS_latLonQuery"
+value = ""
+title = "Default place"
+help = "For example a town and state."
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

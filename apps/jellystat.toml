@@ -1,0 +1,48 @@
+title = "Jellystat"
+kind = "Media"
+about = "Shows who watched what on Jellyfin, and when, with statistics for libraries and people."
+note = "It is two containers that belong together: Jellystat and its database. The first visit to its page makes the account and asks for Jellyfin's address and an API key."
+maker = "Jellystat"
+licence = "MIT"
+source = "https://github.com/CyferShepard/Jellystat"
+docs = "https://github.com/CyferShepard/Jellystat#readme"
+needs = ["Jellyfin."]
+
+[group]
+icons = { database = "postgres" }
+project = "https://github.com/CyferShepard/Jellystat"
+env = '''
+PORT=3000
+DATA={data}
+PASSWORD={secret}
+KEY={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: cyfershepard/jellystat:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    volumes:
+      - ${DATA}/backup:/app/backend/backup-data
+    environment:
+      TZ: ${TZ}
+      POSTGRES_USER: jellystat
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_IP: database
+      POSTGRES_PORT: "5432"
+      JWT_SECRET: ${KEY}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      TZ: ${TZ}
+      POSTGRES_USER: jellystat
+      POSTGRES_PASSWORD: ${PASSWORD}
+    restart: unless-stopped
+'''

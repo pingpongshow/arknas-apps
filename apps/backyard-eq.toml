@@ -1,0 +1,39 @@
+title = "Backyard EQ"
+kind = "Media"
+about = "Audio tuning in the browser with CamillaDSP and CamillaGUI: equaliser presets, profiles and volume, playing to a sound card, with a pipe input for a Spotify Connect player."
+note = "Pair it with the librespot app writing to a pipe in the same shared audio folder, as its docs show. The page is at /gui/index.html."
+maker = "ssouza00"
+licence = "MIT"
+source = "https://github.com/ssouza00/backyard-eq"
+docs = "https://github.com/ssouza00/backyard-eq#readme"
+
+[app]
+image = "ghcr.io/ssouza00/backyard-eq:latest"
+web = "http://[IP]:[PORT:5020]/gui/index.html"
+[app.pages]
+project = "https://github.com/ssouza00/backyard-eq"
+[[app.ports]]
+outside = 5020
+inside = 5005
+protocol = "tcp"
+title = "Web page"
+[[app.devices]]
+outside = "/dev/snd"
+inside = "/dev/snd"
+title = "Sound cards"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "DSP profiles"
+advanced = true
+[[app.folders]]
+outside = "{data}/gui"
+inside = "/opt/camillagui_backend/config"
+title = "GUI settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/audio"
+title = "Shared audio folder"
+help = "The same folder the Spotify player writes its pipe to."
+required = true

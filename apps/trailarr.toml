@@ -1,0 +1,40 @@
+title = "Trailarr"
+kind = "Media"
+about = "Downloads trailers for the films and series in Radarr and Sonarr, and puts them next to the videos for Plex, Jellyfin and Emby."
+note = "Add Radarr and Sonarr on its page; set path mappings if they see the media at other paths."
+maker = "Trailarr"
+licence = "GPL-3.0"
+source = "https://github.com/nandyalu/trailarr"
+docs = "https://nandyalu.github.io/trailarr/"
+needs = ["Radarr or Sonarr."]
+
+[app]
+image = "nandyalu/trailarr:latest"
+web = "http://[IP]:[PORT:7889]/"
+[app.pages]
+project = "https://github.com/nandyalu/trailarr"
+[[app.ports]]
+outside = 7889
+inside = 7889
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its database and logs"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media/movies"
+title = "Films"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/media/tv"
+title = "Series"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

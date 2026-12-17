@@ -1,0 +1,25 @@
+title = "Nvidia SMI exporter"
+kind = "Server"
+about = "A Prometheus exporter for Nvidia graphics card metrics, read with nvidia-smi."
+note = "Needs an Nvidia card and the Nvidia driver plugin. Metrics are at /metrics."
+maker = "ccmpbll"
+licence = "MIT"
+source = "https://github.com/ccmpbll/nvidia-smi-exporter"
+docs = "https://github.com/ccmpbll/nvidia-smi-exporter#readme"
+
+[app]
+image = "ccmpbll/nvidia-smi-exporter:latest"
+web = "http://[IP]:[PORT:9203]/metrics"
+options = "--gpus all"
+[app.pages]
+project = "https://github.com/ccmpbll/nvidia-smi-exporter"
+[[app.ports]]
+outside = 9203
+inside = 9202
+protocol = "tcp"
+title = "Metrics"
+[[app.variables]]
+name = "NVIDIA_VISIBLE_DEVICES"
+value = "all"
+title = "Cards"
+advanced = true

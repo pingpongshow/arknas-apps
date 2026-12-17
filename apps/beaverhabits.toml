@@ -1,0 +1,36 @@
+title = "Beaver Habit Tracker"
+kind = "Home"
+about = "A simple habit tracker: tick off habits each day and see streaks, with no goals or fuss."
+note = "The first visit to its page lets you sign up."
+maker = "Beaver Habit Tracker"
+licence = "BSD-3-Clause"
+source = "https://github.com/daya0576/beaverhabits"
+docs = "https://github.com/daya0576/beaverhabits#readme"
+
+[app]
+image = "daya0576/beaverhabits:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://beaverhabits.com"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/.user"
+title = "Its habits"
+advanced = true
+[[app.variables]]
+name = "HABITS_STORAGE"
+value = "DATABASE"
+title = "Where to keep habits"
+choices = ["DATABASE", "USER_DISK"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

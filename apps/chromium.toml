@@ -1,0 +1,56 @@
+title = "Chromium"
+kind = "Server"
+about = "The Chromium web browser, in a window in the browser, to browse from the server."
+note = "Its page is at https, with its own certificate, and has no password unless set below."
+maker = "Chromium"
+packer = "LinuxServer.io"
+licence = "BSD-3-Clause"
+source = "https://chromium.googlesource.com/chromium/src"
+docs = "https://www.chromium.org/developers/"
+
+[app]
+image = "lscr.io/linuxserver/chromium:latest"
+web = "https://[IP]:[PORT:3001]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://www.chromium.org"
+[[app.ports]]
+outside = 3001
+inside = 3001
+protocol = "tcp"
+title = "Web page (https)"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its profile"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_USER"
+value = ""
+title = "Name to sign in with"
+[[app.variables]]
+name = "PASSWORD"
+value = ""
+title = "Password to sign in with"
+secret = true
+[[app.variables]]
+name = "CHROME_CLI"
+value = ""
+title = "Start page"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

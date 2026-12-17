@@ -1,0 +1,29 @@
+title = "Speedarr"
+kind = "Downloads"
+about = "Watches Plex streams and slows your download and seeding clients while people watch, so streams don't buffer, and shares what is left between clients."
+note = "The first visit runs a setup wizard to connect Plex and the download clients."
+maker = "Speedarr"
+licence = "MIT"
+source = "https://github.com/speedarr/Speedarr"
+docs = "https://github.com/speedarr/Speedarr#readme"
+
+[app]
+image = "speedarr/speedarr:latest"
+web = "http://[IP]:[PORT:9494]/"
+[app.pages]
+project = "https://github.com/speedarr/Speedarr"
+[[app.ports]]
+outside = 9494
+inside = 9494
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

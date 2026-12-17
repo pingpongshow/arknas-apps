@@ -1,0 +1,51 @@
+title = "deadair"
+kind = "Media"
+about = "Your own internet radio station with an AI presenter: it picks the records, writes and speaks what goes between them, and streams it to everyone at once."
+note = "This version has its database and cache inside. The first start takes a few minutes; then make the admin on Set up deadair. Needs an AI provider, local or online."
+maker = "robert-dean"
+licence = "MIT"
+source = "https://github.com/robert-dean/deadair"
+docs = "https://deadair.radio/docs/"
+needs = ["An x86-64 processor."]
+
+[app]
+image = "deadair/deadair:full"
+web = "http://[IP]:[PORT:80]/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://deadair.radio"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page and stream"
+[[app.ports]]
+outside = 8006
+inside = 8006
+protocol = "tcp"
+title = "Live input"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database, settings and keys"
+advanced = true
+[[app.folders]]
+outside = "{data}/media"
+inside = "/media"
+title = "Downloaded records and speech"
+advanced = true
+[[app.variables]]
+name = "APP_BASE_URL"
+value = "http://{host}:8080"
+title = "Its address"
+help = "As listeners reach it, with nothing after the port."
+[[app.variables]]
+name = "SPA_BASE_URL"
+value = "http://{host}:8080"
+title = "Console address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

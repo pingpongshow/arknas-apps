@@ -1,0 +1,34 @@
+title = "OpenBooks"
+kind = "Downloads"
+about = "Searches and downloads e-books from IRC Highway's #ebooks channel on a web page."
+maker = "Evan Buss"
+licence = "MIT"
+source = "https://github.com/evan-buss/openbooks"
+docs = "https://evan-buss.github.io/openbooks/"
+
+[app]
+image = "evanbuss/openbooks:edge"
+web = "http://[IP]:[PORT:84]/"
+command = "--name arknas{secret:digits6#nick} --persist --dir /books"
+[app.pages]
+project = "https://evan-buss.github.io/openbooks/"
+[[app.ports]]
+outside = 84
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Books"
+required = true
+[[app.variables]]
+name = "IRC_NAME_DIGITS"
+value = "{secret:digits6#nick}"
+title = "Digits of its IRC name"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

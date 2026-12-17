@@ -1,0 +1,29 @@
+title = "layerling"
+kind = "Home"
+about = "Easy 3D CAD in the browser for 3D printing: build parts from shapes, holes and text, and export STL or 3MF."
+note = "Its page has no password. Designs are kept in each browser unless a shared folder is set up as in its docs."
+maker = "henmedia"
+licence = "AGPL-3.0"
+source = "https://github.com/henmedia/layerling"
+docs = "https://github.com/henmedia/layerling#docker"
+
+[app]
+image = "ghcr.io/henmedia/layerling:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/henmedia/layerling"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/.codex/project-thumbnails"
+title = "Preview pictures"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

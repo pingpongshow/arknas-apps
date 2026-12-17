@@ -1,0 +1,38 @@
+title = "Monitarr"
+kind = "Downloads"
+about = "A simple page that shows the downloads Sonarr and Radarr are fetching, with their progress."
+maker = "nickshanks347"
+licence = "GPL-3.0"
+source = "https://github.com/nickshanks347/monitarr"
+docs = "https://github.com/nickshanks347/monitarr#readme"
+
+[app]
+image = "ghcr.io/nickshanks347/monitarr:latest"
+web = "http://[IP]:[PORT:3096]/"
+[app.pages]
+project = "https://github.com/nickshanks347/monitarr"
+[[app.ports]]
+outside = 3096
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "SONARR_URL"
+value = ""
+title = "Sonarr address"
+help = "Such as http://192.168.1.10:8989."
+[[app.variables]]
+name = "SONARR_API_KEY"
+value = ""
+title = "Sonarr API key"
+secret = true
+[[app.variables]]
+name = "RADARR_URL"
+value = ""
+title = "Radarr address"
+help = "Such as http://192.168.1.10:7878."
+[[app.variables]]
+name = "RADARR_API_KEY"
+value = ""
+title = "Radarr API key"
+secret = true

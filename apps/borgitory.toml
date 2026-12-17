@@ -1,0 +1,40 @@
+title = "Borgitory"
+kind = "Files"
+about = "Makes and manages Borg backups on a page: repositories, schedules, pruning, cloud copies and notifications."
+note = "The first visit to its page makes the administrator. Browsing inside archives needs FUSE, which isn't given here."
+maker = "Borgitory"
+licence = "MIT"
+source = "https://github.com/mlapaglia/Borgitory"
+docs = "https://github.com/mlapaglia/Borgitory#readme"
+
+[app]
+image = "mlapaglia/borgitory:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/mlapaglia/Borgitory"
+[[app.ports]]
+outside = 8000
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database and key"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/backup/sources"
+title = "Files to back up"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/repos"
+title = "Where to keep backups"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

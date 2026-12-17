@@ -1,0 +1,40 @@
+title = "Workout Tracker"
+kind = "Home"
+about = "Tracks workouts for you, family or friends, aimed at running, cycling and other GPS activities: upload GPX, TCX or FIT files or sync them by API, with maps, records, statistics and daily measurements."
+note = "Sign in as admin with the password admin, then change it."
+maker = "jovandeginste"
+licence = "MIT"
+source = "https://github.com/jovandeginste/workout-tracker"
+docs = "https://github.com/jovandeginste/workout-tracker/blob/master/docs/getting-started.md"
+
+[app]
+image = "ghcr.io/jovandeginste/workout-tracker:release"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/jovandeginste/workout-tracker"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and files"
+advanced = true
+[[app.variables]]
+name = "WT_JWT_ENCRYPTION_KEY"
+value = "{secret}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "WT_REGISTRATION_DISABLED"
+value = "false"
+title = "Turn off sign-ups"
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

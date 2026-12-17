@@ -1,0 +1,45 @@
+title = "Owncast"
+kind = "Media"
+about = "Your own live-streaming server with chat, like Twitch: stream from OBS and people watch on its page."
+note = "Its admin page is at /admin; sign in as admin with the stream key abc123, then change it."
+maker = "Owncast"
+packer = "docker-owncast"
+licence = "MIT"
+source = "https://github.com/owncast/owncast"
+docs = "https://owncast.online/docs/"
+
+[app]
+image = "ich777/owncast:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://owncast.online"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 1935
+inside = 1935
+protocol = "tcp"
+title = "RTMP stream in"
+[[app.folders]]
+outside = "{data}"
+inside = "/owncast"
+title = "Its program, settings and database"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,57 @@
+title = "LocalSend NAS"
+kind = "Files"
+about = "Sends files from the server's shares to phones and computers running LocalSend: browse the shares in a browser, pick files and a nearby device, and send."
+note = "Uses the server's own network, as its docs require for LocalSend to find devices; its page is on port 8080. Name each share as name=/srv/folder and mount that folder there."
+maker = "alexindigo"
+licence = "LGPL-3.0"
+source = "https://github.com/alexindigo/localsend-nas"
+docs = "https://github.com/alexindigo/localsend-nas#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/alexindigo/localsend-nas:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/alexindigo/localsend-nas"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/srv/files"
+title = "Files to send"
+required = true
+read_only = true
+[[app.variables]]
+name = "LOCALSEND_NAS_SHARES"
+value = "files=/srv/files"
+title = "Shares"
+help = "name=/srv/folder, separated by commas."
+[[app.variables]]
+name = "LOCALSEND_NAS_LISTEN"
+value = ":8080"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

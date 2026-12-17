@@ -1,0 +1,35 @@
+title = "Pley"
+kind = "Media"
+about = "A media server for your films, shows, music and live TV, streamed to the web, phones, TVs, Kodi and Roku; plays files as they are when it can, else transcodes."
+maker = "Pley"
+licence = "AGPL-3.0"
+source = "https://github.com/pley-media-server/pley"
+docs = "https://github.com/pley-media-server/pley#readme"
+
+[app]
+image = "ghcr.io/pley-media-server/pley:latest"
+web = "http://[IP]:[PORT:7539]/"
+options = "--shm-size=2g --security-opt=no-new-privileges"
+[app.pages]
+project = "https://github.com/pley-media-server/pley"
+[[app.ports]]
+outside = 7539
+inside = 7539
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database and artwork"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media"
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,35 @@
+title = "Arca"
+kind = "Home"
+about = "A calm personal finance app: what is safe to spend, what's coming up, budgets and where your money went, with optional bank connection."
+note = "The first start opens the onboarding. It backs up its database to backups in its folder before each new version."
+maker = "damianeickhoff"
+licence = "AGPL-3.0"
+source = "https://github.com/damianeickhoff/arca"
+docs = "https://damianeickhoff.github.io/Arca/"
+
+[app]
+image = "damianeickhoff/arca:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/damianeickhoff/arca"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database and backups"
+advanced = true
+[[app.variables]]
+name = "COOKIE_SECURE"
+value = "false"
+title = "Cookie only over https"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,62 @@
+title = "OpenBudgeteer"
+kind = "Home"
+about = "OpenBudgeteer is a budgeting app on the bucket principle: money goes into buckets for each purpose, with bank statement import, rules and monthly reports."
+note = "It is two containers that belong together: OpenBudgeteer and its database. Sign in as admin with the password given at install."
+maker = "TheAxelander"
+licence = "AGPL-3.0"
+source = "https://github.com/TheAxelander/OpenBudgeteer"
+docs = "https://github.com/TheAxelander/OpenBudgeteer#readme"
+
+[group]
+icons = { openbudgeteer-db = "postgres" }
+project = "https://github.com/TheAxelander/OpenBudgeteer"
+env = '''
+PORT=6100
+DATA={data}
+DB_PASSWORD={secret}
+PASSWORD=
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  openbudgeteer:
+    image: axelander/openbudgeteer:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      TZ: ${TZ}
+      CONNECTION_PROVIDER: postgres
+      CONNECTION_SERVER: openbudgeteer-db
+      CONNECTION_PORT: "5432"
+      CONNECTION_DATABASE: openbudgeteer
+      CONNECTION_USER: openbudgeteer
+      CONNECTION_PASSWORD: ${DB_PASSWORD}
+      APPSETTINGS_AUTH_ENABLED: "true"
+      APPSETTINGS_AUTH_USERNAME: admin
+      APPSETTINGS_AUTH_PASSWORD: ${PASSWORD}
+      APPSETTINGS_CULTURE: en-US
+    depends_on:
+      openbudgeteer-db:
+        condition: service_healthy
+    restart: unless-stopped
+  openbudgeteer-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: openbudgeteer
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: openbudgeteer
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openbudgeteer -d openbudgeteer"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "PASSWORD"
+title = "Password for admin"
+kind = "secret"

@@ -1,0 +1,51 @@
+title = "FUTO Notes server"
+kind = "Files"
+about = "Encrypted sync for the FUTO Notes apps: notes are encrypted on each device, so the server only keeps blobs it can't read."
+note = "It has no page of its own; set its address in the app under Settings, Self-hosted sync, and sign in with the sync password below. It is for one person."
+show = ["FUTO_NOTES_PASSWORD"]
+maker = "FUTO"
+licence = "Source First License 1.1"
+source = "https://github.com/futo-org/futo-notes-server"
+docs = "https://github.com/futo-org/futo-notes-server#readme"
+
+[app]
+image = "futotech/notes-server:stable"
+[app.pages]
+project = "https://notes.futo.tech"
+[[app.ports]]
+outside = 3005
+inside = 3000
+protocol = "tcp"
+title = "Sync"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Encrypted notes and database"
+advanced = true
+[[app.variables]]
+name = "FUTO_NOTES_PASSWORD"
+value = "{secret}"
+title = "Sync password"
+secret = true
+required = true
+[[app.variables]]
+name = "AUTH_MODE"
+value = "password"
+title = "Sign-in mode"
+advanced = true
+[[app.variables]]
+name = "BLOB_DIR"
+value = "/data/blobs"
+title = "Blob folder inside"
+advanced = true
+[[app.variables]]
+name = "COOKIE_SECURE"
+value = "false"
+title = "Cookie only over https"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

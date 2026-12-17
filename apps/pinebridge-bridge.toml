@@ -1,0 +1,74 @@
+title = "Pinebridge"
+kind = "Server"
+about = "Sends TradingView alerts to MetaTrader 5 on your own server: it receives the webhooks and passes them to an MT5 terminal, with a dashboard of what was sent."
+note = "Needs a MetaTrader 5 terminal running its expert advisor (such as Pinebridge's MT5 container); TradingView sends webhooks to port 5083, which has to be reachable from the internet."
+show = ["DASHBOARD_PASSWORD"]
+maker = "jakeshake"
+licence = "MIT"
+source = "https://github.com/jakeshake/pinebridge"
+docs = "https://github.com/jakeshake/pinebridge#readme"
+
+[app]
+image = "ghcr.io/jakeshake/pinebridge-bridge:latest"
+web = "http://[IP]:[PORT:8245]/"
+[app.pages]
+project = "https://github.com/jakeshake/pinebridge"
+[[app.ports]]
+outside = 8245
+inside = 8081
+protocol = "tcp"
+title = "Dashboard"
+[[app.ports]]
+outside = 5083
+inside = 5000
+protocol = "tcp"
+title = "Webhooks"
+[[app.ports]]
+outside = 5558
+inside = 5556
+protocol = "tcp"
+title = "Expert advisor reports"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "DASHBOARD_PASSWORD"
+value = "{secret}"
+title = "Dashboard password"
+secret = true
+[[app.variables]]
+name = "WEBHOOK_SECRET"
+value = "{secret:len32}"
+title = "Webhook secret"
+secret = true
+[[app.variables]]
+name = "ZMQ_HOST"
+value = "{host}"
+title = "MT5 terminal address"
+[[app.variables]]
+name = "ZMQ_PORT"
+value = "5555"
+title = "MT5 terminal port"
+[[app.variables]]
+name = "PUBLIC_URL"
+value = ""
+title = "Public address"
+advanced = true
+[[app.variables]]
+name = "REQUIRE_WEBHOOK_SECRET"
+value = "true"
+title = "Require the webhook secret"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "RETENTION_DAYS"
+value = "90"
+title = "Keep history (days)"
+advanced = true

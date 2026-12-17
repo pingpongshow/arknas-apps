@@ -1,0 +1,59 @@
+title = "Viseron"
+kind = "Home"
+about = "A video recorder for IP cameras with object, face and motion detection, licence plate reading, recordings and live view, all local."
+note = "Cameras and detectors are set in its config, which it makes at the first start and can be edited on its page."
+maker = "roflcoopter"
+licence = "MIT"
+source = "https://github.com/roflcoopter/viseron"
+docs = "https://viseron.netlify.app/docs/documentation/installation"
+
+[app]
+image = "roflcoopter/viseron:latest"
+web = "http://[IP]:[PORT:8888]/"
+options = "--shm-size 1024m"
+[app.pages]
+project = "https://viseron.netlify.app"
+[[app.ports]]
+outside = 8888
+inside = 8888
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its config and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/segments"
+title = "Recordings"
+required = true
+[[app.folders]]
+outside = "{data}/snapshots"
+inside = "/snapshots"
+title = "Snapshots"
+advanced = true
+[[app.folders]]
+outside = "{data}/thumbnails"
+inside = "/thumbnails"
+title = "Thumbnails"
+advanced = true
+[[app.folders]]
+outside = "{data}/event_clips"
+inside = "/event_clips"
+title = "Event clips"
+advanced = true
+[[app.folders]]
+outside = "{data}/timelapse"
+inside = "/timelapse"
+title = "Timelapses"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+title = "Graphics chip, for video decoding"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

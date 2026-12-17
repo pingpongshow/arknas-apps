@@ -1,0 +1,52 @@
+title = "Camofox Browser"
+kind = "Server"
+about = "A browser server for AI agents built on Camoufox, a Firefox fork that hides automation fingerprints: a REST API for tabs, pages and clicks, with sessions that keep their cookies."
+note = "No web page. Agents call the API on port 9377 with the access key below. Crash reports to the maker are off here."
+show = ["CAMOFOX_ACCESS_KEY"]
+maker = "Jo"
+licence = "MIT"
+source = "https://github.com/jo-inc/camofox-browser"
+docs = "https://github.com/jo-inc/camofox-browser#readme"
+
+[app]
+image = "ghcr.io/jo-inc/camofox-browser:latest"
+user = "99:100"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://github.com/jo-inc/camofox-browser"
+[[app.ports]]
+outside = 9377
+inside = 9377
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Profiles, cookies and uploads"
+advanced = true
+[[app.variables]]
+name = "CAMOFOX_ACCESS_KEY"
+value = "{secret}{secret}"
+title = "Access key"
+secret = true
+[[app.variables]]
+name = "CAMOFOX_BIND_HOST"
+value = "0.0.0.0"
+title = "Listen address"
+advanced = true
+[[app.variables]]
+name = "CAMOFOX_CRASH_REPORT_ENABLED"
+value = "false"
+title = "Send crash reports"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "HOME"
+value = "/data"
+title = "Home folder"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

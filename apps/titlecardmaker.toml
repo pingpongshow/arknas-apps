@@ -1,0 +1,45 @@
+title = "TitleCardMaker"
+kind = "Media"
+about = "Makes episode title cards for Plex, Jellyfin and Emby automatically, in many card styles, with fonts, templates and shared blueprints, and keeps them in sync as new episodes arrive."
+note = "Open its page and follow Getting Started: connect your media server and Sonarr, then make a template and the first sync."
+maker = "CollinHeist"
+licence = "GPL-3.0"
+source = "https://github.com/TitleCardMaker/TitleCardMaker"
+docs = "https://titlecardmaker.com/getting_started/"
+
+[app]
+image = "ghcr.io/titlecardmaker/titlecardmaker:latest"
+web = "http://[IP]:[PORT:4242]/"
+[app.pages]
+project = "https://titlecardmaker.com"
+[[app.ports]]
+outside = 4242
+inside = 4242
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, settings and cards"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

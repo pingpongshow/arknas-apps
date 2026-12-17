@@ -1,0 +1,51 @@
+title = "Kometa Overlay Reset"
+kind = "Media"
+about = "Removes the overlays Kometa put on the posters of a Plex library, restoring the originals from Kometa's folders, TMDb or Plex."
+note = "It runs once over the library and stops. Settings can also go in a .env file in its folder."
+maker = "Kometa"
+licence = "MIT"
+source = "https://github.com/Kometa-Team/Overlay-Reset"
+docs = "https://github.com/Kometa-Team/Overlay-Reset#readme"
+
+[app]
+image = "kometateam/overlay-reset:latest"
+[app.pages]
+project = "https://kometa.wiki"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and logs"
+advanced = true
+[[app.variables]]
+name = "PLEX_URL"
+value = ""
+title = "Plex address"
+required = true
+[[app.variables]]
+name = "PLEX_TOKEN"
+value = ""
+title = "Plex token"
+secret = true
+required = true
+[[app.variables]]
+name = "PLEX_LIBRARY"
+value = ""
+title = "Library"
+required = true
+[[app.variables]]
+name = "TMDBAPI"
+value = ""
+title = "TMDb API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DRY_RUN"
+value = "False"
+title = "Only show what it would do"
+advanced = true
+choices = ["False", "True"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

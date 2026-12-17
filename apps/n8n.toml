@@ -1,0 +1,47 @@
+title = "n8n"
+kind = "Server"
+about = "Connects apps and services in flows drawn in the browser, to automate work, also with AI."
+note = "Its licence is fair-code: free for your own use, but not open source. The first visit to its page makes the owner."
+maker = "n8n"
+licence = "Sustainable Use License"
+source = "https://github.com/n8n-io/n8n"
+docs = "https://docs.n8n.io"
+help = "https://community.n8n.io"
+
+[app]
+image = "docker.n8n.io/n8nio/n8n:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:5678]/"
+[app.pages]
+project = "https://n8n.io"
+[[app.ports]]
+outside = 5678
+inside = 5678
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/node/.n8n"
+title = "Its own settings and flows"
+advanced = true
+[[app.variables]]
+name = "GENERIC_TIMEZONE"
+value = "{zone}"
+title = "Time zone of schedules"
+advanced = true
+[[app.variables]]
+name = "N8N_SECURE_COOKIE"
+value = "false"
+title = "Sign in without https"
+help = "Set it to true once its page is only reached over https."
+advanced = true
+[[app.variables]]
+name = "N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS"
+value = "true"
+title = "Keep its settings file private"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

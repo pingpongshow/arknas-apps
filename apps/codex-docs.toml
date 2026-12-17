@@ -1,0 +1,67 @@
+title = "CodeX Docs"
+kind = "Files"
+about = "A simple documentation and wiki site built on the Editor.js block editor: pages in a menu tree, code blocks, images, tables and a clean public reading view."
+note = "Anyone can read; to write, sign in at /auth with the editor password from its settings. Change the site title and menu in docs-config.yaml in its folder."
+show = ["APP_CONFIG_auth_password"]
+maker = "CodeX"
+licence = "Apache-2.0"
+source = "https://github.com/codex-team/codex.docs"
+docs = "https://docs.codex.so"
+
+[app]
+image = "ghcr.io/codex-team/codex.docs:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://docs.codex.so"
+[[app.ports]]
+outside = 3049
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/docs-config.yaml"
+inside = "/usr/src/app/docs-config.yaml"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/usr/src/app/uploads"
+title = "Uploads"
+advanced = true
+[[app.folders]]
+outside = "{data}/db"
+inside = "/usr/src/app/db"
+title = "Pages"
+advanced = true
+[[app.variables]]
+name = "APP_CONFIG_auth_password"
+value = "{secret}"
+title = "Editor password"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "docs-config.yaml"
+text = """
+port: 3000
+host: "0.0.0.0"
+uploads:
+  driver: "local"
+  local:
+    path: "./uploads"
+frontend:
+  title: "Docs"
+  description: "Our documentation"
+  startPage: ""
+  menu: []
+auth:
+  password: ""
+  secret: "{secret}"
+database:
+  driver: local
+  local:
+    path: ./db
+"""

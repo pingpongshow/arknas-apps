@@ -1,0 +1,86 @@
+title = "ownCloud"
+kind = "Files"
+about = "Your own file cloud: sync and share files from the web, computers and phones."
+note = "It is three containers that belong together: ownCloud, its database and Redis. Sign in as admin with the password you set. If you open it by another address than this server's, change Its address."
+maker = "ownCloud"
+licence = "AGPL-3.0"
+source = "https://github.com/owncloud-docker/server"
+docs = "https://doc.owncloud.com/server/next/admin_manual/installation/docker/"
+
+[group]
+icons = { mariadb = "mariadb", redis = "redis" }
+project = "https://owncloud.com"
+env = '''
+PORT=8080
+DATA={data}
+DOMAIN={host}:8080
+ADMIN_PASSWORD=
+PASSWORD={secret}
+ROOT={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  owncloud:
+    image: owncloud/server:10
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    volumes:
+      - ${DATA}/files:/mnt/data
+    environment:
+      TZ: ${TZ}
+      OWNCLOUD_DOMAIN: ${DOMAIN}
+      OWNCLOUD_TRUSTED_DOMAINS: ${DOMAIN}
+      OWNCLOUD_DB_TYPE: mysql
+      OWNCLOUD_DB_NAME: owncloud
+      OWNCLOUD_DB_USERNAME: owncloud
+      OWNCLOUD_DB_PASSWORD: ${PASSWORD}
+      OWNCLOUD_DB_HOST: mariadb
+      OWNCLOUD_ADMIN_USERNAME: admin
+      OWNCLOUD_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      OWNCLOUD_MYSQL_UTF8MB4: "true"
+      OWNCLOUD_REDIS_ENABLED: "true"
+      OWNCLOUD_REDIS_HOST: redis
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+  mariadb:
+    image: mariadb:10.11
+    command: ["--max-allowed-packet=128M", "--innodb-log-file-size=64M"]
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_DATABASE: owncloud
+      MARIADB_USER: owncloud
+      MARIADB_PASSWORD: ${PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${ROOT}
+      MARIADB_AUTO_UPGRADE: "1"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  redis:
+    image: redis:7
+    command: ["--databases", "1"]
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "ADMIN_PASSWORD"
+title = "Admin password"
+kind = "secret"
+
+[[group.asks]]
+name = "DOMAIN"
+title = "Its address"
+help = "The name or address and port you open it by, without http://."
+kind = "text"

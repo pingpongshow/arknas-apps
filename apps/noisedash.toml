@@ -1,0 +1,57 @@
+title = "Noisedash"
+kind = "Media"
+about = "Plays ambient noise in the browser: mixes generated noise with filters, timers and uploaded sound samples, and saves the mixes as profiles."
+note = "Make the first user at the first visit; that user is the administrator."
+maker = "Kay Thomas"
+licence = "AGPL-3.0"
+source = "https://github.com/kaythomas0/noisedash"
+docs = "https://github.com/kaythomas0/noisedash#readme"
+
+[app]
+image = "noisedash/noisedash:latest"
+web = "http://[IP]:[PORT:1432]/"
+[app.pages]
+project = "https://github.com/kaythomas0/noisedash"
+[[app.ports]]
+outside = 1432
+inside = 1432
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/db"
+inside = "/var/noisedash/db"
+title = "Database"
+[[app.folders]]
+outside = "{data}/samples"
+inside = "/var/noisedash/samples"
+title = "Sound samples"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/var/noisedash/config"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config/default.json"
+text = """
+{
+  "Server": {
+    "listeningPort": 1432,
+    "sessionFileStorePath": "sessions",
+    "sampleUploadPath": "samples",
+    "maxSampleSize": 10737418240,
+    "logFile": "log/noisedash.log",
+    "tls": false,
+    "tlsKey": "certs/key.pem",
+    "tlsCert": "certs/cert.pem"
+  }
+}
+"""
+[[files]]
+path = "config/production.json"
+text = ""

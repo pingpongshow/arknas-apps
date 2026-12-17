@@ -1,0 +1,44 @@
+title = "BookBridge"
+kind = "Media"
+about = "Keeps your place between an audiobook and its ebook: aligns the two, then syncs progress, highlights and notes across Audiobookshelf, KOReader, Kindle, Kavita, Storyteller and others, with reading trackers and a library dashboard."
+note = "Open its page and connect your apps under Settings."
+maker = "cporcellijr"
+licence = "MIT"
+source = "https://github.com/cporcellijr/bookbridge"
+docs = "https://github.com/cporcellijr/bookbridge#quick-start"
+
+[app]
+image = "ghcr.io/cporcellijr/bookbridge:latest"
+web = "http://[IP]:[PORT:5757]/"
+[app.pages]
+project = "https://github.com/cporcellijr/bookbridge"
+[[app.ports]]
+outside = 8080
+inside = 5757
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and alignment maps"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Ebooks folder"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "INFO"
+title = "Log level"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

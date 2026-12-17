@@ -1,0 +1,77 @@
+title = "Bar Assistant"
+kind = "Home"
+about = "Keep your home bar: a collection of cocktail recipes with ingredients, your shelf, shopping lists, ratings and notes, and the drinks you can make with what you have."
+note = "It is five containers that belong together: the Salt Rim web page, the Bar Assistant server, its search, a cache and a setup step. The browser talks to the server and the search directly, so their ports have to be reachable too. Make your account at the first visit."
+maker = "Karlo Mikus"
+licence = "MIT"
+source = "https://github.com/karlomikus/bar-assistant"
+docs = "https://docs.barassistant.app"
+
+[group]
+icons = { bar-assistant-search = "meilisearch", bar-assistant-redis = "redis" }
+project = "https://barassistant.app"
+env = '''
+PORT=8126
+API_PORT=8128
+SEARCH_PORT=7701
+DATA={data}
+MEILI_KEY={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  salt-rim:
+    image: barassistant/salt-rim:v5
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      TZ: ${TZ}
+      API_URL: http://${HOST}:${API_PORT}
+      MEILISEARCH_URL: http://${HOST}:${SEARCH_PORT}
+    depends_on:
+      - bar-assistant-server
+    restart: unless-stopped
+  bar-assistant-server:
+    image: barassistant/server:v6
+    ports: ["${API_PORT}:8080"]
+    environment:
+      TZ: ${TZ}
+      APP_URL: http://${HOST}:${API_PORT}
+      MEILISEARCH_KEY: ${MEILI_KEY}
+      MEILISEARCH_HOST: http://bar-assistant-search:7700
+      REDIS_HOST: bar-assistant-redis
+      CACHE_DRIVER: redis
+      SESSION_DRIVER: redis
+      ALLOW_REGISTRATION: "true"
+    volumes:
+      - ${DATA}/data:/var/www/cocktails/storage/bar-assistant
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      bar-assistant-search:
+        condition: service_started
+      bar-assistant-redis:
+        condition: service_started
+    restart: unless-stopped
+  setup:
+    image: barassistant/server:v6
+    user: "0"
+    entrypoint: ["sh", "-c", "chown -R 1000:1000 /var/www/cocktails/storage/bar-assistant"]
+    volumes:
+      - ${DATA}/data:/var/www/cocktails/storage/bar-assistant
+  bar-assistant-search:
+    image: getmeili/meilisearch:v1.50
+    ports: ["${SEARCH_PORT}:7700"]
+    environment:
+      MEILI_NO_ANALYTICS: "true"
+      MEILI_MASTER_KEY: ${MEILI_KEY}
+      MEILI_ENV: production
+    volumes:
+      - ${DATA}/search:/meili_data
+    restart: unless-stopped
+  bar-assistant-redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+'''

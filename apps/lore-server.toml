@@ -1,0 +1,70 @@
+title = "Lore Server"
+kind = "Server"
+about = "The central server for Lore, Epic Games' open-source version control system: your team pushes to it and clones from it."
+note = "Sign-in is off by default; keep it on your home network or set up auth in local.toml in its config folder."
+maker = "Epic Games"
+licence = "MIT"
+source = "https://github.com/epicgames/lore"
+docs = "https://epicgames.github.io/lore/"
+
+[app]
+image = "ghcr.io/epicgames/lore/loreserver:latest"
+options = "--stop-timeout 30"
+[app.pages]
+project = "https://epicgames.github.io/lore/"
+[[app.ports]]
+outside = 41337
+inside = 41337
+protocol = "tcp"
+title = "gRPC"
+[[app.ports]]
+outside = 41337
+inside = 41337
+protocol = "udp"
+title = "QUIC"
+[[app.ports]]
+outside = 41339
+inside = 41339
+protocol = "tcp"
+title = "HTTP"
+[[app.folders]]
+outside = "{data}/repositories"
+inside = "/data"
+title = "Repositories"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Config"
+advanced = true
+[[app.variables]]
+name = "LORE__SERVER__TRUST_UNSIGNED_IDENTITY"
+value = "false"
+title = "Trust unsigned names"
+choices = ["false", "true"]
+[[app.variables]]
+name = "LORE_CONFIG_PATH"
+value = "/config"
+title = "Config path"
+advanced = true
+[[app.variables]]
+name = "LORE__IMMUTABLE_STORE__LOCAL__PATH"
+value = "/data"
+title = "Content store path"
+advanced = true
+[[app.variables]]
+name = "LORE__MUTABLE_STORE__LOCAL__PATH"
+value = "/data"
+title = "Branch store path"
+advanced = true
+[[app.variables]]
+name = "RUST_LOG"
+value = "info"
+title = "Log level"
+advanced = true
+choices = ["info", "error", "warn", "debug", "trace"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

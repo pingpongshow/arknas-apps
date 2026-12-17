@@ -1,0 +1,45 @@
+title = "OpenMausBot"
+kind = "Server"
+about = "A workspace for AI bots: chat with bots that run Claude Code, Codex and other engines, each with its own workspace, from the web, desktop or phone."
+note = "Needs accounts with the AI engines you use."
+maker = "milind-soni"
+licence = "Apache-2.0"
+source = "https://github.com/milind-soni/OpenMausBot"
+docs = "https://github.com/milind-soni/OpenMausBot#readme"
+
+[app]
+image = "ghcr.io/milind-soni/openmausbot:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8799]/"
+options = "--shm-size=512m"
+[app.pages]
+project = "https://github.com/milind-soni/OpenMausBot"
+[[app.ports]]
+outside = 8799
+inside = 8799
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings, bots and workspaces"
+advanced = true
+[[app.variables]]
+name = "OMB_PUBLIC_URL"
+value = "http://{host}:8799"
+title = "Address devices use"
+[[app.variables]]
+name = "OMB_LAN"
+value = "1"
+title = "Listen on the home network"
+advanced = true
+[[app.variables]]
+name = "OMB_SERVER_NAME"
+value = "ArkNAS"
+title = "Server name"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,94 @@
+title = "Botmem"
+kind = "Server"
+about = "Personal memory for AI agents: syncs your mail, chats, photos and other sources into one searchable memory that agents can query over MCP."
+note = "It is five containers that belong together: web page, API, worker, Postgres and Redis. Needs Ollama (or OpenRouter) with its models pulled before the first sync."
+maker = "botmem"
+licence = "AGPL-3.0"
+source = "https://github.com/botmem/botmem"
+docs = "https://docs.botmem.xyz/guide/quickstart"
+
+[group]
+icons = { postgres = "postgres", redis = "redis" }
+project = "https://github.com/botmem/botmem"
+env = '''
+PORT=8080
+HOST={host}
+DATA={data}
+DB_PASSWORD={secret}
+REDIS_PASSWORD={secret}
+APP_SECRET={secret}{secret}
+JWT_ACCESS_SECRET={secret}{secret}
+JWT_REFRESH_SECRET={secret}{secret}
+OAUTH_JWT_SECRET={secret}{secret}
+OLLAMA_BASE_URL=http://{host}:11434
+TZ={zone}
+'''
+compose = '''
+x-botmem: &botmem
+  restart: unless-stopped
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  volumes:
+    - ${DATA}/data:/app/data
+  depends_on: [postgres, redis]
+services:
+  app-web:
+    image: ghcr.io/botmem/botmem:app-latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      API_UPSTREAM: http://api:12412
+    depends_on: [api]
+    restart: unless-stopped
+  api:
+    <<: *botmem
+    image: ghcr.io/botmem/botmem:api-latest
+    environment: &env
+      NODE_ENV: production
+      BOTMEM_PROCESS_ROLE: api
+      BOTMEM_DISABLE_QUEUE_WORKERS: "true"
+      BOTMEM_DISABLE_CONNECTOR_RUNTIME: "true"
+      AUTH_PROVIDER: local
+      PORT: "12412"
+      DATABASE_URL: postgresql://botmem:${DB_PASSWORD}@postgres:5432/botmem
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
+      APP_URL: http://${HOST}:${PORT}
+      LANDING_URL: http://${HOST}:${PORT}
+      BASE_URL: http://${HOST}:${PORT}
+      FRONTEND_URL: http://${HOST}:${PORT}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL}
+      APP_SECRET: ${APP_SECRET}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      OAUTH_JWT_SECRET: ${OAUTH_JWT_SECRET}
+      TZ: ${TZ}
+  worker:
+    <<: *botmem
+    image: ghcr.io/botmem/botmem:worker-latest
+    environment:
+      <<: *env
+      BOTMEM_PROCESS_ROLE: worker
+      BOTMEM_DISABLE_QUEUE_WORKERS: "false"
+      BOTMEM_DISABLE_SCHEDULER: "true"
+      BOTMEM_DISABLE_CONNECTOR_RUNTIME: "false"
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: botmem
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: botmem
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+  redis:
+    image: redis:7.4-alpine
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "OLLAMA_BASE_URL"
+title = "Ollama address"
+kind = "text"

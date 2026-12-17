@@ -1,0 +1,28 @@
+title = "Databasus"
+kind = "Server"
+about = "Backs up PostgreSQL, MySQL, MariaDB and MongoDB databases by schedule, to disks or the cloud, with a web page and alerts."
+note = "The first account made on its page manages it. Keep a copy of the master key it offers to download: without it the backups can't be read."
+maker = "Databasus"
+licence = "Apache-2.0"
+source = "https://github.com/databasus/databasus"
+docs = "https://databasus.com"
+
+[app]
+image = "databasus/databasus:latest"
+web = "http://[IP]:[PORT:4005]/"
+[app.pages]
+project = "https://databasus.com"
+[[app.ports]]
+outside = 4005
+inside = 4005
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/databasus-data"
+title = "Its data and backups"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,47 @@
+title = "Miniflux"
+kind = "Server"
+about = "A small, fast reader for news from web sites (RSS), in the browser and in reading apps."
+note = "It is two containers that belong together: Miniflux and its database. Sign in as admin with the password from this group's settings (ADMIN_PASSWORD)."
+show = ["ADMIN_PASSWORD"]
+maker = "Miniflux"
+licence = "Apache-2.0"
+source = "https://github.com/miniflux/v2"
+docs = "https://miniflux.app/docs/"
+
+[group]
+icons = { database = "postgres" }
+project = "https://miniflux.app"
+env = '''
+PORT=8080
+DATA={data}
+PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: miniflux/miniflux:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      TZ: ${TZ}
+      DATABASE_URL: postgres://miniflux:${PASSWORD}@database/miniflux?sslmode=disable
+      RUN_MIGRATIONS: "1"
+      CREATE_ADMIN: "1"
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    depends_on: [database]
+    restart: unless-stopped
+  database:
+    image: postgres:18
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: miniflux
+      POSTGRES_USER: miniflux
+      POSTGRES_PASSWORD: ${PASSWORD}
+    restart: unless-stopped
+'''

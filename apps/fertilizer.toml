@@ -1,0 +1,66 @@
+title = "fertilizer"
+kind = "Downloads"
+about = "Cross-seeds torrents between RED and OPS: finds matching releases on the other tracker and makes or injects the .torrent files. Based on crops."
+note = "Needs API keys for RED and OPS."
+maker = "moleculekayak"
+licence = "MIT"
+source = "https://github.com/moleculekayak/fertilizer"
+docs = "https://github.com/moleculekayak/fertilizer/wiki"
+
+[app]
+command = "fertilizer -o /data/fertilizer/torrent-files -i /torrents --server"
+image = "ghcr.io/moleculekayak/fertilizer:latest"
+user = "99:100"
+[app.pages]
+project = "https://github.com/moleculekayak/fertilizer"
+[[app.ports]]
+outside = 9713
+inside = 9713
+protocol = "tcp"
+title = "Server"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Output and linked data"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/torrents"
+title = "Torrent client's torrents"
+required = true
+[[app.variables]]
+name = "RED_KEY"
+value = ""
+title = "RED API key"
+secret = true
+[[app.variables]]
+name = "OPS_KEY"
+value = ""
+title = "OPS API key"
+secret = true
+[[app.variables]]
+name = "QBITTORRENT_URL"
+value = ""
+title = "qBittorrent address"
+advanced = true
+[[app.variables]]
+name = "INJECT_TORRENTS"
+value = "false"
+title = "Inject into client"
+advanced = true
+choices = ["false", "true"]
+[[app.variables]]
+name = "INJECTION_LINK_DIRECTORY"
+value = ""
+title = "Injection link folder"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,46 @@
+title = "Planefence"
+kind = "Home"
+about = "Logs aircraft that an ADS-B receiver hears inside a nearby fence (close and low), with web reports, noise data and optional notifications."
+note = "Needs an ultrafeeder, readsb, tar1090 or dump1090 receiver on the network. Set it up on the settings page at port 10003 (fill in the Required and General tabs), then restart."
+maker = "sdr-enthusiasts"
+licence = "GPL-3.0"
+source = "https://github.com/sdr-enthusiasts/docker-planefence"
+docs = "https://github.com/sdr-enthusiasts/docker-planefence#readme"
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-planefence:latest"
+web = "http://[IP]:[PORT:8232]/"
+options = "--tmpfs /run:rw,nosuid,nodev,exec,relatime,size=512M --tmpfs /tmp:rw,nosuid,nodev,noexec,relatime,size=128M"
+[app.pages]
+project = "https://github.com/sdr-enthusiasts/docker-planefence"
+[[app.ports]]
+outside = 8232
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 10003
+inside = 9999
+protocol = "tcp"
+title = "Settings page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/usr/share/planefence/persist"
+title = "Settings and data"
+advanced = true
+[[app.folders]]
+outside = "{data}/html"
+inside = "/usr/share/planefence/html"
+title = "Web pages"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "LOGLEVEL"
+value = "INFO"
+title = "Log level"
+choices = ["INFO", "DEBUG", "ERROR"]
+advanced = true

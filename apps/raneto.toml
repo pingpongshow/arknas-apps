@@ -1,0 +1,40 @@
+title = "Raneto"
+kind = "Server"
+about = "A knowledge base made from a folder of Markdown files, with search and editing on its page."
+note = "Sign in as admin with the password password; change it in config/config.js in its folder."
+maker = "Raneto"
+packer = "LinuxServer.io"
+licence = "MIT"
+source = "https://github.com/gilbitron/Raneto"
+docs = "https://docs.raneto.com"
+
+[app]
+image = "lscr.io/linuxserver/raneto:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://raneto.com"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings and pages"
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

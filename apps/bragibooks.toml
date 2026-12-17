@@ -1,0 +1,53 @@
+title = "Bragibooks"
+kind = "Media"
+about = "Tags and files audiobooks with metadata from Audible through AudiobookDB, with a web page to match and process them in batches."
+maker = "djdembeck"
+licence = "GPL-3.0"
+source = "https://github.com/djdembeck/bragibooks"
+docs = "https://github.com/djdembeck/bragibooks#readme"
+
+[app]
+image = "djdembeck/bragibooks:main"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/djdembeck/bragibooks"
+[[app.ports]]
+outside = 8888
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/input"
+title = "Audiobooks to process"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/output"
+title = "Finished library"
+required = true
+[[app.variables]]
+name = "DIRECTORIES_INPUT_DIR"
+value = "/input"
+title = "Input folder"
+advanced = true
+[[app.variables]]
+name = "DIRECTORIES_OUTPUT_DIR"
+value = "/output"
+title = "Output folder"
+advanced = true
+[[app.variables]]
+name = "DIRECTORIES_COMPLETED_DIR"
+value = "/input/done"
+title = "Where processed originals go"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

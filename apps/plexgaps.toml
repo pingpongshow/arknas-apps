@@ -1,0 +1,29 @@
+title = "PlexGaps"
+kind = "Media"
+about = "Scans a Plex library and lists the episodes missing from each series and the films missing from each collection, refreshed on a schedule."
+note = "Needs a Plex server and a free TMDB API key, entered on its Settings tab."
+maker = "RayMunro"
+licence = "GPL-3.0"
+source = "https://github.com/RayMunro/plexgaps"
+docs = "https://github.com/RayMunro/plexgaps#readme"
+
+[app]
+image = "ghcr.io/raymunro/plexgaps:latest"
+web = "http://[IP]:[PORT:8686]/"
+[app.pages]
+project = "https://github.com/RayMunro/plexgaps"
+[[app.ports]]
+outside = 8686
+inside = 8686
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and results"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

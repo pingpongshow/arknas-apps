@@ -1,0 +1,35 @@
+title = "Shiori"
+kind = "Files"
+about = "A simple bookmark manager: save links with tags, keep an offline readable copy of each page, search them, and import or export from browsers and Pocket."
+note = "Sign in as shiori with the password gopher, then make your own account and remove the default one."
+maker = "go-shiori"
+licence = "MIT"
+source = "https://github.com/go-shiori/shiori"
+docs = "https://github.com/go-shiori/shiori/blob/master/docs/Installation.md"
+
+[app]
+image = "ghcr.io/go-shiori/shiori:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/go-shiori/shiori"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/shiori"
+title = "Database and saved pages"
+advanced = true
+[[app.variables]]
+name = "SHIORI_HTTP_SECRET_KEY"
+value = "{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,45 @@
+title = "nexfolk"
+kind = "Home"
+about = "An address book for families and small groups: shared address books, birthdays, a CardDAV server for iPhone, Android and Thunderbird, and moving over from iCloud and Google."
+note = "The first account becomes the operator and needs the setup code from its log; others join by invitation. Phones connect only over HTTPS, so put it behind a reverse proxy for that."
+maker = "DerKezorm"
+licence = "AGPL-3.0"
+source = "https://github.com/DerKezorm/nexfolk"
+docs = "https://github.com/DerKezorm/nexfolk#readme"
+
+[app]
+image = "ghcr.io/derkezorm/nexfolk:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/DerKezorm/nexfolk"
+[[app.ports]]
+outside = 8660
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and backups"
+advanced = true
+[[app.variables]]
+name = "NEXFOLK_PUBLIC_URL"
+value = ""
+title = "Public address"
+help = "For example https://contacts.example.com."
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

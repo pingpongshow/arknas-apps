@@ -1,0 +1,81 @@
+title = "Poste.io"
+kind = "Server"
+about = "A whole mail server in one: sending, receiving, webmail, spam filter and antivirus, with an admin page."
+note = "The first visit to its page sets the domain and the administrator. Mail from the internet needs your own domain, its DNS records and port 25 open, which many home providers block."
+maker = "Analogic"
+licence = "Proprietary, free version"
+source = "https://hub.docker.com/r/analogic/poste.io"
+docs = "https://poste.io/doc/"
+needs = ["A domain name of your own.", "Port 25 open to the internet."]
+
+[app]
+image = "analogic/poste.io:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://poste.io"
+[[app.ports]]
+outside = 8137
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.ports]]
+outside = 8446
+inside = 443
+protocol = "tcp"
+title = "Web page over https, instead of 443"
+[[app.ports]]
+outside = 25
+inside = 25
+protocol = "tcp"
+title = "SMTP"
+[[app.ports]]
+outside = 587
+inside = 587
+protocol = "tcp"
+title = "Sending"
+[[app.ports]]
+outside = 465
+inside = 465
+protocol = "tcp"
+title = "Sending over TLS"
+advanced = true
+[[app.ports]]
+outside = 993
+inside = 993
+protocol = "tcp"
+title = "IMAP over TLS"
+[[app.ports]]
+outside = 143
+inside = 143
+protocol = "tcp"
+title = "IMAP"
+advanced = true
+[[app.ports]]
+outside = 995
+inside = 995
+protocol = "tcp"
+title = "POP3 over TLS"
+advanced = true
+[[app.ports]]
+outside = 4190
+inside = 4190
+protocol = "tcp"
+title = "Sieve"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Mail and settings"
+advanced = true
+[[app.variables]]
+name = "HTTPS"
+value = "OFF"
+title = "Its own https"
+help = "OFF behind a reverse proxy."
+choices = ["ON", "OFF"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

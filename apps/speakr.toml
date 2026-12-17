@@ -1,0 +1,90 @@
+title = "Speakr"
+kind = "Media"
+about = "Transcribes recordings of meetings and lectures, tells speakers apart, and writes summaries you can search and chat about."
+note = "Sign in with the administrator name and password below. It needs a speech-to-text service (OpenAI or a self-hosted one) and a language model service for summaries."
+show = ["ADMIN_PASSWORD"]
+maker = "Murtaza Nasir"
+licence = "AGPL-3.0"
+source = "https://github.com/murtaza-nasir/speakr"
+docs = "https://github.com/murtaza-nasir/speakr#readme"
+
+[app]
+image = "learnedmachine/speakr:lite"
+web = "http://[IP]:[PORT:8899]/"
+[app.pages]
+project = "https://github.com/murtaza-nasir/speakr"
+[[app.ports]]
+outside = 8899
+inside = 8899
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/instance"
+inside = "/data/instance"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/data/uploads"
+title = "Recordings"
+advanced = true
+[[app.variables]]
+name = "ADMIN_USERNAME"
+value = "admin"
+title = "Administrator name"
+[[app.variables]]
+name = "ADMIN_EMAIL"
+value = "admin@example.com"
+title = "Administrator email"
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Administrator password"
+secret = true
+[[app.variables]]
+name = "TRANSCRIPTION_BASE_URL"
+value = "https://api.openai.com/v1"
+title = "Speech-to-text address"
+[[app.variables]]
+name = "TRANSCRIPTION_API_KEY"
+value = ""
+title = "Speech-to-text API key"
+secret = true
+[[app.variables]]
+name = "TRANSCRIPTION_MODEL"
+value = "gpt-4o-transcribe-diarize"
+title = "Speech-to-text model"
+[[app.variables]]
+name = "TEXT_MODEL_BASE_URL"
+value = "https://openrouter.ai/api/v1"
+title = "Language model address"
+[[app.variables]]
+name = "TEXT_MODEL_API_KEY"
+value = ""
+title = "Language model API key"
+secret = true
+[[app.variables]]
+name = "TEXT_MODEL_NAME"
+value = "openai/gpt-4o-mini"
+title = "Language model"
+[[app.variables]]
+name = "ALLOW_REGISTRATION"
+value = "false"
+title = "Let people sign up"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "SQLALCHEMY_DATABASE_URI"
+value = "sqlite:////data/instance/transcriptions.db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "UPLOAD_FOLDER"
+value = "/data/uploads"
+title = "Recordings folder inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

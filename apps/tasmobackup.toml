@@ -1,0 +1,39 @@
+title = "TasmoBackup"
+kind = "Home"
+about = "Finds your Tasmota devices on the network and backs up their settings by schedule."
+note = "Its page has no password, so only use it at home."
+maker = "TasmoBackup"
+licence = "MIT"
+source = "https://github.com/danmed/TasmoBackupV1"
+docs = "https://github.com/danmed/TasmoBackupV1#readme"
+needs = ["Devices with Tasmota."]
+
+[app]
+image = "danmed/tasmobackupv1:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/danmed/TasmoBackupV1"
+[[app.ports]]
+outside = 8259
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/www/html/data"
+title = "Its database and backups"
+[[app.variables]]
+name = "DBTYPE"
+value = "sqlite"
+title = "Kind of database"
+advanced = true
+[[app.variables]]
+name = "DBNAME"
+value = "data/tasmobackup"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

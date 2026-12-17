@@ -1,0 +1,80 @@
+title = "Abiotic Factor server"
+kind = "Games"
+about = "A server for Abiotic Factor, the cooperative survival game in an underground research lab."
+note = "The game files are downloaded at the first start and can be large; that start takes a while."
+maker = "Deep Field Games"
+packer = "docker-steamcmd-server"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-steamcmd-server/tree/abioticfactor"
+docs = "https://github.com/ich777/docker-steamcmd-server/tree/abioticfactor#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ghcr.io/ich777/steamcmd:abioticfactor"
+[app.pages]
+project = "https://playabioticfactor.com"
+[[app.ports]]
+outside = 7777
+inside = 7777
+protocol = "udp"
+title = "For players"
+[[app.ports]]
+outside = 27015
+inside = 27015
+protocol = "udp"
+title = "Steam query"
+[[app.folders]]
+outside = "{data}/serverfiles"
+inside = "/serverdata/serverfiles"
+title = "Game files and worlds"
+advanced = true
+[[app.folders]]
+outside = "{data}/steamcmd"
+inside = "/serverdata/steamcmd"
+title = "SteamCMD"
+advanced = true
+[[app.variables]]
+name = "GAME_ID"
+value = "2857200"
+title = "Steam app number"
+help = "Add -beta and a branch name for another version."
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = "-log"
+title = "Start options"
+advanced = true
+[[app.variables]]
+name = "SERVER_NAME"
+value = "Abiotic Factor on ArkNAS"
+title = "Server name"
+[[app.variables]]
+name = "SERVER_PWD"
+value = ""
+title = "Server password"
+help = "Empty means no password."
+[[app.variables]]
+name = "GAME_PORT"
+value = "7777"
+title = "Game port"
+advanced = true
+[[app.variables]]
+name = "QUERY_PORT"
+value = "27015"
+title = "Query port"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

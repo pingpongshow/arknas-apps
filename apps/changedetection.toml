@@ -1,0 +1,46 @@
+title = "changedetection.io"
+kind = "Server"
+about = "Watches web pages and tells you when they change, such as prices, stock or news, by mail and many other ways."
+note = "Its page has no password until you set one at Settings."
+maker = "changedetection.io"
+licence = "Apache-2.0"
+source = "https://github.com/dgtlmoon/changedetection.io"
+docs = "https://changedetection.io/tutorials"
+
+[app]
+image = "dgtlmoon/changedetection.io:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://changedetection.io"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/datastore"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "BASE_URL"
+value = "http://{host}:5000"
+title = "Its address"
+help = "Used for links in notifications."
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

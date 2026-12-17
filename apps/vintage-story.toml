@@ -1,0 +1,66 @@
+title = "Vintage Story server"
+kind = "Games"
+about = "A server for Vintage Story, the survival and crafting game in a lovingly made world, so friends can play together."
+note = "Change the server in serverconfig.json among its game files, then restart it. The game files are downloaded at the first start; that start takes a while."
+maker = "Anego Studios"
+packer = "ich777"
+licence = "The game's own licence"
+source = "https://github.com/ich777/docker-vintage-story"
+docs = "https://github.com/ich777/docker-vintage-story#readme"
+needs = ["An open port in your router, if people from outside should play too."]
+
+[app]
+image = "ich777/vintagestory:latest"
+[app.pages]
+project = "https://www.vintagestory.at"
+[[app.ports]]
+outside = 42420
+inside = 42420
+protocol = "tcp"
+title = "For players"
+[[app.folders]]
+outside = "{data}"
+inside = "/vintagestory"
+title = "Game files, worlds and settings"
+advanced = true
+[[app.variables]]
+name = "VS_CHANNEL"
+value = "stable"
+title = "Release channel"
+choices = ["stable", "unstable"]
+[[app.variables]]
+name = "STATIC_V"
+value = ""
+title = "Fixed version"
+help = "Leave empty for updates."
+advanced = true
+[[app.variables]]
+name = "GAME_PARAMS"
+value = ""
+title = "Extra start options"
+advanced = true
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "DATA_PERM"
+value = "770"
+title = "Rights of its folder"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

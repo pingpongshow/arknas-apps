@@ -1,0 +1,52 @@
+title = "PanaControl"
+kind = "Media"
+about = "Remote control and live view for LUMIX cameras over Wi-Fi: live view in the browser, autofocus, video recording, ISO, shutter, white balance, and downloading what is on the cards."
+note = "Uses host networking, which its docs prefer for smooth live view; its page is on port 8080. Developed against the DC-GH6."
+maker = "Tom-Joad"
+licence = "MIT"
+source = "https://github.com/Tom-Joad/PanaControl"
+docs = "https://github.com/Tom-Joad/PanaControl#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/tom-joad/panacontrol:latest"
+web = "http://[IP]:[PORT:8080]/"
+options = "--stop-timeout 30 --security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/Tom-Joad/PanaControl"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 49199
+inside = 49199
+protocol = "udp"
+title = "Live view"
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads from the camera"
+required = true
+[[app.variables]]
+name = "LUMIX_CAMERA_IP"
+value = ""
+title = "Camera address"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

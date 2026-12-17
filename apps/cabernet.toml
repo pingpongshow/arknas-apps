@@ -1,0 +1,43 @@
+title = "Cabernet"
+kind = "Media"
+about = "Controls IPTV streams and serves them with guide data to Plex and other players; plugins for Pluto TV, XUMO, DaddyLive and M3U/XMLTV files."
+maker = "Cabernetwork"
+licence = "MIT"
+source = "https://github.com/cabernetwork/cabernet"
+docs = "https://github.com/cabernetwork/cabernet#readme"
+
+[app]
+image = "ghcr.io/cabernetwork/cabernet:latest"
+web = "http://[IP]:[PORT:6077]/"
+[app.pages]
+project = "https://github.com/cabernetwork/cabernet"
+[[app.ports]]
+outside = 6077
+inside = 6077
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 5004
+inside = 5004
+protocol = "tcp"
+title = "Streams"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/plugins"
+inside = "/app/plugins_ext"
+title = "Plugins"
+advanced = true
+[[app.folders]]
+outside = "{data}/secrets"
+inside = "/app/.cabernet"
+title = "Encryption key"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

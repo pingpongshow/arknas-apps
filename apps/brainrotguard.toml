@@ -1,0 +1,57 @@
+title = "BrainRotGuard"
+kind = "Media"
+about = "A YouTube approval system for children: the child searches and asks on a web page, a parent approves or denies each video or channel from Telegram, with time limits per day, schedules, Shorts control, word filters and a watch log. Videos play through YouTube's own player."
+note = "Needs a Telegram bot token and the parent's chat ID. Open its page on the child's device, and lock that device so YouTube itself cannot be opened."
+maker = "GHJJ123"
+licence = "MIT"
+source = "https://github.com/GHJJ123/brainrotguard"
+docs = "https://github.com/GHJJ123/brainrotguard/blob/main/docs/setup.md"
+
+[app]
+image = "ghcr.io/ghjj123/brainrotguard:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/GHJJ123/brainrotguard"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/db"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "BRG_BOT_TOKEN"
+value = ""
+title = "Telegram bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "BRG_ADMIN_CHAT_ID"
+value = ""
+title = "Parent's Telegram chat ID"
+required = true
+[[app.variables]]
+name = "BRG_PIN"
+value = ""
+title = "Page PIN"
+help = "Empty means no PIN."
+secret = true
+[[app.variables]]
+name = "BRG_BASE_URL"
+value = "http://{host}:8080"
+title = "Its address"
+help = "Used in Telegram links."
+[[app.variables]]
+name = "BRG_LOCALE"
+value = "en"
+title = "Language"
+advanced = true
+choices = ["en", "nb"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

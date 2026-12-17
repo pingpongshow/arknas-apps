@@ -1,0 +1,35 @@
+title = "Octofree"
+kind = "Home"
+about = "Watches for Octopus Energy's free electricity sessions in the UK and tells you on Discord, so you never miss one."
+note = "It has no page; watch its log, and set a Discord webhook to get the notices. The project states no licence."
+maker = "dopeytree"
+licence = "No licence given"
+source = "https://github.com/dopeytree/octofree"
+docs = "https://github.com/dopeytree/octofree#readme"
+
+[app]
+image = "ghcr.io/dopeytree/octofree:latest"
+[app.pages]
+project = "https://github.com/dopeytree/octofree"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "DISCORD_WEBHOOK_URL"
+value = ""
+title = "Discord webhook address"
+secret = true
+[[app.variables]]
+name = "TEST_MODE"
+value = "false"
+title = "Test mode"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "SINGLE_RUN"
+value = "false"
+title = "Run once and stop"
+choices = ["false", "true"]
+advanced = true

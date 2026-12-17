@@ -1,0 +1,52 @@
+title = "LocalAI"
+kind = "Server"
+about = "Runs language, picture and speech models on your own server, with an interface like OpenAI's and a page to add models."
+note = "Add models at its page. Without a graphics card it is slow; for NVIDIA cards use an image tag ending in -gpu-nvidia-cuda-12."
+show = ["LOCALAI_API_KEY"]
+maker = "LocalAI"
+licence = "MIT"
+source = "https://github.com/mudler/LocalAI"
+docs = "https://localai.io/docs/"
+needs = ["At least 8 GB of memory."]
+
+[app]
+image = "localai/localai:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://localai.io"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page and interface"
+[[app.folders]]
+outside = "{data}/models"
+inside = "/models"
+title = "Models"
+advanced = true
+[[app.folders]]
+outside = "{data}/backends"
+inside = "/backends"
+title = "Backends"
+advanced = true
+[[app.folders]]
+outside = "{data}/configuration"
+inside = "/configuration"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "LOCALAI_API_KEY"
+value = "{secret}"
+title = "Key"
+help = "Programs give it to use it. It was made up for you."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

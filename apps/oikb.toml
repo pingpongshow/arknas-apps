@@ -1,0 +1,47 @@
+title = "oikb"
+kind = "Server"
+about = "Syncs local folders and other document sources into Open WebUI knowledge bases, with incremental and scheduled updates."
+note = "Needs Open WebUI and an API key from its account settings."
+maker = "Open WebUI"
+licence = "MIT"
+source = "https://github.com/open-webui/oikb"
+docs = "https://github.com/open-webui/oikb#readme"
+
+[app]
+image = "ghcr.io/open-webui/oikb:latest"
+options = "--workdir /config"
+[app.pages]
+project = "https://github.com/open-webui/oikb"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Config and sync history"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/documents"
+title = "Documents"
+required = true
+read_only = true
+[[app.variables]]
+name = "OPEN_WEBUI_URL"
+value = ""
+title = "Open WebUI address"
+[[app.variables]]
+name = "OPEN_WEBUI_API_KEY"
+value = ""
+title = "Open WebUI API key"
+secret = true
+[[app.variables]]
+name = "KNOWLEDGE_BASE_ID"
+value = ""
+title = "Knowledge base ID"
+[[app.variables]]
+name = "SYNC_INTERVAL"
+value = "30m"
+title = "Sync interval"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

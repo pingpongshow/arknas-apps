@@ -1,0 +1,59 @@
+title = "Drop"
+kind = "Games"
+about = "A self-hosted game store for your own DRM-free games: imports games from a library folder, shares them with your users, and installs and updates them through its desktop client."
+note = "It is two containers that belong together: Drop and its PostgreSQL database. A setup runs at the first visit. Put games in the library folder to import them."
+maker = "Drop OSS"
+licence = "AGPL-3.0"
+source = "https://github.com/Drop-OSS/drop"
+docs = "https://droposs.org/docs/admin/quickstart"
+needs = ["A folder with games."]
+
+[group]
+icons = { postgres = "postgres" }
+project = "https://droposs.org"
+env = '''
+PORT=3063
+DATA={data}
+LIBRARY=
+DB_PASSWORD={secret}
+EXTERNAL_URL=http://{host}:3063
+TZ={zone}
+'''
+asks = [
+  { name = "LIBRARY", title = "Games library", kind = "folder" },
+]
+compose = '''
+services:
+  postgres:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: drop
+      POSTGRES_DB: drop
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d drop -U drop"]
+      interval: 30s
+      timeout: 60s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+  drop:
+    image: ghcr.io/drop-oss/drop:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      DATABASE_URL: postgres://drop:${DB_PASSWORD}@postgres:5432/drop
+      EXTERNAL_URL: ${EXTERNAL_URL}
+      TZ: ${TZ}
+    volumes:
+      - ${LIBRARY}:/library
+      - ${DATA}/data:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+'''

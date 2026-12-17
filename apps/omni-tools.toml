@@ -1,0 +1,23 @@
+title = "OmniTools"
+kind = "Server"
+about = "Many small tools in the browser for pictures, PDF, text, numbers and data, that work without sending files anywhere."
+maker = "OmniTools"
+licence = "MIT"
+source = "https://github.com/iib0011/omni-tools"
+docs = "https://github.com/iib0011/omni-tools#readme"
+
+[app]
+image = "iib0011/omni-tools:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/iib0011/omni-tools"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

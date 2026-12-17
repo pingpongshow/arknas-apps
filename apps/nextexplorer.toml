@@ -1,0 +1,59 @@
+title = "nextExplorer"
+kind = "Files"
+about = "A file manager in the browser for your shares, with previews, search, editing, sharing links and users."
+note = "The first visit to its page makes the administrator."
+maker = "nextExplorer"
+licence = "MIT"
+source = "https://github.com/nxzai/NextExplorer"
+docs = "https://github.com/nxzai/NextExplorer#readme"
+
+[app]
+image = "nxzai/explorer:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/nxzai/NextExplorer"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Its settings and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/cache"
+title = "Thumbnails"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/mnt/Files"
+title = "Files"
+help = "Shown as Files; more folders under /mnt show up as more places."
+required = true
+[[app.variables]]
+name = "PUBLIC_URL"
+value = "http://{host}:3000"
+title = "Its address"
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

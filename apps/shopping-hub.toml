@@ -1,0 +1,85 @@
+title = "Shopping Hub"
+kind = "Home"
+about = "Compares prices across online marketplaces (AliExpress, Alibaba, DHgate, Banggood, eBay and others): it crawls them on a schedule and groups listings of the same product."
+note = "The admin pages need the admin token below. The crawl schedule is in config.yaml in the data folder. Marketplace API keys are optional."
+show = ["SOURCEHUB_ADMIN_TOKEN"]
+maker = "aon082910"
+licence = "MIT"
+source = "https://github.com/aon082910/shopping-hub"
+docs = "https://github.com/aon082910/shopping-hub#readme"
+
+[app]
+image = "allornothing/shopping-hub:latest"
+web = "http://[IP]:[PORT:8046]/"
+options = "--shm-size=1g"
+[app.pages]
+project = "https://github.com/aon082910/shopping-hub"
+[[app.ports]]
+outside = 8046
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database, pictures and settings"
+advanced = true
+[[app.variables]]
+name = "SOURCEHUB_ADMIN_TOKEN"
+value = "{secret}"
+title = "Admin token"
+secret = true
+[[app.variables]]
+name = "SOURCEHUB_MODE"
+value = "serve"
+title = "Mode"
+help = "serve crawls on a schedule; web only shows the page."
+choices = ["serve", "web"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "TRANSLATE_PROVIDER"
+value = "none"
+title = "Translation"
+choices = ["none", "google_free", "deepl", "openai", "claude"]
+[[app.variables]]
+name = "LLM_BASE_URL"
+value = ""
+title = "OpenAI-compatible address"
+advanced = true
+[[app.variables]]
+name = "LLM_API_KEY"
+value = ""
+title = "OpenAI-compatible API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ANTHROPIC_API_KEY"
+value = ""
+title = "Anthropic API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "EBAY_CLIENT_ID"
+value = ""
+title = "eBay client ID"
+advanced = true
+[[app.variables]]
+name = "EBAY_CLIENT_SECRET"
+value = ""
+title = "eBay client secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true

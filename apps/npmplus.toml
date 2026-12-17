@@ -1,0 +1,43 @@
+title = "NPMplus"
+kind = "Server"
+about = "A reverse proxy with a web page, based on Nginx Proxy Manager: gives your programs addresses with HTTPS certificates from Let's Encrypt, with HTTP/3, CrowdSec and more."
+note = "The server keeps ports 80 and 443, so it takes 8117 and 8445; forward 80 and 443 from your router to these. Its admin page is HTTPS on port 82; the first visit makes the administrator."
+maker = "ZoeyVid"
+licence = "AGPL-3.0"
+source = "https://github.com/ZoeyVid/NPMplus"
+docs = "https://github.com/ZoeyVid/NPMplus#readme"
+
+[app]
+image = "zoeyvid/npmplus:latest"
+web = "https://[IP]:[PORT:81]/"
+[app.pages]
+project = "https://github.com/ZoeyVid/NPMplus"
+[[app.ports]]
+outside = 82
+inside = 81
+protocol = "tcp"
+title = "Admin page"
+[[app.ports]]
+outside = 8117
+inside = 80
+protocol = "tcp"
+title = "HTTP"
+[[app.ports]]
+outside = 8445
+inside = 443
+protocol = "tcp"
+title = "HTTPS"
+[[app.ports]]
+outside = 8445
+inside = 443
+protocol = "udp"
+title = "HTTP/3"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings and certificates"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

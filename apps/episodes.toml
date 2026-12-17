@@ -1,0 +1,46 @@
+title = "Episodes"
+kind = "Media"
+about = "Tracks the TV shows you follow: new episodes, watched ones, what to watch next and what's coming, with automatic marking from Jellyfin."
+note = "Make your account on its register page. For Jellyfin, add a webhook to /api/jellyfin-webhook/YOUR-NAME/ with Playback Stop."
+maker = "bryangerlach"
+licence = "MIT"
+source = "https://github.com/bryangerlach/Episodes"
+docs = "https://github.com/bryangerlach/Episodes#install-using-docker-compose"
+
+[app]
+image = "bryangerlach/episodes:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/bryangerlach/Episodes"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/db"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}"
+title = "Secret key"
+secret = true
+required = true
+advanced = true
+[[app.variables]]
+name = "CSRF_TRUSTED_ORIGINS"
+value = "http://{host}:3000"
+title = "Its address"
+help = "Several separated by spaces."
+[[app.variables]]
+name = "TMDB_ACCESS_TOKEN"
+value = ""
+title = "TMDB access token"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

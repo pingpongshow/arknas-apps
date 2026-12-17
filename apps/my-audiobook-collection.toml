@@ -1,0 +1,72 @@
+title = "My Audiobook Collection"
+kind = "Media"
+about = "Keeps an audiobook collection in order by genre, author, series and book: writes MP3 tags, looks up missing details at Google Books, converts m4b and ogg to MP3 and plays books with a saved place per user."
+note = "The first visit asks you to make an administrator. The audiobooks folder is read and written, so tags can be saved. Sending anonymous use figures to its author is turned off here."
+maker = "Starf0x"
+licence = "MIT"
+source = "https://github.com/Starf0x/my-audiobook-collection"
+docs = "https://github.com/Starf0x/my-audiobook-collection#readme"
+
+[app]
+image = "starf0x/my-audiobook-collection:latest"
+web = "http://[IP]:[PORT:8523]/"
+[app.pages]
+project = "https://github.com/Starf0x/my-audiobook-collection"
+[[app.ports]]
+outside = 8523
+inside = 8523
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and covers"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/audiobooks"
+title = "Audiobooks"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/import"
+title = "Folder for new audiobooks"
+required = true
+advanced = true
+[[app.variables]]
+name = "GOOGLE_API_KEY"
+value = ""
+title = "Google Books API key"
+help = "For looking up missing details."
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "File mode mask"
+advanced = true
+[[app.variables]]
+name = "USAGE_OPTOUT"
+value = "1"
+title = "No use figures to the author"
+help = "1 turns them off; empty sends them once a day."
+advanced = true
+[[app.variables]]
+name = "BASE_URL"
+value = ""
+title = "Address behind a proxy"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

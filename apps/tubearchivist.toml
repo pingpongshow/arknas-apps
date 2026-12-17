@@ -1,0 +1,88 @@
+title = "Tube Archivist"
+kind = "Media"
+about = "Downloads YouTube channels and playlists you follow, with their metadata, and lets you search and watch them on its page."
+note = "It is three containers that belong together: Tube Archivist, Elasticsearch and a cache. Sign in as tubearchivist with the password from this group's settings (ADMIN_PASSWORD). The first start takes a few minutes."
+show = ["ADMIN_PASSWORD"]
+maker = "Tube Archivist"
+licence = "GPL-3.0"
+source = "https://github.com/tubearchivist/tubearchivist"
+docs = "https://docs.tubearchivist.com"
+needs = ["At least 4 GB of memory."]
+
+[group]
+icons = { search = "elasticsearch", redis = "redis" }
+project = "https://www.tubearchivist.com"
+env = '''
+PORT=8000
+DATA={data}
+MEDIA=
+URL=http://{host}:8000
+PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: bbilly1/tubearchivist:latest
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    volumes:
+      - ${MEDIA:?}:/youtube
+      - ${DATA}/cache:/cache
+    environment:
+      TZ: ${TZ}
+      ES_URL: http://search:9200
+      REDIS_CON: redis://redis:6379
+      TA_HOST: ${URL}
+      TA_USERNAME: tubearchivist
+      TA_PASSWORD: ${ADMIN_PASSWORD}
+      ELASTIC_PASSWORD: ${PASSWORD}
+      HOST_UID: "99"
+      HOST_GID: "100"
+    depends_on: [search, redis]
+    restart: unless-stopped
+  setup:
+    image: bbilly1/tubearchivist-es:latest
+    user: "0"
+    entrypoint: ["sh", "-c", "chown -R 1000:0 /usr/share/elasticsearch/data"]
+    volumes:
+      - ${DATA}/search:/usr/share/elasticsearch/data
+    restart: "no"
+  search:
+    image: bbilly1/tubearchivist-es:latest
+    volumes:
+      - ${DATA}/search:/usr/share/elasticsearch/data
+    environment:
+      ELASTIC_PASSWORD: ${PASSWORD}
+      ES_JAVA_OPTS: -Xms1g -Xmx1g
+      xpack.security.enabled: "true"
+      discovery.type: single-node
+      path.repo: /usr/share/elasticsearch/data/snapshot
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  redis:
+    image: redis:7
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "MEDIA"
+title = "Videos"
+help = "Where the downloaded videos go."
+kind = "folder"
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

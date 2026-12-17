@@ -1,0 +1,55 @@
+title = "Readarr Redux"
+kind = "Downloads"
+about = "A continuation of Readarr, the manager for ebooks and audiobooks, with security fixes: it watches authors, finds new books and sorts them into your library."
+note = "It has no metadata source of its own: set one under Settings, Metadata Source, such as your own rreading-glasses. Until a login is set it answers only the home network and asks for a setup code from its log."
+maker = "dervish666"
+licence = "GPL-3.0"
+source = "https://github.com/dervish666/readarr-redux"
+docs = "https://github.com/dervish666/readarr-redux#readme"
+
+[app]
+image = "dervish/readarr-redux:latest"
+web = "http://[IP]:[PORT:8787]/"
+[app.pages]
+project = "https://github.com/dervish666/readarr-redux"
+[[app.ports]]
+outside = 8787
+inside = 8787
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/books"
+title = "Books"
+required = true
+[[app.folders]]
+outside = ""
+inside = "/downloads"
+title = "Downloads"
+required = true
+[[app.variables]]
+name = "UMASK"
+value = "022"
+title = "File mode mask"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

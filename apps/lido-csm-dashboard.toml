@@ -1,0 +1,50 @@
+title = "Lido CSM Dashboard"
+kind = "Server"
+about = "Tracks Lido Community Staking Module operators: validator earnings, bond against required bond, APY, strikes and health, from public chain data."
+note = "Enter an operator's address or ID on its page. It has no sign-in; it only reads public chain data. The API keys are optional (higher limits, more accurate history). The project states no licence."
+maker = "0xdespot"
+licence = "No licence given"
+source = "https://github.com/0xdespot/lido-csm-dashboard"
+docs = "https://github.com/0xdespot/lido-csm-dashboard#readme"
+
+[app]
+image = "0xdespot/lido-csm-dashboard:latest"
+web = "http://[IP]:[PORT:3110]/"
+[app.pages]
+project = "https://github.com/0xdespot/lido-csm-dashboard"
+[[app.ports]]
+outside = 3110
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/root/.cache/csm-dashboard"
+title = "Cache and operator database"
+advanced = true
+[[app.variables]]
+name = "ETH_RPC_URL"
+value = "https://eth.llamarpc.com"
+title = "Ethereum RPC address"
+help = "Or several, separated by commas."
+[[app.variables]]
+name = "BEACON_API_URL"
+value = "https://beaconcha.in/api/v1"
+title = "Beacon chain API"
+advanced = true
+[[app.variables]]
+name = "BEACON_API_KEY"
+value = ""
+title = "beaconcha.in API key"
+secret = true
+[[app.variables]]
+name = "ETHERSCAN_API_KEY"
+value = ""
+title = "Etherscan API key"
+secret = true
+[[app.variables]]
+name = "THEGRAPH_API_KEY"
+value = ""
+title = "The Graph API key"
+secret = true
+advanced = true

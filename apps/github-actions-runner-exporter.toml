@@ -1,0 +1,34 @@
+title = "GitHub Actions Runner Exporter"
+kind = "Server"
+about = "Exports the state of GitHub Actions self-hosted runners (online, busy) to Prometheus, with CI health, pull request counts, Dependabot alerts and job queue times."
+note = "Needs a GitHub token that can read the organisation's runners."
+maker = "drumandbytes"
+licence = "MIT"
+source = "https://github.com/drumandbytes/github-actions-runner-exporter"
+docs = "https://github.com/drumandbytes/github-actions-runner-exporter#readme"
+
+[app]
+image = "ghcr.io/drumandbytes/github-actions-runner-exporter:latest"
+[app.pages]
+project = "https://github.com/drumandbytes/github-actions-runner-exporter"
+[[app.ports]]
+outside = 9225
+inside = 9222
+protocol = "tcp"
+title = "Metrics"
+[[app.variables]]
+name = "GITHUB_ORG"
+value = ""
+title = "GitHub organisation"
+required = true
+[[app.variables]]
+name = "GITHUB_TOKEN"
+value = ""
+title = "GitHub token"
+secret = true
+required = true
+[[app.variables]]
+name = "ADOPTION_REPOS"
+value = ""
+title = "Repositories to track"
+advanced = true

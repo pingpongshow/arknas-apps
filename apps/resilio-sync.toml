@@ -1,0 +1,58 @@
+title = "Resilio Sync"
+kind = "Files"
+about = "Keeps folders in step between computers and phones, directly between them, without a cloud."
+note = "The first visit to its page sets a name and password. Resilio Sync Home is free; some functions need a paid licence."
+maker = "Resilio"
+packer = "LinuxServer.io"
+licence = "Proprietary, free to use"
+source = "https://github.com/linuxserver/docker-resilio-sync"
+docs = "https://help.resilio.com"
+
+[app]
+image = "lscr.io/linuxserver/resilio-sync:latest"
+web = "http://[IP]:[PORT:8888]/"
+[app.pages]
+project = "https://www.resilio.com/sync/"
+[[app.ports]]
+outside = 8888
+inside = 8888
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 55555
+inside = 55555
+protocol = "tcp"
+title = "Sync"
+advanced = true
+[[app.ports]]
+outside = 55555
+inside = 55555
+protocol = "udp"
+title = "Sync"
+advanced = true
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/sync"
+title = "Folders to keep in step"
+required = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

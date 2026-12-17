@@ -1,0 +1,81 @@
+title = "Gupax"
+kind = "Server"
+about = "Mines Monero from the browser: the Gupax program, with P2Pool and XMRig, shown as a desktop over noVNC, with Tor if wanted."
+note = "Mining uses all the processor time it's given. The Monero blockchain needs a lot of disk space."
+show = ["VNC_AUTH_TOKEN"]
+maker = "Gupax"
+packer = "libre-7"
+licence = "GPL-3.0"
+source = "https://github.com/libre-7/gupax-docker"
+docs = "https://github.com/libre-7/gupax-docker#readme"
+
+[app]
+image = "ghcr.io/libre-7/gupax-docker:latest"
+web = "http://[IP]:[PORT:6083]/"
+options = "--cap-drop=ALL --cap-add=SETUID --cap-add=SETGID --cap-add=DAC_OVERRIDE --cap-add=FOWNER --cap-add=CHOWN"
+[app.pages]
+project = "https://github.com/libre-7/gupax-docker"
+[[app.ports]]
+outside = 6083
+inside = 6080
+protocol = "tcp"
+title = "Web page (noVNC)"
+[[app.ports]]
+outside = 3335
+inside = 3333
+protocol = "tcp"
+title = "P2Pool stratum"
+advanced = true
+[[app.ports]]
+outside = 37889
+inside = 37889
+protocol = "tcp"
+title = "P2Pool P2P"
+advanced = true
+[[app.ports]]
+outside = 18082
+inside = 18080
+protocol = "tcp"
+title = "Monero P2P"
+advanced = true
+[[app.folders]]
+outside = "{data}/share"
+inside = "/home/miner/.local/share/gupax"
+title = "Gupax settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/monero"
+inside = "/home/miner/.bitmonero"
+title = "Monero blockchain"
+[[app.folders]]
+outside = "{data}/tor"
+inside = "/home/miner/.tor"
+title = "Tor keys"
+advanced = true
+[[app.variables]]
+name = "VNC_AUTH_TOKEN"
+value = "{secret}"
+title = "Page password"
+secret = true
+[[app.variables]]
+name = "TOR_ENABLED"
+value = "false"
+title = "Tor"
+choices = ["false", "true"]
+advanced = true
+[[app.variables]]
+name = "MONERO_RPC_RESTRICTED"
+value = "true"
+title = "Restricted Monero RPC"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true

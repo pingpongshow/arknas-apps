@@ -1,0 +1,29 @@
+title = "Bytebase"
+kind = "Server"
+about = "Manages changes to databases for teams: reviewed SQL changes, migrations, a SQL editor with access control, and audit logs, for PostgreSQL, MySQL and many more."
+note = "Some features need a paid licence. The first person to open it makes the admin account."
+maker = "Bytebase"
+licence = "Bytebase licence (parts MIT)"
+source = "https://github.com/bytebase/bytebase"
+docs = "https://docs.bytebase.com"
+
+[app]
+image = "bytebase/bytebase:latest"
+web = "http://[IP]:[PORT:8184]/"
+[app.pages]
+project = "https://www.bytebase.com"
+[[app.ports]]
+outside = 8184
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/opt/bytebase"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

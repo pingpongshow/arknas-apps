@@ -1,0 +1,62 @@
+title = "Spotizerr"
+kind = "Media"
+about = "A music download manager: search Spotify's catalogue, download tracks, albums and playlists, watch artists and playlists for new releases, and fetch lossless copies from Deezer where available."
+note = "Signs in to your Spotify account, which must be Premium; a Deezer account is optional. It is two containers that belong together: Spotizerr and Redis. Sign-in to its page is off unless you turn on Sign-in below."
+show = ["ADMIN_PASSWORD"]
+maker = "spotizerrphoenix"
+licence = "GPL-3.0"
+source = "https://lavaforge.org/spotizerrphoenix/spotizerr-phoenix"
+docs = "https://lavaforge.org/spotizerrphoenix/spotizerr-phoenix"
+
+[group]
+project = "https://lavaforge.org/spotizerrphoenix/spotizerr-phoenix"
+icons = { redis = "redis" }
+env = '''
+PORT=7171
+DATA={data}
+MUSIC=/mnt/user/Music
+REDIS_PASSWORD={secret}
+JWT_SECRET={secret}{secret}
+ENABLE_AUTH=false
+ADMIN_PASSWORD={secret}
+'''
+compose = '''
+services:
+  app:
+    image: spotizerrphoenix/spotizerr:latest
+    user: "99:100"
+    ports: ["${PORT}:7171"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:7171]/"
+    environment:
+      HOST: 0.0.0.0
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_DB: "0"
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      ENABLE_AUTH: ${ENABLE_AUTH}
+      JWT_SECRET: ${JWT_SECRET}
+      DEFAULT_ADMIN_USERNAME: admin
+      DEFAULT_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      SSO_ENABLED: "false"
+    volumes:
+      - ${DATA}/data:/app/data
+      - ${DATA}/logs:/app/logs
+      - ${DATA}/cache:/app/.cache
+      - ${MUSIC}:/app/downloads
+    depends_on: [redis]
+    restart: unless-stopped
+  redis:
+    image: redis:alpine
+    command: sh -c 'redis-server --requirepass "$$REDIS_PASSWORD" --appendonly yes'
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - ${DATA}/redis:/data
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "MUSIC"
+title = "Your music"
+kind = "folder"

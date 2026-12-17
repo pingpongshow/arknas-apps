@@ -1,0 +1,38 @@
+title = "Pokemon Extender"
+kind = "Media"
+about = "Turns a picture of a full-art trading card into a print-ready graded-slab frame, sized to cut and put in an acrylic case."
+maker = "Racoon80"
+licence = "MIT"
+source = "https://github.com/Racoon80/pokemon-extender"
+docs = "https://github.com/Racoon80/pokemon-extender#readme"
+
+[app]
+image = "ghcr.io/racoon80/pokemon-extender:latest"
+web = "http://[IP]:[PORT:8052]/"
+[app.pages]
+project = "https://github.com/Racoon80/pokemon-extender"
+[[app.ports]]
+outside = 8052
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its own data"
+advanced = true
+[[app.variables]]
+name = "MAX_UPLOAD_MB"
+value = "25"
+title = "Upload limit (MB)"
+advanced = true
+[[app.variables]]
+name = "MAX_JOBS"
+value = "2"
+title = "Pictures at once"
+advanced = true
+[[app.variables]]
+name = "OUTPUT_TTL_HOURS"
+value = "72"
+title = "Keep results (hours)"
+advanced = true

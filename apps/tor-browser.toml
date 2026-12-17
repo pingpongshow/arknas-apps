@@ -1,0 +1,63 @@
+title = "Tor Browser"
+kind = "Home"
+about = "Tor Browser in a window in the browser: browse through the Tor network from any computer at home."
+note = "Its page has no password; set one with vncpasswd in its console, or only use it at home."
+maker = "The Tor Project"
+packer = "ich777"
+licence = "BSD-3-Clause"
+source = "https://github.com/ich777/docker-torbrowser"
+docs = "https://github.com/ich777/docker-torbrowser#readme"
+
+[app]
+image = "ich777/torbrowser:latest"
+web = "http://[IP]:[PORT:8080]/vnc.html?autoconnect=true"
+[app.pages]
+project = "https://www.torproject.org"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/torbrowser"
+title = "Browser files and profile"
+advanced = true
+[[app.variables]]
+name = "TOR_V"
+value = "latest"
+title = "Version"
+advanced = true
+[[app.variables]]
+name = "CUSTOM_RES_W"
+value = "1280"
+title = "Screen width"
+[[app.variables]]
+name = "CUSTOM_RES_H"
+value = "768"
+title = "Screen height"
+[[app.variables]]
+name = "UID"
+value = "99"
+title = "Owner of new files"
+advanced = true
+[[app.variables]]
+name = "GID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "UMASK"
+value = "000"
+title = "Rights of new files"
+advanced = true
+[[app.variables]]
+name = "DATA_PERM"
+value = "770"
+title = "Rights of its folder"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

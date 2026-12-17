@@ -1,0 +1,28 @@
+title = "Docker Registry"
+kind = "Server"
+about = "Keeps container images of your own, for this server and others at home."
+note = "It answers over http only, so Docker on other computers has to be told that it may use it."
+maker = "CNCF"
+licence = "Apache-2.0"
+source = "https://github.com/distribution/distribution"
+docs = "https://distribution.github.io/distribution/"
+
+[app]
+image = "registry:3"
+[app.pages]
+project = "https://distribution.github.io/distribution/"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "For Docker"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/registry"
+title = "The images"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

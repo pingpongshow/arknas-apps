@@ -1,0 +1,23 @@
+title = "PacketStream"
+kind = "Server"
+about = "The PacketStream client: shares part of your internet connection with PacketStream's residential proxy network and pays you for the traffic."
+note = "Shares your internet connection with the vendor's paying customers. Needs a PacketStream account; set your CID from its dashboard. No web page."
+maker = "PacketStream"
+licence = "Proprietary, free"
+source = "https://hub.docker.com/r/packetstream/psclient"
+docs = "https://hub.docker.com/r/packetstream/psclient"
+
+[app]
+image = "packetstream/psclient:latest"
+[app.pages]
+project = "https://packetstream.io/"
+[[app.variables]]
+name = "CID"
+value = ""
+title = "Your CID"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

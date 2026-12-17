@@ -1,0 +1,38 @@
+title = "LinkStack"
+kind = "Server"
+about = "Your own page of links, like Linktree, for one person or many, with themes and statistics."
+note = "The first visit to its page runs the setup and makes the administrator."
+maker = "LinkStack"
+licence = "AGPL-3.0"
+source = "https://github.com/LinkStackOrg/LinkStack"
+docs = "https://docs.linkstack.org"
+
+[app]
+image = "linkstackorg/linkstack:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://linkstack.org"
+[[app.ports]]
+outside = 8194
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/htdocs"
+title = "Its files and database"
+advanced = true
+[[app.variables]]
+name = "HTTP_SERVER_NAME"
+value = "{host}"
+title = "Its name"
+advanced = true
+[[app.variables]]
+name = "SERVER_ADMIN"
+value = ""
+title = "Your e-mail address"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

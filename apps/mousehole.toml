@@ -1,0 +1,51 @@
+title = "Mousehole"
+kind = "Downloads"
+about = "Keeps a MyAnonamouse seedbox session pointed at the server's current IP address, checking on a schedule and updating it when the address changes, with a small status page."
+note = "Open its page and paste in your MAM session cookie. Set the password below; add this server's name or address to allowed hosts if you open it by name."
+show = ["MOUSEHOLE_AUTH_PASSWORD"]
+maker = "t-mart"
+licence = "MIT"
+source = "https://github.com/t-mart/mousehole"
+docs = "https://github.com/t-mart/mousehole#readme"
+
+[app]
+image = "tmmrtn/mousehole:latest"
+web = "http://[IP]:[PORT:5010]/"
+[app.pages]
+project = "https://github.com/t-mart/mousehole"
+[[app.ports]]
+outside = 5010
+inside = 5010
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lib/mousehole"
+title = "State"
+advanced = true
+[[app.variables]]
+name = "MOUSEHOLE_AUTH_PASSWORD"
+value = "{secret}"
+title = "Password"
+secret = true
+[[app.variables]]
+name = "MOUSEHOLE_ALLOWED_HOSTS"
+value = "{host}"
+title = "Allowed hosts"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,34 @@
+title = "Kanboard"
+kind = "Server"
+about = "Plans work on simple boards with cards in columns (kanban), with plugins."
+note = "Sign in as admin with the password admin, then change it."
+maker = "Kanboard"
+licence = "MIT"
+source = "https://github.com/kanboard/kanboard"
+docs = "https://docs.kanboard.org"
+
+[app]
+image = "kanboard/kanboard:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://kanboard.org"
+[[app.ports]]
+outside = 8120
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/www/app/data"
+title = "Its data"
+advanced = true
+[[app.folders]]
+outside = "{data}/plugins"
+inside = "/var/www/app/plugins"
+title = "Plugins"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

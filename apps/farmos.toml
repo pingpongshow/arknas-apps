@@ -1,0 +1,54 @@
+title = "farmOS"
+kind = "Home"
+about = "Records and plans everything on a farm: fields and animals on maps, plantings, harvests, inputs, equipment and observations, with reports."
+note = "It is two containers that belong together: farmOS and its database. At the first visit the installer asks for the database: choose PostgreSQL, host farmos-db, database and user farmos, and the database password chosen here."
+maker = "farmOS"
+licence = "GPL-2.0"
+source = "https://github.com/farmOS/farmOS"
+docs = "https://farmos.org/hosting/install/"
+
+[group]
+icons = { farmos-db = "postgres" }
+project = "https://farmos.org"
+env = '''
+PORT=8124
+DATA={data}
+DB_PASSWORD={secret}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  farmos:
+    image: farmos/farmos:3.x
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/sites:/opt/drupal/web/sites
+    depends_on:
+      farmos-db:
+        condition: service_healthy
+    restart: unless-stopped
+  farmos-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: farmos
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: farmos
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U farmos -d farmos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+[[group.asks]]
+name = "DB_PASSWORD"
+title = "Database password"
+help = "The installer asks for it once, at the first visit."
+kind = "secret"

@@ -1,0 +1,37 @@
+title = "Zigbee2MQTT"
+kind = "Home"
+about = "Uses Zigbee lights, switches and sensors of many makers without their hubs, and passes them to Home Assistant through MQTT."
+note = "The first visit to its page sets it up. A Zigbee stick has to be added at Devices; one on the network needs nothing."
+maker = "Zigbee2MQTT"
+licence = "GPL-3.0"
+source = "https://github.com/Koenkk/zigbee2mqtt"
+docs = "https://www.zigbee2mqtt.io/guide/getting-started/"
+help = "https://github.com/Koenkk/zigbee2mqtt/discussions"
+needs = ["A Zigbee adapter.", "An MQTT broker, such as Mosquitto."]
+
+[app]
+image = "ghcr.io/koenkk/zigbee2mqtt:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://www.zigbee2mqtt.io"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its own settings"
+advanced = true
+[[app.folders]]
+outside = "/run/udev"
+inside = "/run/udev"
+title = "To find adapters"
+read_only = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

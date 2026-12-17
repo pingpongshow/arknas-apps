@@ -1,0 +1,55 @@
+title = "Blinko"
+kind = "Home"
+about = "Blinko is a note app for quick thoughts and longer notes in Markdown, with tags, search, sharing and optional AI search and summaries."
+note = "It is two containers that belong together: Blinko and its database. Make the administrator at the first visit."
+maker = "blinkospace"
+licence = "GPL-3.0"
+source = "https://github.com/blinkospace/blinko"
+docs = "https://blinko.mintlify.app/introduction"
+
+[group]
+icons = { blinko-db = "postgres" }
+project = "https://github.com/blinkospace/blinko"
+env = '''
+PORT=1111
+DATA={data}
+DB_PASSWORD={secret}
+AUTH_SECRET={secret:hex64}
+HOST={host}
+TZ={zone}
+'''
+compose = '''
+services:
+  blinko:
+    image: blinkospace/blinko:latest
+    ports: ["${PORT}:1111"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:1111]/"
+    environment:
+      TZ: ${TZ}
+      NODE_ENV: production
+      NEXTAUTH_URL: http://${HOST}:${PORT}
+      NEXT_PUBLIC_BASE_URL: http://${HOST}:${PORT}
+      NEXTAUTH_SECRET: ${AUTH_SECRET}
+      DATABASE_URL: postgresql://blinko:${DB_PASSWORD}@blinko-db:5432/blinko
+    volumes:
+      - ${DATA}/data:/app/.blinko
+    depends_on:
+      blinko-db:
+        condition: service_healthy
+    restart: unless-stopped
+  blinko-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: blinko
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: blinko
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blinko -d blinko"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''

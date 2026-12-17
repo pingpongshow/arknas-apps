@@ -1,0 +1,55 @@
+title = "What to Watch on Plex"
+kind = "Media"
+about = "Helps a group pick what to watch from your Plex library by swiping cards, then shows the matches."
+note = "Set the admin password, Plex address and token in its Admin Panel."
+maker = "netplexflix"
+licence = "No licence given"
+source = "https://github.com/netplexflix/What-to-watch-on-Plex"
+docs = "https://github.com/netplexflix/What-to-watch-on-Plex#readme"
+
+[app]
+image = "netplexflix/wtwp:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/netplexflix/What-to-watch-on-Plex"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Settings and cache"
+advanced = true
+[[app.variables]]
+name = "CORS_ORIGINS"
+value = "http://{host}:3000"
+title = "Allowed addresses"
+help = "Comma-separated addresses it is opened from."
+[[app.variables]]
+name = "DATA_PATH"
+value = "/app/data"
+title = "Data folder"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

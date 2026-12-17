@@ -1,0 +1,103 @@
+title = "Seerr Companion"
+kind = "Media"
+about = "Works beside Seerr (Overseerr or Jellyseerr): trims new multi-season requests to the first season and marks series nobody watched for deletion, with a page to keep or delete them."
+note = "It starts in dry run: it only logs what it would do until you turn dry run off. Nothing is ever deleted unless you set the days. Sign in to its page with the name and password in its settings. The project states no licence."
+show = ["WEBUI_PASSWORD"]
+maker = "Poag"
+licence = "No licence given"
+source = "https://github.com/Poag/seerrcompanion"
+docs = "https://github.com/Poag/seerrcompanion#readme"
+
+[app]
+image = "ghcr.io/poag/seerrcompanion:latest"
+web = "http://[IP]:[PORT:8270]/"
+user = "99:100"
+[app.pages]
+project = "https://github.com/Poag/seerrcompanion"
+[[app.ports]]
+outside = 8270
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Database"
+advanced = true
+[[app.variables]]
+name = "SEERR_URL"
+value = ""
+title = "Seerr address"
+help = "Such as http://192.168.1.10:5055."
+required = true
+[[app.variables]]
+name = "SEERR_API_KEY"
+value = ""
+title = "Seerr API key"
+secret = true
+required = true
+[[app.variables]]
+name = "WEBUI_USERNAME"
+value = "admin"
+title = "Page username"
+[[app.variables]]
+name = "WEBUI_PASSWORD"
+value = "{secret}"
+title = "Page password"
+secret = true
+[[app.variables]]
+name = "DRY_RUN"
+value = "true"
+title = "Dry run (only log)"
+choices = ["true", "false"]
+[[app.variables]]
+name = "TAUTULLI_URL"
+value = ""
+title = "Tautulli address"
+[[app.variables]]
+name = "TAUTULLI_API_KEY"
+value = ""
+title = "Tautulli API key"
+secret = true
+[[app.variables]]
+name = "APPRISE_URLS"
+value = ""
+title = "Apprise notification addresses"
+advanced = true
+[[app.variables]]
+name = "TRIM_SEASONS"
+value = "true"
+title = "Trim requests to the first season"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "APPROVE_AFTER_TRIM"
+value = "true"
+title = "Approve after trimming"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "FLAG_UNWATCHED"
+value = "true"
+title = "Mark unwatched series"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "PURGE_AFTER_DAYS"
+value = ""
+title = "Delete marked series after (days)"
+help = "Empty never deletes."
+advanced = true
+[[app.variables]]
+name = "POLL_INTERVAL"
+value = "60"
+title = "Check every (seconds)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[owners]
+"." = "99:100"

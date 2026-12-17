@@ -1,0 +1,35 @@
+title = "Silicon Notes"
+kind = "Files"
+about = "A light personal knowledge base: Markdown pages with links between them, history of every change, search and a to-do list."
+note = "It has no sign-in at all; only use it at home, or put a sign-in in front of it."
+maker = "cu"
+licence = "Apache-2.0"
+source = "https://github.com/cu/silicon"
+docs = "https://github.com/cu/silicon#readme"
+
+[app]
+image = "bityard/silicon:latest"
+web = "http://[IP]:[PORT:5000]/"
+[app.pages]
+project = "https://github.com/cu/silicon"
+[[app.ports]]
+outside = 5000
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/home/silicon/instance"
+title = "Notes database"
+advanced = true
+[[app.variables]]
+name = "SECRET_KEY"
+value = "{secret}"
+title = "Session secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

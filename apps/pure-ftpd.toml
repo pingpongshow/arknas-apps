@@ -1,0 +1,62 @@
+title = "Pure-FTPd"
+kind = "Files"
+about = "A small, secure FTP server for one folder, for scanners, cameras and old devices that send files by FTP."
+note = "FTP sends names, passwords and files unencrypted; keep it on your own network. One FTP user is made at install with the password below; more are added in its console with pure-pw useradd."
+show = ["FTP_PASSWORD"]
+maker = "Frank Denis"
+packer = "crazymax"
+licence = "MIT"
+source = "https://github.com/crazy-max/docker-pure-ftpd"
+docs = "https://github.com/crazy-max/docker-pure-ftpd#readme"
+needs = ["A folder for the files."]
+
+[app]
+image = "crazymax/pure-ftpd:latest"
+port_ranges = [{ first = 30100, last = 30109, protocol = "tcp", title = "Passive transfers" }]
+[app.pages]
+project = "https://www.pureftpd.org/project/pure-ftpd/"
+[[app.ports]]
+outside = 2101
+inside = 2100
+protocol = "tcp"
+title = "FTP"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its settings and user list"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/home/ftp"
+title = "Files"
+required = true
+[[app.variables]]
+name = "FTP_USER"
+value = "ftp"
+title = "FTP user name"
+[[app.variables]]
+name = "FTP_PASSWORD"
+value = "{secret}"
+title = "FTP password"
+help = "It was made up for you. Keep a copy. Changing it here later doesn't change it in the user list."
+secret = true
+required = true
+[[app.variables]]
+name = "PASSIVE_IP"
+value = "{host}"
+title = "Address given for passive transfers"
+advanced = true
+[[app.variables]]
+name = "PASSIVE_PORT_RANGE"
+value = "30100:30109"
+title = "Passive ports"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[setup]]
+title = "Make the FTP user"
+command = ["sh", "-c", "printf '%s\\n%s\\n' \"$FTP_PASSWORD\" \"$FTP_PASSWORD\" | pure-pw useradd \"$FTP_USER\" -u 99 -g 100 -d /home/ftp -m"]

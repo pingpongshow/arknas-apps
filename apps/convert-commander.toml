@@ -1,0 +1,29 @@
+title = "Convert-Commander"
+kind = "Files"
+about = "Convert-Commander converts documents, pictures, audio and video between many formats on your own server, from a web page, with no upload to outside services."
+note = "Its page has no password; only use it at home."
+maker = "Benzauber"
+licence = "Apache-2.0"
+source = "https://github.com/Benzauber/convert-commander"
+docs = "https://github.com/Benzauber/convert-commander#readme"
+
+[app]
+image = "benzauber/convert-commander:latest"
+web = "http://[IP]:[PORT:9595]/"
+[app.pages]
+project = "https://cc.bleibundgut.ch/"
+[[app.ports]]
+outside = 9595
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/uploads"
+inside = "/app/uploads"
+title = "Uploads"
+advanced = true
+[[app.folders]]
+outside = "{data}/converts"
+inside = "/app/convert"
+title = "Converted files"
+advanced = true

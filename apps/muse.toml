@@ -1,0 +1,51 @@
+title = "Muse"
+kind = "Media"
+about = "A self-hosted music bot for Discord that plays from YouTube, and turns Spotify links into songs, in voice channels."
+note = "Needs a Discord bot token and a YouTube API key. Spotify keys are only for Spotify links."
+maker = "museofficial"
+licence = "MIT"
+source = "https://github.com/museofficial/muse"
+docs = "https://github.com/museofficial/muse#readme"
+
+[app]
+image = "ghcr.io/museofficial/muse:latest"
+[app.pages]
+project = "https://github.com/museofficial/muse"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database and song cache"
+advanced = true
+[[app.variables]]
+name = "DISCORD_TOKEN"
+value = ""
+title = "Discord bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "YOUTUBE_API_KEY"
+value = ""
+title = "YouTube API key"
+secret = true
+required = true
+[[app.variables]]
+name = "SPOTIFY_CLIENT_ID"
+value = ""
+title = "Spotify client ID"
+advanced = true
+[[app.variables]]
+name = "SPOTIFY_CLIENT_SECRET"
+value = ""
+title = "Spotify client secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "CACHE_LIMIT"
+value = "2GB"
+title = "Song cache size"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

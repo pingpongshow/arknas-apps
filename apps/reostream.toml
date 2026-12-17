@@ -1,0 +1,41 @@
+title = "reostream"
+kind = "Home"
+about = "A camera proxy for Reolink cameras: pulls video over Reolink's own Baichuan protocol and serves it as RTSP and HTTP streams for Frigate, go2rtc or any recorder."
+note = "Uses host networking, which its docs prefer so it can find cameras on the network; its page is on port 8562. Open /claim with the one-time token from its log."
+maker = "VoltTech21"
+licence = "AGPL-3.0"
+source = "https://github.com/VoltTech21/reostream"
+docs = "https://github.com/VoltTech21/reostream#readme"
+
+[app]
+network = "host"
+image = "ghcr.io/volttech21/reostream:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:8562]/"
+[app.pages]
+project = "https://github.com/VoltTech21/reostream"
+[[app.ports]]
+outside = 8562
+inside = 8562
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8561
+inside = 8561
+protocol = "tcp"
+title = "RTSP streams"
+[[app.ports]]
+outside = 8560
+inside = 8560
+protocol = "tcp"
+title = "HTTP streams"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

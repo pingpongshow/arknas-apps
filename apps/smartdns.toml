@@ -1,0 +1,71 @@
+title = "SmartDNS"
+kind = "Server"
+about = "SmartDNS is a DNS server for the home network that asks several upstream servers at once, over UDP, TCP, TLS, HTTPS or QUIC, and answers with the fastest result, with a page of statistics."
+note = "Point the router's DNS at this server. Sign in to its page as admin with the password below; upstream servers and rules are in smartdns.conf in its own folder."
+show = ["UI_PASSWORD"]
+maker = "pymumu"
+licence = "GPL-3.0"
+source = "https://github.com/pymumu/smartdns"
+docs = "https://pymumu.github.io/smartdns/en/"
+
+[app]
+image = "pymumu/smartdns:latest"
+web = "http://[IP]:[PORT:6082]/"
+[app.pages]
+project = "https://pymumu.github.io/smartdns/"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "udp"
+title = "DNS"
+[[app.ports]]
+outside = 53
+inside = 53
+protocol = "tcp"
+title = "DNS (TCP)"
+[[app.ports]]
+outside = 6082
+inside = 6080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/etc/smartdns"
+title = "Settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/var/lib/smartdns"
+title = "Statistics and logs"
+advanced = true
+[[app.variables]]
+name = "UI_PASSWORD"
+value = "{secret}"
+title = "Page password (admin)"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config/smartdns.conf"
+text = """
+bind [::]:53
+bind-tcp [::]:53
+cache-size 32768
+prefetch-domain yes
+serve-expired yes
+speed-check-mode ping,tcp:80,tcp:443
+server 1.1.1.1
+server 9.9.9.9
+server-tls 1.1.1.1
+server-tls 9.9.9.9
+data-dir /var/lib/smartdns
+plugin smartdns_ui.so
+smartdns-ui.www-root /usr/share/smartdns/wwwroot
+smartdns-ui.ip http://0.0.0.0:6080
+smartdns-ui.user admin
+smartdns-ui.password {env:UI_PASSWORD}
+"""

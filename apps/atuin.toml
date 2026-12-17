@@ -1,0 +1,46 @@
+title = "Atuin sync server"
+kind = "Server"
+about = "Your own sync server for Atuin, the shell history tool: it keeps the end-to-end encrypted history of every computer you register, so searching it works the same on all of them."
+note = "It is two containers that belong together: the sync server and its database. It has no web page. On each computer, point Atuin's sync_address at http://this-server:8888, then register the first account. Then set OPEN_REGISTRATION to false in its settings. It follows a tagged release, as its docs advise; read the release notes before moving it on."
+maker = "Atuin"
+licence = "MIT"
+source = "https://github.com/atuinsh/atuin"
+docs = "https://docs.atuin.sh/cli/self-hosting/docker/"
+
+[group]
+no_page = true
+icons = { db = "postgres" }
+project = "https://atuin.sh"
+env = '''
+PORT=8888
+DATA={data}
+DB_PASSWORD={secret}
+OPEN_REGISTRATION=true
+'''
+compose = '''
+services:
+  atuin:
+    image: ghcr.io/atuinsh/atuin:18.28.0
+    command: start
+    user: "99:100"
+    ports: ["${PORT}:8888"]
+    environment:
+      ATUIN_HOST: "0.0.0.0"
+      ATUIN_OPEN_REGISTRATION: ${OPEN_REGISTRATION}
+      ATUIN_DB_URI: postgres://atuin:${DB_PASSWORD}@db/atuin
+      RUST_LOG: info
+    volumes:
+      - ${DATA}/config:/config
+    depends_on:
+      - db
+    restart: unless-stopped
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: atuin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: atuin
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql
+    restart: unless-stopped
+'''

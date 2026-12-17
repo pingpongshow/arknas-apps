@@ -1,0 +1,29 @@
+title = "Watcharr"
+kind = "Media"
+about = "A list of what you have watched and want to watch, films, series, anime and games, with ratings, for several people."
+note = "The first account made becomes the administrator, so make it straight away."
+maker = "sbondCo"
+licence = "GPL-3.0"
+source = "https://github.com/sbondCo/Watcharr"
+docs = "https://watcharr.app/docs/installation/docker-compose"
+
+[app]
+image = "ghcr.io/sbondco/watcharr:latest"
+web = "http://[IP]:[PORT:3080]/"
+[app.pages]
+project = "https://watcharr.app"
+[[app.ports]]
+outside = 3080
+inside = 3080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,79 @@
+title = "Stash"
+kind = "Media"
+about = "Organises and serves an adult video and image collection: scans your folders, identifies scenes from community metadata sources, tags performers and studios, makes previews and streams in the browser."
+note = "Adult content. Open its page and follow the setup wizard; add your media folder at /data. Generated previews can grow very large."
+maker = "stashapp"
+licence = "AGPL-3.0"
+source = "https://github.com/stashapp/stash"
+docs = "https://docs.stashapp.cc/installation/docker/"
+
+[app]
+image = "stashapp/stash:latest"
+web = "http://[IP]:[PORT:9999]/"
+[app.pages]
+project = "https://stashapp.cc/"
+[[app.ports]]
+outside = 9999
+inside = 9999
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/data"
+title = "Your media"
+required = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/root/.stash"
+title = "Settings and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/metadata"
+inside = "/metadata"
+title = "Metadata exports"
+advanced = true
+[[app.folders]]
+outside = "{data}/cache"
+inside = "/cache"
+title = "Cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/blobs"
+inside = "/blobs"
+title = "Images"
+advanced = true
+[[app.folders]]
+outside = "{data}/generated"
+inside = "/generated"
+title = "Previews and transcodes"
+advanced = true
+[[app.variables]]
+name = "STASH_STASH"
+value = "/data/"
+title = "Media path inside"
+advanced = true
+[[app.variables]]
+name = "STASH_GENERATED"
+value = "/generated/"
+title = "Generated path inside"
+advanced = true
+[[app.variables]]
+name = "STASH_METADATA"
+value = "/metadata/"
+title = "Metadata path inside"
+advanced = true
+[[app.variables]]
+name = "STASH_CACHE"
+value = "/cache/"
+title = "Cache path inside"
+advanced = true
+[[app.variables]]
+name = "STASH_PORT"
+value = "9999"
+title = "Port inside"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

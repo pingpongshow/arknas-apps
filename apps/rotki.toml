@@ -1,0 +1,34 @@
+title = "rotki"
+kind = "Home"
+about = "Keeps track of your crypto and other assets, trades and taxes, privately on your own server."
+note = "The first visit to its page makes a local account with its own password; data is encrypted with it. Some functions need a paid membership."
+maker = "rotki"
+licence = "AGPL-3.0"
+source = "https://github.com/rotki/rotki"
+docs = "https://docs.rotki.com"
+
+[app]
+image = "rotki/rotki:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://rotki.com"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Its encrypted data"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

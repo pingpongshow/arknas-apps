@@ -1,0 +1,57 @@
+title = "ConvertX"
+kind = "Files"
+about = "Converts files between hundreds of formats on a page: documents, pictures, audio, video and e-books."
+note = "The first visit to its page makes the account; nobody else can sign up afterwards."
+maker = "ConvertX"
+licence = "AGPL-3.0"
+source = "https://github.com/C4illin/ConvertX"
+docs = "https://github.com/C4illin/ConvertX#readme"
+
+[app]
+image = "c4illin/convertx:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/C4illin/ConvertX"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database and files"
+advanced = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret}"
+title = "Sign-in key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "HTTP_ALLOWED"
+value = "true"
+title = "Allow plain http"
+help = "true is needed to sign in without https."
+choices = ["true", "false"]
+[[app.variables]]
+name = "AUTO_DELETE_EVERY_N_HOURS"
+value = "24"
+title = "Delete files after hours"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

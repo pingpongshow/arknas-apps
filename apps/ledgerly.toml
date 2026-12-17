@@ -1,0 +1,39 @@
+title = "Ledgerly"
+kind = "Home"
+about = "A personal finance app for bills: expected and up-to amounts, due dates, the account each is paid from, reminders by email and a calendar of what is due."
+note = "Open its page to make the first account."
+maker = "007darkmatter5"
+licence = "MIT"
+source = "https://github.com/007darkmatter5/ledgerly"
+docs = "https://github.com/007darkmatter5/ledgerly#readme"
+
+[app]
+image = "ghcr.io/007darkmatter5/ledgerly:production"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/007darkmatter5/ledgerly"
+[[app.ports]]
+outside = 5005
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/data"
+title = "Database"
+advanced = true
+[[app.folders]]
+outside = "{data}/keys"
+inside = "/keys"
+title = "Encryption keys"
+advanced = true
+[[app.variables]]
+name = "Ledgerly__Culture"
+value = "en-US"
+title = "Money and date format"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,29 @@
+title = "DumbWhois"
+kind = "Server"
+about = "Looks up WHOIS, IP address and ASN details in one search box, with tidy results."
+note = "Its page has no password. Lookups use free public services."
+maker = "DumbWare"
+licence = "GPL-3.0"
+source = "https://github.com/DumbWareio/DumbWhoIs"
+docs = "https://github.com/DumbWareio/DumbWhoIs#readme"
+
+[app]
+image = "dumbwareio/dumbwhois:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/DumbWareio/DumbWhoIs"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.variables]]
+name = "SITE_TITLE"
+value = "DumbWhois"
+title = "Title"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

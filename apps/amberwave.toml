@@ -1,0 +1,45 @@
+title = "Amberwave"
+kind = "Media"
+about = "A music server for people who care about their collection and its sound: MusicBrainz-based library, web player, and Windows and phone clients."
+note = "Beta. Some pages are in German. Its music folder is read-only until you allow writing in its settings."
+show = ["ADMIN_PASSWORT"]
+maker = "lfrank95"
+licence = "AGPL-3.0"
+source = "https://github.com/lfrank95/amberwave"
+docs = "https://github.com/lfrank95/amberwave#readme"
+
+[app]
+image = "ghcr.io/lfrank95/amberwave-aio:beta"
+web = "http://[IP]:[PORT:80]/"
+options = "--stop-timeout 60 --security-opt no-new-privileges"
+[app.pages]
+project = "https://github.com/lfrank95/amberwave"
+[[app.ports]]
+outside = 9950
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/appdata"
+title = "Database, covers and backups"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/musik"
+title = "Music"
+required = true
+[[app.variables]]
+name = "ADMIN_BENUTZER"
+value = "admin"
+title = "Admin user"
+[[app.variables]]
+name = "ADMIN_PASSWORT"
+value = "{secret}"
+title = "Admin password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

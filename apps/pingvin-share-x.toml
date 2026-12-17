@@ -1,0 +1,40 @@
+title = "Pingvin Share X"
+kind = "Files"
+about = "Shares files by link, like WeTransfer: expiry dates, passwords, download limits, reverse shares and email."
+note = "The first account made becomes the administrator."
+maker = "smp46"
+licence = "BSD-2-Clause"
+source = "https://github.com/smp46/pingvin-share-x"
+docs = "https://smp46.github.io/pingvin-share-x/"
+
+[app]
+image = "smp46/pingvin-share-x:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/smp46/pingvin-share-x"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/app/backend/data"
+title = "Its shares and database"
+advanced = true
+[[app.folders]]
+outside = "{data}/images"
+inside = "/opt/app/frontend/public/img"
+title = "Its logo and pictures"
+advanced = true
+[[app.variables]]
+name = "TRUST_PROXY"
+value = "false"
+title = "Behind a reverse proxy"
+advanced = true
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

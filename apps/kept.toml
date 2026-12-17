@@ -1,0 +1,50 @@
+title = "Kept"
+kind = "Files"
+about = "Notes in the style of Google Keep: text notes and checklists with colours, labels, reminders, images and attachments, sharing, a browser extension, and apps for phones."
+note = "Open its page and make the first admin account."
+maker = "ericerkz"
+licence = "AGPL-3.0"
+source = "https://github.com/ericerkz/kept"
+docs = "https://github.com/ericerkz/kept#install-a-server-with-docker"
+
+[app]
+image = "ghcr.io/ericerkz/kept:latest"
+web = "http://[IP]:[PORT:6767]/"
+[app.pages]
+project = "https://github.com/ericerkz/kept"
+[[app.ports]]
+outside = 6767
+inside = 6767
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Database and uploads"
+advanced = true
+[[app.variables]]
+name = "NODE_ENV"
+value = "production"
+title = "Mode"
+advanced = true
+[[app.variables]]
+name = "SQLITE_PATH"
+value = "/app/data/kept.sqlite"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

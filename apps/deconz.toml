@@ -1,0 +1,60 @@
+title = "deCONZ"
+kind = "Home"
+about = "Runs a Zigbee network with a ConBee or RaspBee stick, with the Phoscon app to pair lights, sensors and switches, for Home Assistant and others."
+note = "The stick is expected at /dev/ttyACM0; change it under devices and in the variable if yours differs."
+maker = "dresden elektronik"
+packer = "deconz-community"
+licence = "Proprietary"
+source = "https://github.com/deconz-community/deconz-docker"
+docs = "https://github.com/deconz-community/deconz-docker#readme"
+needs = ["A ConBee or RaspBee Zigbee stick."]
+
+[app]
+image = "deconzcommunity/deconz:stable"
+web = "http://[IP]:[PORT:86]/"
+[app.pages]
+project = "https://phoscon.de"
+[[app.ports]]
+outside = 86
+inside = 86
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 8459
+inside = 8459
+protocol = "tcp"
+title = "WebSocket"
+[[app.folders]]
+outside = "{data}"
+inside = "/opt/deCONZ"
+title = "Its settings and network"
+advanced = true
+[[app.devices]]
+outside = "/dev/ttyACM0"
+inside = "/dev/ttyACM0"
+title = "Zigbee stick"
+[[app.variables]]
+name = "DECONZ_DEVICE"
+value = "/dev/ttyACM0"
+title = "Zigbee stick inside"
+advanced = true
+[[app.variables]]
+name = "DECONZ_WEB_PORT"
+value = "86"
+title = "Web port"
+advanced = true
+[[app.variables]]
+name = "DECONZ_WS_PORT"
+value = "8459"
+title = "WebSocket port"
+advanced = true
+[[app.variables]]
+name = "DECONZ_VNC_MODE"
+value = "0"
+title = "VNC"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

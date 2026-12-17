@@ -1,0 +1,23 @@
+title = "Apache Tika"
+kind = "Server"
+about = "Reads text and details out of over a thousand kinds of files, for other programs such as Paperless-ngx or search engines."
+maker = "Apache Software Foundation"
+licence = "Apache-2.0"
+source = "https://github.com/apache/tika"
+docs = "https://cwiki.apache.org/confluence/display/TIKA/TikaServer"
+
+[app]
+image = "apache/tika:latest"
+web = "http://[IP]:[PORT:10002]/"
+[app.pages]
+project = "https://tika.apache.org"
+[[app.ports]]
+outside = 10002
+inside = 9998
+protocol = "tcp"
+title = "For other programs"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

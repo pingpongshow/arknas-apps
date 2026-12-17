@@ -1,0 +1,49 @@
+title = "SonarQube"
+kind = "Server"
+about = "Reads the code of your projects and finds bugs, security holes and code that is hard to keep up."
+note = "Its first user is admin with the password admin, which it asks you to change. Its own database is meant for trying; for more, give it PostgreSQL."
+maker = "SonarSource"
+licence = "LGPL-3.0"
+source = "https://github.com/SonarSource/sonarqube"
+docs = "https://docs.sonarsource.com/sonarqube-community-build/"
+help = "https://community.sonarsource.com"
+needs = ["At least 2 GB of memory."]
+
+[app]
+image = "sonarqube:community"
+user = "99:0"
+web = "http://[IP]:[PORT:9000]/"
+options = "--stop-timeout 3600"
+[app.pages]
+project = "https://www.sonarsource.com/open-source-editions/sonarqube-community-edition/"
+[[app.ports]]
+outside = 9000
+inside = 9000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/opt/sonarqube/data"
+title = "Its database and index"
+advanced = true
+[[app.folders]]
+outside = "{data}/extensions"
+inside = "/opt/sonarqube/extensions"
+title = "Plugins"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/opt/sonarqube/logs"
+title = "Logs"
+advanced = true
+[[app.variables]]
+name = "SONAR_ES_BOOTSTRAP_CHECKS_DISABLE"
+value = "true"
+title = "Skip checks of the server's settings"
+help = "Its search engine would otherwise want vm.max_map_count to be raised on the server."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

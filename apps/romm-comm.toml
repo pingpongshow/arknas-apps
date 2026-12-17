@@ -1,0 +1,84 @@
+title = "RomM Comm"
+kind = "Games"
+about = "A Discord bot for RomM: search and download ROMs, see collection stats, take requests, onboard users and start scans, all from your Discord server."
+note = "It has no page. Needs RomM and a Discord bot with the permissions in its docs; a RomM client token (RomM 4.8 or later) is preferred over a RomM name and password. More settings (IGDB, channels, requests) can be added to .env in its data folder. The project states no licence."
+maker = "idio-sync"
+licence = "No licence given"
+source = "https://github.com/idio-sync/romm-comm"
+docs = "https://github.com/idio-sync/romm-comm#readme"
+
+[app]
+image = "idiosync000/romm-comm:latest"
+[app.pages]
+project = "https://github.com/idio-sync/romm-comm"
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Data"
+advanced = true
+[[app.folders]]
+outside = "{data}/.env"
+inside = "/app/.env"
+title = "More settings (.env)"
+advanced = true
+[[app.variables]]
+name = "TOKEN"
+value = ""
+title = "Discord bot token"
+secret = true
+required = true
+[[app.variables]]
+name = "GUILD"
+value = ""
+title = "Discord server ID"
+required = true
+[[app.variables]]
+name = "API_URL"
+value = ""
+title = "RomM address"
+help = "Such as http://192.168.1.10:8080."
+required = true
+[[app.variables]]
+name = "ROMM_CLIENT_TOKEN"
+value = ""
+title = "RomM client token"
+secret = true
+[[app.variables]]
+name = "ROMM_USER"
+value = ""
+title = "RomM username"
+help = "Only without a client token."
+advanced = true
+[[app.variables]]
+name = "ROMM_PASS"
+value = ""
+title = "RomM password"
+secret = true
+advanced = true
+[[app.variables]]
+name = "ADMIN_ID"
+value = ""
+title = "Admin user or role ID"
+[[app.variables]]
+name = "DOMAIN"
+value = ""
+title = "Public RomM address"
+help = "Used for download and netplay links."
+[[app.variables]]
+name = "LOG_LEVEL"
+value = "INFO"
+title = "Log level"
+choices = ["INFO", "DEBUG", "WARNING", "ERROR"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = ".env"
+mode = "0600"
+text = """
+# Extra settings for RomM Comm, one NAME=value per line (see its docs).
+"""

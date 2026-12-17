@@ -1,0 +1,36 @@
+title = "LMS"
+kind = "Media"
+about = "A light music server: browse and play your music in the browser, with radio from similar tracks, and stream to Subsonic apps."
+note = "The first visit to its page makes the administrator; then add /music as a library."
+maker = "LMS"
+licence = "GPL-3.0"
+source = "https://github.com/epoupon/lms"
+docs = "https://hub.docker.com/r/epoupon/lms"
+
+[app]
+image = "epoupon/lms:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:5082]/"
+[app.pages]
+project = "https://github.com/epoupon/lms"
+[[app.ports]]
+outside = 5082
+inside = 5082
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/var/lms"
+title = "Its database and cache"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+required = true
+read_only = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

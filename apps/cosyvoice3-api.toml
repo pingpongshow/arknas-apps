@@ -1,0 +1,44 @@
+title = "CosyVoice 3 API"
+kind = "Server"
+about = "An OpenAI-compatible text-to-speech API with CosyVoice 3 from Alibaba's FunAudioLLM: Chinese with 18 dialects and 9 languages, with voice cloning."
+note = "Needs an Nvidia card and the Nvidia driver plugin. The model downloads at first start. It has no voices of its own: register a voice first, as its docs show."
+maker = "hsiang-han"
+licence = "Apache-2.0"
+source = "https://github.com/hsiang-han/CosyVoice3-API"
+docs = "https://github.com/hsiang-han/CosyVoice3-API#readme"
+
+[app]
+image = "ghcr.io/hsiang-han/cosyvoice3-api:latest"
+options = "--gpus all --shm-size=2g"
+[app.pages]
+project = "https://github.com/hsiang-han/CosyVoice3-API"
+[[app.ports]]
+outside = 8247
+inside = 8080
+protocol = "tcp"
+title = "API"
+[[app.folders]]
+outside = "{data}/models"
+inside = "/root/.cache/models"
+title = "Model cache"
+advanced = true
+[[app.folders]]
+outside = "{data}/modelscope"
+inside = "/root/.cache/modelscope/hub"
+title = "ModelScope cache"
+advanced = true
+[[app.variables]]
+name = "MODEL_DIR"
+value = "FunAudioLLM/Fun-CosyVoice3-0.5B-2512"
+title = "Model"
+[[app.variables]]
+name = "FP16"
+value = "true"
+title = "Half precision"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "HF_ENDPOINT"
+value = "https://huggingface.co"
+title = "Hugging Face address"
+advanced = true

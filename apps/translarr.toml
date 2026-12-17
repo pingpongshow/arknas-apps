@@ -1,0 +1,85 @@
+title = "Translarr"
+kind = "Media"
+about = "Translates subtitle tracks into your language with AI. It takes webhooks from Sonarr, Radarr, Emby, Jellyfin and Plex and writes translated .srt files next to the video."
+note = "Paid AI providers charge per use; set the daily cost cap."
+maker = "jesposito"
+licence = "MIT"
+source = "https://github.com/jesposito/translarr"
+docs = "https://github.com/jesposito/translarr#readme"
+
+[app]
+image = "ghcr.io/jesposito/translarr:main"
+web = "http://[IP]:[PORT:9000]/"
+[app.pages]
+project = "https://github.com/jesposito/translarr"
+[[app.ports]]
+outside = 9100
+inside = 9000
+protocol = "tcp"
+title = "Web page and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and settings"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media library"
+required = true
+[[app.variables]]
+name = "LLM_PROVIDER"
+value = "anthropic"
+title = "AI provider"
+choices = ["anthropic", "openai", "ollama", "deepseek", "gemini"]
+[[app.variables]]
+name = "LLM_MODEL"
+value = "claude-sonnet-4-6"
+title = "AI model"
+[[app.variables]]
+name = "ANTHROPIC_API_KEY"
+value = ""
+title = "Anthropic API key"
+secret = true
+[[app.variables]]
+name = "OPENAI_API_KEY"
+value = ""
+title = "OpenAI API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "DEEPSEEK_API_KEY"
+value = ""
+title = "DeepSeek API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "GEMINI_API_KEY"
+value = ""
+title = "Gemini API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "OLLAMA_HOST"
+value = "http://ollama:11434"
+title = "Ollama address"
+advanced = true
+[[app.variables]]
+name = "TARGET_LANG"
+value = "en"
+title = "Target language"
+[[app.variables]]
+name = "MAX_COST_CENTS_PER_DAY"
+value = "1000"
+title = "Daily cost cap (cents)"
+[[app.variables]]
+name = "WEBHOOK_SECRET"
+value = "{secret}"
+title = "Webhook secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

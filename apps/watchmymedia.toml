@@ -1,0 +1,68 @@
+title = "WatchMyMedia"
+kind = "Media"
+about = "Your films and TV shows, with live TV and recording from an HDHomeRun tuner, on browsers, phones and TVs; an account per person, requests through Radarr, Sonarr or Seerr, and no outside account."
+note = "Uses host networking so the phone and TV apps find it on your network; its page is on port 27587. Setup asks for the first admin and a free TMDB key."
+maker = "WatchMyMedia"
+licence = "AGPL-3.0"
+source = "https://github.com/WatchMyMedia/watchmymedia"
+docs = "https://watchmy.media/guide/docker"
+
+[app]
+network = "host"
+image = "ghcr.io/watchmymedia/watchmymedia:latest"
+web = "http://[IP]:[PORT:27587]/"
+[app.pages]
+project = "https://watchmy.media"
+[[app.ports]]
+outside = 27587
+inside = 27587
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/movies"
+title = "Films"
+required = true
+read_only = true
+[[app.folders]]
+outside = ""
+inside = "/tv"
+title = "TV shows"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}/recordings"
+inside = "/recordings"
+title = "Live TV recordings"
+advanced = true
+[[app.folders]]
+outside = "{data}/config"
+inside = "/config"
+title = "Library database and artwork"
+advanced = true
+[[app.folders]]
+outside = "{data}/transcode"
+inside = "/transcode"
+title = "Video being converted"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "Owner of new files"
+help = "99 is the owner of everything in shares."
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group of new files"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/dri"
+inside = "/dev/dri"
+title = "Intel or AMD GPU"
+advanced = true

@@ -1,0 +1,36 @@
+title = "Allseerr"
+kind = "Media"
+about = "A request manager for movies, series, music, books and audiobooks: everything Seerr does, plus album requests through Lidarr, ebook and audiobook requests through Chaptarr, a Bazarr subtitles panel, removal requests and a weekly newsletter."
+note = "Open its page and follow the setup wizard to connect your media server and download apps. It uses the same port as Seerr; change one if you run both."
+maker = "dancue44"
+licence = "MIT"
+source = "https://github.com/dancue44/allseerr"
+docs = "https://github.com/dancue44/allseerr#docker-run"
+
+[app]
+image = "ghcr.io/dancue44/allseerr:latest"
+user = "99:100"
+web = "http://[IP]:[PORT:5055]/"
+options = "--init"
+[app.pages]
+project = "https://github.com/dancue44/allseerr"
+[[app.ports]]
+outside = 5055
+inside = 5055
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/config"
+title = "Its own settings"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

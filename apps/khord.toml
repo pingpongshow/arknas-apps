@@ -1,0 +1,54 @@
+title = "Khord"
+kind = "Media"
+about = "Music sharing: share a song once and everyone listens on their own streaming service, such as Spotify, Apple Music, YouTube Music or Deezer."
+note = "The first account becomes the owner."
+maker = "khordapp"
+licence = "AGPL-3.0"
+source = "https://github.com/khordapp/khord"
+docs = "https://github.com/khordapp/khord#readme"
+
+[app]
+image = "ghcr.io/khordapp/khord:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/khordapp/khord"
+[[app.ports]]
+outside = 3000
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Database and thumbnails"
+advanced = true
+[[app.variables]]
+name = "PUBLIC_APP_URL"
+value = "http://{host}:3000"
+title = "Public address"
+[[app.variables]]
+name = "OWNER_EMAILS"
+value = ""
+title = "Owner emails"
+[[app.variables]]
+name = "PUBLIC_SPOTIFY_CLIENT_ID"
+value = ""
+title = "Spotify client ID"
+advanced = true
+[[app.variables]]
+name = "SPOTIFY_CLIENT_SECRET"
+value = ""
+title = "Spotify client secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "YOUTUBE_API_KEY"
+value = ""
+title = "YouTube API key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

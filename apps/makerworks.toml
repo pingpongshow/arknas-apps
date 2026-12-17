@@ -1,0 +1,66 @@
+title = "MakerWorks"
+kind = "Home"
+about = "A 3D-printing shop platform: storefront, instant quotes, checkout, order tracking for customers, and admin tools with backups."
+note = "It is three containers that belong together: MakerWorks, Postgres and Valkey. Sign in with the admin email and password you set."
+maker = "schartrand77"
+licence = "MIT"
+source = "https://github.com/schartrand77/mkw2"
+docs = "https://github.com/schartrand77/mkw2#readme"
+
+[group]
+icons = { makerworks = "makerworks", makerworks_db = "postgres", makerworks_redis = "redis" }
+project = "https://github.com/schartrand77/mkw2"
+env = '''
+PORT=3777
+HOST={host}
+DATA={data}
+DB_PASSWORD={secret}
+JWT_SECRET={secret}{secret}
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
+'''
+compose = '''
+services:
+  makerworks:
+    image: ghcr.io/schartrand77/mkw2:latest
+    ports: ["${PORT}:3000"]
+    environment:
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@makerworks_db:5432/makerworks?schema=public
+      REDIS_URL: redis://makerworks_redis:6379
+      JWT_SECRET: ${JWT_SECRET}
+      BASE_URL: http://${HOST}:${PORT}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      STORAGE_DIR: /app/storage
+      SKIP_DOCKER: "1"
+      COOKIE_SECURE: "false"
+    volumes:
+      - ${DATA}/storage:/app/storage
+      - ${DATA}/backups:/app/backups
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    depends_on: [makerworks_db, makerworks_redis]
+    restart: unless-stopped
+  makerworks_db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: makerworks
+    volumes:
+      - ${DATA}/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+  makerworks_redis:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "Admin email"
+kind = "text"
+
+[[group.asks]]
+name = "ADMIN_PASSWORD"
+title = "Admin password"
+kind = "secret"

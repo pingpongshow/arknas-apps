@@ -1,0 +1,53 @@
+title = "OmniRoute"
+kind = "Server"
+about = "OmniRoute is an AI gateway: one OpenAI- and Anthropic-compatible address that routes requests to many model providers, with fallback to the next one, usage tracking and a dashboard."
+note = "Sign in to the dashboard with the password given at install, then add provider keys there."
+maker = "diegosouzapw"
+licence = "MIT"
+source = "https://github.com/cheaper-inference/OmniRoute"
+docs = "https://github.com/cheaper-inference/OmniRoute#readme"
+
+[app]
+image = "diegosouzapw/omniroute:latest"
+web = "http://[IP]:[PORT:20128]/"
+options = "--stop-timeout=40"
+[app.pages]
+project = "https://omniroute.online"
+[[app.ports]]
+outside = 20128
+inside = 20128
+protocol = "tcp"
+title = "Dashboard and API"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Data"
+advanced = true
+[[app.variables]]
+name = "INITIAL_PASSWORD"
+value = ""
+title = "Dashboard password"
+required = true
+secret = true
+[[app.variables]]
+name = "JWT_SECRET"
+value = "{secret:hex64}"
+title = "Session key"
+secret = true
+advanced = true
+[[app.variables]]
+name = "API_KEY_SECRET"
+value = "{secret:hex64}"
+title = "API key secret"
+secret = true
+advanced = true
+[[app.variables]]
+name = "OMNIROUTE_MEMORY_MB"
+value = "2048"
+title = "Memory limit (MB)"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

@@ -1,0 +1,166 @@
+title = "LobeHub"
+kind = "Server"
+about = "A chat app for many AI models (OpenAI, Claude, Gemini, Ollama and more) with agents, knowledge bases from your files, plugins, image making and voice, for several users."
+note = "It is six containers that belong together: LobeHub, its agent gateway, a Postgres database, Redis, RustFS file storage and a job that makes its bucket (files in it can be read by anyone who has their link). Sign up at the first visit; add your AI providers' keys in its settings. Web search needs a search provider set in its settings."
+maker = "LobeHub"
+licence = "LobeHub Community License"
+source = "https://github.com/lobehub/lobehub"
+docs = "https://lobehub.com/docs/self-hosting/server-database/docker-compose"
+
+[group]
+icons = { postgresql = "paradedb", redis = "redis", rustfs = "rustfs", rustfs-init = "rustfs" }
+project = "https://lobehub.com"
+env = '''
+PORT=3212
+GATEWAY_PORT=8801
+DEVICE_PORT=8802
+S3_PORT=9013
+DATA={data}
+TZ={zone}
+APP_URL=http://{host}:3212
+S3_ENDPOINT=http://{host}:9013
+AGENT_GATEWAY_URL=http://{host}:8801
+KEY_VAULTS_SECRET={secret:base64:32}
+AUTH_SECRET={secret:base64:32}
+GATEWAY_SERVICE_TOKEN={secret:hex64}
+JWKS_KEY={secret:rsa2048#jwt.jwks}
+JWKS_PUBLIC_KEY={secret#jwt.publicjwks}
+DB_PASSWORD={secret}
+S3_ACCESS_KEY={secret:len20}
+S3_SECRET_KEY={secret:len40}
+'''
+asks = [
+  { name = "APP_URL", title = "Its address", kind = "text", help = "As people reach it, without a / at the end." },
+  { name = "S3_ENDPOINT", title = "Address of its file storage", kind = "text", help = "The same host with the storage port." },
+  { name = "AGENT_GATEWAY_URL", title = "Address of its agent gateway", kind = "text", help = "The same host with the gateway port." },
+]
+compose = '''
+services:
+  lobe:
+    image: lobehub/lobehub:latest
+    ports: ["${PORT}:3210"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      APP_URL: ${APP_URL}
+      INTERNAL_APP_URL: http://localhost:3210
+      KEY_VAULTS_SECRET: ${KEY_VAULTS_SECRET}
+      AUTH_SECRET: ${AUTH_SECRET}
+      JWKS_KEY: ${JWKS_KEY}
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@postgresql:5432/lobechat
+      ES_REINDEX_STATE_DIR: /app/.elasticsearch-reindex
+      S3_ENDPOINT: ${S3_ENDPOINT}
+      S3_INTERNAL_ENDPOINT: http://rustfs:9000
+      S3_BUCKET: lobe
+      S3_ENABLE_PATH_STYLE: "1"
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_KEY}
+      S3_SET_ACL: "0"
+      LLM_VISION_IMAGE_USE_BASE64: "1"
+      REDIS_URL: redis://redis:6379
+      REDIS_PREFIX: lobechat
+      REDIS_TLS: "0"
+      ENABLE_AGENT_GATEWAY: "1"
+      AGENT_GATEWAY_URL: ${AGENT_GATEWAY_URL}
+      AGENT_GATEWAY_INTERNAL_URL: http://gateway:8787
+      AGENT_GATEWAY_SERVICE_TOKEN: ${GATEWAY_SERVICE_TOKEN}
+      DEVICE_GATEWAY_URL: http://gateway:8788
+      DEVICE_GATEWAY_SERVICE_TOKEN: ${GATEWAY_SERVICE_TOKEN}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/reindex:/app/.elasticsearch-reindex
+    depends_on:
+      postgresql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rustfs:
+        condition: service_healthy
+      rustfs-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  gateway:
+    image: ghcr.io/lobehub/lobehub-gateway:0.5.0
+    ports: ["${GATEWAY_PORT}:8787", "${DEVICE_PORT}:8788"]
+    environment:
+      SERVICE_TOKEN: ${GATEWAY_SERVICE_TOKEN}
+      JWKS_PUBLIC_KEY: ${JWKS_PUBLIC_KEY}
+      LOBE_API_BASE_URL: http://lobe:3210
+      TZ: ${TZ}
+    restart: unless-stopped
+  postgresql:
+    image: paradedb/paradedb:latest-pg17
+    command: ["postgres", "-c", "shared_preload_libraries=pg_search,pg_cron,pg_stat_statements", "-c", "jit=off"]
+    environment:
+      POSTGRES_DB: lobechat
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: redis-server --save 60 1000 --appendonly yes
+    volumes:
+      - ${DATA}/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+  rustfs:
+    image: rustfs/rustfs:latest
+    ports: ["${S3_PORT}:9000"]
+    command: ["--access-key", "${S3_ACCESS_KEY}", "--secret-key", "${S3_SECRET_KEY}", "/data"]
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY}
+      TZ: ${TZ}
+    volumes:
+      - ${DATA}/rustfs:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9000/health >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  rustfs-init:
+    image: rustfs/rc:latest
+    depends_on:
+      rustfs:
+        condition: service_healthy
+    volumes:
+      - ${DATA}/bucket.config.json:/bucket.config.json:ro
+    environment:
+      TZ: ${TZ}
+    entrypoint: /bin/sh
+    command: -c 'set -eu; rc alias set rustfs "http://rustfs:9000" "${S3_ACCESS_KEY}" "${S3_SECRET_KEY}"; rc mb "rustfs/lobe" --ignore-existing; rc anonymous set-json "/bucket.config.json" "rustfs/lobe"; printf "%s" "<CORSConfiguration><CORSRule><AllowedOrigin>*</AllowedOrigin><AllowedMethod>GET</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedMethod>HEAD</AllowedMethod><AllowedHeader>*</AllowedHeader><ExposeHeader>ETag</ExposeHeader><MaxAgeSeconds>3600</MaxAgeSeconds></CORSRule></CORSConfiguration>" | rc bucket cors set "rustfs/lobe" -'
+    restart: "no"
+'''
+
+[owners]
+"rustfs" = "10001:10001"
+
+[[files]]
+path = "bucket.config.json"
+text = """
+{
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "AWS": ["*"] },
+      "Action": ["s3:GetObject"],
+      "Resource": ["arn:aws:s3:::lobe/*"]
+    }
+  ],
+  "Version": "2012-10-17"
+}
+"""

@@ -1,0 +1,67 @@
+title = "Checkrr"
+kind = "Media"
+about = "Checkrr scans media folders on a schedule for broken or unplayable files with ffprobe, and can have Sonarr, Radarr or Lidarr fetch them again."
+note = "Its starting checkrr.yaml scans the media folder daily; Sonarr, Radarr and Lidarr go under arr: in that file, as in its example config."
+maker = "aetaric"
+licence = "MIT"
+source = "https://github.com/aetaric/checkrr"
+docs = "https://github.com/aetaric/checkrr#readme"
+
+[app]
+image = "aetaric/checkrr:latest"
+web = "http://[IP]:[PORT:8586]/"
+command = "-c /etc/checkrr/checkrr.yaml"
+[app.pages]
+project = "https://github.com/aetaric/checkrr"
+[[app.ports]]
+outside = 8586
+inside = 8585
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = ""
+inside = "/media"
+title = "Media to check"
+required = true
+read_only = true
+[[app.folders]]
+outside = "{data}"
+inside = "/etc/checkrr"
+title = "Settings and database"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "checkrr.yaml"
+text = """
+lang: "en-us"
+checkrr:
+  checkpath:
+    - "/media/"
+  database: /etc/checkrr/checkrr.db
+  csvfile: "/etc/checkrr/badfiles.csv"
+  cron: "@daily"
+  ignorehidden: true
+  requireaudio: true
+  ffprobe: true
+  ignoreexts:
+    - .txt
+    - .nfo
+    - .nzb
+    - .url
+    - .srt
+    - .jpg
+    - .png
+logs:
+  stdout:
+    out: stdout
+    formatter: default
+webserver:
+  port: 8585
+  tls: false
+  baseurl: "/"
+"""

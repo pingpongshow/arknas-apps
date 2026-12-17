@@ -1,0 +1,49 @@
+title = "librespot"
+kind = "Media"
+about = "librespot makes the server a Spotify Connect speaker: pick it in the Spotify app and it plays through the server's sound card or USB DAC."
+note = "Uses host networking, which Spotify Connect needs for the app to find it. Needs Spotify Premium."
+maker = "GioF71"
+licence = "Apache-2.0"
+source = "https://github.com/GioF71/librespot-docker"
+docs = "https://github.com/GioF71/librespot-docker#readme"
+
+[app]
+network = "host"
+image = "giof71/librespot:latest"
+[app.pages]
+project = "https://github.com/librespot-org/librespot"
+[[app.devices]]
+outside = "/dev/snd"
+inside = "/dev/snd"
+title = "Sound cards"
+[[app.folders]]
+outside = "{data}"
+inside = "/data/system-cache"
+title = "Cache"
+advanced = true
+[[app.variables]]
+name = "DEVICE_NAME"
+value = "ArkNAS"
+title = "Speaker name"
+[[app.variables]]
+name = "BACKEND"
+value = "alsa"
+title = "Audio output"
+advanced = true
+[[app.variables]]
+name = "DEVICE"
+value = ""
+title = "ALSA device"
+help = "Empty for the default sound card, or such as hw:1,0."
+advanced = true
+[[app.variables]]
+name = "BITRATE"
+value = "320"
+title = "Bitrate"
+choices = ["96", "160", "320"]
+advanced = true
+[[app.variables]]
+name = "INITIAL_VOLUME"
+value = "75"
+title = "Starting volume"
+advanced = true

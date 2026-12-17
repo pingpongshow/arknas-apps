@@ -1,0 +1,41 @@
+title = "keepIT"
+kind = "Files"
+about = "Notes and checklists shared between people, with live sync, search, reminders, photos and public links, plus an Android app that works offline."
+note = "The first visit makes your account; turn off sign-up below once everyone has one."
+maker = "Richy1989"
+licence = "MIT"
+source = "https://github.com/Richy1989/keepIT"
+docs = "https://github.com/Richy1989/keepIT#readme"
+
+[app]
+image = "richy1989/keepit:latest"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://github.com/Richy1989/keepIT"
+[[app.ports]]
+outside = 8080
+inside = 80
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database and media"
+advanced = true
+[[app.variables]]
+name = "Jwt__Key"
+value = "{secret}"
+title = "Sign-in secret"
+secret = true
+required = true
+advanced = true
+[[app.variables]]
+name = "App__AllowRegistration"
+value = "true"
+title = "Allow sign-up"
+choices = ["true", "false"]
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

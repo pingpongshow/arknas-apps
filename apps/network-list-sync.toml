@@ -1,0 +1,38 @@
+title = "Network List Sync"
+kind = "Server"
+about = "Keeps firewall address groups in sync: combines DNS names, fixed CIDRs and IP feeds from URLs into scheduled sync jobs, with a web page."
+maker = "mstrhakr"
+licence = "MIT"
+source = "https://github.com/mstrhakr/network-list-sync"
+docs = "https://github.com/mstrhakr/network-list-sync#readme"
+
+[app]
+image = "ghcr.io/mstrhakr/network-list-sync:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/mstrhakr/network-list-sync"
+[[app.ports]]
+outside = 8080
+inside = 8080
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Config"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User ID"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group ID"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
