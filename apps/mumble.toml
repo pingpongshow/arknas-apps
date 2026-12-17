@@ -7,7 +7,7 @@ maker = "Mumble"
 licence = "BSD-3-Clause"
 source = "https://github.com/mumble-voip/mumble-docker"
 docs = "https://www.mumble.info/documentation/"
-needs = ["An open port in your router, if people from outside should join too."]
+needs = ["People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "mumblevoip/mumble-server:latest"

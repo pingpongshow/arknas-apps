@@ -1,7 +1,7 @@
 title = "slskdN"
 kind = "Downloads"
 about = "A Soulseek web client, a feature-rich fork of slskd: replaces stuck downloads, adds a mesh between users and more."
-note = "Forward port 50300 on your router for incoming connections. Change the default page password."
+note = "Works without an open port, with fewer peers. Change the default page password."
 show = ["SLSKD_PASSWORD"]
 maker = "snapetech"
 licence = "AGPL-3.0"

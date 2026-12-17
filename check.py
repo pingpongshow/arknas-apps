@@ -184,6 +184,8 @@ def readable(f, x):
         bad(f, "names are small letters, digits and -")
     if set(x) - APP:
         bad(f, f"{sorted(set(x) - APP)} isn't known")
+    if "arknas" in x and not (isinstance(x["arknas"], str) and re.fullmatch(r"[0-9]{1,4}(\.[0-9]{1,4}){0,3}", x["arknas"])):
+        bad(f, "arknas is a version such as 0.3.5")
     if not x.get("title") or not x.get("about"):
         bad(f, "it needs a title and what it is about")
     if x.get("kind") not in KINDS:
@@ -420,7 +422,7 @@ def lint(f, x):
         say("secret-shared", f"the secret #{n} has to stand alone as one of its values, so that it can be kept")
 
 
-APP = {"title", "kind", "about", "note", "finish", "setup", "show", "maker", "packer", "licence", "source", "docs", "help", "good", "needs", "app", "group", "files", "owners"}
+APP = {"arknas", "title", "kind", "about", "note", "finish", "setup", "show", "maker", "packer", "licence", "source", "docs", "help", "good", "needs", "app", "group", "files", "owners"}
 GROUP = {"project", "env", "compose", "asks", "icons", "no_page"}
 for f in sorted((ROOT / "apps").glob("*.toml")):
     x = read(f)

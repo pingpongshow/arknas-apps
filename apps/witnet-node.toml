@@ -1,7 +1,7 @@
 title = "Witnet node"
 kind = "Server"
 about = "A full node of Witnet, a decentralised oracle network that brings outside data to smart contracts; it can also take part in mining and data requests."
-note = "Its chain data downloads at first start; open port 21337 on the router for other nodes to reach it."
+note = "Its chain data downloads at first start. Works without an open port, with fewer peers."
 maker = "Witnet"
 licence = "GPL-3.0"
 source = "https://github.com/witnet/witnet-rust"

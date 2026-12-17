@@ -7,7 +7,7 @@ packer = "docker-steamcmd-server"
 licence = "The game's own licence"
 source = "https://github.com/ich777/docker-steamcmd-server/tree/vein"
 docs = "https://github.com/ich777/docker-steamcmd-server/tree/vein#readme"
-needs = ["An open port in your router, if people from outside should play too."]
+needs = ["People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "ghcr.io/ich777/steamcmd:vein"

@@ -1,7 +1,7 @@
 title = "Traefik"
 kind = "Server"
 about = "Gives web pages of programs names and https, and passes each request on to the right container."
-note = "It can control Docker on this server. It reads Docker itself, to find containers with Traefik's labels, and could control Docker through that. The server keeps ports 80 and 443, so Traefik takes 8000 and 8443; forward 80 and 443 from your router to these. Its dashboard has no password."
+note = "It can control Docker on this server. It reads Docker itself, to find containers with Traefik's labels, and could control Docker through that. The server keeps ports 80 and 443, so Traefik takes 8000 and 8443. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk. Its dashboard has no password."
 maker = "Traefik Labs"
 licence = "MIT"
 source = "https://github.com/traefik/traefik"

@@ -1,7 +1,7 @@
 title = "Corvus"
 kind = "Server"
 about = "A reverse proxy with free Let's Encrypt certificates, as easy as Nginx Proxy Manager, plus attack blocking (WAF rules, auto-bans, rate limits, a browser challenge), access queues and live traffic."
-note = "The admin console is HTTPS with its own certificate at first. The one-time setup token is in its log. Forward your router's ports 80 and 443 to the site ports."
+note = "The admin console is HTTPS with its own certificate at first. The one-time setup token is in its log. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk."
 maker = "corvus-gateway"
 licence = "Apache-2.0"
 source = "https://github.com/corvus-gateway/corvus"

@@ -7,7 +7,7 @@ packer = "ich777"
 licence = "MIT"
 source = "https://github.com/ich777/docker-lunamultiplayer-ksp"
 docs = "https://github.com/LunaMultiplayer/LunaMultiplayer/wiki"
-needs = ["An open port in your router, if people from outside should play too."]
+needs = ["People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "ich777/lunamultiplayer-ksp:latest"

@@ -1,12 +1,12 @@
 title = "Tor obfs4 bridge"
 kind = "Server"
 about = "Runs a Tor bridge, which helps people in censored countries reach the open internet, hidden as ordinary traffic."
-note = "Both ports must be open in your router, with the same numbers outside. A bridge is not an exit: traffic does not leave the Tor network from your address."
+note = "It only helps others if both ports are reachable from the internet, with the same numbers outside; that is at your own risk. A bridge is not an exit: traffic does not leave the Tor network from your address."
 maker = "The Tor Project"
 licence = "BSD-3-Clause"
 source = "https://gitlab.torproject.org/tpo/anti-censorship/docker-obfs4-bridge"
 docs = "https://community.torproject.org/relay/setup/bridge/docker/"
-needs = ["Two ports open in your router."]
+needs = ["Both ports reachable from the internet, at your own risk."]
 
 [app]
 image = "thetorproject/obfs4-bridge:latest"

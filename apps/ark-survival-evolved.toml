@@ -8,7 +8,7 @@ packer = "Mainfrezzer"
 licence = "No licence given"
 source = "https://github.com/Mainfrezzer/ase-docker"
 docs = "https://github.com/Mainfrezzer/ase-docker#readme"
-needs = ["At least 8 GB of memory.", "An open port in your router, if people from outside should play too."]
+needs = ["At least 8 GB of memory.", "People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "ghcr.io/mainfrezzer/ase-docker:latest"

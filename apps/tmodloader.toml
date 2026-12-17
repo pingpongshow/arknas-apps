@@ -8,7 +8,7 @@ packer = "tmodloader1.4"
 licence = "The game's own licence"
 source = "https://github.com/JACOBSMILE/tmodloader1.4"
 docs = "https://github.com/JACOBSMILE/tmodloader1.4#readme"
-needs = ["An open port in your router, if people from outside should play too."]
+needs = ["People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "jacobsmile/tmodloader1.4:latest"

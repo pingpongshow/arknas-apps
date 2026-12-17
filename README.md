@@ -84,6 +84,7 @@ advanced = true
 | `licence`, `source`, `docs`, `help` | Its licence, and where its code, manual and help are |
 | `good` | It's shown among those to begin with |
 | `needs` | What it needs, in short sentences |
+| `arknas` | The lowest ArkNAS version it needs, such as `"0.3.5"`; older ones list it as needing a newer ArkNAS |
 | `[app]` | The container: `image`, `web` (its page), `network`, `ports`, `folders`, `variables`, `devices`, `labels`, `command`, `options`, `restart`; and `user`, `port_ranges` below |
 | `[group]` | Instead of `[app]`, several containers: `compose` (a Compose file), `env` (its values), `project` (its home page), `asks` (values the owner gives), `icons` (pictures of single containers), `no_page` |
 | `[[files]]` | Starting files: `path` below the program's own folder, `text`, and `owner` and `mode` if needed |

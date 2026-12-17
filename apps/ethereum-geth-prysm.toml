@@ -1,7 +1,7 @@
 title = "Ethereum node (Geth and Prysm)"
 kind = "Server"
 about = "A full Ethereum mainnet node of your own: Geth as the execution client and Prysm as the consensus client, paired by a shared secret, with a JSON-RPC address for wallets and tools on your network."
-note = "It is two containers that belong together. It needs a fast SSD with at least 2 TB free and takes a day or more to sync; Prysm starts from a checkpoint. Forward ports 30303 and 13000 TCP and 12000 UDP in your router for good peering. Wallets on your network use port 8545."
+note = "It is two containers that belong together. It needs a fast SSD with at least 2 TB free and takes a day or more to sync; Prysm starts from a checkpoint. Works without an open port, with fewer peers. Wallets on your network use port 8545."
 maker = "Ethereum Foundation and Prysmatic Labs"
 licence = "LGPL-3.0 and GPL-3.0"
 source = "https://github.com/ethereum/go-ethereum"

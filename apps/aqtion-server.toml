@@ -6,7 +6,7 @@ maker = "AQtion"
 licence = "GPL-2.0"
 source = "https://github.com/actionquake/distrib"
 docs = "https://github.com/actionquake/distrib/blob/main/server/README.md"
-needs = ["An open port in your router, if people from outside should play too."]
+needs = ["People outside your home join over Tailscale; don't open ports in your router."]
 
 [group]
 no_page = true

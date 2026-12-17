@@ -7,7 +7,7 @@ maker = "Kaleb Efflandt"
 licence = "GPL-3.0"
 source = "https://github.com/macarooni-man/auto-mcs"
 docs = "https://hub.docker.com/r/macarooniman/auto-mcs"
-needs = ["An open port in your router, if people from outside should play too."]
+needs = ["People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "macarooniman/auto-mcs:latest"

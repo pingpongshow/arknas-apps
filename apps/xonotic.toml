@@ -7,7 +7,7 @@ packer = "ich777"
 licence = "GPL-3.0"
 source = "https://github.com/ich777/docker-xonotic-server"
 docs = "https://github.com/ich777/docker-xonotic-server#readme"
-needs = ["An open port in your router, if people from outside should play too."]
+needs = ["People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "ich777/xonotic:latest"

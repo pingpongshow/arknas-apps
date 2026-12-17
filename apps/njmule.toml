@@ -1,7 +1,7 @@
 title = "njMule"
 kind = "Downloads"
 about = "A modern client for the eD2K and Kad file-sharing networks, compatible with eMule, with a password-protected web page and a remote-control API."
-note = "Sign in with the password in its settings; to change it later, edit webui_password.txt in its folder. Forward ports 4662 TCP and 4672 UDP in your router for a High ID."
+note = "Sign in with the password in its settings; to change it later, edit webui_password.txt in its folder. Works without an open port, with a low ID."
 show = ["WEBUI_PASSWORD"]
 maker = "njMule"
 licence = "GPL-3.0"

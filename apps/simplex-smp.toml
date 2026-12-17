@@ -7,7 +7,7 @@ maker = "SimpleX Chat"
 licence = "AGPL-3.0"
 source = "https://github.com/simplex-chat/simplexmq"
 docs = "https://github.com/simplex-chat/simplexmq#readme"
-needs = ["An open port in your router, for use from outside."]
+needs = ["Devices outside your home reach it over Tailscale; exposing it is at your own risk."]
 
 [app]
 image = "simplexchat/smp-server:latest"

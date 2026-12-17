@@ -1,7 +1,7 @@
 title = "NuviraHub Pro Server"
 kind = "Server"
 about = "The NuviraHub Pro server for teams: the regular remote desktop server plus shared address books, accounts and roles, and a web console."
-note = "Paid; without a licence key only the regular server parts run. Forward port 21116 (UDP and TCP). If the admin password is empty, one is written to its log."
+note = "Paid; without a licence key only the regular server parts run. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk. If the admin password is empty, one is written to its log."
 maker = "nuvira-hub"
 licence = "Proprietary"
 source = "https://github.com/nuvira-hub/nuvira"

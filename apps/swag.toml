@@ -1,7 +1,7 @@
 title = "SWAG"
 kind = "Server"
 about = "A web server and reverse proxy (Nginx) that gets and renews free certificates by itself, with ready-made settings for many programs and fail2ban."
-note = "The server keeps ports 80 and 443, so it takes 4480 and 4445; forward 80 and 443 from your router to these. Proxy settings for your programs go into its folder, below nginx/proxy-confs."
+note = "The server keeps ports 80 and 443, so it takes 4480 and 4445. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk. Proxy settings for your programs go into its folder, below nginx/proxy-confs."
 maker = "LinuxServer.io"
 licence = "GPL-3.0"
 source = "https://github.com/linuxserver/docker-swag"

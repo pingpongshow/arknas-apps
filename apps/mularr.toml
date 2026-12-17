@@ -1,7 +1,7 @@
 title = "Mularr"
 kind = "Downloads"
 about = "aMule with a retro-styled web page, plus an API that lets Sonarr and Radarr search and download over eD2k and Kad, with Telegram notices."
-note = "Sign in with the name and password set here. Forward the eD2k ports 4663 (TCP) and 4673 (UDP) on your router for a high ID."
+note = "Sign in with the name and password set here. Works without an open port, with a low ID."
 show = ["AUTH_PASSWORD", "API_KEY"]
 maker = "joecarl"
 licence = "MIT"

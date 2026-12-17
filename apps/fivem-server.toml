@@ -7,7 +7,7 @@ packer = "ich777"
 licence = "Proprietary, free"
 source = "https://github.com/ich777/docker-fivem-server"
 docs = "https://docs.fivem.net/docs/server-manual/setting-up-a-server/"
-needs = ["An open port in your router, if people from outside should play too."]
+needs = ["People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "ghcr.io/ich777/fivemserver:latest"

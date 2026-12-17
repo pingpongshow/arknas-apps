@@ -7,7 +7,7 @@ packer = "PhasecoreX"
 licence = "The game's own licence"
 source = "https://github.com/PhasecoreX/docker-ut2004-server"
 docs = "https://github.com/PhasecoreX/docker-ut2004-server#readme"
-needs = ["An open port in your router, if people from outside should play too."]
+needs = ["People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "phasecorex/ut2004-server:latest"

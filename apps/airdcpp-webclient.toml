@@ -1,7 +1,7 @@
 title = "AirDC++ Web Client"
 kind = "Downloads"
 about = "Shares and downloads files in Direct Connect (ADC and NMDC) hubs, run from a web page."
-note = "Sign in as admin with the password password, then change it. Open port 21248 in your router for active mode."
+note = "Sign in as admin with the password password, then change it. Works without an open port, in passive mode."
 maker = "AirDC++"
 packer = "gangefors"
 licence = "GPL-2.0"

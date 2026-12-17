@@ -8,7 +8,7 @@ packer = "indifferentbroccoli"
 licence = "The game's own licence"
 source = "https://github.com/indifferentbroccoli/projectzomboid-server-docker"
 docs = "https://github.com/indifferentbroccoli/projectzomboid-server-docker#readme"
-needs = ["At least 4 GB of memory, 8 GB or more is better.", "An open port in your router, if people from outside should play too."]
+needs = ["At least 4 GB of memory, 8 GB or more is better.", "People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "indifferentbroccoli/projectzomboid-server-docker:latest"

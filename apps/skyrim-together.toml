@@ -6,7 +6,7 @@ maker = "Tilted Phoques"
 licence = "GPL-3.0"
 source = "https://github.com/tiltedphoques/TiltedEvolution"
 docs = "https://wiki.tiltedphoques.com/tilted-online/"
-needs = ["An open port in your router, if people from outside should play too."]
+needs = ["People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "tiltedphoques/st-reborn-server:latest"

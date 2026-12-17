@@ -1,7 +1,7 @@
 title = "Caddy"
 kind = "Server"
 about = "A web server that gets https certificates by itself, and can pass requests on to your programs."
-note = "At first it shows a page of its own. For your sites, put a Caddyfile into a folder and add that folder at /etc/caddy. The server keeps ports 80 and 443, so Caddy takes 8000 and 8443; forward 80 and 443 from your router to these."
+note = "At first it shows a page of its own. For your sites, put a Caddyfile into a folder and add that folder at /etc/caddy. The server keeps ports 80 and 443, so Caddy takes 8000 and 8443. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk."
 maker = "Caddy"
 licence = "Apache-2.0"
 source = "https://github.com/caddyserver/caddy"

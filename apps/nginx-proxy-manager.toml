@@ -1,7 +1,7 @@
 title = "Nginx Proxy Manager"
 kind = "Server"
 about = "Gives web pages of your programs names and https certificates, set up on a simple web page."
-note = "The server keeps ports 80 and 443, so it takes 8000 and 8443; forward 80 and 443 from your router to these. Its admin page is on port 81; the first visit makes the administrator."
+note = "The server keeps ports 80 and 443, so it takes 8000 and 8443. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk. Its admin page is on port 81; the first visit makes the administrator."
 maker = "jc21"
 licence = "MIT"
 source = "https://github.com/NginxProxyManager/nginx-proxy-manager"

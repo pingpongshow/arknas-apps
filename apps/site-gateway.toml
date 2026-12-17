@@ -1,7 +1,7 @@
 title = "Site Gateway"
 kind = "Server"
 about = "A reverse proxy and site manager built on Caddy, with a web page for proxy hosts, redirects, static sites and automatic certificates."
-note = "The server keeps ports 80 and 443, so it takes 8000 and 8443; forward 80 and 443 from your router to these. Sign in with the admin user and password set here."
+note = "The server keeps ports 80 and 443, so it takes 8000 and 8443. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk. Sign in with the admin user and password set here."
 show = ["ADMIN_PASSWORD"]
 maker = "mfwadejr"
 licence = "MIT"

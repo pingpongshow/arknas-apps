@@ -8,7 +8,7 @@ packer = "indifferentbroccoli"
 licence = "The game's own licence"
 source = "https://github.com/indifferentbroccoli/runescape-dragonwilds-server-docker"
 docs = "https://github.com/indifferentbroccoli/runescape-dragonwilds-server-docker#readme"
-needs = ["An open port in your router, if people from outside should play too."]
+needs = ["People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "indifferentbroccoli/runescape-dragonwilds-server-docker:latest"

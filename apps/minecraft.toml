@@ -6,7 +6,7 @@ packer = "itzg"
 licence = "Minecraft's own licence"
 source = "https://github.com/itzg/docker-minecraft-server"
 docs = "https://docker-minecraft-server.readthedocs.io"
-needs = ["About 2 GB of memory, and more for many players.", "An open port in your router, if people from outside should play too."]
+needs = ["About 2 GB of memory, and more for many players.", "People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "itzg/minecraft-server:latest"

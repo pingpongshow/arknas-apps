@@ -1,7 +1,7 @@
 title = "OpenConnect VPN server"
 kind = "Server"
 about = "An SSL VPN server (ocserv) that OpenConnect and Cisco Secure Client (AnyConnect) apps connect to over TLS, with a UDP channel for speed."
-note = "Add users with ocpasswd -c /config/ocpasswd NAME in its console, forward port 4443 TCP and UDP in your router, and connect with the certificate pin the log prints."
+note = "Add users with ocpasswd -c /config/ocpasswd NAME in its console and connect with the certificate pin the log prints. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk."
 maker = "MarkusMcNugen"
 licence = "GPL-3.0"
 source = "https://github.com/MarkusMcNugen/docker-openconnect"

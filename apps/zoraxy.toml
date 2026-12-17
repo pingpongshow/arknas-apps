@@ -1,7 +1,7 @@
 title = "Zoraxy"
 kind = "Server"
 about = "A reverse proxy with a web page: sends your domains to your programs, with certificates, access rules, statistics and uptime checks."
-note = "Point your router's ports 80 and 443 at 8175 and 8450. The first visit to its admin page makes the account."
+note = "It takes 8175 and 8450 for 80 and 443. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk. The first visit to its admin page makes the account."
 maker = "Zoraxy"
 licence = "AGPL-3.0"
 source = "https://github.com/tobychui/zoraxy"

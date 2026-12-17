@@ -6,7 +6,7 @@ maker = "TeamSpeak"
 licence = "TeamSpeak's own licence"
 source = "https://github.com/teamspeak/teamspeak6-server"
 docs = "https://github.com/teamspeak/teamspeak6-server#readme"
-needs = ["An open port in your router, if people from outside should join too."]
+needs = ["People outside your home join over Tailscale; don't open ports in your router."]
 
 [app]
 image = "teamspeaksystems/teamspeak6-server:latest"

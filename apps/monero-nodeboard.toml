@@ -1,7 +1,7 @@
 title = "Monero Nodeboard"
 kind = "Server"
 about = "A Monero full node together with a dashboard showing sync, peers, blocks and network state, so your wallets can use your own node."
-note = "The blockchain needs over 250 GB. Wallets on the home network connect to port 18081. Public node opens the restricted RPC port 18089 to others; forward it on your router for that."
+note = "The blockchain needs over 250 GB. Wallets on the home network connect to port 18081. Public node opens the restricted RPC port 18089, which only serves devices on your network or on Tailscale unless you expose it; that is at your own risk."
 maker = "jnbarlow"
 licence = "MIT"
 source = "https://github.com/jnbarlow/monero-nodeboard"

@@ -1,7 +1,7 @@
 title = "coturn"
 kind = "Server"
 about = "A TURN and STUN server, which lets video calls and other WebRTC programs (Nextcloud Talk, Matrix, Jitsi) connect through routers and firewalls."
-note = "Forward ports 3480 and 49160-49415 from your router. Programs use the shared secret made up for you; set realm to your domain in turnserver.conf. Behind a router, add external-ip there."
+note = "It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk. Programs use the shared secret made up for you; set realm to your domain in turnserver.conf. Behind a router, add external-ip there."
 maker = "coturn"
 licence = "BSD-3-Clause"
 source = "https://github.com/coturn/coturn"

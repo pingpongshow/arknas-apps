@@ -23,7 +23,7 @@ outside = 50300
 inside = 50300
 protocol = "tcp"
 title = "For other people"
-help = "Searches work better if your router passes it on."
+help = "Works without an open port, with fewer peers."
 [[app.folders]]
 outside = "{data}"
 inside = "/app"
