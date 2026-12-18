@@ -36,7 +36,11 @@ services:
       DB_PASSWORD: ${PASSWORD}
       DB_DATABASE_NAME: immich
       REDIS_HOSTNAME: cache
-    depends_on: [database, cache]
+    depends_on:
+      database:
+        condition: service_healthy
+      cache:
+        condition: service_started
     restart: unless-stopped
   machine-learning:
     image: ghcr.io/immich-app/immich-machine-learning:release
