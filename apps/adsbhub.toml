@@ -1,0 +1,36 @@
+title = "ADSBHub Feeder"
+kind = "Home"
+about = "Shares aircraft positions from your own ADS-B receiver with ADSBHub, an exchange where feeders get the shared data of all stations in return. It reads the SBS data of a receiver such as ADS-B Ultrafeeder and sends it on with your station key. It is small and has no page of its own."
+note = "It needs no stick of its own: it reads SBS data from an ADS-B receiver at port 30003, such as ADS-B Ultrafeeder on this server. It sends your aircraft data to adsbhub.org. Get a station key first as adsbhub.org/howtofeed.php says: make a station with feeder type Linux, data protocol SBS and station mode Client, and copy its dynamic IP key."
+maker = "ADSBHub"
+packer = "SDR Enthusiasts"
+licence = "No licence given"
+source = "https://github.com/sdr-enthusiasts/docker-adsbhub"
+docs = "https://github.com/sdr-enthusiasts/docker-adsbhub#readme"
+needs = ["An ADS-B receiver such as ADS-B Ultrafeeder."]
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-adsbhub:latest"
+[app.pages]
+project = "https://www.adsbhub.org"
+[[app.variables]]
+name = "SBSHOST"
+value = "{host}"
+title = "Receiver address"
+required = true
+[[app.variables]]
+name = "SBSPORT"
+value = "30003"
+title = "Receiver SBS port"
+advanced = true
+[[app.variables]]
+name = "CLIENTKEY"
+value = ""
+title = "Station key"
+secret = true
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

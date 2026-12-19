@@ -1,0 +1,87 @@
+title = "RadarVirtuel Feeder"
+kind = "Home"
+about = "Shares aircraft positions from your own ADS-B receiver with RadarVirtuel, a flight tracking site run by AdsbNetwork. It reads the Beast data of a receiver such as ADS-B Ultrafeeder and sends it on, with MLAT for aircraft that don't send their position. Your station gets its own page on radarvirtuel.com."
+note = "It needs no stick of its own: it reads from an ADS-B receiver at port 30005, such as ADS-B Ultrafeeder on this server. It sends your aircraft data, antenna position, name and email address to radarvirtuel.com. No sign-up is needed first: after the first start, find the claim link in its log at Docker and open it to claim your station. Its station id is kept in its folder, so keep that folder when you move the server."
+maker = "AdsbNetwork"
+packer = "SDR Enthusiasts"
+licence = "Proprietary, free to use"
+source = "https://github.com/sdr-enthusiasts/docker-radarvirtuel"
+docs = "https://github.com/sdr-enthusiasts/docker-radarvirtuel#readme"
+needs = ["An ADS-B receiver such as ADS-B Ultrafeeder."]
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-radarvirtuel:latest"
+options = "--tmpfs /tmp:rw,nosuid,nodev,noexec,relatime"
+[app.pages]
+project = "https://www.radarvirtuel.com"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Station id"
+advanced = true
+[[app.folders]]
+outside = "/proc/cpuinfo"
+inside = "/host/cpuinfo"
+title = "Processor details, for a lasting station id"
+read_only = true
+advanced = true
+[[app.variables]]
+name = "BEASTHOST"
+value = "{host}"
+title = "Receiver address"
+required = true
+[[app.variables]]
+name = "BEASTPORT"
+value = "30005"
+title = "Receiver port"
+advanced = true
+[[app.variables]]
+name = "RV_CONTRIB_NAME"
+value = ""
+title = "Your name"
+help = "Letters, digits, spaces, @, _, . and - only."
+required = true
+[[app.variables]]
+name = "RV_CONTRIB_EMAIL"
+value = ""
+title = "Your email address"
+required = true
+[[app.variables]]
+name = "LAT"
+value = ""
+title = "Antenna latitude"
+required = true
+[[app.variables]]
+name = "LON"
+value = ""
+title = "Antenna longitude"
+required = true
+[[app.variables]]
+name = "ALT_M"
+value = ""
+title = "Antenna altitude in metres"
+help = "A number without unit, such as 45."
+required = true
+[[app.variables]]
+name = "ENABLE_MLAT"
+value = ""
+title = "MLAT"
+help = "Empty leaves it on; off switches it off."
+advanced = true
+[[app.variables]]
+name = "RV_STATION_UID"
+value = ""
+title = "Station UID"
+help = "Only to keep the station of an earlier installation: the UID from its station_uid.txt."
+advanced = true
+[[app.variables]]
+name = "VERBOSE"
+value = "off"
+title = "Detailed log"
+choices = ["off", "on"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

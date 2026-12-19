@@ -1,0 +1,84 @@
+title = "dump978 (UAT)"
+kind = "Home"
+about = "Receives UAT aircraft positions on 978 MHz with a second RTL-SDR USB stick, as used by small aircraft in the USA. It shows them on its own SkyAware978 map and passes them on to ADS-B Ultrafeeder, PiAware and other feeders on this server. Gain can be tuned on its own over the first hours."
+note = "UAT is only used in the USA. It needs its own RTL-SDR stick with an antenna for 978 MHz, next to the 1090 MHz stick of your ADS-B receiver: each stick can only be used by one app at a time, so give each stick its own serial number (with rtl_eeprom, one stick plugged in at a time) and enter this one's below. To feed it on, add adsb,SERVER,30978,uat_in to the Feeds of ADS-B Ultrafeeder, or set UAT_RECEIVER_TYPE=relay and UAT_RECEIVER_HOST to this server at PiAware. The map is at /skyaware978 on its page."
+maker = "FlightAware"
+packer = "SDR Enthusiasts"
+licence = "BSD-2-Clause"
+source = "https://github.com/sdr-enthusiasts/docker-dump978"
+docs = "https://github.com/sdr-enthusiasts/docker-dump978#readme"
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-dump978:latest"
+web = "http://[IP]:[PORT:80]/skyaware978/"
+options = "--device-cgroup-rule 'c 189:* rwm' --tmpfs /run:exec,size=64M --tmpfs /tmp:size=64M --tmpfs /var/log:size=32M"
+[app.pages]
+project = "https://github.com/flightaware/dump978"
+[[app.ports]]
+outside = 30980
+inside = 80
+protocol = "tcp"
+title = "Map, instead of 80"
+[[app.ports]]
+outside = 30978
+inside = 30978
+protocol = "tcp"
+title = "Raw UAT output, for Ultrafeeder and PiAware"
+[[app.ports]]
+outside = 30979
+inside = 30979
+protocol = "tcp"
+title = "Decoded JSON output"
+advanced = true
+[[app.ports]]
+outside = 37982
+inside = 37982
+protocol = "tcp"
+title = "Beast output, for readsb (beast_in)"
+advanced = true
+[[app.folders]]
+outside = "{data}/globe_history"
+inside = "/var/globe_history"
+title = "Gain tuning data"
+advanced = true
+[[app.variables]]
+name = "DUMP978_RTLSDR_DEVICE"
+value = ""
+title = "Stick serial number"
+help = "The serial number of the 978 MHz stick, such as 00000978, so that it doesn't take the stick of your ADS-B receiver."
+required = true
+[[app.variables]]
+name = "LAT"
+value = ""
+title = "Antenna latitude"
+help = "Only for range statistics."
+[[app.variables]]
+name = "LON"
+value = ""
+title = "Antenna longitude"
+help = "Only for range statistics."
+[[app.variables]]
+name = "DUMP978_SDR_GAIN"
+value = "autogain"
+title = "Gain"
+help = "autogain tunes it over the first hours, or a number in dB such as 42.1."
+advanced = true
+[[app.variables]]
+name = "DUMP978_SDR_PPM"
+value = ""
+title = "Frequency correction (ppm)"
+advanced = true
+[[app.variables]]
+name = "DUMP978_DEVICE_TYPE"
+value = "rtlsdr"
+title = "Receiver kind"
+choices = ["rtlsdr", "stratuxv3"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/bus/usb"
+title = "USB, for the radio stick"

@@ -1,0 +1,57 @@
+title = "OpenWebRX+"
+kind = "Home"
+about = "A radio receiver in the web browser: tune an RTL-SDR or other SDR stick and listen to AM, FM, SSB and digital modes, with a live waterfall. It decodes many signals itself, such as APRS, FT8, ADS-B, AIS, ACARS, POCSAG pagers, weather sensors and SSTV pictures, and shows them on a map. Several people can listen at once, each on their own frequency within the stick's range."
+note = "It needs an SDR stick, such as an RTL-SDR, with an antenna for the bands you want, and each stick can only be used by one app at a time: sticks used by OpenWebRX+ can't feed ADS-B or AIS at the same time. Sign in at Settings on its page as admin with the password shown after it's installed, then add your sticks under SDR devices and profiles. Its page is open to anyone who can reach this server."
+show = ["OPENWEBRX_ADMIN_PASSWORD"]
+maker = "luarvique"
+packer = "0xAF"
+licence = "AGPL-3.0"
+source = "https://github.com/luarvique/openwebrx"
+docs = "https://fms.komkon.org/OWRX/"
+help = "https://github.com/0xAF/openwebrxplus-docker-builder/blob/main/docker.md"
+
+[app]
+image = "slechev/openwebrxplus:latest"
+web = "http://[IP]:[PORT:8073]/"
+options = "--device-cgroup-rule 'c 189:* rwm' --tmpfs /tmp:mode=1777"
+[app.pages]
+project = "https://fms.komkon.org/OWRX/"
+[[app.ports]]
+outside = 8073
+inside = 8073
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/etc"
+inside = "/etc/openwebrx"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/var"
+inside = "/var/lib/openwebrx"
+title = "Receivers, users and other data"
+advanced = true
+[[app.folders]]
+outside = "{data}/plugins"
+inside = "/usr/lib/python3/dist-packages/htdocs/plugins"
+title = "Plugins"
+advanced = true
+[[app.variables]]
+name = "OPENWEBRX_ADMIN_USER"
+value = "admin"
+title = "Administrator's name"
+advanced = true
+[[app.variables]]
+name = "OPENWEBRX_ADMIN_PASSWORD"
+value = "{secret}"
+title = "Administrator's password"
+help = "Only used to make the administrator at the first start."
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/bus/usb"
+title = "USB, for the radio sticks"

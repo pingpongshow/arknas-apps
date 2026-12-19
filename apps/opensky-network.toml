@@ -1,0 +1,67 @@
+title = "OpenSky Network Feeder"
+kind = "Home"
+about = "Shares aircraft positions from your own ADS-B receiver with the OpenSky Network, a research network that keeps air traffic data for science. It reads the Beast data of a receiver such as ADS-B Ultrafeeder and sends it on under your OpenSky account. It can also take part in MLAT, which finds aircraft that don't send their position."
+note = "It needs no stick of its own: it reads from an ADS-B receiver at port 30005, such as ADS-B Ultrafeeder on this server. It sends your aircraft data and antenna position to opensky-network.org. Make an account there first and give its user name below. At the first start it gets a feeder serial number: find it in its log at Docker and put it in Feeder serial, or it gets a new one at every start."
+maker = "OpenSky Network"
+packer = "SDR Enthusiasts"
+licence = "Proprietary, free to use"
+source = "https://github.com/sdr-enthusiasts/docker-opensky-network"
+docs = "https://github.com/sdr-enthusiasts/docker-opensky-network#readme"
+needs = ["An ADS-B receiver such as ADS-B Ultrafeeder."]
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-opensky-network:latest"
+[app.pages]
+project = "https://opensky-network.org"
+[[app.variables]]
+name = "BEASTHOST"
+value = "{host}"
+title = "Receiver address"
+required = true
+[[app.variables]]
+name = "BEASTPORT"
+value = "30005"
+title = "Receiver port"
+advanced = true
+[[app.variables]]
+name = "OPENSKY_USERNAME"
+value = ""
+title = "OpenSky user name"
+required = true
+[[app.variables]]
+name = "OPENSKY_SERIAL"
+value = ""
+title = "Feeder serial"
+help = "Empty at the first start; then the number from its log, such as -1408234269."
+[[app.variables]]
+name = "LAT"
+value = ""
+title = "Antenna latitude"
+required = true
+[[app.variables]]
+name = "LONG"
+value = ""
+title = "Antenna longitude"
+required = true
+[[app.variables]]
+name = "ALT"
+value = ""
+title = "Antenna altitude in metres"
+help = "Above sea level, a number without unit, such as 100.8."
+required = true
+[[app.variables]]
+name = "ENABLE_MLAT"
+value = "false"
+title = "Join MLAT"
+choices = ["true", "false"]
+[[app.variables]]
+name = "MLAT_PRIVACY"
+value = "false"
+title = "Hide the exact position in MLAT results"
+choices = ["true", "false"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

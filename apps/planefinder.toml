@@ -1,0 +1,52 @@
+title = "Plane Finder Feeder"
+kind = "Home"
+about = "Shares aircraft positions from your own ADS-B receiver with the Plane Finder flight tracking site. It reads the Beast data of a receiver such as ADS-B Ultrafeeder or PiAware and sends it on with your share code. Its own page shows a map and statistics of what it sends, and it suits owners who already feed other sites."
+note = "It needs no stick of its own: it reads from an ADS-B receiver at port 30005, such as ADS-B Ultrafeeder on this server. It sends your aircraft data and antenna position to planefinder.net. Get a share code first at planefinder.net/sharing/create-sharecode, then claim the receiver under Account, Manage Receivers on planefinder.net."
+maker = "Plane Finder"
+packer = "SDR Enthusiasts"
+licence = "Proprietary, free to use"
+source = "https://github.com/sdr-enthusiasts/docker-planefinder"
+docs = "https://github.com/sdr-enthusiasts/docker-planefinder#readme"
+needs = ["An ADS-B receiver such as ADS-B Ultrafeeder."]
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-planefinder:latest"
+web = "http://[IP]:[PORT:30053]/"
+[app.pages]
+project = "https://planefinder.net/sharing/client"
+[[app.ports]]
+outside = 30053
+inside = 30053
+protocol = "tcp"
+title = "Feeder page"
+[[app.variables]]
+name = "BEASTHOST"
+value = "{host}"
+title = "Receiver address"
+required = true
+[[app.variables]]
+name = "BEASTPORT"
+value = "30005"
+title = "Receiver port"
+advanced = true
+[[app.variables]]
+name = "SHARECODE"
+value = ""
+title = "Share code"
+secret = true
+required = true
+[[app.variables]]
+name = "LAT"
+value = ""
+title = "Antenna latitude"
+required = true
+[[app.variables]]
+name = "LONG"
+value = ""
+title = "Antenna longitude"
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

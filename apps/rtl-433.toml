@@ -1,0 +1,76 @@
+title = "rtl_433"
+kind = "Home"
+about = "Receives wireless sensors on 433, 868 or 915 MHz with an RTL-SDR USB stick, such as weather stations, thermometers, door sensors and tyre pressure sensors. It decodes over 200 kinds of device and shows each reading live on a simple web page. Readings can go to an MQTT broker, for Home Assistant, WeeWX, Node-RED and other home programs."
+note = "It needs an RTL-SDR stick with an antenna for the band of your sensors, and each stick can only be used by one app at a time. Its settings are written to rtl_433.conf in its folder when it's installed, from the values below; change that file and restart it to change them later. MQTT goes to the broker below, such as Mosquitto on this server, with topics under rtl_433/; Home Assistant reads them with its MQTT integration, and WeeWX with an MQTT extension such as MQTTSubscribe. Put null as MQTT output to leave MQTT off. It receives only, nothing is sent to outside sites."
+maker = "rtl_433"
+packer = "hertzg"
+licence = "GPL-2.0"
+source = "https://github.com/merbanan/rtl_433"
+docs = "https://github.com/merbanan/rtl_433#readme"
+help = "https://github.com/hertzg/rtl_433_docker#readme"
+
+[app]
+image = "hertzg/rtl_433:latest"
+web = "http://[IP]:[PORT:8433]/"
+command = "-c /config/rtl_433.conf"
+options = "--device-cgroup-rule 'c 189:* rwm'"
+[app.pages]
+project = "https://github.com/merbanan/rtl_433"
+[[app.ports]]
+outside = 8433
+inside = 8433
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its settings (rtl_433.conf)"
+advanced = true
+[[app.variables]]
+name = "RTL_433_FREQUENCY"
+value = "433.92M"
+title = "Frequency"
+help = "Of your sensors: 433.92M in Europe and elsewhere, 868M in Europe, 915M in the Americas, 345M for some alarm sensors."
+choices = ["433.92M", "868M", "915M", "345M"]
+[[app.variables]]
+name = "RTL_433_DEVICE"
+value = "0"
+title = "Stick"
+help = "0 for the first stick, or : and its serial number, such as :00000433."
+advanced = true
+[[app.variables]]
+name = "RTL_433_MQTT"
+value = "mqtt://{host}:1883,retain=1"
+title = "MQTT output"
+help = "mqtt://broker:port, with ,retain=1 to keep the last reading; or null for none."
+[[app.variables]]
+name = "MQTT_USERNAME"
+value = ""
+title = "MQTT user name"
+[[app.variables]]
+name = "MQTT_PASSWORD"
+value = ""
+title = "MQTT password"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/bus/usb"
+title = "USB, for the radio stick"
+
+[[files]]
+path = "rtl_433.conf"
+text = """
+# Settings of rtl_433, read when it starts. All options are in
+# https://github.com/merbanan/rtl_433/blob/master/conf/rtl_433.example.conf
+device        {env:RTL_433_DEVICE}
+frequency     {env:RTL_433_FREQUENCY}
+convert       si
+report_meta   time:iso:tz
+output        json
+output        http:0.0.0.0:8433
+output        {env:RTL_433_MQTT}
+"""

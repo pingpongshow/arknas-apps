@@ -1,0 +1,106 @@
+title = "ShipFeeder (AIS-catcher)"
+kind = "Home"
+about = "Receives AIS position reports from ships and boats with an RTL-SDR USB stick and shows them on a live map. It runs AIS-catcher, with charts of what it hears and the track of each vessel. It can share the data with many ship tracking sites such as aiscatcher.org, MarineTraffic, VesselFinder and AISHub, for anyone in reach of a coast, port or busy river."
+note = "It needs its own RTL-SDR stick with an antenna for 162 MHz, and each stick can only be used by one app at a time: with several sticks, give each its own serial number (with rtl_eeprom, one stick plugged in at a time) and enter this one's below. Nothing is shared until you fill in a site's key or port: sharing sends your ship data to that site. A key from aiscatcher.org/addstation_ac also shows ships from other stations on your map; the other sites give you a UDP port when you sign up as a station, and its docs list many more."
+maker = "SDR Enthusiasts"
+licence = "GPL-3.0"
+source = "https://github.com/sdr-enthusiasts/docker-shipfeeder"
+docs = "https://github.com/sdr-enthusiasts/docker-shipfeeder#readme"
+
+[app]
+image = "ghcr.io/sdr-enthusiasts/docker-shipfeeder:latest"
+web = "http://[IP]:[PORT:80]/"
+options = "--device-cgroup-rule 'c 189:* rwm' --tmpfs /tmp"
+[app.pages]
+project = "https://github.com/jvde-github/AIS-catcher"
+[[app.ports]]
+outside = 8077
+inside = 80
+protocol = "tcp"
+title = "Map, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Statistics and history"
+advanced = true
+[[app.variables]]
+name = "FEEDER_LAT"
+value = ""
+title = "Antenna latitude"
+required = true
+[[app.variables]]
+name = "FEEDER_LONG"
+value = ""
+title = "Antenna longitude"
+required = true
+[[app.variables]]
+name = "STATION_NAME"
+value = ""
+title = "Station name"
+help = "Shown on its page."
+[[app.variables]]
+name = "SITESHOW"
+value = "on"
+title = "Show the station on the map"
+advanced = true
+[[app.variables]]
+name = "AISCATCHER_FEEDER_KEY"
+value = ""
+title = "aiscatcher.org sharing key"
+secret = true
+[[app.variables]]
+name = "MARINETRAFFIC_UDP_PORT"
+value = ""
+title = "MarineTraffic UDP port"
+advanced = true
+[[app.variables]]
+name = "VESSELFINDER_UDP_PORT"
+value = ""
+title = "VesselFinder UDP port"
+advanced = true
+[[app.variables]]
+name = "AISHUB_UDP_PORT"
+value = ""
+title = "AISHub UDP port"
+advanced = true
+[[app.variables]]
+name = "MYSHIPTRACKING_UDP_PORT"
+value = ""
+title = "MyShipTracking UDP port"
+advanced = true
+[[app.variables]]
+name = "SHIPXPLORER_UDP_PORT"
+value = ""
+title = "ShipXplorer UDP port"
+help = "Choose NMEA over UDP when you add coverage at shipxplorer.com."
+advanced = true
+[[app.variables]]
+name = "RTLSDR_DEVICE_SERIAL"
+value = ""
+title = "Stick serial number"
+advanced = true
+[[app.variables]]
+name = "RTLSDR_DEVICE_GAIN"
+value = ""
+title = "Gain"
+help = "Empty for 33, auto, or a number in dB."
+advanced = true
+[[app.variables]]
+name = "RTLSDR_DEVICE_PPM"
+value = ""
+title = "Frequency correction (ppm)"
+advanced = true
+[[app.variables]]
+name = "AISCATCHER_DECODER_AFC_WIDE"
+value = "on"
+title = "Wide frequency correction"
+choices = ["on", "off"]
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+[[app.devices]]
+outside = "/dev/bus/usb"
+title = "USB, for the radio stick"

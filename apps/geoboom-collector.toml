@@ -1,0 +1,111 @@
+title = "GeoBoom Collector"
+kind = "Home"
+about = "Gathers the readings of your GeoBoom stations and locates earthquakes, sonic booms, lightning and other events across several sites. Its web page shows a map of located events, each station's live view, and comparisons with public quake, lightning, buoy and weather data. It also serves research formats such as miniSEED, SeedLink and FDSN, and is for hobbyists and groups who run their own stations."
+note = "Stations are the GeoBoom Raspberry Pi HAT. Point them at this server's address and port. Set an enrolment code so that only your stations can register, and a view token to keep the page and its data private. Forwarding to a worldwide aggregator stays off until you join one on its page. By default it fetches public quake, volcano, lightning, buoy and wave data; each can be switched off. Keep the network code XX unless you have a real one from the FDSN."
+maker = "GeoBoom"
+licence = "All rights reserved"
+source = "https://github.com/pingpongshow/geoboom"
+docs = "https://github.com/pingpongshow/geoboom/tree/main/server"
+
+[app]
+image = "ghcr.io/pingpongshow/geoboom-collector:latest"
+web = "http://[IP]:[PORT:8080]/"
+[app.pages]
+project = "https://github.com/users/pingpongshow/packages/container/package/geoboom-collector"
+[[app.ports]]
+outside = 8192
+inside = 8080
+protocol = "tcp"
+title = "Web page, and where stations report"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its database and recordings"
+help = "Waveforms are kept for 90 days and events for a year, so it grows with the number of stations."
+advanced = true
+[[app.variables]]
+name = "GEOBOOM_COLLECTOR_NAME"
+value = "GeoBoom collector"
+title = "Name of the collector"
+[[app.variables]]
+name = "GEOBOOM_ENROLMENT_CODE"
+value = "{secret:len16}"
+title = "Enrolment code that stations need to register"
+help = "Give it to the owners of the stations. Empty lets any station that can reach the server register."
+empty = true
+[[app.variables]]
+name = "GEOBOOM_VIEW_TOKEN"
+value = ""
+title = "View token (empty: the page and its data are public)"
+help = "With a token, reading the page's data needs it, and the FDSN services are off."
+empty = true
+[[app.variables]]
+name = "GEOBOOM_ADMIN_TOKEN"
+value = "{secret:hex64}"
+title = "Admin token"
+help = "Needed to delete a station, rotate its key, change releases or leave an aggregator."
+secret = true
+[[app.variables]]
+name = "GEOBOOM_PUBLIC_URL"
+value = ""
+title = "Public address, such as https://geoboom.example.org"
+empty = true
+advanced = true
+[[app.variables]]
+name = "GEOBOOM_TRUST_PROXY"
+value = "false"
+title = "Behind a reverse proxy (true or false)"
+advanced = true
+[[app.variables]]
+name = "GEOBOOM_NETWORK_CODE"
+value = "XX"
+title = "FDSN network code"
+advanced = true
+[[app.variables]]
+name = "GEOBOOM_CATALOG_POLL"
+value = "5m"
+title = "How often public quake catalogs are fetched (off to stop)"
+advanced = true
+[[app.variables]]
+name = "GEOBOOM_VOLCANO_ALERTS"
+value = "true"
+title = "USGS volcano alert levels (true or false)"
+advanced = true
+[[app.variables]]
+name = "GEOBOOM_GLM"
+value = "true"
+title = "NOAA satellite lightning (true or false)"
+advanced = true
+[[app.variables]]
+name = "GEOBOOM_NDBC"
+value = "true"
+title = "NOAA buoys (true or false)"
+advanced = true
+[[app.variables]]
+name = "GEOBOOM_OPENMETEO_MARINE"
+value = "true"
+title = "Open-Meteo wave model (true or false)"
+advanced = true
+[[app.variables]]
+name = "GEOBOOM_OPENMETEO_MODEL"
+value = "true"
+title = "Open-Meteo winds (true or false)"
+advanced = true
+[[app.variables]]
+name = "GEOBOOM_RETAIN_EVENTS"
+value = "365d"
+title = "How long events are kept"
+advanced = true
+[[app.variables]]
+name = "GEOBOOM_RETAIN_WAVEFORMS"
+value = "90d"
+title = "How long recordings are kept"
+advanced = true
+[[app.variables]]
+name = "GEOBOOM_UPDATES_DISTRIBUTE"
+value = "false"
+title = "Stations get updates through this collector (true or false)"
+advanced = true
+
+[owners]
+"." = "65532:65532"

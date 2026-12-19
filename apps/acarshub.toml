@@ -1,0 +1,166 @@
+title = "ACARS Hub"
+kind = "Home"
+about = "Receives and shows the short text messages that aircraft send to the ground over ACARS and VDL Mode 2, with RTL-SDR USB sticks. Messages are decoded into readable form, kept in a searchable database, and can raise alerts on words you choose. A live map can show the aircraft next to their messages when an ADS-B receiver is on the network."
+note = "It is four containers that belong together: ACARS Hub (the web page), acars_router, and the decoders acarsdec (ACARS, around 130 MHz) and dumpvdl2 (VDL Mode 2, around 136 MHz). Each decoder needs its own RTL-SDR stick with an airband antenna, and each stick can only be used by one app at a time, so give every stick its own serial number (with rtl_eeprom, one stick plugged in at a time) and enter them below. With only one stick, leave the other serial empty and stop that decoder's container in Docker. The frequencies given are those used in North America; the ACARS Hub docs list others. Nothing is sent to outside sites; feeding airframes.io is set at acars_router, as its docs show."
+maker = "SDR Enthusiasts"
+licence = "GPL-3.0"
+source = "https://github.com/sdr-enthusiasts/docker-acarshub"
+docs = "https://github.com/sdr-enthusiasts/docker-acarshub/blob/main/Setting-Up-ACARSHub.MD"
+
+[group]
+icons = { acars_router = "acarshub", acarsdec = "acarshub", dumpvdl2 = "acarshub" }
+project = "https://github.com/sdr-enthusiasts/docker-acarshub"
+env = '''
+PORT=8074
+DATA={data}
+STATION=
+ACARS_SERIAL=
+VDLM_SERIAL=
+ACARS_FREQUENCIES=130.025;130.450;131.125;131.550
+VDLM_FREQUENCIES=136650000;136700000;136975000;136925000;136800000
+ENABLE_ADSB=false
+ADSB_URL=http://{host}:8080/data/aircraft.json
+ADSB_LAT=
+ADSB_LON=
+TZ={zone}
+'''
+compose = '''
+services:
+  acarshub:
+    image: ghcr.io/sdr-enthusiasts/docker-acarshub:latest
+    ports:
+      - "${PORT}:80"
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    volumes:
+      - ${DATA}/acars_data:/run/acars
+    tmpfs:
+      - /database:exec,size=64M
+      - /run:exec,size=64M
+      - /var/log:size=64M
+    environment:
+      TZ: ${TZ}
+      ENABLE_ACARS: "true"
+      ENABLE_VDLM: "true"
+      ACARS_CONNECTIONS: zmq://acars_router:45550
+      VDLM_CONNECTIONS: zmq://acars_router:45555
+      MIN_LOG_LEVEL: "3"
+      ENABLE_ADSB: ${ENABLE_ADSB}
+      ADSB_URL: ${ADSB_URL}
+      ADSB_LAT: ${ADSB_LAT}
+      ADSB_LON: ${ADSB_LON}
+    restart: unless-stopped
+  acars_router:
+    image: ghcr.io/sdr-enthusiasts/acars_router:latest
+    tmpfs:
+      - /run:exec,size=64M
+      - /var/log:size=64M
+    environment:
+      TZ: ${TZ}
+      AR_OVERRIDE_STATION_NAME: ${STATION}
+      AR_ENABLE_DEDUPE: "true"
+      AR_RECV_ZMQ_VDLM2: dumpvdl2:45555
+    restart: unless-stopped
+  acarsdec:
+    image: ghcr.io/sdr-enthusiasts/docker-acarsdec:latest
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    device_cgroup_rules:
+      - "c 189:* rwm"
+    tmpfs:
+      - /run:exec,size=64M
+      - /var/log:size=64M
+    environment:
+      TZ: ${TZ}
+      QUIET_LOGS: "true"
+      RTL_SERIAL: ${ACARS_SERIAL}
+      GAIN: "-10"
+      PPM: "0"
+      FREQUENCIES: ${ACARS_FREQUENCIES}
+      FEED_ID: ${STATION}-ACARS
+      OUTPUT_SERVER: acars_router
+      OUTPUT_SERVER_MODE: udp
+    depends_on:
+      - acars_router
+    restart: unless-stopped
+  dumpvdl2:
+    image: ghcr.io/sdr-enthusiasts/docker-dumpvdl2:latest
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    device_cgroup_rules:
+      - "c 189:* rwm"
+    tmpfs:
+      - /run:exec,size=64M
+      - /var/log:size=64M
+    environment:
+      TZ: ${TZ}
+      QUIET_LOGS: "true"
+      RTL_SERIAL: ${VDLM_SERIAL}
+      GAIN: "40.0"
+      PPM: "0"
+      FREQUENCIES: ${VDLM_FREQUENCIES}
+      FEED_ID: ${STATION}-VDLM2
+      VDLM_FILTER_ENABLE: "true"
+      ZMQ_MODE: server
+      ZMQ_ENDPOINT: tcp://0.0.0.0:45555
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "STATION"
+title = "Station name"
+help = "A short name for your station, in letters, digits and -, such as your initials and town: XX-TOWN."
+kind = "text"
+
+[[group.asks]]
+name = "ACARS_SERIAL"
+title = "Serial number of the ACARS stick"
+help = "Such as 00000130. Empty if you have no stick for ACARS."
+kind = "text"
+optional = true
+
+[[group.asks]]
+name = "VDLM_SERIAL"
+title = "Serial number of the VDL2 stick"
+help = "Such as 00000136. Empty if you have no stick for VDL Mode 2."
+kind = "text"
+optional = true
+
+[[group.asks]]
+name = "ACARS_FREQUENCIES"
+title = "ACARS frequencies in MHz"
+help = "Separated by ;, between 118 and 137 MHz."
+kind = "text"
+
+[[group.asks]]
+name = "VDLM_FREQUENCIES"
+title = "VDL2 frequencies in Hz"
+help = "Nine digits each, without a point, separated by ;."
+kind = "text"
+
+[[group.asks]]
+name = "ENABLE_ADSB"
+title = "Show aircraft from an ADS-B receiver"
+help = "true shows them on the live map from the address below; false leaves it off."
+kind = "text"
+
+[[group.asks]]
+name = "ADSB_URL"
+title = "Address of aircraft.json"
+help = "The aircraft.json of tar1090 or ADS-B Ultrafeeder, such as http://192.168.1.20:8080/data/aircraft.json."
+kind = "text"
+optional = true
+
+[[group.asks]]
+name = "ADSB_LAT"
+title = "Antenna latitude"
+help = "For the map's range rings."
+kind = "text"
+optional = true
+
+[[group.asks]]
+name = "ADSB_LON"
+title = "Antenna longitude"
+help = "For the map's range rings."
+kind = "text"
+optional = true
