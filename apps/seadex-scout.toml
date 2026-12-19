@@ -25,6 +25,7 @@ advanced = true
 [[app.variables]]
 name = "SONARR_URL"
 value = ""
+empty = true
 title = "Sonarr address"
 help = "Such as http://192.168.1.10:8989; empty to skip."
 [[app.variables]]
@@ -35,6 +36,7 @@ secret = true
 [[app.variables]]
 name = "RADARR_URL"
 value = ""
+empty = true
 title = "Radarr address"
 help = "Such as http://192.168.1.10:7878; empty to skip."
 [[app.variables]]

@@ -15,7 +15,7 @@ PORT=8080
 API_PORT=8000
 DATA={data}
 SHELLY_SECRET_KEY={secret}{secret}
-SHELLY_AUTH_TOKEN=
+SHELLY_AUTH_TOKEN="" # empty
 API_URL=http://{host}:8000
 '''
 compose = '''

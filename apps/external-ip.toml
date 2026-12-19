@@ -23,6 +23,7 @@ advanced = true
 [[app.variables]]
 name = "NOTIFICATION_TYPE"
 value = ""
+empty = true
 title = "Notices"
 help = "pushover, or empty for none."
 [[app.variables]]

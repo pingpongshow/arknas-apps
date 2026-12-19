@@ -40,6 +40,7 @@ title = "User"
 [[app.variables]]
 name = "UI_PASSWORD"
 value = ""
+empty = true
 title = "Password (blank for no sign-in)"
 secret = true
 [[app.variables]]

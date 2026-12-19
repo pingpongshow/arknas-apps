@@ -38,6 +38,7 @@ advanced = true
 [[app.variables]]
 name = "AI_MEMORY_LLM_PROVIDER"
 value = ""
+empty = true
 title = "AI service type"
 help = "For example anthropic, openai or openai-compat (Ollama and others); empty for none."
 advanced = true

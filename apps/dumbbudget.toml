@@ -25,6 +25,7 @@ advanced = true
 [[app.variables]]
 name = "DUMBBUDGET_PIN"
 value = ""
+empty = true
 title = "PIN"
 help = "4 to 10 digits; empty needs none."
 secret = true

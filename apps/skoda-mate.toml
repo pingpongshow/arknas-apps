@@ -25,6 +25,7 @@ advanced = true
 [[app.variables]]
 name = "MQTT_HOST"
 value = ""
+empty = true
 title = "MQTT broker"
 help = "For Home Assistant; leave empty for none."
 [[app.variables]]

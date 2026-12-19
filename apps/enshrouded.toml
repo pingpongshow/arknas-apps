@@ -31,6 +31,7 @@ title = "Server name"
 [[app.variables]]
 name = "SERVER_PASSWORD"
 value = ""
+empty = true
 title = "Server password"
 help = "Empty for a public server."
 secret = true

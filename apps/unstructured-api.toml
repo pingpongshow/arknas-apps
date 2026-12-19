@@ -20,6 +20,7 @@ title = "API"
 [[app.variables]]
 name = "UNSTRUCTURED_API_KEY"
 value = ""
+empty = true
 title = "API key"
 help = "Empty means no key."
 secret = true

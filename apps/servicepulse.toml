@@ -15,7 +15,7 @@ PORT=9094
 MQ_PORT=5673
 MQ_PASSWORD={secret}
 DATA={data}
-LICENSE=
+LICENSE="" # empty
 TZ={zone}
 '''
 compose = '''

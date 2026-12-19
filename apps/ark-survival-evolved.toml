@@ -57,6 +57,7 @@ title = "Server name"
 [[app.variables]]
 name = "SRV_PWD"
 value = ""
+empty = true
 title = "Join password"
 help = "Empty for an open server."
 secret = true

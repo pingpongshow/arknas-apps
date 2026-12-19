@@ -58,6 +58,7 @@ title = "Virtual AI Port"
 [[app.variables]]
 name = "KEYSTONE_VISION_PROVIDER"
 value = ""
+empty = true
 title = "Vision provider for event descriptions"
 help = "ollama, openai-compatible, openai or anthropic; empty for none."
 advanced = true

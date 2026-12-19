@@ -44,6 +44,7 @@ title = "Server name"
 [[app.variables]]
 name = "TM_SERVER_PASSWORD"
 value = ""
+empty = true
 title = "Join password"
 help = "Empty for an open server."
 secret = true

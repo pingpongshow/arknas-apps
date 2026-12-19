@@ -36,6 +36,7 @@ required = true
 [[app.variables]]
 name = "BRG_PIN"
 value = ""
+empty = true
 title = "Page PIN"
 help = "Empty means no PIN."
 secret = true

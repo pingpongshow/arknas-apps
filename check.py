@@ -199,6 +199,11 @@ def readable(f, x):
         bad(f, "a group needs a Compose file")
     if set(group) - GROUP:
         bad(f, f"{sorted(set(group) - GROUP)} isn't known in [group]")
+    for v in app.get("variables", []) if isinstance(app, dict) else []:
+        if "empty" in v and not isinstance(v["empty"], bool):
+            bad(f, f"empty of the value {v.get('name')} is true or false")
+        elif v.get("empty") and v.get("required"):
+            bad(f, f"the value {v.get('name')} can't be required and passed when empty")
     seen = set()
     for g in x.get("files", []):
         p, t, o = g.get("path", ""), g.get("text", ""), g.get("owner", "")
@@ -356,6 +361,11 @@ def lint(f, x):
     if "group" in x:
         env, compose = group.get("env", ""), group["compose"]
         names = env_names(env)
+        for line in env.splitlines():
+            # NAME="" # empty keeps an empty value for a program that reads it as "off"; without
+            # the quotes, Compose would pass the comment itself.
+            if re.match(r"\s*(export\s+)?[A-Za-z_][A-Za-z0-9_]*=\s*#", line):
+                say("empty", f"{line.strip()}: Compose passes the comment as the value; write NAME=\"\" # empty")
         for line in env.split("\n"):
             for m in SECRET.finditer(line):
                 if many_lines(m[1] or x["_forms"].get(m[2], ""), m[3]):

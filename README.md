@@ -87,6 +87,7 @@ advanced = true
 | `arknas` | The lowest ArkNAS version it needs, such as `"0.3.5"`; older ones list it as needing a newer ArkNAS |
 | `[app]` | The container: `image`, `web` (its page), `network`, `ports`, `folders`, `variables`, `devices`, `labels`, `command`, `options`, `restart`; and `user`, `port_ranges` below |
 | `[group]` | Instead of `[app]`, several containers: `compose` (a Compose file), `env` (its values), `project` (its home page), `asks` (values the owner gives), `icons` (pictures of single containers), `no_page` |
+| `empty = true` | At a variable: passed even when empty, as `NAME=`. Without it an empty variable isn't passed. Only where empty means something, such as "off"; ArkNAS before 0.3.5 skips the program. In a group's `env`, `NAME="" # empty` does the same (with the quotes); other empty values that the Compose file takes from `env` aren't passed |
 | `[[files]]` | Starting files: `path` below the program's own folder, `text`, and `owner` and `mode` if needed |
 | `[owners]` | Owners of its own folder (`"."`) and folders below it, such as `"db" = "999:999"` |
 

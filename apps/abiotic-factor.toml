@@ -51,6 +51,7 @@ title = "Server name"
 [[app.variables]]
 name = "SERVER_PWD"
 value = ""
+empty = true
 title = "Server password"
 help = "Empty means no password."
 [[app.variables]]

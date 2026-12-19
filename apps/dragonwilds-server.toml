@@ -46,6 +46,7 @@ title = "World name"
 [[app.variables]]
 name = "WORLD_PASSWORD"
 value = ""
+empty = true
 title = "World password"
 help = "Empty for an open world."
 secret = true

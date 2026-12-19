@@ -46,6 +46,7 @@ help = "For example http://server:8085, so the links it gives out work."
 [[app.variables]]
 name = "HW_ENCODER"
 value = ""
+empty = true
 title = "Hardware encoder"
 help = "vaapi or qsv with the GPU below, nvenc for NVIDIA; empty for none."
 advanced = true
