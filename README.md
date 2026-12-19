@@ -276,8 +276,8 @@ their makers and have licences of their own.
 The pictures come from [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons), under
 the Apache License 2.0 (see `LICENSES/Apache-2.0.txt`), made smaller: 256 × 256, clear behind
 them. `marquee.png` comes from [Marquee](https://github.com/pingpongshow/marquee) itself.
-`ollama.png`, `nzbhydra2.png`, `vaultwarden.png`, `ghost.png`, `heimdall.png`, `jackett.png`,
-`kong.png`, `portainer.png`, `portainer-agent.png`, `victoriametrics.png`, `medusa.png`,
+`ollama.png`, `nzbhydra2.png`, `vaultwarden.png`, `ghost.png`, `jackett.png`,
+`kong.png`, `victoriametrics.png`, `medusa.png`,
 `github-runner.png`, `synapse.png`, `wallabag.png`, `miniflux.png`, `xwiki.png`,
 `teslamate.png`, `kanboard.png`,
 `healthchecks.png`, `twingate.png`, `memos.png`,
