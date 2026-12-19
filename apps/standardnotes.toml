@@ -1,6 +1,6 @@
 title = "Standard Notes"
 kind = "Files"
-about = "Your own Standard Notes sync server: end-to-end encrypted notes and files for the Standard Notes apps, with the web client served alongside."
+about = "Your own Standard Notes sync server: end-to-end encrypted notes and files for the Standard Notes apps, with the web client served alongside. Notes are encrypted on your devices before they reach the server, and the desktop and phone apps can sync through it instead of the public service. Some paid features need a self-hosting subscription."
 note = "It is five containers that belong together: the server, its web client, MySQL, Redis and LocalStack (its message queue). Make your account in the web client or a Standard Notes app: at sign-in choose a custom sync server and enter http://SERVER:3116. Paid features such as file uploads need a self-hosting subscription from Standard Notes."
 maker = "Standard Notes"
 licence = "GPL-3.0"

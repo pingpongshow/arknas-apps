@@ -1,6 +1,6 @@
 title = "keepIT"
 kind = "Files"
-about = "Notes and checklists shared between people, with live sync, search, reminders, photos and public links, plus an Android app that works offline."
+about = "Notes and checklists shared between people, with live sync, search, reminders, photos and public links. It adds voice notes, pins and lists, and runs as a fast web app plus an Android app that also works offline. Everything stays on your own server, with no cloud account or subscription."
 note = "The first visit makes your account; turn off sign-up below once everyone has one."
 maker = "Richy1989"
 licence = "MIT"

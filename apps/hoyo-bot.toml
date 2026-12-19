@@ -1,6 +1,6 @@
 title = "HoYo Code Sender Bot"
 kind = "Games"
-about = "A Discord bot that checks for and posts redemption codes for Genshin Impact, Honkai: Star Rail and Zenless Zone Zero, with livestream tracking."
+about = "A Discord bot that checks for and posts redemption codes for Genshin Impact, Honkai: Star Rail and Zenless Zone Zero, with livestream tracking. It looks for new codes every few minutes and posts them to your Discord server. A web dashboard is used to set it up."
 note = "Needs your own Discord bot and a MongoDB database."
 maker = "chiraitori"
 packer = "BomberPilot1"

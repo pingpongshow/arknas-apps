@@ -1,6 +1,6 @@
 title = "Augenblick!"
 kind = "Media"
-about = "A photo library that works on your existing folders: albums, memories, duplicates and sharing, with the folders kept as they are."
+about = "A photo library that works on your existing folders: albums, memories, duplicates and sharing, with the folders kept as they are. What you add about a picture is written into the picture file itself, not only into a database. So nothing is lost if you stop using it. It comes in German, English, French and Italian."
 note = "Read-only by default. Make the first admin on its page from your home network."
 maker = "orohde"
 licence = "AGPL-3.0"

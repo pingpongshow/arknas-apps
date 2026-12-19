@@ -1,6 +1,6 @@
 title = "SeaweedFS"
 kind = "Files"
-about = "Stores very many files fast and offers them over an S3-compatible API and a file browser page, for backups and other programs."
+about = "Stores very many files fast and offers them over an S3-compatible API and a file browser page, for backups and other programs. It is made to keep billions of files and read each one with a single disk read. Space grows by adding more volume servers, and cloud storage can be used as an extra tier."
 note = "This runs everything in one container: master, volume, filer and S3. Set up S3 keys with weed shell, or leave S3 open on your own network only."
 maker = "SeaweedFS"
 licence = "Apache-2.0"

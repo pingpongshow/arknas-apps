@@ -1,6 +1,6 @@
 title = "Tagr"
 kind = "Media"
-about = "Edits the tags of a music library in the browser: 40 and more fields, custom tags, album art and ratings, a full change history with undo, a built-in player with waveform, uploads, multiple users and ListenBrainz scrobbling."
+about = "Edits the tags of a music library in the browser: 40 and more fields, custom tags, album art and ratings, a full change history with undo, a built-in player with waveform, uploads, multiple users and ListenBrainz scrobbling. Point it at your music folders and work in a three-panel view on desktop or phone, with no desktop program needed."
 note = "Sign in with the admin name and password below; more users are added under Settings, Users. Usage reports to the project are turned off here."
 maker = "suitux"
 licence = "AGPL-3.0"

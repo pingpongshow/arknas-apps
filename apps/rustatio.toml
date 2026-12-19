@@ -1,6 +1,6 @@
 title = "Rustatio"
 kind = "Downloads"
-about = "A BitTorrent ratio tool: simulates seeding to trackers by emulating uTorrent, qBittorrent, Transmission or Deluge, with an optional watch folder."
+about = "A BitTorrent ratio tool: simulates seeding to trackers by emulating uTorrent, qBittorrent, Transmission or Deluge, with an optional watch folder. Upload and download rates can be set per torrent, and charts show what it has reported. Using it on private trackers breaks their rules and can get accounts banned."
 note = "Private trackers may ban accounts that report faked ratios."
 show = ["AUTH_TOKEN"]
 maker = "takitsu21"

@@ -1,6 +1,6 @@
 title = "AudioSilo"
 kind = "Media"
-about = "An audiobook server with a web player and apps for iOS and Android, keeping your place in each book on every device."
+about = "An audiobook server with a web player and apps for iOS and Android, keeping your place in each book on every device. An admin page sets up libraries and pairs the apps with the server. It suits families who want their own audiobook collection on their phones."
 note = "Its admin password and a pairing code are shown once in its log at Docker at the first start. Sign in as admin at /admin and add /audiobooks as a library. It uses https with its own certificate."
 maker = "AudioSilo"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "LanguageTool"
 kind = "Server"
-about = "Checks spelling, grammar and style in more than 20 languages, for browser add-ons, office programs and other programs that ask it."
+about = "Checks spelling, grammar and style in more than 20 languages, for browser add-ons, office programs and other programs that ask it. It catches many mistakes a plain spell checker misses, such as wrong word forms and phrasing. Running your own copy keeps the text you write on your own server instead of sending it to a cloud service."
 note = "No web page. Set the server address in the LanguageTool add-on to http://the server's address:8033/v2."
 maker = "LanguageTooler"
 packer = "Erikvl87"

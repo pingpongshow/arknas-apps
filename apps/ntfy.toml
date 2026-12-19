@@ -1,6 +1,6 @@
 title = "ntfy"
 kind = "Server"
-about = "Sends messages from scripts and programs to your phone and browser, by a simple web request."
+about = "Sends messages from scripts and programs to your phone and browser, by a simple web request. Anything that can send an HTTP request, such as a backup script or Home Assistant, can post to a topic. Phones get the messages through the ntfy apps for Android and iOS, and the web page shows them too."
 note = "Anyone who reaches it can send and read topics; set users in server.yml in its folder, or only use it at home."
 maker = "ntfy"
 licence = "Apache-2.0 and GPL-2.0"

@@ -1,6 +1,6 @@
 title = "evcc Calendar"
 kind = "Home"
-about = "Sets a one-time evcc charging plan for your car from calendar appointments read through Home Assistant: works out the energy for the trip there and back and the time to be ready."
+about = "Sets a one-time evcc charging plan for your car from calendar appointments read through Home Assistant: works out the energy for the trip there and back and the time to be ready. Every half hour it looks six days ahead, picks out the car trips and finds each route with OpenRouteService. It starts in a dry run that changes nothing, and its page is in English or German."
 note = "Starts in dry-run. Edit config.yaml in its data folder after first start, then restart it."
 maker = "cmdrsabre"
 licence = "MIT"

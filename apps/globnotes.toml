@@ -1,6 +1,6 @@
 title = "globnotes"
 kind = "Files"
-about = "Reads and edits Obsidian vaults and other Markdown folders in the browser; notes stay plain files usable in other editors."
+about = "Reads and edits Obsidian vaults and other Markdown folders in the browser; notes stay plain files usable in other editors. Attachments stay in place too, so you can keep using Obsidian on other devices. It can serve one or several vaults, with accounts and access set per vault."
 note = "The first visit sets up the login; choose what everybody else may do there, as the default lets them view. The notes folder's owner is the account it runs as."
 maker = "alexindigo"
 licence = "LGPL-3.0"

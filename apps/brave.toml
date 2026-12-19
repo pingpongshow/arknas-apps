@@ -1,6 +1,6 @@
 title = "Brave"
 kind = "Server"
-about = "The Brave web browser, with its ad blocking, in a window in the browser, to browse from the server."
+about = "The Brave web browser, with its ad blocking, in a window in the browser, to browse from the server. Brave blocks ads and trackers by default and is based on Chromium, so most sites work as in Chrome. Running it on the server keeps a browser with its own sessions available from any device. Downloads land on the server rather than the device you use."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Brave"
 packer = "LinuxServer.io"

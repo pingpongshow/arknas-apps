@@ -1,6 +1,6 @@
 title = "Lancache DNS"
 kind = "Server"
-about = "A name server that sends the game shops' and update services' download names to your Lancache, and everything else to the usual name servers."
+about = "A name server that sends the game shops' and update services' download names to your Lancache, and everything else to the usual name servers. It is the piece that makes computers on your network use the cache without any change to the games. Pair it with Lancache, the download cache itself."
 note = "It gets an address of its own at home and answers on port 53 there. Enter that address as the name server in your router, or in the computers that should use the cache."
 maker = "Lancache"
 licence = "MIT"

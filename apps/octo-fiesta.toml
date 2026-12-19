@@ -1,6 +1,6 @@
 title = "Octo-Fiesta"
 kind = "Media"
-about = "A Subsonic API proxy for Navidrome: when a song isn't in your library it is fetched from Deezer, Qobuz or another service and added."
+about = "A Subsonic API proxy for Navidrome: when a song isn't in your library it is fetched from Deezer, Qobuz or another service and added. Your Subsonic phone or desktop app simply sees a much larger catalogue. Fetched songs are saved to your library, so they play locally next time."
 note = "Needs Navidrome and an account with a music service; point your Subsonic app at this proxy."
 maker = "V1ck3s"
 licence = "GPL-3.0"

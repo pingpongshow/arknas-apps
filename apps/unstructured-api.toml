@@ -1,6 +1,6 @@
 title = "Unstructured API"
 kind = "Server"
-about = "A REST API that turns documents into structured JSON or CSV: it detects the file type, partitions PDFs, images, office files, email and more with OCR and table extraction, and can chunk the result for AI search."
+about = "A REST API that turns documents into structured JSON or CSV. It detects the file type and splits PDFs, images, office files, email and more into elements, with OCR and table extraction. The result can be chunked for AI search, which makes it a handy step before a vector database."
 note = "Apps send documents to port 8000; the API reference is on its web page. Set an API key to require it from apps in the unstructured-api-key header."
 maker = "Unstructured"
 licence = "Apache-2.0"

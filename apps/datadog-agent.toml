@@ -1,6 +1,6 @@
 title = "Datadog Agent"
 kind = "Server"
-about = "Sends this server's metrics, container stats, traces and logs to Datadog, the hosted monitoring service."
+about = "Sends this server's metrics, container stats, traces and logs to Datadog, the hosted monitoring service. In Datadog you then see the server and its containers on dashboards, with alerts when something goes wrong. It is for people who already use Datadog and want their home server in the same place."
 note = "It can see Docker on this server. Needs a Datadog account and API key. Runs without the system probe and runtime security, which would need privileged mode. Per-container cgroup figures may be incomplete, as it runs without the host cgroup namespace."
 maker = "Datadog"
 licence = "Apache-2.0"

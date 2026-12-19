@@ -1,6 +1,6 @@
 title = "SimpleX XFTP Server"
 kind = "Server"
-about = "Your own file relay for SimpleX Chat: files sent in chats go through this server, encrypted."
+about = "Your own file relay for SimpleX Chat: files sent in chats go through this server, encrypted. Using your own relay means files you and your contacts send do not pass through the public SimpleX servers. Files are sent in encrypted pieces, so the server cannot see what they contain."
 note = "The server keeps port 443, so it takes 8443. Its address with the fingerprint is in its log at Docker; add it in the SimpleX app under network and servers."
 maker = "SimpleX Chat"
 licence = "AGPL-3.0"

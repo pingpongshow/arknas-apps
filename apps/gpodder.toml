@@ -1,6 +1,6 @@
 title = "gPodder"
 kind = "Media"
-about = "The gPodder podcast app, shown as its own window in the browser: subscribe, download and listen to podcasts."
+about = "The gPodder podcast app, shown as its own window in the browser: subscribe, download and listen to podcasts. gPodder is a simple, long-standing podcast client. Running it on the server keeps episodes downloading while your own computer is off."
 note = "The page uses its own certificate. It has no password unless one is set below."
 maker = "gPodder"
 packer = "xthursdayx"

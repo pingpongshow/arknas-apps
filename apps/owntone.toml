@@ -1,6 +1,6 @@
 title = "OwnTone"
 kind = "Media"
-about = "Plays your music and radio to AirPlay speakers in several rooms, Chromecast and more, and serves it to iTunes, Roku and MPD apps."
+about = "Plays your music and radio to AirPlay speakers in several rooms, Chromecast and more, and serves it to iTunes, Roku and MPD apps. Sources can be local files, internet radio or Spotify. You control it from its web page, the Apple Remote app, an Android remote or any MPD client. It was formerly known as forked-daapd."
 note = "It uses the server's own network, because finding AirPlay and Chromecast speakers needs it (its docs require this). Its page is at port 3689. It announces itself on the network next to the server's own discovery."
 maker = "OwnTone"
 licence = "GPL-2.0"

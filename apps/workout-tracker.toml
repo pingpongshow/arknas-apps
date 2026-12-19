@@ -1,6 +1,6 @@
 title = "Workout Tracker"
 kind = "Home"
-about = "Tracks workouts for you, family or friends, aimed at running, cycling and other GPS activities: upload GPX, TCX or FIT files or sync them by API, with maps, records, statistics and daily measurements."
+about = "Tracks workouts for you, family or friends, aimed at running, cycling and other GPS activities: upload GPX, TCX or FIT files or sync them by API, with maps, records, statistics and daily measurements. Workouts without GPS, such as weight lifting or swimming, can be added by hand. It can find route segments in your workouts to follow your progress, and keeps track of your equipment."
 note = "Sign in as admin with the password admin, then change it."
 maker = "jovandeginste"
 licence = "MIT"

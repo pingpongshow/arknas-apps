@@ -1,6 +1,6 @@
 title = "Media Purge"
 kind = "Media"
-about = "Rule-based media cleanup for Plex and Jellyfin: scans libraries and suggests what to delete, such as never watched, long-ago watched, duplicates or low quality, with a recycle bin."
+about = "Rule-based media cleanup for Plex and Jellyfin: scans libraries and suggests what to delete, such as never watched, long-ago watched, duplicates or low quality, with a recycle bin. Every suggestion comes from plain rules you can read and tune, never from AI. Each deletion is logged with what, when and why, and files can be restored from the bin."
 note = "Keep the recycle bin on the same disk share as the media."
 maker = "ktordoff13"
 licence = "MIT"

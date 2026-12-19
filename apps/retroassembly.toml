@@ -1,6 +1,6 @@
 title = "RetroAssembly"
 kind = "Games"
-about = "A cabinet for your retro games in the browser: NES, SNES, Mega Drive, Game Boy, arcade and more, with box art and save states."
+about = "A cabinet for your retro games in the browser: NES, SNES, Mega Drive, Game Boy, arcade and more, with box art and save states. Saves sync so you can pick up later on another device, some systems can rewind, and you can browse and play with a keyboard or a gamepad. Retro-style shaders add the look of old screens."
 note = "Make the account after clicking Library, then upload your own game files."
 maker = "RetroAssembly"
 licence = "MIT"

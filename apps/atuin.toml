@@ -1,6 +1,6 @@
 title = "Atuin sync server"
 kind = "Server"
-about = "Your own sync server for Atuin, the shell history tool: it keeps the end-to-end encrypted history of every computer you register, so searching it works the same on all of them."
+about = "Your own sync server for Atuin, the shell history tool: it keeps the end-to-end encrypted history of every computer you register, so searching it works the same on all of them. Atuin replaces the shell's Ctrl+R search with one that can filter by folder, host or exit code. With your own server, the history never leaves your network."
 note = "It is two containers that belong together: the sync server and its database. It has no web page. On each computer, point Atuin's sync_address at http://this-server:8888, then register the first account. Then set OPEN_REGISTRATION to false in its settings. It follows a tagged release, as its docs advise; read the release notes before moving it on."
 maker = "Atuin"
 licence = "MIT"

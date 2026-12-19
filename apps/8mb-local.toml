@@ -1,6 +1,6 @@
 title = "8mb.local"
 kind = "Media"
-about = "Shrinks videos to a target size, such as 8, 25 or 50 MB, by drop and go, with AV1, HEVC or H.264 on the graphics card or the processor."
+about = "Shrinks videos to a target size, such as 8, 25 or 50 MB, by drop and go, with AV1, HEVC or H.264 on the graphics card or the processor. It handles NVIDIA, Intel Quick Sync and VAAPI encoders, and falls back to the processor when no card is there. It suits clips that must fit the upload limit of a chat app or email."
 maker = "JMS1717"
 licence = "CC BY-NC 4.0"
 source = "https://github.com/JMS1717/8mb.local"

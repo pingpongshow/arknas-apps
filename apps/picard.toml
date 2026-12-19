@@ -1,6 +1,6 @@
 title = "MusicBrainz Picard"
 kind = "Media"
-about = "Tags your music files from MusicBrainz, by their sound or names, and renames and sorts them, in a window in the browser."
+about = "Tags your music files from MusicBrainz, by their sound or names, and renames and sorts them, in a window in the browser. It groups tracks into whole albums and can add cover art. A tidy, well-tagged library helps players such as Jellyfin, Plex and Navidrome show your music correctly."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "MetaBrainz"
 packer = "docker-picard"

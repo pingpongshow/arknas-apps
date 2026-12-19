@@ -1,6 +1,6 @@
 title = "Linearr"
 kind = "Media"
-about = "A show sequencer for Plex, Jellyfin and Emby: rotates episodes round-robin and lines up crossovers in order, as a playlist that keeps itself up to date."
+about = "A show sequencer for Plex, Jellyfin and Emby: weaves the episodes of several shows into one playlist that keeps itself up to date. Episodes can rotate round-robin, run in time slots, follow air dates or be shuffled, and crossovers and related films line up in order. It adds new episodes and drops watched ones on a schedule, so it feels like your own TV channel."
 maker = "gillberg1111"
 licence = "MIT"
 source = "https://github.com/gillberg1111/linearr"

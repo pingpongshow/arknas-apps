@@ -1,6 +1,6 @@
 title = "Trackhop"
 kind = "Media"
-about = "Keeps playlists in sync between Spotify, YouTube, TIDAL, Navidrome and other Subsonic servers, Jellyfin and Plex, on a schedule."
+about = "Keeps playlists in sync between music services, on a schedule. It works with Spotify, YouTube, TIDAL, Navidrome and other Subsonic servers, Jellyfin and Plex, so a playlist made in one place shows up in the others. Several people in a household can each have their own account."
 note = "Sign in with any name and the password below. For a household, set several users on and sign in as admin; the others are invited from Users."
 show = ["SONGPORT_PASSWORD"]
 maker = "xlollx"

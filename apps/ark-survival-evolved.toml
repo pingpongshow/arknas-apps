@@ -1,6 +1,6 @@
 title = "ARK: Survival Evolved server"
 kind = "Games"
-about = "A dedicated server for ARK: Survival Evolved, run with SteamCMD."
+about = "A dedicated server for ARK: Survival Evolved, run with SteamCMD. Players tame dinosaurs, build bases and survive together on a map that stays up without a host player. A restart updates the game when a new version comes out, and more than one map can run as separate servers."
 note = "The game files are downloaded at the first start and are large; the server then takes a long time to start. The admin password is in its settings. The project states no licence."
 show = ["SRV_ADMIN_PWD"]
 maker = "Studio Wildcard"

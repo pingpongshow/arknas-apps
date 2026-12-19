@@ -1,6 +1,6 @@
 title = "Silo"
 kind = "Files"
-about = "An S3-compatible object store with a web console, a maintained fork of the open-source MinIO server."
+about = "An S3-compatible object store with a web console, a maintained fork of the open-source MinIO server. It keeps a release line of MinIO going with security fixes and the full console, after MinIO stopped its community builds. Your data and the S3 protocol stay the same, so tools that used MinIO work with it."
 note = "Sign in as admin with the password made up for you."
 maker = "Pigsty"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "XLink Kai"
 kind = "Games"
-about = "XLink Kai: Evolution VII, which tunnels the LAN play of consoles such as PlayStation, Xbox and GameCube over the internet, so you can play system-link games with people elsewhere."
+about = "XLink Kai: Evolution VII, which tunnels the LAN play of consoles such as PlayStation, Xbox and GameCube over the internet, so you can play system-link games with people elsewhere. Your console thinks the other players are on its own home network. It is free to use, and needs an XLink Kai account."
 note = "Uses host networking, which its docs need to see your consoles; it also needs network admin rights. Its page is on port 34522. Sign in with your XLink Kai account there."
 maker = "Team XLink"
 packer = "ich777"

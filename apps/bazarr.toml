@@ -1,6 +1,6 @@
 title = "Bazarr"
 kind = "Downloads"
-about = "Finds subtitles for what Sonarr and Radarr know."
+about = "Finds subtitles for what Sonarr and Radarr know. You set the languages and preferences per show or film, and it searches many subtitle providers, downloads the best match and keeps checking for better ones. It only looks after titles that Sonarr and Radarr manage, rather than scanning your disks. It is for anyone with a Sonarr or Radarr library who wants subtitles without hunting for them."
 maker = "Bazarr"
 licence = "GPL-3.0"
 source = "https://github.com/morpheus65535/bazarr"

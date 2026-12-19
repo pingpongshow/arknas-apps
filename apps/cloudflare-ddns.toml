@@ -1,6 +1,6 @@
 title = "Cloudflare DDNS"
 kind = "Server"
-about = "Keeps your domains at Cloudflare pointing at your home's changing internet address."
+about = "Keeps your domains at Cloudflare pointing at your home's changing internet address. It watches your public IPv4 and IPv6 address and updates the A and AAAA records whenever it changes, so a custom domain keeps reaching home without a static IP. It runs quietly in the background, uses very little memory and can handle many domains at once."
 note = "It has no page. Make an API token at Cloudflare that may edit DNS of your zone."
 maker = "cloudflare-ddns"
 licence = "GPL-3.0"

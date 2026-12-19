@@ -1,6 +1,6 @@
 title = "HaVeWa"
 kind = "Files"
-about = "Property management for rentals and German owners' associations (WEG): properties, units, leases, meters, payments and dunning, service-charge and annual statements, owners' meetings, documents with OCR, tickets, portals and DATEV and SEPA export."
+about = "Property management for rentals and German owners' associations (WEG): properties, units, leases, meters, payments and dunning, service-charge and annual statements, owners' meetings, documents with OCR, tickets, portals and DATEV and SEPA export. It handles several clients with roles for each user, in German and English. Its legal features follow German law, so it suits landlords and managers in Germany."
 note = "It is two containers that belong together: HaVeWa and its database. Open its page at /setup and make the first tenant and administrator; the wizard then locks. Its legal features follow German law."
 maker = "fgilde"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Roon Server"
 kind = "Media"
-about = "Roon Server, the headless core of a Roon music system: it manages your library and streams to Roon players and endpoints around the house."
+about = "Roon Server, the headless core of a Roon music system: it manages your library and streams to Roon players and endpoints around the house. It joins your own music files with streaming services such as TIDAL and Qobuz, with rich artist and album details. You control it from the Roon apps on phones, tablets and computers."
 note = "It isn't open source and needs a Roon subscription. Uses host networking, which its docs need for finding devices. Connect with the Roon app."
 maker = "Roon Labs"
 licence = "Proprietary, paid subscription"

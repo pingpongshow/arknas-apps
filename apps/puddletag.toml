@@ -1,6 +1,6 @@
 title = "puddletag"
 kind = "Media"
-about = "Edits the tags of music files in a spreadsheet-like view, with renaming and online lookups, in a window in the browser."
+about = "Edits the tags of music files in a spreadsheet-like view, with renaming and online lookups, in a window in the browser. It is similar to the Windows program Mp3tag: change many files at once, rename files from their tags or tags from file names, and fill in details from online databases. It helps keep a music library tidy for players like Jellyfin or Navidrome."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "puddletag"
 packer = "jlesage"

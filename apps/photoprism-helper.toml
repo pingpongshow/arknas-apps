@@ -1,6 +1,6 @@
 title = "PhotoPrism Helper"
 kind = "Media"
-about = "A companion for PhotoPrism: a small web page and API that start imports and indexing, on demand or on a schedule."
+about = "A companion for PhotoPrism: a small web page and API that start imports and indexing, on demand or on a schedule. This lets new photos show up in PhotoPrism without starting each run by hand. It is an unofficial tool, not part of the PhotoPrism project."
 note = "Needs a PhotoPrism server and its login. The project states no licence."
 show = ["APIKEY"]
 maker = "Aerilym"

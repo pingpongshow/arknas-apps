@@ -1,6 +1,6 @@
 title = "OpenFAN Controller"
 kind = "Server"
-about = "The web page and API for OpenFAN, an open-hardware controller for up to ten 12 V PWM fans connected over USB."
+about = "The web page and API for OpenFAN, an open-hardware controller for up to ten 12 V PWM fans connected over USB. Each fan can be set by percentage or target speed, and you can save as many fan profiles as you like. The API lets other programs and scripts watch and control the fans."
 note = "Needs the OpenFAN controller plugged in by USB."
 maker = "Sasa Karanovic"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "media-curator"
 kind = "Media"
-about = "Audits a Radarr and Sonarr library for files whose size doesn't match their claimed quality, and frees disk space by replacing the biggest over-quality files with smaller releases."
+about = "Audits a Radarr and Sonarr library for files whose size doesn't match their claimed quality, and frees disk space by replacing the biggest over-quality files with smaller releases. For example, a 4K remux can be swapped for a 4K web release through Radarr's own download path, with no re-encoding. It keeps a chosen amount of disk space free, working from the largest and oldest titles first."
 note = "Starts in dry-run; review the candidates before turning it off."
 maker = "asherflynt"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Speedarr"
 kind = "Downloads"
-about = "Watches Plex streams and slows your download and seeding clients while people watch, so streams don't buffer, and shares what is left between clients."
+about = "Watches Plex streams and slows your download and seeding clients while people watch, so streams don't buffer, and shares what is left between clients. It works with qBittorrent, SABnzbd, NZBGet, Transmission and Deluge. A dashboard charts bandwidth and streams, and speed limits can change by time of day."
 note = "The first visit runs a setup wizard to connect Plex and the download clients."
 maker = "Speedarr"
 licence = "MIT"

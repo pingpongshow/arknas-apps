@@ -1,6 +1,6 @@
 title = "Dropwatch"
 kind = "Games"
-about = "Earns Twitch Drops in the background: picks campaigns for the games you choose, watches eligible streams and claims each reward when it is earned, with a web page for lists and history."
+about = "Earns Twitch Drops in the background: picks campaigns for the games you choose, watches eligible streams and claims each reward when it is earned, with a web page for lists and history. It moves to another channel when a stream ends. It also collects channel points and watch-streak bonuses on your favourite channels."
 note = "Signs in to your Twitch account from its page."
 maker = "KernelPanic-Studios"
 licence = "MIT"

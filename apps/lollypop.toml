@@ -1,6 +1,6 @@
 title = "Lollypop"
 kind = "Media"
-about = "Lollypop, a music player for your collection with albums, artists and radio, in a window in the browser."
+about = "Lollypop, a music player for your collection with albums, artists and radio, in a window in the browser. You can browse by genre, artist and cover, search, keep a queue and use party mode. It downloads cover art, supports ReplayGain and can scrobble to Last.fm."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Lollypop"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "Whisparr"
 kind = "Downloads"
-about = "Collection manager for adult films and scenes, in the style of Sonarr and Radarr: follows sites and performers, searches your indexers, sends releases to your download client and renames finished files."
+about = "Collection manager for adult films and scenes, in the style of Sonarr and Radarr: follows sites and performers, searches your indexers, sends releases to your download client and renames finished files. It watches RSS feeds for new releases and can upgrade files when a better quality appears. It works with Usenet and torrent clients."
 note = "Adult content. Give it the folder that holds both downloads and library at /data so hardlinks work. Add indexers and a download client in its settings."
 maker = "Whisparr"
 packer = "hotio"

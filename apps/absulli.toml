@@ -1,6 +1,6 @@
 title = "ABSulli"
 kind = "Media"
-about = "A statistics dashboard for Audiobookshelf: listening history, sessions, users and libraries, with notifications."
+about = "A statistics dashboard for Audiobookshelf: listening history, sessions, users and libraries, with notifications. Inspired by Tautulli, it shows who is listening now, recently added books and podcasts, and graphs of activity over time. It can also expose Prometheus metrics, and settings are made on its own pages."
 note = "The first visit runs a setup that connects it to Audiobookshelf."
 maker = "operationETH"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Arca"
 kind = "Home"
-about = "A calm personal finance app: what is safe to spend, what's coming up, budgets and where your money went, with optional bank connection."
+about = "A calm personal finance app: what is safe to spend, what's coming up, budgets and where your money went, with optional bank connection. Its home page shows this month's money in and out and the budget at a glance. Updates are safe to take, as it backs up its database before each new version."
 note = "The first start opens the onboarding. It backs up its database to backups in its folder before each new version."
 maker = "damianeickhoff"
 licence = "AGPL-3.0"

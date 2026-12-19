@@ -1,6 +1,6 @@
 title = "code-server"
 kind = "Server"
-about = "Visual Studio Code in the browser, with its terminal and extensions, running on the server."
+about = "Visual Studio Code in the browser, with its terminal and extensions, running on the server. You get the same coding setup on any device, even a tablet, while builds and tests run on the server's processors. It suits developers who want to keep projects on the server and save the battery of their laptop."
 note = "Whoever signs in can run anything in the container and change every folder you give it."
 show = ["PASSWORD"]
 maker = "Coder"

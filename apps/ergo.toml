@@ -1,6 +1,6 @@
 title = "Ergo node"
 kind = "Server"
-about = "A full node of the Ergo blockchain: keeps a copy of the chain, takes part in the peer network, and has a wallet and a web panel."
+about = "A full node of the Ergo blockchain: keeps a copy of the chain, takes part in the peer network, and has a wallet and a web panel. Ergo is a proof-of-work cryptocurrency with smart contracts in its ErgoScript language. Running your own node lets you check the chain and use the wallet without trusting someone else's server."
 note = "The chain downloads at first start and needs tens of gigabytes. Settings are in ergo.conf in its folder; set an API key hash there to use the wallet."
 maker = "Ergo Platform"
 licence = "CC0-1.0"

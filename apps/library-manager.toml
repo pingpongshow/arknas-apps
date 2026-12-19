@@ -1,6 +1,6 @@
 title = "Library Manager"
 kind = "Media"
-about = "Tidies an audiobook library: fixes swapped, missing or junk author and title folders using book databases and optional AI checks, with series grouping, naming templates, 28 languages, a watch folder, approval for drastic changes and undo."
+about = "Tidies an audiobook library: fixes swapped, missing or junk author and title folders using book databases and optional AI checks. It groups series, renames by templates you choose, and speaks 28 languages. A watch folder handles new books as they arrive, drastic changes wait for your approval, and every move can be undone."
 note = "Open its page and point it at the library under /audiobooks. Large changes wait for your approval, and every move can be undone."
 maker = "deucebucket"
 licence = "MIT"

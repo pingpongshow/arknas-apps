@@ -1,6 +1,6 @@
 title = "Wolfenstein: Enemy Territory in the browser"
 kind = "Games"
-about = "Plays Wolfenstein: Enemy Territory in a web browser: a WebAssembly client and a shared ET: Legacy server with the official maps and optional bots."
+about = "Plays Wolfenstein: Enemy Territory in a web browser: a WebAssembly client and a shared ET: Legacy server with the official maps and optional bots. Everyone joins one objective match that rotates through the six official maps. Bots fill empty places and step aside when people join, and desktop ET: Legacy players can join the same match."
 note = "The game files download at first start. Desktop ET: Legacy players can join on the UDP port."
 show = ["ETJS_RCON"]
 maker = "BuiltByTed"

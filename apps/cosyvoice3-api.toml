@@ -1,6 +1,6 @@
 title = "CosyVoice 3 API"
 kind = "Server"
-about = "An OpenAI-compatible text-to-speech API with CosyVoice 3 from Alibaba's FunAudioLLM: Chinese with 18 dialects and 9 languages, with voice cloning."
+about = "An OpenAI-compatible text-to-speech API with CosyVoice 3 from Alibaba's FunAudioLLM: Chinese with 18 dialects and 9 languages, with voice cloning. A few seconds of reference audio is enough to clone a voice, which you register once and then use by name. Programs that speak the OpenAI speech interface can use it, and the audio can be streamed as it is made."
 note = "Needs an Nvidia card and the Nvidia driver plugin. The model downloads at first start. It has no voices of its own: register a voice first, as its docs show."
 maker = "hsiang-han"
 licence = "Apache-2.0"

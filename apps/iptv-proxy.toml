@@ -1,6 +1,6 @@
 title = "IPTV Proxy"
 kind = "Media"
-about = "A proxy for M3U and Xtream Codes IPTV lists: it rewrites the channel addresses to go through your server, behind its own username and password."
+about = "A proxy for M3U and Xtream Codes IPTV lists: it rewrites the channel addresses to go through your server, behind its own username and password. Players such as TiviMate, VLC and Kodi never see the provider's address or login. Plex, Jellyfin, Emby and Channels DVR can also use it as a TV tuner with a guide."
 note = "Point it at an M3U list (a web address, or a file in its folder) or at an Xtream Codes service. Players then use this server's address, port and the username and password set here."
 show = ["PASSWORD"]
 maker = "pierre-emmanuelJ"

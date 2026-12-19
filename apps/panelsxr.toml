@@ -1,6 +1,6 @@
 title = "PanelsXR"
 kind = "Media"
-about = "Reads your Komga comics in a Meta Quest 3 headset through its browser: covers as a floating wall, pages turned with the thumbstick, opening where you left off."
+about = "Reads your Komga comics in a Meta Quest 3 headset through its browser: covers as a floating wall, pages turned with the thumbstick. It opens where you left off, even if you were last reading on a tablet, and sends progress back to Komga on every page. There is nothing to install on the headset."
 note = "Give it Komga's address and a read-only Komga API key. Without a password anyone on the network can read the library."
 maker = "dervish666"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "boxwatchr"
 kind = "Home"
-about = "Filters an IMAP mailbox: scores each new message with a spam engine, runs it through your rules and moves, flags or deletes it."
+about = "Filters an IMAP mailbox: scores each new message with a spam engine, runs it through your rules and moves, flags or deletes it. It watches the inbox in real time and uses rspamd to rate each message. Your rules are tried in order, and the first match decides what happens. A dashboard shows everything it did, so you can check its work."
 note = "The first start takes up to half a minute; then its page opens a setup wizard. The second port is the spam engine's own page."
 maker = "nulcraft"
 licence = "GPL-3.0"

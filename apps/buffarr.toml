@@ -1,6 +1,6 @@
 title = "buffarr"
 kind = "Downloads"
-about = "Two media helpers in one: prefetch asks Sonarr for the next episodes of what you're watching on Jellyfin, Emby, Plex or Tautulli, and unmonitor keeps Sonarr and Radarr from grabbing fake pre-release files."
+about = "Two media helpers in one: prefetch asks Sonarr for the next episodes of what you're watching on Jellyfin, Emby, Plex or Tautulli, and unmonitor keeps Sonarr and Radarr from grabbing fake pre-release files. Prefetch means the next episodes are ready before you catch up. Unmonitor holds off monitoring until a release date has truly passed, then turns it back on. Both share one connection and one container."
 note = "No web page. Starts in dry-run mode, which only logs; set Dry run to 0 to act."
 maker = "Poag"
 licence = "MIT"

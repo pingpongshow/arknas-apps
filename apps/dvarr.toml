@@ -1,6 +1,6 @@
 title = "DVarr"
 kind = "Media"
-about = "An IPTV sports DVR built to never miss a live event: watches the leagues you follow, finds the right channel and records it into show and season folders for Plex."
+about = "An IPTV sports DVR built to never miss a live event: watches the leagues you follow, finds the right channel and records it into show and season folders for Plex. Leagues, events and posters come from TheSportsDB, and you can follow a whole league or just one team. The recorder restarts on stalls and switches channel when a feed freezes, and it plans around your provider's stream limits."
 show = ["DVARR_AUTH_PASS"]
 maker = "haydenw22"
 licence = "GPL-3.0"

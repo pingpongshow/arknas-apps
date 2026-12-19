@@ -1,6 +1,6 @@
 title = "makershelf"
 kind = "Files"
-about = "A 3D-print file and project manager for makers, workshops and teams: organise models, track print runs and filament, and manage creators and categories."
+about = "A 3D-print file and project manager for makers, workshops and teams: organise models, track print runs and filament, and manage creators and categories. It takes STL, 3MF, OBJ, G-code, STEP and other files with a 3D preview in the browser. Files open straight in slicers such as PrusaSlicer, OrcaSlicer and Bambu Studio, and projects can be exported as ZIP."
 note = "It is two containers that belong together: makershelf and Postgres. Sign in with the admin email and password you give below. Only a beta image is published."
 maker = "NilsN3DP"
 licence = "AGPL-3.0"

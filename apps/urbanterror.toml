@@ -1,6 +1,6 @@
 title = "Urban Terror server"
 kind = "Games"
-about = "A dedicated server for Urban Terror, the free team shooter on the Quake III engine."
+about = "A dedicated server for Urban Terror, the free team shooter on the Quake III engine. Host matches for friends with your own maps, game modes and rules. It can check for new game versions at each start."
 note = "The game files are downloaded at the first start. Settings are in server.cfg among its game files."
 maker = "FrozenSand"
 packer = "ich777"

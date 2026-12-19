@@ -1,6 +1,6 @@
 title = "Pangolin Cloudflare Tunnel"
 kind = "Server"
-about = "Reads the routes of Pangolin or Traefik and keeps one or more Cloudflare tunnels and their DNS records in step, with a dashboard for routes, connector health and syncs."
+about = "Reads the routes of Pangolin or Traefik and keeps one or more Cloudflare tunnels and their DNS records in step. Each hostname you set up in Pangolin becomes a public hostname on its tunnel, and several domains can share a tunnel or have their own. A dashboard shows routes, connector health and syncs."
 note = "Needs Pangolin or Traefik, a Cloudflare tunnel run by cloudflared (such as the Cloudflared app), and a Cloudflare API token with the permissions in its docs. Sign in to the dashboard with the password in its settings. The project states no licence."
 show = ["DASHBOARD_PASSWORD"]
 maker = "hhftechnology"

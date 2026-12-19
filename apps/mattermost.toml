@@ -1,6 +1,6 @@
 title = "Mattermost"
 kind = "Server"
-about = "Chat for teams, with channels, threads, calls and apps for phones and computers."
+about = "Chat for teams, with channels, threads, calls and apps for phones and computers. It also offers screen sharing, workflow automation and links to other tools through webhooks, slash commands and plugins. It suits families, clubs and companies that want their own chat instead of Slack or Teams."
 note = "It is two containers that belong together: Mattermost and its database. The first visit to its page makes the first account. If you open it by another address than this server's, change Its address."
 maker = "Mattermost"
 licence = "MIT and AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "draw.io"
 kind = "Server"
-about = "Draws diagrams, flow charts and plans in the browser, kept on your own computer or server."
+about = "Draws diagrams, flow charts and plans in the browser, kept on your own computer or server. It has shape libraries for network plans, floor plans, UML, org charts and more, and also works as a whiteboard. Diagrams can be saved as files or exported as images and PDF."
 maker = "JGraph"
 licence = "Apache-2.0"
 source = "https://github.com/jgraph/drawio"

@@ -1,6 +1,6 @@
 title = "PhotoMigrator"
 kind = "Media"
-about = "Moves photo libraries between services (Google Photos, Synology Photos, Immich, Nextcloud) and tidies Google Takeout exports: dates, albums and duplicates, from a web page."
+about = "Moves photo libraries between services such as Google Photos, Immich and Nextcloud, and tidies Google Takeout exports: dates, albums and duplicates, from a web page. It also reads Apple iCloud exports and can move photos between two accounts of the same service. Progress and logs of each job show on its page."
 note = "Sign in as admin with the password below."
 show = ["PHOTOMIGRATOR_BOOTSTRAP_ADMIN_PASS"]
 maker = "Jaime Tur"

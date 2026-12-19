@@ -1,6 +1,6 @@
 title = "ddns-route53"
 kind = "Server"
-about = "Keeps a DNS record at Amazon Route 53 pointing at your home's changing internet address."
+about = "Keeps a DNS record at Amazon Route 53 pointing at your home's changing internet address. It checks your public IPv4 and IPv6 address on a schedule and updates the records only when needed. Useful for home labs that host services under a domain at AWS while on a connection without a fixed address."
 note = "No web page. Needs an AWS access key allowed to change the hosted zone."
 maker = "CrazyMax"
 licence = "MIT"

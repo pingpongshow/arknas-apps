@@ -1,6 +1,6 @@
 title = "Peek"
 kind = "Media"
-about = "A modern browser and player for a Stash library: responsive pages for scenes, performers and galleries, playlists, multiple users and adaptive-quality streaming through Stash."
+about = "A browser and player for a Stash library: responsive pages for scenes, performers and galleries, playlists, multiple users and adaptive-quality streaming through Stash. Each person gets an own account with ratings, history and resume points. An admin can limit what each user sees by tag, studio or collection, while Stash stays the library manager."
 note = "Adult content. Needs Stash. Open its page and the setup wizard asks for Stash's address and API key, then makes the first user."
 maker = "carrotwaxr"
 licence = "MIT"

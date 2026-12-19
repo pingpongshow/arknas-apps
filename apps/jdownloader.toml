@@ -1,6 +1,6 @@
 title = "JDownloader 2"
 kind = "Downloads"
-about = "Downloads files from file hosters and video sites, many at once, and unpacks them, shown as its own window in the browser."
+about = "Downloads files from file hosters and video sites, many at once, and unpacks them, shown as its own window in the browser. You can start, pause and stop downloads, limit the speed and let archives unpack themselves when done. Many plugins add support for more sites, and it runs on the server even when your computer is off."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "AppWork"
 packer = "jlesage"

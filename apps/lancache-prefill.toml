@@ -1,6 +1,6 @@
 title = "Lancache Prefill"
 kind = "Downloads"
-about = "Fills Lancache ahead of time with the Steam, Epic and Battle.net games you pick, on a schedule, so they're already at home when someone installs them."
+about = "Fills Lancache ahead of time with the Steam, Epic and Battle.net games you pick, on a schedule, so they're already at home when someone installs them. Pick games from an interactive menu, and it downloads them faster than the game shops' own apps. Useful before a LAN party or for keeping big games current for the whole household."
 note = "Sign in to Steam and pick the games in its console once (below). It reaches Lancache only when the server's name server sends the game shops to Lancache, as Lancache DNS does when it is the router's name server."
 finish = "In its console: su $USER, then cd ${DATA_DIR}/SteamPrefill and ./SteamPrefill select-apps; sign in to Steam and pick the games. For Epic or Battle.net, turn them on in its settings and do the same with EpicPrefill or BattleNetPrefill."
 maker = "tpill90"

@@ -1,6 +1,6 @@
 title = "TasmoFleet"
 kind = "Home"
-about = "Backs up, checks and updates your Tasmota devices from one place: device list, policies, firmware updates and optional firmware builds of your own."
+about = "Backs up, checks and updates your Tasmota devices from one place: device list, policies, firmware updates and optional firmware builds of your own. A dashboard shows what needs attention. Updates run on the server and keep going when the browser is closed, with a check before each one, and backups can be compared and restored."
 note = "Its page is https with its own certificate. The first sign-in uses the setup link in its log, which changes at each start until the admin password is set. Devices fetch firmware from the second port; set that address in its System settings."
 maker = "hellwand"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Stellarium"
 kind = "Home"
-about = "The full Stellarium desktop planetarium in a browser window: a realistic sky for any place and time, with catalogues, landscapes and plugins."
+about = "The full Stellarium desktop planetarium in a browser window: a realistic sky for any place and time, with catalogues, landscapes and plugins. The picture is streamed as video, so panning, zooming and moving through time stay smooth on any device. No program has to be installed on the computer or tablet you watch from."
 note = "Its page is https with its own certificate and has no sign-in unless you set the user and password. Press F6 to set your location."
 maker = "Stellarium"
 packer = "junkerderprovinz"

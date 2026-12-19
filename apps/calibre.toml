@@ -1,6 +1,6 @@
 title = "calibre"
 kind = "Media"
-about = "Orders, converts and edits e-books, the whole calibre program shown as a window in the browser."
+about = "Orders, converts and edits e-books, the whole calibre program shown as a window in the browser. calibre can catalogue books, convert between all the major formats, edit them, fetch details and covers, and talk to e-readers. It can also download news and turn it into e-books. Running it on the server keeps your library manager reachable from any browser."
 note = "Its page has no password; set one with the variables below, or only use it at home. Its own book server can be turned on in its settings, on port 8081. For reading only, Calibre-Web is lighter."
 maker = "calibre"
 packer = "LinuxServer.io"

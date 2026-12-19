@@ -1,6 +1,6 @@
 title = "Preludarr"
 kind = "Media"
-about = "Finds the opening or theme song for each anime, TV show and film and saves it as theme.mp3 in the title's folder for media servers to play."
+about = "Finds the opening or theme song for each anime, TV show and film and saves it as theme.mp3 in the title's folder for media servers to play. Plex, Jellyfin and Emby play the song when you open the title. Anime openings and endings come from AnimeThemes, and you can review each theme before keeping it."
 maker = "shedman214"
 licence = "GPL-3.0"
 source = "https://github.com/shedman214/preludarr"

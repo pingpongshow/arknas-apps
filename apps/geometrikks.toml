@@ -1,6 +1,6 @@
 title = "GeoMetrikks"
 kind = "Server"
-about = "Reads your reverse proxy's access logs (nginx, Nginx Proxy Manager, Traefik, Caddy or Grafana Loki), places every request on a live world map with MaxMind GeoLite2, and adds a traffic dashboard, IP inspector and block-list checks."
+about = "Reads your reverse proxy's access logs and places every request on a live world map with MaxMind GeoLite2. It works with nginx, Nginx Proxy Manager, Traefik and Caddy, or reads logs from Grafana Loki. A traffic dashboard, IP inspector and block-list checks come with it, and it can show CrowdSec decisions next to the traffic behind them."
 note = "It is two containers that belong together: GeoMetrikks and its database. Needs a free MaxMind account ID and licence key for GeoLite2, and the folder holding the proxy's access.log. Sign in as admin with the password you set."
 maker = "GilbN"
 licence = "MIT"

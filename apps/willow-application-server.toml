@@ -1,6 +1,6 @@
 title = "Willow Application Server"
 kind = "Home"
-about = "Manages settings and updates for all your Willow voice assistant devices in one place."
+about = "Manages settings and updates for all your Willow voice assistant devices in one place. It guides you to a web flasher that loads Willow onto a new device with your Wi-Fi details. After that, devices can be configured and upgraded over the air, with checks and automatic rollback if an update fails."
 note = "Uses host networking, as its docs say. Page on port 8502."
 maker = "HeyWillow"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "DAPS"
 kind = "Media"
-about = "Tools for media libraries: renames and syncs posters to match your Plex, Sonarr and Radarr items, finds unmatched media, and more, run on a schedule from a web page."
+about = "Tools for media libraries: renames and syncs posters to match your Plex, Sonarr and Radarr items, finds unmatched media, and more, run on a schedule from a web page. Each tool is a module you turn on and set up on that page. It is for owners of Plex libraries who want posters and media folders kept in order without running scripts by hand."
 maker = "Drazzilb08"
 licence = "MIT"
 source = "https://github.com/Drazzilb08/daps"

@@ -1,6 +1,6 @@
 title = "Wakapi"
 kind = "Server"
-about = "Tracks the time you spend coding, from the WakaTime plugins for your editors, with charts and reports."
+about = "Tracks the time you spend coding, from the WakaTime plugins for your editors, with charts and reports. It shows statistics by project, language, editor and machine, and can send weekly email reports. It can also forward data to WakaTime and export to Prometheus."
 note = "The first visit to its page lets you sign up. Point the WakaTime plugin at its /api address."
 maker = "Wakapi"
 licence = "MIT"

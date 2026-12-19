@@ -1,6 +1,6 @@
 title = "Receipt Wrangler"
 kind = "Home"
-about = "Keep receipts and split shared costs: scan or upload receipts, read them with OCR or an AI model, sort them into groups, and track who owes whom."
+about = "Keep receipts and split shared costs: scan or upload receipts, read them with OCR or an AI model, sort them into groups, and track who owes whom. It suits households, flatmates and trips where several people share expenses. There are desktop and phone apps besides the web page."
 note = "It is three containers that belong together: Receipt Wrangler, a cache and its database. Make your account at the first visit. Reading receipts with AI needs a key for an AI service or a local model, set on its settings page."
 maker = "Receipt Wrangler"
 licence = "AGPL-3.0"

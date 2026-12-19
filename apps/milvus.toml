@@ -1,6 +1,6 @@
 title = "Milvus"
 kind = "Server"
-about = "A vector database for AI programs: it keeps embeddings of text and pictures and finds the closest ones fast, for search, RAG and recommendations."
+about = "A vector database for AI programs: it keeps embeddings of text and pictures and finds the closest ones fast, for search, RAG and recommendations. It can search very large collections quickly and keeps data fresh as new items stream in. AI apps and Python tools connect to it to look up similar documents, images or other content."
 note = "This is the single-server form with its own etcd and local storage. Sign in as root with the password made up for you."
 show = ["COMMON_SECURITY_DEFAULTROOTPASSWORD"]
 maker = "Zilliz"

@@ -1,6 +1,6 @@
 title = "BackIssue"
 kind = "Media"
-about = "A comic library manager: follow series, download new issues as they come out through built-in sources or your download client, tag them with metadata and keep the library tidy."
+about = "A comic library manager: follow series, download new issues as they come out through built-in sources or your download client, tag them with metadata and keep the library tidy. Metadata comes from ComicVine with no key needed to start. It also has a reader, and manga, books and audiobooks can sit alongside the comics."
 note = "Open its page to make the first account, then add /comics under Settings, Library."
 maker = "backissueapp"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Eufy SDK Bridge"
 kind = "Home"
-about = "Connects to your Eufy cameras and doorbells through the eufy-sdk and offers them to Home Assistant and other front ends, with RTSP and WebRTC streams through go2rtc."
+about = "Connects to your Eufy cameras and doorbells through the eufy-sdk and offers them to Home Assistant and other front ends, with RTSP and WebRTC streams through go2rtc. It signs in to Eufy once and shares the cameras with any app that asks. Live video, with sound where the camera sends it, starts when a viewer connects and stops when it leaves."
 note = "Signs in to your Eufy account. Uses host networking, as its docs say; it uses ports 3000, 1984, 8554 and 8555."
 maker = "mega-yfue"
 licence = "Apache-2.0"

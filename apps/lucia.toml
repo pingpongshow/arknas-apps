@@ -1,6 +1,6 @@
 title = "Lucia"
 kind = "Home"
-about = "A voice and chat assistant for Home Assistant run by AI agents: it controls lights, climate, music and timers, with a dashboard, traces of every request and a Wyoming voice server."
+about = "A voice and chat assistant for Home Assistant run by AI agents: it controls lights, climate, music and timers, with a dashboard, traces of every request and a Wyoming voice server. It is meant to replace Alexa or Google Home with something that keeps your home private. The dashboard lets you manage the agents, see how each request was handled and tune the settings."
 note = "It is three containers that belong together: Lucia, its database and its cache. A setup wizard at the first visit connects an AI service (local or online) and Home Assistant, through Lucia's own Home Assistant integration."
 maker = "seiggy"
 licence = "MIT"

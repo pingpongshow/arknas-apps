@@ -1,6 +1,6 @@
 title = "Helium"
 kind = "Server"
-about = "Helium, a private Chromium-based browser with ad blocking, in a window in the browser."
+about = "Helium, a private Chromium-based browser with ad blocking, in a window in the browser. It builds on the ungoogled Chromium work, so it leaves out Google's tracking. Running it here gives you a separate browser you can open from any device."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Helium"
 packer = "LinuxServer.io"

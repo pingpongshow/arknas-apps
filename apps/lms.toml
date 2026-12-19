@@ -1,6 +1,6 @@
 title = "LMS"
 kind = "Media"
-about = "A light music server: browse and play your music in the browser, with radio from similar tracks, and stream to Subsonic apps."
+about = "A light music server: browse and play your music in the browser, with radio from similar tracks, and stream to Subsonic apps. It understands detailed tags such as several artists, moods and release types, and groups different versions of an album together. Listens can be sent to ListenBrainz or Last.fm, and it also handles podcasts, ReplayGain and several users."
 note = "The first visit to its page makes the administrator; then add /music as a library."
 maker = "LMS"
 licence = "GPL-3.0"

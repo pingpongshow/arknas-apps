@@ -1,6 +1,6 @@
 title = "GarageStack"
 kind = "Home"
-about = "A dashboard for MG and SAIC electric, plug-in hybrid and hybrid cars: charge and range, trips on a map, tyre pressures, alerts, remote climate and charging, and Home Assistant over MQTT."
+about = "A dashboard for MG and SAIC electric, plug-in hybrid and hybrid cars, such as the MG4, MG5, ZS EV and HS PHEV. It shows charge and range, tyre pressures and alerts, logs trips on a map, and can start climate and charging remotely. Trips can be marked business or private and exported, and data can go to Home Assistant over MQTT."
 note = "Signs in to your MG iSmart account, which must be the car owner's. Set App URL to how you open it."
 maker = "joszz"
 licence = "MIT"

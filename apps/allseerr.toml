@@ -1,6 +1,6 @@
 title = "Allseerr"
 kind = "Media"
-about = "A request manager for movies, series, music, books and audiobooks: everything Seerr does, plus album requests through Lidarr, ebook and audiobook requests through Chaptarr, a Bazarr subtitles panel, removal requests and a weekly newsletter."
+about = "A request manager for movies, series, music, books and audiobooks: everything Seerr does, plus album requests through Lidarr, ebook and audiobook requests through Chaptarr, a Bazarr subtitles panel, removal requests and a weekly newsletter. It works with Jellyfin, Plex and Emby, with permissions and request limits for each user."
 note = "Open its page and follow the setup wizard to connect your media server and download apps. It uses the same port as Seerr; change one if you run both."
 maker = "dancue44"
 licence = "MIT"

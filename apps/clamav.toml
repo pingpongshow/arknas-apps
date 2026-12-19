@@ -1,6 +1,6 @@
 title = "ClamAV"
 kind = "Server"
-about = "The open-source virus scanner as a service: it keeps its virus signatures up to date and scans files that other programs, such as mail servers or Nextcloud, send to it."
+about = "The open-source virus scanner as a service: it keeps its virus signatures up to date and scans files that other programs, such as mail servers or Nextcloud, send to it. ClamAV detects viruses, trojans and other malware in files and mail attachments. Running it as a shared service means each app does not need its own scanner. It needs a fair amount of memory for its signatures."
 note = "It needs about 3 GB of memory and a few minutes for the first signature download before it answers."
 maker = "Cisco Talos"
 licence = "GPL-2.0"

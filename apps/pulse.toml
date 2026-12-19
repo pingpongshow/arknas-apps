@@ -1,6 +1,6 @@
 title = "Pulse"
 kind = "Server"
-about = "Watches Proxmox servers, their machines and containers, Docker hosts and backups on one page, with alerts."
+about = "Watches Proxmox servers, their machines and containers, Docker hosts and backups on one page, with alerts. It also covers Kubernetes and plain Linux, Windows and macOS hosts, keeps charts of processor, memory, disk and network use without an extra database, and points out machines with no backup, old backups or failed backup jobs."
 note = "The first visit asks for a one-time code: run /app/pulse bootstrap-token in its console at Docker."
 maker = "Pulse"
 licence = "MIT"

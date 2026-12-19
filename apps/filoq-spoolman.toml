@@ -1,6 +1,6 @@
 title = "FiloQ Spoolman"
 kind = "Home"
-about = "Tracks 3D printing filament: vendors, filaments and spools with remaining weight, locations, NFC tags and printable QR labels, with users, permissions and API keys."
+about = "Tracks 3D printing filament: vendors, filaments and spools with remaining weight, locations, NFC tags and printable QR labels. It is a fork of Spoolman with the FiloQ look, better phone layouts and extra fields. Sign-in is on by default, with users, permissions and API keys."
 note = "The first person to open it creates the owner account."
 maker = "TobiasLeuschner"
 licence = "MIT"

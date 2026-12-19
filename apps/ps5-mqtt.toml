@@ -1,6 +1,6 @@
 title = "PS5-MQTT"
 kind = "Home"
-about = "Connects your PlayStation 5 (and PS4) consoles to Home Assistant through MQTT: power state, standby, wake and what is being played."
+about = "Connects your PlayStation 5 (and PS4) consoles to Home Assistant through MQTT: power state, standby, wake and what is being played. It finds consoles on your network by itself, has a small web page for linking them to your PlayStation account, and matches your PSN activity to each console. It needs an MQTT broker."
 note = "Uses host networking, which its docs need for finding consoles; its page is on port 8645, where you link your consoles."
 maker = "FunkeyFlo"
 licence = "MIT"

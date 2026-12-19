@@ -1,6 +1,6 @@
 title = "Neko: KDE desktop"
 kind = "Home"
-about = "KDE desktop running on the server and shared over WebRTC: use it from any browser, with sound, and share the session so several people can watch and take turns at the controls."
+about = "KDE desktop running on the server and shared over WebRTC: use it from any browser, with sound, and share the session so several people can watch and take turns at the controls. You get a full Linux desktop with its own programs, reachable from any computer without installing anything. Useful for running desktop apps on the server or working on something together."
 note = "Sign in with any name and the admin password below (or the user password to watch). The UDP ports carry the video and must be reachable from your devices."
 show = ["USER_PASSWORD", "ADMIN_PASSWORD"]
 maker = "m1k1o"

@@ -1,6 +1,6 @@
 title = "AnythingLLM"
 kind = "Server"
-about = "Chats with your documents through a language model of your choice, local or online, with workspaces, agents and several users."
+about = "Chats with your documents through a language model of your choice, local or online, with workspaces, agents and several users. You add files and websites to a workspace, and it answers questions with what they contain. AI agents can browse the web and carry out tasks. It works with Ollama, LM Studio and many online providers."
 note = "The first visit to its page chooses the model, such as Ollama or an online provider, and the password."
 maker = "AnythingLLM"
 licence = "MIT"

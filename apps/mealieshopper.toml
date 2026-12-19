@@ -1,6 +1,6 @@
 title = "MealieShopper"
 kind = "Home"
-about = "Connects the Mealie meal planner to your online shopping basket at Albert Heijn, Picnic or Jumbo: load the weekly menu, match ingredients to products and fill the basket."
+about = "Connects the Mealie meal planner to your online shopping basket at Albert Heijn, Picnic or Jumbo: load the weekly menu, match ingredients to products and fill the basket. It also helps you search, save and import recipes. Shared Albert Heijn weekly prices are read in for you, and your own price records take priority."
 note = "Works with Dutch supermarkets; Picnic also in Germany and France. A first-start walkthrough sets up security and the connections. Its pages are in Dutch and English."
 maker = "helmerzNL"
 licence = "MIT"

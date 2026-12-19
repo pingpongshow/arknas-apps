@@ -1,6 +1,6 @@
 title = "Minecraft Bedrock server"
 kind = "Games"
-about = "A dedicated server for Minecraft Bedrock Edition, for phones, consoles and Windows, with timed world backups and a console page."
+about = "A dedicated server for Minecraft Bedrock Edition, for phones, consoles and Windows, with timed world backups and a console page. Friends on different devices can build, explore, craft and survive in one shared world that stays online when you leave. The console page lets you run server commands from a browser."
 note = "The server files are downloaded at the first start. The console page asks for the user and password below."
 show = ["WEBUI_PASS"]
 maker = "Mojang"

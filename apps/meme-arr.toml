@@ -1,6 +1,6 @@
 title = "meme-arr"
 kind = "Media"
-about = "Turns any moment in a Plex or Jellyfin library into a meme: search dialogue, trim the clip, burn in subtitles or your own caption, and export WebP, MP4, WebM or GIF."
+about = "Turns any moment in a Plex or Jellyfin library into a meme: search dialogue, trim the clip, burn in subtitles or your own caption, and export WebP, MP4, WebM or GIF. On first run it indexes every subtitle line in your library, so searching a quote takes you to the exact episode and second. It is a fun add-on for anyone with a large film and series collection."
 note = "Map the media folder with the same files Plex or Jellyfin plays."
 maker = "meme-arr"
 licence = "MIT"

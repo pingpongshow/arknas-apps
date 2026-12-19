@@ -1,6 +1,6 @@
 title = "UI Toolkit"
 kind = "Server"
-about = "A set of tools for UniFi networks: a dashboard, Wi-Fi Stalker to follow devices between access points, Threat Watch for IPS events, House Arrest for device rules, and Network Pulse."
+about = "A set of tools for UniFi networks, starting with a dashboard of gateway, WAN and client status. Wi-Fi Stalker follows chosen devices as they move between access points, Threat Watch shows IPS events, House Arrest sets device rules, and Network Pulse watches overall health."
 note = "In this local mode its page has no sign-in, so keep it on the home network. Connect it to your UniFi controller on its page or with the variables below."
 maker = "Crosstalk Solutions"
 licence = "MIT"

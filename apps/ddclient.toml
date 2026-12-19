@@ -1,6 +1,6 @@
 title = "ddclient"
 kind = "Server"
-about = "Keeps a name at one of many dynamic DNS services pointing to your home, also when your provider changes its address."
+about = "Keeps a name at one of many dynamic DNS services pointing to your home, also when your provider changes its address. It supports dozens of services, among them Cloudflare, Duck DNS, Dynu, deSEC and DigitalOcean. Once set up it runs in the background and updates the name only when your address changes."
 note = "It has no page. Write your service and name into ddclient.conf in its folder; it is made there at the first start."
 maker = "ddclient"
 packer = "LinuxServer.io"

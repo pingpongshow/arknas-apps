@@ -1,6 +1,6 @@
 title = "Czkawka"
 kind = "Files"
-about = "Finds duplicate files, similar pictures and videos, empty folders and broken files, in a window in the browser."
+about = "Finds duplicate files, similar pictures and videos, empty folders and broken files, in a window in the browser. It can also spot big files, temporary files, broken links and music with the same tags. Run it on your shares to free up space, and review every result before anything is deleted."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "Czkawka"
 packer = "jlesage"

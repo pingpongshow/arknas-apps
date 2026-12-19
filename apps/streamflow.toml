@@ -1,6 +1,6 @@
 title = "StreamFlow"
 kind = "Media"
-about = "Stream management for Dispatcharr: matches IPTV streams to channels by rules or TVG-ID, measures stream quality, respects provider connection limits and reorders streams on a schedule."
+about = "Stream management for Dispatcharr: matches IPTV streams to channels by rules or TVG-ID, measures stream quality, respects provider connection limits and reorders streams on a schedule. Quality checks look at bitrate, resolution, frame rate, codec and HDR, and the best streams are written back to Dispatcharr first. Each step can run by hand or on its own schedule per channel or group."
 note = "Needs Dispatcharr. Open its page and give it Dispatcharr's address and sign-in."
 maker = "krinkuto11"
 licence = "Apache-2.0"

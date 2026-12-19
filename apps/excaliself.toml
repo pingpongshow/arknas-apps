@@ -1,6 +1,6 @@
 title = "Excaliself"
 kind = "Files"
-about = "A shared whiteboard for a team: Excalidraw with accounts, folders, search, live drawing together and single sign-on."
+about = "A shared whiteboard for a team: Excalidraw with accounts, folders, search, live drawing together and single sign-on. Drawings save themselves to a database, including pasted images. Share a drawing by link to edit it together with live cursors, also with guests who have no account."
 note = "It is two containers that belong together: Excaliself and its database. The first visitor makes the admin account; everyone else joins by invite link. Set the address it is opened by."
 maker = "maciekzygmunt"
 licence = "MIT"

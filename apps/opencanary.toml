@@ -1,6 +1,6 @@
 title = "OpenCanary"
 kind = "Server"
-about = "A decoy that looks like a file server at home, with FTP, SSH, Telnet and a login page, and writes down everyone who tries to sign in to it."
+about = "A decoy that looks like a file server at home, with FTP, SSH, Telnet and a login page, and writes down everyone who tries to sign in to it. Nobody has a reason to touch it, so any connection is a sign that someone is poking around your network. It uses very little and can send alerts as well as log."
 note = "It gets an address of its own at home, so its decoy ports don't touch the server's own. Nobody should ever connect to it: each line in its log is worth a look. Its services and alerts are set in opencanary.conf in its own folder."
 maker = "Thinkst"
 licence = "BSD-3-Clause"

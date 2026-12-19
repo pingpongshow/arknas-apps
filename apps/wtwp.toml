@@ -1,6 +1,6 @@
 title = "What to Watch on Plex"
 kind = "Media"
-about = "Helps a group pick what to watch from your Plex library by swiping cards, then shows the matches."
+about = "Helps a group pick what to watch from your Plex library by swiping cards, then shows the matches. Friends join a lobby by link or QR code, as guests or with their Plex account to hide what they already saw. You can limit it to certain libraries, collections or the watchlist, for films and TV shows."
 note = "Set the admin password, Plex address and token in its Admin Panel."
 maker = "netplexflix"
 licence = "No licence given"

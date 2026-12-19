@@ -1,6 +1,6 @@
 title = "Autoheal"
 kind = "Server"
-about = "Restarts containers whose health check says they are unhealthy."
+about = "Restarts containers whose health check says they are unhealthy. Docker notices when a container's health check fails but does not restart it by itself, and this fills that gap. It can watch every container that has a health check, or only those you label. It has no page and simply runs in the background."
 note = "It can control Docker on this server. No web page. It watches every container with a health check; set the label to autoheal to watch only containers with the label autoheal=true."
 maker = "willfarrell"
 licence = "MIT"

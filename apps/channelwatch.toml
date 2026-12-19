@@ -1,6 +1,6 @@
 title = "ChannelWatch"
 kind = "Media"
-about = "Watches Channels DVR: shows what is being watched and recorded on a web page, and sends notices for streams, recordings and disk space."
+about = "Watches Channels DVR: shows what is being watched and recorded on a web page, and sends notices for streams, recordings and disk space. You can see who is watching which channel and get an alert when a recording starts or finishes. Several notification services are supported, and it can follow more than one DVR. It is an independent community tool, not made by the Channels team."
 note = "The first visit asks whether to use a password, then for your Channels DVR server."
 maker = "CoderLuii"
 licence = "MIT"

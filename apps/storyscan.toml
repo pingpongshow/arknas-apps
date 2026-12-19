@@ -1,6 +1,6 @@
 title = "StoryScan"
 kind = "Files"
-about = "A visual disk analyser: interactive treemaps of your shares, search and filters, the largest files and folders, and history of how space was used."
+about = "A visual disk analyser: interactive treemaps of your shares, search and filters, the largest files and folders, and history of how space was used. You click into the treemap to go down through folders and see at once what takes the space. Several folders can be set up and switched between, and the page works on phones and tablets too."
 note = "It reads the chosen folder read-only and scans it every 6 hours. It has no sign-in; anyone on your network can see the file names, so keep it on your own network. The project states no licence."
 maker = "Unknowncall"
 licence = "No licence given"

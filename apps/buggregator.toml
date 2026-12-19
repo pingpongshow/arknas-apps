@@ -1,6 +1,6 @@
 title = "Buggregator"
 kind = "Server"
-about = "One debugging server for development: catches errors from Sentry SDKs, emails over SMTP, Symfony and Ray dumps, Monolog logs, XHProf profiles and HTTP dumps, and shows them in one page."
+about = "One debugging server for development: catches errors from Sentry SDKs, emails over SMTP, Symfony and Ray dumps, Monolog logs, XHProf profiles and HTTP dumps, and shows them in one page. Your app sends to it with the libraries it already uses, so nothing extra is installed in the app. It can also act as a mock server for outgoing HTTP calls. It is meant for developers testing their own programs."
 note = "Its page has no sign-in and anything can send to it, so keep it for development on the home network. Point your app's Sentry DSN, SMTP or log settings at these ports."
 maker = "Buggregator"
 licence = "MIT"

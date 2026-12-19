@@ -1,6 +1,6 @@
 title = "OAuth2 Proxy"
 kind = "Server"
-about = "Puts a sign-in in front of another web app: people sign in with Google, GitHub, Microsoft, Keycloak or any OpenID Connect provider, and only allowed emails or domains get through."
+about = "Puts a sign-in in front of another web app: people sign in with Google, GitHub, Microsoft, Keycloak or any OpenID Connect provider. Only allowed emails or domains get through to the app behind it. It can stand alone as a proxy or work alongside an existing reverse proxy to guard several apps."
 note = "Register it with your sign-in provider, with the callback address ending in /oauth2/callback, and set the app it guards as the upstream below. Behind HTTPS set secure cookies to true."
 maker = "oauth2-proxy"
 licence = "MIT"

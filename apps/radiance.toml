@@ -1,6 +1,6 @@
 title = "Radiance"
 kind = "Server"
-about = "An inference engine for AMD graphics cards: serves language, embedding, speech, image and music models with OpenAI, Anthropic and llama-server compatible APIs, and has a dashboard."
+about = "An inference engine for AMD graphics cards: serves language, embedding, speech, image and music models with OpenAI, Anthropic and llama-server compatible APIs, and has a dashboard. Chat apps, coding tools and other programs that speak those APIs can use it in place of a cloud service. It is for owners of recent AMD cards who want to run models locally."
 note = "Needs an AMD card (RDNA3, RDNA4 or Strix Halo) with the amdgpu driver. Download .rad model packs into the models folder (see its docs) and list them in radiance.yaml in its config folder; it starts with two small examples. Clients use the API key in its settings."
 show = ["RADIANCE_API_KEY"]
 maker = "StillDeadcode"

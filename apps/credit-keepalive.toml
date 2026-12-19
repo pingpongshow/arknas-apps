@@ -1,6 +1,6 @@
 title = "Credit Keepalive"
 kind = "Home"
-about = "Keeps a family's credit cards in use so banks don't close them for inactivity: a tile per card, grouped by owner, with phone reminders through a built-in ntfy server."
+about = "Keeps a family's credit cards in use so banks don't close them for inactivity: a tile per card, grouped by owner, with phone reminders through a built-in ntfy server. Each person gets a reminder on their own phone or by email when one of their cards is due for a small purchase. It helps protect credit history by keeping rarely used cards open."
 note = "Choose a sign-in password on its page on first open."
 maker = "rcodehub"
 licence = "MIT"

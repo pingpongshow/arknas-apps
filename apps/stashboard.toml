@@ -1,6 +1,6 @@
 title = "Stashboard"
 kind = "Media"
-about = "Find scenes on StashDB or FansDB, get them through Whisparr, follow them into your Stash library, and watch from the same app on phone or desktop."
+about = "Find scenes on StashDB or FansDB, get them through Whisparr, follow them into your Stash library, and watch from the same app on phone or desktop. You browse by scenes, performers and studios with filters for tags, mark what you want, and it tracks each scene from download to library. For adults."
 note = "It is two containers that belong together: Stashboard and Postgres. For adults. Create the first admin account on its page."
 maker = "mrnogood356"
 licence = "GPL-3.0"

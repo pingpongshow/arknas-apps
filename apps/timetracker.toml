@@ -1,6 +1,6 @@
 title = "TimeTracker"
 kind = "Server"
-about = "Tracks working time with timers and manual entries, by client, project and task, with reports, invoices, expenses and a kanban board."
+about = "Tracks working time with timers and manual entries, by client, project and task, with reports, invoices, expenses and a kanban board. Invoices can be sent as e-invoices through Peppol. It is made for freelancers and small teams who want time tracking and billing in one place with no per-seat fees."
 note = "It is two containers that belong together: TimeTracker and its database. Make the admin account (user name admin) at the first visit, then turn off self-registration in the settings if others can reach it."
 maker = "DryTrix"
 licence = "GPL-3.0"

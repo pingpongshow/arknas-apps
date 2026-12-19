@@ -1,6 +1,6 @@
 title = "Bichon"
 kind = "Files"
-about = "Keeps copies of your mail accounts over IMAP and makes them searchable in one page, with tags and export."
+about = "Keeps copies of your mail accounts over IMAP and makes them searchable in one page, with tags and export. It downloads mail from several accounts on a schedule and builds a full-text index of subjects, bodies, senders and recipients. It is an archive, not a mail client: it does not send or reply. It suits anyone who wants a long-term searchable backup of their email."
 note = "Sign in as admin with password admin@bichon; it asks for a new password."
 maker = "Bichon"
 licence = "AGPL-3.0"

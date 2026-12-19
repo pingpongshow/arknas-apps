@@ -1,6 +1,6 @@
 title = "ServicePulse"
 kind = "Server"
-about = "Watches NServiceBus systems: failed messages to retry, endpoint heartbeats, queue lengths and throughput, with ServiceControl collecting the data behind it."
+about = "Watches NServiceBus systems: failed messages to retry, endpoint heartbeats, queue lengths and throughput, with ServiceControl collecting the data behind it. ServiceControl records every message, error and heartbeat that flows through the system. It is for developers and teams who build and run distributed systems on NServiceBus."
 note = "It is seven containers that belong together: ServicePulse, ServiceControl with its audit and monitoring instances, their RavenDB database, a RabbitMQ message broker and a setup step. Your endpoints use the broker at the port below, with the user servicecontrol and the broker password from the settings. Without a Particular licence it runs as a trial."
 maker = "Particular Software"
 licence = "RPL-1.5"

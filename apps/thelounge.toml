@@ -1,6 +1,6 @@
 title = "The Lounge"
 kind = "Server"
-about = "Chats on IRC from the browser, and stays connected while you are away, with history and notifications."
+about = "Chats on IRC from the browser, and stays connected while you are away, with history and notifications. It works on computers, phones and tablets, and you can pick up where you left off on any device. Push notifications, link previews and markers for new messages make IRC easier to follow."
 note = "Make the first user in its console at Docker with: s6-setuidgid abc thelounge add <name>."
 maker = "The Lounge"
 packer = "LinuxServer.io"

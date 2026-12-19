@@ -1,6 +1,6 @@
 title = "MytView"
 kind = "Media"
-about = "A media server for films, series and creator channels, read-only on your library, with live transcoding, federation between servers and two-way watched sync with Plex."
+about = "A media server for films, series and creator channels, read-only on your library, with live transcoding, federation between servers and two-way watched sync with Plex. Titles and artwork come from the info files already next to your videos, so nothing is looked up online. You watch in a browser or in apps for iPhone, iPad, Apple TV, Android, Google TV and Samsung TV."
 note = "The first account becomes the owner; after that sign-up needs an invite. Add a library under Server, Libraries; nothing is indexed until then."
 maker = "mytview"
 licence = "GPL-3.0"

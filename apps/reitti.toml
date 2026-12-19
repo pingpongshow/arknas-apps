@@ -1,6 +1,6 @@
 title = "Reitti"
 kind = "Home"
-about = "Your own location history: takes GPS points from phone apps like OwnTracks, GPSLogger or Overland, or imports from Google Takeout and GPX, and shows visits, trips and places on a timeline."
+about = "Your own location history: takes GPS points from phone apps like OwnTracks, GPSLogger or Overland, or imports from Google Takeout and GPX, and shows visits, trips and places on a timeline. It detects places you spend time and how you travelled between them, walking, cycling or driving. Family members can each have an account and see one another on the map."
 note = "It is five containers that belong together: Reitti, its database, a cache, a map tile cache and a setup step. Sign in as admin with the password admin and set a new one at once."
 maker = "dedicatedcode"
 licence = "AGPL-3.0"

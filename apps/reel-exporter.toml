@@ -1,6 +1,6 @@
 title = "Reel Exporter"
 kind = "Media"
-about = "A browser video player for your media share: browse films and shows, play anything, grab full-quality screenshots and export trimmed clips."
+about = "A browser video player for your media share: browse films and shows, play anything, grab full-quality screenshots and export trimmed clips. Playback uses a light preview, but every capture is cut from the original file and saved in a folder named after the title. It needs no database, accounts or graphics card."
 maker = "SuFxGIT"
 licence = "MIT"
 source = "https://github.com/SuFxGIT/reel-exporter"

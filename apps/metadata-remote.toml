@@ -1,6 +1,6 @@
 title = "Metadata Remote"
 kind = "Media"
-about = "Edits audio file tags in the browser on a headless server: titles, artists, albums and album art for MP3, FLAC, OGG, M4A and more, with bulk edits, tag suggestions, renames and an edit history."
+about = "Edits audio file tags in the browser on a headless server: titles, artists, albums and album art for MP3, FLAC, OGG, M4A and more, with bulk edits, tag suggestions, renames and an edit history. Every text field can be seen and changed, and custom fields can be added or removed with undo. It needs no library database, unlike larger music managers."
 note = "Open its page; it edits the files in the music folder directly, so keep a backup."
 maker = "wow-signal-dev"
 licence = "AGPL-3.0"

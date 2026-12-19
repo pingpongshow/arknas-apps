@@ -1,6 +1,6 @@
 title = "Dupearr"
 kind = "Media"
-about = "Finds duplicate films and episodes in your Plex libraries, keeps the best copy by your own rules and removes the others."
+about = "Finds duplicate films and episodes in your Plex libraries, keeps the best copy by your own rules and removes the others. It adds what Radarr and Sonarr know about each copy, such as quality and release group, to decide which to keep. It starts in a safe dry-run mode with manual approval, and recent files are never touched."
 note = "Use the same media folder your Plex and arr apps use."
 maker = "sl0wz3r"
 licence = "GPL-3.0"

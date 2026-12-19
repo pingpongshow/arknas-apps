@@ -1,6 +1,6 @@
 title = "TorLink++"
 kind = "Downloads"
-about = "A Torznab gateway and torrent finder: searches public torrent sites from a web page and offers the results to Sonarr, Radarr and Prowlarr as a Torznab indexer, with an optional hand-off to qBittorrent."
+about = "A Torznab gateway and torrent finder: searches public torrent sites from a web page and offers the results to Sonarr, Radarr and Prowlarr as a Torznab indexer. Results can be handed straight to qBittorrent. It builds on the Torlink terminal finder and adds the web page and indexer API around it."
 note = "Add it to Sonarr or Radarr as a Torznab indexer at http://this-server:19117 with the API key below. Port 19117 avoids Jackett's 9117."
 show = ["TORLINK_API_KEY"]
 maker = "calmasacow"

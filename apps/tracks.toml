@@ -1,6 +1,6 @@
 title = "Tracks"
 kind = "Files"
-about = "A to-do list made for Getting Things Done: projects, contexts, next actions, tickler and recurring tasks, with a mobile page and feeds."
+about = "A to-do list made for Getting Things Done: projects, contexts, next actions, tickler and recurring tasks. It has a page made for phones and feeds you can follow in other programs. Long-running and well suited to one person or a few people who plan their work the GTD way."
 note = "It is two containers that belong together: Tracks and its database. The first account made on its page (at /signup) becomes the administrator; make it right after installing."
 maker = "Tracks"
 licence = "GPL-2.0"

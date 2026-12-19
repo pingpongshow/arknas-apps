@@ -1,6 +1,6 @@
 title = "Pi-Dash"
 kind = "Server"
-about = "A light dashboard for one or more Pi-hole servers: queries, blocked share, trends, top clients and devices at a glance on any screen."
+about = "A light dashboard for one or more Pi-hole servers: queries, blocked share, trends, top clients and devices at a glance on any screen. It adds up the totals across all your Pi-holes and shows whether each one is reachable and blocking. CPU, memory and temperature of each Pi-hole can show too, along with a live feed of recent queries."
 note = "Set the first Pi-hole's address and password in its settings. Add more Pi-holes in config.json in its folder, then restart it."
 maker = "Suraj Verma"
 licence = "MIT"

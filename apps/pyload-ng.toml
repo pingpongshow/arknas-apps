@@ -1,6 +1,6 @@
 title = "pyLoad"
 kind = "Downloads"
-about = "Downloads files from hosters and links you paste, with queues, captcha help and Click'n'Load."
+about = "Downloads files from hosters and links you paste, with queues, captcha help and Click'n'Load. Plugins cover hundreds of one-click hosters, cloud drives and link containers, and it can use premium accounts, unpack archives and send notifications. You manage everything from its web page."
 note = "Default sign-in is pyload with password pyload; change it in its settings."
 maker = "pyLoad"
 packer = "LinuxServer.io"

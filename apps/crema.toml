@@ -1,6 +1,6 @@
 title = "Crema"
 kind = "Home"
-about = "A small LAN messenger for always-on displays: a phone web app sends messages to wall screens, with replies, read receipts, history and logs."
+about = "A small LAN messenger for always-on displays: a phone web app sends messages to wall screens, with replies, read receipts, history and logs. Each message carries its own time limit, and the screen shows a live countdown with quick replies. Between messages the displays show a clock and who else is online, which suits a household with Raspberry Pi screens in several rooms."
 note = "The displays (such as Raspberry Pis running Crema) connect to its message broker on port 4009. It has no sign-in; anyone on your network can send messages, so keep it on your own network. The project states no licence."
 maker = "Aurel-Charles"
 licence = "No licence given"

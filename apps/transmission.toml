@@ -1,6 +1,6 @@
 title = "Transmission"
 kind = "Downloads"
-about = "Loads files with BitTorrent, with a simple web page."
+about = "Loads files with BitTorrent, with a simple web page. Transmission is a small, long-standing torrent client that uses few resources. It can be controlled from its web page, from the transmission-remote command line and from many phone and desktop remote apps, and Sonarr and Radarr can send downloads to it."
 show = ["PASS"]
 maker = "Transmission"
 packer = "LinuxServer.io"

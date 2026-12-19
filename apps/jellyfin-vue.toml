@@ -1,6 +1,6 @@
 title = "Jellyfin Vue"
 kind = "Media"
-about = "A newer web client for Jellyfin, to watch from your Jellyfin server in the browser."
+about = "A newer web client for Jellyfin, to watch from your Jellyfin server in the browser. It is an experimental alternative to Jellyfin's usual web page, made by the Jellyfin team, and not yet complete. It only talks to the Jellyfin server you give it."
 note = "This client is still a preview from the Jellyfin team. Type your Jellyfin address on its page."
 maker = "Jellyfin"
 licence = "GPL-3.0"

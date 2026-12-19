@@ -1,6 +1,6 @@
 title = "Redlib"
 kind = "Media"
-about = "A private front end for Reddit: read posts and comments without ads, tracking or the Reddit app."
+about = "A private front end for Reddit: read posts and comments without ads, tracking or the Reddit app. All requests, pictures included, go through your server, so Reddit does not see your browser. Pages load without JavaScript, which keeps them light on phones and old computers."
 note = "Its page has no password."
 maker = "Redlib"
 licence = "AGPL-3.0"

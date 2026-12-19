@@ -1,6 +1,6 @@
 title = "SenseVoice API"
 kind = "Server"
-about = "An OpenAI-compatible speech-to-text API with SenseVoice-Small (FunAudioLLM), with emotion and audio event detection."
+about = "An OpenAI-compatible speech-to-text API with SenseVoice-Small (FunAudioLLM), with emotion and audio event detection. It is very quick on a graphics card and finds the language by itself, among Chinese, English, Japanese, Korean and Cantonese. It can give word-level timestamps, stream results and tell speakers apart, for programs that already speak the OpenAI API."
 note = "Needs an Nvidia card and the Nvidia driver plugin. It has no page and no key; programs use its OpenAI-style API on port 8278, so keep it on your own network. The model downloads at first start. Unofficial: not made by the model's makers. The project states no licence."
 maker = "hsiang-han"
 licence = "No licence given"

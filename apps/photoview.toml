@@ -1,6 +1,6 @@
 title = "Photoview"
 kind = "Media"
-about = "A photo gallery for the folders of pictures and videos on your server, with faces, places, albums and sharing."
+about = "A photo gallery for the folders of pictures and videos on your server, with faces, places, albums and sharing. It keeps the layout of your folders and makes thumbnails as it scans, so even thousands of high-resolution photos browse quickly. It is made with photographers in mind."
 note = "The first visit to its page makes the administrator; give /photos as the photo path."
 maker = "Photoview"
 licence = "AGPL-3.0"

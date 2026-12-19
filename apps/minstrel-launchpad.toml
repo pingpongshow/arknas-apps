@@ -1,6 +1,6 @@
 title = "minstrel-launchpad"
 kind = "Media"
-about = "Lets the Minstrel app reach your UPnP/DLNA music server (MinimServer, Gerbera, Plex's DLNA and others) from outside the house, over TLS pinned to this launchpad."
+about = "Lets the Minstrel app reach your UPnP/DLNA music server (MinimServer, Gerbera, Plex's DLNA and others) from outside the house, over TLS pinned to this launchpad. Only paired installs of the app get in, each with its own token that can be revoked. It can also show Subsonic servers such as Navidrome as DLNA servers, with no cloud account or VPN needed."
 note = "Uses host networking, which it needs to find DLNA servers on your network. Pair the Minstrel app at its page."
 maker = "imush"
 licence = "BSD-3-Clause"

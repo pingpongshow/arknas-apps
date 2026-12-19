@@ -1,6 +1,6 @@
 title = "FileCentipede"
 kind = "Files"
-about = "A download manager for HTTP, FTP, BitTorrent and more, with many connections per file, in a window in the browser."
+about = "A download manager for HTTP, FTP, BitTorrent and more, with many connections per file, in a window in the browser. It is also a WebDAV, FTP and SSH client in one program. Handy for fetching large files straight onto the server."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "FileCentipede"
 packer = "jlesage"

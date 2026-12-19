@@ -1,6 +1,6 @@
 title = "SyncLounge"
 kind = "Media"
-about = "Lets friends watch Plex together, in step, from different places, with a chat."
+about = "Lets friends watch Plex together, in step, from different places, with a chat. One person hosts a room and everyone else's playback follows theirs, so pausing or skipping happens for all at once. It works with films and shows from your own Plex server, played in the browser or in Plex apps."
 note = "Anyone who reaches it can use it; list who may in Allowed users."
 maker = "SyncLounge"
 packer = "LinuxServer.io"

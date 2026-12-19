@@ -1,6 +1,6 @@
 title = "Notifiarr"
 kind = "Media"
-about = "Sends rich messages about Plex, the *arr programs and downloads to Discord, through the Notifiarr site."
+about = "Sends rich messages about Plex, Sonarr, Radarr, similar programs and your downloads to Discord, through the Notifiarr site. It can run health checks, sync TRaSH quality profiles to Radarr and Sonarr, check their backups and post scheduled dashboards of media and downloads. Media requests and commands can also be sent from Discord."
 note = "Its page at port 5454 asks for the API key at the first sign-in. Some functions need a paid membership."
 maker = "Notifiarr"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "LX Family"
 kind = "Home"
-about = "A family organizer with separate spaces for parents, children, grandparents and pets: shared calendars, chores with approvals, meals, shopping, school, chat and family files, with routines, missions and rewards for children."
+about = "A family organizer with separate spaces for parents, children, grandparents and pets: shared calendars, chores with approvals, meals, shopping, school, chat and family files, with routines, missions and rewards for children. Children get a world suited to their age rather than a smaller admin screen. It can link to Nextcloud and Home Assistant and send notices to an Android app."
 note = "Open its page, create the first family and follow the guided setup; registration then closes. Its language defaults to English here."
 maker = "laxxx-lab"
 licence = "MIT"

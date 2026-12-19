@@ -1,6 +1,6 @@
 title = "Ombi"
 kind = "Media"
-about = "Lets your family and friends ask for films and series, and passes the wishes on to Sonarr and Radarr."
+about = "Lets your family and friends ask for films and series, and passes the wishes on to Sonarr and Radarr. Users can request a whole series, one season or single episodes, and music too through Lidarr. It syncs with your Plex, Jellyfin or Emby server, so it knows what is already there, and tells people when their request is ready."
 note = "Seerr does the same, and is in this list too."
 maker = "Ombi"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "WatchMyMedia"
 kind = "Media"
-about = "Your films and TV shows, with live TV and recording from an HDHomeRun tuner, on browsers, phones and TVs; an account per person, requests through Radarr, Sonarr or Seerr, and no outside account."
+about = "A media server for your films and TV shows, with live TV and recording from an HDHomeRun tuner, on browsers, phones and TVs. It builds a library with posters and details from your movie and TV folders and streams it to the web app and its apps. There is an account per person, requests go through Radarr, Sonarr or Seerr, and no outside account is needed."
 note = "Uses host networking so the phone and TV apps find it on your network; its page is on port 27587. Setup asks for the first admin and a free TMDB key."
 maker = "WatchMyMedia"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Listenarr"
 kind = "Downloads"
-about = "Manages an audiobook library the way the other *arr apps manage films and shows: search indexers, send to download clients, fetch metadata from Audible, and file finished books by your naming rules."
+about = "Manages an audiobook library the way Radarr and Sonarr manage films and shows. It searches torrent and Usenet indexers, sends releases to download clients, fetches metadata from Audible and Amazon, and files finished books by your naming rules. It handles MP3, M4B, FLAC and other formats, and is still beta software."
 note = "Beta software, and only pre-release builds exist so far; keep it off the internet. Open its page, then add indexers and a download client."
 maker = "Listenarrs"
 licence = "AGPL-3.0"

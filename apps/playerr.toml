@@ -1,6 +1,6 @@
 title = "Playerr"
 kind = "Downloads"
-about = "Manages a video game library like Sonarr does series: scans your games, adds IGDB and Steam details, and searches your indexers through Prowlarr or Jackett for your download client."
+about = "Manages a video game library like Sonarr does series: scans your games, adds IGDB and Steam details, and searches your indexers through Prowlarr or Jackett for your download client. It recognises games for many platforms across your folders and adds artwork, descriptions, ratings and release dates. Both torrent and Usenet downloads are supported."
 note = "Add indexers and a download client in its settings."
 maker = "Maikboarder"
 licence = "MIT"

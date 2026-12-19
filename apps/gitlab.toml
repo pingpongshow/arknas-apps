@@ -1,6 +1,6 @@
 title = "GitLab"
 kind = "Server"
-about = "Keeps Git repositories, with issues, merge requests, a wiki and pipelines that build and test code."
+about = "Keeps Git repositories, with issues, merge requests, a wiki and pipelines that build and test code. GitLab covers the whole development process, from code review and issue boards to continuous integration and deployment. It needs more memory than lighter Git servers, but suits teams that want everything in one place."
 note = "It needs much memory and takes some minutes to start. Sign in as root; its first password is in the file initial_root_password in its settings folder, which is deleted after a day. The server keeps port 22, so Git over SSH uses 2424."
 maker = "GitLab"
 licence = "MIT"

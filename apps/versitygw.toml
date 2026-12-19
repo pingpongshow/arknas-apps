@@ -1,6 +1,6 @@
 title = "Versity S3 Gateway"
 kind = "Files"
-about = "Serves a folder as S3 object storage, with versioning, user accounts and a web page to manage buckets and users."
+about = "Serves a folder as S3 object storage, with versioning, user accounts and a web page to manage buckets and users. Files stay as normal files on disk, so they can be reached both through S3 and directly. Handy for backup tools and apps that want to store data in S3."
 note = "Sign in on its page with the root access key and secret below. Change the server address in the two gateway settings if its page is opened from another computer, and their ports if the ports are changed at install."
 maker = "Versity"
 licence = "Apache-2.0"

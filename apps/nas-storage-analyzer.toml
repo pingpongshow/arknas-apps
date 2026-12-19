@@ -1,6 +1,6 @@
 title = "NAS Storage Analyzer"
 kind = "Files"
-about = "See how much space your shares use, per share, folder and file type: a dashboard with growth over time, a treemap, and lists of the largest and longest-unused files."
+about = "See how much space your shares use, per share, folder and file type: a dashboard with growth over time, a treemap, and lists of the largest and longest-unused files. It scans NFS and SMB shares read-only and keeps a snapshot of each scan, so later scans are quicker and you can see what grows. It never deletes anything itself; it can write a cleanup script that you read and run yourself."
 note = "Make the first administrator with the setup token in its settings; a second factor (authenticator app or passkey) is required. It runs its own PostgreSQL inside. The encryption key protects stored SMB passwords; keep it with your backups. The project states no licence."
 show = ["NASSA_SETUP_TOKEN"]
 maker = "helmerzNL"

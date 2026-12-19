@@ -1,6 +1,6 @@
 title = "ring-mqtt"
 kind = "Home"
-about = "Brings Ring alarms, cameras, doorbells and lights into Home Assistant and other MQTT programs, with live video."
+about = "Brings Ring alarms, cameras, doorbells and lights into Home Assistant and other MQTT programs, with live video. It uses the same connection as Ring's own apps, and its RTSP gateway lets any video player or recorder show a camera's live stream. Recorded events can be played back too with a Ring Protect plan."
 note = "Signs in to your Ring account: open its page on port 55123 to sign in. Set the MQTT address of your broker below."
 maker = "tsightler"
 licence = "MIT"

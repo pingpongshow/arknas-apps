@@ -1,6 +1,6 @@
 title = "iPlayarr"
 kind = "Downloads"
-about = "Lets Sonarr and Radarr get programmes from BBC iPlayer with get_iplayer: it acts as their indexer and download client."
+about = "Lets Sonarr and Radarr get programmes from BBC iPlayer with get_iplayer: it acts as their indexer and download client. They search and fetch iPlayer shows and films like any other release. It can also serve the live BBC channels to Jellyfin as a TV tuner with a programme guide."
 note = "First sign-in is admin and password; change it. Add it to Sonarr and Radarr from its Apps page. Give Sonarr and Radarr the finished folder at the same path."
 show = ["API_KEY"]
 maker = "Nikorag"

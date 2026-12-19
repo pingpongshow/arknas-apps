@@ -1,6 +1,6 @@
 title = "Super Productivity"
 kind = "Home"
-about = "A to-do list with time tracking, focus timers and links to Jira, GitHub and GitLab, in the browser."
+about = "A to-do list with time tracking, focus timers and links to Jira, GitHub and GitLab, in the browser. It is built for one person's own work: plan the day, track how long tasks take and keep focus with timers and breaks. It works offline and needs no account, and the data stays with you unless you set up sync."
 note = "Tasks are kept in the browser; to keep them on the server, set up WebDAV sync in its settings."
 maker = "Super Productivity"
 licence = "MIT"

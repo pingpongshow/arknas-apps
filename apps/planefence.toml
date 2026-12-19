@@ -1,6 +1,6 @@
 title = "Planefence"
 kind = "Home"
-about = "Logs aircraft that an ADS-B receiver hears inside a nearby fence (close and low), with web reports, noise data and optional notifications."
+about = "Logs aircraft that an ADS-B receiver hears inside a nearby fence (close and low), with web reports, noise data and optional notifications. The log is shown on a web page and saved as daily CSV files. Notifications can go to Bluesky, Mastodon, Discord, Telegram, RSS or MQTT, and its Plane-Alert part watches for aircraft on your own list."
 note = "Needs an ultrafeeder, readsb, tar1090 or dump1090 receiver on the network. Set it up on the settings page at port 10003 (fill in the Required and General tabs), then restart."
 maker = "sdr-enthusiasts"
 licence = "GPL-3.0"

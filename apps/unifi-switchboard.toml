@@ -1,6 +1,6 @@
 title = "UniFi Switchboard"
 kind = "Server"
-about = "A small web page to turn UniFi zone-based firewall policies on and off from any browser on your network, through the UniFi controller's official API."
+about = "A small web page to turn UniFi zone-based firewall policies on and off from any browser on your network, through the UniFi controller's official API. Your own policies are shown on one page with a switch each, saving a trip through the menus. Handy for things like pausing a child's internet access."
 note = "Needs a local UniFi API key (Network, Integrations, API Keys). Sign in with the password in its settings. The project states no licence."
 show = ["APP_PASSWORD"]
 maker = "emptyfish"

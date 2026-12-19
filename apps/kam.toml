@@ -1,6 +1,6 @@
 title = "KAM"
 kind = "Media"
-about = "Kometa Asset Manager: shows every Plex movie, show and collection next to the artwork Kometa will use, and lets you upload, import and clean up the files in your Kometa asset folders."
+about = "Kometa Asset Manager: shows every Plex movie, show and collection next to the artwork Kometa will use. You can upload, import and clean up posters and backgrounds in your Kometa asset folders from the browser. It is for people who curate their Plex artwork with Kometa and want to see gaps and replace files without working in folders by hand."
 note = "Connects to your Plex server with its token. Sign in with the name and password you choose at install. The project states no licence."
 maker = "Network-28"
 licence = "No licence given"

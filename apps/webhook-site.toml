@@ -1,6 +1,6 @@
 title = "Webhook.site"
 kind = "Server"
-about = "Webhook.site makes unique addresses that catch the web requests and e-mails sent to them, and shows each one live in the browser, for testing and debugging webhooks."
+about = "Makes unique addresses that catch the web requests and e-mails sent to them, and shows each one live in the browser, for testing and debugging webhooks. You see the headers, body and details of every request as it arrives. It helps developers check what a service sends before writing code to handle it."
 note = "It is three containers that belong together: Webhook.site, its live-update server and a Redis cache."
 maker = "webhooksite"
 licence = "MIT"

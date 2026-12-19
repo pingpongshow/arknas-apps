@@ -1,6 +1,6 @@
 title = "ErsatzTV"
 kind = "Media"
-about = "Makes live TV channels from your own films and series, with a programme guide, for Plex, Jellyfin, Emby and IPTV players."
+about = "Makes live TV channels from your own films and series, with a programme guide, for Plex, Jellyfin, Emby and IPTV players. You design each channel's schedule, much like a real TV station. Hardware transcoding with Nvidia, Intel, AMD and other graphics keeps streaming light on the server."
 note = "Add your media servers or folders on its page, then make channels and schedules."
 maker = "ErsatzTV"
 licence = "Zlib"

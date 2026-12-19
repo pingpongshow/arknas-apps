@@ -1,6 +1,6 @@
 title = "Haptic"
 kind = "Files"
-about = "A minimal Markdown note editor in the browser, local-first: notes are kept in a database inside each browser."
+about = "A minimal Markdown note editor in the browser, local-first: notes are kept in a database inside each browser. It aims to have just what you need for writing and organising notes and nothing more. Nothing is kept on the server, so notes stay private to the browser that made them."
 note = "Its page has no password and keeps nothing on the server; notes stay in the browser that made them. It doesn't work on phones yet."
 maker = "chroxify"
 licence = "AGPL-3.0"

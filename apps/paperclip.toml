@@ -1,6 +1,6 @@
 title = "Paperclip"
 kind = "Server"
-about = "Runs a team of AI agents like a company: an org chart of agents with roles, goals, budgets and tickets, which work on schedules through coding agents and model APIs."
+about = "Runs a team of AI agents like a company: an org chart of agents with roles, goals, budgets and tickets. Agents work on schedules through coding agents and model APIs, and you choose the model for each. One dashboard tracks their tasks, costs, permissions and history."
 note = "Make the first account at the first visit. It keeps its own PostgreSQL in its folder. Agents need an API key of a model service."
 maker = "Paperclip"
 licence = "MIT"

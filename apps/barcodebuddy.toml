@@ -1,6 +1,6 @@
 title = "Barcode Buddy"
 kind = "Home"
-about = "Scans barcodes with a phone or USB scanner and adds or uses up the products in Grocy."
+about = "Scans barcodes with a phone or USB scanner and adds or uses up the products in Grocy. Unknown barcodes are looked up by name, and you pick the matching product on its page. There is an Android app, and saved tags help it guess the right product next time."
 note = "Its page asks for the Grocy address and API key at the first visit."
 maker = "Barcode Buddy"
 licence = "AGPL-3.0"

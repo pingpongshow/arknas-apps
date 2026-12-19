@@ -1,6 +1,6 @@
 title = "MeshCore Web"
 kind = "Home"
-about = "Hosts the MeshCore web app on your own server: it downloads the app's latest version from its author and serves it, for talking to MeshCore radio nodes from a browser."
+about = "Hosts the MeshCore web app on your own server: it downloads the app's latest version from its author and serves it, for talking to MeshCore radio nodes from a browser. It keeps the downloaded versions, so it still starts from a saved copy if a download fails. A specific version can be pinned instead of the newest."
 note = "Browsers allow Bluetooth and USB serial only over HTTPS, so put it behind a reverse proxy for those. The MeshCore web app is downloaded from files.liamcottle.net. The project states no licence."
 maker = "drewzh (app by liamcottle)"
 licence = "No licence given"

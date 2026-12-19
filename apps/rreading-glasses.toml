@@ -1,6 +1,6 @@
 title = "rreading-glasses"
 kind = "Media"
-about = "rreading-glasses is a book and author metadata service for Readarr and its forks such as Bookshelf, in place of the retired Readarr metadata server."
+about = "rreading-glasses is a book and author metadata service for Readarr and its forks such as Bookshelf, in place of the retired Readarr metadata server. It works with your existing library and can be switched on or off in seconds. Use it for good, or only for a while to add books the old service never had."
 note = "It is two containers that belong together: rreading-glasses and its database. It has no page: set Readarr's metadata source to http://this-server:8788."
 maker = "blampe"
 licence = "GPL-3.0"

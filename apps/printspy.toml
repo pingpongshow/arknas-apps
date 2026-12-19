@@ -1,6 +1,6 @@
 title = "PrintSpy"
 kind = "Home"
-about = "One dashboard for several 3D printers on PrusaLink or OctoPrint: progress, temperatures, cameras, print history and smart plugs."
+about = "One dashboard for several 3D printers on PrusaLink or OctoPrint: progress, temperatures, cameras, print history and smart plugs. Each printer gets one row that updates live, and smart plugs can be switched from it. Everything is set up on its settings page. It is still under development, so expect rough edges."
 note = "The first visit makes the first account; add the others under Settings, Account and backup. Every account has full access."
 maker = "ccmpbll"
 licence = "AGPL-3.0"

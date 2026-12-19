@@ -1,6 +1,6 @@
 title = "UHPPOTE Desk"
 kind = "Home"
-about = "Manages UHPPOTE UT0311 door access controllers in place of the Windows software: people, cards, permissions, time profiles, guest links, a phone app and Home Assistant over MQTT."
+about = "Manages UHPPOTE UT0311 door access controllers in place of the Windows software: people, cards, permissions and time profiles. Guests can get temporary links to open doors, and there is a phone app. It connects to Home Assistant over MQTT for door events and control."
 note = "Uses host networking, which it needs to find the controllers; its page is on port 8080. If the admin password is empty, one is made and written to its log."
 maker = "alexbn71"
 licence = "AGPL-3.0"

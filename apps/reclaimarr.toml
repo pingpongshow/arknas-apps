@@ -1,6 +1,6 @@
 title = "Reclaimarr"
 kind = "Media"
-about = "Frees disk space on a media server by deleting the least-watched and oldest films and shows through Radarr and Sonarr, ranked on Jellyfin and Jellystat watch history."
+about = "Frees disk space on a media server by deleting the least-watched and oldest films and shows through Radarr and Sonarr, ranked on Jellyfin and Jellystat watch history. It keeps disk use under a target percentage you set, deleting items never watched or not watched for the longest time first. Jellyseerr data is used as well."
 note = "It has no page. It deletes media: it starts in dry-run mode, which only logs what it would delete; check the log before you turn dry run off. Uses API keys for Jellyfin, Jellystat, Jellyseerr, Radarr and Sonarr. The project states no licence."
 maker = "Okhr"
 licence = "No licence given"

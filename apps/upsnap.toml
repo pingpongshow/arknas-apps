@@ -1,6 +1,6 @@
 title = "UpSnap"
 kind = "Server"
-about = "Wakes computers on the network with Wake-on-LAN from a page, shows which are on, and can wake or shut them down by schedule."
+about = "Wakes computers on the network with Wake-on-LAN from a page, shows which are on, and can wake or shut them down by schedule. It can scan the network to find devices and check any port you choose. Several users can be given access, with many themes and languages."
 note = "It uses the server's own network, because Wake-on-LAN packets need it (its docs require this). Its page is at port 8220; the first visit makes the administrator."
 maker = "UpSnap"
 licence = "MIT"

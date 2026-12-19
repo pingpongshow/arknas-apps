@@ -1,6 +1,6 @@
 title = "CutStock"
 kind = "Home"
-about = "Plans how to cut bars and panels with the least waste: 1D and 2D cutting layouts with saw kerf, grain direction and defects, and a stock list."
+about = "Plans how to cut bars and panels with the least waste: 1D and 2D cutting layouts with saw kerf, grain direction and defects, and a stock list. It works out the best layout for your boards and bars and exports print-ready cut plans as PDF. It is meant for woodworkers, makers and small workshops, from any browser or tablet at home."
 note = "Free for non-commercial use; use in a business needs a paid licence. It checks once a day for a new version."
 maker = "Oliver Rohde"
 licence = "PolyForm Noncommercial 1.0.0"

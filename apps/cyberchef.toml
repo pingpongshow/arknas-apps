@@ -1,6 +1,6 @@
 title = "CyberChef"
 kind = "Server"
-about = "The cyber Swiss Army knife: encode, decode, encrypt, compress and analyse data in the browser, by chaining recipes."
+about = "The cyber Swiss Army knife: encode, decode, encrypt, compress and analyse data in the browser, by chaining recipes. It covers Base64 and XOR, AES and other ciphers, hashes and checksums, hex dumps, character encodings and much more. It is made for both technical and non-technical people who need to take data apart quickly."
 note = "Everything runs in the browser; its page has no password."
 maker = "GCHQ"
 licence = "Apache-2.0"

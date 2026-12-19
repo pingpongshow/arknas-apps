@@ -1,6 +1,6 @@
 title = "Pinchflat"
 kind = "Downloads"
-about = "Downloads YouTube channels and playlists by rules with yt-dlp, and keeps them in folders for Plex, Jellyfin or a podcast app."
+about = "Downloads YouTube channels and playlists by rules with yt-dlp, and keeps them in folders for Plex, Jellyfin or a podcast app. It checks your sources for new videos and fetches them on its own, with your choice of quality, subtitles and naming. Old videos can be removed after a set time, and podcast feeds can be made from channels."
 note = "Its page has no password unless set below."
 maker = "Pinchflat"
 licence = "AGPL-3.0"

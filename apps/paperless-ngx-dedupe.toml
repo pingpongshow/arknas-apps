@@ -1,6 +1,6 @@
 title = "Paperless NGX Dedupe"
 kind = "Files"
-about = "Finds duplicate documents in Paperless-ngx by text similarity and lets you compare and resolve them side by side, with optional AI that suggests correspondents, document types and tags for review."
+about = "Finds duplicate documents in Paperless-ngx by text similarity and lets you compare and resolve them side by side. Pairs that share only boilerplate text score lower, so real duplicates rise to the top, and they can be handled one by one or in bulk. Optional AI suggests correspondents, document types and tags for you to review."
 note = "Needs Paperless-ngx's address and an API token. It has no sign-in, so keep it on the home network. Sync, then Analyze from its dashboard."
 maker = "rknightion"
 licence = "GPL-3.0"

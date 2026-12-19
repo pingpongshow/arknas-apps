@@ -1,6 +1,6 @@
 title = "TeamCity"
 kind = "Server"
-about = "Builds, tests and delivers code from your repositories, with build chains and many tools built in."
+about = "Builds, tests and delivers code from your repositories, with build chains and many tools built in. It is JetBrains' server for continuous integration and delivery: it watches your repositories, starts builds on build agents and shows test results and history. It is free for small setups and suits developers who want their own build server."
 note = "The first visit to its page sets it up. It needs build agents to do the work. It is free for up to 3 agents and 100 build settings."
 maker = "JetBrains"
 licence = "Proprietary, free for small use"

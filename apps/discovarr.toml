@@ -1,6 +1,6 @@
 title = "Discovarr"
 kind = "Media"
-about = "Discover movies and TV shows and request them: approved requests go to Radarr and Sonarr, and their status is followed until they are ready to watch."
+about = "Discover movies and TV shows and request them: approved requests go to Radarr and Sonarr, and their status is followed until they are ready to watch. Books and audiobooks can be requested too, going to Readarr or Shelfarr. Users browse a catalogue and the admin approves what gets downloaded, much like Overseerr or Jellyseerr."
 note = "Open its page to make the admin account."
 maker = "DaPrKid"
 licence = "MIT"

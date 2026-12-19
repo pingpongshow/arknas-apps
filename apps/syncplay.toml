@@ -1,6 +1,6 @@
 title = "Syncplay server"
 kind = "Media"
-about = "Keeps video playback in step between friends watching the same file in mpv, VLC or MPC, with chat."
+about = "Keeps video playback in step between friends watching the same file in mpv, VLC or MPC, with chat. When one person pauses, seeks or plays, everyone else's player does the same. Each friend needs a copy of the file and the Syncplay program, which connects to this server to share rooms."
 note = "Point the Syncplay player at this server's address and port 8999."
 show = ["PASSWORD"]
 maker = "Syncplay"

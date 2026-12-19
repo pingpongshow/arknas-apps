@@ -1,6 +1,6 @@
 title = "Spinmatch"
 kind = "Media"
-about = "Cleans, sorts and grows a music collection: searches MusicBrainz, shows album art and tracklists, identifies loose files dropped in an ingest folder and moves them into your library."
+about = "Cleans, sorts and grows a music collection: searches MusicBrainz, shows album art and tracklists, and moves loose files from an ingest folder into your library. It finds albums with missing tracks, repairs tags, lists duplicates and suggests artists you do not have yet. It can also find a YouTube link for a track and check that its length matches, but it does not download audio."
 note = "MusicBrainz asks for a real contact email. The first-run setup token is in its log."
 maker = "yoshiofthewire"
 licence = "MIT"

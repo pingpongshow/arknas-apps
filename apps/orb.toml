@@ -1,6 +1,6 @@
 title = "Orb"
 kind = "Home"
-about = "An Orb sensor for your network: measures responsiveness, reliability and speed of your internet and home network all the time, with scores and history in the Orb apps."
+about = "An Orb sensor for your network: measures responsiveness, reliability and speed of your internet and home network all the time. Instead of a one-off speed test, it keeps checking in the background, so slowdowns and dropouts show up when they happen. Scores and history appear in the Orb apps for phones and computers, which need an Orb account."
 note = "Uses host networking, which its docs need to measure the network. Link it from the Orb app on a phone or computer on the same network; it needs an Orb account."
 maker = "Orb Forge"
 licence = "Proprietary, free"

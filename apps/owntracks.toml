@@ -1,6 +1,6 @@
 title = "OwnTracks Recorder"
 kind = "Home"
-about = "Keeps the places your phones send with the OwnTracks app, and shows tracks and last places on a map."
+about = "Keeps the places your phones send with the OwnTracks app, and shows tracks and last places on a map. Locations arrive over MQTT or HTTP and are stored in plain files, with no outside database. It suits a family that wants to share where they are without a commercial tracking service."
 note = "Set the OwnTracks app to HTTP mode with the address http://<this server>:8083/pub. It has no password; only use it at home, or put it behind a reverse proxy."
 maker = "OwnTracks"
 licence = "GPL-2.0"

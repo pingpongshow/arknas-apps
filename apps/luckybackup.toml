@@ -1,6 +1,6 @@
 title = "luckyBackup"
 kind = "Files"
-about = "A backup program built on rsync that copies only what changed, with profiles, schedules and snapshots, in a window in the browser."
+about = "A backup program built on rsync that copies only what changed, with profiles, schedules and snapshots, in a window in the browser. Because only changes are sent, repeat backups are quick. It suits copying shares to another disk or server on a schedule, and can run with full rights to back up protected folders."
 note = "Its page has no password. A scheduled job needs Console Mode ticked to run."
 maker = "luckyBackup"
 packer = "ich777"

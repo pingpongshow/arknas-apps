@@ -1,6 +1,6 @@
 title = "OverMyHouse Live"
 kind = "Home"
-about = "A dark-console flight radar for the sky over your home: live map, ceiling projector view, weather radar, satellite passes and an airport pickup countdown. No receiver needed."
+about = "A dark-console flight radar for the sky over your home: live map, ceiling projector view, weather radar, satellite passes and an airport pickup countdown. The ceiling view also shows stars, planets, the Moon and the paths of the ISS and Hubble. No radio receiver is needed; it uses public data."
 maker = "jashsanghvi9"
 licence = "MIT"
 source = "https://github.com/jashsanghvi9/OverMyHouse-Live"

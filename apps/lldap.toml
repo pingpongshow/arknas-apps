@@ -1,6 +1,6 @@
 title = "LLDAP"
 kind = "Server"
-about = "A light LDAP server for users and groups, with a simple page, so that your programs can share one sign-in."
+about = "A light LDAP server for users and groups, with a simple page, so that your programs can share one sign-in. Many apps such as Nextcloud, Authelia, Keycloak and Jellyfin can check passwords against it. Users can edit their own details and reset a forgotten password by email. It covers what most home and small setups need rather than every LDAP feature."
 note = "Sign in to its page as admin with the password below. Programs reach LDAP at port 3890."
 show = ["LLDAP_LDAP_USER_PASS"]
 maker = "LLDAP"

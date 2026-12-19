@@ -1,6 +1,6 @@
 title = "SimpleX SMP server"
 kind = "Server"
-about = "Your own message relay for SimpleX Chat, so that your messages pass through a server you run."
+about = "Your own message relay for SimpleX Chat, so that your messages pass through a server you run. SimpleX Chat has no user IDs, and relays only pass messages along between people. Add it to the app on your devices, and friends can use it too with the password."
 note = "Its address for the apps is smp://fingerprint@address; the fingerprint is made at the first start and is in its log. Clients need the password below."
 show = ["PASS"]
 maker = "SimpleX Chat"

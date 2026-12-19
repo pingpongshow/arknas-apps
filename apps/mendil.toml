@@ -1,6 +1,6 @@
 title = "Mendil"
 kind = "Media"
-about = "A music bot for TeamSpeak 3 or 6: people ask for a song or a YouTube or Spotify link in the channel chat and it plays in the voice channel, with a queue and internet radio."
+about = "A music bot for TeamSpeak 3 or 6: people ask for a song or a YouTube or Spotify link in the channel chat and it plays in the voice channel, with a queue and internet radio. Whole playlists work, and Spotify songs are found on YouTube. The queue can be skipped, shuffled, looped and reordered, and radio fills the silence when it is empty."
 show = ["PANEL_PASSWORD"]
 maker = "ulaski"
 licence = "GPL-3.0"

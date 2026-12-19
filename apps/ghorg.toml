@@ -1,6 +1,6 @@
 title = "ghorg"
 kind = "Files"
-about = "Clones every repository of a GitHub, GitLab, Gitea or Bitbucket organisation or user into one folder; this runs its reclone server, which starts the clone jobs on request or on a schedule."
+about = "Clones every repository of a GitHub, GitLab, Gitea or Bitbucket organisation or user into one folder. This runs its reclone server, which starts the clone jobs on request or on a schedule. Repeat runs pull the latest changes into the existing copies, which makes it a simple way to keep a local backup of many repositories."
 note = "Write the clone jobs (with your token) in reclone.yaml in its config folder, then restart."
 maker = "gabrie30"
 licence = "Apache-2.0"

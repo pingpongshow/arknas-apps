@@ -1,6 +1,6 @@
 title = "Hytale Server Manager"
 kind = "Games"
-about = "A web panel for Hytale game servers: installs and runs servers, with backups, schedules, mods, player lists, logs and a console."
+about = "A web panel for Hytale game servers: installs and runs servers, with backups, schedules, mods, player lists, logs and a console. Mods and modpacks can be installed from Modtale, with dependencies resolved for you. Several servers can be run at once, with roles for admins, moderators and viewers."
 note = "Make the administrator at the first visit. Give its game servers ports 5530 to 5539; game files download when a server is made."
 maker = "nebula-codes"
 licence = "MIT"

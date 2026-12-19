@@ -1,6 +1,6 @@
 title = "UglyFeed"
 kind = "Media"
-about = "Gathers news from RSS feeds, groups similar articles, has a language model rewrite each group into one article, and publishes the results as a new RSS feed."
+about = "Gathers news from RSS feeds, groups similar articles, has a language model rewrite each group into one article, and publishes the results as a new RSS feed. It can also translate feeds into your language and filter what gets published. Works with a local Ollama or with an online AI service."
 note = "Set the feeds and the language model (a local Ollama or an API key) in its page. Its feed is served on the API port."
 maker = "Fabrizio Salmi"
 licence = "AGPL-3.0"

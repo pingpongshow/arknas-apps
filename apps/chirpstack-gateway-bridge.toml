@@ -1,6 +1,6 @@
 title = "ChirpStack Gateway Bridge"
 kind = "Home"
-about = "Takes the packets of LoRaWAN gateways and passes them to ChirpStack through an MQTT broker."
+about = "Takes the packets of LoRaWAN gateways and passes them to ChirpStack through an MQTT broker. It understands the Semtech UDP and Basic Station packet forwarders used by most gateways. It is part of ChirpStack, the open-source LoRaWAN network server, and is needed when gateways do not run their own MQTT forwarder. It suits people running a private LoRaWAN network for sensors."
 note = "No web page. Point your gateways' packet forwarder at UDP port 1700 of the server. It needs an MQTT broker and ChirpStack."
 maker = "ChirpStack"
 licence = "MIT"

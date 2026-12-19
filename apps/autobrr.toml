@@ -1,6 +1,6 @@
 title = "autobrr"
 kind = "Downloads"
-about = "Watches tracker announce channels and RSS, and grabs new releases that match your filters right away, for your torrent program or the arrs."
+about = "Watches tracker announce channels and RSS, and grabs new releases that match your filters right away, for your torrent program or the arrs. It also works with Usenet. Releases can go straight to clients such as qBittorrent, Deluge or Transmission, or to Sonarr and Radarr, and it can send notices to Discord and other services."
 note = "The first visit to its page makes the account. Untested: user override."
 maker = "autobrr"
 licence = "GPL-2.0"

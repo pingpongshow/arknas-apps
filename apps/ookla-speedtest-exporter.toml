@@ -1,6 +1,6 @@
 title = "Ookla speed test exporter"
 kind = "Server"
-about = "A Prometheus exporter that runs Ookla's speed test and gives the results as metrics."
+about = "A Prometheus exporter that runs Ookla's speed test and gives the results as metrics. Each scrape runs a fresh test, and only one runs at a time. Download, upload, latency and similar values can then be charted in Grafana to follow how your internet line performs."
 note = "The image accepts Ookla's licence and privacy terms each time it runs; type yes in Accept terms to install it. Metrics are at /metrics. The project states no licence."
 maker = "ccmpbll"
 source = "https://github.com/ccmpbll/ookla-speedtest-exporter"

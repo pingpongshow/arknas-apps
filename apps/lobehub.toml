@@ -1,6 +1,6 @@
 title = "LobeHub"
 kind = "Server"
-about = "A chat app for many AI models (OpenAI, Claude, Gemini, Ollama and more) with agents, knowledge bases from your files, plugins, image making and voice, for several users."
+about = "A chat app for many AI models (OpenAI, Claude, Gemini, Ollama and more) with agents, knowledge bases from your files, plugins, image making and voice, for several users. Agents can be set up with their own instructions and tools and shared among users. Chats and uploaded files are kept on your server."
 note = "It is six containers that belong together: LobeHub, its agent gateway, a Postgres database, Redis, RustFS file storage and a job that makes its bucket (files in it can be read by anyone who has their link). Sign up at the first visit; add your AI providers' keys in its settings. Web search needs a search provider set in its settings."
 maker = "LobeHub"
 licence = "LobeHub Community License"

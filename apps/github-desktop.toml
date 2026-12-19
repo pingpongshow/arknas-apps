@@ -1,6 +1,6 @@
 title = "GitHub Desktop"
 kind = "Files"
-about = "The GitHub Desktop program for Git, in a window in the browser, to clone, commit and push repositories kept on the server."
+about = "The GitHub Desktop program for Git, in a window in the browser, to clone, commit and push repositories kept on the server. It shows changes and history clearly and handles branches and pull requests on GitHub. Useful if you prefer clicking to the command line for everyday Git work."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "GitHub"
 packer = "LinuxServer.io"

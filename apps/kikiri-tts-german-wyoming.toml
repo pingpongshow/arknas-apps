@@ -1,6 +1,6 @@
 title = "Kikiri German TTS (Wyoming)"
 kind = "Home"
-about = "Local German text-to-speech for Home Assistant with Kikiri (Kokoro) voices, through the Wyoming protocol."
+about = "Local German text-to-speech for Home Assistant with Kikiri (Kokoro) voices, through the Wyoming protocol. It runs on the CPU with no graphics card, and has been tried on small machines such as an Intel N100. Besides Wyoming it offers an OpenAI-compatible speech API, comes with the voices Martin and Victoria, and can use other compatible voices."
 note = "Add it in Home Assistant's Wyoming integration with this server's address and port 10203. Voices download at first start."
 maker = "marco-taylor"
 licence = "Apache-2.0"

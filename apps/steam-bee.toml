@@ -1,6 +1,6 @@
 title = "SteamBee"
 kind = "Games"
-about = "An operations console for your own Steam accounts: browser UI, several accounts, QR and mobile approval, and encrypted stored sessions."
+about = "An operations console for your own Steam accounts: browser UI, several accounts, QR and mobile approval, and encrypted stored sessions. Sign-in goes through the Steam app on your phone where possible, and it keeps no Steam passwords or Steam Guard secrets. It still has an older playtime boosting feature, which may break Steam rules."
 note = "The setup token is in its log on first start."
 maker = "ill-yes"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "XnView MP"
 kind = "Files"
-about = "Views, sorts and converts pictures in over 500 formats, with batch renaming and editing, in a window in the browser."
+about = "Views, sorts and converts pictures in over 500 formats, with batch renaming and editing, in a window in the browser. It can resize, rotate and adjust many pictures at once and read their tags and metadata. Running it on the server lets you sort the photos stored there from any computer."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "XnSoft"
 packer = "jlesage"

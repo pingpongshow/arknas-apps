@@ -1,6 +1,6 @@
 title = "Dubbarr"
 kind = "Media"
-about = "Checks Sonarr and Radarr files for an audio track in your language, listening to the audio to tell what language tracks really are, and finds dubbed releases for those that lack one."
+about = "Checks Sonarr and Radarr files for an audio track in your language, listening to the audio to tell what language tracks really are, and finds dubbed releases for those that lack one. It is made with anime in mind, where Dual Audio releases often lack the language you want. English is the default, and Spanish, French, German, Japanese and over 25 others can be chosen."
 note = "Needs Sonarr or Radarr. Map the media folder with the same path they use."
 maker = "Jetring1992"
 licence = "GPL-3.0"

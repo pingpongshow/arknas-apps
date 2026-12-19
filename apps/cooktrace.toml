@@ -1,6 +1,6 @@
 title = "CookTrace"
 kind = "Home"
-about = "A recipe manager: import recipes from web pages, files, photos or Mealie, Paprika and Tandoor exports, and plan meals with a pantry and shopping list."
+about = "A recipe manager: import recipes from web pages, files, photos or Mealie, Paprika and Tandoor exports, and plan meals with a pantry and shopping list. It keeps track of what you cook, from pantry to plate, and works in the browser, as an installable web app and with an Android app. Nothing leaves your network unless you choose to sync."
 note = "The first visit runs a setup wizard to turn on user management and make the admin account."
 maker = "TraceApps"
 licence = "AGPL-3.0"

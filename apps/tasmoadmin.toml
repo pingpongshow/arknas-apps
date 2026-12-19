@@ -1,6 +1,6 @@
 title = "TasmoAdmin"
 kind = "Home"
-about = "Manages devices flashed with Tasmota in one place: finds them on the network or over MQTT, shows their state, sends commands, backs up settings and updates their firmware in bulk."
+about = "Manages devices flashed with Tasmota in one place: finds them on the network or over MQTT, shows their state, sends commands, backs up settings and updates their firmware in bulk. Sensor data is shown for each device, and the latest firmware can be fetched and installed on many devices at once. It also has a night mode."
 note = "Its page asks for a username and password on the first visit."
 maker = "TasmoAdmin"
 licence = "GPL-3.0"

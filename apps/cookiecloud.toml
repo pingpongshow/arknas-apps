@@ -1,6 +1,6 @@
 title = "CookieCloud"
 kind = "Files"
-about = "Keeps the cookies of your browsers in step through your own server, encrypted in the browser extension before they leave it."
+about = "Keeps the cookies of your browsers in step through your own server, encrypted in the browser extension before they leave it. It can also sync a site's local storage and runs on a time interval you set. That way you stay signed in to the same sites on several browsers and computers, without the server ever seeing the cookies."
 note = "Point the CookieCloud browser extension at its address."
 maker = "CookieCloud"
 licence = "GPL-3.0"

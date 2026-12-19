@@ -1,6 +1,6 @@
 title = "Bitcoin Knots"
 kind = "Server"
-about = "Bitcoin Knots, a full Bitcoin node and desktop wallet, in a window in the browser: validates the whole blockchain, relays transactions and keeps a wallet."
+about = "Bitcoin Knots, a full Bitcoin node and desktop wallet, in a window in the browser: validates the whole blockchain, relays transactions and keeps a wallet. It downloads and checks every block itself, so you do not have to trust anyone else's copy of the chain. Other nodes can connect to it and help the network. It needs a lot of disk space and several days for the first sync."
 note = "A full node needs over 700 GB of disk and several days to sync. Its page is at https, with its own certificate, and has no password unless set below. Port 8333 lets other nodes connect."
 maker = "Bitcoin Knots"
 packer = "LinuxServer.io"

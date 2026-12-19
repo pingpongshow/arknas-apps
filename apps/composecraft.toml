@@ -1,6 +1,6 @@
 title = "Compose Craft"
 kind = "Server"
-about = "Draw, edit and share Docker Compose files in the browser: services, networks and volumes as a diagram, with the YAML kept in step."
+about = "Draw, edit and share Docker Compose files in the browser: services, networks and volumes as a diagram, with the YAML kept in step. Import an existing compose file, change it by dragging and connecting nodes, then export it again. A public link lets others look at a diagram, which helps when you explain or plan a stack of containers."
 note = "It is two containers that belong together: Compose Craft and its MongoDB database. Make an account at the first visit. Its database needs a CPU with AVX."
 maker = "Compose Craft"
 licence = "MIT"

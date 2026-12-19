@@ -1,6 +1,6 @@
 title = "Leafen"
 kind = "Files"
-about = "A shared workspace like Notion: pages and blocks, databases with views, forms and automations, files, real-time co-editing and MCP for AI agents."
+about = "A shared workspace like Notion: pages and blocks, databases with views, forms and automations, files and real-time co-editing. Teams can write documents together, keep structured data in tables and boards, and gather input through forms. AI agents can work with it through MCP, and there are desktop apps for Windows and macOS."
 note = "Open /setup on its page from the home network within 12 hours of the first start and name the first administrator; after that it asks for the setup link from its log. Set its public address if it is reached through a reverse proxy."
 maker = "leafen-org"
 licence = "AGPL-3.0"

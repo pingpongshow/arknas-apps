@@ -1,6 +1,6 @@
 title = "Beszel"
 kind = "Server"
-about = "Light server monitoring: CPU, memory, disks, network, temperatures and containers of your machines, with history and alerts, from small agents."
+about = "Light server monitoring: CPU, memory, disks, network, temperatures and containers of your machines, with history and alerts, from small agents. Each machine runs the Beszel agent and reports to this hub, which shows graphs over time. Alerts can go out through many notification services, and it can show disk health and per-container usage. It has several users and automatic backups, and suits homelabs that want simple monitoring."
 note = "Add each machine in its page; it shows the key and command for the Beszel agent there."
 maker = "henrygd"
 licence = "MIT"

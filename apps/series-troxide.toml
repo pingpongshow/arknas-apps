@@ -1,6 +1,6 @@
 title = "Series Troxide"
 kind = "Media"
-about = "Series Troxide, a tracker for the TV series you watch, with schedules and statistics, in a window in the browser."
+about = "Series Troxide, a tracker for the TV series you watch, with schedules and statistics, in a window in the browser. Discover new and airing series by network or genre and see when your series air next. It shows where to carry on, how many episodes are left and how much time you have spent watching."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Series Troxide"
 packer = "LinuxServer.io"

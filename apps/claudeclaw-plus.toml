@@ -1,6 +1,6 @@
 title = "ClaudeClaw+"
 kind = "Server"
-about = "Runs Claude Code as an assistant that works around the clock: scheduled jobs, multi-step tasks, memory across sessions and chats in Telegram, Discord or Slack, with rules for what it may do."
+about = "Runs Claude Code as an assistant that works around the clock: scheduled jobs, multi-step tasks, memory across sessions and chats in Telegram, Discord or Slack, with rules for what it may do. You can message it from your phone and it carries out tasks inside its container. A web dashboard shows its jobs and settings, and voice messages can be transcribed. It is an unofficial project, not made by Anthropic."
 note = "Unofficial: not made by Anthropic. It signs in to your Claude account once in its console (below) and can run commands in its container. Its page needs the access token it makes at first start."
 finish = "In its console run: claude login and finish the sign-in in a browser. Then read the page's token with: cat /root/.claude/claudeclaw/web.token, and open its page once with ?token= and the token after the address."
 maker = "TerrysPOV"

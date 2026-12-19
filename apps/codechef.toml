@@ -1,6 +1,6 @@
 title = "CodeChef"
 kind = "Server"
-about = "Developer tools that turn repetitive code from one language into another, such as SQL tables to C# classes, with an optional MSSQL proxy for the tools that read a database."
+about = "Developer tools that turn repetitive code from one language into another, such as SQL tables to .NET classes, with an optional MSSQL proxy for the tools that read a database. Other tools turn .NET classes into TypeScript interfaces, Markdown into HTML and convert serialized objects between formats. It is meant to save developers from typing the same boilerplate over and over."
 maker = "IPdotSetAF"
 licence = "GPL-3.0"
 source = "https://github.com/IPdotSetAF/CodeChef"

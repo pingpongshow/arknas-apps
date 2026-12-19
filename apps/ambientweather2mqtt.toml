@@ -1,6 +1,6 @@
 title = "AmbientWeather2MQTT"
 kind = "Home"
-about = "Receives the local data of Ambient Weather stations (such as the WS-2902C) and sends it to MQTT, with Home Assistant discovery."
+about = "Receives the local data of Ambient Weather stations (such as the WS-2902C) and sends it to MQTT, with Home Assistant discovery. The sensors appear in Home Assistant by themselves, and it adds some calculated values. The data stays on your network, with no trip through the cloud."
 note = "Set the station's custom server (in the awnet app) to this server's address and port 8243."
 maker = "neilenns"
 licence = "MIT"

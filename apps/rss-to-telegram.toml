@@ -1,6 +1,6 @@
 title = "RSS to Telegram"
 kind = "Home"
-about = "A Telegram bot that posts new items from RSS feeds to a Telegram chat; feeds are added and removed with bot commands."
+about = "A Telegram bot that posts new items from RSS feeds to a Telegram chat; feeds are added and removed with bot commands. Use it to follow news sites, blogs or releases without opening a feed reader. Type /help to the bot to see every command."
 note = "It is two containers that belong together: the bot and a Redis queue. Needs a bot token from @BotFather."
 maker = "BoKKeR"
 licence = "GPL-3.0"

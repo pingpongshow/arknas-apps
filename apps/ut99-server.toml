@@ -1,6 +1,6 @@
 title = "Unreal Tournament (1999) server"
 kind = "Games"
-about = "A dedicated server for the original Unreal Tournament, with the community patch, for deathmatch, CTF and other game types."
+about = "A dedicated server for the original Unreal Tournament, with the community patch, for deathmatch, CTF and other game types. All four official bonus packs are included. It also runs on 64-bit ARM boards such as a Raspberry Pi."
 note = "The game files are downloaded at the first start. Settings are in UnrealTournament.ini among its files."
 maker = "Epic Games"
 licence = "The game's own licence"

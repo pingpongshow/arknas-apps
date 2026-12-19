@@ -1,6 +1,6 @@
 title = "CodeX Docs"
 kind = "Files"
-about = "A simple documentation and wiki site built on the Editor.js block editor: pages in a menu tree, code blocks, images, tables and a clean public reading view."
+about = "A simple documentation and wiki site built on the Editor.js block editor: pages in a menu tree, code blocks, images, tables and a clean public reading view. Pages can be nested in any structure and get readable addresses. It needs no database, and suits product docs, team notes or a personal knowledge base."
 note = "Anyone can read; to write, sign in at /auth with the editor password from its settings. Change the site title and menu in docs-config.yaml in its folder."
 show = ["APP_CONFIG_auth_password"]
 maker = "CodeX"

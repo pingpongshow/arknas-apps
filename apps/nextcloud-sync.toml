@@ -1,6 +1,6 @@
 title = "Nextcloud sync"
 kind = "Files"
-about = "Keeps a local folder in sync with a Nextcloud account with Nextcloud's own command-line client, at a set interval or once."
+about = "Keeps a local folder in sync with a Nextcloud account with Nextcloud's own command-line client, at a set interval or once. It retries after errors, so a short outage does not stop the sync. Useful for keeping a copy of Nextcloud files on the server, or for pushing server folders up to a Nextcloud elsewhere."
 note = "Use an app password from Nextcloud's security settings."
 maker = "dkuhnke"
 licence = "MIT"

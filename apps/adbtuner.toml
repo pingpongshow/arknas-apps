@@ -1,6 +1,6 @@
 title = "ADBTuner"
 kind = "Media"
-about = "Turns Android TV and Google TV boxes into tuners for Channels DVR: it opens a streaming app's channel on the box over ADB, and an HDMI encoder sends the picture on."
+about = "Turns Android TV and Google TV boxes into tuners for Channels DVR: it opens a streaming app's channel on the box over ADB, and an HDMI encoder sends the picture on. Tuners and channels are set up on its web page, and more than one box can be used. This lets channels from streaming apps show up in your Channels DVR guide."
 note = "Proprietary, from its maker. Turn on developer mode on the TV box and approve the connection on the TV when you add it."
 maker = "turtletank99"
 licence = "Proprietary"

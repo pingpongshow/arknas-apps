@@ -1,6 +1,6 @@
 title = "FileRise"
 kind = "Files"
-about = "A file manager in the browser for your shares: upload, tag, search, edit and share files and folders, for several users."
+about = "A file manager in the browser for your shares: upload, tag, search, edit and share files and folders, for several users. Each folder can have its own access rules, and files are reachable over WebDAV too. It previews PDFs, can edit office files with OnlyOffice, and can encrypt chosen folders on disk."
 note = "The first visit to its page makes the administrator."
 maker = "FileRise"
 licence = "MIT"

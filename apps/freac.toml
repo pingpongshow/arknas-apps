@@ -1,6 +1,6 @@
 title = "fre:ac"
 kind = "Files"
-about = "Converts and rips audio: CDs to MP3, FLAC, Opus and more, with tags from online databases, in a window in the browser."
+about = "Converts and rips audio: CDs to MP3, FLAC, Opus and more, with tags from online databases, in a window in the browser. fre:ac converts between many audio formats and lets you edit tags. Running it on the server keeps big conversion jobs off your own computer."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "fre:ac"
 packer = "jlesage"

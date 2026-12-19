@@ -1,6 +1,6 @@
 title = "MakerWorks"
 kind = "Home"
-about = "A 3D-printing shop platform: storefront, instant quotes, checkout, order tracking for customers, and admin tools with backups."
+about = "A 3D-printing shop platform: storefront, instant quotes, checkout, order tracking for customers, and admin tools with backups. It is meant for print labs and small shops that want sales, production and inventory planning in one system. Customers browse models and order, while staff follow each job through to delivery."
 note = "It is three containers that belong together: MakerWorks, Postgres and Valkey. Sign in with the admin email and password you set."
 maker = "schartrand77"
 licence = "MIT"

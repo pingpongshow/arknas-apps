@@ -1,6 +1,6 @@
 title = "OneDrive client"
 kind = "Files"
-about = "Keeps a folder in sync with OneDrive, both ways: Personal, Business and SharePoint."
+about = "Keeps a folder in sync with OneDrive, both ways: Personal, Business and SharePoint. It can also sync one way only, for example to keep a copy of your cloud files on the server. It is a long-running, actively kept client that watches for changes and syncs them as they happen."
 note = "Signs in to your Microsoft account. At the first start its log shows a sign-in address: open it, sign in, copy the address you land on into Sign-in answer, and restart it."
 maker = "abraunegg"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "YT Zero"
 kind = "Media"
-about = "A YouTube inbox for subscriptions, not recommendations: reads channels' public RSS feeds, keeps everything locally, sorts new videos into an inbox and can download them with yt-dlp."
+about = "A YouTube inbox for subscriptions, not recommendations: reads channels' public RSS feeds, keeps everything locally, sorts new videos into an inbox and can download them with yt-dlp. You decide what to watch, schedule or archive, without the YouTube home page pushing other videos. Browser extensions add better playback controls."
 maker = "Pelski"
 licence = "Unlicense"
 source = "https://github.com/Pelski/ytzero"

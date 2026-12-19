@@ -1,6 +1,6 @@
 title = "DailyNotes"
 kind = "Files"
-about = "A note and task page for each day, written in Markdown, with search, tags, a calendar and your calendar events shown beside them."
+about = "A note and task page for each day, written in Markdown, with search, tags, a calendar and your calendar events shown beside them. It brings the feel of a paper planner to the browser, one page per day, plus notes that stand on their own. Tasks can be ticked off as you go, and everything stays on your server."
 note = "Sign up on its page; set the option below to stop further sign-ups afterwards. Its keys are made at the first start and kept in its folder."
 maker = "m0ngr31"
 licence = "MIT"

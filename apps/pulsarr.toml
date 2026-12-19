@@ -1,6 +1,6 @@
 title = "Pulsarr"
 kind = "Media"
-about = "Turns Plex watchlists, yours and your friends', into requests in Sonarr and Radarr, with rules, approvals and notifications."
+about = "Turns Plex watchlists, yours and your friends', into requests in Sonarr and Radarr, with rules, approvals and notifications. Friends add a film or show to their watchlist in the Plex app and are told when it is ready, with no separate account to use. It can only read the watchlists of Plex friends who let friends see them."
 maker = "Pulsarr"
 licence = "AGPL-3.0"
 source = "https://github.com/jamcalli/Pulsarr"

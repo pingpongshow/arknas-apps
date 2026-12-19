@@ -1,6 +1,6 @@
 title = "Valkey"
 kind = "Server"
-about = "A fast store of keys and values in memory, for other programs. It can take the place of Redis."
+about = "A fast store of keys and values in memory, for other programs. It can take the place of Redis, being a fork of the last fully open Redis. Apps use it as a cache, a message queue or a session store, and it can save its data to disk."
 note = "It has no password, so only programs at home should reach it."
 maker = "Linux Foundation"
 licence = "BSD-3-Clause"

@@ -1,6 +1,6 @@
 title = "Node-RED"
 kind = "Home"
-about = "Connects devices, services and the internet by drawing flows in the browser, for automations at home."
+about = "Connects devices, services and the internet by drawing flows in the browser, for automations at home. You wire ready-made blocks together instead of writing code, and thousands of extra blocks from the community add more devices and services. It is often used with MQTT and Home Assistant."
 note = "Its editor has no password at first. Set one in settings.js in its folder before others can reach the server."
 maker = "OpenJS Foundation"
 licence = "Apache-2.0"

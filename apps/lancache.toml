@@ -1,6 +1,6 @@
 title = "Lancache"
 kind = "Downloads"
-about = "Keeps a copy of game and update downloads (Steam, Epic, Battle.net, Windows Update and more), so the next computer at home gets them from the server."
+about = "Keeps a copy of game and update downloads (Steam, Epic, Battle.net, Windows Update and more), so the next computer at home gets them from the server. The first download comes from the internet as usual, and every later one comes at local network speed. Great for LAN parties and households with several gamers; it needs Lancache DNS or a similar name server setting to work."
 note = "It gets an address of its own at home and answers on its ports 80 and 443 there. Devices use it only when their name server sends the game shops' names to that address: install Lancache DNS with this address, or set it in AdGuard Home or Pi-hole."
 maker = "Lancache"
 licence = "MIT"

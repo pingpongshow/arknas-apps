@@ -1,6 +1,6 @@
 title = "YOURLS"
 kind = "Server"
-about = "Makes short links on your own domain and counts their visits, with an admin page and plugins."
+about = "Makes short links on your own domain and counts their visits, with an admin page and plugins. You can pick your own short words for links and see detailed statistics on who clicked and from where. Plugins add more features, and an API lets other programs make links."
 note = "It is two containers that belong together: YOURLS and its database. Its admin page is at /admin; sign in as admin with the password from this group's settings (ADMIN_PASSWORD)."
 show = ["ADMIN_PASSWORD"]
 maker = "YOURLS"

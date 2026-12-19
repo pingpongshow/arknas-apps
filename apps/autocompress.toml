@@ -1,6 +1,6 @@
 title = "AutoCompress"
 kind = "Files"
-about = "Scans folders on a schedule and packs each sub-folder into its own RAR archive, with compression level and recovery record settings."
+about = "Scans folders on a schedule and packs each sub-folder into its own RAR archive, with compression level and recovery record settings. Each archive is tested and compared with its folder before the original is removed, moved or kept. It can add a CRC32 to the file name or write an SFV file, and everything is set up on its web page."
 maker = "rcodehub"
 licence = "MIT"
 source = "https://github.com/rcodehub/AutoCompress"

@@ -1,6 +1,6 @@
 title = "digiKam"
 kind = "Media"
-about = "The digiKam photo manager, in a window in the browser: tags, faces, albums and RAW editing for your photo library."
+about = "The digiKam photo manager, in a window in the browser: tags, faces, albums and RAW editing for your photo library. It can handle very large collections, with search by tags, dates, places and ratings. Faces are found and recognised on their own, and edits never change the original files unless you save them."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "KDE"
 packer = "LinuxServer.io"

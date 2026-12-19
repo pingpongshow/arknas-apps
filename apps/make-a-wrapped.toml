@@ -1,6 +1,6 @@
 title = "Make a Wrapped"
 kind = "Media"
-about = "Makes a year-in-music recap in the style of Spotify Wrapped from your ListenBrainz, Last.fm or Navidrome listening history."
+about = "Makes a year-in-music recap in the style of Spotify Wrapped from your ListenBrainz, Last.fm or Navidrome listening history. It also reads Jellyfin, Libre.fm, Maloja, Koito and others, or you can type in your own top artists and tracks. Recaps can cover this year, last year, one month or all time, so there is no waiting for December."
 maker = "devmatei"
 licence = "AGPL-3.0"
 source = "https://github.com/devmatei/make-a-wrapped"

@@ -1,6 +1,6 @@
 title = "QuireInk"
 kind = "Files"
-about = "A blog to host yourself, with comments without accounts, analytics without cookies, a newsletter through your own mail server and an API an AI agent can use to run it."
+about = "A blog to host yourself, with comments without accounts, analytics without cookies, a newsletter through your own mail server and an API an AI agent can use to run it. It is made for one writer: you write in the browser and press Publish, and your posts are kept on your own disk. Readers get a book mode and light and dark themes."
 note = "The first visit to /setup asks for the setup code below, to claim the blog. Set the address readers use; put it behind a reverse proxy with HTTPS to publish it."
 maker = "joiha-steven"
 licence = "AGPL-3.0"

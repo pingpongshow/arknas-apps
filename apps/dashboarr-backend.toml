@@ -1,6 +1,6 @@
 title = "Dashboarr backend"
 kind = "Media"
-about = "The companion server for the Dashboarr phone app: it watches your arr stack and sends notifications to your phone even when the app is closed."
+about = "The companion server for the Dashboarr phone app: it watches your arr stack and sends notifications to your phone even when the app is closed. Dashboarr itself manages Sonarr, Radarr, download clients and other media services from one app on Android and iPhone. This server is only needed for the push alerts."
 note = "Sends notifications through Expo's push service."
 maker = "RenzoBeux"
 licence = "GPL-3.0"

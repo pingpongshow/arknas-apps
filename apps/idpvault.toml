@@ -1,6 +1,6 @@
 title = "IdPVault"
 kind = "Server"
-about = "Backs up the settings of Authentik, Okta and Auth0 tenants on a schedule, encrypted: snapshot history, drift detection and restore."
+about = "Backs up the settings of Authentik, Okta and Auth0 tenants on a schedule, encrypted: snapshot history, drift detection and restore. It saves apps, flows, policies, groups and mappings, compares any two snapshots and warns you when settings change. Restores can be previewed first, and a snapshot can be copied to another tenant of the same kind."
 note = "It is two containers that belong together: IdPVault and its PostgreSQL database. It makes its master key in its folder at first start; keep a copy of secrets/master.key, as snapshots can't be read without it. The free tier covers one tenant; more need a paid licence."
 maker = "KelTech Services"
 licence = "BUSL-1.1 (Apache-2.0 from 2030)"

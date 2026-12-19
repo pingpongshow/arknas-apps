@@ -1,6 +1,6 @@
 title = "Flame"
 kind = "Server"
-about = "A simple start page with your programs and bookmarks, set on the page itself."
+about = "A simple start page with your programs and bookmarks, set on the page itself. Apps and bookmarks are added and edited with built-in editors, with no files to change. It has a search bar with many web search providers, a weather widget, themes and custom CSS, and can pick up apps from Docker labels."
 note = "Sign in with the password below to change it."
 show = ["PASSWORD"]
 maker = "Flame"

@@ -1,6 +1,6 @@
 title = "Tvheadend"
 kind = "Media"
-about = "Receives and records TV from tuners and IPTV lists, and streams it to Kodi, phones and browsers."
+about = "Receives and records TV from tuners and IPTV lists, and streams it to Kodi, phones and browsers. It handles DVB-T, DVB-C, DVB-S, ATSC, HDHomeRun and SAT>IP tuners, with a TV guide and scheduled recordings. Kodi and many other players connect to it to watch live TV."
 note = "A TV tuner card or stick has to be added at Devices, such as /dev/dvb. Network tuners need nothing."
 maker = "Tvheadend"
 packer = "LinuxServer.io"

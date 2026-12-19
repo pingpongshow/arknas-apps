@@ -1,6 +1,6 @@
 title = "XKNX Editor"
 kind = "Home"
-about = "Opens, edits and exports KNX projects (.knxproj) in the browser, browses the product catalogue and programs KNX devices over a KNX/IP interface."
+about = "Opens, edits and exports KNX projects (.knxproj) in the browser, browses the product catalogue and programs KNX devices over a KNX/IP interface. It supports KNX Secure and many device types, and can rebuild a project straight from the bus without a project file. It suits people who run KNX building automation in a home or office."
 note = "Every browser signs in with the password below."
 maker = "XKNX"
 licence = "GPL-2.0"

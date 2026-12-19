@@ -1,6 +1,6 @@
 title = "Obsidian"
 kind = "Files"
-about = "The Obsidian notes program, in a window in the browser, to write in Markdown vaults kept on the server."
+about = "The Obsidian notes program, in a window in the browser, to write in Markdown vaults kept on the server. You get the full desktop app, with its plugins, links between notes and graph view, from any computer. The vaults stay in a folder on the server, where they can be backed up or shared with other tools."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Obsidian"
 packer = "LinuxServer.io"

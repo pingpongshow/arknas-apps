@@ -1,6 +1,6 @@
 title = "LibreNMS"
 kind = "Server"
-about = "Network monitoring that finds your switches, routers, servers and printers over SNMP and graphs their ports, health and traffic, with alerts."
+about = "Network monitoring that finds your switches, routers, servers and printers over SNMP and graphs their ports, health and traffic, with alerts. It knows a wide range of hardware and systems, from Cisco, Juniper and HP gear to Linux and FreeBSD. Alerts can go out by mail and many chat services when a device or port misbehaves."
 note = "It is four containers that belong together: LibreNMS, its poller, a database and a cache. The first visit to its page creates the admin user."
 maker = "LibreNMS"
 licence = "GPL-3.0"

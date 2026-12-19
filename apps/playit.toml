@@ -1,6 +1,6 @@
 title = "playit.gg agent"
 kind = "Server"
-about = "Makes a game server or other service on your network reachable from the internet through playit.gg tunnels, without opening ports on your router."
+about = "Makes a game server or other service on your network reachable from the internet through playit.gg tunnels, without opening ports on your router. It helps when your provider blocks incoming connections or uses shared addresses. Tunnels are made on the playit.gg site, and the agent keeps the connection open."
 note = "Open the log and follow the claim link to tie it to your playit.gg account; then make tunnels to your services by their network address."
 maker = "playit.gg"
 packer = "PepaonDrugs"

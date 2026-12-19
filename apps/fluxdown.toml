@@ -1,6 +1,6 @@
 title = "FluxDown"
 kind = "Downloads"
-about = "A multi-protocol download manager with a web page: HTTP, FTP, BitTorrent and magnet links, eD2K, HLS streams and more."
+about = "A multi-protocol download manager with a web page: HTTP, FTP, BitTorrent and magnet links, eD2K, HLS and DASH streams and more. It splits files into segments to speed up downloads, and has RSS subscriptions and scheduling. Browser extensions and phone and desktop apps can send downloads to it."
 maker = "zerx-lab"
 licence = "AGPL-3.0"
 source = "https://github.com/zerx-lab/FluxDown"

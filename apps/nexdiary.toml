@@ -1,6 +1,6 @@
 title = "nexdiary"
 kind = "Home"
-about = "A family diary: jot things down during the day, add photos and voice notes, and get a tidy entry for each day, with invitations for the family."
+about = "A family diary: jot things down during the day, add photos and voice notes, and get a tidy entry for each day, with invitations for the family. In the evening the notes can be turned into a page by yourself or with an AI that only orders and smooths them. Each person's diary is private, single days can be shared, and the operator never sees what is written."
 note = "The first visit makes the operator account and asks for the setup code set below; then invite the others by link."
 show = ["NEXDIARY_SETUP_TOKEN"]
 maker = "DerKezorm"

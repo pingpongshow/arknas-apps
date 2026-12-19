@@ -1,6 +1,6 @@
 title = "AdGuard Home LanCache DNS"
 kind = "Server"
-about = "Keeps AdGuard Home's DNS rewrites in step with the LanCache domain lists, so game and update downloads on the network go to your LanCache server."
+about = "Keeps AdGuard Home's DNS rewrites in step with the LanCache domain lists, so game and update downloads on the network go to your LanCache server. You need no separate DNS server for LanCache. It can cover all services in the lists or only the ones you choose, and it runs on a schedule."
 note = "Signs in to your AdGuard Home; updates once a day by default."
 maker = "sq4ind"
 licence = "MIT"

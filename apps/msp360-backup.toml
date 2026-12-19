@@ -1,6 +1,6 @@
 title = "MSP360 Backup"
 kind = "Files"
-about = "MSP360 Backup (formerly CloudBerry Backup), in a window in the browser: backs up folders to Amazon S3, Azure, Google Cloud, Backblaze B2, Wasabi and other storage, with encryption and compression."
+about = "MSP360 Backup (formerly CloudBerry Backup), in a window in the browser: backs up folders to Amazon S3, Azure, Google Cloud, Backblaze B2, Wasabi and other storage, with encryption and compression. It lets you plan backup jobs on a schedule and restore files from the cloud later. It suits people who want server folders copied offsite to a storage service they choose."
 note = "Needs a paid MSP360 licence after its trial. Its page has no password; set one with the variables below, or only use it at home. Its own web page is on port 43210 once set up."
 maker = "MSP360"
 packer = "jlesage"

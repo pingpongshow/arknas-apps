@@ -1,6 +1,6 @@
 title = "Reiverr"
 kind = "Media"
-about = "One page for TMDB, Jellyfin, Radarr and Sonarr: discover, request and play films and shows, as an alternative to Overseerr."
+about = "One page for TMDB, Jellyfin, Radarr and Sonarr: discover, request and play films and shows, as an alternative to Overseerr. It is made for TVs first, shows trending titles and recommendations based on your ratings with cast, trailers and details, and plays from Jellyfin. The project is still in early stages."
 note = "Sign in as admin with the password set here."
 show = ["ADMIN_PASSWORD"]
 maker = "aleksilassila"

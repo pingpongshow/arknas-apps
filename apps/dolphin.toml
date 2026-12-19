@@ -1,6 +1,6 @@
 title = "Dolphin"
 kind = "Games"
-about = "Dolphin, an emulator for GameCube and Wii games, in a window in the browser."
+about = "Dolphin, an emulator for GameCube and Wii games, in a window in the browser. It is the best-known emulator for these two Nintendo consoles and can run games at higher resolution than the originals. A strong processor helps, as emulation is demanding."
 note = "Its page is at https, with its own certificate, and has no password unless set below. Games, and any BIOS or system files they need, are your own to add."
 maker = "Dolphin"
 packer = "LinuxServer.io"

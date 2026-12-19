@@ -1,6 +1,6 @@
 title = "Mindustry server"
 kind = "Games"
-about = "A server for Mindustry, the factory-building tower defence game, with a console in the browser."
+about = "A server for Mindustry, the factory-building tower defence game, with a console in the browser. Players join to build production lines and defend their cores against waves of enemies together. You can run the latest version or pick an older one, and server commands are typed into the web console."
 note = "The game files are downloaded at the first start and can be large; that start takes a while. Its page is the server console and has no password."
 maker = "Anuke"
 packer = "ich777"

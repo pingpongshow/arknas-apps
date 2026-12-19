@@ -1,6 +1,6 @@
 title = "DashGate"
 kind = "Server"
-about = "A start page and gateway for your apps, with sign-in by password, LDAP or OIDC, and groups that decide who sees which app."
+about = "A start page and gateway for your apps, with sign-in by password, LDAP or OIDC, and groups that decide who sees which app. Apps are arranged by group, and each person only sees what they are allowed to open. It suits a home lab shared with family or friends, where not everyone should reach every app."
 note = "The first visit runs a setup wizard. Finding apps from Docker isn't used here, as it needs the Docker socket."
 maker = "Kha-kis"
 licence = "MIT"

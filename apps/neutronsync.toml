@@ -1,6 +1,6 @@
 title = "NeutronSync"
 kind = "Files"
-about = "Two-way folder sync between your server and Proton Drive, with a browser interface for signing in to Proton and choosing folder pairs."
+about = "Two-way folder sync between your server and Proton Drive, with a browser interface for signing in to Proton and choosing folder pairs. Changes on either side are merged so both stay the same. It is an unofficial project, not made by Proton, and fills the gap of a Linux sync client for Proton Drive."
 note = "Enter the setup code from its log on first visit, then sign in to Proton from the page."
 maker = "WilhelmZA"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Recordhound"
 kind = "Media"
-about = "Music recommendations built from your Plex library and listening history, plus what you play elsewhere; a list to browse, never automatic downloads."
+about = "Music recommendations built from your Plex library and listening history, plus what you play elsewhere; a list to browse, never automatic downloads. Each suggested artist comes with a reason and previews, and one click sends an album to Lidarr. It also finds albums you own but never played, and songs you liked on Spotify that are not in Plex yet."
 note = "A setup walkthrough connects Plex on first start."
 maker = "ShadeRF"
 licence = "AGPL-3.0"

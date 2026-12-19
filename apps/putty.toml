@@ -1,6 +1,6 @@
 title = "PuTTY"
 kind = "Server"
-about = "The PuTTY SSH, Telnet and serial client, in a window in the browser."
+about = "The PuTTY SSH, Telnet and serial client, in a window in the browser. It lets you open terminal sessions to other servers and network gear from any computer or tablet, with saved sessions and its usual settings, without installing anything there. Copy and paste work through the browser page."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "PuTTY"
 packer = "jlesage"

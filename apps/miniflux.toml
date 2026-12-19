@@ -1,6 +1,6 @@
 title = "Miniflux"
 kind = "Server"
-about = "A small, fast reader for news from web sites (RSS), in the browser and in reading apps."
+about = "A small, fast reader for news from web sites (RSS), in the browser and in reading apps. It handles RSS, Atom and JSON feeds, removes trackers and can fetch the full text of articles. Phone apps that use the Fever or Google Reader API can sync with it, and it connects to more than 25 other services."
 note = "It is two containers that belong together: Miniflux and its database. Sign in as admin with the password from this group's settings (ADMIN_PASSWORD)."
 show = ["ADMIN_PASSWORD"]
 maker = "Miniflux"

@@ -1,6 +1,6 @@
 title = "Indexarr"
 kind = "Downloads"
-about = "A dashboard for the indexers in Prowlarr: checks their health on demand or on a schedule, turns off broken ones and backs up Prowlarr's settings first."
+about = "A dashboard for the indexers in Prowlarr: checks their health on demand or on a schedule, turns off broken ones and backs up Prowlarr's settings first. It shows availability, speed and trends on one live page and keeps a record of what changed. It can also find and add new indexers by rules you set."
 note = "Starts in dry run: it only reports until you choose Apply in its settings. Give it Prowlarr's address and API key below."
 maker = "gabryk91"
 licence = "MIT"

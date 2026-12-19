@@ -1,6 +1,6 @@
 title = "Authelia"
 kind = "Server"
-about = "Puts one sign-in, with a second factor, in front of the web pages of your programs, together with a reverse proxy."
+about = "Puts one sign-in, with a second factor, in front of the web pages of your programs, together with a reverse proxy. Rules decide who may reach which site and whether a second factor is needed. Second factors include one-time codes, security keys and passkeys, and it can also act as an OpenID Connect provider for apps that support it."
 note = "It does nothing before you write its file configuration.yml and a users file into its folder. It works together with a reverse proxy such as Traefik, Caddy or Nginx Proxy Manager."
 maker = "Authelia"
 licence = "Apache-2.0"

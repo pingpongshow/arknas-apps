@@ -1,6 +1,6 @@
 title = "LFTP Sync Manager"
 kind = "Downloads"
-about = "A web control panel for lftp: pushes files from one folder to a remote host and pulls files from it into another, over SFTP or FTP, on a schedule."
+about = "A web control panel for lftp: pushes files from one folder to a remote host and pulls files from it into another, over SFTP or FTP. Syncs run on a schedule or as soon as a file lands in the folder, using fast parallel transfers. Its page shows live progress, logs and a two-pane file explorer, and a dry run mode lets you test safely first, since syncs can delete files."
 note = "Until a password is set its page opens only from the home network, so set one first under Web security. It can make an SSH key pair and install it on the remote host, then forget the password."
 maker = "cj0r"
 licence = "GPL-3.0"

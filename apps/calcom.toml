@@ -1,6 +1,6 @@
 title = "Cal.com"
 kind = "Home"
-about = "Scheduling on your own server: booking pages where others pick a free time in your calendars, with event types, teams, reminders and video links."
+about = "Scheduling on your own server: booking pages where others pick a free time in your calendars, with event types, teams, reminders and video links. It checks your connected calendars so people only see times you are free. Each event type can have its own length, questions and rules. It is an open alternative to hosted booking services; this version is no longer updated."
 note = "It is two containers that belong together: Cal.com and its database. The first visit makes the administrator. Its makers have renamed the project Cal.diy and publish no newer image, so this one stays at version 6.2."
 maker = "Cal.com"
 licence = "AGPL-3.0"

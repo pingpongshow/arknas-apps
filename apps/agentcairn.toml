@@ -1,6 +1,6 @@
 title = "AgentCairn"
 kind = "Server"
-about = "Shared project memory for AI coding agents: agents record conventions, traps, decisions and handoffs in your own Neo4j over MCP, with a dashboard to browse them."
+about = "Shared project memory for AI coding agents: agents record conventions, traps, decisions and handoffs in your own Neo4j over MCP, with a dashboard to browse them. A new agent session starts from a short briefing instead of rereading the project from scratch. This saves explaining the same things again on every machine and account."
 note = "Needs a Neo4j database. The dashboard is at /ui/ and the MCP endpoint at /mcp."
 maker = "itsmemac"
 licence = "MIT"

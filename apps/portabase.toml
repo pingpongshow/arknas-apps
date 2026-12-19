@@ -1,6 +1,6 @@
 title = "Portabase"
 kind = "Server"
-about = "Backs up and restores your databases (PostgreSQL, MySQL, MariaDB, MongoDB, SQLite and more) on a schedule, to local folders or S3, from one dashboard."
+about = "Backs up and restores your databases (PostgreSQL, MySQL, MariaDB, MongoDB, SQLite and more) on a schedule, to local folders or S3, from one dashboard. The work is done by agents placed beside each database, so one dashboard can look after databases on many servers. Restores are started from the same page."
 note = "Sign in with the email address and password from the settings. Backups run through Portabase agents placed beside each database, which connect to this dashboard with a key it gives."
 show = ["AUTH_DEFAULT_PASSWORD"]
 maker = "Portabase"

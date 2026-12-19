@@ -1,6 +1,6 @@
 title = "Viseron"
 kind = "Home"
-about = "A video recorder for IP cameras with object, face and motion detection, licence plate reading, recordings and live view, all local."
+about = "A video recorder for IP cameras with object, face and motion detection, licence plate reading, recordings and live view, all local. Features are added as components, and the settings can be edited on its web page. No footage leaves your home."
 note = "Cameras and detectors are set in its config, which it makes at the first start and can be edited on its page."
 maker = "roflcoopter"
 licence = "MIT"

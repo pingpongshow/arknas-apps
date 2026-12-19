@@ -1,6 +1,6 @@
 title = "PicoShare"
 kind = "Files"
-about = "Shares a file by link, of any size and type, without changing it, and lets guests upload to you by link."
+about = "Shares a file by link, of any size and type, without changing it, and lets guests upload to you by link. Pictures, videos and sound are never resized or re-encoded, and the link works as soon as the upload ends. People who open it see no ads and need no account, and links can be set to expire."
 note = "Sign in with the password set below."
 show = ["PS_SHARED_SECRET"]
 maker = "PicoShare"

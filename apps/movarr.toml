@@ -1,6 +1,6 @@
 title = "movarr"
 kind = "Downloads"
-about = "Finds films through Prowlarr or Jackett, filters them by IMDb details such as rating, votes, year and genre, sends them to qBittorrent, and files finished ones into your library."
+about = "Finds films through Prowlarr or Jackett, filters them by IMDb details such as rating, votes, year and genre, sends them to qBittorrent, and files finished ones into your library. Override lists can always accept certain directors, actors or titles, and each genre can have its own rating limits. It checks your library first so it does not fetch films you already have."
 note = "Give it your qBittorrent's finished-downloads folder at /data."
 maker = "binhex"
 licence = "GPL-3.0"

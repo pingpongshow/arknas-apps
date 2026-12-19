@@ -1,6 +1,6 @@
 title = "farmOS"
 kind = "Home"
-about = "Records and plans everything on a farm: fields and animals on maps, plantings, harvests, inputs, equipment and observations, with reports."
+about = "Records and plans everything on a farm: fields and animals on maps, plantings, harvests, inputs, equipment and observations, with reports. It runs in the browser and is built by a community of volunteers. It aims to be a common base for farmers, developers and researchers alike."
 note = "It is two containers that belong together: farmOS and its database. At the first visit the installer asks for the database: choose PostgreSQL, host farmos-db, database and user farmos, and the database password chosen here."
 maker = "farmOS"
 licence = "GPL-2.0"

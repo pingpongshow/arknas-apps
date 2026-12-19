@@ -1,6 +1,6 @@
 title = "Dockyard"
 kind = "Server"
-about = "A small tiled launcher page for your apps: add tiles with a name, address and icon, show or hide them, and set a background."
+about = "A small tiled launcher page for your apps: add tiles with a name, address and icon, show or hide them, and set a background. Tiles can also be picked from a list of your running containers and dragged into order. Everything is kept in one small file."
 maker = "RayMunro"
 licence = "GPL-3.0"
 source = "https://github.com/RayMunro/dockyard"

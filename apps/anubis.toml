@@ -1,6 +1,6 @@
 title = "Anubis"
 kind = "Server"
-about = "A web AI firewall: puts a proof-of-work challenge in front of a website to keep scraper bots off, then forwards real visitors."
+about = "A web AI firewall: puts a proof-of-work challenge in front of a website to keep scraper bots off, then forwards real visitors. Visitors' browsers solve a small task once, which costs little for people but a lot for mass scrapers. It protects small sites from floods of requests by AI crawlers, but may also block good bots such as the Internet Archive."
 note = "Put it between your reverse proxy and the site, and set the site's address as the target. Metrics are on port 9090."
 maker = "Techaro"
 licence = "MIT"

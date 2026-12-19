@@ -1,6 +1,6 @@
 title = "Weaver"
 kind = "Downloads"
-about = "A fast Usenet downloader with a native Rust core: downloads NZBs, decodes, verifies and repairs with PAR2, and unpacks."
+about = "A fast Usenet downloader: downloads NZBs, decodes, verifies and repairs with PAR2, and unpacks, all in one program. It needs no separate unrar or par2 tools, and for most uncompressed archives it writes files straight to disk while downloading, so it uses little processor time. It is an alternative to SABnzbd or NZBGet for use with Sonarr and Radarr."
 show = ["WEAVER_BOOTSTRAP_LOGIN_PASSWORD"]
 maker = "Scryer"
 licence = "GPL-3.0-or-later"

@@ -1,6 +1,6 @@
 title = "Monero GUI"
 kind = "Server"
-about = "The Monero GUI wallet, in a window in the browser, with its own node or a remote one."
+about = "The Monero GUI wallet, in a window in the browser, with its own node or a remote one. It sends and receives Monero, shows balances and history and can run a full node to check the blockchain itself. Wallet files hold real money, so keep backups of them and of the keys."
 note = "Holds money once funded. Its page has no password; keep it on the home network. Save wallets inside its folder, not the default path, and back them up."
 maker = "Monero"
 packer = "ich777"

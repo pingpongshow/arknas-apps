@@ -1,6 +1,6 @@
 title = "Donetick"
 kind = "Home"
-about = "Shares tasks and chores in a household or group: repeating schedules, rotating assignees, points, labels, reminders by Telegram or Pushover, and apps for phones."
+about = "Shares tasks and chores in a household or group: repeating schedules, rotating assignees, points, labels, reminders by Telegram or Pushover, and apps for phones. You can type tasks in plain words, like every Monday at 6 pm, and it works out the date and repeat. Points and history show who did what."
 note = "Make your account at the first visit. Settings are in config/selfhosted.yaml in its folder."
 maker = "Donetick"
 licence = "AGPL-3.0"

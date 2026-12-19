@@ -1,6 +1,6 @@
 title = "GasMoney"
 kind = "Home"
-about = "A one-screen calculator for the fuel cost of a trip, using your GasBuddy fill-up exports or synced data, with vehicles and saved trips."
+about = "A one-screen calculator for the fuel cost of a trip, using your GasBuddy fill-up exports or synced data, with vehicles and saved trips. It works out the cost from the fuel economy and pump prices around the trip date. Dashboard tiles show the latest cost per kilometre for the cars you pin."
 maker = "mmenanno"
 licence = "MIT"
 source = "https://github.com/mmenanno/gasmoney"

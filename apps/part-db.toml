@@ -1,6 +1,6 @@
 title = "Part-DB"
 kind = "Home"
-about = "Keeps track of electronic parts: where they are, how many, datasheets, suppliers and prices, with barcode labels."
+about = "Keeps track of electronic parts: where they are, how many, datasheets, suppliers and prices, with barcode labels. Parts get categories, footprints, manufacturers, tags and several storage places, and labels can be scanned with a webcam. It runs in the browser, has users and groups, and speaks several languages, for hobby workshops and small labs."
 note = "Sign in as admin with the password shown once in its log at Docker after the first start."
 maker = "Part-DB"
 licence = "AGPL-3.0"

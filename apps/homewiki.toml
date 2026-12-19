@@ -1,6 +1,6 @@
 title = "Homewiki"
 kind = "Files"
-about = "A light personal wiki kept as ordinary Markdown files in nested folders, with a Markdown editor, image uploads, a recoverable trash and a bookmark manager."
+about = "A light personal wiki kept as ordinary Markdown files in nested folders, with a Markdown editor, image uploads, a recoverable trash and a bookmark manager. Pages have search, internal links, page history with restore, and light and dark themes. Bookmarks get tags and can save the page text, and the whole thing is meant for use inside the home only."
 note = "It has no sign-in, so keep it on your own network. Open it by the server's address; other names must be added to Allowed hosts. The project states no licence."
 maker = "rroller"
 licence = "No licence given"

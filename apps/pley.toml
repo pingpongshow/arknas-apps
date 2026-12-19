@@ -1,6 +1,6 @@
 title = "Pley"
 kind = "Media"
-about = "A media server for your films, shows, music and live TV, streamed to the web, phones, TVs, Kodi and Roku; plays files as they are when it can, else transcodes."
+about = "A media server for your films, shows, music and live TV, streamed to the web, phones, TVs, Kodi and Roku; plays files as they are when it can, else transcodes. It also handles audiobooks and IPTV with a TV guide, skips intros and credits, and has profiles with parental controls. It is still in testing, so keep backups."
 maker = "Pley"
 licence = "AGPL-3.0"
 source = "https://github.com/pley-media-server/pley"

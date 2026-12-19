@@ -1,6 +1,6 @@
 title = "Kimai"
 kind = "Server"
-about = "Records working time for projects and customers, with timesheets, reports and invoices."
+about = "Records working time for projects and customers, with timesheets, reports and invoices. It suits a single freelancer as well as a company with many users, with teams, roles and permissions, punch-in mode and several timers at once. It speaks over 30 languages, supports two-factor sign-in, LDAP and SAML, and can export data or be reached by its API."
 note = "It is two containers that belong together: Kimai and its database. Sign in with the e-mail address you give and the password from this group's settings (ADMIN_PASSWORD)."
 show = ["ADMIN_PASSWORD"]
 maker = "Kimai"

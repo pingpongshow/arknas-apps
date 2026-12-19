@@ -1,6 +1,6 @@
 title = "Channel-Hub"
 kind = "Media"
-about = "Makes 24/7 live TV channels with a program guide out of your own films and series from Plex, Jellyfin, Emby or a folder."
+about = "Makes 24/7 live TV channels with a program guide out of your own films and series from Plex, Jellyfin, Emby or a folder. Everyone watching a channel sees the same moment, just like broadcast TV. Channels can be hand-picked or built from rules such as genre, rating and age, with a parental cap, and shows can be put in fixed time slots with bumpers and breaks. It looks like an HDHomeRun tuner to Plex Live TV and similar apps."
 note = "It acts as an HDHomeRun tuner and gives M3U and XMLTV links. Plex finds it by itself only with host networking; otherwise add it to Plex by hand. Set an admin login and a stream token under Settings."
 maker = "aon082910"
 licence = "MIT"

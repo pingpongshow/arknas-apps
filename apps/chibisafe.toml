@@ -1,6 +1,6 @@
 title = "Chibisafe"
 kind = "Files"
-about = "Upload and share files by link: drag and drop in the browser, albums, tags, thumbnails, upload limits per user, and a ShareX and browser-extension uploader."
+about = "Upload and share files by link: drag and drop in the browser, albums, tags, thumbnails, upload limits per user, and a ShareX and browser-extension uploader. Screenshots, videos, documents and archives get a link you can send to anyone. Files can be browsed in a media gallery and shared as whole collections. It can run as a personal library, an invite-only site or a public uploader."
 note = "Sign in as admin with the password from the settings."
 show = ["INSTANCE_ADMIN_PASSWORD"]
 maker = "Pitu"

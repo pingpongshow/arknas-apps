@@ -1,6 +1,6 @@
 title = "Advanced Automations"
 kind = "Home"
-about = "A local visual automation engine for Unfolded Circle Remote Two and Remote 3, with a web editor for triggers, conditions and sequences."
+about = "A local visual automation engine for Unfolded Circle Remote Two and Remote 3, with a web editor for triggers, conditions and sequences. Workflows can mix entity triggers, commands, schedules, waits and HTTP requests. It keeps a record of what ran, to help find problems."
 note = "Uses host networking, which its docs need to reach the remote; its editor is on port 9201 and the integration on 9090."
 maker = "jstnjx"
 licence = "MIT"

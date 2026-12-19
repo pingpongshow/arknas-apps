@@ -1,6 +1,6 @@
 title = "Duplicatearr"
 kind = "Media"
-about = "Finds the same film, episode or poster stored more than once in your library, even as different encodes, and helps you keep the best copy."
+about = "Finds the same film, episode or poster stored more than once in your library, even as different encodes, and helps you keep the best copy. Films are matched by their TMDB or IMDb ID or by title and year, also across libraries such as Movies and 4K. Scans only read; removed copies go to a recycle folder you can restore from."
 note = "Make your login with the setup code from the app's log."
 maker = "p1zzm1ssile"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "FDM Monster"
 kind = "Home"
-about = "Runs a farm of 3D printers from one page: OctoPrint, Moonraker, PrusaLink and Bambu Lab printers, with batch printing and a printer floor plan."
+about = "Runs a farm of 3D printers from one page: OctoPrint, Moonraker, PrusaLink and Bambu Lab printers, with batch printing and a printer floor plan. Drag a G-code file onto printers to start a job, or send one file to many at once. Printers can be marked as under maintenance, and imported from OctoFarm."
 note = "The first visit walks through making the administrator."
 maker = "FDM Monster"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Jackett"
 kind = "Downloads"
-about = "Searches many torrent trackers at once, for Sonarr, Radarr and other programs."
+about = "Searches many torrent trackers at once, for Sonarr, Radarr and other programs. It turns their searches into queries for each tracker site and returns the results in one standard format. It supports public, semi-private and private trackers and can also list recent uploads like an RSS feed."
 note = "Prowlarr does the same and more, and is in this list too."
 maker = "Jackett"
 licence = "GPL-2.0"

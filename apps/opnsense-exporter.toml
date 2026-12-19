@@ -1,6 +1,6 @@
 title = "OPNsense Exporter"
 kind = "Server"
-about = "Exports OPNsense firewall metrics to Prometheus through its API: gateways, interfaces, ARP, Unbound DNS, WireGuard, OpenVPN, IPsec, firewall and firmware."
+about = "Exports OPNsense firewall metrics to Prometheus through its API: gateways, interfaces, ARP, Unbound DNS, WireGuard, OpenVPN, IPsec, firewall and firmware. It runs off the firewall, so nothing extra is installed there. With a ready Grafana dashboard, it shows the state of your router and its services at a glance."
 note = "Needs an OPNsense API key and secret."
 maker = "AthennaMind"
 licence = "Apache-2.0"

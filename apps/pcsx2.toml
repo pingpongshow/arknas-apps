@@ -1,6 +1,6 @@
 title = "PCSX2"
 kind = "Games"
-about = "PCSX2, an emulator for PlayStation 2 games, in a window in the browser."
+about = "PCSX2, an emulator for PlayStation 2 games, in a window in the browser. It runs most of the PS2 library at full speed, with thousands of titles tested for compatibility. Games and the console BIOS are your own to add, and you play from any computer on your network."
 note = "Its page is at https, with its own certificate, and has no password unless set below. Games, and any BIOS or system files they need, are your own to add."
 maker = "PCSX2"
 packer = "LinuxServer.io"

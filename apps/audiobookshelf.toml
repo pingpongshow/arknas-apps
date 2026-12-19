@@ -1,6 +1,6 @@
 title = "Audiobookshelf"
 kind = "Media"
-about = "Plays audiobooks and podcasts in the browser and in its apps, and remembers where you stopped."
+about = "Plays audiobooks and podcasts in the browser and in its apps, and remembers where you stopped. Progress syncs across devices and is kept for each user, with permissions per account. It can search for podcasts and download new episodes by itself, and spots new books in the library without a rescan. There are apps for Android and iPhone."
 note = "The first visit to its page makes the administrator. Podcasts can go into the same folder as audiobooks."
 maker = "Audiobookshelf"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "SelfDashboard"
 kind = "Server"
-about = "A modular homelab dashboard with widgets from a plugin store: calendars, mail, network devices and more. Its pages are in German."
+about = "A modular homelab dashboard with widgets from a plugin store: calendars, mail, network devices and more. Its pages are in German. Widgets are live, with real backends for things like Docker, a FRITZ!Box or CrowdSec, and are set up on the page itself. It can hold several dashboards and replaces a dozen open admin pages with one tab."
 note = "Create the admin account on its page on first open."
 maker = "s3lfcod3r"
 licence = "Proprietary"

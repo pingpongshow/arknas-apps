@@ -1,6 +1,6 @@
 title = "Ampcast"
 kind = "Media"
-about = "A music player inspired by Winamp, with visualisers, that plays from Spotify, Apple Music, Tidal, YouTube, Plex, Jellyfin, Navidrome and more."
+about = "A music player inspired by Winamp, with visualisers, that plays from Spotify, Apple Music, Tidal, YouTube, Plex, Jellyfin, Navidrome and more. It includes Milkdrop visualisers, lyrics, ReplayGain and internet radio. It can scrobble to last.fm and ListenBrainz, and play your listens back from the services you are signed in to."
 note = "Streaming services need your own developer keys."
 maker = "rekkyrosso"
 licence = "GPL-3.0"

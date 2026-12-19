@@ -1,6 +1,6 @@
 title = "Ferdium"
 kind = "Home"
-about = "Puts many chat and mail services, such as WhatsApp, Slack and Gmail, in one window, in a window in the browser."
+about = "Puts many chat and mail services, such as WhatsApp, Slack and Gmail, in one window, in a window in the browser. Services can be grouped into workspaces, for example for work and home. It grew out of Franz, with more features and no limits on use."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Ferdium"
 packer = "LinuxServer.io"

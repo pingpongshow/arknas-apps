@@ -1,6 +1,6 @@
 title = "Netdata"
 kind = "Server"
-about = "Shows live, second by second, what this server and its containers do: processor, memory, disks, network and much more."
+about = "Shows live, second by second, what this server and its containers do: processor, memory, disks, network and much more. It finds most things to measure by itself and has ready-made charts and alerts. Built-in anomaly detection marks unusual values, which helps find the cause when something goes wrong."
 note = "It can control Docker on this server. It uses the server's own network and sees all its programs, reads the server's files and Docker, and may do more than a usual container, to measure everything. ArkNAS shows the main values on its own dashboard too."
 maker = "Netdata"
 licence = "GPL-3.0"

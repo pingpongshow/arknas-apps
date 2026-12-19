@@ -1,6 +1,6 @@
 title = "Vault"
 kind = "Server"
-about = "Keeps passwords, keys and certificates for programs, and gives each only what it may have."
+about = "Keeps passwords, keys and certificates for programs, and gives each only what it may have. Every access is recorded, and secrets can be made to expire or be created on demand. Popular for home labs and companies that want one safe place for credentials instead of plain files."
 note = "Its licence isn't open source, but it is free for your own use. After each start it is sealed: open its page and unseal it with your keys. The first visit makes those keys; keep them safe."
 maker = "HashiCorp"
 licence = "BUSL-1.1"

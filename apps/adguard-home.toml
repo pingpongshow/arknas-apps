@@ -1,6 +1,6 @@
 title = "AdGuard Home"
 kind = "Server"
-about = "Blocks advertisements and trackers for every device at home, and can encrypt the questions for names."
+about = "Blocks advertisements and trackers for every device at home, and can encrypt the questions for names. It works as the DNS server for the whole network, so phones, TVs and computers are covered without any software on them. Its page shows a query log and statistics, and you can choose block lists, parental controls and per-device settings."
 note = "In its setup, keep its web page at port 3000 inside, and the name server at 53. Give the server a fixed address first, on the page Network, and enter it as the name server in your router. Only one of AdGuard Home and Pi-hole can answer at port 53."
 maker = "AdGuard"
 licence = "GPL-3.0"

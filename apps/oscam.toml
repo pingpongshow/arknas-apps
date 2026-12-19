@@ -1,6 +1,6 @@
 title = "OSCam"
 kind = "Media"
-about = "An open-source conditional access module: reads a smart card in a card reader and serves it to DVB receivers and TV software on the network, with a web page for status and settings."
+about = "An open-source conditional access module: reads a smart card in a card reader and serves it to DVB receivers and TV software on the network. It lets one subscription card you own work with the receivers in your home. A web page shows the status of readers and clients and holds the settings."
 note = "Needs a smart-card reader and your own subscription card. The reader isn't added here; it needs its device, such as /dev/ttyUSB0, passed to the app."
 maker = "Streamboard"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "ZooKeeper"
 kind = "Server"
-about = "Keeps settings and names for programs that run on several servers together, such as Kafka."
+about = "Keeps settings and names for programs that run on several servers together, such as Kafka. It gives them one shared, reliable place for configuration, naming, locks and leader choice. Most people need it only because another program, such as Kafka or some Hadoop tools, requires it."
 maker = "Apache Software Foundation"
 licence = "Apache-2.0"
 source = "https://github.com/apache/zookeeper"

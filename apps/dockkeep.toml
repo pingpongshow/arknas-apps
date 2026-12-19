@@ -1,6 +1,6 @@
 title = "Dockkeep"
 kind = "Files"
-about = "Scheduled Restic backups and Rclone syncs in one container with a web page: describe what to back up, where to and when, then follow runs, browse snapshots and restore."
+about = "Scheduled Restic backups and Rclone syncs in one container with a web page: describe what to back up, where to and when, then follow runs, browse snapshots and restore. It prunes old snapshots, copies them off-site, logs every run and tells you when something breaks. Its repositories stay normal Restic ones that you can read without it."
 note = "Its page has no login. The repository password is set below."
 maker = "DavidKrGH"
 licence = "MIT"

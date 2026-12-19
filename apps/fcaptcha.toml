@@ -1,6 +1,6 @@
 title = "FCaptcha"
 kind = "Server"
-about = "A self-hosted CAPTCHA service for forms: a browser widget, a demo page and a server-side endpoint that checks tokens."
+about = "A self-hosted CAPTCHA service for forms: a browser widget, a demo page and a server-side endpoint that checks tokens. Instead of image puzzles it uses proof of work and signs of how the browser behaves to spot bots, headless browsers and automation tools. Every score comes with the reasons behind it."
 note = "The demo is at /demo/. Your own site's server checks tokens with the verification secret."
 maker = "WebDecoy"
 licence = "MIT"

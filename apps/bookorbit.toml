@@ -1,6 +1,6 @@
 title = "BookOrbit"
 kind = "Media"
-about = "Keeps your books and audiobooks, for reading in the browser and on e-readers."
+about = "Keeps your books and audiobooks, for reading in the browser and on e-readers. It holds ebooks, PDFs, audiobooks and comics in one library, with apps for iPhone, iPad and Android and support for Kobo and KOReader. Progress, highlights and status follow you between devices. It also offers read-along books that pair an ebook with its audiobook, and book requests."
 note = "It is two containers that belong together. Its first page asks for SETUP_TOKEN, which is among its values. If you open it under another address later, change ADDRESS there."
 source = "https://github.com/bookorbit/bookorbit"
 

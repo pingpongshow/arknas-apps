@@ -1,6 +1,6 @@
 title = "TREK"
 kind = "Home"
-about = "Plans trips together in real time: maps, day plans, budgets, bookings, packing lists and files."
+about = "Plans trips together in real time: maps, day plans, budgets, bookings, packing lists and files. Several people can edit the same trip at once on a live map and share costs. Optional add-ons cover a travel journal, hikes and road trips, and an AI assistant, on the web and on phones."
 note = "The first account made becomes the admin."
 maker = "liketrek"
 licence = "AGPL-3.0"

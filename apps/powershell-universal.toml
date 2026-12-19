@@ -1,6 +1,6 @@
 title = "PowerShell Universal"
 kind = "Server"
-about = "PowerShell Universal runs PowerShell scripts on a schedule or on demand, and builds web apps, dashboards and REST APIs on top of them."
+about = "PowerShell Universal runs PowerShell scripts on a schedule or on demand, and builds web apps, dashboards and REST APIs on top of them. Everything is managed from its web admin page, with a log of every run. It suits admins who want to share their scripts with others through simple web pages."
 note = "Closed source, from its maker's own image; free for basic use, more features need a paid licence. Make the administrator at the first visit."
 maker = "Devolutions"
 licence = "Proprietary"

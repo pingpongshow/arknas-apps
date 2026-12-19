@@ -1,6 +1,6 @@
 title = "FileFlows"
 kind = "Media"
-about = "Processes files with flows you draw: converts videos to other formats, removes black bars, normalises audio, renames and moves files, and more."
+about = "Processes files with flows you draw: converts videos to other formats, removes black bars, normalises audio, renames and moves files, and more. It watches your library folders and runs each new file through the flow you built from ready-made steps. Good for shrinking a video library or bringing it to one format for your players."
 note = "Free; some features need a paid licence. Closed source. Add your media folder below and point its libraries at /media."
 maker = "FileFlows"
 licence = "Proprietary"

@@ -1,6 +1,6 @@
 title = "Vacuula"
 kind = "Home"
-about = "A local server for Neato robot vacuums now that Neato's cloud is gone: schedules, maps, zones and manual control from a web app, with no cloud account."
+about = "A local server for Neato robot vacuums now that Neato's cloud is gone: schedules, maps, zones and manual control from a web app, with no cloud account. It brings D3 to D10 robots back to life. An installer page walks each robot through joining your server."
 note = "Uses host networking, which its docs require for robot discovery. Gen3 robots (D3-D7) connect on port 335 and Gen4 robots (D8-D10) on 3443. Its installer on port 8050 sets the robot up."
 maker = "Vacuula"
 licence = "AGPL-3.0"

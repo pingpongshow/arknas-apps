@@ -1,6 +1,6 @@
 title = "WhisperLive"
 kind = "Server"
-about = "Real-time speech-to-text with OpenAI's Whisper: transcribes live audio from a microphone or stream, or a file, over a WebSocket. CPU version."
+about = "Real-time speech-to-text with OpenAI's Whisper: transcribes live audio from a microphone or stream, or a file, over a WebSocket. CPU version. Clients and browser extensions send audio and get text back almost as it is spoken. It can be used for live captions, note taking, or transcribing meetings and video calls."
 note = "It has no page; clients and browser extensions connect on port 9090."
 maker = "Collabora"
 licence = "MIT"

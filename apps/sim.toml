@@ -1,6 +1,6 @@
 title = "Sim"
 kind = "Server"
-about = "Builds and runs AI agent workflows on a visual canvas: connects language models, tools, knowledge bases and many services, with chat, API and schedule triggers."
+about = "Builds and runs AI agent workflows on a visual canvas: connects language models, tools, knowledge bases and many services, with chat, API and schedule triggers. Describe in chat what should run by itself, such as a weekly report or handling new sign-ups. Every run is traced, and it can alert you when a workflow fails or slows down."
 note = "It is seven containers that belong together: Sim, its live-editing server, a scheduler, the database with pgvector, a cache and two one-time setup steps. Make your account at the first visit. AI models need keys of their own (OpenAI, Anthropic and others) or a local Ollama, entered in Sim. It needs a lot of memory."
 maker = "Sim Studio"
 licence = "Apache-2.0"

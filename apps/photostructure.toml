@@ -1,6 +1,6 @@
 title = "PhotoStructure"
 kind = "Media"
-about = "Gathers your photos and videos from all your folders into one library by date, removes copies and makes them easy to browse."
+about = "Gathers your photos and videos from all your folders into one library by date, removes copies and makes them easy to browse. Your original files are left as they are. You browse by year, month and day, or by tags taken from folders and photo details, from any browser in your home."
 note = "It isn't open source; the free version has some limits. It asks on first start whether to install FFmpeg for videos."
 maker = "PhotoStructure"
 licence = "PhotoStructure's own licence"

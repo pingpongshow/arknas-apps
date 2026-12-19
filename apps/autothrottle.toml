@@ -1,6 +1,6 @@
 title = "AutoThrottle"
 kind = "Downloads"
-about = "Slows your download clients while someone is watching on Plex, Jellyfin or Emby, and puts the normal speeds back when playback ends."
+about = "Slows your download clients while someone is watching on Plex, Jellyfin or Emby, and puts the normal speeds back when playback ends. It follows the server's live feed, so changes happen almost at once. Pauses and autoplay between episodes are handled sensibly, and streams on your own network can be left out."
 note = "Make the account on the first visit, then add the media server and download clients."
 maker = "JaiMistry"
 licence = "GPL-3.0"

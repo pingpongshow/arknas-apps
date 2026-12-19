@@ -1,6 +1,6 @@
 title = "Lore Web GUI"
 kind = "Server"
-about = "A web page for Lore, Epic Games' open-source version control system: browse repositories, history, files and diffs, compare branches and see file locks."
+about = "A web page for Lore, Epic Games' open-source version control system: browse repositories, history, files and diffs, compare branches and see file locks. Images, audio and video play right in the page, and image changes show side by side. You can also create branches and repositories, and open pages refresh by themselves when something changes."
 note = "Needs a Lore server. People sign in with accounts an admin makes."
 maker = "juddisjudd"
 licence = "MIT"

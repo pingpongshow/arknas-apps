@@ -1,6 +1,6 @@
 title = "BgUtils POT provider"
 kind = "Downloads"
-about = "Makes proof-of-origin tokens for yt-dlp, so that its YouTube downloads work more reliably."
+about = "Makes proof-of-origin tokens for yt-dlp, so that its YouTube downloads work more reliably. YouTube sometimes asks downloaders to prove they are not a bot, and these tokens can help yt-dlp get past that. A small plugin in yt-dlp fetches the tokens from this server. It does not guarantee every download will work."
 note = "No web page. Install its yt-dlp plugin where yt-dlp runs and point it at port 4416 of the server."
 maker = "Brainicism"
 licence = "GPL-3.0"

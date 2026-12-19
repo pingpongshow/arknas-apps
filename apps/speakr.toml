@@ -1,6 +1,6 @@
 title = "Speakr"
 kind = "Media"
-about = "Transcribes recordings of meetings and lectures, tells speakers apart, and writes summaries you can search and chat about."
+about = "Transcribes recordings of meetings and lectures, tells speakers apart, and writes summaries you can search and chat about. Record from a microphone or the computer's own sound, or drop in existing files. Your conversations stay on your own server, turned into notes you can search and share."
 note = "Sign in with the administrator name and password below. It needs a speech-to-text service (OpenAI or a self-hosted one) and a language model service for summaries."
 show = ["ADMIN_PASSWORD"]
 maker = "Murtaza Nasir"

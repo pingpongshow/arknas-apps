@@ -1,6 +1,6 @@
 title = "WebCord"
 kind = "Home"
-about = "WebCord, a Discord client hardened for security and privacy, in a window in the browser."
+about = "WebCord, a Discord client hardened for security and privacy, in a window in the browser. It loads the Discord web app in its own desktop program and blocks tracking and some risky features. Running it on the server lets you keep Discord open in a browser tab without installing the official app."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "SpacingBat3"
 packer = "LinuxServer.io"

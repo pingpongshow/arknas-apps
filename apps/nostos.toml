@@ -1,6 +1,6 @@
 title = "Nostos"
 kind = "Media"
-about = "A home for your reading: physical books, EPUBs, PDFs and audiobooks in one library, with reading and listening in the app, highlights and notes by the page, and optional AI help with your own key."
+about = "A home for your reading: physical books, EPUBs, PDFs and audiobooks in one library. You read and listen in the app, keep highlights and notes by the page, and can play an audiobook edition along with the ebook. It can read a folder already served by Audiobookshelf or Kavita, import a Calibre library, and offers optional AI help with your own key."
 note = "No account is needed. To use books already on the server, mount them at the external media folder and add them under Settings, This server."
 maker = "Christian-Gennari"
 licence = "AGPL-3.0"

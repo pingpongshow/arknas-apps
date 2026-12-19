@@ -1,6 +1,6 @@
 title = "CUPS Label Crop"
 kind = "Server"
-about = "A CUPS print server with AirPrint and a Label Crop queue: print an A4 or Letter shipping label from a phone and it is cropped, turned and printed on a 4x6 label printer."
+about = "A CUPS print server with AirPrint and a Label Crop queue: print an A4 or Letter shipping label from a phone and it is cropped, turned and printed on a 4x6 label printer. It finds the label on the carrier's PDF page and keeps it sharp, so barcodes scan well. Other jobs keep printing normally, which suits online sellers who ship parcels from home."
 note = "Uses host networking, which AirPrint needs. Uses port 631, so it can't run with CUPS AirPrint. Add your label printer on its page, then name it below."
 maker = "DyingMisery"
 licence = "GPL-3.0"

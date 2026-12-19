@@ -1,6 +1,6 @@
 title = "Web Portal"
 kind = "Home"
-about = "A personal start page built from widgets: links, groups, search, clocks, RSS and more through plugins, with optional user accounts."
+about = "A personal start page built from widgets: links, groups, search, clocks, RSS and more through plugins, with optional user accounts. It uses little JavaScript so it loads quickly, has an icon-based layout, and lets you change the theme and background image. External plugins can add more widgets."
 note = "Open its page; a setup wizard makes the admin account."
 maker = "enchant97"
 licence = "AGPL-3.0"

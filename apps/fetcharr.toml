@@ -1,6 +1,6 @@
 title = "Fetcharr"
 kind = "Downloads"
-about = "Has Sonarr and Radarr search again for missing items and better versions, a few at a time on a schedule, so that old gaps get filled."
+about = "Has Sonarr and Radarr search again for missing items and better versions, a few at a time on a schedule, so that old gaps get filled. It works through your library slowly to avoid hammering your indexers. It can look after several Sonarr and Radarr copies at once."
 note = "Add more arrs with _1, _2 and so on after the name, for example SONARR_1_URL."
 maker = "egg82"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "JMusicBot"
 kind = "Media"
-about = "A Discord music bot you host yourself: plays YouTube, SoundCloud, Bandcamp, Twitch and more in your voice channels, with slash commands, a now-playing panel, queues and saved playlists."
+about = "A Discord music bot you host yourself, playing YouTube, SoundCloud, Bandcamp, Twitch, internet radio and more in your voice channels. Slash commands suggest songs as you type, and a now-playing panel has buttons for pause, skip and volume. It keeps a queue, history and saved playlists, and needs no API keys for its sources."
 note = "No web page. Needs a Discord bot token and your Discord user ID. It writes config.txt with its other settings into its folder on the first start."
 maker = "arif-banai"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "Drone Runner"
 kind = "Server"
-about = "Does the builds of Drone, each step in its own container."
+about = "Does the builds of Drone, each step in its own container. It takes the pipelines from your Drone server and runs them on this server's Docker. Add it whenever you use the Drone app, as Drone itself only plans the builds."
 note = "It can control Docker on this server. It has no page. It controls Docker, so builds can start containers, and so can anyone who can change your build files."
 maker = "Harness"
 licence = "PolyForm Small Business 1.0.0"

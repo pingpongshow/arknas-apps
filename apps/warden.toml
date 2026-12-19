@@ -1,6 +1,6 @@
 title = "Warden"
 kind = "Downloads"
-about = "Schedules searches for missing and upgradable items in Sonarr, Radarr and Lidarr, and cleans up stalled downloads."
+about = "Schedules searches for missing and upgradable items in Sonarr, Radarr and Lidarr, and cleans up stalled downloads. It has two parts that can run alone or together: one hunts for missing media and better-quality versions across your library, the other clears stalled, broken and problem downloads from the queue. Each instance can be set to search by series or episode, artist or album."
 note = "Fill in the hosts in config.yaml in its data folder, then restart."
 maker = "johagan94"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Discodrome"
 kind = "Media"
-about = "A Discord music bot that plays music from your own Navidrome or other Subsonic-compatible server in voice channels."
+about = "A Discord music bot that plays music from your own Navidrome or other Subsonic-compatible server in voice channels. Slash commands play a track, album or playlist, or an artist's whole discography. The queue can be viewed, shuffled, cleared and skipped, so friends can listen together from your own library."
 note = "Needs a Discord bot of your own and a user on your music server. Token sign-in to the music server is the safer choice."
 maker = "7eventy7"
 licence = "GPL-3.0"

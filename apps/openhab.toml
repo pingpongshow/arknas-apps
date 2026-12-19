@@ -1,6 +1,6 @@
 title = "openHAB"
 kind = "Home"
-about = "Controls lights, heating and other things in the home from thousands of makers, with rules, without a cloud."
+about = "Controls lights, heating and other things in the home from thousands of makers, with rules, without a cloud. Add-ons connect it to Z-Wave, Zigbee, KNX and many brands of smart devices. You build dashboards and automations on its page, and phone apps let you control the home from anywhere."
 note = "The first visit to its page sets it up. Sticks for Z-Wave or Zigbee have to be added at Devices."
 maker = "openHAB"
 licence = "EPL-2.0"

@@ -1,6 +1,6 @@
 title = "AniBridge"
 kind = "Media"
-about = "Keeps anime lists in sync with what you watch: status, progress, ratings, reviews and dates go from Plex, Jellyfin or Emby to AniList, MyAnimeList, Simkl or Trakt, matched with a mappings database of over 250,000 entries."
+about = "Keeps anime lists in sync with what you watch: status, progress, ratings, reviews and dates go from Plex, Jellyfin or Emby to AniList, MyAnimeList, Simkl or Trakt, matched with a mappings database of over 250,000 entries. You no longer have to update your list by hand after each episode. A dry run shows what it would change before it does."
 note = "Open its page and set up a profile in the config editor: your media server and your list account. Start with dry run on to check what it would change."
 maker = "eliasbenb"
 licence = "MIT"

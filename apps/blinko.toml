@@ -1,6 +1,6 @@
 title = "Blinko"
 kind = "Home"
-about = "Blinko is a note app for quick thoughts and longer notes in Markdown, with tags, search, sharing and optional AI search and summaries."
+about = "Blinko is a note app for quick thoughts and longer notes in Markdown, with tags, search, sharing and optional AI search and summaries. It is built around small cards, so ideas can be jotted down the moment they come and sorted later. The AI features let you ask questions of your notes in plain language. Your notes stay on your own server."
 note = "It is two containers that belong together: Blinko and its database. Make the administrator at the first visit."
 maker = "blinkospace"
 licence = "GPL-3.0"

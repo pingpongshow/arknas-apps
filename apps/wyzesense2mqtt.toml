@@ -1,6 +1,6 @@
 title = "WyzeSense2MQTT"
 kind = "Home"
-about = "A gateway between a Wyze Sense USB bridge and MQTT: its contact, motion, leak and climate sensors show up in Home Assistant by MQTT discovery."
+about = "A gateway between a Wyze Sense USB bridge and MQTT: its contact, motion, leak and climate sensors show up in Home Assistant by MQTT discovery. It talks to the sensors locally, with no Wyze camera or cloud service needed. Other programs that use MQTT discovery the same way can use the sensors too."
 note = "Plug the Wyze Sense bridge into the server; sensors already paired with it are found at start."
 maker = "raetha"
 licence = "MIT"

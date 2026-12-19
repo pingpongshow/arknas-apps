@@ -1,6 +1,6 @@
 title = "govee2mqtt"
 kind = "Home"
-about = "Connects Govee lights and devices to Home Assistant through MQTT, using Govee's LAN, cloud and platform APIs."
+about = "Connects Govee lights and devices to Home Assistant through MQTT, using Govee's LAN, cloud and platform APIs. Devices that support it are controlled over the home network first, for low delay even when the internet is down. Scenes, music modes and other effects show up in Home Assistant."
 note = "Uses host networking, which its docs need. Needs an MQTT broker; a Govee account and API key add devices the LAN API doesn't cover."
 maker = "wez"
 licence = "MIT"

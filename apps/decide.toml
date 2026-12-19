@@ -1,6 +1,6 @@
 title = "decide"
 kind = "Media"
-about = "A swipe-to-match film picker for your Plex library: two to four people swipe through the same small deck until you agree on what to watch."
+about = "A swipe-to-match film picker for your Plex library: two to four people swipe through the same small deck until you agree on what to watch. Start a session and share the code, then everyone swipes on their own phone. When all say yes to the same film it is a match, and a final round crowns one."
 maker = "hk21x"
 licence = "MIT"
 source = "https://github.com/hk21x/decide"

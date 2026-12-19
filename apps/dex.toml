@@ -1,6 +1,6 @@
 title = "Dex"
 kind = "Server"
-about = "An OpenID Connect sign-in service that lets your programs sign people in through LDAP, GitHub, Google, Microsoft, SAML and other providers."
+about = "An OpenID Connect sign-in service that lets your programs sign people in through LDAP, GitHub, Google, Microsoft, SAML and other providers. Each program only has to talk to Dex, which then handles the protocol of each provider. It suits home labs and teams that want one sign-in for many apps."
 note = "Add your providers (connectors) and programs (staticClients) to config.yaml in its folder, then restart it."
 maker = "Dex"
 licence = "Apache-2.0"

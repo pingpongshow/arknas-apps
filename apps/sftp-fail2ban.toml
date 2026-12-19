@@ -1,6 +1,6 @@
 title = "SFTP with Fail2Ban"
 kind = "Files"
-about = "An SFTP server on Debian that shares a folder, with Fail2Ban banning addresses that keep failing to sign in."
+about = "An SFTP server on Debian that shares a folder, with Fail2Ban banning addresses that keep failing to sign in. It allows only SFTP, with hardened SSH settings and four Fail2Ban jails. Accounts, host keys, logs and ban settings are kept between restarts."
 note = "It listens on port 2222, as ArkNAS has port 22. Set the admin password below; more accounts go in sshd/users.conf in its folder. It needs network admin rights for Fail2Ban's bans inside the container."
 maker = "bmartino1"
 licence = "MIT"

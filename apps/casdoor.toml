@@ -1,6 +1,6 @@
 title = "Casdoor"
 kind = "Server"
-about = "A single sign-on and identity server for your programs, with OAuth 2.0, OIDC, SAML, LDAP and CAS, users and groups, and sign-in by many outside providers."
+about = "A single sign-on and identity server for your programs, with OAuth 2.0, OIDC, SAML, LDAP and CAS, users and groups, and sign-in by many outside providers. Apps hand their sign-in to it, so users have one account for everything. It supports two-factor codes, WebAuthn and sign-in with Google, Microsoft, GitHub and others. Everything is set from its web console."
 note = "It is two containers that belong together: Casdoor and its database. Sign in as admin with the password 123 and change it at once."
 maker = "Casbin"
 licence = "Apache-2.0"

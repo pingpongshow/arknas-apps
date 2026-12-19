@@ -1,6 +1,6 @@
 title = "Magazarr"
 kind = "Downloads"
-about = "A magazine companion for Quasarr: keeps a magazine list, searches for new issues, sends them to JDownloader and files the PDFs, with an OPDS feed."
+about = "A magazine companion for Quasarr: keeps a magazine list, searches for new issues, sends them to JDownloader and files the PDFs, with an OPDS feed. It looks for new issues of your active titles every hour and imports finished downloads every minute by default. The OPDS feed lets e-reader apps browse and open the collected magazines."
 note = "Needs Quasarr and JDownloader."
 maker = "rix1337"
 licence = "MIT"

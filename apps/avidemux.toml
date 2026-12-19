@@ -1,6 +1,6 @@
 title = "Avidemux"
 kind = "Media"
-about = "Avidemux is a video editor for simple cutting, filtering and encoding, in a window in the browser."
+about = "Avidemux is a video editor for simple cutting, filtering and encoding, in a window in the browser. It is handy for trimming recordings, removing adverts or changing a video's format without a full editing suite. Running it on the server lets you work on the videos stored there from any computer, and sound plays through the page."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "Avidemux"
 packer = "jlesage"

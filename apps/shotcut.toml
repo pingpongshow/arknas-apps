@@ -1,6 +1,6 @@
 title = "Shotcut"
 kind = "Media"
-about = "Shotcut, a video editor with a timeline, filters and many formats, in a window in the browser."
+about = "Shotcut, a video editor with a timeline, filters and many formats, in a window in the browser. It is a free, open video editor that reads almost any audio and video format. Cut and arrange clips, add transitions, titles and effects, and export the result, all from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Shotcut"
 packer = "LinuxServer.io"

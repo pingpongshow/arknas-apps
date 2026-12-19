@@ -1,6 +1,6 @@
 title = "rTorrent and ruTorrent"
 kind = "Downloads"
-about = "The rTorrent download program with the ruTorrent page, many plugins, and WebDAV for finished downloads."
+about = "The rTorrent download program with the ruTorrent page, many plugins, and WebDAV for finished downloads. ruTorrent gives a full torrent page in the browser with labels, RSS and file management. Its own plugins and themes can be added, and Sonarr and Radarr can send torrents to it."
 note = "Its page has no password; put a rutorrent.htpasswd file into its passwd folder to add one, as its docs show."
 maker = "rTorrent and ruTorrent"
 packer = "docker-rtorrent-rutorrent"

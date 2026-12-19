@@ -1,6 +1,6 @@
 title = "DOSBox Staging"
 kind = "Games"
-about = "DOSBox Staging, which runs old MS-DOS games and programs, in a window in the browser."
+about = "DOSBox Staging, which runs old MS-DOS games and programs, in a window in the browser. It continues the classic DOSBox with newer features, and older DOSBox settings keep working. Good for replaying the PC games of the 1980s and 1990s."
 note = "Its page is at https, with its own certificate, and has no password unless set below. Games, and any BIOS or system files they need, are your own to add."
 maker = "DOSBox Staging"
 packer = "LinuxServer.io"

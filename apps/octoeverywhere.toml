@@ -1,6 +1,6 @@
 title = "OctoEverywhere Companion"
 kind = "Home"
-about = "Connects a Bambu Lab, Prusa, Elegoo or Klipper 3D printer to OctoEverywhere, for remote access, webcam, alerts and AI failure detection."
+about = "Connects a Bambu Lab, Prusa, Elegoo or Klipper 3D printer to OctoEverywhere, for remote access, webcam, alerts and AI failure detection. You can reach the printer's own web page from anywhere and stream the webcam at full quality. Failed prints can be stopped automatically, and notices go to email, Discord, Telegram, SMS and more."
 note = "After the first start, the log shows a link to tie it to your OctoEverywhere account. Fill in only the settings for your printer's mode."
 maker = "QuinnDamerell"
 licence = "AGPL-3.0"

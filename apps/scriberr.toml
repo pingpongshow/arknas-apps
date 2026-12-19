@@ -1,6 +1,6 @@
 title = "Scriberr"
 kind = "Media"
-about = "Turns audio and video into text on your own server with WhisperX, with speakers, summaries and notes."
+about = "Turns audio and video into text on your own server with WhisperX, with speakers, summaries and notes. It works offline, so recordings never leave your server. Use it for meetings, interviews, lectures or voice notes, and keep the text searchable in one place."
 note = "The first visit to its page makes the account. Speech models are downloaded at the first start and can be large."
 maker = "Scriberr"
 licence = "MIT"

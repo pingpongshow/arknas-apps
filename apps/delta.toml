@@ -1,6 +1,6 @@
 title = "Delta"
 kind = "Home"
-about = "Personal finance that connects your banks, cards and brokerages through Plaid and shows spending, budgets, recurring charges, investments and net worth."
+about = "Personal finance that connects your banks, cards and brokerages through Plaid and shows spending, budgets, recurring charges, investments and net worth. Transactions can be searched and relabelled, and it spots subscriptions for you to confirm. Its data stays in a file on your server, and an AI assistant you already use can read the same numbers through its MCP server."
 note = "Needs a Plaid account of your own."
 maker = "zeapsu"
 licence = "AGPL-3.0"

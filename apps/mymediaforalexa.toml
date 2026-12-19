@@ -1,6 +1,6 @@
 title = "My Media for Alexa"
 kind = "Media"
-about = "Plays your own music and audiobooks on Amazon Echo and other Alexa devices, by voice."
+about = "Plays your own music and audiobooks on Amazon Echo and other Alexa devices, by voice. It indexes the music on your server so you can ask Alexa for an artist, album or song from your collection. Your Echo devices must reach it on the home network, and some features need a paid subscription."
 note = "Uses the host's network, as its docs require. Link it to your Amazon account on its page; some features need a paid subscription."
 maker = "Bizmodeller"
 licence = "Proprietary"

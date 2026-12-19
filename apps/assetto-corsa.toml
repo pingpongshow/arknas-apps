@@ -1,6 +1,6 @@
 title = "Assetto Corsa server"
 kind = "Games"
-about = "A server for Assetto Corsa, the racing simulator, optionally with stracker and Assetto Server Manager."
+about = "A server for Assetto Corsa, the racing simulator, optionally with stracker and Assetto Server Manager. It downloads the Steam dedicated server, so friends or a league can race online on a server you control. Server Manager adds a web page for setting tracks, cars and sessions, and stracker keeps lap times and statistics."
 note = "The game files are downloaded at the first start and can be large; that start takes a while."
 maker = "Kunos Simulazioni"
 packer = "docker-steamcmd-server"

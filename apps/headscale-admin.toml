@@ -1,6 +1,6 @@
 title = "headscale-admin"
 kind = "Server"
-about = "A page to manage a Headscale server: users, machines, routes, pre-auth keys and the access policy."
+about = "A page to manage a Headscale server: users, machines, routes, pre-auth keys and the access policy. It saves you typing Headscale commands for everyday tasks. The page itself keeps nothing; your browser talks to Headscale directly, and the API key stays in the browser."
 note = "The page is at /admin. Give it Headscale's address and an API key; the key stays in your browser. Headscale must allow this page's address in its CORS settings, or both must sit behind one address."
 maker = "GoodiesHQ"
 licence = "GPL-3.0"

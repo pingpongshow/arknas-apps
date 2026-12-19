@@ -1,6 +1,6 @@
 title = "TasmoCompiler"
 kind = "Home"
-about = "Builds your own Tasmota firmware for ESP devices, with the features you choose, on a page."
+about = "Builds your own Tasmota firmware for ESP devices, with the features you choose, on a page. You pick the board, the Tasmota version and the sensors and features to include, and can build your Wi-Fi details in, so a device that loses its settings still finds your network. The finished file is ready to flash."
 maker = "TasmoCompiler"
 licence = "MIT"
 source = "https://github.com/benzino77/tasmocompiler"

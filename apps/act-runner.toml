@@ -1,6 +1,6 @@
 title = "Gitea Actions Runner"
 kind = "Server"
-about = "Runs the Actions jobs of Gitea and Forgejo repositories on this server, in containers."
+about = "Runs the Actions jobs of Gitea and Forgejo repositories on this server, in containers. After it is registered with your Gitea, workflows written in the GitHub Actions style can build, test and deploy your code here when you push. It has no page of its own and is managed from Gitea."
 note = "It can control Docker on this server. It has no page. It controls Docker, so jobs can start containers, and so can anyone who can change your workflows. Get a registration token in Gitea at Site Administration, Actions, Runners."
 maker = "Gitea"
 licence = "MIT"

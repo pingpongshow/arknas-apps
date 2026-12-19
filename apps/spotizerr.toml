@@ -1,6 +1,6 @@
 title = "Spotizerr"
 kind = "Media"
-about = "A music download manager: search Spotify's catalogue, download tracks, albums and playlists, watch artists and playlists for new releases, and fetch lossless copies from Deezer where available."
+about = "A music download manager: search Spotify's catalogue, download tracks, albums and playlists, and watch artists and playlists for new releases. It can fetch lossless copies from Deezer where available. It is a community-kept continuation of the original Spotizerr project, meant to keep it working."
 note = "Signs in to your Spotify account, which must be Premium; a Deezer account is optional. It is two containers that belong together: Spotizerr and Redis. Sign-in to its page is off unless you turn on Sign-in below."
 show = ["ADMIN_PASSWORD"]
 maker = "spotizerrphoenix"

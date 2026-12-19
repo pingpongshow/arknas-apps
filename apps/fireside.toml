@@ -1,6 +1,6 @@
 title = "fireside"
 kind = "Media"
-about = "Turns an EPUB or a story link into audio you can play, pause, resume and keep: each chapter is rendered before it plays, with local or online voices."
+about = "Turns an EPUB or a story link into audio you can play, pause, resume and keep. Each chapter is rendered to a finished audio file before it plays, so playback does not stall, and it remembers where you stopped. It works with local or online voices and can have accounts so several people in a household each keep their own shelf."
 note = "Make an account on its page; close sign-ups once your household has accounts. Voice keys are entered in the app."
 maker = "Magic Smoke Technologies"
 licence = "MIT"

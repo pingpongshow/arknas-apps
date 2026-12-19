@@ -1,6 +1,6 @@
 title = "Finalarr"
 kind = "Media"
-about = "Tells you when a Sonarr season's finale has landed and when a season is complete, tracks announced seasons and postponed episodes, and sends notices through Apprise and a calendar feed."
+about = "Tells you when a Sonarr season's finale has landed and when a season is complete. It also tracks what you are waiting for: renewals, announced seasons, postponed episodes and the next air date, with anime checked against AniList. Notices go out through Apprise and a calendar feed, and it works with Emby and Jellyfin libraries."
 note = "Sign in with the API key, which is in its settings. Connect Sonarr in its settings and add its webhook to Sonarr."
 show = ["FINALARR_API_KEY"]
 maker = "Abrechen2"

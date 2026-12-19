@@ -1,6 +1,6 @@
 title = "Redirecterr"
 kind = "Media"
-about = "Sends Overseerr requests to the right Radarr or Sonarr instance by requester, keywords, age ratings and more."
+about = "Sends Overseerr requests to the right Radarr or Sonarr instance by requester, keywords, age ratings and more. That way, for example, children's films or anime can land in their own instance or folder. It can also change the quality profile and decide whether a request is approved automatically."
 note = "It has no page. Set its rules in config.yaml in its data folder (instances with server_id and root_folder, then filters), restart it, and in Overseerr add a webhook to http://this-server:8483/webhook for Request Pending Approval with the JSON from its docs. The project states no licence."
 maker = "varthe"
 licence = "No licence given"

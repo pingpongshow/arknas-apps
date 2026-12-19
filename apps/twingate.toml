@@ -1,6 +1,6 @@
 title = "Twingate Connector"
 kind = "Server"
-about = "Lets the people of your Twingate network reach programs at home, without opening ports."
+about = "Lets the people of your Twingate network reach programs at home, without opening ports. The connector runs behind your router and links your home network to Twingate, which decides who may reach which program. Twingate apps are available for phones and computers."
 note = "It has no page. Make a connector in the Twingate admin page and copy its values here. ArkNAS has Tailscale built in for the same."
 maker = "Twingate"
 licence = "Proprietary, free for small use"

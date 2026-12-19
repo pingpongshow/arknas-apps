@@ -1,6 +1,6 @@
 title = "VSCodium"
 kind = "Files"
-about = "VSCodium, the freely licensed build of the VS Code editor without Microsoft's telemetry, in a window in the browser."
+about = "VSCodium, the freely licensed build of the VS Code editor without Microsoft's telemetry, in a window in the browser. It works like VS Code, with extensions from the Open VSX registry. Handy for editing code and config files on the server from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "VSCodium"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "OpenVPN Access Server"
 kind = "Server"
-about = "An OpenVPN server with an admin web page and a client portal that hands out ready-made profiles for the OpenVPN Connect apps."
+about = "An OpenVPN server with an admin web page and a client portal that hands out ready-made profiles for the OpenVPN Connect apps. Users, groups, routing and access rules are all set up on the admin page, without editing config files. It is free for two connections at once; more need a paid licence."
 note = "Free for 2 connections at once; more need a paid licence. The admin page is at /admin over https; the first admin password is in its log. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk."
 maker = "OpenVPN Inc."
 licence = "Proprietary, free for 2 connections"

@@ -1,6 +1,6 @@
 title = "Pumperly"
 kind = "Home"
-about = "A map of fuel prices and EV chargers in many countries, with a route planner that lists the stations along the way and their prices."
+about = "A map of fuel prices and EV chargers in many countries, with a route planner that lists the stations along the way and their prices. Stations are coloured from cheapest to dearest, and for a trip it shows how many minutes each stop would add and plans the cheapest places to fill up. Prices come from public and community sources in about 22 countries with no key needed."
 note = "It is three containers that belong together: Pumperly, its database and a one-time step that sets the database up. The map fills country by country over the first minutes. Route planning and address search need extra services."
 maker = "GeiserX"
 licence = "AGPL-3.0"

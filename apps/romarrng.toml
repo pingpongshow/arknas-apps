@@ -1,6 +1,6 @@
 title = "ROMarrNG"
 kind = "Games"
-about = "Discovers and fetches retro and recent console games for your ROM library, a ROMarr fork with optional SeerrNG requests."
+about = "Discovers and fetches retro and recent console games for your ROM library, a ROMarr fork with optional SeerrNG requests. Like ROMarr it searches your sources, checks the ROMs and imports them into your library, with RomM as an optional front end. A Chrome companion add-on can send links from web pages to your server."
 maker = "snapetech"
 licence = "MIT"
 source = "https://github.com/snapetech-org/ROMarrNG"

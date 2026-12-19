@@ -1,6 +1,6 @@
 title = "Crossfade"
 kind = "Media"
-about = "Keeps liked songs, libraries and playlists in step across music streaming services, one way, both ways or in groups, for several people."
+about = "Keeps liked songs, libraries and playlists in step across music streaming services, one way, both ways or in groups, for several people. Each sync group can include deletions, and every collection in it can send, receive or do both. Each person adds their own services, while only admins manage the users."
 note = "Signs in to your music streaming accounts."
 maker = "tg099"
 licence = "PolyForm Strict 1.0.0"

@@ -1,6 +1,6 @@
 title = "vnStat"
 kind = "Server"
-about = "vnStat keeps a record of the server's network traffic per hour, day and month, read from the kernel's counters, with a page of graphs."
+about = "vnStat keeps a record of the server's network traffic per hour, day and month, read from the kernel's counters, with a page of graphs. It does not inspect the traffic itself, so it uses very little power. Yearly totals and top days are kept too."
 note = "Uses host networking, which its docs need for seeing the server's own network ports; its page is on port 8685."
 maker = "vergoh"
 licence = "GPL-2.0"

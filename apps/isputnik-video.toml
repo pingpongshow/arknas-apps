@@ -1,6 +1,6 @@
 title = "iSputnik.video"
 kind = "Media"
-about = "The video add-on for iSputnik.home: scans, describes and plays films and series, behind the home server, which shows them."
+about = "The video add-on for iSputnik.home: scans, describes and plays films and series, behind the home server, which shows them. Each person's progress is kept, with resume, next episode and continue watching. Files a browser cannot play are converted as they play, and extra sound tracks and subtitles can be chosen."
 note = "Install iSputnik.home first. In home, under Settings, Apps, Video, make the secret and paste it below; then save this app's address there and test the connection. It has no page of its own."
 maker = "isputnikdotnet"
 licence = "AGPL-3.0"

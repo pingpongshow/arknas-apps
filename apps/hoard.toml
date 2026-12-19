@@ -1,6 +1,6 @@
 title = "Hoard"
 kind = "Games"
-about = "Backs up and syncs game saves between your PCs and handhelds, for Steam games and many emulators, keeping every version on your own server."
+about = "Backs up and syncs game saves between your PCs and handhelds, for Steam games and many emulators, keeping every version on your own server. It saves a copy each time a game writes its save, or when you quit, and never overwrites one silently. You can roll back to any earlier save or pull your whole library onto a new machine with its desktop app."
 note = "The first start makes the admin account below and prints a device token once in its log; give the desktop app this server's address and that token. More tokens and users are made on its page."
 show = ["HOARD_ADMIN_PASSWORD"]
 maker = "rleeon"

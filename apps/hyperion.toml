@@ -1,6 +1,6 @@
 title = "Hyperion"
 kind = "Home"
-about = "Ambient lighting: drives LED strips and smart lights from a video or screen grab, with effects and a web page to set it up."
+about = "Ambient lighting: drives LED strips and smart lights from a video or screen grab, with effects and a web page to set it up. It is an open version of the light behind the TV that some TV makers sell. It supports many LED devices, and can also show effects on its own."
 note = "Works with LED controllers and lights on the network. A USB capture card is not set up here."
 maker = "hyperion-project"
 packer = "foorschtbar"

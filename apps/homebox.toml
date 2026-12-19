@@ -1,6 +1,6 @@
 title = "Homebox"
 kind = "Home"
-about = "An inventory of everything at home: where things are, receipts, warranties and labels with QR codes."
+about = "An inventory of everything at home: where things are, receipts, warranties and labels with QR codes. You sort items by location, category and tag, add your own fields, and attach photos and documents. It is light, simple to use and meant for home users rather than businesses."
 note = "The first visit to its page lets you sign up. Untested: user override."
 maker = "Homebox"
 licence = "AGPL-3.0"

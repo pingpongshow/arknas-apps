@@ -1,6 +1,6 @@
 title = "Material for MkDocs"
 kind = "Server"
-about = "Shows a folder of Markdown files as a documentation site, with search, and updates it when they change."
+about = "Shows a folder of Markdown files as a documentation site, with search, and updates it when they change. The site works on all devices, can be customised and supports more than 60 languages. It suits project docs, a home lab wiki or notes you want to browse. Its makers end support in May 2027 and point to Zensical as its successor."
 note = "Its folder needs mkdocs.yml and a docs folder; its docs show how to start."
 maker = "Material for MkDocs"
 licence = "MIT"

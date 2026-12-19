@@ -1,6 +1,6 @@
 title = "Cliparr"
 kind = "Media"
-about = "Makes clips from media on your server: connect Plex or Jellyfin, or open a local video, then trim, crop, add or burn in subtitles, and export."
+about = "Makes clips from media on your server: connect Plex or Jellyfin, or open a local video, then trim, crop, add or burn in subtitles, and export. It can follow what is playing on your media servers so you can clip from there. Exports run in the browser as video, audio only or a GIF, and local files are clipped without uploading them."
 maker = "TechSquidTV"
 licence = "MIT"
 source = "https://github.com/TechSquidTV/Cliparr"

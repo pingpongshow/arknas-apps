@@ -1,6 +1,6 @@
 title = "droppy"
 kind = "Files"
-about = "A file server in the browser: upload folders by drag and drop, live updates, search, public download links, zip downloads, a text editor, and an image, video and audio player."
+about = "A file server in the browser: upload folders by drag and drop, live updates, search, public download links, zip downloads, a text editor, and an image, video and audio player. Changes on disk show at once, and the page can be added to a phone's home screen. It runs well on small hardware."
 note = "Open its page and make the first account when it asks."
 maker = "droppyjs"
 licence = "BSD-2-Clause"

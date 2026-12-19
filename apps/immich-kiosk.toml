@@ -1,6 +1,6 @@
 title = "Immich Kiosk"
 kind = "Media"
-about = "Shows photos from Immich as a slideshow in a browser, for photo frames and wall screens, with clocks, weather and many layouts."
+about = "Shows photos from Immich as a slideshow in a browser, for photo frames and wall screens, with clocks, weather and many layouts. Nearly everything can be set, from which albums or people to show to transitions and timing. Any device with a browser, such as an old tablet or a small computer by a TV, can become a frame."
 note = "Needs an Immich API key. Settings can also go in the address of the page."
 maker = "damongolding"
 licence = "AGPL-3.0"

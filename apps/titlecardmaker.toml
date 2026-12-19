@@ -1,6 +1,6 @@
 title = "TitleCardMaker"
 kind = "Media"
-about = "Makes episode title cards for Plex, Jellyfin and Emby automatically, in many card styles, with fonts, templates and shared blueprints, and keeps them in sync as new episodes arrive."
+about = "Makes episode title cards for Plex, Jellyfin and Emby automatically, in many card styles, with fonts, templates and shared blueprints, and keeps them in sync as new episodes arrive. Each episode gets a picture with its title and number instead of a plain screenshot. It reads your series from Sonarr, so new shows are handled as they come in."
 note = "Open its page and follow Getting Started: connect your media server and Sonarr, then make a template and the first sync."
 maker = "CollinHeist"
 licence = "GPL-3.0"

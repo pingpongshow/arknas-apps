@@ -1,6 +1,6 @@
 title = "Sublarr"
 kind = "Media"
-about = "Finds, scores and translates subtitles for your Sonarr and Radarr library, with anime-first scoring and automatic runs."
+about = "Finds, scores and translates subtitles for your Sonarr and Radarr library, with anime-first scoring and automatic runs. It searches subtitle providers, prefers styled ASS subtitles and downloads the best match, and has tools to edit, sync and convert subtitles. It reacts to new imports from Sonarr and Radarr, or simply watches your media folders."
 note = "The first visit runs a setup for languages, providers and automation. Mount the library at the same path your media server sees."
 maker = "Abrechen2"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Lavalink"
 kind = "Media"
-about = "Plays audio from many sources for Discord music bots, so the bots don't have to do it themselves."
+about = "Plays audio from many sources for Discord music bots, so the bots don't have to do it themselves. It fetches and streams the sound into voice channels on behalf of the bot, which keeps the bot light and lets several bots share one audio server. Large bots use it in production, and plugins add more sources."
 note = "No web page. Bots connect to port 2333 with the password made up for you. YouTube needs its plugin, added in its plugins folder or application.yml."
 show = ["LAVALINK_SERVER_PASSWORD"]
 maker = "Lavalink"

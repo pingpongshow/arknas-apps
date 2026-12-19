@@ -1,6 +1,6 @@
 title = "Pinry"
 kind = "Home"
-about = "A board for pictures and links you want to keep, like Pinterest, with tags and a browser extension."
+about = "A board for pictures and links you want to keep, like Pinterest, with tags and a browser extension. Saved images, videos and pages are shown as tiles that are quick to skim. Boards can be public or private, several people can use it, and you can search by tag or board name."
 note = "Anyone who reaches it can sign up, until ALLOW_NEW_REGISTRATIONS is set to False in local_settings.py in its folder."
 maker = "Pinry"
 licence = "BSD-2-Clause"

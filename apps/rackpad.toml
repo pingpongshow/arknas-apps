@@ -1,6 +1,6 @@
 title = "Rackpad"
 kind = "Server"
-about = "Documents a home lab or server room: racks, devices, drives, cables and ports, VLANs, subnets and IP addresses, Wi-Fi, topology diagrams, discovery scans, monitoring and Proxmox imports."
+about = "Documents a home lab or server room: racks, devices, drives, cables and ports, VLANs, subnets and IP addresses, Wi-Fi, topology diagrams, discovery scans, monitoring and Proxmox imports. It keeps your whole setup in one place, so you can see what is plugged in where and which addresses are in use. It suits home labs, small racks and network rooms."
 note = "Open its page and follow the first-run setup."
 maker = "kobii-git"
 licence = "MIT"

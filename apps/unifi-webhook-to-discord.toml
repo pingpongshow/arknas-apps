@@ -1,6 +1,6 @@
 title = "UniFi webhook to Discord"
 kind = "Home"
-about = "Receives UniFi Protect alarm webhooks and posts them, formatted, to a Discord webhook."
+about = "Receives UniFi Protect alarm webhooks and posts them, formatted, to a Discord webhook. A small settings page lets you name your cameras and choose where messages go. Useful for getting camera alerts on your phone through Discord."
 note = "Set it up on its setup page; the first login is admin / admin, change it there. In UniFi, send alarm webhooks to http://this-server:7019/."
 maker = "JZomDev"
 licence = "BSD-2-Clause"

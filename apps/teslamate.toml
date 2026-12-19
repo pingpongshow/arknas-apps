@@ -1,6 +1,6 @@
 title = "TeslaMate"
 kind = "Home"
-about = "Records the drives, charges and battery of your Tesla, and shows them in Grafana dashboards."
+about = "Records the drives, charges and battery of your Tesla, and shows them in Grafana dashboards. You see trips, efficiency, charging costs, battery health and where the car has been over time. Car data is also published over MQTT, so Home Assistant and other tools can use it."
 note = "It is four containers that belong together: TeslaMate, its database, Grafana with its dashboards and an MQTT broker. Its page asks for your Tesla tokens. Grafana is at the second port; sign in as admin with the password admin."
 maker = "TeslaMate"
 licence = "AGPL-3.0"

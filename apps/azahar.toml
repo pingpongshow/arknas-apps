@@ -1,6 +1,6 @@
 title = "Azahar"
 kind = "Games"
-about = "Azahar, an emulator for Nintendo 3DS games, based on Citra, in a window in the browser."
+about = "Azahar, an emulator for Nintendo 3DS games, based on Citra, in a window in the browser. It plays the 3DS games you own with extras such as higher resolution, modern controllers and save states. It is also used by homebrew developers and for preserving the 3DS library."
 note = "Its page is at https, with its own certificate, and has no password unless set below. Games, and any BIOS or system files they need, are your own to add."
 maker = "Azahar"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "PatchFerret"
 kind = "Media"
-about = "Turns a mixing-console show file into a patch list, a spec sheet and a wiring diagram as PDFs, all in the browser."
+about = "Turns a mixing-console show file into a patch list, a spec sheet and a wiring diagram as PDFs, all in the browser. Show files never leave your machine, since it reads them in the page itself. It is an early preview for live sound engineers, with Behringer X32 files the tested format so far."
 maker = "Stoatworks Labs"
 licence = "MIT"
 source = "https://github.com/stoatworks-labs/patchferret"

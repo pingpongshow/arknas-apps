@@ -1,6 +1,6 @@
 title = "Pinebridge"
 kind = "Server"
-about = "Sends TradingView alerts to MetaTrader 5 on your own server: it receives the webhooks and passes them to an MT5 terminal, with a dashboard of what was sent."
+about = "Sends TradingView alerts to MetaTrader 5 on your own server: it receives the webhooks and passes them to an MT5 terminal, with a dashboard of what was sent. It replaces paid signal-relay services and a rented VPS, and your broker login stays on your server. It places real trades with no confirmation, so try it on a demo account first."
 note = "Needs a MetaTrader 5 terminal running its expert advisor (such as Pinebridge's MT5 container); TradingView sends webhooks to port 5083, which has to be reachable from the internet."
 show = ["DASHBOARD_PASSWORD"]
 maker = "jakeshake"

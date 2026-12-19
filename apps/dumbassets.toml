@@ -1,6 +1,6 @@
 title = "DumbAssets"
 kind = "Home"
-about = "Keeps a list of the things you own, with parts, warranties, receipts and photos, and reminders before warranties end."
+about = "Keeps a list of the things you own, with parts, warranties, receipts and photos, and reminders before warranties end. Each item can have its own components and a record of routine maintenance. Handy for household goods, tools, electronics or a small office."
 maker = "DumbAssets"
 licence = "GPL-3.0"
 source = "https://github.com/DumbWareio/DumbAssets"

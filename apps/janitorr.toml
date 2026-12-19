@@ -1,6 +1,6 @@
 title = "Janitorr"
 kind = "Media"
-about = "Cleans up a Jellyfin or Emby library by rules: deletes movies and shows through Radarr and Sonarr after a set age or when disk space runs low, keeps tagged titles, and shows a Leaving Soon collection first."
+about = "Cleans up a Jellyfin or Emby library by rules: deletes movies and shows through Radarr and Sonarr after a set age or when disk space runs low, keeps tagged titles, and shows a Leaving Soon collection first. It suits servers where requested media often sits unwatched. Until you turn off dry-run, it only writes what it would delete to its log."
 note = "No web page. It starts in dry-run mode and only logs what it would delete. Put your Sonarr, Radarr, Jellyfin and Seerr addresses and API keys in application.yml in its folder, turn off the services you don't use, then set dry-run to false and restart it."
 maker = "Schaka"
 licence = "GPL-3.0"

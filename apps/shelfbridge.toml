@@ -1,6 +1,6 @@
 title = "ShelfBridge"
 kind = "Media"
-about = "Syncs audiobook listening progress from Audiobookshelf to Hardcover, on a schedule."
+about = "Syncs audiobook listening progress from Audiobookshelf to Hardcover, on a schedule. Hardcover is a book tracking site, so finished and started audiobooks show up there without typing them in. It can sync several users, each with their own tokens."
 note = "Needs an Audiobookshelf API token and a Hardcover API token (hardcover.app/account/api)."
 maker = "rohit-purandare"
 licence = "MIT"

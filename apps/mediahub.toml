@@ -1,6 +1,6 @@
 title = "MediaHub"
 kind = "Media"
-about = "One dashboard for Sonarr, Radarr, qBittorrent, Seerr, Plex and more: requests, bulk library edits, alerts, music and books, subtitles, Usenet and health checks."
+about = "One dashboard for Sonarr, Radarr, qBittorrent, Seerr, Plex and more: requests, bulk library edits, alerts, music and books, subtitles, Usenet and health checks. Live tiles show download speeds, who is watching on Plex or Jellyfin and how the server is doing. Family requests can be approved there, and phone messages tell you when something needs attention. It is an early release."
 note = "Its first setup asks for the setup code set here."
 show = ["SETUP_TOKEN"]
 maker = "bdlnaredi"

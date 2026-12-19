@@ -1,6 +1,6 @@
 title = "Zotero"
 kind = "Files"
-about = "The Zotero reference manager, in a window in the browser, to collect, cite and read papers."
+about = "The Zotero reference manager, in a window in the browser, to collect, cite and read papers. Save sources from the web, keep PDFs and notes with them, and sort them into collections. It makes citations and bibliographies in many styles for your writing."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Zotero"
 packer = "LinuxServer.io"

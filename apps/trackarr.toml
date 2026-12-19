@@ -1,6 +1,6 @@
 title = "Trackarr"
 kind = "Downloads"
-about = "One view of the download queues of several Radarr and Sonarr servers: a health score for each download, removal of stuck ones, a paced search for missing films and episodes, and server uptime."
+about = "One view of the download queues of several Radarr and Sonarr servers. Each download gets a health score, and stuck or failing ones can be removed, while a paced search looks for missing films and episodes. It also shows server uptime, and a passive mode lets you watch without it changing anything."
 note = "Add your Radarr and Sonarr servers with their API keys on its page."
 maker = "alexzeigler"
 licence = "MIT"

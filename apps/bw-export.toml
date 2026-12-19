@@ -1,6 +1,6 @@
 title = "Bitwarden Export"
 kind = "Files"
-about = "Backs up a Bitwarden or Vaultwarden vault on a schedule: personal vault, organizations and attachments, encrypted with a password of your own, with old copies pruned."
+about = "Backs up a Bitwarden or Vaultwarden vault on a schedule: personal vault, organizations and attachments, encrypted with a password of your own, with old copies pruned. Once set up it keeps a fresh encrypted copy on your own disk every day without you having to remember. It can notify you if a backup fails and can back up several vaults. It is a safety net in case the vault itself is ever lost."
 note = "Uses a personal API key from the vault's settings. Keep the export password somewhere outside the vault too."
 maker = "0neTX"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Paperless"
 kind = "Files"
-about = "Keeps scanned letters and other papers, reads their text, and finds them again."
+about = "Keeps scanned letters and other papers, reads their text, and finds them again. Files dropped in its inbox folder or sent by email are read with OCR, then tagged and sorted by rules it learns. Its web page searches the full text of all your papers, and phone apps from the community can upload scans."
 note = "It is two containers that belong together. What you put in the folder inbox of your papers is read and sorted."
 maker = "Paperless-ngx"
 licence = "GPL-3.0"

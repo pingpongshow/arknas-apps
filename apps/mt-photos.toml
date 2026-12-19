@@ -1,6 +1,6 @@
 title = "MT Photos"
 kind = "Media"
-about = "MT Photos keeps photos and videos from existing folders and phone backups, with thumbnails, face and place grouping, and apps for phones."
+about = "MT Photos keeps photos and videos from existing folders and phone backups, with thumbnails, face and place grouping, and apps for phones. You map the folders that already hold your pictures, and the phone apps back up new ones to the server. Faces and GPS locations are recognised to group pictures, and the separate MT Photos AI service adds text and content search."
 note = "Closed source, from its maker's own image; it keeps its own database in its settings folder. Make the administrator at the first visit."
 maker = "MT Photos"
 licence = "Proprietary"

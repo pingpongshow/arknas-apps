@@ -1,6 +1,6 @@
 title = "PushBits"
 kind = "Server"
-about = "A push notification relay for Matrix: scripts and apps send a message to one HTTP address, and it reaches you in a Matrix room, like Gotify or Pushover but over Matrix."
+about = "A push notification relay for Matrix: scripts and apps send a message to one HTTP address, and it reaches you in a Matrix room, like Gotify or Pushover but over Matrix. Each user can have several applications with their own tokens, so you can tell alerts apart. The project is in an alpha phase and is looking for new maintainers."
 note = "No web page; manage users and applications with its pbcli command-line tool. Put a Matrix account for the bot and your own Matrix ID into config.yml in its folder, then restart it. The admin password is in its settings."
 maker = "PushBits"
 licence = "ISC"

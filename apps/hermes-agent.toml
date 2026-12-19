@@ -1,6 +1,6 @@
 title = "Hermes Agent"
 kind = "Server"
-about = "An AI agent by Nous Research that remembers, learns skills and runs tasks, reachable from Telegram, Discord, Slack and other chats, with a web dashboard and an OpenAI-style API."
+about = "An AI agent by Nous Research that remembers, learns skills and runs tasks, reachable from Telegram, Discord, Slack and other chats, with a web dashboard and an OpenAI-style API. It makes skills from what it does, searches its past conversations and builds a picture of you over time. It works with many model providers, so you can switch models without changes."
 note = "Sign in to the dashboard with the user name and password set here, and give it the API key of a model provider. Keep it on your home network: the agent can run commands in its container."
 show = ["HERMES_DASHBOARD_BASIC_AUTH_PASSWORD"]
 maker = "Nous Research"

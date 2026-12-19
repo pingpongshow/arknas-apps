@@ -1,6 +1,6 @@
 title = "BDInfo Web"
 kind = "Media"
-about = "Analyses Blu-ray folders and ISO images in the browser: playlists, streams and bitrates, with reports, using go-bdinfo."
+about = "Analyses Blu-ray folders and ISO images in the browser: playlists, streams and bitrates, with reports, using go-bdinfo. It finds disc folders and images in your storage, identifies the main playlists and runs bitrate scans. The results appear as the standard BDInfo report views, ready to read or copy. It helps people who keep Blu-ray backups and want to check what is on them."
 maker = "pegasbur"
 licence = "GPL-2.0"
 source = "https://github.com/pegasbur/bdinfo"

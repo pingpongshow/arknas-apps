@@ -1,6 +1,6 @@
 title = "Prometheus"
 kind = "Server"
-about = "Collects measurements from servers and programs at regular times, keeps them, and warns when a value goes too far."
+about = "Collects measurements from servers and programs at regular times, keeps them, and warns when a value goes too far. You query the data with its PromQL language and usually view it in Grafana. Many programs offer measurements for it directly, and exporters cover the rest, such as whole servers, routers and UPS units."
 note = "At first it measures only itself. To add others, put your own prometheus.yml into a folder and add that folder at /etc/prometheus."
 maker = "Prometheus"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "Rickroll"
 kind = "Home"
-about = "A web page that plays the well-known music video full screen, served from inside the container, for pranks on the home network."
+about = "A web page that plays the well-known music video full screen, served from inside the container, for pranks on the home network. Send someone a link or a QR code: the video starts at once and the sound comes in at their first click. It needs nothing from the internet to work."
 maker = "modem7"
 licence = "MIT"
 source = "https://github.com/modem7/docker-rickroll"

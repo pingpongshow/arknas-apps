@@ -1,6 +1,6 @@
 title = "RomM Comm"
 kind = "Games"
-about = "A Discord bot for RomM: search and download ROMs, see collection stats, take requests, onboard users and start scans, all from your Discord server."
+about = "A Discord bot for RomM: search and download ROMs, see collection stats, take requests, onboard users and start scans, all from your Discord server. It can also announce netplay sessions, list recently added games and show QR codes for installing on handheld consoles. It is for owners who share a RomM library with friends."
 note = "It has no page. Needs RomM and a Discord bot with the permissions in its docs; a RomM client token (RomM 4.8 or later) is preferred over a RomM name and password. More settings (IGDB, channels, requests) can be added to .env in its data folder. The project states no licence."
 maker = "idio-sync"
 licence = "No licence given"

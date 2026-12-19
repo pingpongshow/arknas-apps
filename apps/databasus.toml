@@ -1,6 +1,6 @@
 title = "Databasus"
 kind = "Server"
-about = "Backs up PostgreSQL, MySQL, MariaDB and MongoDB databases by schedule, to disks or the cloud, with a web page and alerts."
+about = "Backs up PostgreSQL, MySQL, MariaDB and MongoDB databases by schedule, to disks or the cloud, with a web page and alerts. For PostgreSQL it can also make full and incremental backups that let you restore to a point in time. Copies can go to S3, Azure, FTP and other storage, with progress messages in Slack, Discord, Telegram and more."
 note = "The first account made on its page manages it. Keep a copy of the master key it offers to download: without it the backups can't be read."
 maker = "Databasus"
 licence = "Apache-2.0"

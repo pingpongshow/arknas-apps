@@ -1,6 +1,6 @@
 title = "Malla"
 kind = "Home"
-about = "A web analyser for Meshtastic mesh networks: it records packets from MQTT and shows nodes, traffic, maps and history."
+about = "A web analyser for Meshtastic mesh networks: it records packets from MQTT and shows nodes, traffic, maps and history. A live dashboard shows active nodes, packet rates and signal quality. You can filter and export packets, and look up each node's hardware, role, battery and signal."
 note = "It is two containers that belong together: one records from the MQTT broker, one shows the web page. Needs an MQTT broker that gets your mesh's packets."
 maker = "zenitraM"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Commonplace Multi-User"
 kind = "Files"
-about = "A Readwise-style place to capture, browse, review and resurface your book and article highlights, for several users. Built on Commonplace."
+about = "A Readwise-style place to capture, browse, review and resurface your book and article highlights, for several users. Built on Commonplace. Highlights come in from KOReader, Kindle, Obsidian, Readwise and other readers, with full-text search, a daily review and streaks. The admin invites each person, and every account keeps its own highlights, which suits a family or small team."
 note = "A setup wizard makes the admin account on first open."
 maker = "cansas"
 licence = "MIT"

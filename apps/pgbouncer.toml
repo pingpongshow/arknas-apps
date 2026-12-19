@@ -1,6 +1,6 @@
 title = "PgBouncer"
 kind = "Server"
-about = "Shares a small number of PostgreSQL connections among many programs, so the database isn't overrun."
+about = "Shares a small number of PostgreSQL connections among many programs, so the database isn't overrun. Programs connect to it as if it were the database, and it hands out real connections only when needed. This helps when many apps or short-lived clients use the same PostgreSQL server."
 note = "Point your programs at port 6432 instead of at PostgreSQL."
 maker = "PgBouncer"
 packer = "edoburu"

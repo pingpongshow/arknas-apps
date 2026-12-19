@@ -1,6 +1,6 @@
 title = "LidaTube"
 kind = "Downloads"
-about = "Finds the albums Lidarr is missing and fetches them with yt-dlp, by hand or by schedule."
+about = "Finds the albums Lidarr is missing and fetches them with yt-dlp, by hand or by schedule. It reads the wanted list from Lidarr, searches for each album and downloads the tracks into a folder Lidarr can import. A simple way to fill gaps that your usual indexers can't."
 note = "Its page has no password."
 maker = "LidaTube"
 licence = "GPL-3.0"

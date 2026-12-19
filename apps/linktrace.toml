@@ -1,6 +1,6 @@
 title = "Linktrace"
 kind = "Server"
-about = "Cable tracing for network admins: record sites, rooms and racks, the devices in them and every port-to-port cable, and trace a link end to end."
+about = "Cable tracing for network admins: record sites, rooms and racks, the devices in them and every port-to-port cable. Trace any port end to end, through patch panels and wall jacks, and see whole racks as a port map with every cable drawn. Ports can be made in bulk, and several people can work on it together."
 note = "Open its page to make the first account."
 maker = "007darkmatter5"
 licence = "MIT"

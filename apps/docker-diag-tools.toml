@@ -1,6 +1,6 @@
 title = "Diagnostic tools"
 kind = "Server"
-about = "A small Debian container with network troubleshooting tools: curl, ping, arping, iperf3, iproute2, dig, mtr, traceroute, tcpdump and more, used from its console."
+about = "A small Debian container full of network troubleshooting tools, used from its console. It has curl, wget, ping, iperf, mtr, tcptraceroute, tcpdump, dig, netcat, openssl, an SSH client, vnstat, MQTT clients and speedtest-cli. Handy for testing speed, DNS and connections from inside your server's network."
 note = "It does nothing on its own; open its console to use the tools."
 maker = "ccmpbll"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Teeworlds server"
 kind = "Games"
-about = "A server for Teeworlds, the fast 2D shooter for up to 16 players, with deathmatch, team and capture-the-flag modes."
+about = "A server for Teeworlds, the fast 2D shooter for up to 16 players, with deathmatch, team and capture-the-flag modes. It comes ready with a settings file for each mode, so you only need to set a server name and admin password. Friends can then join your own game over the network or the internet."
 note = "The game files are downloaded at the first start and can be large; that start takes a while. Set the server name and password in its .cfg files."
 maker = "Teeworlds"
 packer = "ich777"

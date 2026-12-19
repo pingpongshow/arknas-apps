@@ -1,6 +1,6 @@
 title = "Syncthing"
 kind = "Files"
-about = "Keeps folders on several computers and phones the same, directly between them."
+about = "Keeps folders on several computers and phones the same, directly between them. Files go straight from device to device, encrypted on the way, without a cloud in the middle. It runs in the background, keeps file versions if you want, and works with Windows, macOS, Linux and Android, so a server copy is always up to date."
 maker = "Syncthing"
 licence = "MPL-2.0"
 source = "https://github.com/syncthing/syncthing"

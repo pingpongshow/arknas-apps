@@ -1,6 +1,6 @@
 title = "Sportarr"
 kind = "Media"
-about = "Follows sports leagues and events, finds them on indexers and sends them to your download program, then names them for Plex and Jellyfin."
+about = "Follows sports leagues and events, finds them on indexers and sends them to your download program, then names them for Plex, Jellyfin and Emby. It works like Sonarr and Radarr, but for sports: football, soccer, basketball, racing, fighting sports and more. It searches Usenet and torrent indexers, upgrades to better releases when they appear and handles events in several parts."
 note = "Follow the setup on its page at the first visit."
 maker = "Sportarr"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "RuneLite Web"
 kind = "Games"
-about = "Plays Old School RuneScape with the RuneLite client from any web browser: the game runs on your server and is streamed to the browser."
+about = "Plays Old School RuneScape with the RuneLite client from any web browser: the game runs on your server and is streamed to the browser. Jagex accounts work, including two-step login, and Plugin Hub plugins and settings are kept. Play from a laptop, Chromebook or tablet with nothing to install; it is tuned to run without a graphics card."
 note = "Signs in to your game account. Its page is at https, with its own certificate, and asks for the name and password set here."
 maker = "GrantM28"
 licence = "MIT"

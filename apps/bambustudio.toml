@@ -1,6 +1,6 @@
 title = "Bambu Studio"
 kind = "Files"
-about = "Bambu Studio, Bambu Lab's slicer that turns 3D models into print files for 3D printers, in a window in the browser."
+about = "Bambu Studio, Bambu Lab's slicer that turns 3D models into print files for 3D printers, in a window in the browser. It is based on PrusaSlicer, with projects of several plates and the printer profiles for Bambu machines. It can send jobs straight to the printers and lets you slice from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Bambu Lab"
 packer = "LinuxServer.io"

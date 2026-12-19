@@ -1,6 +1,6 @@
 title = "ComfyBench"
 kind = "Server"
-about = "Benchmarks image models in ComfyUI against a fixed prompt set, keeps every result in a permanent gallery and compares models side by side."
+about = "Benchmarks image models in ComfyUI against a fixed prompt set, keeps every result in a permanent gallery and compares models side by side. Each model uses your own ComfyUI workflows, and runs can vary prompts, samplers, settings and LoRA combinations. From the browser you start and watch runs, then rate and annotate the images, which are never overwritten."
 note = "Needs a ComfyUI you run; set its address below."
 maker = "cyberschorsch"
 licence = "GPL-3.0"

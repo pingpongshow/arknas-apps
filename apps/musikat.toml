@@ -1,6 +1,6 @@
 title = "Musikat"
 kind = "Media"
-about = "Search Spotify's catalogue for songs and albums, download matching audio from YouTube with tags and covers, and add them to your Navidrome library."
+about = "Searches music catalogues for songs and albums, downloads matching audio with tags and covers, and adds it to your Navidrome library. Deezer and Apple Music need no key, and Spotify works with your own credentials. Audio can come from YouTube, SoundCloud or optionally Soulseek in FLAC, and files can also be saved through the browser instead."
 note = "Needs a Spotify developer app (client ID and secret) and Navidrome's admin sign-in. Mount Navidrome's music folder at /music."
 maker = "soggy8"
 licence = "MIT"

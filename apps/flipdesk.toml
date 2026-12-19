@@ -1,6 +1,6 @@
 title = "Flipdesk"
 kind = "Server"
-about = "Inventory and accounting for eBay resellers: syncs with eBay, tracks real profit, inventory, relisting and repricing, and spots fee and label errors."
+about = "Inventory and accounting for eBay resellers: syncs with eBay, tracks real profit, inventory, relisting and repricing, and spots fee and label errors. It also keeps an expense and mileage ledger, an income statement and a tax report in the style of Schedule C. It uses your own eBay developer keys and keeps the data on your server."
 note = "eBay sign-in needs an HTTPS public address set as PUBLIC_URL."
 maker = "Smith-Mountain-Lake-Resale"
 licence = "MIT"

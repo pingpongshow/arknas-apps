@@ -1,6 +1,6 @@
 title = "Pydio Cells"
 kind = "Files"
-about = "Share and sync files in a team: workspaces, sharing links, versions, comments, desktop sync clients, and fine-grained access rules."
+about = "Share and sync files in a team: workspaces, sharing links, versions, comments, desktop sync clients, and fine-grained access rules. It is a file sharing platform for groups and organisations, a full rewrite of the older Pydio, and keeps documents on your own server instead of a public cloud."
 note = "It is two containers that belong together: Pydio Cells and its database. At the first visit, its installer asks for the database: host pydio-cells-db, port 3306, database cells, user cells and the DB_PASSWORD from this group's settings. Then make the administrator. The page uses a self-signed certificate."
 maker = "Abstrium"
 licence = "AGPL-3.0"

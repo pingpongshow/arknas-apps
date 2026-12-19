@@ -1,6 +1,6 @@
 title = "CrashPlan"
 kind = "Files"
-about = "The CrashPlan backup client, in a window in the browser: backs up your folders continuously to CrashPlan's cloud."
+about = "The CrashPlan backup client, in a window in the browser: backs up your folders continuously to CrashPlan's cloud. You use the full desktop program from any browser, or a VNC client, with no install on your computer. Changes are picked up as they happen, and older versions and deleted files can be restored through the same window."
 note = "Needs a paid CrashPlan account. Its page has no password; set one with the variables below, or only use it at home. Give it at least 1 GB of memory per TB backed up."
 maker = "CrashPlan"
 packer = "jlesage"

@@ -1,6 +1,6 @@
 title = "legit"
 kind = "Server"
-about = "A small, fast web page for browsing git repositories: files, commits, diffs and branches, read-only."
+about = "A small, fast web page for browsing git repositories: files, commits, diffs and branches, read-only. Repositories can also be cloned from it over HTTP. Its look can be changed through templates and stylesheets, and it suits anyone who wants to show their own repositories without a full git hosting app."
 note = "Shows the bare git repositories in the folder you choose."
 maker = "icyphox"
 licence = "MIT"

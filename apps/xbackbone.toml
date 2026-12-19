@@ -1,6 +1,6 @@
 title = "XBackBone"
 kind = "Files"
-about = "Takes screenshots and files from ShareX and other upload tools and shares them by link, for several users."
+about = "Takes screenshots and files from ShareX and other upload tools and shares them by link, for several users. It previews images, video, audio, PDFs and code in the browser, and links show rich previews in chats. It makes ready uploader settings for ShareX, ScreenCloud, KDE Spectacle, the macOS share sheet and a command-line script."
 note = "The first visit to its page runs the setup."
 maker = "XBackBone"
 packer = "LinuxServer.io"

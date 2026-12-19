@@ -1,6 +1,6 @@
 title = "My Echo Server"
 kind = "Media"
-about = "A hi-fi music server: indexes your music library, has a web player with BPM and loudness data, an AI radio DJ, casting to DLNA speakers and TVs, and a party jukebox guests join by QR code."
+about = "A hi-fi music server: indexes your music library, has a web player with BPM and loudness data, an AI radio DJ, casting to DLNA speakers and TVs, and a party jukebox guests join by QR code. It works on its own in any browser and also pairs with the My Echo apps for Mac, iPhone, iPad and Apple TV."
 note = "Uses host networking, which its docs need for DLNA discovery and casting; its page is on port 48721."
 maker = "baardove"
 licence = "MIT"

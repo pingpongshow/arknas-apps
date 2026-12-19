@@ -1,6 +1,6 @@
 title = "Kiwix Serve"
 kind = "Media"
-about = "Serves offline copies of Wikipedia, Stack Exchange, Project Gutenberg and other ZIM archives as web pages, with search, to any browser on the network."
+about = "Serves offline copies of Wikipedia, Stack Exchange, Project Gutenberg and other ZIM archives as web pages, with search, to any browser on the network. Download the archives once and they keep working without internet access. Useful for a home library of reference works, for children, or for places with poor connections."
 note = "Put ZIM files from the Kiwix library in its folder; it serves every .zim file there. It stops at once if the folder has none."
 maker = "Kiwix"
 licence = "GPL-3.0"

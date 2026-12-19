@@ -1,6 +1,6 @@
 title = "SonarQube"
 kind = "Server"
-about = "Reads the code of your projects and finds bugs, security holes and code that is hard to keep up."
+about = "Reads the code of your projects and finds bugs, security holes and code that is hard to keep up. It tells you what to fix and why, in your editor, pull requests and build pipeline. This is the free Community Build, for developers who want the same check on every line, whether a person or an AI wrote it."
 note = "Its first user is admin with the password admin, which it asks you to change. Its own database is meant for trying; for more, give it PostgreSQL."
 maker = "SonarSource"
 licence = "LGPL-3.0"

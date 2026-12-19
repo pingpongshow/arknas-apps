@@ -1,6 +1,6 @@
 title = "big-AGI"
 kind = "Home"
-about = "A rich chat front end for AI models: many providers and local models side by side, personas, multi-model 'beam' answers, voice, drawing, file and web attachments, and conversation search."
+about = "A rich chat front end for AI models: many providers and local models side by side, personas, multi-model 'beam' answers, voice, drawing, file and web attachments, and conversation search. Beam sends the same question to several models and lets you compare or merge the answers. Chats and keys are kept in your own browser rather than on the server. It is for people who use AI chat a lot and want one page for all their models."
 note = "Open its page and add your AI providers' keys in its Models settings. Chats and keys are kept in your browser, not on the server."
 maker = "enricoros"
 licence = "MIT"

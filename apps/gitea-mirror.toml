@@ -1,6 +1,6 @@
 title = "Gitea Mirror"
 kind = "Server"
-about = "Mirrors repositories from GitHub, GitLab, Gitea and Forgejo into your own Gitea or Forgejo: public, private and starred repos and whole organizations, with issues, releases, wikis and LFS, on a schedule."
+about = "Mirrors repositories from GitHub, GitLab, Gitea and Forgejo into your own Gitea or Forgejo, keeping them in sync on a schedule. It copies public, private and starred repos and whole organizations, with issues, pull requests, releases, wikis and LFS if you want them. Good for keeping a home copy of the code you rely on."
 note = "Open its page and make an account; the first one is the admin. Then add a source and a destination under Configuration."
 maker = "RayLabs"
 licence = "AGPL-3.0"

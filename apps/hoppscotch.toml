@@ -1,6 +1,6 @@
 title = "Hoppscotch"
 kind = "Server"
-about = "Build and test API requests in the browser: REST, GraphQL, WebSocket and more, with collections, environments and teams, as an open alternative to Postman."
+about = "Build and test API requests in the browser: REST, GraphQL, WebSocket and more, with collections, environments and teams, as an open alternative to Postman. Responses arrive in real time, and every HTTP method can be used, also custom ones. It is meant for developers who test web services and want their work kept on their own server."
 note = "It is two containers that belong together: Hoppscotch and its database. Open /admin first to make the administrator and choose how people sign in. The app is at the address itself."
 maker = "Hoppscotch"
 licence = "MIT"

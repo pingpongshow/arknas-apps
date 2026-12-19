@@ -1,6 +1,6 @@
 title = "RTLSDR-Airband"
 kind = "Home"
-about = "Listens to airband radio, such as the local control tower, with an RTL-SDR USB stick and streams it as audio over Icecast."
+about = "Listens to airband radio, such as the local control tower, with an RTL-SDR USB stick and streams it as audio over Icecast. Listen in a web browser or any audio player that plays streams. It can also take some other narrowband FM channels, not only aviation."
 note = "It needs an RTL-SDR USB stick. Streams are at port 8000 under the mount point; the Icecast admin page is there too."
 show = ["ICECAST_ADMIN_PASSWORD"]
 maker = "SDR Enthusiasts"

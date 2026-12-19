@@ -1,6 +1,6 @@
 title = "Monero Nodeboard"
 kind = "Server"
-about = "A Monero full node together with a dashboard showing sync, peers, blocks and network state, so your wallets can use your own node."
+about = "A Monero full node together with a dashboard showing sync, peers, blocks and network state, so your wallets can use your own node. Keeping the blockchain on the server frees your main computer from storing and syncing it. Point the Monero wallet on any computer at this node as a remote node, and watch its health in the browser."
 note = "The blockchain needs over 250 GB. Wallets on the home network connect to port 18081. Public node opens the restricted RPC port 18089, which only serves devices on your network or on Tailscale unless you expose it; that is at your own risk."
 maker = "jnbarlow"
 licence = "MIT"

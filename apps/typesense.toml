@@ -1,6 +1,6 @@
 title = "Typesense"
 kind = "Server"
-about = "A fast search engine for other programs, which finds results while you type, also with typing errors."
+about = "A fast search engine for other programs, which finds results while you type, also with typing errors. Apps send it their data and get back search results almost at once, with filters, sorting and search by place. It is an open alternative to Algolia and simpler to run than Elasticsearch."
 note = "Programs sign in with the key below. It has no tag that follows new versions, so a new version means a new image tag here."
 maker = "Typesense"
 licence = "GPL-3.0"

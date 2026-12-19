@@ -1,6 +1,6 @@
 title = "Reacher"
 kind = "Server"
-about = "Checks whether an email address exists without sending mail, through an HTTP API: syntax, DNS, the mail server's answer, and throwaway addresses."
+about = "Checks whether an email address exists without sending mail, through an HTTP API: syntax, DNS, the mail server's answer, and throwaway addresses. It helps clean mailing lists and catch typos at sign-up before mail bounces. Other programs send it an address and get back a verdict with the details."
 note = "Send POST requests to /v0/check_email. The server must be allowed to reach port 25 of mail servers."
 maker = "Reacher"
 licence = "MIT"

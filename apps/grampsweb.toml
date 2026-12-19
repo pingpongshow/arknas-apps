@@ -1,6 +1,6 @@
 title = "Gramps Web"
 kind = "Home"
-about = "A web app to browse and edit a family tree together, based on and compatible with the Gramps desktop genealogy program."
+about = "A web app to browse and edit a family tree together, based on and compatible with the Gramps desktop genealogy program. Several people can work on the same tree from any phone or computer, each with their own account. It keeps your family history private on your server while making it easy to share with relatives."
 note = "It is three containers that belong together: Gramps Web, its task worker and Valkey. Create the owner account on its page on first open."
 maker = "Gramps project"
 licence = "AGPL-3.0"

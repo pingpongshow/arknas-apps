@@ -1,6 +1,6 @@
 title = "SurfSense"
 kind = "Server"
-about = "An open-source alternative to NotebookLM and Perplexity: chat with your documents and connected sources like search engines, Slack, Notion, YouTube and GitHub, using your own AI models."
+about = "An open-source alternative to NotebookLM and Perplexity: chat with your documents and connected sources like search engines, Slack, Notion, YouTube and GitHub, using your own AI models. Answers point back to the sources they came from. It is made for private and confidential documents that should not go to a public AI service."
 note = "Set a password on its page on first open."
 maker = "MODSetter"
 licence = "Apache-2.0"

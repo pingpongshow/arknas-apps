@@ -1,6 +1,6 @@
 title = "Duplicacy exporter"
 kind = "Server"
-about = "A Prometheus exporter for Duplicacy backups: takes the reports Duplicacy's web edition sends by webhook and turns them into metrics of each backup's progress, size and result."
+about = "A Prometheus exporter for Duplicacy backups: takes the reports Duplicacy's web edition sends by webhook and turns them into metrics of each backup's progress, size and result. Prometheus can then warn you when a backup fails or has not run for days. A ready Grafana dashboard shows every backup on every machine in one place."
 note = "In Duplicacy's web page, send reports to http://this-server:9750/webhook. Prometheus reads /metrics."
 maker = "GeiserX"
 licence = "GPL-3.0"

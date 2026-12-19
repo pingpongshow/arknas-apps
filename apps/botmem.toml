@@ -1,6 +1,6 @@
 title = "Botmem"
 kind = "Server"
-about = "Personal memory for AI agents: syncs your mail, chats, photos and other sources into one searchable memory that agents can query over MCP."
+about = "Personal memory for AI agents: syncs your mail, chats, photos and other sources into one searchable memory that agents can query over MCP. Connectors cover Gmail, Slack, WhatsApp, iMessage, Telegram, Immich photos and OwnTracks locations. Searches blend keywords with meaning, and stored credentials and personal data are encrypted. Your data stays on your own server."
 note = "It is five containers that belong together: web page, API, worker, Postgres and Redis. Needs Ollama (or OpenRouter) with its models pulled before the first sync."
 maker = "botmem"
 licence = "AGPL-3.0"

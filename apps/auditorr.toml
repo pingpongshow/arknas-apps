@@ -1,6 +1,6 @@
 title = "auditorr"
 kind = "Downloads"
-about = "Audits a hardlinked media library run with qBittorrent or qui, Sonarr and Radarr in the TRaSH Guides folder layout: a health score, a map of disk use, per-tracker stats, and workflows to backfill, clean up orphaned files and triage problem torrents."
+about = "Audits a hardlinked media library run with qBittorrent or qui, Sonarr and Radarr in the TRaSH Guides folder layout: a health score, a map of disk use, per-tracker stats, and workflows to backfill, clean up orphaned files and triage problem torrents. The map colours each title by what needs doing, so unlinked, orphaned and duplicate files stand out. It stays light on memory, even on very large libraries."
 note = "Open its page and connect qBittorrent or qui, Sonarr and Radarr. Give it the shared data folder that holds both the media and torrents folders; it only reads it and writes delete scripts for you to review."
 maker = "thrill-burn"
 licence = "MIT"

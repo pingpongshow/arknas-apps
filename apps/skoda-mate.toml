@@ -1,6 +1,6 @@
 title = "Škoda Mate"
 kind = "Home"
-about = "Trip tracking, charge logging and remote control for Škoda cars, through Škoda's official API: trips, charging, efficiency and costs, kept in your own database, with Home Assistant over MQTT."
+about = "Trip tracking, charge logging and remote control for Škoda cars, through Škoda's official API: trips, charging, efficiency and costs, kept in your own database, with Home Assistant over MQTT. It is like TeslaMate for Škoda, and no Škoda password is needed. It shows a map and statistics, handles up to five cars, and controls charging and climate."
 note = "The first visit makes the dashboard login; then paste an API key from the MyŠkoda app with your VIN. Keep its folder safe: it holds the key that encrypts your Škoda details."
 maker = "steffenr"
 licence = "AGPL-3.0"

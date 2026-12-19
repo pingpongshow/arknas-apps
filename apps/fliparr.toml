@@ -1,6 +1,6 @@
 title = "Fliparr"
 kind = "Media"
-about = "Swipe through films and series suggested by Radarr and Seerr: right adds and searches for it, left excludes it for good, with trailers and a history to undo."
+about = "Swipe through films and series suggested by Radarr and Seerr: right adds and searches for it, left excludes it for good. Each card fills the phone screen with poster, ratings, genres, synopsis and trailer. It turns long discovery lists into a quick deck, and a history lets you undo a swipe."
 note = "Give it Radarr's address and API key below; Seerr is connected on its page."
 maker = "Jamisonfitz"
 licence = "GPL-3.0"

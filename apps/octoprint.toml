@@ -1,6 +1,6 @@
 title = "OctoPrint"
 kind = "Home"
-about = "Controls a 3D printer from the browser: sends prints, watches them by camera and stops them, with many plugins."
+about = "Controls a 3D printer from the browser: sends prints, watches them by camera and stops them. It shows temperatures, progress and a preview of the print path, and lets you move and heat the printer by hand. A large plugin library adds features such as timelapses, notifications and remote access."
 note = "The printer's USB port has to be added at Devices, such as /dev/ttyACM0 or /dev/ttyUSB0. The first visit to its page sets it up."
 maker = "OctoPrint"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Epic Games free games"
 kind = "Games"
-about = "Claims the weekly free games on the Epic Games Store for your account by itself."
+about = "Finds the weekly free games on the Epic Games Store for your account and helps you claim them. It signs in on a schedule, and when the store needs a person to finish, it sends you a ready checkout link. Several accounts can be handled at once."
 note = "Signs in to your Epic Games account. When it needs you to sign in or solve a check, it sends a link to its page; set up a notifier in config.json5 to get it."
 maker = "claabs"
 licence = "MIT"

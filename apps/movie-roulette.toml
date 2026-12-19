@@ -1,6 +1,6 @@
 title = "Movie Roulette"
 kind = "Media"
-about = "Picks a random film from your Plex, Jellyfin or Emby library, with filters, and can start it on your TV."
+about = "Picks a random film from your Plex, Jellyfin or Emby library, with filters, and can start it on your TV. You can filter by genre, year, rating and whether you have watched it. It also has a cinema poster mode that shows what is playing and a collections page that finds films you have not yet watched, optionally using Trakt or Simkl history."
 note = "The first visit opens its settings to add a media server; sign-in can be turned on there. Starting films on an Apple TV or LG TV needs the server's own network, which this setup doesn't use."
 maker = "sahara101"
 licence = "MIT"

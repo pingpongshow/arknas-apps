@@ -1,6 +1,6 @@
 title = "Recipe Buddy"
 kind = "Home"
-about = "Adds recipes to Grocy from recipe web pages: it reads the page's recipe data and makes the recipe and its ingredients in Grocy."
+about = "Adds recipes to Grocy from recipe web pages: it reads the page's recipe data and makes the recipe and its ingredients in Grocy. You match each ingredient to a product you already have in Grocy before saving, so meal planning and shopping lists work with it. It saves typing recipes in by hand."
 note = "Needs a Grocy server and API key."
 maker = "georgegebbett"
 licence = "GPL-3.0"

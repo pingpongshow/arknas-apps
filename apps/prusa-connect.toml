@@ -1,6 +1,6 @@
 title = "Prusa Connect"
 kind = "Home"
-about = "Prusa's own server for 3D printers on your network: the state, temperatures and progress of every printer live, printing from the browser, accounts with permissions, an API and extensions."
+about = "Prusa's own server for 3D printers on your network: the state, temperatures and progress of every printer live, printing from the browser, accounts with permissions, an API and extensions. Printers connect to your own server instead of a cloud, and print history and files stay on your machine. Drivers can add printers of other makers, and a REST API, live events and MQTT pass its data to other tools."
 note = "A setup wizard at the first visit asks how people sign in and how printers join. It is a beta release. Its licence (Open Community License with add-ons) limits some uses, such as hosting it as a service; read it."
 maker = "Prusa Research"
 licence = "OCL-1.1 with Micro, NoSaaS and SWAtt add-ons"

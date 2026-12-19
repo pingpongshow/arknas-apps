@@ -1,6 +1,6 @@
 title = "VODUM"
 kind = "Media"
-about = "Manages users of several Plex and Jellyfin servers in one place: invitations, access by library, subscriptions and expiry, live sessions and reminder emails."
+about = "Manages users of several Plex and Jellyfin servers in one place: invitations, access by library, subscriptions and expiry, live sessions and reminder emails. Members get a portal of their own, and Radarr and Sonarr can be connected for requests. Made for people who share their server with a community."
 note = "Open its page to make the admin account, then add your servers."
 maker = "Nexius2"
 licence = "MIT"

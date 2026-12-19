@@ -1,6 +1,6 @@
 title = "Aquilon Pitch"
 kind = "Media"
-about = "Works out pitch compensation for an Analog Way LivePremier screen spanning LED walls of different pixel pitches."
+about = "Works out pitch compensation for an Analog Way LivePremier screen spanning LED walls of different pixel pitches. It gives the pitch ratio values to enter so the picture lines up across walls with different pixel sizes. Its maths was checked against the LivePremier simulator. It is a tool for live event and video engineers."
 maker = "Stoatworks Labs"
 licence = "MIT"
 source = "https://github.com/stoatworks-labs/aquilon-pitch"

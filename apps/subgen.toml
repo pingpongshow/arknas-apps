@@ -1,6 +1,6 @@
 title = "Subgen"
 kind = "Media"
-about = "Makes subtitles with Whisper for new or played films and episodes from Plex, Jellyfin, Emby or Tautulli, or for Bazarr."
+about = "Makes subtitles with Whisper for new or played films and episodes from Plex, Jellyfin, Emby or Tautulli, or for Bazarr. The speech is turned into text on your own server, so no audio leaves the house. As a Bazarr provider it fills in subtitles where no download exists, which helps with rare languages and home videos."
 note = "This image runs on the processor; the makers also offer tags for NVIDIA (latest) and Intel or AMD (vulkan). Media folders must have the same paths as in your media server. Speech models are downloaded at the first start and can be large."
 maker = "Subgen"
 licence = "MIT"

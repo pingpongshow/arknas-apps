@@ -1,6 +1,6 @@
 title = "ChaptarrNG"
 kind = "Downloads"
-about = "An ebook and audiobook manager for the arr family, a Chaptarr fork that works with SeerrNG requests."
+about = "An ebook and audiobook manager for the arr family, a Chaptarr fork that works with SeerrNG requests. Like Chaptarr, it manages audiobooks and ebooks in one library, with narrators and editions. Its changes keep the request interfaces that SeerrNG uses, so book requests are sent to the right format. It is beta software, so keep regular backups."
 maker = "snapetech"
 licence = "GPL-3.0"
 source = "https://github.com/snapetech-org/chaptarrng"

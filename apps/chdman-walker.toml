@@ -1,6 +1,6 @@
 title = "chdman walker"
 kind = "Games"
-about = "Converts disc images (GDI, ISO, BIN and CUE) in a folder to CHD with MAME's chdman, skipping ones already done and leaving the originals as they are."
+about = "Converts disc images (GDI, ISO, BIN and CUE) in a folder to CHD with MAME's chdman, skipping ones already done and leaving the originals as they are. It walks through all subfolders, so a whole ROM library can be converted in one run. CHD files take less space and are read by many emulators. It can also make CHD from DVD images, such as PS2 games, or turn CHD back into images."
 note = "It converts the folder once, then stops; start it again for new files. The project states no licence."
 maker = "Lowess"
 source = "https://github.com/Lowess/chdman-walker"

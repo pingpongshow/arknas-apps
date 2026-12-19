@@ -1,6 +1,6 @@
 title = "CheckCle"
 kind = "Server"
-about = "Watches websites, services and servers: uptime, response times, SSL certificates and incidents, with alerts and status pages."
+about = "Watches websites, services and servers: uptime, response times, SSL certificates and incidents, with alerts and status pages. It checks your services in real time and keeps a history of outages and response times. Certificate expiry dates are tracked so renewals are not missed. Public status pages can show visitors whether everything is working."
 note = "Sign in as admin@example.com with the password Admin123456, then change both."
 maker = "Operacle"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Enclosed"
 kind = "Files"
-about = "Sends notes and files that are encrypted in the browser, with expiry, passwords and self-destruct after reading."
+about = "Sends notes and files that are encrypted in the browser, with expiry, passwords and self-destruct after reading. The server never sees what is in a note, only the encrypted data. Good for passing a password or a private file to someone by link."
 maker = "Enclosed"
 licence = "Apache-2.0"
 source = "https://github.com/CorentinTh/enclosed"

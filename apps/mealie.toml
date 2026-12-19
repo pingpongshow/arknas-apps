@@ -1,6 +1,6 @@
 title = "Mealie"
 kind = "Home"
-about = "Collects recipes, also from web pages, and plans meals and shopping."
+about = "Collects recipes, also from web pages, and plans meals and shopping. Paste a recipe's link and it pulls in the ingredients, steps and picture, or type in family recipes yourself. Meal plans and shopping lists are shared by the household, and other apps can reach it through its API."
 maker = "Mealie"
 licence = "AGPL-3.0"
 source = "https://github.com/mealie-recipes/mealie"

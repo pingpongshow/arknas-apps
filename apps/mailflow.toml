@@ -1,6 +1,6 @@
 title = "MailFlow"
 kind = "Home"
-about = "A web mail client for several IMAP accounts at once: unified inbox, search, threads, rules, snoozing, templates and push notices, as an installable web app."
+about = "A web mail client for several IMAP accounts at once: unified inbox, search, threads, rules, snoozing, templates and push notices, as an installable web app. Each account keeps its own sending settings, so you can read and reply from all of them in one place. It is free to host for individuals and businesses alike."
 note = "It is three containers that belong together: its web server, its back end and its database. Its page uses its own self-signed certificate; make the first user at the first visit."
 maker = "maathimself"
 licence = "AGPL-3.0"

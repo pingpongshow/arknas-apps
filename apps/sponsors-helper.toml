@@ -1,6 +1,6 @@
 title = "SponsorsHelper"
 kind = "Downloads"
-about = "A helper for Quasarr that solves CAPTCHAs through 2Captcha and decrypts links."
+about = "A helper for Quasarr that solves CAPTCHAs through 2Captcha and decrypts links. Quasarr acts as an indexer and download client for Radarr, Sonarr and Lidarr and sends releases to JDownloader; this helper takes care of the protected links it cannot open by itself. It is only for sponsors of the Quasarr author."
 note = "Needs Quasarr, FlareSolverr, a 2Captcha key and an active monthly GitHub sponsorship of the author. On first start, open the GitHub sign-in link from its log."
 maker = "rix1337"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Termix"
 kind = "Server"
-about = "SSH terminals, file transfers, tunnels and server stats for all your servers, in the browser."
+about = "SSH terminals, file transfers, tunnels and server stats for all your servers, in the browser. Hosts are saved in folders with tags, and saved credentials can be reused and shared. Extra parts such as remote desktop, a file manager, Docker control and metrics are plugins you can turn on or off. It works on desktop and phone, like a free Termius of your own."
 note = "The first account made on its page is the administrator."
 maker = "Termix"
 licence = "Apache-2.0"

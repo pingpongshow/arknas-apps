@@ -1,6 +1,6 @@
 title = "Backyard EQ"
 kind = "Media"
-about = "Audio tuning in the browser with CamillaDSP and CamillaGUI: equaliser presets, profiles and volume, playing to a sound card, with a pipe input for a Spotify Connect player."
+about = "Audio tuning in the browser with CamillaDSP and CamillaGUI: equaliser presets, profiles and volume, playing to a sound card, with a pipe input for a Spotify Connect player. Together with librespot it turns the server into a Spotify Connect speaker with room EQ. It suits a server wired to an amplifier or speakers."
 note = "Pair it with the librespot app writing to a pipe in the same shared audio folder, as its docs show. The page is at /gui/index.html."
 maker = "ssouza00"
 licence = "MIT"

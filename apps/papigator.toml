@@ -1,6 +1,6 @@
 title = "Papigator"
 kind = "Files"
-about = "A document archive for families: upload or scan letters, invoices and contracts, and it runs OCR, makes them searchable and can suggest titles, tags and deadlines with a local AI."
+about = "A document archive for families: upload or scan letters, invoices and contracts, and it runs OCR, makes them searchable and can suggest titles, tags and deadlines with a local AI. Papers can also come in from a scanner folder, a mailbox or an iPhone and iPad app. A Today view lists open deadlines and expiring warranties, and bank statements imported as CSV show spending next to the invoices."
 note = "Open /app and use the first-run setup link with the setup token to make the admin user. Its pages are in German and English."
 show = ["PAPIGATOR_TOKEN"]
 maker = "donsebby"

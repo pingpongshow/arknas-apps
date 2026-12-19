@@ -1,6 +1,6 @@
 title = "DumbBudget"
 kind = "Home"
-about = "A very simple budget: income and expenses by category and month, with totals, behind a PIN."
+about = "A very simple budget: income and expenses by category and month, with totals, behind a PIN. You can filter and sort transactions by date, amount or type and export them to CSV. Many currencies are supported, and the page can be installed on a phone like an app."
 note = "Set a PIN below unless only people at home can reach it."
 maker = "DumbWare"
 licence = "GPL-3.0"

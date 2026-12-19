@@ -1,6 +1,6 @@
 title = "ChannelHoarder"
 kind = "Downloads"
-about = "Archives video channels from YouTube, Rumble, Twitch, Dailymotion, Vimeo and Odysee: it watches channels and downloads new videos, named for media servers."
+about = "Archives video channels from YouTube, Rumble, Twitch, Dailymotion, Vimeo and Odysee: it watches channels and downloads new videos, named for media servers. Each channel can have its own quality, codec, title and length filters, start date and storage folder. Videos are named like TV episodes, with seasons by year, and come with metadata files and posters for Plex, Jellyfin and Emby. Old videos can be deleted automatically after a set number of days."
 maker = "sworcery"
 licence = "MIT"
 source = "https://github.com/sworcery/ChannelHoarder"

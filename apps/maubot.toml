@@ -1,6 +1,6 @@
 title = "maubot"
 kind = "Server"
-about = "A plugin-based Matrix bot system: run many bots from one place, upload plugins such as reminders, RSS, polls, dice and GitHub notices, and manage bot accounts and instances in a web panel."
+about = "A plugin-based Matrix bot system: run many bots from one place, upload plugins such as reminders, RSS, polls, dice and GitHub notices, and manage bot accounts and instances in a web panel. Each plugin can run as several instances with different settings in different rooms. A long list of community plugins is available, and bots can work in encrypted rooms."
 note = "Sign in to the panel as admin with the password from its settings. Add the Matrix accounts for your bots there; other homeservers go under homeservers in config.yaml in its folder."
 show = ["MAUBOT_ADMIN_PASSWORD"]
 maker = "maubot"

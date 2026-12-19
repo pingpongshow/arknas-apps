@@ -1,6 +1,6 @@
 title = "NextPanel"
 kind = "Media"
-about = "A request page for manga and comics: users search and ask for titles, an administrator approves them, and approved titles go to Mangarr or Pullarr."
+about = "A request page for manga and comics: users search and ask for titles, an administrator approves them, and approved titles go to Mangarr or Pullarr. It works like Overseerr for comics and tracks each request until it becomes available. Users only see their own requests, and a denied title can carry a reason."
 note = "Open its page to make the first account, then add Mangarr's and Pullarr's addresses and API keys in its settings."
 maker = "KiranTheRam"
 licence = "GPL-3.0"

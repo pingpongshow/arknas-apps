@@ -1,6 +1,6 @@
 title = "Prismarr"
 kind = "Media"
-about = "One page for Radarr, Sonarr, Prowlarr, Bazarr, Seerr and your download programs, with several instances side by side."
+about = "One page for Radarr, Sonarr, Prowlarr, Bazarr, Seerr and your download programs, with several instances side by side. One search covers your library and TMDb, and one calendar merges film releases and episode airings. It does not replace those apps; it sits on top of them, and keeps their API keys stored encrypted."
 note = "The first visit to its page runs the setup and makes the administrator."
 maker = "Prismarr"
 licence = "AGPL-3.0"

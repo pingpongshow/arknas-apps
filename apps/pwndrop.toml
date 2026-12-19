@@ -1,6 +1,6 @@
 title = "pwndrop"
 kind = "Files"
-about = "A small file host with a web admin page: upload files and share them at chosen paths, with optional download facades and redirects, over HTTP."
+about = "A small file host with a web admin page: upload files and share them at chosen paths, with optional download facades and redirects, over HTTP. Drag files in, turn each one on or off with a click and give it its own download address without moving folders around. It can also serve files over WebDAV and was first made for security testers."
 note = "Its admin page is at /pwndrop unless you change Admin path; make an account on first open."
 maker = "kgretzky"
 packer = "LinuxServer.io"

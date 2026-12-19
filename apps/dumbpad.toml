@@ -1,6 +1,6 @@
 title = "DumbPad"
 kind = "Server"
-about = "Simple notepads in the browser, saved on the server, with Markdown and a PIN."
+about = "Simple notepads in the browser, saved on the server, with Markdown and a PIN. Notes save themselves as you type and are kept in plain files. Markdown support includes tables, alert blocks and highlighted code, with dark mode for late-night writing."
 maker = "DumbWare"
 licence = "GPL-3.0"
 source = "https://github.com/DumbWareio/DumbPad"

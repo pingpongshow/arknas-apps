@@ -1,6 +1,6 @@
 title = "Posterr"
 kind = "Media"
-about = "Shows posters of what is playing, on deck and coming soon from Plex, Sonarr, Radarr and Readarr, for a screen on the wall."
+about = "Shows posters of what is playing, on deck and coming soon from Plex, Sonarr, Radarr and Readarr, for a screen on the wall. It works like the poster screens in a cinema foyer. Random titles from your Plex libraries and your own pictures can fill the gaps, and it can play TV and film theme music."
 note = "Set it up on its page at /setup."
 maker = "Posterr"
 licence = "MIT"

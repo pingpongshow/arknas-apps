@@ -1,6 +1,6 @@
 title = "AccessFlow"
 kind = "Media"
-about = "A portal for running a Plex server for others: users, roles, plans and renewals, invitations, payment records and email or Telegram reminders."
+about = "A portal for running a Plex server for others: users, roles, plans and renewals, invitations, payment records and email or Telegram reminders. It invites people to Plex, gives each a free, trial or timed plan, reminds them before it runs out, and unshares their libraries when it lapses. It takes the bookkeeping off the owner of a shared server."
 note = "Signs in to your Plex account with its token. The first admin password is in its log unless set below."
 maker = "Pantanet96"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "7 Days to Die server"
 kind = "Games"
-about = "A server for 7 Days to Die, the survival game with zombies, crafting and building."
+about = "A server for 7 Days to Die, the survival game with zombies, crafting and building. It downloads and runs the Steam dedicated server, so friends can join a world that stays up without a host player. The world keeps going between sessions, and settings such as the map, difficulty and player count are set in its config file."
 note = "Change the server in serverconfig.xml among its game files, then restart it. The game files are downloaded at the first start and can be large; that start takes a while."
 maker = "The Fun Pimps"
 packer = "docker-steamcmd-server"

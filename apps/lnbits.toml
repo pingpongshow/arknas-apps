@@ -1,6 +1,6 @@
 title = "LNbits"
 kind = "Server"
-about = "A Bitcoin Lightning accounts system: separate wallets with API keys on top of one funding source, LNURL tools, a point-of-sale and many extensions."
+about = "A Bitcoin Lightning accounts system: separate wallets with API keys on top of one funding source, LNURL tools, a point-of-sale and many extensions. Each app or person can get its own wallet without touching the full balance of your node. It works with many Lightning backends and suits families, communities, shops and workshops."
 note = "Holds money once funded. Open its page for the first-install page that makes the super user. It starts with a test funding source (VoidWallet); choose your Lightning node in the Admin UI."
 show = ["FIRST_INSTALL_TOKEN"]
 maker = "lnbits"

@@ -1,6 +1,6 @@
 title = "Enshrouded server"
 kind = "Games"
-about = "A dedicated server for Enshrouded, the survival and building game, so your world goes on without the host player."
+about = "A dedicated server for Enshrouded, the survival and building game, so your world goes on without the host player. Friends can join and build together at any time. The game's server only exists for Windows, so it runs here through Wine or Proton, and it needs at least 8 GB of memory."
 note = "The game files are downloaded at the first start and can be large; that start takes a while. Other settings are in enshrouded_server.json among its game files."
 maker = "Keen Games"
 packer = "indifferentbroccoli"

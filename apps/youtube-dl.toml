@@ -1,6 +1,6 @@
 title = "youtube-dl"
 kind = "Downloads"
-about = "Downloads videos and channels you list, or your subscriptions, with yt-dlp, by schedule, with a small page to manage it."
+about = "Downloads videos and channels you list, or your subscriptions, with yt-dlp, by schedule, with a small page to manage it. The page lets you edit its files, start downloads by hand and read the log. Quality, subtitles, thumbnails, metadata and SponsorBlock can all be set."
 note = "List what to download in its page or in the files in its folder."
 maker = "youtube-dl"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "filex"
 kind = "Files"
-about = "A file manager and sharing site in one small program: browse, preview and share files, users and storages, search, WebDAV and an office editor app, as an alternative to Nextcloud."
+about = "A file manager and sharing site in one small program, as an alternative to Nextcloud. It puts local disks, S3, SFTP, WebDAV, FTP and SMB storage in one tree, with search, users and an office editor app. Shares can have a PIN, an expiry and a download limit, and there is a trash, version history and encrypted folders."
 note = "Its log shows the admin sign-in (admin@local and a password) on the first run; the admin panel is at /admin, and people you give accounts use /drive."
 maker = "BRF-Tech"
 licence = "MIT"

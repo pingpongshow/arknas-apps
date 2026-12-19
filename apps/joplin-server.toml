@@ -1,6 +1,6 @@
 title = "Joplin Server"
 kind = "Server"
-about = "Keeps the notes of the Joplin apps in step between your devices, and shares notebooks."
+about = "Keeps the notes of the Joplin apps in step between your devices, and shares notebooks. Joplin is a free notes and to-do app for desktop and phones that keeps notes in Markdown, organised in notebooks with tags and search. With this server your notes sync to your own machine instead of a cloud service, and you can publish notes or share notebooks with other users."
 note = "It is two containers that belong together: Joplin Server and its database. Sign in as admin@localhost with the password admin, then change both. Free for personal use. If you open it by another address than this server's, change Its address."
 maker = "Joplin"
 licence = "Joplin Server Personal Use License"

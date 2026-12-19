@@ -1,6 +1,6 @@
 title = "SABnzbd exporter"
 kind = "Downloads"
-about = "Gives SABnzbd's statistics (queue, speed, downloads) to Prometheus."
+about = "Gives SABnzbd's statistics (queue, speed, downloads) to Prometheus. It can watch more than one SABnzbd at once. Pair it with Grafana to chart download speed and the queue over time; the project has an example dashboard."
 note = "No web page. Prometheus reads it at port 9387."
 maker = "msroest"
 licence = "MIT"

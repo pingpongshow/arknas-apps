@@ -1,6 +1,6 @@
 title = "Release Bot"
 kind = "Server"
-about = "A Telegram bot that watches the releases of GitHub repositories you give it and sends a message for each new release."
+about = "A Telegram bot that watches the releases of GitHub repositories you give it and sends a message for each new release. You can subscribe by name or link, follow PyPI and npm packages, add the repositories you starred, or upload a requirements or package file. Release notes arrive formatted in the chat."
 note = "Needs a Telegram bot token; a GitHub token raises the rate limit."
 maker = "JanisV"
 licence = "MIT"

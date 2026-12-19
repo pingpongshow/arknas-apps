@@ -1,6 +1,6 @@
 title = "Opera"
 kind = "Server"
-about = "The Opera web browser, in a window in the browser, to browse from the server."
+about = "The Opera web browser, in a window in the browser, to browse from the server. You get the full desktop browser, with its built-in ad blocker and sidebar, from any computer. Sessions, bookmarks and downloads stay on the server. It is not open source."
 note = "It isn't open source. Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Opera"
 packer = "LinuxServer.io"

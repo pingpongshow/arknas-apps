@@ -1,6 +1,6 @@
 title = "Caddy with Cloudflare DNS"
 kind = "Server"
-about = "The Caddy web server and reverse proxy built from the official Caddy images with only the Cloudflare DNS module added, so it gets certificates by DNS, including wildcards."
+about = "The Caddy web server and reverse proxy built from the official Caddy images with only the Cloudflare DNS module added, so it gets certificates by DNS, including wildcards. Because certificates are proven through Cloudflare DNS, it can secure services that are not reachable from the internet. Sites and proxies are set in a short Caddyfile. It suits people whose domain is managed at Cloudflare."
 note = "Edit the Caddyfile in its folder, then restart it; its global block needs http_port 8080 and https_port 8443, and the token is used as {env.CLOUDFLARE_API_TOKEN}. Unofficial: not made by Caddy. The project states no licence."
 maker = "rroller"
 licence = "No licence given"

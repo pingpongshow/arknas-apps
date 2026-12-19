@@ -1,6 +1,6 @@
 title = "iDRAC 6 console"
 kind = "Server"
-about = "Opens the remote console of a Dell server with iDRAC 6 in the browser, without the old Java the console needs on your computer."
+about = "Opens the remote console of a Dell server with iDRAC 6 in the browser, without the old Java the console needs on your computer. Java runs only inside the app, and you reach the console from any browser or with a VNC client. It is handy for older Dell servers whose console is hard to open on today's computers."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "docker-idrac6"
 packer = "docker-idrac6"

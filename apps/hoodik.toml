@@ -1,6 +1,6 @@
 title = "Hoodik"
 kind = "Files"
-about = "End-to-end encrypted file storage: files are encrypted in the browser before upload, with folders, search and sharing links."
+about = "End-to-end encrypted file storage: files are encrypted in the browser before upload, with folders, search and sharing links. The server never sees your files or even what is in its search index. You can also write encrypted Markdown notes, and shared links are decrypted in the receiver's browser."
 note = "The page uses its own certificate unless you give one."
 maker = "hudikhq"
 licence = "CC BY-NC 4.0"

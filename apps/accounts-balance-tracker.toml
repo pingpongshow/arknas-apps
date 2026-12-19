@@ -1,6 +1,6 @@
 title = "Accounts Balance Tracker"
 kind = "Home"
-about = "Tracks your account balances over time: bank, savings, investments, pension, crypto, cash and loans, with totals across currencies and charts."
+about = "Tracks your account balances over time: bank, savings, investments, pension, crypto, cash and loans, with totals across currencies and charts. You record each balance when you like, for example once a month, and see the total and how it changes. More than one person can use it, and the data stays on your server."
 note = "Set a login user and password unless it stays on a network you trust."
 show = ["AUTH_PASSWORD"]
 maker = "dodert"

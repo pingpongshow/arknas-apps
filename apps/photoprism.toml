@@ -1,6 +1,6 @@
 title = "PhotoPrism"
 kind = "Media"
-about = "Shows your photos and videos, finds faces, places and things in them, and keeps them in albums."
+about = "Shows your photos and videos, finds faces, places and things in them, and keeps them in albums. It handles RAW files and many video formats, and shows pictures on a world map by where they were taken. It works on phones, tablets and computers, and the pages can be installed like an app."
 note = "Sign in as admin with the password in its settings. The first look at many photos takes hours."
 show = ["PHOTOPRISM_ADMIN_PASSWORD"]
 maker = "PhotoPrism"

@@ -1,6 +1,6 @@
 title = "PlexBridge"
 kind = "Media"
-about = "Syncs watch history, ratings and playlists between two Plex servers."
+about = "Copies watch history, ratings and playlists from one Plex server to another. You preview watched state, resume points, ratings and playlists first, then apply only the changes you pick; nothing is written until you confirm. It helps when moving to a new Plex server or keeping a second one in step."
 note = "Signs in to your Plex account. Point Libraries at the folder holding your Plex media."
 maker = "007darkmatter5"
 licence = "MIT"

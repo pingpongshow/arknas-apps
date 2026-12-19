@@ -1,6 +1,6 @@
 title = "ngrok"
 kind = "Server"
-about = "Makes the web page of one of your programs reachable from the internet through an ngrok address, without opening ports in your router."
+about = "Makes the web page of one of your programs reachable from the internet through an ngrok address, without opening ports in your router. ngrok is a cloud service that forwards traffic from its public addresses to this agent on your server. Handy for showing a project to someone or receiving webhooks without changing your router."
 note = "Signs in to your ngrok account; the free plan gives one address of its own. The page of the agent shows the requests that pass through."
 maker = "ngrok"
 licence = "Proprietary"

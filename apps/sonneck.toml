@@ -1,6 +1,6 @@
 title = "Sonneck"
 kind = "Media"
-about = "A sheet music organiser made by a musician: import, tag, search and download pieces and whole books, with a book splitter that turns one PDF into separate pieces."
+about = "A sheet music organiser made by a musician: import, tag, search and download pieces and whole books, with a book splitter that turns one PDF into separate pieces. Each composer and arranger gets a page of their own. Use it from any browser, to edit on a phone, mark up a score on a tablet or build a setlist on a computer."
 maker = "jpcranford"
 note = "It starts with no sign-in; set a password in its settings on first open."
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "openHop Repeater"
 kind = "Home"
-about = "A MeshCore LoRa repeater with a web dashboard: relays messages of the mesh radio network through a LoRa radio connected to the server."
+about = "A MeshCore LoRa repeater with a web dashboard: relays messages of the mesh radio network through a LoRa radio connected to the server. It extends the reach of off-grid text messaging for everyone on the local mesh. The dashboard handles radio setup, forwarding rules and monitoring."
 note = "Needs a LoRa radio on USB; pick it below. Inside it is /dev/openhop-modem; name that port in its radio settings."
 maker = "openHop"
 licence = "MIT"

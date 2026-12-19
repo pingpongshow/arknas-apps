@@ -1,6 +1,6 @@
 title = "rsnapshot"
 kind = "Files"
-about = "Makes hourly, daily and weekly snapshots of folders with rsync and hard links, so each one looks full but takes little space."
+about = "Makes hourly, daily and weekly snapshots of folders with rsync and hard links, so each one looks full but takes little space. It can take snapshots of this server and of other machines over SSH. Old snapshots are rotated out by themselves, and each one is a plain folder you can copy files back from."
 note = "It has no page. Edit rsnapshot.conf in its settings folder after the first start to choose what to back up and how often."
 maker = "rsnapshot"
 packer = "LinuxServer.io"

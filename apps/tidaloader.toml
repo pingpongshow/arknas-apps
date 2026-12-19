@@ -1,6 +1,6 @@
 title = "Tidaloader"
 kind = "Media"
-about = "A web app that downloads music from Tidal with tags, lyrics and cover art, and makes playlists from ListenBrainz suggestions."
+about = "A web app that downloads music from Tidal with tags, lyrics and cover art, and makes playlists from ListenBrainz suggestions. You search by track, album or artist and choose a format, from Hi-Res FLAC up to 24-bit to Opus, MP3 or AAC. Finished files land in your music folder, ready for your music server."
 note = "Sign in with the user name and password below."
 show = ["AUTH_PASSWORD"]
 maker = "RayZ3R0"

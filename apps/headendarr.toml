@@ -1,6 +1,6 @@
 title = "Headendarr"
 kind = "Media"
-about = "Sets up TVHeadend for IPTV playlists for you: sources, channel mapping, EPG guides and filtered playlists, then serves them to Jellyfin, Emby, Plex, Kodi and IPTV apps."
+about = "Sets up TVHeadend for IPTV playlists for you: sources, channel mapping, EPG guides and filtered playlists, then serves them to Jellyfin, Emby, Plex, Kodi and IPTV apps. TVHeadend is a strong TV streaming server and recorder but hard to set up by hand, and this does most of that work through its API. It is for people who want live TV from IPTV in their media server."
 note = "It has TVHeadend inside. Sign in as admin with the password admin, then change it at once under Users."
 maker = "Headendarr"
 licence = "Apache-2.0"

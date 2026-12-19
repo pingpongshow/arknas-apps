@@ -1,6 +1,6 @@
 title = "Heddohon"
 kind = "Media"
-about = "A music player for a Navidrome, Subsonic or Jellyfin library that the server plays through, so the music server never has to be on the internet."
+about = "A music player for a Navidrome, Subsonic or Jellyfin library that the server plays through, so the music server never has to be on the internet. It plays lossless files or asks for MP3, Opus or AAC, with crossfade, ReplayGain, an equaliser, synced lyrics and casting to Chromecast and AirPlay. It also has radio, mixes, smart playlists, listening statistics and share links."
 maker = "zorcerer"
 licence = "MIT"
 source = "https://github.com/zorcerer/heddohon"

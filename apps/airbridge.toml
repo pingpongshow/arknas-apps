@@ -1,6 +1,6 @@
 title = "Airbridge"
 kind = "Media"
-about = "Bridges DLNA/UPnP audio to AirPlay and Chromecast speakers: it makes virtual DLNA players that pass the sound on, so media servers can play to them."
+about = "Bridges DLNA/UPnP audio to AirPlay and Chromecast speakers: it makes virtual DLNA players that pass the sound on, so media servers can play to them. Each speaker shows up as its own DLNA player, for example in Music Assistant. It also helps with AirPlay speakers that do not get along with some other AirPlay senders."
 note = "Uses host networking, which its docs need for finding speakers; its page is on port 8200 at /admin, and each speaker uses a port from 8201."
 maker = "kenyonj"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "All the Mods 10 server"
 kind = "Games"
-about = "A server for All the Mods 10, a large Minecraft modpack on NeoForge for Minecraft 1.21.1, which downloads and installs the newest server pack by itself."
+about = "A server for All the Mods 10, a large Minecraft modpack on NeoForge for Minecraft 1.21.1, which downloads and installs the newest server pack by itself. A restart picks up a new pack version when one appears. Friends who have the same modpack in their launcher can play together in a world that stays up without a host player."
 note = "The server pack is downloaded at the first start and can be large; that start takes a while. Players need the same modpack in their launcher."
 maker = "PaddyZockt"
 licence = "MIT"

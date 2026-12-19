@@ -1,6 +1,6 @@
 title = "SceneWhisper"
 kind = "Media"
-about = "Processes local and JAV video libraries: scene detection, splitting, subtitle generation with Whisper and clean-up, library management and a task queue."
+about = "Processes local and JAV video libraries: scene detection, splitting, subtitle generation with Whisper and clean-up, library management and a task queue. Everything runs from a page in the browser, with logs, settings and a history of deleted files. Speech models are kept between updates, so they are downloaded only once."
 note = "This setup runs on the processor."
 maker = "Master-Oogwayxxx"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "ReadyMedia (MiniDLNA)"
 kind = "Media"
-about = "ReadyMedia, formerly MiniDLNA, serves music, pictures and videos to DLNA and UPnP players on the network, such as TVs and game consoles."
+about = "ReadyMedia, formerly MiniDLNA, serves music, pictures and videos to DLNA and UPnP players on the network, such as TVs and game consoles. It is small and light and simply shares your media folders, with no transcoding or accounts. Most smart TVs, consoles and many media apps can browse and play from it."
 note = "Uses host networking, which DLNA needs for players to find it; its status page is on port 8200."
 maker = "ReadyMedia"
 packer = "binhex"

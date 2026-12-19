@@ -1,6 +1,6 @@
 title = "Cloudflare managed network endpoint"
 kind = "Server"
-about = "A TLS endpoint for Cloudflare Zero Trust managed networks: Cloudflare's WARP client checks its certificate fingerprint to tell whether a device is on this network."
+about = "A TLS endpoint for Cloudflare Zero Trust managed networks: Cloudflare's WARP client checks its certificate fingerprint to tell whether a device is on this network. That lets WARP apply different rules at home than when you are away. It does nothing else; only its certificate matters. The certificate is kept between restarts, so the fingerprint stays the same."
 note = "Put the certificate's SHA-256 fingerprint from the log into Cloudflare's managed network settings, with this server's address and port 6443. Keep the settings folder: a new key changes the fingerprint."
 maker = "Tom-Joad"
 licence = "MIT"

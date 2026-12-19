@@ -1,6 +1,6 @@
 title = "Caddy with DuckDNS"
 kind = "Server"
-about = "The Caddy web server and reverse proxy with the DuckDNS plugin, so it gets Let's Encrypt certificates for DuckDNS names by DNS, without opening port 80."
+about = "The Caddy web server and reverse proxy with the DuckDNS plugin, so it gets Let's Encrypt certificates for DuckDNS names by DNS, without opening port 80. Caddy renews the certificates by itself and passes requests on to your apps. An example Caddyfile with reverse proxy entries is made at first start. It suits a home network that uses a free DuckDNS name."
 note = "Edit config/caddy/Caddyfile in its folder; an example is made at first start. Its global block needs http_port 8080 and https_port 8443, and the DuckDNS token is used there as {env.DUCKDNS_TOKEN}."
 maker = "Caddy"
 packer = "binhex"

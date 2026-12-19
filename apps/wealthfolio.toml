@@ -1,6 +1,6 @@
 title = "Wealthfolio"
 kind = "Files"
-about = "Keeps track of investments and personal finances: accounts, holdings, activities, performance, income, goals and net worth, kept in its own database."
+about = "Keeps track of investments and personal finances: accounts, holdings, activities, performance, income, goals and net worth, kept in its own database. Import activities from CSV files or enter them by hand, and see how your portfolio and net worth change over time. It is private by design, with no outside account needed for the tracker itself."
 note = "Its page signs in with the password made up below. It may keep keys for brokers and price services you add."
 show = ["WF_PASSWORD"]
 maker = "Wealthfolio"

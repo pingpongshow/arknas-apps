@@ -1,6 +1,6 @@
 title = "Sonarr"
 kind = "Downloads"
-about = "Keeps track of series and sorts new episodes."
+about = "Keeps track of series and sorts new episodes. It watches indexers for new episodes of your shows, sends them to your Usenet or torrent program, then renames and files them. It can fill in missing episodes of your library and upgrade files when a better quality turns up, for Plex, Jellyfin and Emby to play."
 maker = "Sonarr"
 licence = "GPL-3.0"
 source = "https://github.com/Sonarr/Sonarr"

@@ -1,6 +1,6 @@
 title = "RustDesk"
 kind = "Server"
-about = "The RustDesk remote desktop client, in a window in the browser, to reach your other computers from any browser."
+about = "The RustDesk remote desktop client, in a window in the browser, to reach your other computers from any browser. RustDesk is a free remote desktop program, an open alternative to TeamViewer. Use it to help family with their computers or reach your own from a machine where you cannot install anything."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "RustDesk"
 packer = "LinuxServer.io"

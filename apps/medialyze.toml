@@ -1,6 +1,6 @@
 title = "MediaLyze"
 kind = "Media"
-about = "Analyses video, music and audiobook collections with ffprobe: formats, streams, subtitles and quality scores, with many charts, history, incremental scans and optional transcoding into linked copies."
+about = "Analyses video, music and audiobook collections with ffprobe: formats, streams, subtitles and quality scores, with many charts, history, incremental scans and optional transcoding into linked copies. Originals stay untouched unless you choose to replace them. It gives a clear picture of a large collection without relying on any outside service."
 note = "Open its page and add the media folder as a library. It has no sign-in, so keep it on the home network."
 maker = "frederikemmer"
 licence = "AGPL-3.0"

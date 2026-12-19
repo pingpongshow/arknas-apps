@@ -1,6 +1,6 @@
 title = "Channels DVR"
 kind = "Media"
-about = "The server behind the Channels app: watches and records live TV from HDHomeRun tuners, TV Everywhere and other sources, with a guide, and serves your own movies and shows to Channels apps."
+about = "The server behind the Channels app: watches and records live TV from HDHomeRun tuners, TV Everywhere and other sources, with a guide, and serves your own movies and shows to Channels apps. Recordings and your personal media appear together in the Channels apps on TVs, phones and computers. It is a paid service after the trial. The Channels apps find it on the home network by themselves."
 note = "Needs a paid Channels DVR subscription after its trial. Uses host networking, which its docs need so Channels apps find it."
 maker = "Fancy Bits"
 licence = "Proprietary, paid subscription"

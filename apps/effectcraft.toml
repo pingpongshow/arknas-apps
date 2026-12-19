@@ -1,6 +1,6 @@
 title = "EffectCraft"
 kind = "Media"
-about = "Motion graphics and compositing: compositions, keyframes and effects, in a window in the browser."
+about = "Motion graphics and compositing: compositions, keyframes and effects, in a window in the browser. It has layers, over 300 effects, layer styles, expressions, 3D cameras and lights, and a render queue for export. It is still young, in alpha, and changes quickly."
 note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
 maker = "storytold"
 packer = "junkerderprovinz"

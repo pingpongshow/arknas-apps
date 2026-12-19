@@ -1,6 +1,6 @@
 title = "Video Ware"
 kind = "Media"
-about = "A web video editor: upload media, cut clips and edit timelines, with several people working on one project at once."
+about = "A web video editor: upload media, cut clips and edit timelines, with several people working on one project at once. You can search footage by what is said or seen and render the result on your server. A command-line tool can do everything the editor does, for scripts and AI agents."
 note = "Sign in with the admin email below and the generated password."
 show = ["POCKETBASE_ADMIN_PASSWORD"]
 maker = "make-ware"

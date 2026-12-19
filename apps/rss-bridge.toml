@@ -1,6 +1,6 @@
 title = "RSS-Bridge"
 kind = "Server"
-about = "Makes RSS feeds from sites and social networks that have none, for any news reader."
+about = "Makes RSS feeds from sites and social networks that have none, for any news reader. It comes with hundreds of bridges, for sites such as Reddit and Mastodon among many others. Other bridges merge several feeds into one, filter a feed by keywords, or scrape a page with CSS selectors."
 maker = "RSS-Bridge"
 licence = "Unlicense"
 source = "https://github.com/RSS-Bridge/rss-bridge"

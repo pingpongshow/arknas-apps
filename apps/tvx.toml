@@ -1,6 +1,6 @@
 title = "TVx"
 kind = "Media"
-about = "A vintage-style IPTV and guide viewer for Tunarr playlists and XMLTV guides: channel surfing that feels like old television."
+about = "A vintage-style IPTV and guide viewer for Tunarr playlists and XMLTV guides: channel surfing that feels like old television. It adds a curved screen, scanlines and flicker effects to live channels from your Plex or Jellyfin library. Made for flipping through channels rather than searching a catalogue."
 note = "Free for non-commercial use (PolyForm Noncommercial licence)."
 maker = "dopeytree"
 licence = "PolyForm-Noncommercial-1.0.0"

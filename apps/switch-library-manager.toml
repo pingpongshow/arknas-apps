@@ -1,6 +1,6 @@
 title = "Switch Library Manager"
 kind = "Games"
-about = "Manages the backups of your own Nintendo Switch games in the browser: shows missing updates and DLC, organizes and compresses files, and serves them to installers on the local network."
+about = "Manages the backups of your own Nintendo Switch games in the browser: shows missing updates and DLC, organizes and compresses files, and serves them to installers on the local network. It also finds broken or duplicate files and keeps folder names tidy. NSZ compression saves space, and the whole library can be checked at a glance."
 note = "Use it only with backups of games you own; it holds no keys or games. The first administrator needs the setup code from its log."
 maker = "DeLFuS77"
 licence = "AGPL-3.0"

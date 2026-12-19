@@ -1,6 +1,6 @@
 title = "WebDataStudio"
 kind = "Server"
-about = "A database studio in the browser for PostgreSQL, MySQL and MariaDB, SQL Server, SQLite, Oracle, DuckDB, ClickHouse, MongoDB and Redis: schema explorer, SQL editor and data grids."
+about = "A database studio in the browser for PostgreSQL, MySQL and MariaDB, SQL Server, SQLite, Oracle, DuckDB, ClickHouse, MongoDB and Redis. It has a schema explorer, an SQL editor and data grids for browsing and changing rows. It is handy for looking into the databases of your other apps without installing a database client on your computer."
 show = ["WDS_PASSWORD"]
 maker = "fgilde"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Recyclarr"
 kind = "Media"
-about = "Syncs the TRaSH Guides' quality definitions, custom formats and quality profiles into Sonarr and Radarr on a schedule."
+about = "Syncs the TRaSH Guides' quality definitions, custom formats and quality profiles into Sonarr and Radarr on a schedule. It also sets naming formats and how propers and repacks are treated, and keeps everything current as the guides change. That saves copying settings by hand for every instance."
 note = "It makes a sample recyclarr.yml in its folder at first start; write your Sonarr and Radarr addresses, API keys and templates into it. It runs once a day."
 maker = "Recyclarr"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Xen Orchestra"
 kind = "Server"
-about = "Manages XCP-ng and XenServer hosts and their virtual machines from a web page, with backups and replication."
+about = "Manages XCP-ng and XenServer hosts and their virtual machines from a web page, with backups and replication. You can create, start, move and snapshot virtual machines and watch how the hosts are doing. This is the community edition with all features and plugins built in."
 note = "Sign in as admin@admin.net with the password admin, then change it. Backups to NFS or SMB shares need more rights than it has here."
 maker = "Vates"
 packer = "xen-orchestra-docker"

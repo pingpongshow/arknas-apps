@@ -1,6 +1,6 @@
 title = "ReelPing"
 kind = "Media"
-about = "Watches whether your Plex Media Server is up and reachable and posts to Discord when it goes down or comes back, with a status page and history."
+about = "Watches whether your Plex Media Server is up and reachable and posts to Discord when it goes down or comes back, with a status page and history. You can also announce planned maintenance with one click, so your viewers know why Plex is offline. It is in beta."
 note = "Open its page to add your Plex server and Discord webhook."
 maker = "BGriffin63"
 licence = "MIT"

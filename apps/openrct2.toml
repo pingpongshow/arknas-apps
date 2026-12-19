@@ -1,6 +1,6 @@
 title = "OpenRCT2 server"
 kind = "Games"
-about = "A multiplayer server for OpenRCT2, the open version of RollerCoaster Tycoon 2."
+about = "A multiplayer server for OpenRCT2, the open version of RollerCoaster Tycoon 2. Friends join one park together to build rides, coasters and paths and run the park as a team. It needs the data files of the original game, which you own, and can run a chosen game version."
 note = "The game files are downloaded at the first start and can be large. It also needs the data files of RollerCoaster Tycoon 2, which you own, in its folder. The server password is Docker until changed below. Players join at port 11753."
 maker = "OpenRCT2"
 packer = "docker-openrct2-server"

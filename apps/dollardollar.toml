@@ -1,6 +1,6 @@
 title = "DollarDollar"
 kind = "Home"
-about = "Splits shared expenses and tracks your own money: groups and settle-ups like Splitwise, budgets, recurring bills, categories, and bank feeds through SimpleFIN."
+about = "Splits shared expenses and tracks your own money: groups and settle-ups like Splitwise, budgets, recurring bills, categories, and bank feeds through SimpleFIN. Good for housemates, couples and trips where costs are shared. The project has since moved on under a new name, FinPal."
 note = "It is two containers that belong together: DollarDollar and its database. Make your account at the first visit; the first account is the administrator."
 maker = "harung1993"
 licence = "AGPL-3.0"

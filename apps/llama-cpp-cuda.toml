@@ -1,6 +1,6 @@
 title = "llama.cpp (Nvidia)"
 kind = "Server"
-about = "llama.cpp's server for Nvidia cards in router mode: serves the GGUF models in a folder, loading and unloading them as asked, with an OpenAI-compatible API and a chat page."
+about = "llama.cpp's server for Nvidia cards in router mode: serves the GGUF models in a folder, loading and unloading them as asked, with an OpenAI-compatible API and a chat page. Running on the graphics card makes answers much faster than on the processor. Chat apps, coding tools and anything else that speaks the OpenAI API can use it as their model source."
 note = "Needs an Nvidia card and the Nvidia driver plugin."
 maker = "ggml"
 licence = "MIT"

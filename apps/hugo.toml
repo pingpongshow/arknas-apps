@@ -1,6 +1,6 @@
 title = "Hugo"
 kind = "Server"
-about = "Builds and serves a website from Markdown files with Hugo, reloading the page as you edit, to preview a site before you publish it."
+about = "Builds and serves a website from Markdown files with Hugo, reloading the page as you edit, to preview a site before you publish it. Hugo is a widely used static site generator with many themes. This copy is for writing and checking a site at home; the finished files are then published elsewhere."
 note = "Put a Hugo site in the site folder before it starts; it serves drafts too. Not meant to publish a site on the internet."
 maker = "Hugo"
 packer = "HugoMods"

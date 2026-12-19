@@ -1,6 +1,6 @@
 title = "BackupDrill"
 kind = "Server"
-about = "Backs up a Supabase project's Postgres database, and optionally its Storage files, to an S3, Cloudflare R2 or Backblaze B2 bucket you own, on a schedule."
+about = "Backs up a Supabase project's Postgres database, and optionally its Storage files, to an S3, Cloudflare R2 or Backblaze B2 bucket you own, on a schedule. Each backup has a checksummed list of what it captured. The tool can also restore the latest backup into a throwaway database to prove it actually works."
 note = "No web page; it runs backups on the cron schedule and writes to its log."
 maker = "backupdrill"
 licence = "MIT"

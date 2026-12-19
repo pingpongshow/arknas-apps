@@ -1,6 +1,6 @@
 title = "Pricecious"
 kind = "Home"
-about = "An AI price tracker: opens each product page in a headless browser, reads structured data or asks a vision model, and tracks price and stock across stores with alerts."
+about = "An AI price tracker: opens each product page in a headless browser, reads structured data or asks a vision model, and tracks price and stock across stores with alerts. It tries a quick read of the page first and only uses the browser and vision model when needed. Price history is kept and drawn in charts, and the vision model can come from Ollama, OpenAI, Anthropic, Gemini or OpenRouter."
 note = "It is two containers that belong together: Pricecious and Browserless. Needs a vision model, from Ollama or a hosted API, set in its settings."
 show = ["PASSWORD"]
 maker = "ds-sebastian"

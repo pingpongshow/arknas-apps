@@ -1,6 +1,6 @@
 title = "GhostPantry"
 kind = "Home"
-about = "A mobile-first food stock and expiry date tracker for one or more households, with barcode scanning by phone camera, shopping lists and quantities."
+about = "A mobile-first food stock and expiry date tracker for one or more households, with barcode scanning by phone camera, shopping lists and quantities. Items are sorted into pantry, fridge and freezer, and products are looked up from their barcode. A dashboard shows what expires soon, and each household has its own accounts."
 note = "The first visit makes the administrator account. The project states no licence."
 maker = "masondylan"
 licence = "No licence given"

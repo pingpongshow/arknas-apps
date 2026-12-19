@@ -1,6 +1,6 @@
 title = "Eden"
 kind = "Games"
-about = "Eden, an emulator for Nintendo Switch games, in a window in the browser."
+about = "Eden, an emulator for Nintendo Switch games, in a window in the browser. It carries on the work of the yuzu emulator. Switch emulation is demanding, so a strong processor and graphics card help."
 note = "Its page is at https, with its own certificate, and has no password unless set below. Games, and any BIOS or system files they need, are your own to add."
 maker = "Eden"
 packer = "LinuxServer.io"

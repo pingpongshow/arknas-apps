@@ -1,6 +1,6 @@
 title = "nodecast-tv"
 kind = "Media"
-about = "An IPTV player in the browser for your own Xtream Codes or M3U sources: live TV with a programme guide, films and series, favourites, users with roles, and transcoding when the browser can't play a stream."
+about = "An IPTV player in the browser for your own Xtream Codes or M3U sources: live TV with a programme guide, films and series, favourites, users with roles, and transcoding when the browser can't play a stream. It stays quick with playlists of thousands of channels. Sign-in can also go through OIDC providers such as Authentik or Keycloak."
 note = "The first visit asks you to make the admin account. Add your IPTV sources under Settings, Content Sources."
 maker = "technomancer702"
 licence = "GPL-3.0"

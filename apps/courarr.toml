@@ -1,6 +1,6 @@
 title = "Courarr"
 kind = "Media"
-about = "Auto-updating lists for Sonarr and Radarr: anime lists from AniList by season, genre, studio or streaming site, plus TV and film lists, as feeds the apps read."
+about = "Auto-updating lists for Sonarr and Radarr: anime lists from AniList by season, genre, studio or streaming site, plus TV and film lists, as feeds the apps read. Lists come from saved searches, such as this season's most popular anime or films newly out on digital with good ratings. They refresh every night or when you click Refresh, so new titles reach Sonarr and Radarr on their own."
 note = "Create the login on first open."
 maker = "jpjoseph12"
 licence = "MIT"

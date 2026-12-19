@@ -1,6 +1,6 @@
 title = "ocpp2mqtt"
 kind = "Home"
-about = "A gateway between OCPP, the protocol of electric car chargers, and MQTT, so a charger can be watched and controlled from home automation."
+about = "A gateway between OCPP, the protocol of electric car chargers, and MQTT, so a charger can be watched and controlled from home automation. It translates OCPP 1.6 messages both ways, so Home Assistant, openHAB and similar systems can use the charger. The charger's connection state is reported live, with the reason when it drops."
 note = "Point the charger's OCPP server setting at ws://this-server:3085/. Needs an MQTT broker."
 maker = "gyzod"
 licence = "MIT"

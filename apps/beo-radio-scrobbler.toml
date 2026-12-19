@@ -1,6 +1,6 @@
 title = "BeoRadio Scrobbler"
 kind = "Media"
-about = "Sends the songs played on the radio of a Bang & Olufsen speaker to your Last.fm account, so radio listening shows up in your statistics."
+about = "Sends the songs played on the radio of a Bang & Olufsen speaker to your Last.fm account, so radio listening shows up in your statistics. It watches what the speaker is playing and records each track as a scrobble. That way music heard on the radio counts alongside what you stream. It runs in the background with no page of its own."
 note = "It has no page of its own; follow it in its log. It needs a Last.fm API account and signs in to your Last.fm account."
 maker = "CaptainPimpJr"
 licence = "Apache-2.0"

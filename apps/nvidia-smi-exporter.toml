@@ -1,6 +1,6 @@
 title = "Nvidia SMI exporter"
 kind = "Server"
-about = "A Prometheus exporter for Nvidia graphics card metrics, read with nvidia-smi."
+about = "A Prometheus exporter for Nvidia graphics card metrics, read with nvidia-smi. It reports values such as use, memory, temperature and power for each card, ready to chart in Grafana. It works with all recent card generations and driver versions, including newer drivers that break older exporters."
 note = "Needs an Nvidia card and the Nvidia driver plugin. Metrics are at /metrics."
 maker = "ccmpbll"
 licence = "MIT"

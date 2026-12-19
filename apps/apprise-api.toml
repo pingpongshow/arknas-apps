@@ -1,6 +1,6 @@
 title = "Apprise API"
 kind = "Server"
-about = "Sends notifications to more than 100 services, such as Telegram, Discord, mail and ntfy, for other programs, by one web request."
+about = "Sends notifications to more than 100 services, such as Telegram, Discord, mail and ntfy, for other programs, by one web request. Services can be grouped with tags, so a message goes only to the ones that need it. A simple web page lets you test the setup, and messages go straight from your server to each service."
 maker = "Apprise"
 packer = "LinuxServer.io"
 licence = "MIT"

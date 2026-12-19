@@ -1,6 +1,6 @@
 title = "Wizarr"
 kind = "Media"
-about = "Invites friends to your Plex, Jellyfin or Emby with a link, and walks them through setting up their apps."
+about = "Invites friends to your Plex, Jellyfin or Emby with a link, and walks them through setting up their apps. It also works with Audiobookshelf, Romm, Komga and Kavita. New users are added to the server by themselves when they open the invite, and are then guided to download apps and find your request system."
 note = "The first visit to its page makes the administrator."
 maker = "Wizarr"
 licence = "MIT"

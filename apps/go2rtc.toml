@@ -1,6 +1,6 @@
 title = "go2rtc"
 kind = "Home"
-about = "Takes the streams of cameras of many kinds and passes them on fast, as WebRTC, RTSP or HLS, for browsers and Home Assistant."
+about = "Takes the streams of cameras of many kinds and passes them on fast, as WebRTC, RTSP or HLS, for browsers and Home Assistant. It reads dozens of formats and protocols with very little delay and transcodes with FFmpeg only when needed. It also supports two-way audio and is used by Frigate and Home Assistant for live views."
 note = "It uses the server's own network, for WebRTC. Write the cameras into go2rtc.yaml in its folder, or add them on its page. Its page has no password unless set in that file."
 maker = "go2rtc"
 licence = "MIT"

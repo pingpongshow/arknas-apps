@@ -1,6 +1,6 @@
 title = "RCT Manager"
 kind = "Home"
-about = "One dashboard for RCT Power solar inverters: live readings, an energy manager with spot prices and solar forecasts, and a REST API."
+about = "One dashboard for RCT Power solar inverters: live readings, an energy manager with spot prices and solar forecasts, and a REST API. You can charge the home battery from the grid when power is cheap, hold it, or discharge it to a target level, with no vendor app needed. It can watch one or more inverters."
 note = "Sign in as admin with the one-time password shown in the log at first start."
 maker = "Gill-Bates"
 licence = "MIT"

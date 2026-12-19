@@ -1,6 +1,6 @@
 title = "Clonarr"
 kind = "Downloads"
-about = "Builds, syncs and copies quality profiles and custom formats for Radarr and Sonarr from TRaSH-Guides, with scheduled updates."
+about = "Builds, syncs and copies quality profiles and custom formats for Radarr and Sonarr from TRaSH-Guides, with scheduled updates. Start from a guide profile or your own, preview what will be written and sync it to as many Radarr and Sonarr instances as you run. It notices profiles edited by hand, and can also rename files to your naming scheme and search your library for better releases a few at a time."
 note = "The first visit makes the admin account."
 maker = "prophetse7en"
 licence = "MIT"

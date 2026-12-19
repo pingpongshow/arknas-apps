@@ -1,6 +1,6 @@
 title = "NornicDB"
 kind = "Server"
-about = "A graph database that speaks Neo4j's Bolt and Cypher, with built-in vector search and embeddings for AI memory and retrieval."
+about = "A graph database that speaks Neo4j's Bolt and Cypher, with built-in vector search and embeddings for AI memory and retrieval. Queries can mix graph traversal with vector and full-text search, and older states of the data can be read back. Existing Neo4j drivers and tools connect to it, and its admin page runs queries in the browser."
 note = "Sign in as admin with the password in the sign-in setting. Neo4j clients connect on port 7687."
 maker = "orneryd"
 licence = "MIT"

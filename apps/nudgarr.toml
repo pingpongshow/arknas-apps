@@ -1,6 +1,6 @@
 title = "Nudgarr"
 kind = "Downloads"
-about = "Keeps Radarr and Sonarr libraries improving: scheduled searches for cutoff-unmet items, the missing backlog and custom-format score upgrades, with history and stats."
+about = "Keeps Radarr and Sonarr libraries improving: scheduled searches for cutoff-unmet items, the missing backlog and custom-format score upgrades. The three jobs run on their own, within limits and a schedule you set, for when RSS alone misses releases. Its page shows history and stats of what it searched."
 maker = "MMagTech"
 licence = "MIT"
 source = "https://github.com/MMagTech/nudgarr"

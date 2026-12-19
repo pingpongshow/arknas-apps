@@ -1,6 +1,6 @@
 title = "Clubarr"
 kind = "Media"
-about = "Invitations, accounts and a member page for your Plex, Jellyfin, Emby and Silo servers: invite people by link, manage their access and expiry, and give them one page for their servers."
+about = "Invitations, accounts and a member page for your Plex, Jellyfin, Emby and Silo servers: invite people by link, manage their access and expiry, and give them one page for their servers. Members can discover and request content from their own portal. The owner gets one place to manage members across several servers, automate recurring tasks and watch the health of the services."
 note = "The setup token for the first start is in its log. Set Its address to how people open it."
 maker = "Clubarr"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Docmost"
 kind = "Server"
-about = "A wiki for teams, edited together in real time, with spaces, rights, diagrams and comments."
+about = "A wiki for teams, edited together in real time, with spaces, rights, diagrams and comments. Pages nest and can be moved by dragging, and they hold tables, Draw.io, Excalidraw and Mermaid diagrams, math, callouts and attachments. It also has page history, search, groups and public sharing of pages."
 note = "It is three containers that belong together: Docmost, its database and a cache. The first visit to its page makes the workspace and its owner. If you open it by another address than this server's, change Its address."
 maker = "Docmost"
 licence = "AGPL-3.0"

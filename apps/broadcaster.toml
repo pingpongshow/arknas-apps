@@ -1,6 +1,6 @@
 title = "Broadcaster"
 kind = "Media"
-about = "Makes round-the-clock TV channels from your own films and series, played in the browser through a retro CRT-style page with a programme guide."
+about = "Makes round-the-clock TV channels from your own films and series, played in the browser through a retro CRT-style page with a programme guide. Like an old TV station, the schedule keeps running when nobody watches, and every viewer sees the same moment. Videos are converted once at first start and kept for later. It is a fun way to channel-surf your own library."
 note = "Channels are written into channels.json in its folder; paths there start with /media. It encodes with the processor."
 maker = "Theodore Charles"
 licence = "GPL-3.0"

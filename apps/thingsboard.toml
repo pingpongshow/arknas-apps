@@ -1,6 +1,6 @@
 title = "ThingsBoard"
 kind = "Home"
-about = "An IoT platform: collects data from devices over MQTT, HTTP and CoAP, shows it on dashboards, runs rules and alarms, and manages devices, customers and users."
+about = "An IoT platform: collects data from devices over MQTT, HTTP and CoAP, shows it on dashboards, runs rules and alarms, and manages devices, customers and users. Alarms can trigger notifications by email, SMS or mobile apps. It suits anyone building sensor networks or smart devices who wants live dashboards they can share with others."
 note = "Sign in as sysadmin@thingsboard.org / sysadmin or tenant@thingsboard.org / tenant, and change both passwords. It has its own PostgreSQL inside."
 maker = "ThingsBoard"
 licence = "Apache-2.0"

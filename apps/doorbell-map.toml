@@ -1,6 +1,6 @@
 title = "Doorbell Map"
 kind = "Home"
-about = "An interactive map of your neighbourhood where each house is green, red or unmarked: who wants a visit at the door on St. Martin's Day, Halloween or another door-to-door event."
+about = "An interactive map of your neighbourhood where each house is green, red or unmarked: who wants a visit at the door on St. Martin's Day, Halloween or another door-to-door event. Visitors open the map in the browser or add it to their phone as an app. The organiser draws the houses and can invite other organisers. The interface is in Dutch."
 note = "Make the first account at /beheer with the setup code in its settings. Sign in with a name and password on your own network; passkeys need HTTPS. The interface is in Dutch. The project states no licence."
 show = ["SETUP_TOKEN"]
 maker = "helmerzNL"

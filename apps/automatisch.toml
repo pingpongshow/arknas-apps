@@ -1,6 +1,6 @@
 title = "Automatisch"
 kind = "Server"
-about = "Automate work between your apps, like Zapier: flows with triggers and actions across GitHub, Slack, Google Sheets, webhooks, email and many more."
+about = "Automate work between your apps, like Zapier: flows with triggers and actions across GitHub, Slack, Google Sheets, webhooks, email and many more. Flows are built on a web page with no programming needed. Your data stays on your own server, which matters for businesses that handle private information."
 note = "It is four containers that belong together: Automatisch, its worker, its database and a cache. Sign in with user@automatisch.io and the password sample, and change both at once in the settings."
 maker = "Automatisch"
 licence = "AGPL-3.0, some parts Enterprise"

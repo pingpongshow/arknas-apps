@@ -1,6 +1,6 @@
 title = "youtube-dl-server"
 kind = "Downloads"
-about = "Downloads videos from YouTube and many other sites with yt-dlp, from a simple web page."
+about = "Downloads videos from YouTube and many other sites with yt-dlp, from a simple web page. Paste a link and the video is saved to a folder on the server. It also has a small API, so other programs can send it links, and custom yt-dlp options can be set in a config file."
 note = "Its page has no password; only use it at home."
 maker = "youtube-dl-server"
 licence = "MIT"

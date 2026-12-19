@@ -1,6 +1,6 @@
 title = "Materialious"
 kind = "Media"
-about = "Watch YouTube in a clean Material Design page without ads or tracking: subscriptions, history, playlists, SponsorBlock, DeArrow and dislike counts, with its own accounts."
+about = "Watch YouTube in a clean Material Design page without ads or tracking: subscriptions, history, playlists, SponsorBlock, DeArrow and dislike counts, with its own accounts. Subscriptions are encrypted end to end, and watch progress syncs between devices. It can work alone or alongside an Invidious server, and subscriptions can be imported and exported."
 note = "Make your account at the first visit, then set sign-ups off in the settings. It reaches YouTube through its own backend; an Invidious server is optional."
 maker = "Ward Pearce"
 licence = "AGPL-3.0"

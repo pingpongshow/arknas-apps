@@ -1,6 +1,6 @@
 title = "qbit_manage"
 kind = "Downloads"
-about = "Tidies qBittorrent on a schedule: tags and categorises torrents, removes unregistered or orphaned ones, applies share limits, and cleans the recycle bin, with a web page."
+about = "Tidies qBittorrent on a schedule: tags and categorises torrents, removes unregistered or orphaned ones, applies share limits, and cleans the recycle bin, with a web page. It tags torrents by tracker, rechecks paused ones, marks torrents without hard links outside the download folder and can delete torrents once their share limits are met. It is for owners with large seeding libraries."
 note = "Edit config.yml in its settings folder, or on its page, with your qBittorrent address. Give it the downloads folder at the same path qBittorrent uses."
 maker = "StuffAnThings"
 packer = "hotio"

@@ -1,6 +1,6 @@
 title = "Ampache"
 kind = "Media"
-about = "Streams your music and videos to the browser and to many apps, with playlists, sharing and Subsonic support."
+about = "Streams your music and videos to the browser and to many apps, with playlists, sharing and Subsonic support. It can be reached from almost any device, at home or away, and several users can have their own accounts. Phone apps that speak Subsonic or Ampache's own API can play from it."
 note = "The first visit to its page runs the setup. Its database is inside the container: give localhost, the name admin and the database password below."
 maker = "Ampache"
 licence = "AGPL-3.0"

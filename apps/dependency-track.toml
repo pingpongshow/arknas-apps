@@ -1,6 +1,6 @@
 title = "Dependency-Track"
 kind = "Server"
-about = "Watches the parts your software is built from (SBOMs) for known security holes and licence problems."
+about = "Watches the parts your software is built from (SBOMs) for known security holes and licence problems. You upload a software bill of materials for each project, and it checks every part against vulnerability databases. It helps developers and companies see which of their projects are affected when a new security hole is found."
 note = "It is three containers that belong together: the interface, the page and its database. Sign in as admin with the password admin, which it asks to change. The page reaches the interface at Its address."
 maker = "OWASP"
 licence = "Apache-2.0"

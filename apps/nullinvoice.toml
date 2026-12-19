@@ -1,6 +1,6 @@
 title = "nullInvoice"
 kind = "Server"
-about = "Makes invoices for web shops and other programs: suppliers, tax rates and HTML templates are set on its page, and invoices are made as PDFs through its REST API."
+about = "Makes invoices for web shops and other programs through a REST API, as PDFs. Suppliers, company details, currency, tax rates and HTML templates are set up once on its page. Your shop or app then asks for an invoice after a sale, using an API key, and nullInvoice keeps track of the invoices it made."
 note = "It is two containers that belong together: nullInvoice and its MariaDB database. The first visit asks you to make the admin account. API keys are made under Admin, API Keys."
 maker = "nullata"
 licence = "Elastic-2.0"

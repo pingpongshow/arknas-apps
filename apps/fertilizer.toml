@@ -1,6 +1,6 @@
 title = "fertilizer"
 kind = "Downloads"
-about = "Cross-seeds torrents between RED and OPS: finds matching releases on the other tracker and makes or injects the .torrent files. Based on crops."
+about = "Cross-seeds torrents between RED and OPS: finds matching releases on the other tracker and makes or injects the .torrent files. Based on crops. This lets you seed the same music on both trackers without downloading it a second time."
 note = "Needs API keys for RED and OPS."
 maker = "moleculekayak"
 licence = "MIT"

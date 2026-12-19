@@ -1,6 +1,6 @@
 title = "SnapOtter"
 kind = "Files"
-about = "Over 200 tools for images, video, audio and PDFs in one page: shrink, convert, crop, merge and more, all on your own server."
+about = "Over 200 tools for images, video, audio and PDFs in one page: shrink, convert, crop, merge and more, all on your own server. Shrink a photo for email, turn a screen recording into a GIF, merge PDFs or transcribe a voice memo. Tools can be chained into pipelines and run on many files at once, and your files never leave the server."
 note = "Sign in as admin with password admin; it asks for a new password."
 maker = "SnapOtter"
 licence = "AGPL-3.0"

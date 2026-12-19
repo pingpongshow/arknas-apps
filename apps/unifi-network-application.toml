@@ -1,6 +1,6 @@
 title = "UniFi Network Application"
 kind = "Server"
-about = "Sets up and watches your UniFi access points, switches and gateways, from a web page."
+about = "Sets up and watches your UniFi access points, switches and gateways, from a web page. It adopts new devices, manages Wi-Fi networks and firmware updates, and shows connected clients and traffic. Running it at home replaces a Cloud Key or the hosted controller."
 note = "It is two containers that belong together: UniFi and its MongoDB database. Its page is at https port 8443, with its own certificate; the first visit runs the setup. Devices find it at port 8080, which must stay 8080, so no other program may use it. MongoDB needs a processor with AVX."
 maker = "Ubiquiti"
 packer = "LinuxServer.io"

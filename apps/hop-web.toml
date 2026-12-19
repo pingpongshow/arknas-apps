@@ -1,6 +1,6 @@
 title = "Apache Hop Web"
 kind = "Server"
-about = "Apache Hop's designer in the browser, to build and run data pipelines and workflows that move and transform data between databases, files and services."
+about = "Apache Hop's designer in the browser, to build and run data pipelines and workflows that move and transform data between databases, files and services. You draw the steps visually instead of writing code, and keep them in projects. It is for people who work with data, from small home jobs to larger reporting tasks."
 note = "No sign-in of its own; keep it off the internet or behind one. Save projects under /hop/projects."
 maker = "Apache Software Foundation"
 licence = "Apache-2.0"

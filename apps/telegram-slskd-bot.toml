@@ -1,6 +1,6 @@
 title = "telegram-slskd-local-bot"
 kind = "Media"
-about = "A Telegram bot for music: send it a song or album, it finds the details on Spotify, searches Soulseek through slskd for FLAC files, then renames and files them in your library."
+about = "A Telegram bot for music: send it a song or album, it finds the details on Spotify, searches Soulseek through slskd for FLAC files, then renames and files them in your library. It ranks lossless copies by length, bit depth and source and sends you the file to check before it is saved. This saves hunting through file lists in slskd by hand."
 note = "No web page. Needs slskd, a Telegram bot token from BotFather and a Spotify developer app. List your Telegram user ID in Allowed users, or anyone can use it."
 maker = "GeiserX"
 licence = "GPL-3.0"

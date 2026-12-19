@@ -1,6 +1,6 @@
 title = "Episodes"
 kind = "Media"
-about = "Tracks the TV shows you follow: new episodes, watched ones, what to watch next and what's coming, with automatic marking from Jellyfin."
+about = "Tracks the TV shows you follow: new episodes, watched ones, what to watch next and what's coming, with automatic marking from Jellyfin. Show details come from TheTVDB. Shows can be put on Watch Later or Stopped Watching, and a watch delay keeps new episodes out of the list for a while. There is a simple Android app too."
 note = "Make your account on its register page. For Jellyfin, add a webhook to /api/jellyfin-webhook/YOUR-NAME/ with Playback Stop."
 maker = "bryangerlach"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Reddit Chat Bridge"
 kind = "Server"
-about = "Bridges Reddit Chat and a private Discord server: Reddit DMs land in their own Discord channels, and replies go back to Reddit."
+about = "Bridges Reddit Chat and a private Discord server: Reddit DMs land in their own Discord channels, and replies go back to Reddit. Notifications, history and search for your Reddit chats then live where you already talk. A small admin page handles the Reddit sign-in and the channels."
 note = "Create the admin account and connect Reddit and Discord on its page."
 maker = "mmenanno"
 licence = "MIT"

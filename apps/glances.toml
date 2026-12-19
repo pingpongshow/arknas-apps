@@ -1,6 +1,6 @@
 title = "Glances"
 kind = "Server"
-about = "Shows live on a web page what the server does: processor, memory, disks, network, sensors and containers."
+about = "Shows live on a web page what the server does: processor, memory, disks, network, sensors and containers. Glances also lists processes and can send its numbers to databases such as InfluxDB or Prometheus. It is a quick way to spot what is keeping the server busy."
 note = "It can control Docker on this server. It uses the server's own network and sees all its programs, and reads Docker, so it could control Docker. Its page has no password. ArkNAS shows the main values on its own dashboard too."
 maker = "Glances"
 licence = "LGPL-3.0"

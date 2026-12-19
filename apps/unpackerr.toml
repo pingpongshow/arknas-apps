@@ -1,6 +1,6 @@
 title = "Unpackerr"
 kind = "Downloads"
-about = "Unpacks downloaded archives for Sonarr, Radarr, Lidarr and Readarr, and removes them when imported."
+about = "Unpacks downloaded archives for Sonarr, Radarr, Lidarr and Readarr, and removes them when imported. It handles rar, zip, 7-zip, tar and other formats, also inside folders and archives within archives. It can also unpack everything in a watch folder without any arr app."
 note = "It has no page. Its downloads folder has to be the same as in the download program and the other programs. More programs can be added with variables such as UN_LIDARR_0_URL."
 maker = "Unpackerr"
 licence = "MIT"

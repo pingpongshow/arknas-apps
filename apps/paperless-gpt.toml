@@ -1,6 +1,6 @@
 title = "paperless-gpt"
 kind = "Files"
-about = "Lets a language model give your Paperless documents titles, tags and correspondents, and read bad scans again, with your review on its page."
+about = "Lets a language model give your Paperless documents titles, tags and correspondents, and read bad scans again, with your review on its page. Its model-based OCR gets text from tricky scans that normal OCR misses. It can also link documents that belong together, such as a reminder and the invoice it is about."
 note = "It has no sign-in, so only use it at home. Documents tagged paperless-gpt in Paperless appear on its page."
 maker = "paperless-gpt"
 licence = "MIT"

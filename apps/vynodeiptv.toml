@@ -1,6 +1,6 @@
 title = "VynodeIPTV"
 kind = "Media"
-about = "An IPTV server for Xtream providers, with guide grids, channel groups, browser video walls, recordings and a companion app for Android TV."
+about = "An IPTV server for Xtream providers, with guide grids, channel groups, browser video walls, recordings and a companion app for Android TV. It imports your channels and guide and passes the streams on to each player. No channels or subscriptions are included."
 note = "A preview release. Make the admin name and password on its page at first start."
 maker = "minerport"
 licence = "MIT"

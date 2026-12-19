@@ -1,6 +1,6 @@
 title = "CommaFeed"
 kind = "Home"
-about = "A news reader for RSS and Atom feeds, in the style of Google Reader, for several users."
+about = "A news reader for RSS and Atom feeds, in the style of Google Reader, for several users. It has four layouts, a light and dark theme, keyboard shortcuts and works well on phones. Feeds can be moved in and out with OPML, rules can mark articles as read on their own, and mobile reading apps connect through the Fever and Google Reader interfaces."
 note = "Sign in as admin with the password admin, then change it."
 maker = "CommaFeed"
 licence = "Apache-2.0"

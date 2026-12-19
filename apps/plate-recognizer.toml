@@ -1,6 +1,6 @@
 title = "Plate Recognizer"
 kind = "Home"
-about = "Reads licence plates, vehicle type, make, model and colour from pictures on your own server, through a REST API used by camera and NVR tools."
+about = "Reads licence plates, vehicle type, make, model and colour from pictures on your own server, through a REST API used by camera and NVR tools. It copes with dark, blurry and low-resolution images and odd angles, and knows the plates of more than 90 countries. Results come back as JSON or by webhook."
 note = "Needs a Plate Recognizer account with a paid on-premise licence after its trial. No web page; send pictures to its API on port 8080."
 maker = "Plate Recognizer"
 licence = "Proprietary, paid subscription"

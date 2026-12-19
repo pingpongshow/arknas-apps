@@ -1,6 +1,6 @@
 title = "Fladder"
 kind = "Media"
-about = "A modern client for Jellyfin, here as its web version: browse and play your libraries with a clean interface, sync progress, and optional Seerr requests."
+about = "A client for Jellyfin, here as its web version: browse and play your libraries with a clean interface, sync progress, and optional Seerr requests. It supports direct and transcoded playback, skipping intros and credits, timeline previews and several profiles or servers. It can also read comic books and edit library metadata."
 note = "Open its page and sign in to your Jellyfin server. Set Jellyfin address to lock it to your own server."
 maker = "DonutWare"
 licence = "GPL-3.0"

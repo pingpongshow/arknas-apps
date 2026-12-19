@@ -1,6 +1,6 @@
 title = "Proton Mail Bridge"
 kind = "Server"
-about = "Proton Mail Bridge on the server, so mail programs and other apps read and send Proton Mail over plain IMAP and SMTP."
+about = "Proton Mail Bridge on the server, so mail programs and other apps read and send Proton Mail over plain IMAP and SMTP. The bridge handles Proton's encryption, so ordinary mail programs and tools that only speak IMAP and SMTP can use your account. Running it on the server means it is always on for every device at home."
 note = "Unofficial: not made by Proton. It signs in to your Proton account; mail programs sign in to it with the name and password the bridge shows after its sign-in (info). Keep its ports on your own network."
 finish = "In its console run: ./entrypoint.sh init, then login and follow the steps; info shows the name and password for mail programs; exit, then restart it."
 maker = "shenxn"

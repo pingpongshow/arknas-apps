@@ -1,6 +1,6 @@
 title = "Grimoire"
 kind = "Files"
-about = "Keeps your bookmarks with their pages' text, tags and notes, finds them with full-text search, and can sort and summarise them with AI."
+about = "Keeps your bookmarks with their pages' text, tags and notes, finds them with full-text search, and can sort and summarise them with AI. You can import browser bookmarks and search by keyword or by meaning. The AI features are optional, and your library stays on your own server."
 note = "Its page has no sign-in and is only at 127.0.0.1:3211 on the server, as its makers want: reach it through an SSH tunnel (ssh -L 3211:127.0.0.1:3211 you@server) and open http://127.0.0.1:3211/."
 maker = "goniszewski"
 licence = "MIT"

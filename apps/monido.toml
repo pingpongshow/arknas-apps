@@ -1,6 +1,6 @@
 title = "Monido"
 kind = "Home"
-about = "Tracks your net worth and cash flow, alone or as a family, from monthly balances, income and expenses you enter by hand; no bank connections."
+about = "Tracks your net worth and cash flow, alone or as a family, from monthly balances, income and expenses you enter by hand; no bank connections. It adds up accounts, investments, property and loans of every family member in any currency into one figure. It also shows how net worth grows over time and what is real growth after inflation and exchange-rate moves."
 maker = "stanislav-petryashov"
 licence = "MIT"
 source = "https://github.com/stanislav-petryashov/monido"

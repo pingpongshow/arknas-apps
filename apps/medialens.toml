@@ -1,6 +1,6 @@
 title = "MediaLens"
 kind = "Media"
-about = "Analyses a film and series library without changing it: HDR formats, audio tracks and codecs, which players can play each file, and new files as they arrive."
+about = "Analyses a film and series library without changing it: HDR formats, audio tracks and codecs, which players can play each file, and new files as they arrive. It reads files with FFprobe and MediaInfo and only has read access to your media. Useful for seeing which titles will play directly on your TVs and players and which need converting."
 note = "The media folders are read-only to it."
 maker = "ecoblaster"
 licence = "MIT"

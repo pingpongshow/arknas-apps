@@ -1,6 +1,6 @@
 title = "DocuSeal"
 kind = "Files"
-about = "Makes forms from PDF files and has them filled in and signed online, with e-mails and a record of who signed."
+about = "Makes forms from PDF files and has them filled in and signed online, with e-mails and a record of who signed. Its form builder offers signature, date, file, checkbox and other fields, and one document can go to several signers in turn. Signing works well on phones, and there are apps for iOS and Android plus an API and webhooks."
 note = "The first visit to its page makes the account. Sending e-mails needs a mail server, set in its settings."
 maker = "DocuSeal"
 licence = "AGPL-3.0"

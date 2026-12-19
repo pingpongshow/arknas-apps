@@ -1,6 +1,6 @@
 title = "GoAccess for Nginx Proxy Manager"
 kind = "Server"
-about = "Shows live statistics of the visits to your proxied sites from the logs of Nginx Proxy Manager: visitors, pages, referrers, browsers, status codes and more."
+about = "Shows live statistics of the visits to your proxied sites from the logs of Nginx Proxy Manager: visitors, pages, referrers, browsers, status codes and more. It also reads redirection and error logs, Traefik and Caddy logs, or other logs with your own settings. Visitor locations come from GeoLite2 databases."
 note = "Choose the log folder of Nginx Proxy Manager (its data folder's logs). Sign in with the user name and password set here."
 show = ["BASIC_AUTH_PASSWORD"]
 maker = "Xavier Hernandez"

@@ -1,6 +1,6 @@
 title = "Paddock API"
 kind = "Home"
-about = "A Formula 1 data API for Glance dashboards: session times in your time zone, live standings, track maps and tyre stints, cached around the race calendar."
+about = "A Formula 1 data API for Glance dashboards: session times in your time zone, live standings, track maps and tyre stints. Team names come short enough to fit a dashboard tile. Data is cached around the race calendar, so widgets load quickly instead of waiting on a slow outside service every refresh."
 maker = "drumandbytes"
 licence = "MIT"
 source = "https://github.com/drumandbytes/paddock-api"

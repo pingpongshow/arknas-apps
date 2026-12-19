@@ -1,6 +1,6 @@
 title = "EMQX"
 kind = "Home"
-about = "A large MQTT broker, which passes messages between devices and programs, with a dashboard, rules and many connections."
+about = "A large MQTT broker, which passes messages between devices and programs, with a dashboard, rules and many connections. It speaks MQTT 5.0, 3.1.1 and 3.1, plus MQTT-SN, CoAP, LwM2M and MQTT over QUIC. Its rules can process and route messages to databases and other systems, and it is built to handle very many devices at once."
 note = "Its dashboard asks to change the password admin / public at the first visit. One server is free to use; clusters need a licence. Mosquitto is a smaller broker."
 maker = "EMQ Technologies"
 licence = "BUSL-1.1"

@@ -1,6 +1,6 @@
 title = "DB Browser for SQLite"
 kind = "Files"
-about = "Opens, edits and searches SQLite database files, in a window in the browser."
+about = "Opens, edits and searches SQLite database files, in a window in the browser. DB Browser for SQLite lets you create and change tables, indexes and records with a spreadsheet-like view, run SQL queries, and import or export data as CSV. It is handy for looking inside the database files many apps keep their settings and data in."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "DB Browser for SQLite"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "FerretDB"
 kind = "Server"
-about = "A database that speaks MongoDB's protocol, so MongoDB programs and tools work with it, while it keeps the data in PostgreSQL with Microsoft's DocumentDB extension."
+about = "A database that speaks MongoDB's protocol, so MongoDB programs and tools work with it, while it keeps the data in PostgreSQL with Microsoft's DocumentDB extension. It is an open-source alternative for the many apps that need MongoDB but none of its rarer features. Your data stays in PostgreSQL, which is easy to back up and run."
 note = "It is two containers that belong together: FerretDB and its PostgreSQL database. Programs connect with mongodb://ferret:PASSWORD@SERVER:PORT/ using the password from this group's settings (DB_PASSWORD)."
 maker = "FerretDB"
 licence = "Apache-2.0"

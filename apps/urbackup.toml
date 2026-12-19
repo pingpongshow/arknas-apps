@@ -1,6 +1,6 @@
 title = "UrBackup"
 kind = "Server"
-about = "Backs up the files and whole disks of the computers at home to this server, at set times."
+about = "Backs up the files and whole disks of the computers at home to this server, at set times. A client on each computer sends only what changed, and identical files are stored once to save space. Files can be browsed and restored from its web page."
 note = "Install the UrBackup client on each computer. Clients in the home find it by themselves only with the server's own network; otherwise give them its address. Set a password at Settings."
 maker = "UrBackup"
 licence = "AGPL-3.0"

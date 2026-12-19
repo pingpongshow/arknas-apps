@@ -1,6 +1,6 @@
 title = "PostGIS"
 kind = "Server"
-about = "A PostgreSQL database that also understands places, maps and distances, for other programs."
+about = "A PostgreSQL database that also understands places, maps and distances, for other programs. It stores points, lines and areas and can answer questions such as what lies within a given distance or inside a region. Map servers, GPS trackers and location apps use it."
 note = "It stays at version 17, because a newer one can't read the files of an older one."
 maker = "PostGIS"
 licence = "GPL-2.0"

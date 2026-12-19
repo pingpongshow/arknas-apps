@@ -1,6 +1,6 @@
 title = "AdGuard Home Sync"
 kind = "Server"
-about = "Copies the settings of one AdGuard Home to others, so that several DNS filters stay the same."
+about = "Copies the settings of one AdGuard Home to others, so that several DNS filters stay the same. It can sync general settings, filter lists, rewrites, blocked services, clients, DNS and DHCP settings, and each part can be turned off. It suits homes that run a second AdGuard Home as a backup and want both to block the same things."
 maker = "AdGuard Home Sync"
 packer = "LinuxServer.io"
 licence = "Apache-2.0"

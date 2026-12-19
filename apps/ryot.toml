@@ -1,6 +1,6 @@
 title = "Ryot"
 kind = "Media"
-about = "Tracks what you watch, read, play and listen to, and your workouts and body measurements, with progress, ratings and statistics, all on your own server."
+about = "Tracks what you watch, read, play and listen to, and your workouts and body measurements, with progress, ratings and statistics, all on your own server. It covers films, series, anime, manga, books, audiobooks, podcasts, music and games. History can be imported from Goodreads, Trakt, MyAnimeList, Audiobookshelf and others."
 note = "It is two containers that belong together: Ryot and its database. Make your account at the first visit; the first account is the administrator."
 show = ["ADMIN_TOKEN"]
 maker = "IgnisDa"

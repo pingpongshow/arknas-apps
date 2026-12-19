@@ -1,6 +1,6 @@
 title = "RDT Client"
 kind = "Downloads"
-about = "Sends torrents to Real-Debrid, AllDebrid or Premiumize and downloads the results to the server, and acts as qBittorrent for Sonarr and Radarr."
+about = "Sends torrents to Real-Debrid, AllDebrid or Premiumize and downloads the results to the server, and acts as qBittorrent for Sonarr and Radarr. TorBox, DebridLink and HIGHWAY work too, some also for Usenet files, and finished downloads can be unpacked. It needs a paid account with one of these services."
 note = "The first visit to its page makes the account. Set the download folder to /data/downloads."
 maker = "RDT Client"
 licence = "MIT"

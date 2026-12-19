@@ -1,6 +1,6 @@
 title = "Inkscape"
 kind = "Files"
-about = "The Inkscape vector drawing program, in a window in the browser."
+about = "The Inkscape vector drawing program, in a window in the browser. Inkscape is a free editor for logos, drawings, diagrams and other artwork that stays sharp at any size, using SVG as its main format. It has layers, paths, text on paths and gradients, and can import pictures and export PNG and other formats."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Inkscape"
 packer = "LinuxServer.io"

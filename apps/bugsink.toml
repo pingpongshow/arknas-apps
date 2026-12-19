@@ -1,6 +1,6 @@
 title = "Bugsink"
 kind = "Server"
-about = "Collects the errors of your programs through Sentry's client libraries, groups them into issues, and shows stack traces and alerts, on your own server."
+about = "Collects the errors of your programs through Sentry's client libraries, groups them into issues, and shows stack traces and alerts, on your own server. Each error comes with the full stack trace, local variables and request details. Because it speaks the Sentry protocol, existing apps only need a new address. It is a simpler, private alternative to a hosted error tracker."
 note = "It is two containers that belong together: Bugsink and its database. Sign in with the email address and password given here. Point the Sentry SDK of your programs at the address of a project."
 show = ["ADMIN_PASSWORD"]
 maker = "Bugsink"

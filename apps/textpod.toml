@@ -1,6 +1,6 @@
 title = "Textpod"
 kind = "Files"
-about = "Simple note taking in one big Markdown file on one page, with search, attachments and saved copies of web pages."
+about = "Simple note taking in one big Markdown file on one page, with search, attachments and saved copies of web pages. You type a note in the form and it is added to the file. Typing a slash starts a search, and a link that starts with a plus sign is saved as a local copy of the page. All notes stay in one plain file, easy to back up or read anywhere."
 note = "Its page has no password. All notes are in notes.md in its folder."
 maker = "freetonik"
 licence = "GPL-3.0"

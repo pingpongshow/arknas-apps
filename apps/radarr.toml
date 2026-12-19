@@ -1,6 +1,6 @@
 title = "Radarr"
 kind = "Downloads"
-about = "Keeps track of films and sorts them."
+about = "Keeps track of films and sorts them. It watches for films you want, finds releases through your indexers, sends them to your torrent or Usenet client, then renames and files them for Plex, Jellyfin or Emby. It can also replace a film with a better-quality copy when one appears."
 maker = "Radarr"
 licence = "GPL-3.0"
 source = "https://github.com/Radarr/Radarr"

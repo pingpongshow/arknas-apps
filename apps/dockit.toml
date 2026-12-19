@@ -1,6 +1,6 @@
 title = "Dockit"
 kind = "Server"
-about = "A shared start page for the tools your team opens, like Grafana, Proxmox or the wiki, organised by space, with link checks."
+about = "A shared start page for the tools your team opens, like Grafana, Proxmox or the wiki, organised by space, with link checks. Put the links in once and everyone finds them in the same place, instead of in scattered bookmarks and chat messages. It keeps everything in one file, with no database, and can be set as the browser start page."
 note = "Sign in as admin with the edit password."
 show = ["PORTAL_EDIT_PASSWORD"]
 maker = "rapha57"

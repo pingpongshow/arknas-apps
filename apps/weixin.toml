@@ -1,6 +1,6 @@
 title = "Weixin"
 kind = "Server"
-about = "Weixin (WeChat), Tencent's messaging app, in a window in the browser."
+about = "Weixin (WeChat), Tencent's messaging app, in a window in the browser. It runs the desktop program on the server so you can chat, call and share files from any browser tab. This is useful on computers where you cannot or would rather not install the app."
 note = "It isn't open source. Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Tencent"
 packer = "LinuxServer.io"

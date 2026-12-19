@@ -1,6 +1,6 @@
 title = "Bookshelf Traveller"
 kind = "Media"
-about = "A Discord bot for Audiobookshelf: plays audiobooks in voice channels, searches the library and does admin tasks, with a small dashboard."
+about = "A Discord bot for Audiobookshelf: plays audiobooks in voice channels, searches the library and does admin tasks, with a small dashboard. Listeners can pick a book and hear it together in a voice channel, with playback controls in Discord. By default only the owner can control it. It needs your own Discord bot and an Audiobookshelf token."
 note = "Needs a Discord bot of your own (token and client ID) and an Audiobookshelf API token."
 maker = "donkevlar"
 licence = "MIT"

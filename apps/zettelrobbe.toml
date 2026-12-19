@@ -1,6 +1,6 @@
 title = "Zettelrobbe"
 kind = "Files"
-about = "Tags, titles and sorts your Paperless-ngx documents with an AI model, and reads hard scans again with a vision model."
+about = "Tags, titles and sorts your Paperless-ngx documents with an AI model, and reads hard scans again with a vision model. On a schedule it picks up new documents and sets title, tags, correspondent, document type and custom fields. It keeps a snapshot of each document before changing it, so you can undo, and it works with cloud providers or a local model like Ollama."
 note = "The first visit opens a setup wizard; turn off remote setup below once it is done. It needs Paperless-ngx with an API token and an AI provider or a local model server such as Ollama."
 maker = "Admonstrator"
 licence = "MIT"

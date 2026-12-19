@@ -1,6 +1,6 @@
 title = "Webtop"
 kind = "Server"
-about = "A whole Linux desktop on the server, with a browser and programs, shown in your browser."
+about = "A whole Linux desktop on the server, with a browser and programs, shown in your browser. You can use it like a normal computer from any device: browse, edit files and install more programs. It is handy as a clean, separate desktop that keeps running when you close the tab."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "LinuxServer.io"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Electrum"
 kind = "Server"
-about = "Electrum, the light Bitcoin wallet, in a window in the browser."
+about = "Electrum, the light Bitcoin wallet, in a window in the browser. It is quick and uses little, because remote servers do the heavy parts of the Bitcoin network for it. A wallet can be recovered from its secret phrase, and an existing wallet file can be brought in."
 note = "Holds money once funded. Its page has no password; keep it on the home network, and back up the wallet in its folder."
 maker = "Electrum"
 packer = "ich777"

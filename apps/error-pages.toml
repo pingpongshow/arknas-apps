@@ -1,6 +1,6 @@
 title = "error-pages"
 kind = "Server"
-about = "Good-looking error pages (404, 502, 503 and others) for a reverse proxy such as Traefik, Nginx Proxy Manager, SWAG or Caddy, with several themes."
+about = "Good-looking error pages (404, 502, 503 and others) for a reverse proxy such as Traefik, Nginx Proxy Manager, SWAG or Caddy, with several themes. Each theme has its own look, and you can use your own templates too. It can also make the pages as static files instead of serving them."
 maker = "tarampampam"
 licence = "MIT"
 source = "https://github.com/tarampampam/error-pages"

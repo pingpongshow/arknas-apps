@@ -1,6 +1,6 @@
 title = "xyOps"
 kind = "Server"
-about = "Job scheduling, workflows and server monitoring in one, from the maker of Cronicle: scheduled and chained jobs, alerts, tickets, server metrics and snapshots, and plugins from its marketplace."
+about = "Job scheduling, workflows and server monitoring in one, from the maker of Cronicle: scheduled and chained jobs, alerts, tickets, server metrics and snapshots, and plugins from its marketplace. Visual workflows join jobs together, and when an alert fires it captures the state of the server at that moment. It suits anyone who wants their jobs and their servers watched from one place."
 note = "Sign in as admin with the password admin, then change it. This setup runs jobs on its own built-in worker; remote workers need a hostname they can reach, so see its hosting docs first."
 maker = "PixlCore"
 licence = "BSD-3-Clause"

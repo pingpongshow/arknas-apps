@@ -1,6 +1,6 @@
 title = "Duplicati"
 kind = "Files"
-about = "Encrypted backups of your files to another place or a cloud."
+about = "Encrypted backups of your files to another place or a cloud. Backups are incremental and compressed, run on a schedule and are set up from a web page. It can store them on S3, Backblaze B2, Google Drive, OneDrive, Dropbox, MEGA, SFTP, WebDAV and many more."
 show = ["DUPLICATI__WEBSERVICE_PASSWORD"]
 maker = "Duplicati"
 licence = "MIT"

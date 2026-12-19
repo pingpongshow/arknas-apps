@@ -1,6 +1,6 @@
 title = "Cross-seed Cleanup"
 kind = "Downloads"
-about = "Finds torrents kept only for cross-seeding and not hardlinked into your Sonarr or Radarr library, by comparing hardlink counts with qBittorrent, and tags them for removal."
+about = "Finds torrents kept only for cross-seeding and not hardlinked into your Sonarr or Radarr library, by comparing hardlink counts with qBittorrent, and tags them for removal. Normal no-hardlink checks fail once cross-seed is used, because cross-seeded torrents link to each other. Tagged torrents can then be removed in bulk to win back disk space."
 note = "Starts in dry run; set Dry run to false to tag torrents."
 maker = "mcreekmore"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "Poste.io"
 kind = "Server"
-about = "A whole mail server in one: sending, receiving, webmail, spam filter and antivirus, with an admin page."
+about = "A whole mail server in one: sending, receiving, webmail, spam filter and antivirus, with an admin page. It gets free certificates from Let's Encrypt and handles SPF and DKIM for your domain. Webmail is Roundcube, and phones and mail programs connect over IMAP, POP3 and SMTP."
 note = "The first visit to its page sets the domain and the administrator. Mail from the internet needs your own domain, its DNS records and port 25 open, which many home providers block."
 maker = "Analogic"
 licence = "Proprietary, free version"

@@ -1,6 +1,6 @@
 title = "dmOffice"
 kind = "Files"
-about = "An office suite in the browser: mail, calendar, contacts, tasks, notes and files, with its own CalDAV, CardDAV and WebDAV server, full-text search with text recognition, and encrypted storage for each person."
+about = "An office suite in the browser: mail, calendar, contacts, tasks, notes and files, with its own CalDAV, CardDAV and WebDAV server, full-text search with text recognition, and encrypted storage for each person. It also has a household inventory, a news reader for RSS feeds, a journal and document handling. An Android app and emergency access for trusted people round it out for families."
 note = "The first visit makes the admin account. Without a master key below it keeps one in its folder as master.key; losing the key means losing the data, so keep a copy."
 maker = "Taloan"
 licence = "AGPL-3.0"

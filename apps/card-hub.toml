@@ -1,6 +1,6 @@
 title = "Card-Hub"
 kind = "Home"
-about = "Manages a trading card or sports card collection: grading, live prices for Pokemon, Yu-Gi-Oh and Magic, decks, want lists and share links."
+about = "Manages a trading card or sports card collection: grading, live prices for Pokemon, Yu-Gi-Oh and Magic, decks, want lists and share links. Cards can be scanned with a webcam or phone, and their text is read and matched against live card databases. Each user who signs up gets a private collection with statuses and set checklists. Read-only links let you share a card, a want list or everything."
 note = "Sign in as admin with the password admin, then change it under Settings, Your Account."
 maker = "aon082910"
 licence = "MIT"

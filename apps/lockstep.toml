@@ -1,6 +1,6 @@
 title = "Lockstep"
 kind = "Games"
-about = "A tracker for Pokémon Nuzlocke runs, built around SoulLink for 2 to 4 players or solo: log catches route by route and see linked pairs."
+about = "A tracker for Pokémon Nuzlocke runs, built around SoulLink for 2 to 4 players or solo: log catches route by route and see linked pairs. When one Pokémon in a link dies, its partners are marked too, and the rules follow your game's generation. It covers every main game from Red and Blue to Scarlet and Violet plus many ROM hacks, and updates live on every device at the table."
 maker = "smiei"
 licence = "AGPL-3.0"
 source = "https://github.com/smiei/lockstep"

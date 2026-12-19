@@ -1,6 +1,6 @@
 title = "Emby Insights"
 kind = "Media"
-about = "A personal dashboard for Emby users: viewing statistics by genre, day and hour, watch history, what's new and what to watch next, made for phones."
+about = "A personal dashboard for Emby users: viewing statistics by genre, day and hour, watch history, what's new and what to watch next, made for phones. Users can also make media requests through Seerr and TMDB lists, and get push notices for new episodes and finished requests. It works alongside the Emby player, in English or German."
 note = "It has its own PostgreSQL and Redis inside. Users sign in with their Emby accounts."
 maker = "mrt187"
 licence = "MIT"

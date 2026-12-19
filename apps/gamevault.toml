@@ -1,6 +1,6 @@
 title = "GameVault"
 kind = "Games"
-about = "Your own game library server: put your DRM-free PC games in a folder, and friends browse, download and start them in the GameVault client for Windows."
+about = "Your own game library server: put your DRM-free PC games in a folder, and friends browse, download and start them in the GameVault client for Windows. It works like a private Steam for the games you own. The library is kept organized with covers and details for each game."
 note = "Register in the client; to make that account the admin, put its name below and restart."
 maker = "Phalcode"
 licence = "CC BY-NC-SA 4.0"

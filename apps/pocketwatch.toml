@@ -1,6 +1,6 @@
 title = "pocketwatch"
 kind = "Home"
-about = "Minimal time tracking: a one-click timer per client and activity, history with search and periods, edits, and PDF or CSV reports ready to invoice."
+about = "Minimal time tracking: a one-click timer per client and activity, history with search and periods, edits, and PDF or CSV reports ready to invoice. The timer keeps running after a page reload. It works on computers and phones and stores everything in two small files, which suits freelancers who bill by the hour."
 note = "Open its page. It has no sign-in, so keep it on the home network."
 maker = "winnicodes"
 licence = "MIT"

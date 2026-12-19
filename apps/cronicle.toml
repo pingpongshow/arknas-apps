@@ -1,6 +1,6 @@
 title = "Cronicle"
 kind = "Server"
-about = "Runs scheduled jobs from a page, like cron with history, live logs, retries, chains and notifications."
+about = "Runs scheduled jobs from a page, like cron with history, live logs, retries, chains and notifications. Jobs can be timed on any schedule, sorted into categories and run on one or more servers. The page shows what is running now, past results and how long each job took, which makes it easier than editing crontab files by hand."
 note = "Sign in as admin with the password admin, then change it."
 maker = "Cronicle"
 packer = "docker-cronicle"

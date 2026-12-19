@@ -1,6 +1,6 @@
 title = "Seerr"
 kind = "Downloads"
-about = "Lets the family wish for films and series."
+about = "Lets the family wish for films and series. Everyone signs in with their Jellyfin, Plex or Emby account, searches for a title and asks for it, single seasons included. Approved requests go straight to Sonarr or Radarr, and it knows what is already in the library."
 maker = "Seerr"
 licence = "MIT"
 source = "https://github.com/seerr-team/seerr"

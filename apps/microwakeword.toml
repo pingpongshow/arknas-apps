@@ -1,6 +1,6 @@
 title = "microWakeWord Trainer"
 kind = "Home"
-about = "Trains custom microWakeWord wake-word models for voice assistants, with a web recorder and trainer."
+about = "Trains custom microWakeWord wake-word models for voice assistants, with a web recorder and trainer. You pick a phrase, record samples, train it and compare versions before copying the result to your voice satellites. It can also train openWakeWord and NanoWakeWord models, and recordings of false wakes help make the next model more accurate."
 note = "Needs an Nvidia card and the Nvidia driver plugin. Downloads models and datasets on the first training run."
 maker = "TaterTotterson"
 licence = "AGPL-3.0"

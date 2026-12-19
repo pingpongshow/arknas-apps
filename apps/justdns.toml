@@ -1,6 +1,6 @@
 title = "JustDNS"
 kind = "Server"
-about = "A filtering DNS resolver for your whole network: blocks ads, trackers and malware, with a privacy dashboard of which companies each device contacts."
+about = "A filtering DNS resolver for your whole network: blocks ads, trackers and malware, with a privacy dashboard of which companies each device contacts. Point your router at it and every lookup passes through one place. Your block lists decide what is stopped, the rest is answered by resolvers you choose over an encrypted connection, and a world map shows where answers lead."
 note = "Open the HTTPS port; a first-run wizard sets up the admin account. Keep the keys folder in your backups."
 maker = "bonderaustriaat"
 licence = "AGPL-3.0"

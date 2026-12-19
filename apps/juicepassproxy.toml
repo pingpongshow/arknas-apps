@@ -1,6 +1,6 @@
 title = "JuicePass Proxy"
 kind = "Home"
-about = "Sits between an Enel X JuiceBox car charger and its cloud server, and publishes the charger's data to MQTT for Home Assistant."
+about = "Sits between an Enel X JuiceBox car charger and its cloud server, and publishes the charger's data to MQTT for Home Assistant. The charger shows up in Home Assistant on its own through MQTT discovery. The Enel X Way app keeps working, since the proxy still passes traffic on to the cloud."
 note = "The JuiceBox must send its UDP traffic to this server instead of Enel X's (by local DNS or by setting it with Update UDPC). Needs an MQTT broker."
 maker = "JuiceRescue"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "zurg"
 kind = "Media"
-about = "Serves your Real-Debrid library as a WebDAV folder, with a dashboard; mounted with rclone, Plex, Jellyfin, Emby and Infuse read it like a normal drive."
+about = "Serves your Real-Debrid library as a WebDAV folder, with a dashboard; mounted with rclone, Plex, Jellyfin, Emby and Infuse read it like a normal drive. Your films and shows are sorted into folders, so media servers can add them next to your local media. Infuse can read the WebDAV folder directly."
 note = "Needs a Real-Debrid account and API token. Mount its WebDAV (port 10004, /dav) with rclone to use it in a media server. Free to use; its source isn't public."
 maker = "debridmediamanager"
 licence = "Proprietary, free"

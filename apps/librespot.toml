@@ -1,6 +1,6 @@
 title = "librespot"
 kind = "Media"
-about = "librespot makes the server a Spotify Connect speaker: pick it in the Spotify app and it plays through the server's sound card or USB DAC."
+about = "librespot makes the server a Spotify Connect speaker: pick it in the Spotify app and it plays through the server's sound card or USB DAC. It turns a server near your stereo into a Spotify receiver, with no extra device needed. It needs a Spotify Premium account."
 note = "Uses host networking, which Spotify Connect needs for the app to find it. Needs Spotify Premium."
 maker = "GioF71"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "suba"
 kind = "Media"
-about = "Fixes out-of-sync subtitles across a video library: listens for speech in each film, follows drift, cuts and ad breaks, and moves subtitle lines to match, in any language."
+about = "Fixes out-of-sync subtitles across a video library: listens for speech in each film, follows drift, cuts and ad breaks, and moves subtitle lines to match, in any language. It handles subtitles that are late by seconds or minutes, made for a release at a different speed, or for a cut with scenes removed, where no single shift would fix the whole film."
 note = "No web page. It goes through the media folder at start and again every 24 hours, fixing subtitle files in place and keeping the originals as .unsynced files."
 maker = "xy3"
 licence = "Apache-2.0"

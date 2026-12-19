@@ -1,6 +1,6 @@
 title = "External IP"
 kind = "Server"
-about = "Looks up the home connection's public IP address on a schedule with dig (OpenDNS, Cloudflare or Google), logs it, and can send a Pushover notice when it changes."
+about = "Looks up the home connection's public IP address on a schedule with dig (OpenDNS, Cloudflare or Google), logs it, and can send a Pushover notice when it changes. It can also ask ipify over HTTPS instead, and send notices through Apprise to many other services. Useful when your provider changes your address now and then."
 maker = "xavier-hernandez"
 licence = "MIT"
 source = "https://github.com/xavier-hernandez/docker-external-ip"

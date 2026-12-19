@@ -1,6 +1,6 @@
 title = "HA Login Approval"
 kind = "Home"
-about = "Passwordless sign-in approved from a Home Assistant push notification on your phone; works as an OIDC identity provider for ZITADEL, Keycloak, Authentik and others."
+about = "Passwordless sign-in approved from a Home Assistant push notification on your phone. You type your email, get a notification with Approve and Reject buttons, and one tap signs you in. It works as an OIDC identity provider for ZITADEL, Keycloak, Authentik and other systems that accept an outside login provider."
 note = "Needs Home Assistant with its phone app, a long-lived access token, and an identity provider reached over HTTPS."
 maker = "Nebur692"
 licence = "MIT"

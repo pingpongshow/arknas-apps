@@ -1,6 +1,6 @@
 title = "PlexIPTV"
 kind = "Media"
-about = "Makes an IPTV subscription show up as live TV in Plex by acting as an HDHomeRun tuner: give it m3u playlists or Xtream accounts, and it filters, renames and numbers the channels."
+about = "Makes an IPTV subscription show up as live TV in Plex by acting as an HDHomeRun tuner: give it m3u playlists or Xtream accounts, and it filters, renames and numbers the channels. It serves a TV guide with logos and keeps a copy of the playlist for when the provider is down. Streams pass through it, so several people can watch on a line that allows one viewer."
 note = "Set up the playlists on its dashboard, then add it in Plex as a tuner at this server's address and port 1234."
 maker = "xiaodoudou"
 licence = "Apache-2.0"

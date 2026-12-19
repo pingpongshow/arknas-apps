@@ -1,6 +1,6 @@
 title = "Slink"
 kind = "Media"
-about = "Hosts and shares pictures: upload, get short and private links, collections, tags, an API and ShareX uploads."
+about = "Hosts and shares pictures: upload, get short and private links, collections, tags, an API and ShareX uploads. Shares are private by default and can have a password, so only people with the link see a picture. Handy for sharing photos with family or screenshots for blogs and bug reports."
 note = "The administrator below is made at the first start. Its address below must match how its page is opened, or sign-in fails."
 show = ["ADMIN_PASSWORD"]
 maker = "Andrii Kryvoviaz"

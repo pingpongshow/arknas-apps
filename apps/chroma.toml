@@ -1,6 +1,6 @@
 title = "Chroma"
 kind = "Server"
-about = "A vector database for AI programs, which finds texts that are alike by their meaning."
+about = "A vector database for AI programs, which finds texts that are alike by their meaning. Programs store documents with their embeddings and later ask for the most similar ones, which is the basis of many retrieval and AI-memory tools. Its interface is small and easy to use from Python and JavaScript. It has no page of its own."
 note = "It has no page; programs use its interface."
 maker = "Chroma"
 licence = "Apache-2.0"

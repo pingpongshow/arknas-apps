@@ -1,6 +1,6 @@
 title = "MeshMonitor"
 kind = "Home"
-about = "Monitors off-grid mesh radio networks, Meshtastic, MeshCore and MQTT, from one dashboard: node map, channels and messages, telemetry, reports, and a virtual node for phone apps."
+about = "Monitors off-grid mesh radio networks, Meshtastic, MeshCore and MQTT, from one dashboard: node map, channels and messages, telemetry, reports, and a virtual node for phone apps. Nodes from all sources share one map, and the node list shows signal, power, hops and when each was last heard. Lists can be filtered, sorted and exported."
 note = "Sign in as admin with password changeme and change it at once. Add your radio under Dashboard, Sources; network-connected radios work directly."
 maker = "Yeraze"
 licence = "BSD-3-Clause"

@@ -1,6 +1,6 @@
 title = "Koffan"
 kind = "Home"
-about = "A shared grocery list for families and households: sections, quick adding, live sync between phones, item history, and optional accounts and workspaces."
+about = "A shared grocery list for families and households: sections, quick adding, live sync between phones, item history, and optional accounts and workspaces. It is small and fast, made for couples and families so everyone knows what is still to buy. It can be added to a phone's home screen and used like an app."
 note = "Sign in with the password set below. With accounts turned on, that password belongs to the first admin, named admin. If sign-in fails over plain HTTP, set the mode to development."
 maker = "PanSalut"
 licence = "MIT with Commons Clause"

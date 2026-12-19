@@ -1,6 +1,6 @@
 title = "Stremio"
 kind = "Media"
-about = "The Stremio web player and streaming server together, to watch from add-ons in the browser."
+about = "The Stremio web player and streaming server together, to watch from add-ons in the browser. Stremio streams films and shows through the add-ons you choose, and this bundle adds FFmpeg so the server can convert video when needed. Player and server share one page, so nothing has to be installed on the device you watch on."
 note = "Its page has no password."
 maker = "Stremio"
 packer = "stremio-docker"

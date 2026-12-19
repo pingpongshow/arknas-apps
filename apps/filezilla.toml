@@ -1,6 +1,6 @@
 title = "FileZilla"
 kind = "Files"
-about = "Copies files to and from FTP and SFTP servers, the whole FileZilla program shown as a window in the browser."
+about = "Copies files to and from FTP and SFTP servers, the whole FileZilla program shown as a window in the browser. FileZilla is a graphical file transfer tool that also handles FTPS, with a site manager and transfer queue. Running it on the server lets large transfers go on while your own computer is off."
 note = "Its page has no password unless set with the variables below."
 maker = "FileZilla"
 packer = "jlesage"

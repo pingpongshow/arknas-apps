@@ -1,6 +1,6 @@
 title = "Signal REST API"
 kind = "Server"
-about = "Lets programs, such as Home Assistant, send and receive Signal messages through a web interface."
+about = "Lets programs, such as Home Assistant, send and receive Signal messages through a web interface. Messages and attachments can go to one person, several people or a group. Link it to your phone as an extra device, or register a number of its own, and get alerts from your server on Signal."
 note = "Link it to Signal on your phone: open /v1/qrcodelink?device_name=arknas at its address and scan the code in Signal, Settings, Linked devices. It has no password, so only use it at home."
 maker = "signal-cli-rest-api"
 licence = "MIT"

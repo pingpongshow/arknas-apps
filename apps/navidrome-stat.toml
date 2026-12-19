@@ -1,6 +1,6 @@
 title = "Navidrome Stat"
 kind = "Media"
-about = "Listening statistics for Navidrome: rankings, trends, heatmaps and monthly or yearly reviews, across clients and several servers."
+about = "Listening statistics for Navidrome: rankings, trends, heatmaps and monthly or yearly reviews, across clients and several servers. It records what is playing, for how long and on which client, and keeps that history on your server. Rankings of artists, albums and tracks can be filtered by date, server and user, and the reviews show streaks and rising artists."
 note = "Sign in with the admin token below. More servers can be added under Settings, Connections."
 show = ["STATS_API_TOKEN"]
 maker = "StepaniaH"

@@ -1,6 +1,6 @@
 title = "LivePoster"
 kind = "Media"
-about = "Shows the poster of what is playing on Plex, Jellyfin or Kaleidescape on a screen, and a slideshow of your library when nothing plays."
+about = "Shows the poster of what is playing on Plex, Jellyfin or Kaleidescape on a screen, with a progress bar, and a slideshow of your library when nothing plays. It is meant for a screen in a home theatre. A management page lets you review and correct posters and details."
 note = "It needs a TMDb API key and read token. Fill in only the systems you use."
 maker = "DrGonzo65"
 licence = "MIT"

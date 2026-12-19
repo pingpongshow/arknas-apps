@@ -1,6 +1,6 @@
 title = "NeXroll"
 kind = "Media"
-about = "Manages the pre-roll clips Plex and Jellyfin play before a film: categories, schedules for holidays and seasons, and trailers."
+about = "Manages the pre-roll clips Plex and Jellyfin play before a film: categories, schedules for holidays and seasons, and trailers. Intros, trailers and welcome screens can be put together into sequences for a cinema-style start. It also works with Emby and rotates clips by itself so movie nights stay fresh."
 note = "Connections can be set below or later on its page."
 maker = "JFLXCLOUD"
 licence = "MIT"

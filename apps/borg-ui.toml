@@ -1,6 +1,6 @@
 title = "Borg UI"
 kind = "Files"
-about = "Makes and manages Borg backups from a page: repositories, schedules, browsing and restoring, and notifications."
+about = "Makes and manages Borg backups from a page: repositories, schedules, browsing and restoring, and notifications. Repositories can be local or on other machines over SSH and SFTP, and a dashboard shows their health, activity and storage. Backups show live progress, and hooks can run before and after them. Notifications can go to many services through Apprise."
 note = "Sign in as admin with the password admin123, then change it."
 maker = "Borg UI"
 licence = "AGPL-3.0"

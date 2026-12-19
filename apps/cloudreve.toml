@@ -1,6 +1,6 @@
 title = "Cloudreve"
 kind = "Files"
-about = "A cloud drive for many users on top of local folders or cloud storage, with sharing, previews, WebDAV and offline downloads."
+about = "A cloud drive for many users on top of local folders or cloud storage, with sharing, previews, WebDAV and offline downloads. Files can live on local disks, S3-compatible storage, OneDrive and other providers, and uploads go straight to the storage. It can pack, unpack and preview archives, and hands background downloads to Aria2 or qBittorrent."
 note = "The first account made on its page is the administrator."
 maker = "Cloudreve"
 licence = "GPL-3.0"

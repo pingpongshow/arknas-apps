@@ -1,6 +1,6 @@
 title = "Babel"
 kind = "Media"
-about = "Finds episodes in your library that only have subtitles, not a dub in your language, and has Sonarr search for dubbed versions; made with anime in mind."
+about = "Finds episodes in your library that only have subtitles, not a dub in your language, and has Sonarr search for dubbed versions; made with anime in mind. It checks the audio tracks with Plex or ffprobe and follows each upgrade from search to import. Searches are rate-limited, and stuck imports in Sonarr's queue can be pushed through."
 note = "Give it Sonarr and Plex or Jellyfin; it can also work with a media server alone. Mount the media at the same path Sonarr uses, or set the path prefix."
 maker = "TheRealShadoh"
 licence = "MIT"

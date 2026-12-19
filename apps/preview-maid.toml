@@ -1,6 +1,6 @@
 title = "Preview Maid"
 kind = "Media"
-about = "Finds items in a Plex library that lack preview thumbnails, and optionally intro, credits, ad markers or voice activity, and has Plex make them, on a schedule."
+about = "Finds items in a Plex library that lack preview thumbnails, and optionally intro, credits, ad markers or voice activity, and has Plex make them, on a schedule. It can run once a day at a set time or as a one-off job. This fills gaps Plex left, so seeking previews and Skip Intro work across your library."
 note = "Signs in to your Plex server with its token."
 maker = "fletchto99"
 licence = "MIT"

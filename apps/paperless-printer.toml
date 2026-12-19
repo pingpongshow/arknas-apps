@@ -1,6 +1,6 @@
 title = "Paperless Printer"
 kind = "Files"
-about = "A printer at home that saves every job as a PDF in a folder: phones, tablets and computers find it by AirPrint and print to it, ready for Paperless-ngx or any other folder watcher."
+about = "A printer at home that saves every job as a PDF in a folder: phones, tablets and computers find it by AirPrint and print to it. The PDFs can land straight in the inbox folder of Paperless-ngx or any other folder watcher. It works from iPhone, Mac, Windows, Android and Linux, and names each file after the document's title."
 note = "It gets an address of its own at home, because AirPrint finds printers by multicast. Its admin pages sign in as admin with the password made up below."
 show = ["CUPS_ADMIN_PASSWORD"]
 maker = "jak"

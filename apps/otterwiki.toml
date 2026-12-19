@@ -1,6 +1,6 @@
 title = "An Otter Wiki"
 kind = "Files"
-about = "A small wiki written in Markdown and kept in git, with page history, attachments and a sidebar."
+about = "A small wiki written in Markdown and kept in git, with page history, attachments and a sidebar. The editor highlights Markdown and supports tables, footnotes, alerts and Mermaid diagrams. Every change is tracked, and the wiki's content can be cloned and pushed with git. It has a dark mode and user accounts."
 note = "The first account made becomes the administrator."
 maker = "Ralph Thesen"
 licence = "MIT"

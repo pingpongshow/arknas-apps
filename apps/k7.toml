@@ -1,6 +1,6 @@
 title = "K7"
 kind = "Media"
-about = "A media server for films, series and music: apps for web, Android, TV and Windows, transcoding, discovery and requests, playlists, stats, watching together, and federation with a friend's server."
+about = "A media server for films, series and music, with apps for the web, Android, TV and Windows. It transcodes when a device needs it and has discovery and requests built in, so users can ask for new titles. Playlists, stats, watching together and federation with a friend's K7 server round it out."
 note = "It is two containers that belong together: K7 and its database. On first start its log prints a setup token; open its page, make the admin account with it, then add libraries under /media."
 maker = "kaybi-gh"
 licence = "AGPL-3.0"

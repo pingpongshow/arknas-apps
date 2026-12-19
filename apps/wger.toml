@@ -1,6 +1,6 @@
 title = "wger"
 kind = "Home"
-about = "Tracks workouts, routines, weight and nutrition: plan training with a large exercise list, log sets, and count calories from a food database; with phone apps that work offline."
+about = "Tracks workouts, routines, weight and nutrition: plan training with a large exercise list, log sets, and count calories from a food database. Routines can raise weights on their own over time, and a photo gallery shows your progress. Phone apps for Android and iOS connect to it and work offline."
 note = "It is seven containers that belong together: wger, its job worker and scheduler, nginx, PowerSync for the phone apps' offline mode, Postgres and Redis. Sign in as admin with the password shown after install; the first start downloads exercises and foods and takes several minutes."
 show = ["ADMIN_PASSWORD"]
 maker = "wger project"

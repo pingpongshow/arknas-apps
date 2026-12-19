@@ -1,6 +1,6 @@
 title = "Sshwifty"
 kind = "Server"
-about = "An SSH and Telnet client in the browser, to reach your servers from anywhere."
+about = "An SSH and Telnet client in the browser, to reach your servers from anywhere. Nothing has to be installed on the computer or phone you use: open its page, pick a host and work in the terminal. It suits reaching machines on the home network from a device where you cannot install an SSH program."
 note = "Anyone with the password below can use it to reach any computer it can reach."
 show = ["SSHWIFTY_SHAREDKEY"]
 maker = "Sshwifty"

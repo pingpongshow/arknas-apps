@@ -1,6 +1,6 @@
 title = "Sharesight MCP"
 kind = "Server"
-about = "A Model Context Protocol server that lets AI assistants read your Sharesight portfolios: holdings, trades, payouts, performance and tax reports."
+about = "A Model Context Protocol server that lets AI assistants read your Sharesight portfolios: holdings, trades, payouts, performance and tax reports. Ask an assistant such as Claude about your portfolio in plain words, and it looks up the answer in your account. It uses Sharesight's own API, which may need a specific plan."
 note = "Needs a Sharesight API client ID and secret. MCP clients connect to port 3102 with the access token set here."
 show = ["MCP_AUTH_TOKEN"]
 maker = "lethek"

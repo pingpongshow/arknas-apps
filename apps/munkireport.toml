@@ -1,6 +1,6 @@
 title = "MunkiReport"
 kind = "Server"
-about = "Collects reports from the Macs you manage (hardware, disks, software, security, Munki installs and more) and shows them on one page."
+about = "Collects reports from the Macs you manage (hardware, disks, software, security, Munki installs and more) and shows them on one page. It works on its own or alongside Munki, Jamf and other Mac management tools. Dashboards can be customised and extra modules add more kinds of reports, and Macs only send updates when something has changed."
 note = "Sign in as admin with the password made up below. Macs report to it through the MunkiReport client, installed from its page."
 show = ["ADMIN_PASSWORD"]
 maker = "MunkiReport"

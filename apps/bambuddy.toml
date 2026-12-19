@@ -1,6 +1,6 @@
 title = "Bambuddy"
 kind = "Home"
-about = "Runs Bambu Lab 3D printers on your own network without the cloud: live status and camera, print queue, files, slicing, filament stock, history and alerts."
+about = "Runs Bambu Lab 3D printers on your own network without the cloud: live status and camera, print queue, files, slicing, filament stock, history and alerts. It suits one printer as well as a whole print farm. Every print is archived with its details, so you can look back at what was printed and repeat it."
 note = "Uses the server's own network, as its docs require for finding printers. Turn on Developer Mode (LAN) on the printers."
 maker = "maziggy"
 licence = "AGPL-3.0"

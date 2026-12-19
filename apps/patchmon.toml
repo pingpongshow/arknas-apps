@@ -1,6 +1,6 @@
 title = "PatchMon"
 kind = "Server"
-about = "Keeps track of package updates on your Linux servers: a small agent on each one reports pending and security updates, repositories and Docker containers to one dashboard, with remote shell access in the browser."
+about = "Keeps track of package updates on your Linux servers: a small agent on each one reports pending and security updates, repositories and Docker containers to one dashboard, with remote shell access in the browser. Agents only connect outwards, so monitored hosts need no open ports. Agents also exist for FreeBSD and Windows."
 note = "It is four containers that belong together: PatchMon, its database, a cache and a remote-desktop helper. Make the first admin at the first visit, then add hosts; each gets an install command for its agent, which needs to reach this server's port."
 maker = "PatchMon"
 licence = "AGPL-3.0"

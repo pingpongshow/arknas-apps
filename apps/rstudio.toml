@@ -1,6 +1,6 @@
 title = "RStudio Server"
 kind = "Server"
-about = "Writes and runs R for statistics and charts in the browser, with the RStudio editor."
+about = "Writes and runs R for statistics and charts in the browser, with the RStudio editor. It is the full RStudio Server, with a console, script editor, plots, and the packages you install kept between visits. The R version is fixed per release, so results stay the same over time."
 note = "Sign in as rstudio with the password below."
 show = ["PASSWORD"]
 maker = "Posit"

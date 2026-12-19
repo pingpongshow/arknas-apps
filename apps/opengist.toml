@@ -1,6 +1,6 @@
 title = "Opengist"
 kind = "Files"
-about = "Your own pastebin for code, like GitHub Gist, kept in Git, with search, embeds and clone over SSH or HTTP."
+about = "Your own pastebin for code, like GitHub Gist, kept in Git, with search, embeds and clone over SSH or HTTP. Snippets can be public, unlisted or private, with syntax highlighting, Markdown, topics and a full revision history. Others can like and fork snippets, and sign-in through GitHub, GitLab, Gitea or OpenID Connect is possible."
 note = "The first account made on its page is the administrator."
 maker = "Opengist"
 licence = "AGPL-3.0"

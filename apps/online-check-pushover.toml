@@ -1,6 +1,6 @@
 title = "Online Check (Pushover)"
 kind = "Server"
-about = "Pings a host name or address on a schedule and sends a Pushover message when it goes offline."
+about = "Pings a host name or address on a schedule and sends a Pushover message when it goes offline. Run it at home to hear when a site goes down, or on another machine to learn when your own server stops answering. The interval, timeout and retry wait can all be set."
 note = "The project states no licence."
 maker = "ich777"
 licence = "No licence given"

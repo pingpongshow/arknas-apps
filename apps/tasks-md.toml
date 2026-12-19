@@ -1,6 +1,6 @@
 title = "Tasks.md"
 kind = "Home"
-about = "A task board whose cards are plain Markdown files in folders, so they stay readable and easy to back up."
+about = "A task board whose cards are plain Markdown files in folders, so they stay readable and easy to back up. Cards sit in lanes and can carry tags, and the page has light and dark themes that follow the system. It can be installed on a phone as a web app and comes in several languages."
 note = "Its page has no password."
 maker = "Tasks.md"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Nexterm"
 kind = "Server"
-about = "Manages servers from the browser: SSH terminals, VNC and RDP desktops, file transfer, snippets and scripts, with users, two-factor sign-in and an optional AI helper."
+about = "Manages servers from the browser: SSH terminals, VNC and RDP desktops, file transfer, snippets and scripts, with users, two-factor sign-in and an optional AI helper. Files move over SFTP, and it can deploy Docker apps and manage Proxmox containers and virtual machines. Users and servers can be split into organisations, and single sign-on works through OIDC."
 note = "Make the administrator at the first visit."
 maker = "Mathias Wagner"
 licence = "MIT"

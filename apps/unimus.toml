@@ -1,6 +1,6 @@
 title = "Unimus"
 kind = "Server"
-about = "Backs up the settings of switches, routers and firewalls of many makes, tells you what changed, and runs commands on them."
+about = "Backs up the settings of switches, routers and firewalls of many makes, tells you what changed, and runs commands on them. Backups run on a schedule, and differences between versions are shown side by side. A free licence covers up to 5 devices."
 note = "Its page asks for a licence key at the first visit; a free key for up to 5 devices comes from unimus.net."
 maker = "Unimus"
 packer = "docker-unimus"

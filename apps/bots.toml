@@ -1,6 +1,6 @@
 title = "Bots"
 kind = "Server"
-about = "Watches product prices and stock, websites and servers: price-drop and back-in-stock alerts, uptime, response time, DNS and TLS expiry, with history and alerts to Discord, Gotify, Pushover, Telegram, email or webhooks."
+about = "Watches product prices and stock, websites and servers: price-drop and back-in-stock alerts, uptime, response time, DNS and TLS expiry, with history and alerts to Discord, Gotify, Pushover, Telegram, email or webhooks. Price changes are confirmed twice before an alert, to avoid false alarms. Uptime checks draw latency graphs and confirm outages. It brings shop watching and site monitoring into one page."
 note = "Its page has no login."
 maker = "DotumZane"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "TorBox Client"
 kind = "Downloads"
-about = "Lets Sonarr and Radarr use TorBox as a download client: it acts like qBittorrent, has TorBox fetch the release, then downloads the files to your server."
+about = "Lets Sonarr and Radarr use TorBox as a download client, in the same way rdt-client works for Real-Debrid. It acts like qBittorrent, hands each release to TorBox to fetch in the cloud, then downloads the finished files to your server. Progress stays below full until the files are on disk, so nothing is imported early."
 note = "Needs a TorBox account and API key. In Sonarr and Radarr add it as a qBittorrent client with the name and password set here."
 show = ["QBIT_PASS"]
 maker = "devblaze"

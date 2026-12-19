@@ -1,6 +1,6 @@
 title = "Ente Photos"
 kind = "Media"
-about = "End-to-end encrypted photo and video storage with albums, sharing, face and object search on the device, and apps for phones and computers; this is your own Ente server."
+about = "End-to-end encrypted photo and video storage with albums, sharing, face and object search on the device, and apps for phones and computers; this is your own Ente server. It is an alternative to Google Photos and Apple Photos, with phone apps that back up your pictures by themselves. Only your devices can read your photos, and the code has been audited from outside."
 note = "It is five containers that belong together: the Ente server, the web app, its database, object storage and a one-time step that makes the storage buckets. Make your account on the web page; the verification code is in the log of ente_museum. In the phone apps, tap the first screen seven times and enter http://server-address:8156 as the server. Uploads go straight to port 3201, so that port has to be reachable too."
 maker = "Ente"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Tado Assistant"
 kind = "Home"
-about = "Watches a tado° heating system: sets home or away from the phones' presence, and turns heating off in rooms where it detects an open window."
+about = "Watches a tado° heating system: sets home or away from the phones' presence, and turns heating off in rooms where it detects an open window. It is a free stand-in for tado's paid Auto-Assist service. How long a window counts as open can be set, and several tado accounts can be handled at once."
 note = "Signs in to your tado° account. Settings it learns are kept in its folder."
 maker = "Brainic"
 licence = "GPL-3.0"

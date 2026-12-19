@@ -1,6 +1,6 @@
 title = "Immich Folio"
 kind = "Media"
-about = "Turns chosen Immich albums into a public photo portfolio, acting as a proxy so your Immich server is never exposed: album pages, password-protected client galleries, proofing and downloads."
+about = "Turns chosen Immich albums into a public photo portfolio, acting as a proxy so your Immich server is never exposed: album pages, password-protected client galleries, proofing and downloads. You pick from many grid and hero layouts, and photos open in a full-screen viewer. It suits photographers who keep their work in Immich and want to show it."
 note = "Open /install first; the setup token is in its log. Needs an Immich server and API key."
 maker = "phareworks"
 licence = "MIT"

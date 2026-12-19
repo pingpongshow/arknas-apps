@@ -1,6 +1,6 @@
 title = "diyHue"
 kind = "Home"
-about = "Acts as a Philips Hue bridge, so the Hue app, Hue Sync and voice assistants control lights and sensors of other makes."
+about = "Acts as a Philips Hue bridge, so the Hue app, Hue Sync and voice assistants control lights and sensors of other makes. Lights and sensors from many brands and DIY builds can be brought into one system. It needs no cloud connection and runs comfortably on small hardware."
 note = "It gets an address of its own at home, because Hue apps look for a bridge only at ports 80 and 443. Sign in to its page as admin@diyhue.org with the password shown after install."
 show = ["ADMIN_PASSWORD"]
 maker = "diyHue"

@@ -1,6 +1,6 @@
 title = "SoulSync"
 kind = "Media"
-about = "A music discovery and collection manager that keeps Spotify, Tidal, YouTube and other playlists in sync with your library, fetching missing tracks from Soulseek, streaming services, torrents or Usenet, and serving it all through its own player and a Subsonic API."
+about = "A music discovery and collection manager that keeps Spotify, Tidal, YouTube and other playlists in sync with your library. Missing tracks are fetched from Soulseek, streaming services, torrents or Usenet, checked, tagged and filed. It plays everything in its own player and an Android app, and offers a Subsonic API for other music apps."
 note = "Open its page; first-run setup finds your media server and download clients. Its music folder is /app/downloads for new downloads; mount your library where its settings point. Ports 8888 and 8889 are for Spotify and Tidal sign-in callbacks; 8443 is for its phone app."
 maker = "Nezreka"
 licence = "MIT"

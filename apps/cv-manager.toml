@@ -1,6 +1,6 @@
 title = "CV Manager"
 kind = "Files"
-about = "Keeps your CV in one place with several versions, a clean template you can style, PDF export, and a read-only public page."
+about = "Keeps your CV in one place with several versions, a clean template you can style, PDF export, and a read-only public page. You edit the content once and keep separate versions for different jobs. The public page lets others read your CV online without being able to change it."
 note = "Its edit page on port 3000 has no password, so only use it at home; port 3001 is the read-only public page."
 maker = "vincentmakes"
 licence = "MIT"

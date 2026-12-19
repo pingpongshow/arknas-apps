@@ -1,6 +1,6 @@
 title = "tModLoader server"
 kind = "Games"
-about = "A server for Terraria with mods from the Steam Workshop, such as Calamity, for you and your friends."
+about = "A server for Terraria with mods from the Steam Workshop, such as Calamity, for you and your friends. Mods are fetched by their Workshop numbers, the world is saved on a schedule, and the server shuts down cleanly so no progress is lost. It follows tModLoader's releases to stay up to date."
 note = "The game files and mods are downloaded at the first start and can be large. List mods by their Workshop numbers below."
 show = ["TMOD_PASS"]
 maker = "tModLoader"

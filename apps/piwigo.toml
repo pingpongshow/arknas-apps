@@ -1,6 +1,6 @@
 title = "Piwigo"
 kind = "Media"
-about = "A photo gallery on the web, with albums, tags, rights for each album and apps for phones."
+about = "A photo gallery on the web, with albums, tags, rights for each album and apps for phones. It suits families, clubs and organisations that share large photo collections with many visitors. Themes and plugins change its look and add features."
 note = "It is two containers that belong together: Piwigo and its database. At the first visit give the database: host database, user piwigo, database piwigo, and the password PASSWORD from this group's settings."
 maker = "Piwigo"
 packer = "LinuxServer.io"

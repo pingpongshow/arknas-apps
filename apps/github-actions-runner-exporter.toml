@@ -1,6 +1,6 @@
 title = "GitHub Actions Runner Exporter"
 kind = "Server"
-about = "Exports the state of GitHub Actions self-hosted runners (online, busy) to Prometheus, with CI health, pull request counts, Dependabot alerts and job queue times."
+about = "Exports the state of GitHub Actions self-hosted runners (online, busy) to Prometheus, with CI health, pull request counts, Dependabot alerts and job queue times. CI status is tracked per workflow, so one failing workflow cannot hide behind another that passed. It fills a gap, since GitHub does not offer these numbers as metrics itself."
 note = "Needs a GitHub token that can read the organisation's runners."
 maker = "drumandbytes"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Manyfold"
 kind = "Files"
-about = "Organises your 3D print files: previews of models, tags, collections and creators, and finds the ones already on disk."
+about = "Organises your 3D print files: previews of models, tags, collections and creators, and finds the ones already on disk. Models show as 3D previews in the browser, so you can see what a file is before you print it. It suits anyone with a growing folder of STL and 3MF files, and collections can be shared with others."
 note = "The first visit to its page makes the administrator; then add /models as a library."
 maker = "Manyfold"
 licence = "AGPL-3.0"

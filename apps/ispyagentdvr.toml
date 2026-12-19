@@ -1,6 +1,6 @@
 title = "Agent DVR"
 kind = "Home"
-about = "Video surveillance for IP cameras and webcams: records on motion, detects people and objects, sends alerts and shows live and recorded video in the browser."
+about = "Video surveillance for IP cameras and webcams: records on motion, detects people and objects, sends alerts and shows live and recorded video in the browser. It works with a very wide range of camera brands. Use on your own network is free, while viewing from outside and some extras need a subscription."
 note = "Free on your own network; remote access and some features need a paid subscription. WebRTC uses UDP 50000 to 50100."
 maker = "iSpyConnect"
 packer = "doitandbedone"

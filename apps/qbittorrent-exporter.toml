@@ -1,6 +1,6 @@
 title = "qBittorrent Exporter"
 kind = "Server"
-about = "Gives Prometheus the numbers of a qBittorrent program: torrents by state, speeds, sizes and more."
+about = "Gives Prometheus the numbers of a qBittorrent program: torrents by state, speeds, sizes and more. With Grafana you can then draw charts of downloads and uploads over time and see how your torrent client is doing at a glance."
 note = "It has no page; Prometheus reads it at port 8000."
 maker = "prometheus-qbittorrent-exporter"
 licence = "GPL-3.0"

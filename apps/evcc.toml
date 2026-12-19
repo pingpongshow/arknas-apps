@@ -1,6 +1,6 @@
 title = "evcc"
 kind = "Home"
-about = "Charges your electric car with the sun from your solar panels, or when power is cheap, for many chargers and cars."
+about = "Charges your electric car with the sun from your solar panels, or when power is cheap, for many chargers and cars. It also manages home energy such as batteries and heat pumps, and works locally without cloud services. It supports a long list of wallboxes, meters, inverters and car makers."
 note = "The first visit to its page sets it up with your charger, meters and car."
 maker = "evcc"
 licence = "MIT"

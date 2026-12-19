@@ -1,6 +1,6 @@
 title = "Spotube"
 kind = "Media"
-about = "Spotube, an open-source Spotify client that plays music through YouTube and other sources without a Spotify Premium account, in a window in the browser."
+about = "Spotube, an open-source music player that plays songs without a Spotify Premium account, shown in a window in the browser. Plugins made by the community bring in playlists, metadata and audio from different services. It also shows lyrics in sync with the music and can download tracks with their tags, and it collects no user data."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "KRTirtho"
 packer = "LinuxServer.io"

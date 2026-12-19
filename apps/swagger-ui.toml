@@ -1,6 +1,6 @@
 title = "Swagger UI"
 kind = "Server"
-about = "Shows the description of an interface (OpenAPI) as a web page, where each call can be tried."
+about = "Shows the description of an interface (OpenAPI) as a web page, where each call can be tried. It builds the documentation straight from the OpenAPI file, so developers and users can explore an API's resources and send test requests without writing any code."
 maker = "SmartBear"
 licence = "Apache-2.0"
 source = "https://github.com/swagger-api/swagger-ui"

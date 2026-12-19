@@ -1,6 +1,6 @@
 title = "ImgVault"
 kind = "Media"
-about = "A photo and video manager in one container: indexes your library, reads metadata, makes thumbnails and converts HEIC and odd video formats for the browser, with a trash that empties after 30 days."
+about = "A photo and video manager in one container: indexes your library, reads metadata, makes thumbnails and converts HEIC and odd video formats for the browser, with a trash that empties after 30 days. It shows camera details and turns GPS data into place names, so you can search and sort your pictures. New files are picked up in the background, and no extra database is needed."
 maker = "Tjindarr"
 licence = "MIT"
 source = "https://github.com/Tjindarr/ImgVault"

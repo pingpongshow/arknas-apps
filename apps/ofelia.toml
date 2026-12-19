@@ -1,6 +1,6 @@
 title = "Ofelia"
 kind = "Server"
-about = "Runs jobs on a schedule, like cron, inside other containers or in new ones, set by labels on those containers."
+about = "Runs jobs on a schedule, like cron, inside other containers or in new ones, set by labels on those containers. It can run a command in a running container or start a fresh one for the job and remove it after. This keeps backups, cleanups and other timed tasks next to the containers they belong to."
 note = "It can control Docker on this server. No web page. Jobs come from ofelia.* labels on the containers, such as ofelia.job-exec.backup.schedule."
 maker = "mcuadros"
 licence = "MIT"

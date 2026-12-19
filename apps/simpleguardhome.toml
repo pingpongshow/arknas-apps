@@ -1,6 +1,6 @@
 title = "SimpleGuardHome"
 kind = "Server"
-about = "A simple web page to check a domain against AdGuard Home's filters and add it to the custom allow or block rules."
+about = "A simple web page to check a domain against AdGuard Home's filters and add it to the custom allow or block rules. Type a domain to see at once whether it is blocked, and unblock it with one click. Handy for family members who should not need the full AdGuard Home admin page."
 note = "Needs an AdGuard Home server and its login."
 maker = "pacnpal"
 licence = "MIT"

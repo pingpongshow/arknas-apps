@@ -1,6 +1,6 @@
 title = "Lune"
 kind = "Media"
-about = "A media server for movies, TV shows and anime with its own web client, hardware transcoding, IMDb ratings, subtitles and built-in safe remote access."
+about = "A media server for movies, TV shows and anime with its own web client, hardware transcoding, IMDb ratings, subtitles and built-in safe remote access. It plays files directly when it can and converts them on the graphics card when it must, including HDR tone-mapping. Watch Together starts playback in sync for everyone, and an admin console shows live streams and viewing stats. It is in early development."
 note = "Open its page to make the admin account and add libraries."
 maker = "Lune"
 licence = "AGPL-3.0"

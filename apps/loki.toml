@@ -1,6 +1,6 @@
 title = "Loki"
 kind = "Server"
-about = "Keeps logs of many programs and servers, so that Grafana can search and show them."
+about = "Keeps logs of many programs and servers, so that Grafana can search and show them. It indexes only labels, not the full text, which keeps it light and cheap to run. It uses the same labels as Prometheus, so you can move between metrics and logs, and agents such as Alloy collect the logs and send them in."
 note = "It has no page of its own. Add it in Grafana as a source of data. Programs such as Alloy send it logs."
 maker = "Grafana Labs"
 licence = "AGPL-3.0"

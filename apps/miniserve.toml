@@ -1,6 +1,6 @@
 title = "miniserve"
 kind = "Files"
-about = "miniserve shares a folder over HTTP as a simple page to browse and download files, folders as archives too."
+about = "miniserve shares a folder over HTTP as a simple page to browse and download files, folders as archives too. It is a quick way to hand out files to other devices or people on your network without setting up a full file server. Nothing else needs to be installed on the devices that download."
 note = "Its page has no password and shares the folder read-only; only use it at home."
 maker = "svenstaro"
 licence = "MIT"

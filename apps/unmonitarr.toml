@@ -1,6 +1,6 @@
 title = "unmonitarr"
 kind = "Downloads"
-about = "Keeps upcoming episodes and movies unmonitored in Sonarr and Radarr until their air or release date plus a delay, then monitors them again, so early fake releases are not grabbed. Webhooks let it act as soon as something is added."
+about = "Keeps upcoming episodes and movies unmonitored in Sonarr and Radarr until their air or release date plus a delay, then monitors them again, so early fake releases are not grabbed. A tag marks what it manages, so it only touches what it changed. Webhooks let it act as soon as something is added."
 note = "It starts in dry-run mode and only logs what it would do; check the log, then set Dry run to 0. It has no web page; port 5099 is for Sonarr and Radarr webhooks."
 maker = "unmonitarr"
 licence = "MIT"

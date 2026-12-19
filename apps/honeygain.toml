@@ -1,6 +1,6 @@
 title = "Honeygain"
 kind = "Server"
-about = "The Honeygain client: shares part of your internet connection with Honeygain's network and pays you for the traffic it carries."
+about = "The Honeygain client: shares part of your internet connection with Honeygain's network and pays you for the traffic it carries. It runs quietly in the background on the server, with no page of its own. Your earnings and devices are shown in your Honeygain account, and you decide whether sharing your connection with strangers' traffic suits you."
 note = "Shares your internet connection with the vendor's paying customers. Signs in to your Honeygain account. It runs only after you type -tou-accept in Accept terms, which accepts Honeygain's terms of use. No web page."
 maker = "Honeygain"
 licence = "Proprietary, free"

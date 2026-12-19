@@ -1,6 +1,6 @@
 title = "Kokoro FastAPI (Chinese)"
 kind = "Server"
-about = "An OpenAI-compatible text-to-speech API with a web page, using the Chinese Kokoro-82M v1.1 model, on CPU."
+about = "An OpenAI-compatible text-to-speech API with a web page, using the Chinese Kokoro-82M v1.1 model, on CPU. Apps that can use OpenAI's speech endpoint can point at it to get spoken Chinese, with English also available. You can add more models and voices in its folders. It is a fork of Kokoro FastAPI tuned for Chinese."
 maker = "hsiang-han"
 licence = "Apache-2.0"
 source = "https://github.com/hsiang-han/Kokoro-FastAPI-zh"

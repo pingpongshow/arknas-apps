@@ -1,6 +1,6 @@
 title = "Docker Registry"
 kind = "Server"
-about = "Keeps container images of your own, for this server and others at home."
+about = "Keeps container images of your own, for this server and others at home. You can push images you build or copy from public registries, and then pull them quickly on your own network without relying on Docker Hub. It is the same open registry that many large image services are based on."
 note = "It answers over http only, so Docker on other computers has to be told that it may use it."
 maker = "CNCF"
 licence = "Apache-2.0"

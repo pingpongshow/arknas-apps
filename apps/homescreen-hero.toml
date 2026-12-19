@@ -1,6 +1,6 @@
 title = "homescreen-hero"
 kind = "Media"
-about = "A companion for Plex: rotates and targets collections on users' home screens, shows server insights, and has tools such as watch-history cleanup and date-added editing."
+about = "A companion for Plex: rotates and targets collections on users' home screens, shows server insights, and has tools such as watch-history cleanup and date-added editing. You choose which collections appear, when, and for whom. Its dashboard has widgets for Tautulli, Seerr and library statistics that you arrange by dragging."
 note = "The setup wizard walks through the rest at the first visit."
 maker = "trentferguson"
 licence = "MIT"

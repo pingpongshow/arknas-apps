@@ -1,6 +1,6 @@
 title = "Whatseerr"
 kind = "Media"
-about = "Request films and shows from Jellyseerr or Overseerr in WhatsApp, and get Seerr's notifications there, through a WAHA WhatsApp API server."
+about = "Request films and shows from Jellyseerr or Overseerr in WhatsApp, and get Seerr's notifications there, through a WAHA WhatsApp API server. People search and request by chat message, and phone numbers are mapped to Seerr users. 4K requests can be allowed too, and messages are queued and rate-limited."
 note = "Needs a WAHA server with a linked WhatsApp account. At first start it writes config.example.json in its settings folder: rename it to config.json, fill it in and restart. Point WAHA's webhook at port 3089."
 maker = "SuFxGIT"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Campertron"
 kind = "Home"
-about = "Watches Recreation.gov for campsites that open up at the campgrounds you choose and tells you by email or ntfy push, with searches and results in a web page."
+about = "Watches Recreation.gov for campsites that open up at the campgrounds you choose and tells you by email or ntfy push, with searches and results in a web page. Popular campgrounds book out months ahead, but cancellations appear and go within minutes. It checks your searches every minute and alerts you once per opening; Pushover works too. It does not book anything: you still book on the site."
 note = "The setup code is in its log."
 maker = "ShaunAnthonyHathaway"
 licence = "MIT"

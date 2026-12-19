@@ -1,6 +1,6 @@
 title = "Radicale"
 kind = "Server"
-about = "Keeps calendars, tasks and contacts (CalDAV and CardDAV) for phones and computers."
+about = "Keeps calendars, tasks and contacts (CalDAV and CardDAV) for phones and computers. Apps such as Thunderbird, DAVx5 on Android and the built-in calendar and contacts on Apple devices sync with it, so your data stays on your own server. It is small and light, and its changes can be kept in git."
 note = "It has no password until you put a config file with users into its settings folder; see its docs."
 maker = "Radicale"
 packer = "tomsquest"

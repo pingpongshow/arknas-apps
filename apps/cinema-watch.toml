@@ -1,6 +1,6 @@
 title = "cinema-watch"
 kind = "Media"
-about = "Ticket hunts for Italian cinemas (UCI, The Space, Webtic and 18Tickets): Telegram alerts with the seat map when showings come out or good seats free up."
+about = "Ticket hunts for Italian cinemas (UCI, The Space, Webtic and 18Tickets): Telegram alerts with the seat map when showings come out or good seats free up. You set the film, cinemas, hall formats such as IMAX, dates and times, and the seats you like. Alerts arrive for new showings, freed seats, last seats and changes, with buttons to buy or refresh. It even works for films not yet showing."
 note = "Needs a Telegram bot."
 maker = "PilaScat"
 licence = "MIT"

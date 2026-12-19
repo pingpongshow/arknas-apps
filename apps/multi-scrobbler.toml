@@ -1,6 +1,6 @@
 title = "Multi-Scrobbler"
 kind = "Media"
-about = "Collects what you listen to from Spotify, Plex, Jellyfin, Subsonic, Kodi and many more, and scrobbles it to Last.fm, ListenBrainz, Maloja and others."
+about = "Collects what you listen to from Spotify, Plex, Jellyfin, Subsonic, Kodi and many more, and scrobbles it to Last.fm, ListenBrainz, Maloja and others. It can serve several users, retries scrobbles that fail and can tidy track data with patterns before sending it. A phone-friendly page shows stats, logs and the state of each source and target."
 note = "Sources and scrobble targets are set as files in its settings folder or as variables; its docs list them. The page shows their state."
 maker = "FoxxMD"
 licence = "MIT"

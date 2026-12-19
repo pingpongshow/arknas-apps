@@ -1,6 +1,6 @@
 title = "n8n"
 kind = "Server"
-about = "Connects apps and services in flows drawn in the browser, to automate work, also with AI."
+about = "Connects apps and services in flows drawn in the browser, to automate work, also with AI. It has more than 1,500 ready-made connections and lets you add JavaScript or Python code where needed. AI agents can use models from OpenAI, Anthropic, Google or open-source models, with steps for human approval along the way."
 note = "Its licence is fair-code: free for your own use, but not open source. The first visit to its page makes the owner."
 maker = "n8n"
 licence = "Sustainable Use License"

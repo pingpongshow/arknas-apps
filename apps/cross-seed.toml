@@ -1,6 +1,6 @@
 title = "cross-seed"
 kind = "Downloads"
-about = "Finds the same torrents on your other trackers and adds them to your torrent client, so finished downloads are seeded on more sites with no new download."
+about = "Finds the same torrents on your other trackers and adds them to your torrent client, so finished downloads are seeded on more sites with no new download. It searches Torznab indexers from Prowlarr or Jackett and matches carefully to avoid mistakes. It works with qBittorrent, rTorrent, Deluge and Transmission, and helps build ratio on private trackers."
 note = "No web page. The first start writes config.js in its folder and stops; set your torrent client, Torznab indexers (from Prowlarr or Jackett) and folders in it, then start it again."
 maker = "cross-seed"
 licence = "Apache-2.0"

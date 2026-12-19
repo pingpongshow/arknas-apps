@@ -1,6 +1,6 @@
 title = "Slip"
 kind = "Files"
-about = "A fast visual bookmark archive and reading space in the style of mymind: save links, images and notes, read them later, search everything, with optional AI tagging from your own provider."
+about = "A fast visual bookmark archive and reading space in the style of mymind: save links, images and notes, read them later, search everything, with optional AI tagging from your own provider. Saved items appear in a picture grid, with the page's text and images fetched for you. It works well on phones, with a quick-save button."
 note = "The first account made on its page becomes the administrator, so make it right after installing. AI keys are stored encrypted. The project states no licence."
 maker = "akshaybhandare"
 licence = "No licence given"

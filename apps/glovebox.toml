@@ -1,6 +1,6 @@
 title = "Glovebox"
 kind = "Home"
-about = "A vehicle maintenance tracker built around what's due next: a phone-friendly fork of LubeLogger with a garage view of overdue and upcoming service, fuel, repairs and reminders."
+about = "A vehicle maintenance tracker built around what's due next: a phone-friendly fork of LubeLogger with a garage view of overdue and upcoming service, fuel, repairs and reminders. It reads and writes the same data as LubeLogger, so you can switch either way without moving anything. Reminders can be pushed to your phone through ntfy."
 note = "Turn off account registration after making your accounts if others can reach it."
 maker = "au12"
 licence = "MIT"

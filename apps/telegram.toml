@@ -1,6 +1,6 @@
 title = "Telegram"
 kind = "Home"
-about = "The Telegram desktop program, in a window in the browser."
+about = "The Telegram desktop program, in a window in the browser. You can chat, read channels and groups and send files from any computer without installing the app. It is the official open-source Telegram client, so it works like the one on your desktop, with your account and chats synced from Telegram."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Telegram"
 packer = "LinuxServer.io"

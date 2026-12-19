@@ -1,6 +1,6 @@
 title = "Sharry"
 kind = "Files"
-about = "Shares files both ways: send files by a link with a password and expiry, or give others a page where they can upload files to you."
+about = "Shares files both ways: send files by a link with a password and expiry, or give others a page where they can upload files to you. Upload files, get a link back, and send it to whoever needs them. Handy for files too big for email, or for collecting photos from friends after an event."
 note = "Sign in as admin with the password below."
 show = ["SHARRY_BACKEND_AUTH_FIXED_PASSWORD"]
 maker = "eikek"

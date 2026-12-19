@@ -1,6 +1,6 @@
 title = "Trawl"
 kind = "Downloads"
-about = "A scraping engine that gets through JavaScript challenges with real browsers, and a drop-in replacement for FlareSolverr in Prowlarr and Jackett."
+about = "A scraping engine that gets through JavaScript challenges with real browsers, and a drop-in replacement for FlareSolverr in Prowlarr and Jackett. It handles Cloudflare and several other protection services. Once a site is cleared it reuses the session, so later requests are faster."
 note = "No web page. Point Prowlarr or Jackett at http://this-server:8191. Port 8191 has no sign-in; keep it on the home network."
 maker = "germondai"
 licence = "AGPL-3.0"

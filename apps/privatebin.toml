@@ -1,6 +1,6 @@
 title = "PrivateBin"
 kind = "Server"
-about = "Shares text and files by a link, encrypted in the browser, so the server can't read them; they can end after one view."
+about = "Shares text and files by a link, encrypted in the browser, so the server can't read them; they can end after one view. Pastes can also have a password and an expiry time, and code is shown with syntax colouring. Readers can add comments that are encrypted too. It suits passing on passwords, logs or notes safely."
 maker = "PrivateBin"
 licence = "Zlib"
 source = "https://github.com/PrivateBin/PrivateBin"

@@ -1,6 +1,6 @@
 title = "Momentarr"
 kind = "Downloads"
-about = "A caching proxy in front of FlareSolverr-compatible Cloudflare solvers: Prowlarr and Jackett ask it instead, and repeat requests to a solved site reuse its cookies."
+about = "A caching proxy in front of FlareSolverr-compatible Cloudflare solvers: Prowlarr and Jackett ask it instead, and repeat requests to a solved site reuse its cookies. Repeat requests then answer in a fraction of a second instead of starting a browser each time, and bursts of requests are queued instead of piling up. It works with FlareSolverr, Byparr and other solvers that use the same API."
 note = "Needs a FlareSolverr-compatible solver; point Prowlarr or Jackett at port 8250."
 maker = "drumandbytes"
 licence = "MIT"

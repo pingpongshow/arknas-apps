@@ -1,6 +1,6 @@
 title = "Inkvoice"
 kind = "Home"
-about = "Invoicing for freelancers and small teams: invoices, quotes, recurring invoices and credit notes with your own templates."
+about = "Invoicing for freelancers and small teams: invoices, quotes, recurring invoices and credit notes with your own templates. Customers can pay online by Stripe or PayPal, and it also tracks expenses and makes reports. It can produce German and French e-invoice formats, has phone apps, and its page comes in English, German, French, Spanish and Turkish."
 show = ["ADMIN_PASS"]
 maker = "pigontech"
 licence = "MIT"

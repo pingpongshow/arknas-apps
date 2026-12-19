@@ -1,6 +1,6 @@
 title = "Drop"
 kind = "Games"
-about = "A self-hosted game store for your own DRM-free games: imports games from a library folder, shares them with your users, and installs and updates them through its desktop client."
+about = "A self-hosted game store for your own DRM-free games: imports games from a library folder, shares them with your users, and installs and updates them through its desktop client. It works much like Steam or GameVault for your own collection. Every visit needs a sign-in, from a password to single sign-on. It is in maintenance mode, getting fixes but no large new features."
 note = "It is two containers that belong together: Drop and its PostgreSQL database. A setup runs at the first visit. Put games in the library folder to import them."
 maker = "Drop OSS"
 licence = "AGPL-3.0"

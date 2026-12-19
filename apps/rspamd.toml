@@ -1,6 +1,6 @@
 title = "Rspamd"
 kind = "Server"
-about = "A fast spam filter for a mail server: scores each message with rules, Bayes learning, DNS block lists and more, and talks to Postfix and others as a milter."
+about = "A fast spam filter for a mail server: scores each message with rules, Bayes learning, DNS block lists and more, and talks to Postfix and others as a milter. The mail server then rejects the message or marks it as spam from the score. It can also check DKIM signatures and has a web page with statistics and settings."
 note = "It is two containers that belong together: Rspamd and Redis for what it learns. Its page signs in with the password made up below. Point your mail server's milter at port 11332 of this server."
 show = ["CONTROLLER_PASSWORD"]
 maker = "Rspamd"

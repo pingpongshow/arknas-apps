@@ -1,6 +1,6 @@
 title = "Audiotheca"
 kind = "Media"
-about = "Scans, identifies and de-duplicates large audio-software and sample libraries, lists archive contents without unpacking, and plans how to restructure them."
+about = "Scans, identifies and de-duplicates large audio-software and sample libraries, lists archive contents without unpacking, and plans how to restructure them. It works with VST plugins, sample packs and installers on local disks or network shares. It is aimed at music producers with big, messy collections of audio software."
 note = "Always dry-run first."
 show = ["AUDIOTHECA_API_TOKEN"]
 maker = "cephyrixzyth"

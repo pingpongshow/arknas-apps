@@ -1,6 +1,6 @@
 title = "vertd"
 kind = "Media"
-about = "The video conversion server for VERT: converts videos with FFmpeg, using the graphics chip when there is one."
+about = "The video conversion server for VERT: converts videos with FFmpeg, using the graphics chip when there is one. VERT sends videos to it that are too heavy to convert in the browser. Running your own keeps your videos at home instead of on VERT's public server."
 note = "Set this server's address in VERT's settings to convert videos."
 show = ["ADMIN_PASSWORD"]
 maker = "VERT"

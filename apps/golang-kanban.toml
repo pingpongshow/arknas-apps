@@ -1,6 +1,6 @@
 title = "Golang Kanban"
 kind = "Server"
-about = "A plain Kanban board made with Go and HTMX: boards, columns and cards, with export and import as JSON. This one keeps its data in SQLite."
+about = "A plain Kanban board: boards, columns and cards, with export and import as JSON. Cards have a description, subtasks you tick on the card and a due date, and columns can be added, renamed and reordered. It is small and simple, and this one keeps its data in SQLite."
 note = "It has no sign-in; anyone on your network can change the boards, so keep it on your own network. Assignees need a login proxy in front, as its docs explain. The project states no licence."
 maker = "NicolasHaas"
 licence = "No licence given"

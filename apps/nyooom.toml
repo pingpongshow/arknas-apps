@@ -1,6 +1,6 @@
 title = "Nyooom"
 kind = "Server"
-about = "A fast, light link shortener with QR codes, click statistics and a web dashboard."
+about = "A fast, light link shortener with QR codes, click statistics and a web dashboard. You make short links with your own memorable names, copy them in one click and get a QR code for each. The dashboard counts clicks and shows when each link was last used, and links can be deleted there."
 note = "It is two containers that belong together: Nyooom and its Valkey database. Create the password on the first visit to its page. The project states no licence."
 maker = "benjaminRoberts01375"
 licence = "No licence given"

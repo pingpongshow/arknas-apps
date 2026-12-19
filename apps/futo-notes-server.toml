@@ -1,6 +1,6 @@
 title = "FUTO Notes server"
 kind = "Files"
-about = "Encrypted sync for the FUTO Notes apps: notes are encrypted on each device, so the server only keeps blobs it can't read."
+about = "Encrypted sync for the FUTO Notes apps: notes are encrypted on each device, so the server only keeps blobs it can't read. It is for one person, with one sync password and one vault and no accounts to manage. It needs no database server, only a folder on disk."
 note = "It has no page of its own; set its address in the app under Settings, Self-hosted sync, and sign in with the sync password below. It is for one person."
 show = ["FUTO_NOTES_PASSWORD"]
 maker = "FUTO"

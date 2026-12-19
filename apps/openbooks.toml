@@ -1,6 +1,6 @@
 title = "OpenBooks"
 kind = "Downloads"
-about = "Searches and downloads e-books from IRC Highway's #ebooks channel on a web page."
+about = "Searches and downloads e-books from the e-book channel of the IRC Highway network on a web page. You type a title or author, pick a result from the list and the book arrives in your browser, without using an IRC program yourself. Books can also be kept in a folder on the server."
 maker = "Evan Buss"
 licence = "MIT"
 source = "https://github.com/evan-buss/openbooks"

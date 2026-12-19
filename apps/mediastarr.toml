@@ -1,6 +1,6 @@
 title = "Mediastarr"
 kind = "Downloads"
-about = "Has Sonarr and Radarr search for missing items and quality upgrades on a schedule, a few at a time, with a web page and history."
+about = "Has Sonarr and Radarr search for missing items and quality upgrades on a schedule, a few at a time, with a web page and history. It works with several Sonarr and Radarr instances, each with its own name and card. It can send reports to Discord, and everything is set in the browser rather than in config files."
 note = "A setup wizard starts at the first visit."
 maker = "kroeberd"
 licence = "MIT"

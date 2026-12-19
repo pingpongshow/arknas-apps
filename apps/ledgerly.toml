@@ -1,6 +1,6 @@
 title = "Ledgerly"
 kind = "Home"
-about = "A personal finance app for bills: expected and up-to amounts, due dates, the account each is paid from, reminders by email and a calendar of what is due."
+about = "A personal finance app for bills: expected and up-to amounts, due dates, the account each is paid from, reminders by email and a calendar of what is due. It also projects account balances ahead and tracks loans with their amortization. It is meant for keeping a household's regular payments in view."
 note = "Open its page to make the first account."
 maker = "007darkmatter5"
 licence = "MIT"

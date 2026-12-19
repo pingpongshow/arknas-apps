@@ -1,6 +1,6 @@
 title = "Deemix"
 kind = "Downloads"
-about = "Downloads music from Deezer in the browser: search or paste links for tracks, albums and playlists, saved with tags and artwork."
+about = "Downloads music from Deezer in the browser: search or paste links for tracks, albums and playlists, saved with tags and artwork. Downloads land in a folder of your choice, ready for a music server such as Navidrome, Plex or Jellyfin. This is the revived version of the original Deemix project."
 note = "Needs a Deezer account; sign in on its page."
 maker = "bambanah"
 licence = "GPL-3.0"

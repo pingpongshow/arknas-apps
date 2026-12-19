@@ -1,6 +1,6 @@
 title = "VaulTLS"
 kind = "Server"
-about = "Runs your own certificate authority for mutual TLS: issue, download, renew and revoke client and server certificates and SSH certificates, with users, OIDC sign-in and revocation lists."
+about = "Runs your own certificate authority for mutual TLS: issue, download, renew and revoke client and server certificates and SSH certificates. It warns by email before certificates expire and supports users, OIDC sign-in and revocation lists. ACME clients such as Traefik can get certificates from it on their own."
 note = "The first visit sets it up and creates the certificate authority. Plain HTTP is allowed here; set that to false once it is behind a reverse proxy with HTTPS."
 maker = "7ritn"
 licence = "GPL-3.0"

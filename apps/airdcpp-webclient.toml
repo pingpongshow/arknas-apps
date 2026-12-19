@@ -1,6 +1,6 @@
 title = "AirDC++ Web Client"
 kind = "Downloads"
-about = "Shares and downloads files in Direct Connect (ADC and NMDC) hubs, run from a web page."
+about = "Shares and downloads files in Direct Connect (ADC and NMDC) hubs, run from a web page. It suits file-sharing groups on a local network or over the internet, and can share millions of files. Searches, transfers, hub chat and private messages all run from the browser, also on a phone."
 note = "Sign in as admin with the password password, then change it. Works without an open port, in passive mode."
 maker = "AirDC++"
 packer = "gangefors"

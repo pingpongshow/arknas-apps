@@ -1,6 +1,6 @@
 title = "Windmill"
 kind = "Server"
-about = "A developer platform for scripts, workflows and internal apps: write Python, TypeScript, Go, Bash or SQL in the browser, and run them on schedules, webhooks or as forms and dashboards."
+about = "A developer platform for scripts, workflows and internal apps: write Python, TypeScript, Go, Bash or SQL in the browser, and run them on schedules, webhooks or as forms and dashboards. Scripts become shareable forms, APIs and scheduled jobs on their own, and can be joined into flows and data pipelines. Code can be kept in sync with Git."
 note = "It is six containers that belong together: the server, two workers, a code-editor helper, a web proxy and the database. Sign in as admin@windmill.dev with the password changeme, and change it. Workers run your scripts without extra sandboxing. The free Community Edition; some features need a paid licence."
 maker = "Windmill Labs"
 licence = "AGPL-3.0 (enterprise parts proprietary)"

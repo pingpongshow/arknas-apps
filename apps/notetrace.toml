@@ -1,6 +1,6 @@
 title = "NoteTrace"
 kind = "Files"
-about = "Notes, checklists and reminders, in place of Google Keep or Apple Notes, with labels, colours and imports from Keep or Evernote, and it works offline."
+about = "Notes, checklists and reminders, in place of Google Keep or Apple Notes, shown as a card grid. Notes get labels and colours, and you can import from Keep or Evernote. It works offline in the browser and keeps everything on your server, with no telemetry and no cloud sync unless you turn it on."
 note = "The first visit runs a setup wizard to make the admin account."
 maker = "TraceApps"
 licence = "AGPL-3.0"

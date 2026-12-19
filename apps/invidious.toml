@@ -1,6 +1,6 @@
 title = "Invidious"
 kind = "Media"
-about = "A private front end for YouTube: watch, search and subscribe without a Google account or ads, with playlists, subscriptions imported from YouTube, audio-only mode and an API."
+about = "A private front end for YouTube: watch, search and subscribe without a Google account or ads, with playlists, subscriptions imported from YouTube, audio-only mode and an API. It does not track you, and your subscriptions do not depend on Google. You can also import from and export to NewPipe and FreeTube, read comments and pick light or dark themes."
 note = "It is three containers that belong together: Invidious, its companion that fetches the videos, and its database. Make your account at the first visit to keep subscriptions. Its docs advise restarting it now and then."
 maker = "iv-org"
 licence = "AGPL-3.0"

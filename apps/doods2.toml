@@ -1,6 +1,6 @@
 title = "DOODS2"
 kind = "Home"
-about = "DOODS2 is an object detection service: send it a picture or a video stream over its REST API and it says what is in it, with TensorFlow, PyTorch or YOLO models; used by Home Assistant's image processing."
+about = "DOODS2 is an object detection service: send it a picture or a video stream over its REST API and it says what is in it, with TensorFlow, PyTorch or YOLO models. Home Assistant's image processing uses it to spot people, cars or animals on cameras. It can also return live streams with the found objects marked."
 note = "It has a small test page; Home Assistant's DOODS integration talks to its API."
 maker = "snowzach"
 licence = "MIT"

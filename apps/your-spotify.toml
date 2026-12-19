@@ -1,6 +1,6 @@
 title = "Your Spotify"
 kind = "Media"
-about = "Statistics of what you listen to on Spotify: top songs, artists and albums, listening time by day and hour, and the history of every play, also imported from your Spotify data export."
+about = "Statistics of what you listen to on Spotify: top songs, artists and albums, listening time by day and hour, and the history of every play. It checks your Spotify account now and then for new plays and keeps them in its own database. Older history can be imported from your Spotify data export."
 note = "It is two containers that belong together: Your Spotify and its database. Signs in to your Spotify account. Make an app on the Spotify developer page with the redirect address https://this-server:port/api/oauth/spotify/callback and enter its ID and secret here. The page uses a self-signed certificate."
 maker = "Yooooomi"
 packer = "linuxserver"

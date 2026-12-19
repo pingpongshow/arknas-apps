@@ -1,6 +1,6 @@
 title = "Velociraptor"
 kind = "Server"
-about = "Collects evidence from and hunts across many computers at once for incident response and forensics, with agents on the computers and a web console here."
+about = "Collects evidence from and hunts across many computers at once for incident response and forensics, with agents on the computers and a web console here. Queries gather files, logs, running programs and other state from Windows, macOS and Linux machines, and results come back to one place."
 note = "Its page is https with its own certificate. Sign in as admin with the password below and change it. Agents connect to the client port; set the address they use below. Repacked agents land in its folder."
 show = ["VELOX_DEFAULT_PASSWORD"]
 maker = "Velocidex"

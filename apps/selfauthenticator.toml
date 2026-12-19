@@ -1,6 +1,6 @@
 title = "SelfAuthenticator"
 kind = "Server"
-about = "A zero-knowledge vault for two-factor (TOTP) codes, end-to-end encrypted, as your own alternative to Authy."
+about = "A zero-knowledge vault for two-factor (TOTP) codes, end-to-end encrypted, as your own alternative to Authy. The server only ever sees encrypted data, never your secrets. It installs as an app from the browser and keeps your codes in sync across several devices; it is not a password manager."
 note = "Turn off registration after making your account."
 maker = "s3lfcod3r"
 licence = "Proprietary"

@@ -1,6 +1,6 @@
 title = "Jellydash"
 kind = "Media"
-about = "A monitoring dashboard for Jellyfin, like Tautulli for Plex: who is watching and whether it transcodes, history, trending and statistics, Jellyseerr requests, SABnzbd downloads and alerts through Telegram, ntfy, Gotify and more."
+about = "A monitoring dashboard for Jellyfin, like Tautulli for Plex: who is watching and whether it transcodes, history, trending and statistics, Jellyseerr requests, SABnzbd downloads and alerts through Telegram, ntfy, Gotify and more. It also shows Jellyfin's running maintenance tasks. It is light, can be installed on a phone like an app, and comes in six languages."
 note = "Open its page and connect Jellyfin with its address and an API key from Jellyfin's Dashboard, API Keys. Sign-in is on with the admin name and password below."
 maker = "themartz90"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Kometa Quickstart"
 kind = "Media"
-about = "A step-by-step page that builds a Kometa config for Plex: libraries, collections, overlays and connected services, and can run Kometa from there."
+about = "A step-by-step page that builds a Kometa config for Plex: libraries, collections, overlays and connected services. It checks your settings as you go, can run Kometa and other Kometa-Team tools from the same page, and shows their results. The easiest way to start with Kometa without writing YAML by hand."
 note = "Its folder is its own; it is not the Kometa config folder."
 maker = "Kometa-Team"
 licence = "MIT"

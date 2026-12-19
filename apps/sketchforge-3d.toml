@@ -1,6 +1,6 @@
 title = "SketchForge 3D"
 kind = "Home"
-about = "A local-first 3D design editor in your browser: build shapes, cut holes, group parts, import STL files and export models, with no account or cloud."
+about = "A local-first 3D design editor in your browser: build shapes, cut holes, group parts, import STL files and export models, with no account or cloud. It has a grid workplane with snapping, handles to move and turn shapes, and a library of basic shapes. Good for quick parts for a 3D printer without a heavy CAD program."
 note = "Projects stay in each browser's own storage."
 maker = "formsmith746"
 licence = "AGPL-3.0"

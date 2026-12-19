@@ -1,6 +1,6 @@
 title = "ph-intercept"
 kind = "Server"
-about = "Shows the DNS queries of Pi-hole, AdGuard Home, Technitium or Blocky live as a space game, where an interceptor ship shoots down the blocked ones."
+about = "Shows the DNS queries of Pi-hole, AdGuard Home, Technitium or Blocky live as a space game, where an interceptor ship shoots down the blocked ones. Allowed queries fly through. From its screen you can also turn blocking off for a while, update block lists and change ships, and two ad blockers can run side by side in split-screen."
 note = "Give it your ad blocker's address and login below: for Pi-hole an app password, for AdGuard Home or Technitium the username and password. Blocky needs its query log folder instead."
 maker = "m00grin"
 licence = "MIT"

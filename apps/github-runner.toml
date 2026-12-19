@@ -1,6 +1,6 @@
 title = "GitHub Actions Runner"
 kind = "Server"
-about = "Runs the GitHub Actions jobs of your repositories or organisation on this server."
+about = "Runs the GitHub Actions jobs of your repositories or organisation on this server. It registers as a self-hosted runner, so your workflows can build and test on your own hardware. Only let trusted changes run on it, since workflows can read its settings."
 note = "It can control Docker on this server. It has no page. It controls Docker, so jobs can start containers, and so can anyone who can change your workflows."
 maker = "myoung34"
 licence = "MIT"

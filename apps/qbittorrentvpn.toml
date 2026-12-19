@@ -1,6 +1,6 @@
 title = "qBittorrent with VPN"
 kind = "Downloads"
-about = "qBittorrent that only downloads through your VPN provider, by OpenVPN or WireGuard, and stops when the VPN is down."
+about = "qBittorrent that only downloads through your VPN provider, by OpenVPN or WireGuard, and stops when the VPN is down. A firewall is closed before the VPN starts and stays closed if it drops, so torrent traffic, name lookups and IPv6 cannot leak past the tunnel. Port forwarding from providers that offer it is supported."
 note = "Put your provider's OpenVPN file into openvpn, or its WireGuard file into wireguard, in its folder before the first start. Without a password set, qBittorrent shows a temporary one in its log at Docker."
 show = ["WEBUI_PASSWORD"]
 maker = "qBittorrent"

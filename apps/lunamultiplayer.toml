@@ -1,6 +1,6 @@
 title = "Luna Multiplayer for KSP"
 kind = "Games"
-about = "A server for Luna Multiplayer, the mod that lets people play Kerbal Space Program together."
+about = "A server for Luna Multiplayer, the mod that lets people play Kerbal Space Program together. Players share one universe where they can build, launch and fly their craft at the same time. The latest or the nightly version can be chosen, and a restart picks up new releases."
 note = "Each player needs Kerbal Space Program and the Luna Multiplayer mod. Its settings are in its folder after the first start."
 maker = "Luna Multiplayer"
 packer = "ich777"

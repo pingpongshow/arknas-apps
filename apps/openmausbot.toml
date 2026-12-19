@@ -1,6 +1,6 @@
 title = "OpenMausBot"
 kind = "Server"
-about = "A workspace for AI bots: chat with bots that run Claude Code, Codex and other engines, each with its own workspace, from the web, desktop or phone."
+about = "A workspace for AI bots: chat with bots that run Claude Code, Codex and other engines, each with its own workspace. Every bot is a real agent with its own personality, model and connected apps, and you talk to them like contacts in a chat app. You can watch them work and approve what matters, from the web, desktop or phone."
 note = "Needs accounts with the AI engines you use."
 maker = "milind-soni"
 licence = "Apache-2.0"

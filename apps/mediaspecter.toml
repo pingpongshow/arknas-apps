@@ -1,6 +1,6 @@
 title = "MediaSpecter"
 kind = "Media"
-about = "Reclaims disk space by replacing watched movies and episodes with tiny valid dummy files, keeping watch history, posters and metadata in Plex, Jellyfin or Emby."
+about = "Reclaims disk space by replacing watched movies and episodes with tiny valid dummy files, keeping watch history, posters and metadata in Plex, Jellyfin or Emby. Archived titles get a banner on their poster showing the space saved. It works with Radarr and Sonarr so they don't download the files again."
 note = "Mount your media at the same path your media server uses."
 maker = "gillberg1111"
 licence = "MIT"

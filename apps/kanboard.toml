@@ -1,6 +1,6 @@
 title = "Kanboard"
 kind = "Server"
-about = "Plans work on simple boards with cards in columns (kanban), with plugins."
+about = "Plans work on simple boards with cards in columns (kanban), with plugins. You can track tasks for several projects, set limits per column, add subtasks, comments and files, and search and filter cards. It is small and stable, and is now in maintenance mode, so it gets fixes rather than new features."
 note = "Sign in as admin with the password admin, then change it."
 maker = "Kanboard"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Rclone"
 kind = "Files"
-about = "Copies and keeps folders in step with more than 70 kinds of cloud storage, with a web page."
+about = "Copies and keeps folders in step with more than 70 kinds of cloud storage, with a web page. It works with services such as Amazon S3, Backblaze B2, Google Drive, Dropbox and OneDrive, and can copy, sync, move or check files between them and your server. It is a common way to send backups of your shares to the cloud."
 note = "Sign in to its page with the name and password below. Its page is fetched from rclone's site at the first start."
 show = ["RCLONE_RC_PASS"]
 maker = "Rclone"

@@ -1,6 +1,6 @@
 title = "Password Pusher"
 kind = "Server"
-about = "Passes passwords and other secrets by a link that stops working after some views or days."
+about = "Passes passwords and other secrets by a link that stops working after some views or days. Besides passwords it can share notes, files and web addresses, stores them encrypted, can ask for an extra passphrase and keeps a log of who opened each link. It is a safer way to send secrets than chat or email."
 note = "Without an account anyone who reaches it can make links; set it up at its page, or only use it at home."
 maker = "Password Pusher"
 licence = "Apache-2.0"

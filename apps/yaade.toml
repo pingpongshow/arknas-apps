@@ -1,6 +1,6 @@
 title = "Yaade"
 kind = "Server"
-about = "A shared workspace for building and testing HTTP APIs, like a self-hosted Postman, with collections, environments and scripts."
+about = "A shared workspace for building and testing HTTP APIs, like a self-hosted Postman, with collections, environments and scripts. Several users can share collections, each with their own rights, and data stays on your server. It suits teams that want to keep API requests and their secrets off outside services."
 note = "Sign in as admin with the password password, then change it under Account. Requests from the browser go through its Chrome extension."
 maker = "EsperoTech"
 licence = "MIT"

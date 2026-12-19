@@ -1,6 +1,6 @@
 title = "Scraparr"
 kind = "Server"
-about = "A Prometheus exporter for Sonarr, Radarr, Lidarr, Readarr, Prowlarr, Bazarr and friends: library, queue and health metrics for Grafana."
+about = "A Prometheus exporter for Sonarr, Radarr, Lidarr, Readarr, Prowlarr, Bazarr and friends: library, queue and health metrics for Grafana. One exporter covers all of these apps at once. Use it to chart library size, missing items and download queues over time, and to be warned when one of them is unhealthy."
 note = "Set each app's address and API key here, or in config.yaml in its config folder. Metrics are at /metrics."
 maker = "thecfu"
 licence = "GPL-3.0"

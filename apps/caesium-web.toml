@@ -1,6 +1,6 @@
 title = "Caesium Image Compressor"
 kind = "Media"
-about = "Compresses JPG, PNG and WebP pictures, lossy or lossless, with a before and after view; everything runs inside your browser."
+about = "Compresses JPG, PNG and WebP pictures, lossy or lossless, with a before and after view; everything runs inside your browser. Pictures are never uploaded anywhere, and it keeps working even with the internet off. Image metadata can be kept. It is handy for shrinking photos before sharing or putting them on a website."
 note = "Its page has no password and keeps nothing; pictures never leave the browser."
 maker = "Lymphatus"
 licence = "MIT"

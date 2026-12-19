@@ -1,6 +1,6 @@
 title = "Nominatim"
 kind = "Server"
-about = "Finds places on OpenStreetMap by name and address, and addresses by place, for maps and other programs, from your own copy of the map data."
+about = "Finds places on OpenStreetMap by name and address, and addresses by place, for maps and other programs, from your own copy of the map data. It is the same tool behind the search box on the OpenStreetMap site. Running your own copy keeps lookups private and free of public rate limits."
 note = "The first start imports the region you choose, which can take hours and many GB of memory and disk; start with a small region from Geofabrik."
 maker = "OpenStreetMap"
 packer = "mediagis"

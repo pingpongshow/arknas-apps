@@ -1,6 +1,6 @@
 title = "Cantinarr"
 kind = "Media"
-about = "A request app for the household: browse and request films, series, ebooks, audiobooks and music with approvals, limits and kids accounts, follow downloads, and manage libraries and download clients, with apps for phones."
+about = "A request app for the household: browse and request films, series, ebooks, audiobooks and music with approvals, limits and kids accounts, follow downloads, and manage libraries and download clients, with apps for phones. It connects to Radarr, Sonarr, Lidarr, Chaptarr and more. Users can sign in with Plex, passkeys or OpenID Connect and get playback links for Plex, Jellyfin, Emby and Audiobookshelf. Notifications go to Discord, Telegram, webhooks or phone push."
 note = "Open its page and follow first setup. Phone push goes through the project's free relay; clear that option to turn push off."
 maker = "windoze95"
 licence = "AGPL-3.0"

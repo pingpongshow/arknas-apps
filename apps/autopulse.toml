@@ -1,6 +1,6 @@
 title = "autopulse"
 kind = "Media"
-about = "Tells Plex, Jellyfin, Emby and other media servers to rescan just the files Sonarr, Radarr, Lidarr or a file watcher report as changed, with retries, a queue and a small web page of scan events."
+about = "Tells Plex, Jellyfin, Emby and other media servers to rescan just the files Sonarr, Radarr, Lidarr or a file watcher report as changed, with retries, a queue and a small web page of scan events. Updating only what changed keeps the load on the media server low. New downloads then show up quickly without full library scans."
 note = "Sign in as admin with the password from its settings; the page is at /ui. Set your triggers (Sonarr, Radarr...) and targets (Plex, Jellyfin...) in config.yaml in its folder, then restart it."
 show = ["AUTOPULSE__AUTH__PASSWORD"]
 maker = "dan-online"

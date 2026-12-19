@@ -1,6 +1,6 @@
 title = "Plik"
 kind = "Files"
-about = "Shares files through links, from the browser or the command line, with expiry, passwords, one-shot downloads and streaming."
+about = "Shares files through links, from the browser or the command line, with expiry, passwords, one-shot downloads and streaming. One-shot files are deleted after the first download, and expired uploads are cleaned up on their own. Its pages come in twelve languages with light and dark themes."
 note = "Anyone who can reach it can upload; keep it on your own network, or turn on sign-in in plikd.cfg."
 maker = "root-gg"
 licence = "MIT"

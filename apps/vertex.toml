@@ -1,6 +1,6 @@
 title = "Vertex"
 kind = "Downloads"
-about = "An all-in-one manager for private-tracker users: watches servers and download clients, follows sites, adds and removes torrents by RSS and rules to build ratio, and follows shows into your media library."
+about = "An all-in-one manager for private-tracker users: watches servers and download clients, follows sites, adds and removes torrents by RSS and rules to build ratio. It can also follow shows into your media library. Its pages are in Chinese, and it now receives only fixes."
 note = "Sign in as admin; the first password is in data/password in its folder. Change it in the global settings. Its pages are in Chinese."
 maker = "vertex-app"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "MeshView"
 kind = "Home"
-about = "A live web view of a Meshtastic mesh read from MQTT: nodes on a map, message threads, a packet firehose, network graphs, top nodes and statistics."
+about = "A live web view of a Meshtastic mesh read from MQTT: nodes on a map, message threads, a packet firehose, network graphs, top nodes and statistics. It also shows telemetry such as power readings from nodes. Site owners can choose between a modern, a classic or a text layout, and a full-screen map suits a wall display."
 note = "It starts with the public Meshtastic MQTT server and the Bay Area topics; set your own server, topics, title and map area in config.ini in its folder, then restart it."
 maker = "Pablo Revilla"
 licence = "AGPL-3.0"

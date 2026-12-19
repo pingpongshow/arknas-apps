@@ -1,6 +1,6 @@
 title = "WebStorm"
 kind = "Server"
-about = "JetBrains WebStorm, the IDE for JavaScript and TypeScript with React, Vue, Angular and Node.js tools, shown as its own window in the browser."
+about = "JetBrains WebStorm, the IDE for JavaScript and TypeScript with React, Vue, Angular and Node.js tools, shown as its own window in the browser. It comes with code completion, debugging, testing and version control built in, and more can be added with plugins. Running it on the server lets you code from any computer with a browser."
 note = "Free for non-commercial use; commercial use needs a paid JetBrains licence. Its page has no password; set one below, or only use it at home."
 maker = "JetBrains"
 packer = "binhex"

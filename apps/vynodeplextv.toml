@@ -1,6 +1,6 @@
 title = "Afterglow TV"
 kind = "Media"
-about = "Turns your Plex libraries into linear TV channels with a full guide, live tuning, catch-up, favourites and broadcast-style presentation."
+about = "Turns your Plex libraries into linear TV channels with a full guide, live tuning, catch-up, favourites and broadcast-style presentation. Each person can order or hide channels and keep a private viewing history. There is also an Android TV app."
 maker = "minerport"
 licence = "GPL-3.0"
 source = "https://github.com/minerport/VynodePlexTV"

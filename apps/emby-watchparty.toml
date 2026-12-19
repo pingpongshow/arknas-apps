@@ -1,6 +1,6 @@
 title = "Watch Party"
 kind = "Media"
-about = "Watch films and shows from Emby or Jellyfin together in sync: guests join a party by link without media-server accounts, each with their own audio, subtitles and quality, with chat and library search."
+about = "Watch films and shows from Emby or Jellyfin together in sync: guests join a party by link without media-server accounts, each with their own audio, subtitles and quality, with chat and library search. Anyone with an account on the media server can host a room. Your media server stays on the home network while the party runs."
 note = "Set your media server's type (emby or jellyfin), address and an API key made in its dashboard. It runs in plain-HTTP mode for the home network."
 maker = "Oratorian"
 licence = "MIT"

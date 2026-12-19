@@ -1,6 +1,6 @@
 title = "Minecraft server stats"
 kind = "Games"
-about = "A web front end for a Minecraft server's statistics: leaderboards, player pages and advancements."
+about = "A web front end for a Minecraft server's statistics: leaderboards, player pages and advancements. It reads stats from old and new Minecraft versions into a database and shows them in a fast page that can be themed. Players can compare blocks mined, mobs killed, distance travelled and other records, and custom leaderboards can be added."
 note = "Needs a MariaDB or MySQL database. Point the server folder at your Minecraft server's folder, then sync from /admin."
 show = ["ADMIN_PASSWORD"]
 maker = "aggthelegoman"

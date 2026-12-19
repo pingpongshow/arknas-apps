@@ -1,6 +1,6 @@
 title = "Filehub"
 kind = "Files"
-about = "A file browser for several users: share files with users or by public link, preview photos and videos, edit office files, WebDAV, quotas and optional single sign-on."
+about = "A file browser for several users: share files with users or by public link, preview photos and videos, edit office files, WebDAV, quotas and optional single sign-on. It also has photo albums and a photo editor in the browser, including HEIC pictures. Sign-in can go through Authentik, Authelia, Pocket ID and similar providers, and office editing uses an ONLYOFFICE Docs server if you run one."
 note = "On the first start it writes the admin password to admin-credentials.txt in its folder; sign in as admin and change it under Settings."
 maker = "ericleung001"
 licence = "Apache-2.0"

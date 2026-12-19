@@ -1,6 +1,6 @@
 title = "CADCraft"
 kind = "Home"
-about = "Computer-aided design and drafting: 2D drawings with layers, blocks, hatches and dimensions, and DXF and DWG files, in a window in the browser."
+about = "Computer-aided design and drafting: 2D drawings with layers, blocks, hatches and dimensions, and DXF and DWG files, in a window in the browser. It works much like classic CAD programs, with a command line, object snaps and the usual drawing tools. Running it on the server lets you draw from any computer, with your files kept in storage. It is free and open source."
 note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
 maker = "storytold"
 packer = "junkerderprovinz"

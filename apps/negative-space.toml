@@ -1,6 +1,6 @@
 title = "Negative Space"
 kind = "Media"
-about = "Lays out LED walls and projection surfaces with real sizes and gaps and works out the composite canvas, blank pixels included."
+about = "Lays out LED walls and projection surfaces with real sizes and gaps and works out the composite canvas, blank pixels included. Content spread across the array then treats the space between screens as if it were pixels, so pictures line up across the gaps. It is meant for people designing video for stages and events, and it runs in the browser with nothing uploaded."
 maker = "Stoatworks Labs"
 licence = "MIT"
 source = "https://github.com/stoatworks-labs/negative-space"

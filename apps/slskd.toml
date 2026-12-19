@@ -1,6 +1,6 @@
 title = "slskd"
 kind = "Downloads"
-about = "Exchanges music with other people on the Soulseek network."
+about = "Exchanges music with other people on the Soulseek network. It is a Soulseek client with a page in the browser: search, filter results and download in a few clicks. Downloads are shown by user and folder with their speed and place in the queue, and apps such as Soularr can use it too."
 note = "Nothing of yours is shared at first. To share music, add its folder as /music, and the variable SLSKD_SHARED_DIR with the value /music."
 licence = "AGPL-3.0"
 source = "https://github.com/slskd/slskd"

@@ -1,6 +1,6 @@
 title = "Piper"
 kind = "Home"
-about = "Fast speech from text on your own server, for the voice assistant of Home Assistant over the Wyoming protocol."
+about = "Fast speech from text on your own server, for the voice assistant of Home Assistant over the Wyoming protocol. It offers many voices in many languages, at several quality levels. Speech is made locally on the CPU, so announcements and replies need no cloud service."
 note = "It has no page. In Home Assistant add the Wyoming integration with this server and port 10200. Voices are downloaded at the first start."
 maker = "Piper"
 packer = "LinuxServer.io"

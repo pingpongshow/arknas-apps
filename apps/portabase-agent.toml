@@ -1,6 +1,6 @@
 title = "Portabase Agent"
 kind = "Server"
-about = "The agent of Portabase: runs the database backups and restores that a Portabase dashboard schedules, beside the databases it can reach."
+about = "The agent of Portabase: runs the database backups and restores that a Portabase dashboard schedules, beside the databases it can reach. Put one next to each group of databases, on this server or elsewhere. It connects out to the dashboard with a key, so the dashboard needs no access to the databases themselves."
 note = "No web page. Make an agent in the Portabase dashboard and paste its Edge Key here; then add the databases in the dashboard. They can also be listed in config.json in its config folder."
 maker = "Portabase"
 licence = "Apache-2.0"

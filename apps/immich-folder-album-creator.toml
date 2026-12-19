@@ -1,6 +1,6 @@
 title = "Immich Folder Album Creator"
 kind = "Media"
-about = "Makes albums in Immich from the folder names of its external libraries, on a schedule, through Immich's API."
+about = "Makes albums in Immich from the folder names of its external libraries, on a schedule, through Immich's API. If your photos are already sorted in folders, each folder becomes an album and new pictures are added to it as they arrive. It saves you building albums by hand for large existing collections."
 note = "Needs an Immich API key; the root path is the external library's path as Immich sees it."
 maker = "Salvoxia"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Mumble server"
 kind = "Games"
-about = "A voice chat server with low delay and good sound, for gaming groups and teams, with channels and rights."
+about = "A voice chat server with low delay and good sound, for gaming groups and teams, with channels and rights. Mumble is free and open source, and people join with the Mumble app on computers and phones. You can set up channels for different groups and decide who may speak, move users or manage the server."
 note = "Connect with the Mumble app. Sign in as SuperUser with the password below to manage it."
 show = ["MUMBLE_SUPERUSER_PASSWORD"]
 maker = "Mumble"

@@ -1,6 +1,6 @@
 title = "Nginx Proxy Manager MCP"
 kind = "Server"
-about = "An MCP server for Nginx Proxy Manager: AI assistants can list and, if allowed, create and change proxy hosts, certificates and access lists."
+about = "An MCP server for Nginx Proxy Manager: AI assistants can list and, if allowed, create and change proxy hosts, certificates and access lists. You can then manage your reverse proxy by asking an assistant in plain language. Changes stay switched off until you allow them, so by default it can only look."
 note = "It has no page. MCP clients connect to http://this-server:8037/mcp and send the token from its settings as a Bearer token. Changes are off until you allow them. Use an NPM user made for it. The project states no licence."
 show = ["NPM_MCP_AUTH_TOKEN"]
 maker = "b3nw"

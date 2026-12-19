@@ -1,6 +1,6 @@
 title = "PurgeBot"
 kind = "Home"
-about = "A Discord bot that deletes old messages on a schedule, with how long to keep them set per category and channel on a web page."
+about = "A Discord bot that deletes old messages on a schedule, with how long to keep them set per category and channel on a web page. It suits servers where alerts from Sonarr, Radarr and other home server tools pile up. Cleanup runs nightly or on demand, and a new install starts in dry-run mode that only shows what would be deleted, since Discord cannot bring messages back."
 note = "Needs a Discord bot token and your server's ID."
 maker = "ProphetSe7en"
 licence = "MIT"

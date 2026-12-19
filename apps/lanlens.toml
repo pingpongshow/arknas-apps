@@ -1,6 +1,6 @@
 title = "LanLens"
 kind = "Server"
-about = "Finds the devices on your network by MAC and IP, keeps an inventory with notes, scans ports, and shows changes and the network's layout."
+about = "Finds the devices on your network by MAC and IP, keeps an inventory with notes, scans ports, and shows changes and the network's layout. It gives hints on each device's maker and the services it offers, and tracks when devices come and go. Suited to home labs and small IT teams who want to document their network, with export to i-doit and other inventory tools."
 note = "Uses the server's own network, as its docs require for finding devices. First sign-in is admin and admin; it asks for a new password. Scan only networks you own."
 maker = "AlexRosbach"
 licence = "MIT"

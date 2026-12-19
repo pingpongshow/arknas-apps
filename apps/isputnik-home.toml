@@ -1,6 +1,6 @@
 title = "iSputnik.home"
 kind = "Media"
-about = "A family home hub: books, audiobooks, stories, photos and media in one simple interface, with accounts for each family member."
+about = "A family home hub: books, audiobooks, stories, photos and media in one simple interface, with accounts for each family member. It backs up its database before each upgrade and can schedule and restore backups from its control panel. It is still in beta, so features change often; add-ons such as the video app extend it."
 note = "Make the setup admin on the first visit, from home: until that account exists, anyone who can reach the page can claim it. Set its address to the one you open it by. Mount the library read-only if another app manages it."
 maker = "isputnikdotnet"
 licence = "AGPL-3.0"

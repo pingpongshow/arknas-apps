@@ -1,6 +1,6 @@
 title = "myTickrs"
 kind = "Home"
-about = "Tracks your investment portfolio: lots, cost basis, profit and loss, and returns, with market data from built-in and plugin providers."
+about = "Tracks your investment portfolio: lots, cost basis, profit and loss, and returns, with market data from built-in and plugin providers. You record your trades for stocks and options and it works out holdings and performance charts for every brokerage account in any currency. The built-in Yahoo Finance provider needs no key, and the data stays on your server."
 note = "Keep the data folder backed up; it holds the key for stored provider keys."
 maker = "myTickrs"
 licence = "AGPL-3.0"

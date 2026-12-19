@@ -1,6 +1,6 @@
 title = "Audacious"
 kind = "Files"
-about = "Audacious, a light music player with playlists and many formats, in a window in the browser."
+about = "Audacious, a light music player with playlists and many formats, in a window in the browser. The sound plays through the web page, so you can listen to the music on the server from any computer. It can also be reached with a VNC client, and the page has a file manager for the container's files."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "Audacious"
 packer = "jlesage"

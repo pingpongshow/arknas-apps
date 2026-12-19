@@ -1,6 +1,6 @@
 title = "MediaMTX"
 kind = "Media"
-about = "A media server and proxy for live video and audio: cameras and programs publish streams over RTSP, RTMP, SRT or WebRTC, and others watch, record or play them back in any of these or HLS."
+about = "A media server and proxy for live video and audio: cameras and programs publish streams over RTSP, RTMP, SRT or WebRTC, and others watch, record or play them back in any of these or HLS. Streams are converted from one protocol to another by themselves. It works with OBS, FFmpeg, VLC, browsers and IP cameras, which makes it handy for security cameras and live streaming."
 note = "No settings page. Settings go in variables (MTX_...) or a mediamtx.yml; see its docs. For WebRTC from outside your network, set MTX_WEBRTCADDITIONALHOSTS to your address."
 maker = "bluenviron"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "GitQlient"
 kind = "Server"
-about = "GitQlient, a Git client with a clear history graph, branches and diffs, in a window in the browser."
+about = "GitQlient, a Git client with a clear history graph, branches and diffs, in a window in the browser. It handles push and pull, branches, tags, stashes and submodules, and can open several repositories at once. It also links with GitHub and GitLab for issues and pull requests."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "GitQlient"
 packer = "LinuxServer.io"

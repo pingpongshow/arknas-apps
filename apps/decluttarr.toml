@@ -1,6 +1,6 @@
 title = "Decluttarr"
 kind = "Downloads"
-about = "Cleans up the download queues of Sonarr, Radarr, Lidarr and Readarr: removes stalled, slow, failed and orphaned downloads, blocks bad releases and starts searches for missing items."
+about = "Cleans up the download queues of Sonarr, Radarr, Lidarr and Readarr: removes stalled, slow, failed and orphaned downloads, blocks bad releases and starts searches for missing items. It runs on its own in the background so broken downloads do not sit in the queue forever. It can also search for quality upgrades and works with qBittorrent and other download clients."
 note = "It starts in test mode, which only logs what it would remove; set test_run to false in config.yaml in its folder. Remove the Sonarr or Radarr entry there if you don't use it."
 maker = "ManiMatter"
 licence = "GPL-3.0"

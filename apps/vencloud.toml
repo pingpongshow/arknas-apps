@@ -1,6 +1,6 @@
 title = "Vencloud"
 kind = "Server"
-about = "Your own cloud for syncing Vencord settings between your Discord clients."
+about = "Your own cloud for syncing Vencord settings between your Discord clients. Vencord's settings, themes and plugin choices follow you to every computer you use, stored on your server instead of Vencord's. Sign-in uses your Discord account."
 note = "It is two containers that belong together: Vencloud and Valkey. It must be reached over HTTPS through your own reverse proxy, and it needs your own Discord application for sign-in."
 maker = "Vencord"
 licence = "AGPL-3.0"

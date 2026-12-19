@@ -1,6 +1,6 @@
 title = "Vellichor"
 kind = "Media"
-about = "Turns your written stories and ebooks into narrated audiobooks with the Kokoro text-to-speech model, with voices for each character, ambience and chapters."
+about = "Turns your written stories and ebooks into narrated audiobooks with the Kokoro text-to-speech model, with voices for each character, ambience and chapters. An optional expressive engine adds emotion and can clone a voice from a short clip. It runs on a modest graphics card or, more slowly, on the processor."
 note = "Needs an Nvidia card and the Nvidia driver plugin."
 show = ["VELLICHOR_PASSWORD"]
 maker = "woodscode"

@@ -1,6 +1,6 @@
 title = "Inkwell"
 kind = "Media"
-about = "A comic request page for Mylar3: browse by publisher, character, creator, team or event, request books, and follow them until they reach your Komga library."
+about = "A comic request page for Mylar3: browse by publisher, character, creator, team or event, request books, and follow them until they reach your Komga library. It works like Overseerr, but for comics, and helps you pick the right volume among many with the same name. Friends can have their own accounts, and you approve what they ask for."
 note = "Needs Mylar3: point it at Mylar's data folder (read only) and API address. Sign-in over plain HTTP on your network needs INKWELL_ALLOW_HTTP set to 1."
 maker = "whoiscalebbrown"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Hivekeep"
 kind = "Home"
-about = "A team of persistent personal AI agents on your own server, each with its own memory, tools and schedule, that you talk to on the web or through WhatsApp, Telegram and other chats."
+about = "A team of persistent personal AI agents on your own server, each with its own memory, tools and schedule, that you talk to on the web or through WhatsApp, Telegram and other chats. Each agent keeps one continuous conversation with long-term memory, so it does not forget you between chats. The agents can work together, and extra abilities come as plugins."
 note = "Needs an AI provider key or account. Set Its address to how you open it. Linking WhatsApp uses an unofficial client that signs in to your personal account."
 maker = "MarlBurroW"
 licence = "MIT"

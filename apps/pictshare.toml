@@ -1,6 +1,6 @@
 title = "PictShare"
 kind = "Files"
-about = "PictShare hosts pictures, GIFs, videos and text for sharing by link, with resizing and filters given in the link."
+about = "PictShare hosts pictures, GIFs, videos and text for sharing by link, with resizing and filters given in the link. Each upload gets a short link that works straight away. It also has an API, so screenshot tools and scripts can upload to it directly."
 note = "Anyone who can reach the page can upload; set an upload code in its settings to limit that."
 maker = "HaschekSolutions"
 licence = "AGPL-3.0"

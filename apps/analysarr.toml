@@ -1,6 +1,6 @@
 title = "Analysarr"
 kind = "Media"
-about = "A health dashboard for a media stack: brings together Emby or Jellyfin, Sonarr, Radarr, your torrent client and optionally Seerr and cross-seed to show what is missing, stuck, unseeded or orphaned."
+about = "A health dashboard for a media stack: brings together Emby or Jellyfin, Sonarr, Radarr, your torrent client and optionally Seerr and cross-seed to show what is missing, stuck, unseeded or orphaned. It shows for each movie or series whether it still seeds and is hardlinked to the library, and finds duplicates left after upgrades. It also tells who watched or requested a title and how much space deleting it would really free."
 note = "Mount the same media and downloads folder at /data as your other media apps use."
 maker = "sec844"
 licence = "AGPL-3.0"

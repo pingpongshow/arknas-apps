@@ -1,6 +1,6 @@
 title = "DbGate"
 kind = "Server"
-about = "Opens, edits and queries many kinds of databases in the browser: MySQL, PostgreSQL, SQL Server, MongoDB, Redis, SQLite and more."
+about = "Opens, edits and queries many kinds of databases in the browser: MySQL, PostgreSQL, SQL Server, MongoDB, Redis, SQLite and more. It is built for working with several databases at once. Advanced tools include comparing schemas, a visual query designer, charts and bulk import and export."
 note = "Sign in as admin with the password below."
 show = ["PASSWORD"]
 maker = "DbGate"

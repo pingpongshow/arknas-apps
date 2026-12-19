@@ -1,6 +1,6 @@
 title = "Ghostboard"
 kind = "Server"
-about = "A shared text box that stays the same in every browser and terminal that opens it, for passing text between computers at home."
+about = "A shared text box that stays the same in every browser and terminal that opens it, for passing text between computers at home. Text typed on one device shows up live on all the others, and a command-line client can read or set it. It has no encryption or sign-in, so keep it on a trusted home network only."
 note = "It has no password or encryption, so only use it at home. Text is cleared a while after the last browser leaves."
 maker = "jon6fingrs"
 licence = "MIT"

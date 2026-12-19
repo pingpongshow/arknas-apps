@@ -1,6 +1,6 @@
 title = "Throttlearr"
 kind = "Downloads"
-about = "Sits between Sonarr, Radarr and SABnzbd or NZBGet: it holds grabs and feeds the download client a few at a time, with schedules, space and category limits, failover and request priority."
+about = "Sits between Sonarr, Radarr and SABnzbd or NZBGet: it holds grabs and feeds the download client a few at a time, with schedules, space and category limits, failover and request priority. A big search for everything missing no longer floods the queue. It also looks inside each NZB and reports releases that are only a program, repair data or a sample as failed, so the app tries another."
 note = "Sign in as admin with the password in web-login.txt in its folder, copy the API key under Connect your apps, then point the apps' SABnzbd client at Throttlearr. Try Dry run first."
 maker = "aon082910"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Pelorus"
 kind = "Server"
-about = "A Linux desktop in the browser with an AI agent beside it that can see the windows and use the mouse and keyboard for you."
+about = "A Linux desktop in the browser with an AI agent beside it that can see the windows and use the mouse and keyboard for you. You can watch what it does and take over at any time. The desktop is streamed to the page, so it works from any computer on your network, and the AI model can be a local one or a hosted service."
 note = "Its page is at https, with its own certificate, and has no password unless set below. The AI model is set on its page or below; a hosted model needs its own key."
 maker = "Selkies"
 packer = "LinuxServer.io"

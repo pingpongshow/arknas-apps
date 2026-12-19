@@ -1,6 +1,6 @@
 title = "Audio Transcode Watcher"
 kind = "Media"
-about = "Watches a folder of lossless music and keeps copies in other formats up to date, such as MP3, AAC or ALAC, with tags, cover art and lyrics, as files are added, changed or removed."
+about = "Watches a folder of lossless music and keeps copies in other formats up to date, such as MP3, AAC or ALAC, with tags, cover art and lyrics, as files are added, changed or removed. It can write several outputs at once, also Opus, FLAC or WAV, at the bitrate you pick. Each copy mirrors the artist and album folders, handy for phones and cars."
 note = "It makes 256k MP3 copies to begin with; more outputs, such as AAC and ALAC, are set in config.yaml in its folder."
 maker = "GeiserX"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "GZDoom"
 kind = "Games"
-about = "GZDoom, a port of the Doom engine for Doom and its relatives, in a window in the browser."
+about = "GZDoom, a port of the Doom engine for Doom and its relatives, in a window in the browser. It plays Doom, Heretic, Hexen and similar games from your own game files. It is known for its support of mods and custom maps."
 note = "Its page is at https, with its own certificate, and has no password unless set below. Games, and any BIOS or system files they need, are your own to add."
 maker = "GZDoom"
 packer = "LinuxServer.io"

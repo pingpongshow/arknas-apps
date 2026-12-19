@@ -1,6 +1,6 @@
 title = "Axigen Mail Server"
 kind = "Server"
-about = "A mail server with webmail, calendars, contacts and tasks, IMAP, POP3 and SMTP, ActiveSync for phones, and a web admin page."
+about = "A mail server with webmail, calendars, contacts and tasks, IMAP, POP3 and SMTP, ActiveSync for phones, and a web admin page. It lets you run mail for your own domain, with accounts that work in the browser, in mail programs and on phones. It is a commercial product with a free edition for a few users."
 note = "Free for up to 5 users; more need a paid licence. Set it up at its admin page on port 9000 first. Receiving mail from the internet needs port 25 open and DNS records for your domain."
 maker = "Axigen"
 licence = "Proprietary, free for 5 users"

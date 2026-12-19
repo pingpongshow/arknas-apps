@@ -1,6 +1,6 @@
 title = "Qdrant"
 kind = "Server"
-about = "A vector database, which finds texts and pictures that are alike, for AI programs."
+about = "A vector database, which finds texts and pictures that are alike, for AI programs. It stores embeddings together with extra data you can filter on, and powers semantic search, recommendations and the memory of chat assistants. Programs talk to it through its API, and a web dashboard shows the collections."
 note = "Its dashboard is at /dashboard. Programs sign in with the key below."
 show = ["QDRANT__SERVICE__API_KEY"]
 maker = "Qdrant"

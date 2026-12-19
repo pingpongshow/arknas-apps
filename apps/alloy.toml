@@ -1,6 +1,6 @@
 title = "Grafana Alloy"
 kind = "Server"
-about = "Collects logs, measurements and traces, and sends them on, such as to Loki, Prometheus or Grafana Cloud."
+about = "Collects logs, measurements and traces, and sends them on, such as to Loki, Prometheus or Grafana Cloud. It is Grafana's distribution of the OpenTelemetry Collector, with Prometheus built in, and can also handle profiles. Pipelines are written in its own config language, so one collector can replace several agents."
 note = "It does nothing useful before you write its file config.alloy into its folder. Ports on which it should receive data have to be added."
 maker = "Grafana Labs"
 licence = "Apache-2.0"

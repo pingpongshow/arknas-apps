@@ -1,6 +1,6 @@
 title = "PsiTransfer"
 kind = "Files"
-about = "Shares large files by link, like WeTransfer, with expiry, passwords and uploads that can resume."
+about = "Shares large files by link, like WeTransfer, with expiry, passwords and uploads that can resume. There are no accounts: upload one or many files, set when the link expires or allow a single download, and the receiver can preview files or fetch them all as one archive. It works well on phones too."
 note = "Anyone who reaches its page may upload, unless Upload password is set."
 show = ["PSITRANSFER_UPLOAD_PASS", "PSITRANSFER_ADMIN_PASS"]
 maker = "PsiTransfer"

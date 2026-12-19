@@ -1,6 +1,6 @@
 title = "Deckarr"
 kind = "Media"
-about = "A phone and tablet web app for your media server apps: controls Sonarr, Radarr, Lidarr and others from one page you can add to your home screen."
+about = "A phone and tablet web app for your media server apps: controls Sonarr, Radarr, Lidarr and others from one page you can add to your home screen. It also covers Prowlarr, Bazarr, qBittorrent, SABnzbd, Jellyfin and the server itself. Everything is in one place in any browser, without a separate app for each service."
 note = "Create a password on first open, then add your services in Settings."
 maker = "bjaane"
 licence = "MIT"

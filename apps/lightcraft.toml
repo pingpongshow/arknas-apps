@@ -1,6 +1,6 @@
 title = "LightCraft"
 kind = "Media"
-about = "A photo library and non-destructive raw developer, in a window in the browser."
+about = "A photo library and non-destructive raw developer, in a window in the browser. You can sort and browse your photos and develop raw files without ever changing the originals, since edits are kept apart from the image. Running it on the server lets you work on a photo collection stored there from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
 maker = "storytold"
 packer = "junkerderprovinz"

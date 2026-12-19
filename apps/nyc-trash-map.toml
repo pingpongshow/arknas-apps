@@ -1,6 +1,6 @@
 title = "NYC Trash Map"
 kind = "Home"
-about = "An interactive map of New York City trash, recycling, organics and bulk collection schedules by street and day, refreshed from city data."
+about = "An interactive map of New York City trash, recycling, organics and bulk collection schedules by street and day, refreshed from city data. Pick a day and a kind of collection to see which streets are served. The map can also follow your location in the browser."
 note = "Start with an empty data folder."
 maker = "johnngone"
 licence = "MIT"

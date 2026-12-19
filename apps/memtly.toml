@@ -1,6 +1,6 @@
 title = "Memtly"
 kind = "Media"
-about = "A shared photo album for an event such as a wedding: guests scan a code, look at the pictures and add their own, with galleries you approve."
+about = "A shared photo album for an event such as a wedding: guests scan a code, look at the pictures and add their own, with galleries you approve. Guests can upload both photos and videos from their phones on the day. It was formerly called WeddingShare and also works for parties, trips and other gatherings."
 note = "Sign in as admin with the password below."
 show = ["ACCOUNT_ADMIN_PASSWORD"]
 maker = "Memtly"

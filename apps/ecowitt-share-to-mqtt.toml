@@ -1,6 +1,6 @@
 title = "Ecowitt Share to MQTT"
 kind = "Home"
-about = "Bridges data from a shared Ecowitt weather station to MQTT, with Home Assistant MQTT discovery."
+about = "Bridges data from a shared Ecowitt weather station to MQTT, with Home Assistant MQTT discovery. It reads the station's shared dashboard, so you can use a station even when you do not own its gateway. It handles one or many stations, each with its own sync interval, and you can turn single sensors on or off and rename them."
 maker = "kevlacross"
 licence = "MIT"
 source = "https://github.com/kevlacross/ecowitt-share-to-mqtt"

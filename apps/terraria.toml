@@ -1,6 +1,6 @@
 title = "Terraria server"
 kind = "Games"
-about = "A server for Terraria, the 2D digging and building game, with a console page."
+about = "A server for Terraria, the 2D digging and building game, with a console page. Friends join your own world to dig, build, fight bosses and explore together, and the world stays saved on the server. It checks for a newer game version at every start and installs it, and the console page lets you send server commands from the browser."
 note = "The game files are downloaded at the first start and can be large. The server password is Docker until changed in serverconfig.txt in its folder. Players join at port 7777."
 maker = "Re-Logic"
 packer = "docker-terraria-server"

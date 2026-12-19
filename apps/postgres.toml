@@ -1,6 +1,6 @@
 title = "PostgreSQL"
 kind = "Server"
-about = "A database for other programs."
+about = "A database for other programs. PostgreSQL is a widely used, reliable SQL database with transactions, foreign keys, triggers and user-defined functions. Many apps need one, and a single PostgreSQL server can hold separate databases for several of them."
 note = "It stays at version 17, because a newer one can't read the files of an older one."
 maker = "PostgreSQL"
 licence = "PostgreSQL Licence"

@@ -1,6 +1,6 @@
 title = "MediaManager"
 kind = "Media"
-about = "One app to manage both TV shows and films: follow series and films, search your indexers, hand downloads to your download client, and sort finished files into your libraries, with OpenID sign-in and multiple users."
+about = "One app to manage both TV shows and films: follow series and films, search your indexers, hand downloads to your download client, and sort finished files into your libraries, with OpenID sign-in and multiple users. It takes details from TVDB and TMDB. It is meant to replace a stack of separate arr apps with one simple interface."
 note = "It is two containers that belong together: MediaManager and its database. The first start makes an administrator account and prints its password in the log. Indexers (Prowlarr or Jackett), download clients and libraries are set in config.toml in its folder. Your media folder is /data inside it, with tv, movies and torrents beneath; your download client must save to that torrents folder."
 maker = "maxdorninger"
 licence = "AGPL-3.0"

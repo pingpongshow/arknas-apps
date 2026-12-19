@@ -1,6 +1,6 @@
 title = "Notenregal"
 kind = "Media"
-about = "A sheet music library: read the PDFs in a folder in the browser with page turns by key or swipe, annotate them, and sort them onto shelves."
+about = "A sheet music library: point it at a folder of PDFs and read them in the browser. Pages turn by arrow keys, space or swipe, and a PDF can be pre-rendered for instant turns and a two-page view. You can mark up music with pen, highlighter and musical stamps, sort pieces onto shelves and favourites, and upload files from the browser."
 note = "The first visit asks you to choose a password; set one below instead if others could reach it first."
 maker = "cabi24"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "tofa"
 kind = "Media"
-about = "A media server for films and shows that runs everything, its database and backups included, in one container, for the web, Apple TV and phones."
+about = "A media server for films and shows that runs everything, its database and backups included, in one container. You watch your library on the web, on Apple TV and on phones. It is free to use, with an optional paid tier, and it is not open source."
 note = "It isn't open source. Signs in to your tofa account; free, with an optional paid Supporter tier."
 maker = "tofa"
 licence = "Proprietary, free to use"

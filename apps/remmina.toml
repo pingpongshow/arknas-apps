@@ -1,6 +1,6 @@
 title = "Remmina"
 kind = "Server"
-about = "Opens remote desktops over RDP, VNC and SSH from one window, shown in your browser."
+about = "Opens remote desktops over RDP, VNC and SSH from one window, shown in your browser. It also supports SPICE and X2Go, and keeps a list of saved connections. That lets you reach Windows and Linux machines from any device that has a browser, without installing a client there."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "Remmina"
 packer = "LinuxServer.io"

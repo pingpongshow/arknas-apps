@@ -1,6 +1,6 @@
 title = "Black Candy"
 kind = "Media"
-about = "A self-hosted music streaming server: browse and play your own music library in the browser or the iOS and Android apps, with playlists and favourites for several users."
+about = "A self-hosted music streaming server: browse and play your own music library in the browser or the iOS and Android apps, with playlists and favourites for several users. It reads your music folder and shows albums and artists with cover art. Each user keeps their own playlists and favourites. It is a simple personal music centre for the household."
 note = "Sign in with admin@admin.com and the password foobar, then change them at once."
 maker = "blackcandy-org"
 licence = "MIT"

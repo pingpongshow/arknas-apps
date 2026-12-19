@@ -1,6 +1,6 @@
 title = "Ghostfolio"
 kind = "Home"
-about = "Keeps track of your stocks, funds and crypto across accounts, with performance, dividends and allocation."
+about = "Keeps track of your stocks, funds and crypto across accounts, with performance, dividends and allocation. You enter your buys and sells, and it follows market prices to show how your wealth develops over time. It is made for personal use, to help you make calmer, data-based investment decisions."
 note = "It is three containers that belong together: Ghostfolio, its database and a cache. The first visit to its page makes the administrator account, and shows a security token: keep it, it is the only way to sign in."
 maker = "Ghostfolio"
 licence = "AGPL-3.0"

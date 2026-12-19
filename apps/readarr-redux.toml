@@ -1,6 +1,6 @@
 title = "Readarr Redux"
 kind = "Downloads"
-about = "A continuation of Readarr, the manager for ebooks and audiobooks, with security fixes: it watches authors, finds new books and sorts them into your library."
+about = "A continuation of Readarr, the manager for ebooks and audiobooks, with security fixes: it watches authors, finds new books and sorts them into your library. The original Readarr was retired after its book data stopped working, so this one uses a metadata source you choose and fixes bugs that made books go missing. It works with torrent and Usenet clients like Sonarr does."
 note = "It has no metadata source of its own: set one under Settings, Metadata Source, such as your own rreading-glasses. Until a login is set it answers only the home network and asks for a setup code from its log."
 maker = "dervish666"
 licence = "GPL-3.0"

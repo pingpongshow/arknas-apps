@@ -1,6 +1,6 @@
 title = "Microsoft SQL Server"
 kind = "Server"
-about = "Microsoft's SQL Server database engine on Linux, from Microsoft's official image."
+about = "Microsoft's SQL Server database engine on Linux, from Microsoft's official image. It is a relational database that other programs store their data in, queried with SQL. The free Developer edition is the default, which suits testing and home projects; other editions need a licence. Tools such as SQL Server Management Studio or Azure Data Studio can connect to it."
 note = "Free Developer edition by default; other editions need a licence. Write Y to accept Microsoft's licence before it will start. Sign in as sa with the password set here."
 show = ["MSSQL_SA_PASSWORD"]
 maker = "Microsoft"

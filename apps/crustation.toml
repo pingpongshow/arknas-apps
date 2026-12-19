@@ -1,6 +1,6 @@
 title = "Crustation"
 kind = "Games"
-about = "A control panel for Minecraft, Rust, Enshrouded and RuneScape: Dragonwilds servers: one program runs the game servers and serves the web page, with backups."
+about = "A control panel for Minecraft, Rust, Enshrouded and RuneScape: Dragonwilds servers: one program runs the game servers and serves the web page, with backups. You start, stop and watch each game server from the browser. Everything is kept in one database file, so there is only one thing to back up."
 note = "Sign in with the admin user and password set here. Ports for the first server of each game are open; more servers need their own ports."
 show = ["CRUSTATION_ADMIN_PASSWORD"]
 maker = "juddisjudd"

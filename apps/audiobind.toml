@@ -1,6 +1,6 @@
 title = "Audiobind"
 kind = "Media"
-about = "Finds audiobooks split into many files, checks them against the Audible catalogue, and merges the parts into one tagged m4b with chapters."
+about = "Finds audiobooks split into many files, checks them against the Audible catalogue, and merges the parts into one tagged m4b with chapters. Each book gets a cover and full tags, and is filed into a clean author and title library. It is made for messy collections full of parts, discs and duplicate copies."
 maker = "stinger303"
 licence = "MIT"
 source = "https://github.com/stinger303/audiobind"

@@ -1,6 +1,6 @@
 title = "qui"
 kind = "Downloads"
-about = "A fast page for one or many qBittorrent programs, with search, bulk actions, rules and cross-seeding."
+about = "A fast page for one or many qBittorrent programs, with search, bulk actions, rules and cross-seeding. It stays quick with large torrent collections, finds matching torrents across trackers by itself and can take scheduled backups of your qBittorrent setup. Automations act on torrents by conditions you set."
 note = "The first visit to its page makes the account."
 maker = "autobrr"
 licence = "GPL-2.0"

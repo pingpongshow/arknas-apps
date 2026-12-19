@@ -1,6 +1,6 @@
 title = "Global Law US MCP"
 kind = "Server"
-about = "A Model Context Protocol server for United States and Puerto Rico law, from Lexifina's open global-law collection, so AI assistants can search and cite it."
+about = "A Model Context Protocol server for United States and Puerto Rico law, from Lexifina's open global-law collection, so AI assistants can search and cite it. It serves only the places you choose, so the download stays small. Searches stay on your network and read a local copy, which updates itself from the source."
 note = "The law collection downloads at first start and is updated daily. MCP clients connect to port 8252 with the token set here."
 show = ["MCP_PROXY_AUTH_TOKEN"]
 maker = "catduckgnaf"

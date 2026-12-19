@@ -1,6 +1,6 @@
 title = "Tor proxy"
 kind = "Server"
-about = "Connects to the Tor network and offers it to your programs as a SOCKS proxy, and as an HTTP proxy through Privoxy."
+about = "Connects to the Tor network and offers it to your programs as a SOCKS proxy, and as an HTTP proxy through Privoxy. Point a browser, downloader or other program at it to send its traffic through Tor. With custom settings it can also run as a relay, bridge or hidden service, and it checks its own health."
 note = "Set programs to use SOCKS5 at port 9050, or HTTP proxy at port 8118. Anyone at home can use it."
 maker = "The Tor Project"
 packer = "dockur"

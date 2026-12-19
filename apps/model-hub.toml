@@ -1,6 +1,6 @@
 title = "Model Hub"
 kind = "Files"
-about = "A library for 3D print files: sorts STL, 3MF, OBJ, STEP and FBX models, tags them with AI and estimates print time and material."
+about = "A library for 3D print files: sorts STL, 3MF, OBJ, STEP and FBX models, tags them with AI and estimates print time and material. Point it at a folder and it adds thumbnails, collections, search and duplicate detection. It also tracks filament, queues prints across printers and keeps a print log. AI tagging is optional and can use a local Ollama, an OpenAI-style service or be turned off."
 note = "The first visit makes the admin account. AI tagging needs Ollama with a vision model, or an API key; set Ollama's address below."
 maker = "aon082910"
 licence = "MIT"

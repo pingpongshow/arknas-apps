@@ -1,6 +1,6 @@
 title = "Kitchen Cupboard"
 kind = "Home"
-about = "A shared recipe library, meal planner and shopping list for the household, with invite codes for family members."
+about = "A shared recipe library, meal planner and shopping list for the household, with invite codes for family members. Recipes have methods, tags, ratings and photos, and the weekly planner handles leftovers and suggestions. Shopping lists can be shared with editors or viewers, take note of what is already in the pantry, and can sync one way to Nextcloud."
 note = "The first account made on its page becomes the admin, even with registration off; make it before others can reach it. Set its address to the one you open it by."
 maker = "finalbillybong"
 licence = "MIT"

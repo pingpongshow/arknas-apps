@@ -1,6 +1,6 @@
 title = "Splunk Enterprise"
 kind = "Server"
-about = "Splunk Enterprise as one standalone instance: collect logs and machine data, search them, and build dashboards and alerts."
+about = "Splunk Enterprise as one standalone instance: collect logs and machine data, search them, and build dashboards and alerts. It takes in data from servers, security systems and applications and lets you search it all in one place. It is proprietary software with a trial and a limited free licence, so it suits people who already know Splunk or want to learn it."
 note = "Proprietary. Starts with a 60-day trial, then the free licence (500 MB a day, no sign-in or alerts) unless you buy one. It does not start until you enter the two acceptance flags below, which accept Splunk's licence and General Terms. Admin password at least 8 characters, user admin."
 maker = "Splunk"
 licence = "Proprietary, trial then free tier"

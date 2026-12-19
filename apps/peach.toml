@@ -1,6 +1,6 @@
 title = "Peach"
 kind = "Media"
-about = "A local-first metadata scraper and media manager for video collections, mainly Japanese adult video: identifies files, fetches metadata, covers and actor details from many sites, and writes NFO files for Jellyfin, Emby and Plex."
+about = "A local-first metadata scraper and media manager for video collections, mainly Japanese adult video: identifies files, fetches metadata, covers and actor details from many sites, and writes NFO files for Jellyfin, Emby and Plex. It keeps your own edits, can rename and move files, and has its own player with resume and subtitles. It can also follow performers and show their new releases."
 note = "Adult content. Open its page and set the access password on the first-run page. The media folder is read-only; make it writable only when you want Peach to rename and move files."
 maker = "peach-mitao"
 licence = "AGPL-3.0"

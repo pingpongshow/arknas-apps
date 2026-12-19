@@ -1,6 +1,6 @@
 title = "Steam Workshop Archiver"
 kind = "Games"
-about = "Archives a game's Steam Workshop, a collection or an item list: downloads it with SteamCMD or DepotDownloader and keeps it up to date."
+about = "Archives a game's Steam Workshop, a collection or an item list: downloads it with SteamCMD or DepotDownloader and keeps it up to date. Updates are done on a schedule and only fetch what has changed. Everything can be browsed offline from its page, so mods stay with you even if they are removed from Steam."
 note = "Anonymous downloads by default; some games need a cached Steam login."
 maker = "pairofcrocs"
 licence = "Unlicense"

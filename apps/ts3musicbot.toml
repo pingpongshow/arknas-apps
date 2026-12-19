@@ -1,6 +1,6 @@
 title = "TS3MusicBot"
 kind = "Media"
-about = "Music bots for TeamSpeak and Discord that play music, radio and videos, run from a web page."
+about = "Music bots for TeamSpeak and Discord that play music, radio and videos, run from a web page. The bots join your voice channels and play from playlists, streams and online videos for everyone in the channel. One bot is free; more bots need a paid licence."
 note = "Needs an account at TS3MusicBot.net; bots beyond the free one need a paid licence. Sign in to its page as admin with the password made up for you."
 show = ["PASSWORD_ADMIN", "PASSWORD_USER"]
 maker = "TS3MusicBot.net"

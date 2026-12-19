@@ -1,6 +1,6 @@
 title = "Nginx Proxy Manager"
 kind = "Server"
-about = "Gives web pages of your programs names and https certificates, set up on a simple web page."
+about = "Gives web pages of your programs names and https certificates, set up on a simple web page. It forwards each name to the right program and gets free certificates from Let's Encrypt, or uses your own. Access lists and simple password protection can guard each site, and it handles redirects and streams too."
 note = "The server keeps ports 80 and 443, so it takes 8000 and 8443. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk. Its admin page is on port 81; the first visit makes the administrator."
 maker = "jc21"
 licence = "MIT"

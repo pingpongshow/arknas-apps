@@ -1,6 +1,6 @@
 title = "Plexbie"
 kind = "Media"
-about = "Looks after a household Plex server from Discord, its own website and a phone app: requests for shows, films, audiobooks and ebooks, invites, who's watching and housekeeping."
+about = "Looks after a household Plex server from Discord, its own website and a phone app: requests for shows, films, audiobooks and ebooks, invites, who's watching and housekeeping. Members ask for titles and get told when they arrive, and new people can be invited to Plex. Plugins add more services."
 note = "Uses host networking, which its docs want so the webhook listener stays local; its page is on port 7979. The page first asks for the setup code in its log, then walks through the Discord bot, Plex sign-in and optional services."
 maker = "NovaOra"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Dawarich"
 kind = "Home"
-about = "Keeps your location history on your own server: imports from Google Timeline, OwnTracks and phone apps, and shows it on a map with trips, visits and statistics."
+about = "Keeps your location history on your own server: imports from Google Timeline, OwnTracks and phone apps, and shows it on a map with trips, visits and statistics. It is meant as a replacement for Google Timeline. You can share your location with family members and link Immich or PhotoPrism to see geotagged photos on the map."
 note = "It is three containers that belong together: Dawarich, its database and a cache. Sign in as demo@dawarich.app with the password password, then change both."
 maker = "Freika"
 licence = "AGPL-3.0"

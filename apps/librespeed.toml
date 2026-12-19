@@ -1,6 +1,6 @@
 title = "LibreSpeed"
 kind = "Server"
-about = "Tests the speed between your devices and the server in the browser: download, upload, ping and jitter."
+about = "Tests the speed between your devices and the server in the browser: download, upload, ping and jitter. It works on phones as well as computers, with no plugins needed. A stability test charts latency and loss over time, and results can be kept and shared, which helps find weak spots in home Wi-Fi or cabling."
 note = "The statistics page needs the password below."
 show = ["PASSWORD"]
 maker = "LibreSpeed"

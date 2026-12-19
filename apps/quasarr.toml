@@ -1,6 +1,6 @@
 title = "Quasarr"
 kind = "Downloads"
-about = "Connects JDownloader with Radarr, Sonarr, Lidarr and LazyLibrarian by acting as both a Newznab indexer and a SABnzbd client."
+about = "Connects JDownloader with Radarr, Sonarr, Lidarr and LazyLibrarian by acting as both a Newznab indexer and a SABnzbd client. The arrs search it and send releases to it as usual, while JDownloader does the actual downloading from direct-download sites. It needs no torrents or Usenet, and can deal with links behind CAPTCHAs."
 note = "Needs JDownloader. Some sites need CAPTCHAs solved by hand on its page."
 show = ["PASS"]
 maker = "rix1337"

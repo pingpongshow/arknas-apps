@@ -1,6 +1,6 @@
 title = "PrintStash"
 kind = "Files"
-about = "A 3D printing workspace from model library to printer: organise models, search them, see thumbnails and send jobs to your printers."
+about = "A 3D printing workspace from model library to printer: organise models, search them, see thumbnails and send jobs to your printers. Models can come from local folders, network shares and S3 into one library. It previews meshes and G-code and helps plan cost and filament before you print a tested version."
 note = "Create the first account in its page."
 maker = "xiao-villamor"
 licence = "Elastic License 2.0"

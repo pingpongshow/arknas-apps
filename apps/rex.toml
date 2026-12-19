@@ -1,6 +1,6 @@
 title = "rex"
 kind = "Media"
-about = "A media server that owns no files and shows up as a Plex server: your debrid library, Usenet or Stremio add-ons appear as Movies and TV libraries in every Plex app, played straight from the source."
+about = "A media server that owns no files and shows up as a Plex server: your debrid library, Usenet or Stremio add-ons appear as Movies and TV libraries in every Plex app, played straight from the source. Nothing is downloaded or scanned first; a title appears as soon as its source reports it. It lets you use the Plex apps on TVs and phones without storing the media yourself."
 note = "Free for non-commercial use. Uses host networking, which its docs need for Plex app discovery; it answers on port 32400, so it can't run beside Plex Media Server without changing ports. Claim it with a code from plex.tv/claim in Claim code, then start it within five minutes. Sources such as zurg or rex-stremio register with it at http://this-server:32400."
 maker = "debridmediamanager"
 licence = "PolyForm Noncommercial 1.0.0"

@@ -1,6 +1,6 @@
 title = "GyroidVault"
 kind = "Files"
-about = "A 3D model library and print manager: organise STL, 3MF, STEP and G-code files, preview them, and share collections with admin, uploader and viewer roles."
+about = "A 3D model library and print manager: organise STL, 3MF, STEP and G-code files, preview them, and share collections with admin, uploader and viewer roles. Multi-part models can be inspected in a 3D view and measured in millimetres. It can also send slices straight to your printers, for makers and small print farms."
 note = "The first account becomes the admin."
 maker = "TeeCodeDev"
 licence = "AGPL-3.0"

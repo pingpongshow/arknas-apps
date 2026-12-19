@@ -1,6 +1,6 @@
 title = "Traccar"
 kind = "Home"
-about = "Follows GPS trackers and phones on a map, with trips, places and warnings."
+about = "Follows GPS trackers and phones on a map, with trips, places and warnings. It understands more than 200 GPS protocols and over 2000 tracker models, and phones can report through the Traccar Client app. Useful for keeping an eye on family cars, bikes, pets or a small fleet, with reports and alerts when a device enters or leaves a place."
 note = "The first visit to its page makes the administrator. The phone app Traccar Client sends to port 5055; other trackers use other ports, which can be added."
 maker = "Traccar"
 licence = "Apache-2.0"

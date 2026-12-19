@@ -1,6 +1,6 @@
 title = "IntelliJ IDEA"
 kind = "Server"
-about = "IntelliJ IDEA, the JetBrains IDE for Java, Kotlin and more, in a window in the browser."
+about = "IntelliJ IDEA, the JetBrains IDE for Java, Kotlin and more, in a window in the browser. It has smart code completion, refactoring, a debugger and support for build tools such as Maven and Gradle. Running it on the server lets you work on your projects from any computer, even a light laptop."
 note = "It isn't open source. Its page is at https, with its own certificate, and has no password unless set below."
 maker = "JetBrains"
 packer = "LinuxServer.io"

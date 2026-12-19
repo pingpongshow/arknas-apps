@@ -1,6 +1,6 @@
 title = "trimarr"
 kind = "Media"
-about = "Removes unwanted audio and subtitle tracks from Matroska (MKV) video files with mkvmerge, on a schedule, keeping track of what it has done."
+about = "Removes unwanted audio and subtitle tracks from Matroska (MKV) video files with mkvmerge, on a schedule. It keeps only the languages you choose, can strip commentary tracks and remembers which files it has done. Handy for saving space and cleaning up a film or series library."
 note = "It starts in dry-run mode: check the log, then set Dry run to no."
 maker = "binhex"
 packer = "binhex"

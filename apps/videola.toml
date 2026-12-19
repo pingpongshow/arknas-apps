@@ -1,6 +1,6 @@
 title = "Videola"
 kind = "Media"
-about = "A video editor in the browser: import, cut, keyframe, grade, mix and export, with its core in Rust compiled to WebAssembly."
+about = "A video editor in the browser: import, cut, keyframe, grade, mix and export. Drop a video in, cut it on the timeline, add effects and keyframes, mix the audio and export a file a normal player opens. The work happens on your own server."
 note = "The API token protects its API; keep it on your home network."
 show = ["VIDEOLA_TOKEN"]
 maker = "fgilde"

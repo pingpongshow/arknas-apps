@@ -1,6 +1,6 @@
 title = "Mithrandir"
 kind = "Media"
-about = "An AI film curator for Plex: suggests collections and playlists from your film libraries, keeps them current as films arrive, and chats about what to watch; nothing changes in Plex until you approve it."
+about = "An AI film curator for Plex: suggests collections and playlists from your film libraries, keeps them current as films arrive, and chats about what to watch; nothing changes in Plex until you approve it. Ask for something like a thriller for tonight and it searches your own films, not the whole internet. Any answer can become a draft collection or playlist in one step."
 note = "Sign in with the Plex account that owns the server; it becomes the admin. Needs Ollama or another model server, or an API key from an AI provider."
 maker = "SilmarilSoftware"
 licence = "Apache-2.0"

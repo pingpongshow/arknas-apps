@@ -1,6 +1,6 @@
 title = "VynodeArr"
 kind = "Media"
-about = "A movie and TV automation platform that runs built-in Radarr and Sonarr engines behind one dashboard with shared accounts, requests and library health checks."
+about = "A movie and TV automation platform that runs built-in Radarr and Sonarr engines behind one dashboard with shared accounts, requests and library health checks. It adds discovery through TMDB, collections and a poster overlay studio. People can follow their requests from approval to import."
 note = "The first visit makes the administrator account; the in-app Setup Center configures the engines."
 maker = "minerport"
 licence = "Apache-2.0"

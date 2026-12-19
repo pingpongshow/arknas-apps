@@ -1,6 +1,6 @@
 title = "Shelflife"
 kind = "Media"
-about = "Finds the biggest, least-watched movies and shows in your Plex libraries from Tautulli's watch history, so you can reclaim the space, with optional deleting through Sonarr and Radarr."
+about = "Finds the biggest, least-watched movies and shows in your Plex libraries from Tautulli's watch history, so you can reclaim the space, with optional deleting through Sonarr and Radarr. Titles you would never delete go on a keep list. It can also schedule a title to leave in a couple of weeks unless someone watches it first."
 note = "Needs Tautulli."
 maker = "au12"
 licence = "MIT"

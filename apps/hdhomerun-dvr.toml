@@ -1,6 +1,6 @@
 title = "HDHomeRun DVR"
 kind = "Media"
-about = "Runs SiliconDust's HDHomeRun DVR recording engine, so HDHomeRun tuners record TV to this server."
+about = "Runs SiliconDust's HDHomeRun DVR recording engine, so HDHomeRun tuners record TV to this server. Recordings are then watched and scheduled with the HDHomeRun apps on TVs, phones and computers. It restarts the recorder on its own if it crashes, and it needs a tuner with current firmware and a paid DVR subscription."
 note = "Uses host networking, which its docs need for finding tuners. SiliconDust's DVR service needs a paid subscription. Set it up from the HDHomeRun app."
 maker = "Yoshiofthewire"
 licence = "GPL-2.0"

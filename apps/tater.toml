@@ -1,6 +1,6 @@
 title = "Tater"
 kind = "Home"
-about = "A local AI assistant with tools for Home Assistant, HomeKit, Discord, Matrix, IRC and voice satellites, using your own language model."
+about = "A local AI assistant with tools for Home Assistant, HomeKit, Discord, Matrix, IRC and voice satellites, using your own language model. Ask it about your calendar, dim the lights or make a song, from the browser, a phone app or a voice satellite in any room. It works with Ollama, LM Studio or llama.cpp."
 note = "Uses host networking, as its docs say, for voice and device discovery. Page on port 8501."
 maker = "TaterTotterson"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "ChartDB"
 kind = "Server"
-about = "Draws database diagrams from your schema: run one query on PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse and others, paste the result, then edit tables and relations and export SQL for another database, with optional AI help."
+about = "Draws database diagrams from your schema: run one query on PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse and others, paste the result, then edit tables and relations and export SQL for another database, with optional AI help. It needs no database password and no account. Diagrams are useful for documentation, planning changes or understanding an unfamiliar database. The AI export can rewrite a schema in another SQL dialect."
 note = "Diagrams are kept in your browser, not on the server. AI features need an OpenAI key, or the address and model name of a compatible server."
 maker = "ChartDB"
 licence = "AGPL-3.0"

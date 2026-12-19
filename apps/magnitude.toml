@@ -1,6 +1,6 @@
 title = "Magnitude"
 kind = "Server"
-about = "An inference engine for open-weight AI models on your own GPU: tunes its kernels for your card when you download a model, and serves it through a browser app and OpenAI- and Anthropic-compatible APIs."
+about = "An inference engine for open-weight AI models on your own GPU: tunes its kernels for your card when you download a model, and serves it through a browser app and OpenAI- and Anthropic-compatible APIs. It can spread a model across graphics memory, RAM and disk, so larger models fit on everyday hardware. Coding agents such as OpenCode and Codex can connect to it."
 note = "Needs an NVIDIA GPU. Every browser and API client uses the password below."
 show = ["MAGNITUDE_NETWORK_KEY"]
 maker = "magnitudedev"

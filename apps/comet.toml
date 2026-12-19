@@ -1,6 +1,6 @@
 title = "Comet"
 kind = "Media"
-about = "A Stremio and Kodi add-on that searches torrent indexers and scrapers, ranks the results and plays them through your debrid service, with an admin dashboard."
+about = "A Stremio and Kodi add-on that searches torrent indexers and scrapers, ranks the results and plays them through your debrid service, with an admin dashboard. It draws on sources such as Jackett, Prowlarr, Torrentio, Zilean and Nyaa. It can pass debrid streams through itself so several places can watch at once, and also offers a Torznab feed for Prowlarr, Sonarr and Radarr."
 note = "It is two containers that belong together: Comet and its database. Open its page to make your add-on link and paste it into Stremio or Kodi. Stremio only installs add-ons over HTTPS unless they are on the same device, so other devices need it behind an HTTPS proxy. The admin dashboard is at /admin with the password below."
 show = ["ADMIN_DASHBOARD_PASSWORD"]
 maker = "g0ldyy"

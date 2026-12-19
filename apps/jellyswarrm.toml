@@ -1,6 +1,6 @@
 title = "Jellyswarrm"
 kind = "Media"
-about = "Joins several Jellyfin servers into one: browse every library together and play straight from the server that holds the file, with user mapping. Apps see it as a normal Jellyfin server."
+about = "Joins several Jellyfin servers into one: browse every library together and play straight from the server that holds the file, with user mapping. Apps see it as a normal Jellyfin server. That suits families or friends whose media is spread over several homes. Users can be synced across the servers, and each person gets a page to manage their logins."
 note = "Still in development. Open /ui on its page and sign in as admin with the password below, then add your Jellyfin servers and map users. Point Jellyfin apps at its address."
 maker = "LLukas22"
 licence = "GPL-2.0"

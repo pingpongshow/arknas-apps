@@ -1,6 +1,6 @@
 title = "Chronograf"
 kind = "Server"
-about = "Shows and explores what InfluxDB 1 keeps, with dashboards and warnings."
+about = "Shows and explores what InfluxDB 1 keeps, with dashboards and warnings. It lists your hosts and comes with ready dashboards for many Telegraf inputs, such as Docker, NGINX, MySQL and PostgreSQL. You can explore the data with queries and build your own graphs. Alert rules are set up through Kapacitor."
 note = "It is made for InfluxDB 1. InfluxDB 2 has a page of its own."
 maker = "InfluxData"
 licence = "AGPL-3.0"

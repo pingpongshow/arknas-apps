@@ -1,6 +1,6 @@
 title = "mem-zero"
 kind = "Server"
-about = "A memory server for AI coding assistants: store and search context across sessions over MCP and REST, with a web dashboard."
+about = "A memory server for AI coding assistants: store and search context across sessions over MCP and REST, with a web dashboard. Each project gets its own store, and new notes are broken into facts, checked for duplicates and made searchable by meaning. Your assistant can then recall past bugs, decisions and preferences instead of starting from scratch."
 note = "Needs an OpenAI-compatible API or Ollama."
 show = ["API_KEY", "DASHBOARD_PASS"]
 maker = "sworcery"

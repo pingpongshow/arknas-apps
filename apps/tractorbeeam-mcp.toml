@@ -1,6 +1,6 @@
 title = "TractorBeeam MCP"
 kind = "Server"
-about = "An MCP server for Veeam Backup for Microsoft 365: AI assistants can read its jobs, sessions and restore points through its REST API, read-only unless actions are turned on."
+about = "An MCP server for Veeam Backup for Microsoft 365: AI assistants can read its jobs, sessions and restore points through its REST API. It helps review backup settings, find gaps in protection and spot trends. It is read-only unless you turn on actions such as running jobs and restores."
 note = "Connect MCP clients to http://this-server:8051/mcp with the token below as a Bearer header."
 show = ["MCP_AUTH_TOKEN"]
 maker = "Ringosystems"

@@ -1,6 +1,6 @@
 title = "X-ONU-SFPP Dashboard"
 kind = "Server"
-about = "Monitors and sends alerts for EXEN X-ONU-SFPP and similar fibre ONT sticks running the 8311 community firmware, from their metrics page."
+about = "Monitors and sends alerts for EXEN X-ONU-SFPP and similar fibre ONT sticks running the 8311 community firmware, from their metrics page. It shows live and past optical signal, traffic, system health and PON error counts. Alerts can go to several notification services, and on-demand diagnostics help when the fibre link has trouble."
 show = ["DASHBOARD_AUTH_PASSWORD"]
 maker = "JPetovello"
 licence = "AGPL-3.0"

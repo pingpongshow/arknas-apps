@@ -1,6 +1,6 @@
 title = "WoL relay"
 kind = "Home"
-about = "A small HTTP relay that sends a Wake-on-LAN magic packet when it gets an authenticated request, for example from Home Assistant."
+about = "A small HTTP relay that sends a Wake-on-LAN magic packet when it gets an authenticated request, for example from Home Assistant. Anything that can send a web request can use it, so a button, automation or script can wake a computer on your network. The target machine and broadcast address are set in its settings."
 note = "Uses host networking, which its docs need so the broadcast reaches the network. Send POST /api/v1/wake to port 8229 with the token as a Bearer header."
 show = ["WOL_AUTH_TOKEN"]
 maker = "Tom-Joad"

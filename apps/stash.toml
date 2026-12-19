@@ -1,6 +1,6 @@
 title = "Stash"
 kind = "Media"
-about = "Organises and serves an adult video and image collection: scans your folders, identifies scenes from community metadata sources, tags performers and studios, makes previews and streams in the browser."
+about = "Organises and serves an adult video and image collection: scans your folders, identifies scenes from community metadata sources, tags performers and studios, makes previews and streams in the browser. It handles many video and image formats, keeps statistics on performers, studios and tags, and can be extended with community plugins and scrapers."
 note = "Adult content. Open its page and follow the setup wizard; add your media folder at /data. Generated previews can grow very large."
 maker = "stashapp"
 licence = "AGPL-3.0"

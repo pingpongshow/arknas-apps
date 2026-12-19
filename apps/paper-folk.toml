@@ -1,6 +1,6 @@
 title = "Paper Folk"
 kind = "Home"
-about = "Makes a printable family birthday calendar from your Immich library: everyone with a date of birth gets their face on their birthday, with a photo collage for each month."
+about = "Makes a printable family birthday calendar from your Immich library: everyone with a date of birth gets their face on their birthday, with a photo collage for each month. Birthdays can also come from phone contacts, a CardDAV server or a calendar. It can print photo playing cards and simple card games of your family as well."
 maker = "welshstew"
 licence = "MIT"
 source = "https://github.com/welshstew/paper-folk"

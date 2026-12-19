@@ -1,6 +1,6 @@
 title = "MagicMirror²"
 kind = "Home"
-about = "A smart mirror page with modules for the clock, calendar, weather, news and many more, for a screen behind a mirror or a wall tablet."
+about = "A smart mirror page with modules for the clock, calendar, weather, news and many more, for a screen behind a mirror or a wall tablet. Hundreds of modules made by its community add things such as transport times, photos and smart home status. You pick the modules and where each appears on the screen."
 note = "Its modules and layout are set in config.js in its config folder."
 maker = "MagicMirrorOrg"
 packer = "khassel"

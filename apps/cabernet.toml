@@ -1,6 +1,6 @@
 title = "Cabernet"
 kind = "Media"
-about = "Controls IPTV streams and serves them with guide data to Plex and other players; plugins for Pluto TV, XUMO, DaddyLive and M3U/XMLTV files."
+about = "Controls IPTV streams and serves them with guide data to Plex and other players; plugins for Pluto TV, XUMO, DaddyLive and M3U/XMLTV files. It acts like a network TV tuner, so media servers can show the channels in their live TV section with a programme guide. On its own it provides no channels; the plugins reach the providers' streams. Settings and plugins are managed from its web page."
 maker = "Cabernetwork"
 licence = "MIT"
 source = "https://github.com/cabernetwork/cabernet"

@@ -1,6 +1,6 @@
 title = "nexpaper"
 kind = "Files"
-about = "A simple filing cabinet for a household's or small firm's papers: one inbox for photos, scans and mail, with OCR and the fields filled in for you."
+about = "A simple filing cabinet for a household's or small firm's papers: one inbox for photos, scans and mail, with OCR and the fields filled in for you. Everyone has a private vault and the operator can make shared ones, such as household or business. It is a lighter take on Paperless-ngx and can import what you already keep there."
 note = "The first account made is the operator; it needs the setup code below, or the one in its log."
 show = ["NEXPAPER_SETUP_TOKEN"]
 maker = "DerKezorm"

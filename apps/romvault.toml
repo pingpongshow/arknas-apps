@@ -1,6 +1,6 @@
 title = "RomVault"
 kind = "Games"
-about = "Sorts and checks ROM collections against DAT files: it cleans your zip files to match the DATs, finds what is missing and files new ROMs in their place; the program is shown as a window in the browser."
+about = "Sorts and checks ROM collections against DAT files: it cleans your zip files to match the DATs, finds what is missing and files new ROMs in their place; the program is shown as a window in the browser. When new DATs come out you scan them in and update the whole collection with a few clicks. It suits collectors who want complete, verified sets."
 note = "Its page is at https, with its own certificate, and asks for the name and password set here. RomVault is free but closed source; the image's repo states no licence."
 maker = "RomVault"
 packer = "laromicas"

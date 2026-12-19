@@ -1,6 +1,6 @@
 title = "Paperless-AI"
 kind = "Files"
-about = "Lets an AI model read your Paperless documents and give them titles, tags and correspondents, and answer questions about them."
+about = "Lets an AI model read your Paperless documents and give them titles, tags, correspondents, types and dates. You can also ask questions about your whole archive in plain words and get answers that cite the documents. It works with Ollama fully at home, or with OpenAI, Claude and other compatible services."
 note = "The first visit to its page sets it up with the address of Paperless, its token and an AI, such as Ollama or OpenAI."
 maker = "Paperless-AI"
 licence = "MIT"

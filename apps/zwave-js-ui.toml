@@ -1,6 +1,6 @@
 title = "Z-Wave JS UI"
 kind = "Home"
-about = "Runs a Z-Wave network from a USB stick with a control page, and passes it to Home Assistant or MQTT."
+about = "Runs a Z-Wave network from a USB stick with a control page, and passes it to Home Assistant or MQTT. From the page you can add, remove and configure devices, update their firmware and set associations. It can serve Home Assistant directly or send every device to an MQTT broker."
 note = "The Z-Wave stick has to be added at Devices, such as /dev/serial/by-id/…. Home Assistant connects at port 3000."
 maker = "Z-Wave JS"
 licence = "MIT"

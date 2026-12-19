@@ -1,6 +1,6 @@
 title = "JellyHub"
 kind = "Media"
-about = "JellyHub indexes the films and shows of several Jellyfin servers and shows which item is on which server."
+about = "JellyHub indexes the films and shows of several Jellyfin servers and shows which item is on which server. It gathers movies, series and albums from all of them into one place to search. It has its own users and can use single sign-on."
 note = "Make the first account at the first visit, then add your Jellyfin servers."
 maker = "Zigl3ur"
 licence = "AGPL-3.0"

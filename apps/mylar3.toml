@@ -1,6 +1,6 @@
 title = "Mylar3"
 kind = "Downloads"
-about = "Follows your comic series and fetches new issues through Usenet or torrents, then sorts and names them."
+about = "Follows your comic series and fetches new issues through Usenet or torrents, then sorts and names them. You keep a watchlist of series and it watches for new issues and updated details. It can also follow weekly pull lists and story arcs, and works with SABnzbd, NZBGet and many torrent clients."
 maker = "Mylar"
 packer = "LinuxServer.io"
 licence = "GPL-3.0"

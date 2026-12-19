@@ -1,6 +1,6 @@
 title = "KiCad"
 kind = "Files"
-about = "The KiCad suite for drawing circuit diagrams and laying out circuit boards, in a window in the browser."
+about = "The KiCad suite for drawing circuit diagrams and laying out circuit boards, in a window in the browser. It covers the whole job from schematic to board layout, with a 3D view and the files a board maker needs. Running it here lets you work on your projects from any computer, with the files kept on the server."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "KiCad"
 packer = "LinuxServer.io"

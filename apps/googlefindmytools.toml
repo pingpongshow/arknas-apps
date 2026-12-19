@@ -1,6 +1,6 @@
 title = "GoogleFindMyTools Web UI"
 kind = "Home"
-about = "Signs in to your Google account, polls your Find Hub trackers and Android phones, and forwards each new location to your own Traccar or similar server, from a web page."
+about = "Signs in to your Google account, polls your Find Hub trackers and Android phones, and forwards each new location to your own Traccar or similar server, from a web page. You can also locate a device, make it ring, and see its battery and last seen time. It holds Google tokens and live locations, so keep it on your home network only."
 note = "Signs in to your Google account. Sign in from its Config page."
 maker = "P6g9YHK6"
 licence = "GPL-3.0"

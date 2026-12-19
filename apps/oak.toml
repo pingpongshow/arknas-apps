@@ -1,6 +1,6 @@
 title = "Oak"
 kind = "Server"
-about = "A simple homepage for self-hosters: links to your services in groups, set up on its own page."
+about = "A simple homepage for your home server: links to your services in groups, set up on its own page. It can also hold bookmarks by category, show a greeting, a daily quote and the local weather, and search all links with a key shortcut. Themes can be made or tweaked in a theme builder, and it works well on phones."
 note = "It has no sign-in; anyone on your network can change it, so keep it on your own network. The project states no licence."
 maker = "bert-mccutchen"
 licence = "No licence given"

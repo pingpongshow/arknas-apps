@@ -1,6 +1,6 @@
 title = "FigCraft"
 kind = "Media"
-about = "Interface design and prototyping: frames, auto layout, components and prototypes, in a window in the browser."
+about = "Interface design and prototyping: frames, auto layout, components and prototypes, in a window in the browser. It also has variants, vector tools, styles and colour variables, for example to make light and dark versions of a design. Its tools and layout will feel familiar to users of other design apps."
 note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
 maker = "storytold"
 packer = "junkerderprovinz"

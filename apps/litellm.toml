@@ -1,6 +1,6 @@
 title = "LiteLLM"
 kind = "Server"
-about = "One OpenAI-style gateway in front of 100+ AI model providers, local or hosted: virtual keys for each person or app, spend tracking and budgets, rate limits, fallbacks and an admin page."
+about = "One OpenAI-style gateway in front of 100+ AI model providers, local or hosted, such as OpenAI, Anthropic, Gemini, Bedrock, Azure and Ollama. Each person or app gets a virtual key with its own budget, rate limits and spend tracking. Fallbacks switch to another model when one fails, and an admin page manages models, keys and usage."
 note = "It is two containers that belong together: LiteLLM and its database. Open /ui on its page and sign in as admin with the master key below as the password; add models and keys there. Keep the master key and salt key: the salt key encrypts stored provider keys and can't be changed later."
 maker = "BerriAI"
 licence = "MIT (enterprise folder excepted)"

@@ -1,6 +1,6 @@
 title = "MatchExec"
 kind = "Games"
-about = "A video game tournament manager: registration forms, Discord alerts, brackets, scoring and match management."
+about = "A video game tournament manager: registration forms, Discord alerts, brackets, scoring and match management. It creates Discord events, sign-up forms, announcements and reminders for you. Times show in each person's own time zone, which makes it handy for game nights and community tournaments."
 maker = "slamanna212"
 licence = "GPL-3.0"
 source = "https://github.com/slamanna212/MatchExec"

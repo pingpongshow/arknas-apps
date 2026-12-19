@@ -1,6 +1,6 @@
 title = "XPipe Webtop"
 kind = "Server"
-about = "XPipe, a hub for shell connections, remote files and terminals across all your servers, in a desktop in the browser."
+about = "XPipe, a hub for shell connections, remote files and terminals across all your servers, in a desktop in the browser. It works on top of SSH, Docker, Podman, Proxmox and other tools, and needs no setup on the remote systems. Open a terminal, browse files or manage containers on any machine from one place."
 note = "Its page is at https, with its own certificate. Some features need a paid XPipe licence."
 show = ["PASSWORD"]
 maker = "XPipe"

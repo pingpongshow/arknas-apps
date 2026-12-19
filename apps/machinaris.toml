@@ -1,6 +1,6 @@
 title = "Machinaris"
 kind = "Server"
-about = "A web page for farming Chia and its forks: runs the official Chia node, farmer and harvester, plans and runs plotting, and shows farming, wallets and logs."
+about = "A web page for farming Chia and its forks: runs the official Chia node, farmer and harvester, plans and runs plotting, and shows farming, wallets and logs. It bundles many Chia tools in one place and can watch several farming machines. Its author has ended the project, so it is only kept for those still farming with current plots."
 note = "Holds money once funded. Put your mnemonic in mnemonic.txt in its folder, or make a new key on its page. Plotting needs a fast temporary disk. Works without an open port, with fewer peers."
 maker = "guydavis"
 licence = "Apache-2.0"

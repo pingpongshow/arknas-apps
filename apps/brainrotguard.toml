@@ -1,6 +1,6 @@
 title = "BrainRotGuard"
 kind = "Media"
-about = "A YouTube approval system for children: the child searches and asks on a web page, a parent approves or denies each video or channel from Telegram, with time limits per day, schedules, Shorts control, word filters and a watch log. Videos play through YouTube's own player."
+about = "A YouTube approval system for children: the child searches and asks on a web page, a parent approves or denies each video or channel from Telegram, with time limits per day, schedules, Shorts control, word filters and a watch log. Videos play through YouTube's own player. Each request reaches the parent's phone with the thumbnail, title, channel and length. There is no autoplay, no recommendations and no YouTube account needed."
 note = "Needs a Telegram bot token and the parent's chat ID. Open its page on the child's device, and lock that device so YouTube itself cannot be opened."
 maker = "GHJJ123"
 licence = "MIT"

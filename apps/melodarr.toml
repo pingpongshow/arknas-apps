@@ -1,6 +1,6 @@
 title = "Melodarr"
 kind = "Media"
-about = "A music discovery and request page for Lidarr: users find artists and albums, get recommendations and request music, and can share a jukebox room for Plex."
+about = "A music discovery and request page for Lidarr: users find artists and albums, get recommendations and request music, and can share a jukebox room for Plex. It searches MusicBrainz for full discographies, and people can ask for one album or a whole catalog without access to Lidarr. In a room, guests add songs to the Plex queue from a shared link."
 note = "Connect Lidarr, and Plex if wanted, in its settings."
 maker = "slimjimserver"
 licence = "GPL-3.0"

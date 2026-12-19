@@ -1,6 +1,6 @@
 title = "SerpBear"
 kind = "Server"
-about = "Tracks where your websites rank in Google for the keywords you choose, with daily checks, history graphs, email reports and Search Console data."
+about = "Tracks where your websites rank in Google for the keywords you choose, with daily checks, history graphs, email reports and Search Console data. Domains and keywords have no limit. It also helps find new keywords and has its own API for reporting tools; it suits anyone running a blog or small business site."
 note = "Sign in as admin with the password from the settings. Ranking checks go through a scraping service of your choice (some have free plans), set on its settings page."
 show = ["PASSWORD", "APIKEY"]
 maker = "Towfiq I."

@@ -1,6 +1,6 @@
 title = "OllamaUI"
 kind = "Server"
-about = "Ollama and a chat page for it in one container: download and manage local language models and chat with them."
+about = "Ollama and a chat page for it in one container: download and manage local language models and chat with them. Its page lists the models you have, browses a catalogue of public ones and pulls new versions with live progress. It suits anyone who wants local AI chat with a graphics card, without setting up two programs."
 note = "Needs an Nvidia card and the Nvidia driver plugin. Its page has no sign-in."
 maker = "chrizzo84"
 licence = "MIT"

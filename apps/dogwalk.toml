@@ -1,6 +1,6 @@
 title = "DOGWALK"
 kind = "Games"
-about = "DOGWALK, Blender Studio's short free game about a big dog and a little kid in the winter woods, in a window in the browser."
+about = "DOGWALK, Blender Studio's short free game about a big dog and a little kid in the winter woods, in a window in the browser. You play the dog, pulling the child along through a snowy forest. It is a small, calm game made by the studio behind the Blender open movies."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Blender Studio"
 packer = "LinuxServer.io"

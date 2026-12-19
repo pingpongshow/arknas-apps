@@ -1,6 +1,6 @@
 title = "Palworld server (Wine)"
 kind = "Games"
-about = "A Palworld dedicated server running the Windows server under Wine, with its REST API, backups and Workshop mods."
+about = "A Palworld dedicated server running the Windows server under Wine, with its REST API, backups and Workshop mods. Friends join your own world to catch Pals, build bases and survive together. Players, backups and restarts are handled through the game's REST API."
 note = "The game files download at first start."
 show = ["ADMIN_PASSWORD"]
 maker = "ripps818"

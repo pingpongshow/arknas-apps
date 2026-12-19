@@ -1,6 +1,6 @@
 title = "KeePassXC"
 kind = "Files"
-about = "The KeePassXC password manager, in a window in the browser, to open your KeePass database on the server."
+about = "The KeePassXC password manager, in a window in the browser, to open your KeePass database on the server. It stores names, passwords, web addresses, notes and attachments in one encrypted file that stays offline. Running it here lets you reach that file from any computer without copying it around."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "KeePassXC"
 packer = "LinuxServer.io"

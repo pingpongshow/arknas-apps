@@ -1,6 +1,6 @@
 title = "Unmanic Central Datastore"
 kind = "Media"
-about = "Collects, stores and serves the logs and metrics of your Unmanic installations in one place."
+about = "Collects, stores and serves the logs and metrics of your Unmanic installations in one place. Each Unmanic server sends its logs, scan results and performance figures to it. The data can be viewed on Unmanic's central dashboards or in Grafana."
 note = "It is two containers that belong together: Unmanic Central Datastore and its database. In Unmanic, point the central datastore setting at its address with /unmanic with the name unmanic and the datastore password in its settings. Closed source; free for personal use under its own licence."
 show = ["DS_PASSWORD"]
 maker = "Unmanic (Streaming Tech LTD)"

@@ -1,6 +1,6 @@
 title = "Homarr"
 kind = "Home"
-about = "A dashboard for the home server: boards of links and widgets that show the state of media servers, downloaders, calendars, weather and more, with users, groups and a drag-and-drop editor."
+about = "A dashboard for the home server: boards of links and widgets that show the state of media servers, downloaders, calendars, weather and more, with users, groups and a drag-and-drop editor. It works with a long list of home server programs, updates widgets live and has a built-in search across them. Single sign-on and an icon picker with thousands of icons are included."
 note = "Make the administrator at the first visit. Its container controls are off here, since it isn't given the Docker socket."
 maker = "Homarr Labs"
 licence = "Apache-2.0"

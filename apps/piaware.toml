@@ -1,6 +1,6 @@
 title = "PiAware"
 kind = "Home"
-about = "Receives aircraft positions with an RTL-SDR USB stick and shares them with FlightAware, with a local map."
+about = "Receives aircraft positions with an RTL-SDR USB stick and shares them with FlightAware, with a local map. It decodes ADS-B on 1090 MHz and UAT on 978 MHz. Feeding FlightAware earns a free premium account, and it can also take data from another receiver on your network instead of its own stick."
 note = "It needs an RTL-SDR USB stick. Start it once without a feeder id, find the id in its log at Docker, set it below, and claim it at flightaware.com/adsb/piaware/claim."
 maker = "SDR Enthusiasts"
 licence = "MIT"

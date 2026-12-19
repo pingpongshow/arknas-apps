@@ -1,6 +1,6 @@
 title = "Vaultwarden"
 kind = "Server"
-about = "Keeps passwords for the Bitwarden apps on phones, computers and in browsers, on your own server."
+about = "Keeps passwords for the Bitwarden apps on phones, computers and in browsers, on your own server. It is a light replacement for Bitwarden's own server and supports shared folders for family or friends, attachments, Send and two-factor sign-in. Everything syncs across all your devices."
 note = "Browsers open its page only with https://. Use it through the server's Tailscale address, or through a proxy with a certificate. Once your own account is made, switch sign-ups off. To set its address for links in its messages, add the value DOMAIN, such as https://server.example.ts.net:8222; left empty, it doesn't start."
 maker = "Vaultwarden"
 licence = "AGPL-3.0"

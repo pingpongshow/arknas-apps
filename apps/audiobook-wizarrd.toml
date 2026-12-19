@@ -1,6 +1,6 @@
 title = "Audiobook Wizarrd"
 kind = "Media"
-about = "An audiobook companion for Audiobookshelf: keeps your series complete like Sonarr does for TV, with requests, statistics and its own player."
+about = "An audiobook companion for Audiobookshelf: keeps your series complete like Sonarr does for TV, with requests, statistics and its own player. It finds missing books in a series, checks and files each download, and shows upcoming releases on a calendar. Extras such as the player, discovery and more users can be switched on when you want them, and there is an Android app."
 note = "Needs Audiobookshelf. Set it up on its page on first open."
 maker = "moritzfrey95-beep"
 licence = "GPL-3.0"

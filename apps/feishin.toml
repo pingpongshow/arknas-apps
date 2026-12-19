@@ -1,6 +1,6 @@
 title = "Feishin"
 kind = "Media"
-about = "A music player in the browser for Jellyfin, Navidrome and other Subsonic servers, with queues, lyrics and playlists."
+about = "A music player in the browser for Jellyfin, Navidrome and other Subsonic servers, with queues, lyrics and playlists. It shows synced lyrics, reports what you play back to your server, and can edit Navidrome's smart playlists. A desktop app of the same player exists too."
 note = "Its page asks for your music server; set it below to fix it."
 maker = "Feishin"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "ComiXed"
 kind = "Media"
-about = "Manages a library of digital comics: imports and converts CBR, CBZ and CB7, fills in metadata, organises the files, and serves them over OPDS to reading apps."
+about = "Manages a library of digital comics: imports and converts CBR, CBZ and CB7, fills in metadata, organises the files, and serves them over OPDS to reading apps. You can add or remove pages, mark covers and other page types, and rename and sort the files into folders by your own rules. It suits collectors who want a large comic collection kept tidy and readable from any browser or reading app."
 note = "The first person to sign in becomes the admin."
 maker = "comixed"
 licence = "GPL-3.0"

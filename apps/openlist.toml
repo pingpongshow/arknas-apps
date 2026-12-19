@@ -1,6 +1,6 @@
 title = "OpenList"
 kind = "Files"
-about = "Shows many cloud drives and storage services, and local folders, as one file list with a web page and WebDAV."
+about = "Shows many cloud drives and storage services, and local folders, as one file list with a web page and WebDAV. You can browse, preview, stream and download from all of them in one place, and share them with others. It is a community fork of AList."
 note = "The admin password is in its log at Docker after the first start."
 maker = "OpenList"
 licence = "AGPL-3.0"

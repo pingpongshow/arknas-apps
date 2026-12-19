@@ -1,6 +1,6 @@
 title = "xplex"
 kind = "Media"
-about = "A multi-streaming server: stream once to it over RTMP and it passes the stream on to several platforms at the same time."
+about = "A multi-streaming server: stream once to it over RTMP and it passes the stream on to several platforms at the same time. Your streaming program sends a single upload, and this server sends copies to each destination you set on its web page. That saves upload bandwidth and work on the streaming computer."
 note = "Stream to rtmp://this-server:1940/live and set the destinations on its web page."
 maker = "debloper"
 licence = "MPL-2.0"

@@ -1,6 +1,6 @@
 title = "CacheParty"
 kind = "Downloads"
-about = "Keeps a copy of game and update downloads (Steam, Battle.net, Epic, Riot, Xbox and more) as a single program that works like Lancache, with a page that shows what was kept."
+about = "Keeps a copy of game and update downloads (Steam, Battle.net, Epic, Riot, Xbox and more) as a single program that works like Lancache, with a page that shows what was kept. The first download of a game comes from the internet, and every later one on the home network comes from the server at full speed. When several devices want the same piece at once, it fetches it only once. It needs a name server such as Lancache DNS to send game traffic its way."
 note = "It gets an address of its own at home and answers on its ports 80 and 443 there. Devices use it only when their name server sends the game shops' names to that address, as Lancache DNS does. Use an empty cache folder; it can't read Lancache's cache."
 show = ["DASHBOARD_PASSWORD"]
 maker = "antiremy"

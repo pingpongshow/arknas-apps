@@ -1,6 +1,6 @@
 title = "avatar"
 kind = "Server"
-about = "Makes random avatars or avatars from initials as pictures, for other apps to fetch by address."
+about = "Makes random avatars or avatars from initials as pictures, for other apps to fetch by address. The random ones look like the default avatars GitHub gives new users. It suits your own apps or sites that need a picture for each user without uploading one."
 note = "Its API is described at frncsdrk.github.io/avatar."
 maker = "frncsdrk"
 licence = "MIT"

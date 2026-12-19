@@ -1,6 +1,6 @@
 title = "YaCy"
 kind = "Server"
-about = "Your own search engine: crawls the sites you choose, or your intranet, and can share an index with other YaCy peers."
+about = "Your own search engine: crawls the sites you choose, or your intranet, and can share an index with other YaCy peers. It has a search page, a web crawler with a scheduler that keeps the index fresh, and a scanner that finds web, FTP and SMB servers on your network. Searches stay private, as nothing goes to an outside search company."
 note = "Sign in as admin with password yacy, and change it at /ConfigAccounts_p.html."
 maker = "YaCy"
 licence = "GPL-2.0"

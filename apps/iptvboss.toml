@@ -1,6 +1,6 @@
 title = "IPTVBoss"
 kind = "Media"
-about = "IPTV playlist and EPG management: edit, filter and merge M3U playlists and guides, on a remote desktop in the browser, with a built-in XC server and scheduled updates."
+about = "IPTV playlist and EPG management: edit, filter and merge M3U playlists and guides, on a remote desktop in the browser, with a built-in XC server and scheduled updates. Updates run on a schedule so playlists and guides stay current without you. It can also copy its data to cloud storage."
 note = "Open its page and sign in with the VNC password in its settings. IPTVBoss itself is free but closed source; the packer's repo states no licence."
 show = ["VNC_PW"]
 maker = "walrusone (IPTVBoss)"

@@ -1,6 +1,6 @@
 title = "Flink"
 kind = "Server"
-about = "A URL shortener with QR codes, link previews, expiring and password-protected links, visit counts with Prometheus, blocklist spam protection and webhooks for new and removed links."
+about = "A URL shortener with QR codes, link previews, expiring and password-protected links. It counts visits and offers them to Prometheus, blocks spam with blocklists, and calls webhooks when links are added or removed. Short links can also be made in batches from the command line through its API."
 note = "Anyone who can open its page can make short links."
 maker = "rtrace.io"
 licence = "MIT"

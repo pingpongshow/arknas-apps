@@ -1,6 +1,6 @@
 title = "Slipmat"
 kind = "Media"
-about = "Controls and automates Sonos entirely on your own network, with no cloud or Sonos account: playback and grouping, presets, schedules, webhooks and a party mode where guests vote on songs."
+about = "Controls and automates Sonos entirely on your own network, with no cloud or Sonos account: playback and grouping, presets, schedules, webhooks and a party mode where guests vote on songs. A preset groups speakers, sets their volumes and starts a shuffled mix of playlists and albums. Start presets from its page, on a schedule, by webhook, or from Home Assistant or HomeKit."
 note = "Uses host networking, which its docs require to reach the speakers; its page is on port 5544. Without a password every guest gets full control."
 maker = "alexjsp"
 licence = "MIT"

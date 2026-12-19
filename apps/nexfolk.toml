@@ -1,6 +1,6 @@
 title = "nexfolk"
 kind = "Home"
-about = "An address book for families and small groups: shared address books, birthdays, a CardDAV server for iPhone, Android and Thunderbird, and moving over from iCloud and Google."
+about = "An address book for families and small groups: shared address books, birthdays, a CardDAV server for iPhone, Android and Thunderbird, and moving over from iCloud and Google. Books can be shared with others to read or edit. Upcoming birthdays and anniversaries can be reminded by mail or in the browser and subscribed to as a calendar."
 note = "The first account becomes the operator and needs the setup code from its log; others join by invitation. Phones connect only over HTTPS, so put it behind a reverse proxy for that."
 maker = "DerKezorm"
 licence = "AGPL-3.0"

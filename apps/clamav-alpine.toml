@@ -1,6 +1,6 @@
 title = "ClamAV scan"
 kind = "Server"
-about = "Scans a folder for viruses with ClamAV: it updates the virus signatures, scans everything below the folder and writes the infected files into its log."
+about = "Scans a folder for viruses with ClamAV: it updates the virus signatures, scans everything below the folder and writes the infected files into its log. It runs one scan and then stops, which suits an occasional check of shared folders and downloads. Start it again whenever you want a fresh scan. It uses the open-source ClamAV engine."
 note = "It does one scan and stops; start it again for the next scan. The result is in its log."
 maker = "tquizzle"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "shadPS4"
 kind = "Games"
-about = "shadPS4, an early PlayStation 4 emulator, in a window in the browser."
+about = "shadPS4, an early PlayStation 4 emulator, in a window in the browser. Some games already run, such as Bloodborne and Yakuza 0, and the project keeps a list of which ones work. Expect bugs, as it is still in early development."
 note = "Its page is at https, with its own certificate, and has no password unless set below. Games, and any BIOS or system files they need, are your own to add."
 maker = "shadPS4"
 packer = "LinuxServer.io"

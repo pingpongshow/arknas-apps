@@ -1,6 +1,6 @@
 title = "Plex Librarian"
 kind = "Media"
-about = "Library health for a Plex server: finds stale content nobody watches, tracks viewing patterns and reviews what could be deleted and where it goes."
+about = "Library health for a Plex server: finds stale content nobody watches, tracks viewing patterns and reviews what could be deleted and where it goes. It also finds duplicate copies and missing episodes or seasons. It can work with Sonarr, Radarr, Seerr and qBittorrent so removals are handled there as well."
 note = "Open its page to sign in to Plex, or set the Plex address and token below."
 maker = "BrycePearce"
 licence = "MIT"

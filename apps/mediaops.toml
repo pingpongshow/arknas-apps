@@ -1,6 +1,6 @@
 title = "MediaOps"
 kind = "Media"
-about = "A Discord bot for media-server communities using your own Discord app: Emby or Jellyfin panels, requests through Ombi or Seerr, and watch parties."
+about = "A Discord bot for media-server communities using your own Discord app: Emby or Jellyfin panels, requests through Ombi or Seerr, and watch parties. Members can find titles, request them and follow each request from inside Discord. It suits groups of friends or family who share one media server."
 note = "Needs your own Discord application and bot."
 maker = "miakkia"
 licence = "GPL-3.0"

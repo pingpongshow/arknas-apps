@@ -1,6 +1,6 @@
 title = "CUPS with AirPrint"
 kind = "Home"
-about = "A print server that makes your network printers available to iPhones, iPads and Macs by AirPrint."
+about = "A print server that makes your network printers available to iPhones, iPads and Macs by AirPrint. It relays printers that are already on your network but have no AirPrint of their own. Once a printer is added and shared, Apple devices find it on their own and print without any app."
 note = "It uses the server's own network, because AirPrint discovery needs it (its docs require this). Add printers on its page at port 631 and mark them as shared. Anyone at home can print. It announces itself on the network next to the server's own discovery."
 show = ["CUPSPASSWORD"]
 maker = "CUPS"

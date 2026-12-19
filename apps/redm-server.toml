@@ -1,6 +1,6 @@
 title = "RedM server"
 kind = "Games"
-about = "A RedM server: a multiplayer mod server for Red Dead Redemption 2 with your own scripts and resources, with a console in the browser."
+about = "A RedM server: a multiplayer mod server for Red Dead Redemption 2 with your own scripts and resources, with a console in the browser. It lets you run a role-play or custom game world for your friends or community. The server updates to the newest version at each restart unless you choose manual updates."
 note = "The server files are downloaded at the first start. Needs a server key from keymaster.fivem.net; players need the game and RedM. Settings are in server.cfg among its files."
 maker = "Cfx.re"
 packer = "ich777"

@@ -1,6 +1,6 @@
 title = "ATEM Overseer"
 kind = "Media"
-about = "A fleet dashboard for Blackmagic ATEM switchers: status, health and restreaming for every switcher on the network."
+about = "A fleet dashboard for Blackmagic ATEM switchers: status, health and restreaming for every switcher on the network. It shows them all on one screen, styled after Blackmagic's multiviewer, and can also control them. It is useful when switchers are spread across several rooms. It has been tested on real hardware, but not yet on a live show."
 note = "Add switchers by address; automatic discovery needs host networking."
 maker = "Stoatworks Labs"
 licence = "MIT"

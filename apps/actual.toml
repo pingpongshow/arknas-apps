@@ -1,6 +1,6 @@
 title = "Actual Budget"
 kind = "Home"
-about = "Plans a household budget by envelopes, with accounts, reports and apps, kept in step between devices."
+about = "Plans a household budget by envelopes, with accounts, reports and apps, kept in step between devices. Every dollar gets a job, and you see what is left in each category as you spend. Transactions can be imported from bank files, and your changes sync between the browser and the desktop apps. It is free and open source."
 note = "The first visit to its page sets its password. Browsers allow it only over https or on the same computer, so open it through a reverse proxy or Tailscale with https."
 maker = "Actual Budget"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "SynCiné"
 kind = "Media"
-about = "A film lover's companion: brings your streaming services and local cinemas together with your watchlist, ratings and recommendations, with family accounts."
+about = "A film lover's companion: brings your streaming services and local cinemas together with your watchlist, ratings and recommendations, with family accounts. It joins Trakt, TMDB and JustWatch streaming availability in one place, and can add a Letterboxd diary and a Plex, Jellyfin or Emby library. Requests can go on to Radarr, Sonarr or Seerr."
 note = "Push notifications and the phone app need HTTPS through a reverse proxy."
 maker = "GauffrePierre"
 licence = "AGPL-3.0"

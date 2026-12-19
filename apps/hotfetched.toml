@@ -1,6 +1,6 @@
 title = "HotFetched"
 kind = "Home"
-about = "A 3D-printer firmware workshop: pick a mainboard, import Marlin or Klipper source, change settings and build firmware in the browser."
+about = "A 3D-printer firmware workshop: pick a mainboard, import Marlin or Klipper source, change settings and build firmware in the browser. For Marlin it edits the common machine, driver, motion and thermal settings and produces a firmware file; for Klipper it also writes a matching printer configuration. A build only counts as done when the firmware really compiled."
 note = "The build tools take 1 to 2 GB on first use."
 maker = "pumpkinpieman"
 licence = "MIT"

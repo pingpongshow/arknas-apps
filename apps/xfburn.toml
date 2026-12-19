@@ -1,6 +1,6 @@
 title = "Xfburn"
 kind = "Files"
-about = "Burns data CDs, DVDs and Blu-rays, audio CDs and disc images, in a window in the browser."
+about = "Burns data CDs, DVDs and Blu-rays, audio CDs and disc images, in a window in the browser. It can also copy a disc to an image file and blank rewritable discs. With an optical drive in the server, you can burn discs from any computer on your network."
 note = "The drive has to be added at Devices, as /dev/sr0 and its /dev/sg device. Its page has no password; set one with the variables below, or only use it at home."
 maker = "Xfce"
 packer = "jlesage"

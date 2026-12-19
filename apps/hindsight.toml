@@ -1,6 +1,6 @@
 title = "Hindsight"
 kind = "Server"
-about = "A memory server for AI agents: it keeps what agents learn across sessions and recalls it for later tasks, with a web console and an API, using any of 25+ AI providers or a local model."
+about = "A memory server for AI agents: it keeps what agents learn across sessions and recalls it for later tasks, with a web console and an API, using any of 25+ AI providers or a local model. It aims to help agents learn from experience, not just remember past chats, and scores well on long-term memory tests. It is for people who build or run their own AI agents."
 note = "Set the AI provider and its key. The console is on the web page; agents and clients connect to the API port. It has no sign-in of its own, so keep it on the home network."
 maker = "Hindsight AI"
 licence = "MIT"

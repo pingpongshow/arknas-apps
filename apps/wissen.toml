@@ -1,6 +1,6 @@
 title = "Wissen!"
 kind = "Files"
-about = "A knowledge archive for notes and manuals that works on your existing folders: Markdown pages and PDFs side by side, with full-text search and versions."
+about = "A knowledge archive for notes and manuals that works on your existing folders: Markdown pages and PDFs side by side, with full-text search and versions. The folders stay the real store, so the archive is still readable in any file manager, and files added by hand show up in it. It comes in German, English, French and Italian."
 note = "Make the first admin on its page from your home network."
 maker = "orohde"
 licence = "AGPL-3.0"

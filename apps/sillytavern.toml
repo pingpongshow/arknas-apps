@@ -1,6 +1,6 @@
 title = "SillyTavern"
 kind = "Home"
-about = "A rich chat front end for AI models: characters and group chats, world info, prompt control, extensions, image generation and text-to-speech, connecting to OpenAI, Claude, Gemini, OpenRouter, KoboldCpp, Ollama and many other back ends."
+about = "A rich chat front end for AI models: characters and group chats, world info, prompt control, extensions, image generation and text-to-speech. It connects to OpenAI, Claude, Gemini, OpenRouter, KoboldCpp, Ollama and many other back ends. It works well on phones and has a visual novel mode, with a large set of third-party extensions."
 note = "Sign in with the name and password below. The address filter is turned off here so other devices on the network can reach it; the password protects it instead."
 maker = "SillyTavern"
 licence = "AGPL-3.0"

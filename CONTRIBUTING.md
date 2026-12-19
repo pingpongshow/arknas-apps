@@ -60,7 +60,10 @@ Then go through the template:
 - **User.** Images of linuxserver.io take `PUID=99` and `PGID=100`. Others often take
   `options = "--user 99:100"`, so that their files belong to the server's usual owner.
 
-Write `about` in one or two plain sentences: what it does for the owner, not how it is built.
+Write `about` as one line of two to four plain sentences, about 200 to 450 characters. The first
+sentence must stand alone as a short summary of what it does for the owner, since cards may cut
+the rest; up to three more say what makes it useful: its main features, what it works with, and
+who it is for. Say what it does, not how it is built.
 `note` is for what they must know before installing: a first password, a page that needs
 https, a licence that costs money.
 

@@ -1,6 +1,6 @@
 title = "PhantomBot"
 kind = "Server"
-about = "A Twitch chat bot with a web panel: commands, timers, loyalty points, games, moderation, raffles, song requests, alerts and Discord integration, extendable with modules."
+about = "A Twitch chat bot with a web panel: commands, timers, loyalty points, games, moderation, raffles, song requests, alerts and Discord integration, extendable with modules. It can also work with StreamLabs, StreamElements and TipeeeStream. It is for streamers who want one bot for their chat that they run themselves."
 note = "Open its page; the first sign-in uses a user name and password that it prints in its log. Then connect your Twitch bot account in the setup."
 maker = "PhantomBot"
 licence = "GPL-3.0"

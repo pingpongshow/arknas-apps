@@ -1,6 +1,6 @@
 title = "ScreenTinker"
 kind = "Home"
-about = "Digital signage you host: playlists, a slide editor, multi-zone layouts, video walls, schedules and power schedules for TVs and kiosks, with players for Android TV, Fire TV, Tizen, webOS, Roku, Raspberry Pi or any browser."
+about = "Digital signage you host: playlists, a slide editor, multi-zone layouts, video walls, schedules and power schedules for TVs and kiosks, with players for Android TV, Fire TV, Tizen, webOS, Roku, Raspberry Pi or any browser. Screens in several places are run from one page, with remote control. It suits shop menu boards, offices, lobbies and schools, with no licence per screen."
 note = "Open its page and register; the first account becomes the administrator and must give the setup code printed in its log."
 maker = "ScreenTinker"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "FeverDream Repost Bot"
 kind = "Home"
-about = "A Discord bot that copies messages from one Discord server to another: it forwards new messages live from a source channel and can copy a channel's history."
+about = "A Discord bot that copies messages from one Discord server to another: it forwards new messages live from a source channel and can copy a channel's history. Text, photos, videos and other attachments are copied, and it posts status messages about its progress. It suits moving a community to a new server or keeping a backup of a channel."
 note = "Needs your own Discord bot token, in both servers."
 maker = "catduckgnaf"
 licence = "MIT"

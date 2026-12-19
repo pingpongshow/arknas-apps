@@ -1,6 +1,6 @@
 title = "Crawl4AI"
 kind = "Server"
-about = "Crawls and scrapes web pages into clean Markdown and structured data for AI programs, with a playground page and an API."
+about = "Crawls and scrapes web pages into clean Markdown and structured data for AI programs, with a playground page and an API. It drives real browsers, so pages that need JavaScript are read too, and can pull structured JSON out of a page. The output suits feeding documents to a language model or a search index of your own."
 note = "Anyone who can reach it can use it; keep it on your own network."
 maker = "unclecode"
 licence = "Apache-2.0"

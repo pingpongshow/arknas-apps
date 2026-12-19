@@ -1,6 +1,6 @@
 title = "Get Icon"
 kind = "Server"
-about = "Finds the best icon of any website, shows every size it has, converts it and downloads it, one site or many at once, also through an API."
+about = "Finds the best icon of any website, shows every size it has, converts it and downloads it, one site or many at once, also through an API. It checks the site's own icons, app manifests and usual icon paths before falling back to Google. Icons can be converted to PNG, WebP, JPEG or AVIF and resized."
 note = "Its page is in Chinese and English."
 maker = "Newterry"
 licence = "MIT"

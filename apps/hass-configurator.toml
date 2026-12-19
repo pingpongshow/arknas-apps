@@ -1,6 +1,6 @@
 title = "HASS Configurator"
 kind = "Home"
-about = "Edits the YAML files of Home Assistant in the browser, with checks, a file browser and Git."
+about = "Edits the YAML files of Home Assistant in the browser, with checks, a file browser and Git. YAML is checked for errors as you type, and lists of entities, triggers, conditions and services can be inserted with a click. You can also upload and download files and watch Home Assistant events."
 note = "Sign in as admin with the password made up for you."
 show = ["HC_PASSWORD"]
 maker = "danielperna84"

@@ -1,6 +1,6 @@
 title = "Web-Check"
 kind = "Server"
-about = "Checks a website for everything at once: DNS, certificates, headers, servers, security and more, on one page."
+about = "Checks a website for everything at once: DNS, certificates, headers, servers, security and more, on one page. Type in an address and it shows the site's server location, open ports, redirects, cookies, mail setup, tracking, and much else. It helps site owners find weak spots and curious users learn how a site is put together."
 maker = "Web-Check"
 licence = "MIT"
 source = "https://github.com/Lissy93/web-check"

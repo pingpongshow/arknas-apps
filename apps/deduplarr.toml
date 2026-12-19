@@ -1,6 +1,6 @@
 title = "Deduplarr"
 kind = "Media"
-about = "Finds films and episodes that are in Plex more than once and lets you review the versions in an arr-style page before choosing which to keep."
+about = "Finds films and episodes that are in Plex more than once and lets you review the versions in an arr-style page before choosing which to keep. It catches leftovers such as an old 720p file after a 4K upgrade or two encodes of one episode. It can also find duplicate subtitle files next to the same film."
 maker = "Network-28"
 licence = "MIT"
 source = "https://github.com/Network-28/Deduplarr"

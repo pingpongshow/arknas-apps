@@ -1,6 +1,6 @@
 title = "OnePacerr"
 kind = "Downloads"
-about = "Downloads One Pace (the fan re-edit of One Piece) through your torrent client, and sorts it with metadata and posters into Jellyfin, Plex, Emby or a plain folder."
+about = "Downloads One Pace (the fan re-edit of One Piece) through your torrent client, and sorts it with metadata and posters into Jellyfin, Plex, Emby or a plain folder. It fills the gap Sonarr leaves, since Sonarr does not know One Pace. New episodes are fetched as they come out, with qBittorrent, Deluge, Transmission or uTorrent."
 note = "Read its docs first: the folder paths as the torrent client and the media server see them have to be set."
 maker = "eltharynd"
 licence = "MIT"

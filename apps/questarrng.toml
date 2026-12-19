@@ -1,6 +1,6 @@
 title = "QuestarrNG"
 kind = "Games"
-about = "Discovers and fetches PC games through your indexers and download client, a Questarr fork with optional SeerrNG requests."
+about = "Discovers and fetches PC games through your indexers and download client, a Questarr fork with optional SeerrNG requests. It adds views by platform, richer play tracking, post-processing with imports into RomM, a Playnite link and an optional PostgreSQL database. It is for people who keep a game library and want Sonarr-style automation for it."
 maker = "snapetech"
 licence = "GPL-3.0"
 source = "https://github.com/snapetech-org/QuestarrNG"

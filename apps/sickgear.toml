@@ -1,6 +1,6 @@
 title = "SickGear"
 kind = "Media"
-about = "Follows your TV series, finds new episodes on indexers and sends them to your download program, then renames and sorts them."
+about = "Follows your TV series, finds new episodes on indexers and sends them to your download program, then renames and sorts them. It handles anime too, and works with Usenet and torrent download programs. It descends from SickBeard and focuses on staying stable, with light and dark themes."
 note = "Its page has no password until you set one in its settings."
 maker = "SickGear"
 packer = "LinuxServer.io"

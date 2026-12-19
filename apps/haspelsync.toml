@@ -1,6 +1,6 @@
 title = "HaspelSync"
 kind = "Home"
-about = "Keeps Spoolman in step with your Bambu Lab printers: which spool sits in which AMS slot, and how much filament each print really uses."
+about = "Keeps Spoolman in step with your Bambu Lab printers: which spool sits in which AMS slot, and how much filament each print really uses. Original Bambu spools are recognised by their RFID tag; other spools are linked once by hand and tracked from then on. It talks to the printers on your own network and sends nothing to the Bambu cloud."
 note = "Needs Spoolman. Add your printers on its page."
 maker = "Rdiger-36"
 licence = "GPL-3.0"

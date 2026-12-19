@@ -1,6 +1,6 @@
 title = "Countertop"
 kind = "Home"
-about = "A family screen for an Echo Show 15 or any browser: calendars, weather, a shared grocery list, meal ideas, Home Assistant controls and more than 30 tiles, with themes and weather effects that follow the day."
+about = "A family screen for an Echo Show 15 or any browser: calendars, weather, a shared grocery list, meal ideas, Home Assistant controls and more than 30 tiles, with themes and weather effects that follow the day. Press and hold a tile to edit right on the screen, drag tiles around and make the important ones bigger. It needs no account or subscription, and your calendars, lists and settings stay at home."
 note = "Open its page at /control and follow the short setup; show /dash on the wall screen and /list on phones. It has no sign-in, so keep it on the home network."
 maker = "kizit"
 licence = "MIT"

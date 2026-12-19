@@ -1,6 +1,6 @@
 title = "Arr Dashboard"
 kind = "Media"
-about = "One page for many Sonarr, Radarr, Prowlarr and Lidarr programs, with Plex, Jellyfin and Tautulli: queues, calendars, searches and statistics together."
+about = "One page for many Sonarr, Radarr, Prowlarr and Lidarr programs, with Plex, Jellyfin and Tautulli: queues, calendars, searches and statistics together. It suits setups with more than one copy of each app, such as separate 4K and HD libraries. It can also search for missing items and clean up stuck queue entries."
 note = "The first visit to its page makes the administrator."
 maker = "Arr Dashboard"
 licence = "MIT"

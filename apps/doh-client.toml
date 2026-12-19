@@ -1,6 +1,6 @@
 title = "DoH Client"
 kind = "Server"
-about = "A DNS server that sends every query on over DNS over HTTPS, by default to Google's and DNS.SB's resolvers with ECS off."
+about = "A DNS server that sends every query on over DNS over HTTPS, by default to Google's and DNS.SB's resolvers with ECS off. Point your network at it to hide your DNS lookups from your internet provider. It can sit in front of Pi-hole for ad blocking, and pairs with the DoH server app for devices away from home."
 note = "Point your devices' or router's DNS at this server. Change the resolvers in its settings file. It builds the DoH client at first start. The project states no licence."
 maker = "m13253 (dns-over-https)"
 packer = "ich777"

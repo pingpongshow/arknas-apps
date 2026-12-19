@@ -1,6 +1,6 @@
 title = "MoneyThistle"
 kind = "Home"
-about = "A personal money manager for a household: accounts and registers, bills and deposits, paychecks, loans, budgets, reports and a year-end tax report, with no bank connection."
+about = "A personal money manager for a household: accounts and registers, bills and deposits, paychecks, loans, budgets, reports and a year-end tax report, with no bank connection. You type transactions in or import files downloaded from your bank. It keeps receipts, has a loan calculator, backs up to a folder or Nextcloud and is available in English, French, Spanish and Portuguese."
 maker = "MoneyThistle"
 licence = "AGPL-3.0"
 source = "https://github.com/MoneyThistle/MoneyThistle"

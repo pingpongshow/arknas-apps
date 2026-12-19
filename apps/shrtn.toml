@@ -1,6 +1,6 @@
 title = "Shrtn"
 kind = "Server"
-about = "A URL shortener: short links, with ones that expire after a while, and accounts that sign in by email."
+about = "A URL shortener: short links, with ones that expire after a while, and accounts that sign in by email. Accounts sign in with a link sent to them instead of a password. Use it to share long addresses under your own domain."
 note = "Set its address to the one people open it by. Accounts sign in with a link by email, so set a mail server."
 maker = "cordlesswool"
 licence = "MIT"

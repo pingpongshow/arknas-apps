@@ -1,6 +1,6 @@
 title = "OpenSSH server"
 kind = "Server"
-about = "A separate SSH server in its own container, to give someone SSH or SFTP access to chosen folders without access to the whole server."
+about = "A separate SSH server in its own container, to give someone SSH or SFTP access to chosen folders without access to the whole server. Only the folders you map into it are visible to that person. Sign-in is by key, which suits sending backups or files from another machine."
 note = "Signing in with a password is off; put the person's public key in its variables."
 show = ["USER_PASSWORD"]
 maker = "OpenSSH"

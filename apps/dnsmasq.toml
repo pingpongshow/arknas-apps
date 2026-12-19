@@ -1,6 +1,6 @@
 title = "dnsmasq"
 kind = "Server"
-about = "A small DNS server for your network: it forwards lookups to upstream servers and answers your own names from a hosts file."
+about = "A small DNS server for your network: it forwards lookups to upstream servers and answers your own names from a hosts file. It can also hand out addresses by DHCP, with fixed reservations for your devices. Custom DNS records and your own dnsmasq settings can be added, which makes it a light choice for naming things at home."
 note = "No web page. Your own names go in local.conf in its folder."
 maker = "dockur"
 licence = "MIT"

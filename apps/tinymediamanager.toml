@@ -1,6 +1,6 @@
 title = "tinyMediaManager"
 kind = "Media"
-about = "Organises films and TV shows: it finds their details, pictures and subtitles, renames the files and writes NFO files for Kodi, Jellyfin, Emby and Plex, in a window in the browser."
+about = "Organises films and TV shows: it finds their details, pictures and subtitles, renames the files and writes NFO files for Kodi, Jellyfin, Emby and Plex, in a window in the browser. It draws on sources such as IMDb, TheMovieDb, TVDb, Trakt and FanArt.tv, and can download trailers. It suits anyone who wants full control over their library's metadata."
 note = "Some features need a paid licence. The page asks for the password made up for you."
 show = ["PASSWORD"]
 maker = "tinyMediaManager"

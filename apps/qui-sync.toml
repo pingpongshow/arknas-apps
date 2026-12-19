@@ -1,6 +1,6 @@
 title = "qui-sync"
 kind = "Downloads"
-about = "Manages qui automations as code: exports rules from your qui instances to a versioned git repository, and imports rules from repositories you subscribe to, keeping your trackers and settings."
+about = "Manages qui automations as code: exports rules from your qui instances to a versioned git repository, and imports rules from repositories you subscribe to, keeping your trackers and settings. Tracker lists are replaced with placeholders when you share, and it can take scheduled backups of all automations and restore them to the same or another instance."
 note = "Early development, for testing only."
 maker = "ProphetSe7en"
 licence = "MIT"

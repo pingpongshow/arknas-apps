@@ -1,6 +1,6 @@
 title = "Ebook Convert Sidecar"
 kind = "Media"
-about = "Converts the books in your library folder to more formats with Calibre's ebook-convert and saves them next to the original, such as Title.epub to Title.azw3."
+about = "Converts the books in your library folder to more formats with Calibre's ebook-convert and saves them next to the original, such as Title.epub to Title.azw3. Library apps that group same-named files then show the new file as an extra format of the same book. When the original changes, for example with new metadata or a cover, the copy is made again."
 note = "Starts in dry run; set Dry run to false to write files."
 maker = "jterpstra1"
 licence = "MIT"

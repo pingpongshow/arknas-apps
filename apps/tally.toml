@@ -1,6 +1,6 @@
 title = "Tally"
 kind = "Home"
-about = "Personal finance for households: accounts, transactions, budgets, savings goals and debt, with roles for each family member."
+about = "Personal finance for households: accounts, transactions, budgets, savings goals and debt, with roles for each family member. Everything is in one place on your own server. Roles limit what each person can do, but everyone signed in can see all the data, so it is meant for one household that trusts each other."
 note = "The owner account below is made at the first start; change its password after signing in."
 show = ["FIRST_RUN_OWNER_PASSWORD"]
 maker = "jaydenroberts"

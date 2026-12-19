@@ -1,6 +1,6 @@
 title = "OpenTodo"
 kind = "Home"
-about = "A local-first to-do app that works offline and syncs every device: projects, sections and boards, recurring tasks, reminders, shared lists for family or team, and phone and desktop apps."
+about = "A local-first to-do app that works offline and syncs every device: projects, sections and boards, recurring tasks and reminders. Lists can be shared with family or a team. Apps for iPhone, iPad and Android add phone reminders, widgets and fingerprint or Face ID unlock, and on a computer it installs as a web app."
 note = "The first visit makes the owner account."
 maker = "OpenTodo"
 licence = "AGPL-3.0"

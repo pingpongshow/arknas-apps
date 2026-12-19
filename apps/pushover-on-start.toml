@@ -1,6 +1,6 @@
 title = "Pushover on Start"
 kind = "Server"
-about = "Sends a Pushover message when it starts, so you know a headless server has finished booting."
+about = "Sends a Pushover message when it starts, so you know a headless server has finished booting. Title and text are yours to choose, and the message can include the server's address. It is handy for a machine without a screen, so you know when you can connect or wake other machines."
 note = "It sends one message and stops; it runs again at each server start. The project states no licence."
 maker = "ich777"
 licence = "No licence given"

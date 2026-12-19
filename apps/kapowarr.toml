@@ -1,6 +1,6 @@
 title = "Kapowarr"
 kind = "Media"
-about = "Keeps a comic book library: follows volumes, finds and downloads new issues, and renames and sorts the files."
+about = "Keeps a comic book library: follows volumes, finds and downloads new issues, and renames and sorts the files. It works like Sonarr and Radarr, but for comics, including TPBs, one-shots and hardcovers. You can import an existing library, search by hand or for whole volumes at once, and convert files between formats."
 note = "Its page has no password until you set one in its settings."
 maker = "Kapowarr"
 licence = "GPL-3.0"

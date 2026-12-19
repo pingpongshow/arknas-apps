@@ -1,6 +1,6 @@
 title = "HexChat"
 kind = "Home"
-about = "The HexChat IRC client, shown as its own window in the browser, so you stay connected to your channels."
+about = "The HexChat IRC client, shown as its own window in the browser, so you stay connected to your channels. HexChat is a free, long-standing IRC program that grew out of XChat, with tabs for servers and channels. Because it runs on the server, it stays online when your own computer is off, and you can also reach it with a VNC client."
 note = "Its page has no password; set one below, or only use it at home."
 maker = "HexChat"
 packer = "binhex"

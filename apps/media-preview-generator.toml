@@ -1,6 +1,6 @@
 title = "Media Preview Generator"
 kind = "Media"
-about = "Makes the seek-bar preview pictures for Plex, Emby and Jellyfin on the GPU as files arrive, and finds Skip Intro and Skip Credits markers."
+about = "Makes the seek-bar preview pictures for Plex, Emby and Jellyfin on the GPU as files arrive, and finds Skip Intro and Skip Credits markers. It is much faster than letting the media server make them on the processor. It works with Nvidia, Intel and AMD cards, and for Plex it can also add chapter pictures, volume levelling and subtitle sync."
 note = "Sign in with the access token in auth.json in its settings folder, then follow the setup. Emby and Jellyfin need the media folder writable; Plex writes into its own settings folder."
 maker = "stevezau"
 licence = "MIT"

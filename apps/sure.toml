@@ -1,6 +1,6 @@
 title = "Sure"
 kind = "Home"
-about = "Personal finance for a household: accounts, transactions, budgets, investments and net worth over time, with imports, rules, reports and an optional AI assistant."
+about = "Personal finance for a household: accounts, transactions, budgets, investments and net worth over time, with imports, rules, reports and an optional AI assistant. It is a community continuation of the Maybe Finance app, kept alive after the original company stopped. It helps you see where money goes and how your wealth changes over time."
 note = "It is four containers that belong together: Sure, its background worker, its database and a cache. Open its page and choose create your account; that account runs the household."
 maker = "we-promise"
 licence = "AGPL-3.0"

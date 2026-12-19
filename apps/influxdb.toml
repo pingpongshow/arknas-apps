@@ -1,6 +1,6 @@
 title = "InfluxDB"
 kind = "Server"
-about = "A database for measurements over time, such as temperatures, power use or the load of servers, with a web page."
+about = "A database for measurements over time, such as temperatures, power use or the load of servers, with a web page. It takes in data quickly and answers queries fast, which suits dashboards, monitoring and home automation. Tools such as Grafana, Telegraf and Home Assistant can write to it or read from it."
 note = "The first visit to its page makes the administrator, an organisation and a first bucket."
 maker = "InfluxData"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Harvester"
 kind = "Media"
-about = "Compares your Plex library with the remote Plex servers shared with you and lists what you're missing, indexes FTP sources to fetch it automatically, and manages MKV audio tracks with MKVToolNix."
+about = "Compares your Plex library with the remote Plex servers shared with you and lists what you're missing, indexes FTP sources to fetch it automatically, and manages MKV audio tracks with MKVToolNix. Title matching works across languages, and snapshots show what was added or removed over time. Downloads can run in set time windows with daily limits, and the page is in English and French."
 note = "Open its page and sign in to Plex there. Mount the folder that holds your libraries and FTP inbox at /media, and use paths under /media in its settings."
 maker = "MisterK-Qc"
 licence = "MIT"

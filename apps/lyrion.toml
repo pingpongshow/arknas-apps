@@ -1,6 +1,6 @@
 title = "Lyrion Music Server"
 kind = "Media"
-about = "The music server for Squeezebox players and their software and hardware successors: streams your library and internet radio to players in every room, in sync."
+about = "The music server for Squeezebox players and their software and hardware successors: streams your library and internet radio to players in every room, in sync. It was formerly known as Logitech Media Server. Players and phone apps are controlled from its web page, and plugins add more services and features."
 note = "Players find it on port 3483."
 maker = "Lyrion Community"
 packer = "dlandon"

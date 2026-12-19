@@ -1,6 +1,6 @@
 title = "Home Assistant Time Machine"
 kind = "Home"
-about = "A time machine for your Home Assistant configuration: it backs up the YAML of automations, scripts, dashboards, ESPHome files and packages, lets you browse and search old versions with a side-by-side diff, and restores single items."
+about = "A time machine for your Home Assistant configuration: it backs up the YAML of automations, scripts, dashboards, ESPHome files and packages. You can browse and search old versions, compare them side by side with the live file, and restore single items. It also works well on phones and inside the Home Assistant app."
 note = "Sign in as hatm with the password below. Mount Home Assistant's configuration folder and a folder for the backups. Address and token are optional here; you can enter them in its settings instead."
 maker = "saihgupr"
 licence = "MIT"

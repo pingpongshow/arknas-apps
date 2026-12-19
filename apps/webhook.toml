@@ -1,6 +1,6 @@
 title = "webhook"
 kind = "Server"
-about = "A small server that runs commands when an address is called: each hook in hooks.yaml has an address, rules that the request must match, and the command it runs."
+about = "A small server that runs commands when an address is called: each hook in hooks.yaml has an address, rules that the request must match, and the command it runs. Data from the request, such as headers, payload or query values, can be passed to the command. It suits jobs like redeploying a project after a push to GitHub, or running a command from a chat slash command."
 note = "Hooks are in hooks.yaml in its folder; it reloads the file when it changes. The sample hook answers at /hooks/hello. Commands run inside the container, which has only a small shell."
 maker = "Adnan Hajdarević"
 packer = "Almir Dzinovic"

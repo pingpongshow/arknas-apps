@@ -1,6 +1,6 @@
 title = "shortipy"
 kind = "Home"
-about = "shortipy is a small link shortener written in Python with Flask."
+about = "shortipy is a small link shortener written in Python with Flask. Type a long address and get a short four-digit code back. Open the short link by its number, or type the code into its page to go to the address."
 note = "Its page has no password; only use it at home."
 maker = "maschhoff"
 licence = "GPL-3.0"

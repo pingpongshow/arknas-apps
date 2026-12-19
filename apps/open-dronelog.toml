@@ -1,6 +1,6 @@
 title = "Open Drone Log"
 kind = "Files"
-about = "A logbook for drone flights: import DJI, Litchi, Airdata and other flight logs, see each flight on a 3D map with telemetry charts, battery health and statistics, with profiles for pilots or fleets."
+about = "A logbook for drone flights: import DJI, Litchi, Airdata and other flight logs and see each flight on a 3D map. Telemetry charts, battery health and overall statistics show how flights and aircraft are doing. Profiles keep logs apart for different pilots or fleets, each with its own password if wanted."
 note = "Open its page and upload flight logs; profiles can each have a password."
 maker = "arpanghosh8453"
 licence = "AGPL-3.0"

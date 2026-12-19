@@ -1,6 +1,6 @@
 title = "FiveM server"
 kind = "Games"
-about = "A FiveM server: a multiplayer mod server for Grand Theft Auto V with your own scripts and resources, with a console in the browser."
+about = "A FiveM server: a multiplayer mod server for Grand Theft Auto V with your own scripts and resources, with a console in the browser. It downloads the server files and the default resources on its own and updates on restart, or you can update by hand. Running it needs a server key from FiveM."
 note = "The server files are downloaded at the first start. Needs a server key from keymaster.fivem.net; players need the game and FiveM. Settings are in server.cfg among its files."
 maker = "Cfx.re"
 packer = "ich777"

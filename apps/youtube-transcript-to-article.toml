@@ -1,6 +1,6 @@
 title = "YouTube transcript to article"
 kind = "Media"
-about = "Turns a YouTube video's captions into a structured Markdown article with an OpenAI-compatible model, from a web page or an HTTP API."
+about = "Turns a YouTube video's captions into a structured Markdown article with an OpenAI-compatible model, from a web page or an HTTP API. You choose how deep and long the article is, its language and the model. It can also run as an MCP server that hands the transcript and description to your own AI assistant."
 note = "Needs an OpenAI API key, or another OpenAI-compatible server such as LocalAI."
 maker = "patrickstigler"
 licence = "MIT"

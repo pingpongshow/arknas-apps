@@ -1,6 +1,6 @@
 title = "Bisq"
 kind = "Server"
-about = "Bisq, the decentralised bitcoin exchange, as a window in the browser; the image installs the official Bisq release after checking its signature."
+about = "Bisq, the decentralised bitcoin exchange, as a window in the browser; the image installs the official Bisq release after checking its signature. Bisq lets people trade bitcoin with each other directly, without a central exchange holding their funds. Running it on the server keeps it online and reachable from any browser or a VNC client. It needs a good amount of memory."
 note = "Bisq needs a lot of memory (up to 8 GB here)."
 maker = "Bisq"
 packer = "jaclas"

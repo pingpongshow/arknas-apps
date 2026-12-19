@@ -1,6 +1,6 @@
 title = "Langflow"
 kind = "Server"
-about = "Builds AI agents and flows by connecting blocks on a page, with many models, tools and vector stores, and runs them as an interface."
+about = "Builds AI agents and flows by connecting blocks on a page, with many models, tools and vector stores. A playground lets you test each flow at once and see every step. Finished flows can be called through an API or used as MCP tools by other apps, and any block can be changed in Python when the built-in ones are not enough."
 note = "Sign in as langflow with the password below."
 show = ["LANGFLOW_SUPERUSER_PASSWORD"]
 maker = "Langflow"

@@ -1,6 +1,6 @@
 title = "DumbTerm"
 kind = "Server"
-about = "A terminal in the browser with common tools, inside its own container, behind a PIN."
+about = "A terminal in the browser with common tools, inside its own container, behind a PIN. Use it from any device as a sandbox to test scripts and programs without installing anything on your own computer. Files in its data folder survive restarts."
 note = "The PIN is under its settings; the terminal runs as root inside its container, not on the server. Its data folder is kept."
 show = ["DUMBTERM_PIN"]
 maker = "DumbWare"

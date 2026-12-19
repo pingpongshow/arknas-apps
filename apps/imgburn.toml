@@ -1,6 +1,6 @@
 title = "ImgBurn"
 kind = "Files"
-about = "The Windows disc burning program, run with Wine: makes and burns disc images, checks discs, in a window in the browser."
+about = "The Windows disc burning program, run with Wine: makes and burns disc images, checks discs, in a window in the browser. It works with CDs, DVDs, HD DVDs and Blu-ray discs and many image formats, with fine control over burning. A drive on the server does the burning, so you can use it from any computer."
 note = "The drive has to be added at Devices, as /dev/sr0 and its /dev/sg device. It isn't open source. Its page has no password; set one with the variables below, or only use it at home."
 maker = "LIGHTNING UK!"
 packer = "jlesage"

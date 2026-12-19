@@ -1,6 +1,6 @@
 title = "Watcharr"
 kind = "Media"
-about = "A list of what you have watched and want to watch, films, series, anime and games, with ratings, for several people."
+about = "A list of what you have watched and want to watch, films, series, anime and games, with ratings, for several people. Mark each title as watching, planned, finished or dropped, rate it, and keep track of where you are. Video games can be tracked too with some extra setup, and each person has their own list."
 note = "The first account made becomes the administrator, so make it straight away."
 maker = "sbondCo"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "DiscordSoundboard"
 kind = "Home"
-about = "A soundboard bot for Discord: plays sound files in a voice channel when called by a chat command or from its web page."
+about = "A soundboard bot for Discord: plays sound files in a voice channel when called by a chat command or from its web page. Add your own sound clips, then friends trigger them by typing a command or clicking a button. The bot only joins and plays on the Discord servers you give it access to."
 note = "Needs a Discord bot token, and the app's client ID and secret for signing in to the web page."
 maker = "Darkside138"
 licence = "Apache-2.0"

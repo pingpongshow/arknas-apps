@@ -1,6 +1,6 @@
 title = "cli_debrid"
 kind = "Downloads"
-about = "Manages and upgrades your media collection through debrid services, the successor to plex_debrid: watchlists, scraping, and symlinks or a mount for Plex, Jellyfin and Emby."
+about = "Manages and upgrades your media collection through debrid services or Usenet, the successor to plex_debrid. It watches your lists, finds the best release for each item and keeps a Plex, Jellyfin or Emby library organised and upgraded, without storing the files on your server. A built-in mount streams from your debrid account, with support for Real-Debrid, AllDebrid, TorBox, Premiumize and others."
 note = "Needs a debrid service account. Set it up on its page. The project states no licence."
 maker = "godver3"
 licence = "No licence given"

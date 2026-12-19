@@ -1,6 +1,6 @@
 title = "Overleaf"
 kind = "Files"
-about = "Write LaTeX documents together in the browser, with live preview of the PDF, project history and sharing, as in Overleaf's Community Edition."
+about = "Write LaTeX documents together in the browser, with live preview of the PDF, project history and sharing, as in Overleaf's Community Edition. Several people can edit the same project at once and see each other's changes. It suits a trusted group such as a family, lab or class, since users are not isolated from each other."
 note = "It is three containers that belong together: Overleaf, its database and a cache. Make the first administrator at the page /launchpad. It comes with a small TeX Live; more packages are added in its console with tlmgr."
 maker = "Overleaf"
 licence = "AGPL-3.0"

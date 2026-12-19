@@ -1,6 +1,6 @@
 title = "Foundry Virtual Tabletop"
 kind = "Games"
-about = "A virtual tabletop for role-playing games: maps with lighting and fog of war, character sheets, dice, audio and video, for many game systems, played in the browser."
+about = "A virtual tabletop for role-playing games: maps with lighting and fog of war, character sheets, dice, audio and video, for many game systems, played in the browser. Players join from their own browsers while the game master runs the session. It needs a purchased Foundry licence, and the server downloads the program with your account details."
 note = "Needs a bought Foundry licence. Signs in to your foundryvtt.com account to download Foundry at each start; or use Download link instead. Players join at port 30000. People outside your home join over Tailscale; don't open ports in your router."
 maker = "Foundry Gaming"
 packer = "felddy"

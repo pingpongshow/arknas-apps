@@ -1,6 +1,6 @@
 title = "Nightlight"
 kind = "Home"
-about = "A baby monitor for the cameras you already own: low-delay live video and audio from RTSP or ONVIF cameras, sleep tracking and alerts, as a web app for the phone."
+about = "A baby monitor for the cameras you already own: low-delay live video and audio from RTSP or ONVIF cameras, sleep tracking and alerts, as a web app for the phone. It brings nursery cameras into one place without a subscription or outside video service. It is a convenience tool and must never replace an adult watching over the child."
 note = "It uses the server's own network, as its docs require for live video (WebRTC); its page is on the port below. Make the administrator at the first visit. It is not a safety or medical device."
 maker = "sauso"
 licence = "MIT"

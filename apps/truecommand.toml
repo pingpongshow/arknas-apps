@@ -1,6 +1,6 @@
 title = "TrueCommand"
 kind = "Server"
-about = "Watches and manages several TrueNAS servers from one page, with warnings and reports."
+about = "Watches and manages several of iXsystems' storage servers from one page, with warnings and reports. It gathers their health, disk and pool status in one dashboard and can alert you when something goes wrong. It is free for up to 50 disks."
 note = "The first visit to its page makes the administrator. It is free for up to 50 disks."
 maker = "iXsystems"
 licence = "Proprietary, free for small use"

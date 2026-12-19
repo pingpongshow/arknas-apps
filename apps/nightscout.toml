@@ -1,6 +1,6 @@
 title = "Nightscout"
 kind = "Home"
-about = "Shows continuous glucose monitor readings live in the browser and on phones and watches, with alarms, treatments, reports and an API that many diabetes apps and devices upload to."
+about = "Shows continuous glucose monitor readings live in the browser and on phones and watches, with alarms, treatments, reports and an API that many diabetes apps and devices upload to. Several caregivers can follow a patient's glucose from anywhere at once. It predicts values about half an hour ahead, and alarms for highs and lows can be cleared by anyone watching."
 note = "It is two containers that belong together: Nightscout and its MongoDB database. Sign in with the API secret below; uploaders use it too. By default nobody sees the data without it. Its database needs a CPU with AVX."
 maker = "Nightscout"
 licence = "AGPL-3.0"

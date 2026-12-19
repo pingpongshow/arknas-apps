@@ -1,6 +1,6 @@
 title = "cairn"
 kind = "Home"
-about = "A start page for the people you host services for: a list of your services with descriptions, live status and several languages, with no accounts."
+about = "A start page for the people you host services for: a list of your services with descriptions, live status and several languages, with no accounts. Family, friends or clients see a welcome note, the tools grouped by need, a plain sentence on each and whether it works right now. It is written for visitors rather than the admin, so it needs no manual. It is set up with simple files and picks up changes on its own."
 note = "It is set up with YAML files such as services.yaml in its folder, and picks up changes within seconds; until then its page says what to add."
 maker = "MorganKryze"
 licence = "GPL-3.0"

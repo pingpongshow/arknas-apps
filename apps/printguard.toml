@@ -1,6 +1,6 @@
 title = "PrintGuard"
 kind = "Home"
-about = "Watches your 3D printers' cameras with a local vision model, catches failures like spaghetti, detached parts and layer splits, then pauses or cancels the print through OctoPrint, Klipper, Prusa, Bambu Lab and others, and sends a snapshot alert."
+about = "Watches your 3D printers' cameras with a local vision model, catches failures like spaghetti, detached parts and layer splits, then pauses or cancels the print through OctoPrint, Klipper, Prusa, Bambu Lab and others, and sends a snapshot alert. Camera frames stay on your network, with no cloud account or subscription. Alerts can also go to an MQTT broker."
 note = "Open its page and follow the walkthrough: add a camera, add the printer, set up alerts, then link them in a monitor. It has no sign-in, and anyone who reaches it can pause your printers, so keep it on the home network. Port 8554 is only for cameras that push RTSP to it."
 maker = "oliverbravery"
 licence = "GPL-2.0"

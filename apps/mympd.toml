@@ -1,6 +1,6 @@
 title = "myMPD"
 kind = "Media"
-about = "A fast, phone-friendly web client for the Music Player Daemon (MPD): browse and search the library, playlists, album art, lyrics, a jukebox mode and scripts."
+about = "A fast, phone-friendly web client for the Music Player Daemon (MPD): browse and search the library, playlists, album art, lyrics, a jukebox mode and scripts. It also has timers, triggers and smart playlists, and supports MPD partitions. It uses few resources and can be installed as an app on phones."
 note = "It needs an MPD server; set its address below or later under MPD connection. Mount the same music folder MPD uses, at the same path, for cover art and lyrics."
 maker = "jcorporation"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "UniFi Protect Backup"
 kind = "Files"
-about = "Backs up UniFi Protect event clips as they happen, to a local folder or any cloud storage rclone supports, and prunes old ones."
+about = "Backs up UniFi Protect event clips as they happen, to a local folder or any cloud storage rclone supports, and prunes old ones. It listens for motion and smart detections live and also catches events it missed while stopped. If the console is stolen or broken, the footage is still safe elsewhere."
 note = "Needs a local UniFi Protect user. For cloud storage, put an rclone.conf in its rclone folder and set the destination."
 maker = "ep1cman"
 licence = "MIT"

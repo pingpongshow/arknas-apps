@@ -1,6 +1,6 @@
 title = "Shortlist"
 kind = "Media"
-about = "Gives each person on your Plex server their own recommendation rows: Picked for You, Because you watched, Watch it again and seasonal picks."
+about = "Gives each person on your Plex server their own recommendation rows: Picked for You, Because you watched, Watch it again and seasonal picks. The rows are built from each person's own watch history and are hidden from everyone else. It helps the household spend less time scrolling and more time watching; AI is optional."
 maker = "stevezau"
 licence = "MIT"
 source = "https://github.com/stevezau/shortlist"

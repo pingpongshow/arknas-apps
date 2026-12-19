@@ -1,6 +1,6 @@
 title = "Inferzero"
 kind = "Server"
-about = "A local inference server for Intel Arc GPUs: runs language models on Level Zero and OpenCL with a web UI that can search and talk, and an OpenAI-compatible API."
+about = "A local inference server for Intel Arc GPUs: runs language models on Level Zero and OpenCL with a web UI that can search and talk, and an OpenAI-compatible API. It is tuned for the Arc graphics built into recent Intel laptop chips and loads GGUF model files directly. It also offers an Ollama-compatible API, so many chat and coding tools can use it."
 note = "Needs an Intel Arc GPU. It has no sign-in; keep it on your home network. Models download on first start."
 maker = "catduckgnaf"
 licence = "Apache-2.0"

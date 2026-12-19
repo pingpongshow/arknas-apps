@@ -1,6 +1,6 @@
 title = "Nextcloud"
 kind = "Files"
-about = "Files, calendars and contacts for the family, as with the large cloud services, but on your own server."
+about = "Files, calendars and contacts for the family, as with the large cloud services, but on your own server. Files sync between computers and phones and can be shared with others or by link. Hundreds of add-on apps bring mail, video calls, notes, office editing and more, and two-factor sign-in protects accounts."
 note = "For more than a few people, it should use a database such as MariaDB, which is also in this list."
 maker = "Nextcloud"
 licence = "AGPL-3.0"

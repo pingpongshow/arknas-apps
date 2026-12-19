@@ -1,6 +1,6 @@
 title = "Mydia"
 kind = "Media"
-about = "Tracks, organises and monitors films and TV in one app: follow shows and films, search indexers with built-in or Prowlarr definitions, send releases to your download client and play the library in its own player."
+about = "Tracks, organises and monitors films and TV in one app: follow shows and films, search indexers with built-in or Prowlarr definitions, send releases to your download client and play the library in its own player. It aims to replace a separate Sonarr, Radarr, Prowlarr and Overseerr setup. The Mydia Player apps for phones, TVs and computers add remote streaming and offline downloads."
 note = "Open its page to make the administrator. Mount your media at /media with movies and tv folders beneath. Set Server address to the address you open it at."
 maker = "getmydia"
 licence = "AGPL-3.0"

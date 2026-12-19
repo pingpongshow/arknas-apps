@@ -1,6 +1,6 @@
 title = "Komga"
 kind = "Media"
-about = "Keeps comics, manga and books, and shows them in the browser and in reading programs."
+about = "Keeps comics, manga, magazines and e-books, and shows them in the browser and in reading programs. Its web reader has several reading modes and works on phones, tablets and desktops. You can sort books into collections and read lists, edit metadata, and give each user access to chosen libraries. OPDS and Kobo sync let e-readers and other apps reach your library."
 maker = "Komga"
 licence = "MIT"
 source = "https://github.com/gotson/komga"

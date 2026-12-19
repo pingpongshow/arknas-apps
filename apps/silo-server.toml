@@ -1,6 +1,6 @@
 title = "Silo"
 kind = "Media"
-about = "A media server for films, series, audiobooks, ebooks, podcasts and manga in one catalog: direct play or hardware transcoding, household profiles with parental controls, and Jellyfin-compatible and Audiobookshelf-compatible ports for existing apps."
+about = "A media server for films, series, audiobooks, ebooks, podcasts and manga in one catalog. It plays directly or with hardware transcoding, and has household profiles with parental controls. Jellyfin and Audiobookshelf apps can connect to it as they are; it is still pre-release, so back up before updates."
 note = "Open its page and complete onboarding; libraries are under /mnt/media. It bundles its own database and cache."
 maker = "Silo Server"
 licence = "AGPL-3.0"

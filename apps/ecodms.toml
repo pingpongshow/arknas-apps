@@ -1,6 +1,6 @@
 title = "ecoDMS"
 kind = "Files"
-about = "Archives documents and finds them again: scans and imports files, recognises their text, fills in their classification from templates and keeps every version."
+about = "Archives documents and finds them again: scans and imports files, recognises their text, fills in their classification from templates and keeps every version. Scanned papers dropped into its scan folder are picked up and filed by themselves. Its search finds documents by their content, and it is used from a web client or desktop programs."
 note = "Needs a paid licence after a 30-day trial (from 89 euros). Use its web client or desktop clients; sign in as ecodms with the password ecodms and change it. Put scans in the scan folder to have them picked up."
 maker = "ecoDMS"
 licence = "Proprietary"

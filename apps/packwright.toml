@@ -1,6 +1,6 @@
 title = "Packwright"
 kind = "Games"
-about = "Manages PS5 dump, image and package collections from the browser: a searchable library, conversion between folder, exFAT and other formats, and installing on the console by URL."
+about = "Manages PS5 dump, image and package collections from the browser: a searchable library, conversion between folder, exFAT and other formats, and installing on the console by URL. It can read packages, build and extract debug packages, and fill in missing game details. It is not a tool for getting games; it works with your own dumps."
 note = "Its page is https with its own certificate and asks for the name and password set below. For installing by URL, set Server address to this server's address."
 maker = "itsmemac"
 licence = "GPL-3.0"

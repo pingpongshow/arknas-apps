@@ -1,6 +1,6 @@
 title = "CUPS"
 kind = "Home"
-about = "A print server with many printer drivers that shares your USB and network printers with the computers at home."
+about = "A print server with many printer drivers that shares your USB and network printers with the computers at home. Add printers and manage print jobs from its web page. Computers on your network can then print to a shared printer through the server, even if the printer itself is old or USB only."
 note = "Sign in to its page as admin with the password set here, then add printers and mark them as shared. For USB printers, give it the USB bus below. Printers are found by address; for AirPrint discovery use CUPS with AirPrint."
 show = ["ADMIN_PASSWORD"]
 maker = "CUPS"

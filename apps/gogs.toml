@@ -1,6 +1,6 @@
 title = "Gogs"
 kind = "Server"
-about = "Keeps Git repositories, with issues and pull requests, small enough for any server."
+about = "Keeps Git repositories, with issues and pull requests, small enough for any server. Gogs is a simple Git service with a web page, wikis and webhooks, and runs well even on small machines. It is a good choice when you want basic Git hosting at home without many extras."
 note = "It does nothing before you write its file app.ini into gogs/conf in its folder. Gitea, which came from it, is in this list too and sets itself up. The server keeps port 22, so Git over SSH uses 10022."
 maker = "Gogs"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Sonora"
 kind = "Media"
-about = "A web controller for Sonos S1 and S2 systems: every speaker from any browser, grouping, queues, music services and themes, with an upgrade advisor for older hardware."
+about = "A web controller for Sonos S1 and S2 systems: every speaker from any browser, grouping, queues, music services and themes, with an upgrade advisor for older hardware. It brings desktop control to Linux and web control to all Sonos devices. It covers most of what the Sonos apps do, with no app to install; it is not made by Sonos."
 note = "Uses the server's own network, as its docs require, so the speakers can reach it; its page is on port 50205 and speakers send updates to 50206."
 maker = "bretteroo"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Newt"
 kind = "Server"
-about = "Connects this server to your Pangolin server through a tunnel, so that its programs can be reached from the internet without opening ports."
+about = "Connects this server to your Pangolin server through a tunnel, so that its programs can be reached from the internet without opening ports. It sets up the WireGuard tunnel itself and passes TCP and UDP traffic for the resources you publish in Pangolin. Its makers are moving to the Pangolin command line tool, which will replace it."
 note = "It has no page. Make a site in Pangolin and copy its values here."
 maker = "Fossorial"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Gotenberg"
 kind = "Server"
-about = "Turns web pages, Word and other office files into PDF, for other programs such as Paperless."
+about = "Turns web pages, Word and other office files into PDF, for other programs such as Paperless. It can also merge, split, rotate, stamp and sign PDFs and make archival PDF/A files. Programs send it files through an API and get a PDF back, with no need to install Chromium or LibreOffice themselves."
 note = "It has no page of its own. Other programs send it files."
 maker = "Gotenberg"
 licence = "MIT"

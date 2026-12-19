@@ -1,6 +1,6 @@
 title = "Tracefinity"
 kind = "Files"
-about = "Makes custom Gridfinity bins from photos of your tools: photograph tools on paper, let AI trace their outlines, arrange them in bins, and download STL or 3MF files to 3D print."
+about = "Makes custom Gridfinity bins from photos of your tools. Place tools on a sheet of paper, take a photo from above, and AI traces their outlines to scale. Save tools to a library, group them into projects, lay them out in bins and download STL or 3MF files to 3D print."
 note = "The first visit asks you to make the admin account. Tracing runs on a local model on the CPU unless you add a Gemini key; model files download on the first trace."
 maker = "tracefinity"
 licence = "MIT"

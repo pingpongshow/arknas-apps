@@ -1,6 +1,6 @@
 title = "Portainer Agent"
 kind = "Server"
-about = "Lets Portainer on another server manage the containers of this one."
+about = "Lets Portainer on another server manage the containers of this one. Once added in Portainer, this server's containers, images, networks and volumes show up there next to the others. It is meant for people who run Portainer on one machine and want to look after several."
 note = "It can control Docker on this server. It controls Docker itself, and anyone who reaches its port can control the server. Only open it to the server where Portainer runs."
 maker = "Portainer"
 licence = "Zlib"

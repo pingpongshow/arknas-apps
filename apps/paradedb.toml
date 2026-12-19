@@ -1,6 +1,6 @@
 title = "ParadeDB"
 kind = "Server"
-about = "PostgreSQL with full-text search and fast analytics built in, as an alternative to Elasticsearch, for other programs."
+about = "PostgreSQL with full-text search and fast analytics built in, as an alternative to Elasticsearch, for other programs. It adds BM25 ranking, highlighting, vector search, facets and aggregations, all queried with standard SQL. Application data and the search index stay in one database, so there is nothing to keep in sync."
 maker = "ParadeDB"
 licence = "AGPL-3.0"
 source = "https://github.com/paradedb/paradedb"

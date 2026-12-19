@@ -1,6 +1,6 @@
 title = "PalCenter"
 kind = "Games"
-about = "A command centre for Palworld dedicated servers: watch players and performance, and manage the servers, from a web page."
+about = "A command centre for Palworld dedicated servers: watch players and performance, and manage the servers, from a web page. You can kick, ban and message players, manage their inventory, Pals and progress, and browse guilds and bases on a live map. It connects through Palworld's official REST API and works with several servers at once."
 note = "Connect it to your Palworld server's REST API on its web page."
 maker = "shanebionic"
 licence = "MIT"

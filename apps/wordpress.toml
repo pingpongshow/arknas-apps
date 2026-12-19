@@ -1,6 +1,6 @@
 title = "WordPress"
 kind = "Server"
-about = "Makes web pages and blogs."
+about = "Makes web pages and blogs. WordPress is the most widely used website builder: write posts and pages in a block editor, and change the look with themes. Thousands of plugins add things like contact forms, shops, galleries and search, so it fits anything from a personal blog to a club or business site."
 note = "It is two containers that belong together: the pages and their database."
 maker = "WordPress"
 licence = "GPL-2.0"

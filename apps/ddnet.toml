@@ -1,6 +1,6 @@
 title = "DDNet server"
 kind = "Games"
-about = "A server for DDraceNetwork, the cooperative Teeworlds racing mod where players help each other through maps."
+about = "A server for DDraceNetwork, the cooperative Teeworlds racing mod where players help each other through maps. Up to 64 players can work together through custom maps on it. It downloads the server itself, and the server name and admin password are set in one config file."
 note = "The game files are downloaded at the first start and can be large; that start takes a while. Set the server name in its autoexec.cfg."
 maker = "DDNet"
 packer = "ich777"

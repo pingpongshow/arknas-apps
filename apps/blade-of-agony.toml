@@ -1,6 +1,6 @@
 title = "Wolfenstein: Blade of Agony"
 kind = "Games"
-about = "Wolfenstein: Blade of Agony, a free story-driven shooter on the GZDoom engine, in a window in the browser."
+about = "Wolfenstein: Blade of Agony, a free story-driven shooter on the GZDoom engine, in a window in the browser. It is inspired by classic WWII shooters such as Wolfenstein 3D and Medal of Honor, with faster play in the spirit of Doom. The game runs on the server and you play it from a browser tab. It is a full standalone game, not just a set of maps."
 note = "It isn't open source. Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Realm667"
 packer = "LinuxServer.io"

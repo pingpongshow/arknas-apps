@@ -1,6 +1,6 @@
 title = "Local Deep Research"
 kind = "Server"
-about = "An AI research assistant: asks your model, searches the web and your documents many times over, and writes a report with sources."
+about = "An AI research assistant: asks your model, searches the web and your documents many times over, and writes a report with sources. It works with local models through Ollama or with online providers, and can use SearXNG and other search engines. You can build your own searchable library of documents, and your data stays on your server."
 note = "The first visit makes your account; its data is encrypted with your password. Needs Ollama or another AI provider, and SearXNG for web search."
 maker = "LearningCircuit"
 licence = "MIT"

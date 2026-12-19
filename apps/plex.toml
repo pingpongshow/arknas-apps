@@ -1,6 +1,6 @@
 title = "Plex"
 kind = "Media"
-about = "Shows your films, series, music and photos, with covers, on televisions, phones and in the browser."
+about = "Shows your films, series, music and photos, with covers, on televisions, phones and in the browser. Plex apps exist for almost every phone, tablet, streaming stick, games console and smart TV. It can also stream to you away from home and share your library with friends and family."
 note = "It isn't open source. It uses the server's own network, so that devices at home find it. Some parts, such as converting with the graphics card, need a paid Plex Pass. Sign in at its page soon after installing, or give a claim code from plex.tv/claim."
 maker = "Plex"
 licence = "Proprietary, free to use"

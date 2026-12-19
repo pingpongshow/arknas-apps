@@ -1,6 +1,6 @@
 title = "FastAPI-DLS"
 kind = "Server"
-about = "A small licence server for NVIDIA vGPU guests, standing in for NVIDIA's Delegated License Service on your own network."
+about = "A small licence server for NVIDIA vGPU guests, standing in for NVIDIA's Delegated License Service on your own network. Virtual machines that share an NVIDIA graphics card get their licences from it instead of from NVIDIA's servers. It is unofficial and not made by NVIDIA."
 note = "Unofficial: not made by NVIDIA. Its HTTPS certificate is made for this server's address at install. Guests get their client token from its page at /-/client-token. Using it may break NVIDIA's licence terms. The project states no licence."
 maker = "Oscar Krause"
 packer = "collinwebdesigns"

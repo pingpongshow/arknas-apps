@@ -1,6 +1,6 @@
 title = "Alby Hub"
 kind = "Server"
-about = "A self-custodial Bitcoin Lightning wallet and node with an easy web page: send and receive, manage channels, and connect apps through Nostr Wallet Connect."
+about = "A self-custodial Bitcoin Lightning wallet and node with an easy web page: send and receive, manage channels, and connect apps through Nostr Wallet Connect. Apps such as Damus or Amethyst can then pay from your own node. It is best left running all the time, so it can receive payments to a Lightning address."
 note = "Holds money once funded. Open its page to set the unlock password and choose a node."
 maker = "getalby"
 licence = "Apache-2.0"

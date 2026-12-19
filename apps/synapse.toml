@@ -1,6 +1,6 @@
 title = "Synapse"
 kind = "Server"
-about = "A Matrix server for chat and calls, which Element and other Matrix apps connect to, and which can talk to other Matrix servers."
+about = "A Matrix server for chat and calls, which Element and other Matrix apps connect to, and which can talk to other Matrix servers. Matrix is an open standard, so people on your server can talk with people on any other Matrix server. It is made by the Element team and suits families, clubs and small groups that want their own chat."
 note = "Its settings file is made at the first start, with SQLite as database; edit homeserver.yaml in its folder for more. Make the first account with register_new_matrix_user in its console at Docker."
 maker = "Element"
 licence = "AGPL-3.0"

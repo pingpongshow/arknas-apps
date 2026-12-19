@@ -1,6 +1,6 @@
 title = "JDownloader Monitor"
 kind = "Downloads"
-about = "Watches one or more JDownloader instances through MyJDownloader and posts their status to Discord webhooks, with themes, previews, a dashboard and a log."
+about = "Watches one or more JDownloader instances through MyJDownloader and posts their status to Discord webhooks, with themes, previews, a dashboard and a log. You can see at a glance what is downloading without opening JDownloader. It retries when Discord or MyJDownloader fail and avoids posting the same message twice."
 note = "Set the MyJDownloader account, devices and webhooks on its page. Its page has no sign-in of its own, so keep it on the home network."
 maker = "kroeberd"
 licence = "GPL-3.0"

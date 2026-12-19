@@ -1,6 +1,6 @@
 title = "Home Information"
 kind = "Home"
-about = "A visual hub for everything about your home: put manuals, warranties, notes and contacts on a floor plan where the items are."
+about = "A visual hub for everything about your home: put manuals, warranties, notes and contacts on a floor plan where the items are. Instead of searching drawers and mail, you click the water heater or the back door and find its papers, service records and the camera that covers it. It suits homeowners and renters who want their home's details in one place."
 note = "Free for personal use; business use needs a paid licence."
 show = ["DJANGO_SUPERUSER_PASSWORD"]
 maker = "cassandra"

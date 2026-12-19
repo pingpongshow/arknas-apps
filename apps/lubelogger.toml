@@ -1,6 +1,6 @@
 title = "LubeLogger"
 kind = "Home"
-about = "Keeps the service records, fuel, repairs and reminders for your cars and other vehicles."
+about = "Keeps the service records, fuel, repairs and reminders for your cars and other vehicles. It tracks fuel economy, costs and upcoming jobs in one place instead of a spreadsheet or a box of receipts, with charts of what you spend. Useful for anyone who looks after one or several vehicles and wants their full history at hand."
 note = "Its page has no password until you turn on sign-in in its settings."
 maker = "LubeLogger"
 licence = "MIT"

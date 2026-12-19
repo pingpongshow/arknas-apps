@@ -1,6 +1,6 @@
 title = "GoAway"
 kind = "Server"
-about = "A DNS server for your network that blocks ads and trackers, with live statistics, block lists and per-client rules on its page."
+about = "A DNS server for your network that blocks ads and trackers, with live statistics, block lists and per-client rules on its page. Blocking at the DNS level covers every device, including phones and smart TVs, without installing anything on them. It uses few resources, though it is still young and may change between versions."
 note = "Sign in as admin with the password shown once in its log at Docker at the first start. Point your router's DNS at this server to use it."
 maker = "pommee"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "GitHub Release Monitor"
 kind = "Server"
-about = "Watches the releases of repositories on GitHub, GitLab, Codeberg and Forgejo and tells you about new ones by email or Apprise, with filters, a release list and read status."
+about = "Watches the releases of repositories on GitHub, GitLab, Codeberg and Forgejo and tells you about new ones by email or Apprise. Apprise reaches over 70 services, such as Discord, Telegram and Slack, and releases from one check can be grouped into one message. Filters, a release list and read status help you keep up with the projects you follow."
 note = "Open its page; the first visit asks for the setup token below and makes the admin account. A GitHub token with no scopes avoids rate limits."
 show = ["AUTH_SETUP_TOKEN"]
 maker = "iamspido"

@@ -1,6 +1,6 @@
 title = "Bark server"
 kind = "Server"
-about = "Your own server for Bark, the iPhone app that receives push notifications sent from scripts and programs with a simple web request."
+about = "Your own server for Bark, the iPhone app that receives push notifications sent from scripts and programs with a simple web request. Running it at home means your alerts go through a server you control rather than the public one. Any script, cron job or home automation that can call a web address can ping your phone. It is for people who use the Bark app on iPhone."
 note = "No web page. In the Bark app, add this server's address."
 maker = "Finb"
 licence = "MIT"

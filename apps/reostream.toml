@@ -1,6 +1,6 @@
 title = "reostream"
 kind = "Home"
-about = "A camera proxy for Reolink cameras: pulls video over Reolink's own Baichuan protocol and serves it as RTSP and HTTP streams for Frigate, go2rtc or any recorder."
+about = "A camera proxy for Reolink cameras: pulls video over Reolink's own Baichuan protocol and serves it as RTSP and HTTP streams for Frigate, go2rtc or any recorder. Some Reolink models give broken pictures over their own RTSP, and this avoids that. Frigate still does the detection and recording; only the source of the video changes."
 note = "Uses host networking, which its docs prefer so it can find cameras on the network; its page is on port 8562. Open /claim with the one-time token from its log."
 maker = "VoltTech21"
 licence = "AGPL-3.0"

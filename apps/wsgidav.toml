@@ -1,6 +1,6 @@
 title = "WsgiDAV"
 kind = "Files"
-about = "A WebDAV server: shares a folder so that file managers, phones and office programs can open and save files over the network."
+about = "A WebDAV server: shares a folder so that file managers, phones and office programs can open and save files over the network. Windows, macOS and Linux can mount the share as a network drive, and many phone apps can use it too. Several shares and users can be set up, each with its own folder."
 note = "Sign in with the name and password given at install. More shares and users are set in wsgidav.yaml in its folder."
 maker = "Martin Wendt"
 licence = "MIT"

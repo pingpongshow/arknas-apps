@@ -1,6 +1,6 @@
 title = "uBuchhaltung"
 kind = "Home"
-about = "Lean web bookkeeping for the self-employed and small businesses in Germany: receipts, bank bookings, EÜR, XRechnung invoices, assets with depreciation and DATEV export."
+about = "Lean web bookkeeping for the self-employed and small businesses in Germany: receipts, bank bookings, EÜR, XRechnung invoices, assets with depreciation and DATEV export. It uses the usual SKR charts of accounts, and its pages and help are in German. Your books stay on your own server."
 note = "In German."
 maker = "NobseVomBerg"
 licence = "AGPL-3.0"

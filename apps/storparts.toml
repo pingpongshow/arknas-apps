@@ -1,6 +1,6 @@
 title = "StorParts"
 kind = "Home"
-about = "Keeps track of electronic parts in drawers and racks you design, with stock alerts and a locator that lights the drawer's LED through WLED or ESPHome."
+about = "Keeps track of electronic parts in drawers and racks you design, with stock alerts and a locator that lights the drawer's LED through WLED or ESPHome. Microcontrollers, resistors, capacitors, chips, sensors and connectors each get a place, and looking a part up shows you at once which drawer holds it. It was made for a home workshop."
 note = "The first visit runs a setup wizard for the admin account. Free for personal and hobby use; commercial use needs a licence from its maker."
 maker = "devzwf"
 licence = "PolyForm Noncommercial 1.0.0"

@@ -1,6 +1,6 @@
 title = "Beaver Habit Tracker"
 kind = "Home"
-about = "A simple habit tracker: tick off habits each day and see streaks, with no goals or fuss."
+about = "A simple habit tracker: tick off habits each day and see streaks, with no goals or fuss. Each habit shows as a row of days that you mark as done, so you can see at a glance how consistent you have been. There is an iOS app, and helpers exist for Home Assistant, Apple Shortcuts and a Stream Deck. It suits people who want a plain daily checklist rather than a planner."
 note = "The first visit to its page lets you sign up."
 maker = "Beaver Habit Tracker"
 licence = "BSD-3-Clause"

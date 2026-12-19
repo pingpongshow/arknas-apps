@@ -1,6 +1,6 @@
 title = "OttrBox"
 kind = "Files"
-about = "File sharing like WeTransfer on your own server: upload files and share a link, with expiry, passwords and reverse shares. A maintained fork of Pingvin Share."
+about = "File sharing like WeTransfer on your own server: upload files and share a link, with expiry, passwords and visitor limits. Reverse shares let others send files to you, and recipients can be emailed the link. Sign-in through OpenID Connect or LDAP and virus scans with ClamAV are possible. It is a maintained fork of Pingvin Share."
 note = "The first account created becomes the admin."
 maker = "aottr"
 licence = "BSD-2-Clause"

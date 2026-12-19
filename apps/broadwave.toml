@@ -1,6 +1,6 @@
 title = "Broadwave"
 kind = "Media"
-about = "Live TV and recordings from your antenna on every screen in the house: finds the HDHomeRun tuner, fills the guide and records the untouched broadcast."
+about = "Live TV and recordings from your antenna on every screen in the house: finds the HDHomeRun tuner, fills the guide and records the untouched broadcast. It scans the channels itself and keeps playback in sync across screens. There is no subscription or account. It needs an antenna and a network tuner such as an HDHomeRun."
 note = "Needs an HDHomeRun tuner. Uses host networking, which its docs need to find the tuner; its page is on port 8477."
 maker = "wolfebase"
 licence = "Apache-2.0"

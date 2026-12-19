@@ -1,6 +1,6 @@
 title = "Scrob"
 kind = "Media"
-about = "Tracks the films and series you watch, like Letterboxd and Trakt together: ratings, lists, watch history and stats, with scrobbling from your media server."
+about = "Tracks the films and series you watch, like Letterboxd and Trakt together: ratings, lists, watch history and stats, with scrobbling from your media server. It syncs with Jellyfin, Plex, Emby and Stremio, and can send watched status back to them. It installs as an app on phones and other devices from the browser."
 note = "This version has its PostgreSQL inside. Sign-up of more users is off unless allowed below."
 maker = "ellite"
 licence = "GPL-3.0"

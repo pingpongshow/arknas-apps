@@ -1,6 +1,6 @@
 title = "Traefik Manager Agent"
 kind = "Server"
-about = "Puts this server's Traefik under a Traefik Manager you already run elsewhere: exposes its config, certificates, logs and CrowdSec to that hub over one authenticated port."
+about = "Puts this server's Traefik under a Traefik Manager you already run elsewhere. It exposes its routes, certificates, logs and CrowdSec to that hub over one authenticated port, so you can manage several servers' Traefik from one web page without editing files by hand."
 note = "Needs a Traefik Manager hub; make the API key there under Settings. Takes a backup before every change."
 maker = "chr0nzz"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Evictarr"
 kind = "Downloads"
-about = "Keeps download clients tidy for Sonarr and Radarr: removes imported, stalled and failed downloads and blocks bad releases."
+about = "Keeps download clients tidy for Sonarr and Radarr: removes imported, stalled and failed downloads and blocks bad releases. Stalled downloads are blocklisted and a replacement is searched for. It can also reject downloads with dangerous files such as .exe or .lnk, skip samples, and clean up files no download owns any more."
 maker = "p1zzm1ssile"
 licence = "BSL-1.0"
 source = "https://github.com/p1zzm1ssile/Evictarr"

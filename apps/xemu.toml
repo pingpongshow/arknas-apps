@@ -1,6 +1,6 @@
 title = "xemu"
 kind = "Games"
-about = "xemu, an emulator for the original Xbox, in a window in the browser."
+about = "xemu, an emulator for the original Xbox, in a window in the browser. It plays Xbox games from your own disc images, with support for controllers. Running it on the server means you can play from a browser on another computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below. Games, and any BIOS or system files they need, are your own to add."
 maker = "xemu"
 packer = "LinuxServer.io"

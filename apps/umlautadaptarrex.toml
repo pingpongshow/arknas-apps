@@ -1,6 +1,6 @@
 title = "UmlautAdaptarrEX"
 kind = "Downloads"
-about = "A proxy between Prowlarr and Sonarr, Radarr, Lidarr and Readarr that fixes umlauts and German titles, so German releases are found and matched. In German."
+about = "A proxy between Prowlarr and Sonarr, Radarr, Lidarr and Readarr that fixes umlauts and German titles, so German releases are found and matched. It poses as an indexer and corrects both the searches and the results. Its pages are in German."
 note = "The setup wizard is at /setup on its page."
 maker = "xpsony"
 licence = "No licence given"

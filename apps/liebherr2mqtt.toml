@@ -1,6 +1,6 @@
 title = "liebherr2mqtt"
 kind = "Home"
-about = "Bridges connected Liebherr fridges and freezers to your MQTT broker with Home Assistant discovery."
+about = "Bridges connected Liebherr fridges and freezers to your MQTT broker with Home Assistant discovery. It uses Liebherr's official HomeAPI, so temperatures, modes and alarms show up in Home Assistant, Jeedom or anything else that speaks MQTT discovery. It is meant for appliances fitted with a SmartDeviceBox."
 note = "Needs a HomeAPI key from the Liebherr SmartDevice app."
 maker = "ripleyXLR8"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "App Store webhook proxy"
 kind = "Server"
-about = "Receives App Store Connect webhooks about an app's review status and passes them on to Microsoft Teams or Slack."
+about = "Receives App Store Connect webhooks about an app's review status and passes them on to Microsoft Teams or Slack. It checks each webhook's signature, and the messages can follow your own templates and time zone. It can also open a pull request in Azure DevOps when an app goes live. It is for app developers who want store news in their team chat."
 note = "App Store Connect must reach it from the internet: put it behind a reverse proxy with a public address. The webhook path is /appstore-webhook. The project states no licence."
 maker = "yannisalexiou"
 source = "https://github.com/yannisalexiou/appstore-webhook-proxy"

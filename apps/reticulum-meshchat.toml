@@ -1,6 +1,6 @@
 title = "Reticulum MeshChat"
 kind = "Home"
-about = "A messaging app for the Reticulum mesh network: encrypted messages, files and audio calls with LXMF peers over the local network, the internet or LoRa radios, plus browsing Nomad Network pages."
+about = "A messaging app for the Reticulum mesh network: encrypted messages, files and audio calls with LXMF peers over the local network, the internet or LoRa radios, plus browsing Nomad Network pages. It talks with other LXMF apps such as Sideband and Nomadnet, and only the intended receiver can read a message. It suits people who want a link that does not depend on normal internet services."
 note = "Open its page. Its Reticulum settings and message database are in its folder. It has no sign-in, so keep it on the home network."
 maker = "liamcottle"
 licence = "MIT"

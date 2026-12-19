@@ -1,6 +1,6 @@
 title = "Audplexus"
 kind = "Media"
-about = "Downloads your Audible titles, removes their DRM with FFmpeg, adds metadata from Audnexus and sorts the audiobooks into a library for Plex, from a web page."
+about = "Downloads your Audible titles, removes their DRM with FFmpeg, adds metadata from Audnexus and sorts the audiobooks into a library for Plex, from a web page. It keeps your Audible library in sync, so new purchases come down by themselves. The result also works with Emby, Jellyfin and Audiobookshelf, and the page shows the queue with retries."
 note = "Signs in to your Audible account. Sign in to its page with the admin name and password you choose at install. The project states no licence."
 maker = "mstrhakr"
 licence = "No licence given"

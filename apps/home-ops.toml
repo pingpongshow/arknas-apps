@@ -1,6 +1,6 @@
 title = "Home Ops"
 kind = "Home"
-about = "A household manager: chores, a shared calendar, recipes and meal planning, groceries, contacts, notes and health records, in one private app."
+about = "A household manager: chores, a shared calendar, recipes and meal planning, groceries, contacts, notes and health records, in one private app. Each record has its own visibility, so a teenager, a housemate and a grandparent see different things, with no admin who can read everything. Chores can repeat, and the calendar supports recurring events."
 note = "Make the first account on its page."
 maker = "g0browns"
 licence = "MIT"

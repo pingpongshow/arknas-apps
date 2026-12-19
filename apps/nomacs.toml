@@ -1,6 +1,6 @@
 title = "nomacs"
 kind = "Media"
-about = "nomacs, a fast picture viewer for common formats including raw and psd, in a window in the browser."
+about = "nomacs, a fast picture viewer for common formats including raw and psd, in a window in the browser. It lets you look through photo folders stored on the server without copying them to your computer first. Useful for checking camera raw files and other images where they are kept."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "nomacs"
 packer = "LinuxServer.io"

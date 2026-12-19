@@ -1,6 +1,6 @@
 title = "NetISO Server"
 kind = "Games"
-about = "Serves Xbox 360 game ISO files over the network to a modded console running Aurora 0.7b with the NetISO plugin."
+about = "Serves Xbox 360 game ISO files over the network to a modded console running Aurora 0.7b with the NetISO plugin. The console then plays games straight from the server instead of from its own disk. It finds ISO files in all subfolders of the folder you give it."
 note = "It has no page; point the NetISO plugin at this server's address. It looks for ISO files in all subfolders. It has no sign-in, so keep it on your own network. The project states no licence."
 maker = "tuxuser"
 licence = "No licence given"

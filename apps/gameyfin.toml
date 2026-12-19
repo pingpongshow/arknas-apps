@@ -1,6 +1,6 @@
 title = "Gameyfin"
 kind = "Games"
-about = "A library of your own video game files: scans folders, fetches covers and details from metadata plugins, and lets users browse and download games from the browser."
+about = "A library of your own video game files: scans folders, fetches covers and details from metadata plugins, and lets users browse and download games from the browser. Its name and idea come from Jellyfin. You can share the library with friends and family, and it caches things locally so it works well on a home network."
 note = "Make the administrator at the first visit. The torrent ports are used only by its torrent plugin."
 maker = "Gameyfin"
 licence = "AGPL-3.0"

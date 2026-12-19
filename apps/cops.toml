@@ -1,6 +1,6 @@
 title = "COPS"
 kind = "Media"
-about = "Offers a Calibre library on a web page and as an OPDS catalogue, for e-readers and reading apps."
+about = "Offers a Calibre library on a web page and as an OPDS catalogue, for e-readers and reading apps. Browse and search books by author, series, tag or language and download them in their formats. It reads the Calibre library folder directly, so Calibre itself does not need to run, and works on Kobo, Kindle and other e-reader browsers."
 maker = "MikesPub"
 packer = "LinuxServer.io"
 licence = "GPL-2.0"

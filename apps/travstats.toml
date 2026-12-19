@@ -1,6 +1,6 @@
 title = "TravStats"
 kind = "Home"
-about = "A travel logbook for a household or small group: flights, cruises, stays, rail, bus, ferries and rentals on one timeline and map, with statistics."
+about = "A travel logbook for a household or small group: flights, cruises, stays, rail, bus, ferries and rentals on one timeline and map, with statistics. Trips can be entered by hand, from a boarding pass scan or from a confirmation e-mail. Nobody sees where you have been unless you make a share link."
 note = "It is two containers that belong together: TravStats and its PostgreSQL database. A setup wizard runs at the first visit. Reading bookings with AI needs an Ollama server, set in the admin area."
 maker = "Dennis Wittke"
 licence = "AGPL-3.0"

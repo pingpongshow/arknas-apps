@@ -1,6 +1,6 @@
 title = "Backrest"
 kind = "Files"
-about = "Backs up folders with restic, to disks, S3, B2, SFTP and more, by schedule, with a web page to browse and restore."
+about = "Backs up folders with restic, to disks, S3, B2, SFTP and more, by schedule, with a web page to browse and restore. It also runs restic's checks and pruning in the background to keep repositories healthy. Backups are encrypted and deduplicated, and you can pick single files out of any snapshot to restore."
 note = "The first visit to its page sets the name of this server and its account."
 maker = "Backrest"
 licence = "GPL-3.0"

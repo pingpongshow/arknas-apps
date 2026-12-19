@@ -1,6 +1,6 @@
 title = "tsidp"
 kind = "Server"
-about = "An OpenID Connect and OAuth sign-in provider for your tailnet: apps sign people in with their Tailscale identity."
+about = "An OpenID Connect and OAuth sign-in provider for your tailnet: apps sign people in with their Tailscale identity. Any app that supports OpenID Connect can use it, so people on your tailnet need no extra passwords. It can also secure connections between MCP clients and servers."
 note = "Needs MagicDNS and HTTPS on in your tailnet. Give an auth key, or sign it in from the link in its log. It is then at https://idp.your-tailnet.ts.net."
 maker = "Tailscale"
 licence = "BSD-3-Clause"

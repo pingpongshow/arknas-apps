@@ -1,6 +1,6 @@
 title = "WatchState"
 kind = "Media"
-about = "Keeps watched marks and play progress the same between Plex, Jellyfin and Emby, for each user, and keeps a backup of them."
+about = "Keeps watched marks and play progress the same between Plex, Jellyfin and Emby, for each user, and keeps a backup of them. It syncs many-to-many or one way, by schedule or as soon as a media server sends a webhook, with no outside service in between. It can also find problem records, search your servers' metadata and show viewing statistics."
 note = "Add your media servers on its page."
 maker = "arabcoders"
 licence = "MIT"

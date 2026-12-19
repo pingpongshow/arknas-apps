@@ -1,6 +1,6 @@
 title = "Borgitory"
 kind = "Files"
-about = "Makes and manages Borg backups on a page: repositories, schedules, pruning, cloud copies and notifications."
+about = "Makes and manages Borg backups on a page: repositories, schedules, pruning, cloud copies and notifications. You can run backups on demand or on a schedule, and pruning rules remove old archives automatically. Repositories can be copied to S3-compatible cloud storage through Rclone. Progress shows in real time on the page."
 note = "The first visit to its page makes the administrator. Browsing inside archives needs FUSE, which isn't given here."
 maker = "Borgitory"
 licence = "MIT"

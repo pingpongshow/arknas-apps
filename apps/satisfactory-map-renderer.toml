@@ -1,6 +1,6 @@
 title = "Satisfactory Map Renderer"
 kind = "Games"
-about = "Draws a Satisfactory save game as a zoomable map of the whole factory, with buildings, belts and statistics, to share in the browser."
+about = "Draws a Satisfactory save game as a zoomable map of the whole factory, with buildings, belts and statistics, to share in the browser. It offers a ground map, the in-game map, a relief map and a 3D view of the world with the factory on it. Others only open the page to see the map, and the save can be refreshed with one click."
 note = "Visitors only see the map. Sign in with the admin password below in the Save game tab, then drop a .sav file, fetch it from a running dedicated server or copy it over SSH."
 show = ["SMR_ADMIN_PASSWORD"]
 maker = "Tunefish92"

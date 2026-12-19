@@ -1,6 +1,6 @@
 title = "AdventureLog"
 kind = "Home"
-about = "Plan trips and log your adventures: places on a map, visited countries and regions, itineraries, photos and collections to share with friends and family."
+about = "Plan trips and log your adventures: places on a map, visited countries and regions, itineraries, photos and collections to share with friends and family. Each visit can hold dates, notes, trails and activities, and trips can have checklists and a calendar. Travel statistics show how much of the world you have covered."
 note = "It is two containers that belong together: AdventureLog and Postgres with PostGIS. Sign in as admin with the password chosen here."
 show = ["ADMIN_PASSWORD"]
 maker = "seanmorley15"

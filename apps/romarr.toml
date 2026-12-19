@@ -1,6 +1,6 @@
 title = "ROMarr"
 kind = "Games"
-about = "A Sonarr-style manager for game ROMs: searches your indexers through Prowlarr, sends releases to qBittorrent or a Usenet client, verifies them against No-Intro and Redump DATs and files them into RomM, Gaseous, Retrom or a folder."
+about = "A Sonarr-style manager for game ROMs: searches your indexers through Prowlarr, sends releases to qBittorrent or a Usenet client, verifies them against No-Intro and Redump DATs and files them into RomM, Gaseous, Retrom or a folder. You can also bring in files you already own. It finds and organises games; an emulator plays them."
 note = "Give it Prowlarr and a download client. Mount the download client's finished folder at the same path it uses. Library kind folder needs no library server."
 maker = "BlizzHacker"
 licence = "MIT"

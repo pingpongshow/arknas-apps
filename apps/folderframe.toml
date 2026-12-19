@@ -1,6 +1,6 @@
 title = "FolderFrame"
 kind = "Media"
-about = "A folder-based photo and video gallery: browse albums from your folders, run slideshows, with thumbnails and a fallback stream for videos the browser can't play."
+about = "A folder-based photo and video gallery: browse albums from your folders, run slideshows, with thumbnails and a fallback stream for videos the browser can't play. It needs no database, so your folders are the albums. A slideshow mode without controls suits digital photo frames, tablets and wall displays, each with its own album and settings."
 note = "Reads the media folder without changing it."
 maker = "The-Grog"
 licence = "MIT"

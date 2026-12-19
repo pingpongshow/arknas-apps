@@ -1,6 +1,6 @@
 title = "Grafana MCP"
 kind = "Server"
-about = "Lets AI assistants search and read your Grafana dashboards, query Prometheus and Loki, and look at alerts and incidents, over the Model Context Protocol."
+about = "Lets AI assistants search and read your Grafana dashboards, query Prometheus and Loki, and look at alerts and incidents, over the Model Context Protocol. An assistant can find a dashboard, read its panels and run queries against your data sources for you. It works with MCP clients such as Claude Desktop and Cursor and needs Grafana 9 or later."
 note = "It has no page; AI programs connect to its address with /mcp at the end, and send the caller token as a Bearer token. Make a service account with a token in Grafana first."
 show = ["SERVER_TOKEN"]
 maker = "Grafana Labs"

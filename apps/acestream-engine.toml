@@ -1,6 +1,6 @@
 title = "Ace Stream engine"
 kind = "Media"
-about = "The Ace Stream engine plays Ace Stream (peer-to-peer) video streams over an HTTP API, for players such as VLC or Kodi on the network."
+about = "The Ace Stream engine plays Ace Stream (peer-to-peer) video streams over an HTTP API, for players such as VLC or Kodi on the network. It runs as a service in the background with no page of its own, and other apps and players connect to it to fetch a stream by its id. It is often used as the base for other Ace Stream tools."
 note = "The engine itself is closed source. Open streams as http://this-server:6878/ace/getstream?id=... in a player."
 maker = "Ace Stream"
 licence = "Proprietary, free"

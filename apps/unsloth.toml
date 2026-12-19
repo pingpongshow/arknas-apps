@@ -1,6 +1,6 @@
 title = "Unsloth Studio"
 kind = "Server"
-about = "Runs, fine-tunes and trains AI models on your own NVIDIA card, with a chat and training page and JupyterLab for notebooks."
+about = "Runs, fine-tunes and trains AI models on your own NVIDIA card, with a chat and training page and JupyterLab for notebooks. It makes training faster and lighter on graphics memory, so larger models fit on home hardware. Ready-made notebooks cover many popular open models."
 note = "Needs an NVIDIA card with its drivers. Models are large; give it a roomy folder."
 show = ["JUPYTER_PASSWORD"]
 maker = "Unsloth AI"

@@ -1,6 +1,6 @@
 title = "My Network Scanner"
 kind = "Server"
-about = "Finds and lists the devices on your network, with names, makers, open ports, containers and their networks, and can add Zigbee, Z-Wave and Home Assistant devices."
+about = "Finds and lists the devices on your network, with names, makers, open ports, containers and their networks, and can add Zigbee, Z-Wave and Home Assistant devices. It works out the local network range by itself and scans it quickly with ARP. A web page lets the household see and manage routers, computers, cameras, consoles and smart home gear in one list."
 note = "Uses the server's own network, as its docs require to see the network. Scan only networks you own."
 show = ["MYNES_PASSWORD"]
 maker = "fxerkan"

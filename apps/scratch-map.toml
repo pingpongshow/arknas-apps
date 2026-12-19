@@ -1,6 +1,6 @@
 title = "Scratch Map"
 kind = "Home"
-about = "A scratch-off map of the places you have been, for the world, US states, Canada and more, with dates and photo album links."
+about = "A scratch-off map of the places you have been, for the world, US states, Canada and more, with dates and photo album links. There are maps of many countries, such as Australia, France, Japan, the UK, Germany, Brazil and India. Scratch a place to mark it, and add the date you went and a link to the photos."
 note = "Its page has no password. It runs as user 1000 by default; untested: user override."
 maker = "Scratch Map"
 licence = "AGPL-3.0"

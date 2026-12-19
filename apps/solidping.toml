@@ -1,6 +1,6 @@
 title = "SolidPing"
 kind = "Server"
-about = "Uptime monitoring with 48 kinds of checks, status pages, incidents and on-call, workers in several places, and an importer from Uptime Kuma."
+about = "Uptime monitoring with 48 kinds of checks, status pages, incidents and on-call, workers in several places, and an importer from Uptime Kuma. Private agents can check things inside other networks. When a check fails, it opens an incident and escalates to whoever is on call."
 note = "Sign in as admin@solidping.io with the password below; it asks for a new one at the first sign-in."
 show = ["SP_ADMIN_PASSWORD"]
 maker = "fclairamb"

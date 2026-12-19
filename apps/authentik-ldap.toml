@@ -1,6 +1,6 @@
 title = "authentik LDAP outpost"
 kind = "Server"
-about = "An authentik outpost that serves your authentik users and groups over LDAP, for apps that can only sign people in through LDAP."
+about = "An authentik outpost that serves your authentik users and groups over LDAP, for apps that can only sign people in through LDAP. Older programs and devices can then use the same accounts and passwords as the rest of your services. Users and groups are managed in authentik, not here."
 note = "Needs an authentik server. Create an LDAP outpost there and copy its address and token here. Keep the version the same as your authentik server."
 maker = "Authentik Security"
 licence = "MIT"

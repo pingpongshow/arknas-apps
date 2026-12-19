@@ -1,6 +1,6 @@
 title = "Double Commander"
 kind = "Files"
-about = "A file manager with two panels, shown as a window in the browser, to copy, move and compare files on the server."
+about = "A file manager with two panels, shown as a window in the browser, to copy, move and compare files on the server. It is modelled on Total Commander, with tabs, search, a file viewer and batch renaming. Good for sorting large folders on the server without a computer of your own nearby."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "Double Commander"
 packer = "LinuxServer.io"

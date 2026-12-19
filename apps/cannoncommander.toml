@@ -1,6 +1,6 @@
 title = "CannonCommander"
 kind = "Files"
-about = "A two-pane file manager in the browser, keyboard first, with share links, a WebDAV server and remote storage through rclone."
+about = "A two-pane file manager in the browser, keyboard first, with share links, a WebDAV server and remote storage through rclone. It works like classic commanders, with keys such as F5 to copy, and long copies run as background jobs. Deleted files go to a trash first. It also knows which disks are asleep and avoids waking them needlessly."
 note = "It opens without a sign-in until you set a password under Settings, Account & security; set one at once, as it can change and delete everything in its files folder. Mounting rclone remotes as folders needs FUSE, which isn't given here."
 maker = "junkerderprovinz"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Krokiet"
 kind = "Files"
-about = "The newer Czkawka window: finds duplicate files, similar pictures and videos, and empty or broken files, in a window in the browser."
+about = "The newer Czkawka window: finds duplicate files, similar pictures and videos, and empty or broken files, in a window in the browser. It can also find big files, empty folders and broken links, then delete or move what you pick. Useful for freeing space in large shares and photo collections on the server."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "Czkawka"
 packer = "jlesage"

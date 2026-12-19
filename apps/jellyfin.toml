@@ -1,6 +1,6 @@
 title = "Jellyfin"
 kind = "Media"
-about = "Shows your films, series, music and photos, with covers, on televisions, phones and in the browser. Free, with no paid parts."
+about = "Shows your films, series, music and photos, with covers, on televisions, phones and in the browser. Free, with no paid parts. It is an open alternative to Plex and Emby, with apps for most TVs, phones and streaming devices, and it converts video on the fly when a device needs it. Several users each get their own libraries and watch progress."
 note = "The first visit to its page sets it up and makes the administrator."
 maker = "Jellyfin"
 licence = "GPL-2.0"

@@ -1,6 +1,6 @@
 title = "JellyGlance"
 kind = "Media"
-about = "Keeps its own play history for Jellyfin or Emby: live sessions, a dashboard you arrange, statistics and recaps, requests through Jellyseerr or Overseerr, release calendar and download queues, notifications and newsletters."
+about = "Keeps its own play history for Jellyfin or Emby: live sessions, a dashboard you arrange, statistics and recaps, requests through Jellyseerr or Overseerr, release calendar and download queues, notifications and newsletters. It brings the server and the apps around it onto one page instead of many browser tabs. It is free, with no ads or paid tiers."
 note = "It is two containers that belong together: JellyGlance and its database. Open its page and follow setup to connect Jellyfin or Emby."
 maker = "JellyGlance"
 licence = "MIT"

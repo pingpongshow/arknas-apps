@@ -1,6 +1,6 @@
 title = "Zigbee2MQTT"
 kind = "Home"
-about = "Uses Zigbee lights, switches and sensors of many makers without their hubs, and passes them to Home Assistant through MQTT."
+about = "Uses Zigbee lights, switches and sensors of many makers without their hubs, and passes them to Home Assistant through MQTT. Thousands of devices are supported, and they can be paired, renamed and updated from its page. Because it uses MQTT, almost any home automation system can work with it."
 note = "The first visit to its page sets it up. A Zigbee stick has to be added at Devices; one on the network needs nothing."
 maker = "Zigbee2MQTT"
 licence = "GPL-3.0"

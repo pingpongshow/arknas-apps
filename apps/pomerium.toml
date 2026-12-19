@@ -1,6 +1,6 @@
 title = "Pomerium"
 kind = "Server"
-about = "Opens web pages of your programs to the internet, but only to people who sign in with an account you allow."
+about = "Opens web pages of your programs to the internet, but only to people who sign in with an account you allow. Each request is checked against your rules before it reaches the program. Visitors need no VPN or extra software, only a browser and an account with a provider such as Google or GitHub."
 note = "It does nothing before you write its file config.yaml into its folder, with your routes and a sign-in provider such as Google or GitHub. The server keeps ports 80 and 443, so it takes 8028 and 8458. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk."
 maker = "Pomerium"
 licence = "Apache-2.0"

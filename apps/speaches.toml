@@ -1,6 +1,6 @@
 title = "speaches"
 kind = "Server"
-about = "An OpenAI API-compatible speech server: transcription and translation with faster-whisper, and speech generation with Piper and Kokoro, including streaming."
+about = "An OpenAI API-compatible speech server: transcription and translation with faster-whisper, and speech generation with Piper and Kokoro, including streaming. Any tool that speaks the OpenAI API can use it in place of OpenAI. It aims to be like Ollama, but for speech models, which it downloads when first needed."
 note = "Models download at first use. This is the CPU build."
 maker = "speaches-ai"
 licence = "MIT"

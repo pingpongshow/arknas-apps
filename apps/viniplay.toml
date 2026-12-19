@@ -1,6 +1,6 @@
 title = "ViniPlay"
 kind = "Media"
-about = "Watches IPTV in the browser from your M3U, Xtream Codes and EPG sources: TV guide, multi-view, recording, and transcoding with FFmpeg."
+about = "Watches IPTV in the browser from your M3U, Xtream Codes and EPG sources: TV guide, multi-view, recording, and transcoding with FFmpeg. It also browses films and series, timeshifts live TV and casts to your TV. Users get their own permissions, and there is an early Android app."
 note = "Add your channel and guide sources in its settings."
 maker = "ardoviniandrea"
 licence = "CC BY-NC-SA 4.0"

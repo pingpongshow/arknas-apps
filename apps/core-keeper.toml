@@ -1,6 +1,6 @@
 title = "Core Keeper server"
 kind = "Games"
-about = "A server for Core Keeper, the mining and crafting adventure for up to 8 players."
+about = "A server for Core Keeper, the mining and crafting adventure for up to 8 players. Players explore an endless cavern of creatures and relics together, mining, building, fighting, crafting and farming to uncover the mystery of the ancient Core. The world keeps running on the server, so friends can join and play whenever they like."
 note = "The game files are downloaded at the first start and can be large; that start takes a while. Players join with the Game ID it writes to its log and to GameID.txt in its game folder; no port needs to be opened."
 maker = "Pugstorm"
 packer = "escapingnetwork"

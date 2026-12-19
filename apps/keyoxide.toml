@@ -1,6 +1,6 @@
 title = "Keyoxide"
 kind = "Server"
-about = "Your own Keyoxide site to create and verify decentralised online identities, linking accounts to a cryptographic key."
+about = "Your own Keyoxide site to create and verify decentralised online identities, linking accounts to a cryptographic key. A profile proves that accounts on sites such as Mastodon, GitHub or your own domain belong to the same person. Hosting your own copy means you and those close to you need not trust a central server to check those proofs."
 note = "Verifying some services needs your own verifier accounts, set in the advanced settings."
 maker = "Keyoxide"
 licence = "AGPL-3.0"

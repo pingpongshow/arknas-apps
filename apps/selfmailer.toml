@@ -1,6 +1,6 @@
 title = "SelfMailer"
 kind = "Home"
-about = "A multi-user web email client (not a mail server) for your existing IMAP, POP3 and SMTP accounts, with calendar, contacts and notes."
+about = "A multi-user web email client (not a mail server) for your existing IMAP, POP3 and SMTP accounts, with calendar, contacts and notes. It also has tasks, and an Android app that stays in sync with the web page in real time. Each person in the house can have their own accounts in it."
 note = "Create the admin account on its page on first open."
 maker = "s3lfcod3r"
 licence = "Proprietary"

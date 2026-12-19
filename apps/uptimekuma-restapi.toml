@@ -1,6 +1,6 @@
 title = "Uptime Kuma REST API"
 kind = "Server"
-about = "A REST API for Uptime Kuma: lists, adds and changes monitors, notices and status pages over HTTP, signing in to Uptime Kuma for you."
+about = "A REST API for Uptime Kuma: lists, adds and changes monitors, notices and status pages over HTTP, signing in to Uptime Kuma for you. It also covers tags, maintenance windows and uptime figures. Useful for scripts and other programs that need to manage monitors; it supports Uptime Kuma 1.x only."
 note = "Signs in to your Uptime Kuma with its name and password; the API's own administrator password is below. API docs are at /docs."
 show = ["ADMIN_PASSWORD"]
 maker = "MedAziz11"

@@ -1,6 +1,6 @@
 title = "changedetection.io"
 kind = "Server"
-about = "Watches web pages and tells you when they change, such as prices, stock or news, by mail and many other ways."
+about = "Watches web pages and tells you when they change, such as prices, stock or news, by mail and many other ways. You can watch a whole page or only part of it, and filter out noise so that only real changes trigger an alert. Notices can go to Discord, Slack, Telegram, webhooks and many more. It is handy for restock alerts, price drops and keeping an eye on pages without an RSS feed."
 note = "Its page has no password until you set one at Settings."
 maker = "changedetection.io"
 licence = "Apache-2.0"

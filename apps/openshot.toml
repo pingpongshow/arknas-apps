@@ -1,6 +1,6 @@
 title = "OpenShot"
 kind = "Media"
-about = "OpenShot, an easy video editor with titles, transitions and effects, in a window in the browser."
+about = "OpenShot, an easy video editor with titles, transitions and effects, in a window in the browser. It handles many video, audio and image formats, with unlimited tracks, keyframe animation and real-time previews of transitions. Clips can be trimmed, scaled and rotated, and titles or subtitles added, with the files kept on the server."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "OpenShot"
 packer = "LinuxServer.io"

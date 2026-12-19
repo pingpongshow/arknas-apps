@@ -1,6 +1,6 @@
 title = "Cloudflare Tunnel"
 kind = "Server"
-about = "Makes web pages of your programs reachable from the internet through Cloudflare, without opening ports in your router."
+about = "Makes web pages of your programs reachable from the internet through Cloudflare, without opening ports in your router. It keeps an outgoing connection to Cloudflare, which passes visitors' requests through to your programs, so your network stays closed. This also works behind CGNAT or other connections that cannot take incoming traffic, and Cloudflare's access rules can guard the pages."
 note = "Make a tunnel in Cloudflare's dashboard first, and give its token here. There you also choose which page of which program is reached under which name."
 maker = "Cloudflare"
 licence = "Apache-2.0"

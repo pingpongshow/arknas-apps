@@ -1,6 +1,6 @@
 title = "ChannelTube"
 kind = "Downloads"
-about = "Downloads the newest videos or audio of chosen YouTube channels by schedule with yt-dlp, and clears old ones."
+about = "Downloads the newest videos or audio of chosen YouTube channels by schedule with yt-dlp, and clears old ones. You add channels on its page, and it keeps their recent uploads in step without manual downloads. Video and audio formats can be chosen, with fallbacks when the preferred one is missing. It is a simple way to keep the latest from a few channels on hand for a media server."
 note = "Its page has no password; channels are added there."
 maker = "ChannelTube"
 licence = "GPL-3.0"

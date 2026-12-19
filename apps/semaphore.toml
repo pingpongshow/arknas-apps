@@ -1,6 +1,6 @@
 title = "Semaphore UI"
 kind = "Server"
-about = "Runs Ansible, Terraform and scripts from a web page, by schedule or by hand, with logs and rights."
+about = "Runs Ansible, Terraform and scripts from a web page, by schedule or by hand, with logs and rights. It also runs OpenTofu, Terragrunt, Bash and PowerShell. Tasks are saved as templates in projects, and you get a notice when one fails; it suits anyone who has outgrown running playbooks from a terminal."
 note = "Sign in as admin with the password below."
 show = ["SEMAPHORE_ADMIN_PASSWORD"]
 maker = "Semaphore UI"

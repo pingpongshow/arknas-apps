@@ -1,6 +1,6 @@
 title = "Crowbarr"
 kind = "Media"
-about = "Keeps subtitles in time with the spoken dialogue for Sonarr and Radarr libraries: checks the timing of subtitles Bazarr finds against the audio, retimes drift and offsets while keeping the human text, and transcribes with Whisper when none exist."
+about = "Keeps subtitles in time with the spoken dialogue for Sonarr and Radarr libraries: checks the timing of subtitles Bazarr finds against the audio, retimes drift and offsets while keeping the human text, and transcribes with Whisper when none exist. Subtitles that are already accurate are left as they are. It can also watch other media folders of your own."
 note = "Open its page, set the dashboard password, add Sonarr and Radarr under Settings, Media managers, and pick a Whisper model. Speech models download into its settings folder on first use."
 maker = "amanofvaly"
 licence = "MIT"

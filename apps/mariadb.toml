@@ -1,6 +1,6 @@
 title = "MariaDB"
 kind = "Server"
-about = "A database for other programs."
+about = "A database for other programs. MariaDB began as a copy of MySQL by its original authors and still works with most programs made for MySQL. Apps such as Nextcloud, WordPress and many others can keep their data in it, and one server can hold databases for several apps."
 maker = "MariaDB Foundation"
 licence = "GPL-2.0"
 source = "https://github.com/MariaDB/server"

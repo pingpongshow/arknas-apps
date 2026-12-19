@@ -1,6 +1,6 @@
 title = "Podsync"
 kind = "Media"
-about = "Turns YouTube and Vimeo channels and playlists into podcast feeds: downloads new episodes as audio or video on a schedule and serves an RSS feed for any podcast app."
+about = "Turns YouTube and Vimeo channels and playlists into podcast feeds: downloads new episodes as audio or video on a schedule and serves an RSS feed for any podcast app. Your podcast app then handles offline listening, resume and sync between devices. Episodes can be filtered by title or length, and only the latest ones kept."
 note = "Put your YouTube API key in its settings, and your channels or playlists under [feeds] in config.toml in its folder, then restart it. Feeds are at http://server:8152/ID.xml."
 maker = "Maksym Pavlenko"
 licence = "MIT"

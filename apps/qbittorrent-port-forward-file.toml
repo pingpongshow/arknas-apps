@@ -1,6 +1,6 @@
 title = "qBittorrent Port Forward File"
 kind = "Downloads"
-about = "Sets qBittorrent's listening port from a file, such as the forwarded port Gluetun writes for a VPN, and keeps it in step when it changes."
+about = "Sets qBittorrent's listening port from a file, such as the forwarded port Gluetun writes for a VPN, and keeps it in step when it changes. VPN providers often hand out a new forwarded port, and without this qBittorrent would keep using the old one and lose incoming connections. It is a small helper that runs beside your VPN and torrent containers."
 note = "Choose the folder where your VPN container writes its forwarded port file. The project states no licence."
 maker = "claabs"
 licence = "No licence given"

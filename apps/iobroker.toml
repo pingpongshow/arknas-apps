@@ -1,6 +1,6 @@
 title = "ioBroker"
 kind = "Home"
-about = "Connects devices and services of the home from many makers, with rules, visualisations and hundreds of adapters."
+about = "Connects devices and services of the home from many makers, with rules, visualisations and hundreds of adapters. Each adapter links a system such as Zigbee, Z-Wave, smart plugs, heating or media players. Scripts and rules make them work together, and you build your own control pages for screens and phones."
 note = "Its admin page sets it up. Sticks for Zigbee or Z-Wave have to be added at Devices."
 maker = "ioBroker"
 packer = "buanet"

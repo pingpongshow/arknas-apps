@@ -1,6 +1,6 @@
 title = "DiscordGSM"
 kind = "Games"
-about = "A Discord bot that shows live status of your game servers in a channel: online or not, map, players, and more, for hundreds of games."
+about = "A Discord bot that shows live status of your game servers in a channel: online or not, map, players, and more, for hundreds of games. The status messages update on their own, and it can alert you when a server goes down. Run your own copy to watch as many servers as you like, set up with slash commands."
 note = "Make a bot in the Discord developer portal, give its token below, and invite it to your server; then add game servers with its slash commands."
 maker = "DiscordGSM"
 licence = "MIT"

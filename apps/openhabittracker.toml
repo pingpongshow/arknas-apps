@@ -1,6 +1,6 @@
 title = "OpenHabitTracker"
 kind = "Home"
-about = "Tracks habits, tasks and notes for one person or a household, with priorities, categories and a calendar view, and syncs with its apps."
+about = "Tracks habits, tasks and notes for one person or a household, with priorities, categories and a calendar view. Tasks can have dates, durations, checklists and timers, and notes are written in Markdown. Its apps for phones, computers and the browser sync with this server, with no ads and no outside accounts."
 note = "Sign in with the name and password below."
 show = ["AppSettings__Password"]
 maker = "Jinjinov"

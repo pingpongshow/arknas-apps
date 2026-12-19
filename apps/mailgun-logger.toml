@@ -1,6 +1,6 @@
 title = "Mailgun Logger"
 kind = "Server"
-about = "Keeps the event log of your Mailgun accounts beyond Mailgun's few days: fetches delivered, failed and opened events regularly and lets you search them."
+about = "Keeps the event log of your Mailgun accounts beyond Mailgun's few days: fetches delivered, failed and opened events regularly and lets you search them. Events are pulled every so often and saved in a database, with duplicates skipped. Useful for anyone who sends mail through Mailgun and needs to look up what happened weeks or months ago."
 note = "It is two containers that belong together: Mailgun Logger and its database. Make the administrator at the first visit, then add your Mailgun accounts with their API keys."
 maker = "Jack + Joe"
 licence = "MIT"

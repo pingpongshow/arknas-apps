@@ -1,6 +1,6 @@
 title = "Vivaldi"
 kind = "Server"
-about = "The Vivaldi web browser, in a window in the browser, to browse from the server."
+about = "The Vivaldi web browser, in a window in the browser, to browse from the server. Vivaldi has a built-in mail client, notes, tab stacking and many ways to change its look. Handy for a full desktop browser that you reach from any device at home."
 note = "It isn't open source. Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Vivaldi"
 packer = "LinuxServer.io"

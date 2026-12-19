@@ -1,6 +1,6 @@
 title = "PlexWatch"
 kind = "Media"
-about = "A Discord bot with a live dashboard for your Plex server: active streams, SABnzbd downloads and server uptime from Uptime Kuma."
+about = "A Discord bot with a live dashboard for your Plex server: active streams, SABnzbd downloads and server uptime from Uptime Kuma. The dashboard is one message that it keeps updating, with library totals and server state. You can see details of each stream and stop one from Discord, and it can watch Jellyfin instead of Plex."
 note = "Needs your own Discord bot."
 maker = "nichtlegacy"
 licence = "MIT"

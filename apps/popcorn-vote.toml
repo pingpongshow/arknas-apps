@@ -1,6 +1,6 @@
 title = "Popcorn Vote"
 kind = "Media"
-about = "Fair family film-night voting: everyone suggests films and gets one vote a week that can be saved up, so a film only one person wants wins in the end too."
+about = "Fair family film-night voting: everyone suggests films and gets one vote a week that can be saved up, so a film only one person wants wins in the end too. Ties are settled with a wheel of fortune, and a shared film diary keeps what you have watched. It works on phones and installs like an app."
 note = "Needs a free TMDB key; an OMDb key adds IMDb ratings. The first admin and the family PIN are set in the browser."
 maker = "stadicus"
 licence = "MIT"

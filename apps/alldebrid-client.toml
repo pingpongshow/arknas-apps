@@ -1,6 +1,6 @@
 title = "AllDebrid Client"
 kind = "Downloads"
-about = "Sends magnets and torrent files to your AllDebrid account and downloads the finished files to your server with built-in aria2, with a watch folder, Jackett search and a qBittorrent-compatible API for Sonarr and Radarr."
+about = "Sends magnets and torrent files to your AllDebrid account and downloads the finished files to your server with built-in aria2, with a watch folder, Jackett search and a qBittorrent-compatible API for Sonarr and Radarr. Finished items are removed from AllDebrid on their own. It can send notices to Discord and show live progress on its page."
 note = "Signs in to your AllDebrid account, which is paid; enter its API key under Settings on its page."
 maker = "kroeberd"
 licence = "MIT"

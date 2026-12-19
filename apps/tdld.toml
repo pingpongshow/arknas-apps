@@ -1,6 +1,6 @@
 title = "TDLD"
 kind = "Downloads"
-about = "yt-dlp on a timer: it checks three link lists (audio only, channels, playlists) and downloads new videos, with a small web page to edit the lists and see the logs."
+about = "yt-dlp on a timer: it checks three link lists (audio only, channels, playlists) and downloads new videos, with a small web page to edit the lists and see the logs. A single link can also be downloaded from the page. It watches a hot folder too and turns video files dropped there into MP3 files on a schedule."
 note = "The web page has no login, so keep it on your home network."
 maker = "Tom-Joad"
 licence = "MIT"

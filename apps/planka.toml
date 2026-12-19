@@ -1,6 +1,6 @@
 title = "Planka"
 kind = "Home"
-about = "Kanban boards for projects and teams, like Trello: lists, cards with tasks, labels, due dates, attachments and comments, updated live for everyone."
+about = "Kanban boards for projects and teams, like Trello: lists, cards with tasks, labels, due dates, attachments and comments, updated live for everyone. Cards can hold Markdown, custom fields and a stopwatch. It can send notifications through many services, offers webhooks and an API, and supports two-factor sign-in."
 note = "It is two containers that belong together: Planka and its database. Sign in as admin with the password from this group's settings (ADMIN_PASSWORD) and the email address you give."
 show = ["ADMIN_PASSWORD"]
 maker = "Planka"

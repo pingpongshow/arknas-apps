@@ -1,6 +1,6 @@
 title = "MOSS-TTS-Nano API"
 kind = "Server"
-about = "An OpenAI-compatible text-to-speech API with MOSS-TTS-Nano (100M, OpenMOSS): 20 languages, 48 kHz stereo and voice cloning."
+about = "An OpenAI-compatible text-to-speech API with MOSS-TTS-Nano (100M, OpenMOSS): 20 languages, 48 kHz stereo and voice cloning. Programs that speak to OpenAI's speech endpoint can use it instead. It has built-in voices for Chinese, English, Japanese, Korean and more, and can copy a voice from a short reference recording. The small model leaves room for other jobs on the graphics card."
 note = "Needs an Nvidia card and the Nvidia driver plugin. It has no page and no key; programs use its OpenAI-style API on port 8275, so keep it on your own network. The model downloads at first start. Unofficial: not made by the model's makers. The project states no licence."
 maker = "hsiang-han"
 licence = "No licence given"

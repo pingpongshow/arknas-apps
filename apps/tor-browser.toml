@@ -1,6 +1,6 @@
 title = "Tor Browser"
 kind = "Home"
-about = "Tor Browser in a window in the browser: browse through the Tor network from any computer at home."
+about = "Tor Browser in a window in the browser: browse through the Tor network from any computer at home. It downloads the Tor Browser version and language you choose and shows it as a remote desktop page. The screen size can be changed from the page, which is handy for private browsing without installing anything on each device."
 note = "Its page has no password; set one with vncpasswd in its console, or only use it at home."
 maker = "The Tor Project"
 packer = "ich777"

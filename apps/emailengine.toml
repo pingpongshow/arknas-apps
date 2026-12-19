@@ -1,6 +1,6 @@
 title = "EmailEngine"
 kind = "Server"
-about = "A headless email client that turns IMAP, SMTP, Gmail API and Microsoft Graph mailboxes into a REST API with webhooks, so your own apps can read, search and send mail."
+about = "A headless email client that turns IMAP, SMTP, Gmail API and Microsoft Graph mailboxes into a REST API with webhooks, so your own apps can read, search and send mail. It suits developers who want to sync users' mail or connect a support mailbox to their service. It is source-available software that needs a paid subscription after the trial."
 note = "Needs a paid licence after its 14-day trial. It is two containers that belong together: EmailEngine and Redis. Open its page to set the admin password and add accounts."
 maker = "Postal Systems"
 licence = "Proprietary, paid licence"

@@ -1,6 +1,6 @@
 title = "ytdl-sub"
 kind = "Downloads"
-about = "Downloads YouTube channels, music and other videos with yt-dlp on a schedule and adds the metadata media servers need; this image includes a code editor in the browser for its settings."
+about = "Downloads YouTube channels, music and other videos with yt-dlp on a schedule and adds the metadata media servers need; this image includes a code editor in the browser for its settings. Channels can show up as TV shows in Plex, Jellyfin, Emby or Kodi, and music from SoundCloud or Bandcamp gets proper tags. Subscriptions are written in YAML files."
 note = "Its page is at https, with its own certificate. Write subscriptions in the editor; see its docs."
 maker = "jmbannon"
 licence = "GPL-3.0"

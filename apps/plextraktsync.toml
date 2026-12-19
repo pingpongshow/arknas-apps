@@ -1,6 +1,6 @@
 title = "PlexTraktSync"
 kind = "Media"
-about = "Syncs Plex and Trakt both ways: watched status, ratings, collections and watchlists, and scrobbles what is played on Plex to Trakt as it happens."
+about = "Syncs Plex and Trakt both ways: watched status, ratings, collections and watchlists, and scrobbles what is played on Plex to Trakt as it happens. It needs only a free Trakt account, with no Plex Pass or Trakt VIP. This keeps your Trakt profile current for other apps and recommendations."
 note = "It has no page. Signs in to your Plex server and your Trakt account; do both once with its setup step (below). It then runs watch, which scrobbles plays; the step Full sync syncs everything once."
 finish = "Run its setup step \"Sign in to Plex and Trakt\" and follow the questions."
 maker = "Taxel"

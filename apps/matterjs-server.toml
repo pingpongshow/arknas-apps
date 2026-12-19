@@ -1,6 +1,6 @@
 title = "Matter.js Server"
 kind = "Home"
-about = "The Open Home Foundation's Matter controller server, with a WebSocket API compatible with the Python Matter Server and a dashboard; used by Home Assistant's Matter integration."
+about = "The Open Home Foundation's Matter controller server, with a WebSocket API compatible with the Python Matter Server and a dashboard; used by Home Assistant's Matter integration. It lets you add and control Matter smart home devices such as lights, plugs and sensors. It is certified for Matter and can replace the older Python server directly."
 note = "Uses host networking, which Matter needs for finding devices; its page is on port 5580."
 maker = "Open Home Foundation"
 licence = "Apache-2.0"

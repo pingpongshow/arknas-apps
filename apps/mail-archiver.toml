@@ -1,6 +1,6 @@
 title = "Mail Archiver"
 kind = "Files"
-about = "Archives e-mail from IMAP accounts and Microsoft 365 into a database, with full-text search, export, retention rules, users and two-factor sign-in."
+about = "Archives e-mail from IMAP accounts and Microsoft 365 into a database, with full-text search, export, retention rules, users and two-factor sign-in. Accounts are synced on a schedule, and mail can be exported as mbox or EML files. It can keep the original messages, supports OIDC sign-in, and has a dark mode and many languages."
 note = "It is two containers that belong together: Mail Archiver and its database. Sign in with the administrator name and password given at install."
 maker = "s1t5"
 licence = "GPL-3.0"

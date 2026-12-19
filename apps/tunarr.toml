@@ -1,6 +1,6 @@
 title = "Tunarr"
 kind = "Media"
-about = "Makes live TV channels from your Plex, Jellyfin or Emby films and series, for Plex, Jellyfin or any IPTV player."
+about = "Makes live TV channels from your Plex, Jellyfin or Emby films and series, for Plex, Jellyfin or any IPTV player. Build a lineup with drag and drop, add fillers such as music videos or adverts between shows, and plan by time slots. Media servers see it as an HDHomeRun tuner, and there is a TV guide on its page."
 maker = "Tunarr"
 licence = "Zlib"
 source = "https://github.com/chrisbenincasa/tunarr"

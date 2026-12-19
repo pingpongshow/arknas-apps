@@ -1,6 +1,6 @@
 title = "Jetlog"
 kind = "Home"
-about = "Keeps a log of your flights with a world map of routes, airports and statistics, and imports from MyFlightRadar24."
+about = "Keeps a log of your flights with a world map of routes, airports and statistics, and imports from MyFlightRadar24. Several people can keep their own logs, and the page works on phones. Flights can also be imported from CSV and exported to CSV or a calendar file."
 note = "Sign in as admin with the password admin, then change it."
 maker = "pbogre"
 licence = "GPL-2.0"

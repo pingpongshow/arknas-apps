@@ -1,6 +1,6 @@
 title = "Teamarr"
 kind = "Media"
-about = "Builds sports TV guide data and manages event channels for Dispatcharr: follows your teams and leagues, makes EPG entries for each game and creates channels when they start."
+about = "Builds sports TV guide data and manages event channels for Dispatcharr: follows your teams and leagues, makes EPG entries for each game and creates channels when they start. Streams are matched to games by keywords, and channels can be numbered as sub-channels of a main one. It warns when its schedule source refuses a request so you know guide data may be incomplete."
 note = "Needs Dispatcharr. Open its page, add your teams, then give Dispatcharr the EPG address it shows."
 maker = "Pharaoh-Labs"
 licence = "AGPL-3.0"

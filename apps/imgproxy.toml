@@ -1,6 +1,6 @@
 title = "imgproxy"
 kind = "Media"
-about = "Resizes, crops and converts pictures on the fly for web sites, from addresses that name the picture and the changes."
+about = "Resizes, crops and converts pictures on the fly for web sites, from addresses that name the picture and the changes. A site no longer has to prepare every size of a picture in advance, as each version is made when it is first asked for. It handles JPEG, PNG, GIF, WebP, AVIF and JPEG XL, and signed addresses keep strangers from misusing it."
 note = "Addresses must be signed with its key and salt; both were made up for you and are in its variables."
 maker = "imgproxy"
 licence = "MIT"

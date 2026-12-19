@@ -1,6 +1,6 @@
 title = "Mp4Forge"
 kind = "Media"
-about = "Muxes video, audio, subtitle and chapter tracks into MP4 files with MP4Box, from a web page: languages, titles, default and forced flags, audio delay, chapters, and a job queue."
+about = "Muxes video, audio, subtitle and chapter tracks into MP4 files with MP4Box, from a web page: languages, titles, default and forced flags, audio delay, chapters, and a job queue. It can pick single audio tracks out of MP4 files that hold several. Chapters can come from OGM or XML files or from other MP4 files, and audio delay can be read from file names or MediaInfo."
 note = "Open its page; it has no sign-in, so keep it on the home network. Files are under /data."
 maker = "jessielw"
 licence = "MIT"

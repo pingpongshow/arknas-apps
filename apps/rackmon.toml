@@ -1,6 +1,6 @@
 title = "Rackmon"
 kind = "Server"
-about = "Rack temperature and SNMP monitoring: heat maps per rack unit, SNMP v2c and v3 polling, alerts, availability reports and a public status page."
+about = "Rack temperature and SNMP monitoring: heat maps per rack unit, SNMP v2c and v3 polling, alerts, availability reports and a public status page. It reads the servers, switches, UPS units and PDUs you already have and focuses on the temperature of the air going into your equipment, to warn you before anything overheats."
 note = "Sign in as admin with the generated password. It starts with simulated sensors and demo data; turn both off below when you add real devices."
 show = ["RACKMON_ADMIN_PASSWORD"]
 maker = "rackmonsoftware-star"

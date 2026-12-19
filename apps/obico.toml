@@ -1,6 +1,6 @@
 title = "Obico"
 kind = "Home"
-about = "A smart 3D printing platform: watches your prints with AI failure detection, remote control and webcam streaming for OctoPrint and Klipper printers, with timelapses."
+about = "A smart 3D printing platform for OctoPrint and Klipper printers: watches your prints through the webcam with AI failure detection. When it sees a print failing, such as spaghetti or a part knocked loose, it alerts you and can pause the print. You can watch and control the printer from a browser or the Obico phone apps, get notices by email, Telegram, Discord and more, and keep timelapses."
 note = "It is two containers that belong together: Obico and Redis. After first start, set the site domain in its admin pages so links and images load."
 maker = "Obico"
 packer = "imagegenius"

@@ -1,6 +1,6 @@
 title = "XWiki"
 kind = "Server"
-about = "A wiki for teams and companies, with structured pages, rights, many extensions and an office import."
+about = "A wiki for teams and companies, with structured pages, rights, many extensions and an office import. Pages can hold structured data and small applications as well as text, and fine-grained rights decide who sees and edits what. Office documents can be imported as wiki pages, and extensions add things like blogs, forms and diagrams."
 note = "It is two containers that belong together: XWiki and its database. The first visit to its page sets it up and makes the administrator."
 maker = "XWiki"
 licence = "LGPL-2.1"

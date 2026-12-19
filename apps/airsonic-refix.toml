@@ -1,6 +1,6 @@
 title = "Airsonic Refix"
 kind = "Media"
-about = "A modern web player for Subsonic servers such as Navidrome, Gonic and Airsonic."
+about = "A web player for Subsonic servers such as Navidrome, Gonic and Airsonic. It works on desktop and phone screens, and lets you browse albums, artists and genres, search, keep favourites and play with a queue, shuffle and repeat. Playlists can be made and edited by drag and drop, and it also plays internet radio and podcasts."
 note = "It keeps nothing itself; sign in with your music server's address and account."
 maker = "Airsonic Refix"
 licence = "AGPL-3.0"

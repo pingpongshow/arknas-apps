@@ -1,6 +1,6 @@
 title = "openGym"
 kind = "Home"
-about = "A gym and body-weight tracker: plan routines, log workouts, see which muscles you trained, with exercise animations and apps for iPhone, Apple Watch and Android."
+about = "A gym and body-weight tracker: plan routines, log workouts, see which muscles you trained. It has a library of thousands of exercises with animations, filtered by the equipment you own, and ready starter plans. It installs on the home screen and works offline, with apps for iPhone, Apple Watch and Android."
 note = "It is two containers that belong together: the interface and its API. Tap Create profile on its page; the first profile becomes admin. Passkeys from phones need HTTPS on a domain; password sign-in is turned on here for the home network."
 maker = "DuarteSantos8"
 licence = "AGPL-3.0"

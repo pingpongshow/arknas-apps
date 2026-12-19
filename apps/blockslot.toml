@@ -1,6 +1,6 @@
 title = "BlockSlot"
 kind = "Games"
-about = "Save sync for the games Steam Cloud doesn't cover: keeps saves from PCs, Steam Decks and emulators on your server, with a web page for games, devices and settings."
+about = "Save sync for the games Steam Cloud doesn't cover: keeps saves from PCs, Steam Decks and emulators on your server, with a web page for games, devices and settings. Before a game starts it restores the newest save from any of your devices, and when the game closes it uploads the save. Every save is kept as a snapshot with history, so an older save never overwrites a newer one. Offline saves wait and upload later."
 note = "A short guide on first open makes the admin account and pairs your first device."
 maker = "datbird"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "eink-hub"
 kind = "Home"
-about = "A control centre for e-ink photo frames such as BLOOMIN8, SwitchBot AI Art Frame, TRMNL and your own ESP32 or Raspberry Pi frames, with Immich albums."
+about = "A control centre for e-ink photo frames such as BLOOMIN8, SwitchBot AI Art Frame, TRMNL and your own ESP32 or Raspberry Pi frames, with Immich albums. It shows exact previews with smart or manual cropping. Pictures can come from Immich albums, people and memories, uploads, a shared Google Photos album, Unsplash and more."
 show = ["ADMIN_PASSWORD"]
 maker = "yayitazale"
 licence = "MIT"

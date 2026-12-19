@@ -1,6 +1,6 @@
 title = "Correctarr"
 kind = "Downloads"
-about = "Finds and fixes what Radarr, Sonarr, SABnzbd and Prowlarr leave lying around: wrongly matched releases, broken or stuck downloads and leftover debris."
+about = "Finds and fixes what Radarr, Sonarr, SABnzbd and Prowlarr leave lying around: wrongly matched releases, broken or stuck downloads and leftover debris. It handles cases those apps notice but never resolve, such as a release matched to the wrong film or downloads left behind after a profile change. It is for owners who want the download chain to clean up without checking it by hand."
 note = "Mount finished downloads at the same path Radarr and Sonarr use. Set up the login on first open."
 maker = "flizzy27"
 licence = "MIT"

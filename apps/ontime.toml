@@ -1,6 +1,6 @@
 title = "Ontime"
 kind = "Server"
-about = "Keeps time for live events: a rundown of cues, countdown timers and views for the stage, the presenter and the crew, on any browser."
+about = "Keeps time for live events: a rundown of cues, countdown timers and views for the stage, the presenter and the crew, on any browser. You plan the running order, then follow and adjust it during the show. Other show equipment can control it, which suits theatre, conferences and church services."
 note = "Its page has no password unless one is set in its settings. Other show equipment can control it by OSC on UDP 8888."
 maker = "Carlos Valente"
 licence = "GPL-3.0"

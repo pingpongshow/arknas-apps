@@ -1,6 +1,6 @@
 title = "Wondarr"
 kind = "Downloads"
-about = "A Lidarr-style manager for single songs: tell it which recordings you want and it finds the best copy on Soulseek first, then YouTube Music, torrents and Usenet, tags it and files it in your library."
+about = "A Lidarr-style manager for single songs: tell it which recordings you want and it finds the best copy on Soulseek first, then YouTube Music, torrents and Usenet, tags it and files it in your library. It checks that each file is really the right recording and keeps looking for a better copy until it meets your quality wishes. It suits people who want the hit, not the whole album."
 note = "It includes its own slskd. Add a Soulseek account in Settings. Mount one folder holding your music and all downloads at /data so imports can hardlink. Works without an open port, with fewer peers."
 maker = "wulfftech"
 licence = "GPL-3.0"

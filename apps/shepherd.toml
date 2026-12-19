@@ -1,6 +1,6 @@
 title = "Shepherd"
 kind = "Home"
-about = "History, health and alerts for every Zigbee2MQTT device, and in beta ZHA, Matter, Z-Wave, Wi-Fi and Bluetooth: names and changes kept forever, offline, battery and signal checks, network map, floor plans, bindings and coordinator health."
+about = "History, health and alerts for every Zigbee2MQTT device, and in beta ZHA, Matter, Z-Wave, Wi-Fi and Bluetooth. It keeps every name, model and change forever, even after a device is gone, and checks for offline devices, low batteries and weak signal. It also draws a network map and floor plans and watches the coordinator's health, alongside Home Assistant."
 note = "Needs your MQTT broker, Home Assistant's address and a long-lived access token from your Home Assistant profile. Sign in with the page password below."
 maker = "tempus2016"
 licence = "MIT"

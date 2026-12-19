@@ -1,6 +1,6 @@
 title = "Lidify"
 kind = "Media"
-about = "Suggests new artists from those in your Lidarr, using Last.fm, Spotify or ListenBrainz, and adds the ones you pick."
+about = "Suggests new artists from those in your Lidarr, using Last.fm or ListenBrainz, and adds the ones you pick. It shows a page of recommendations based on the artists you choose. Spotify was a source too, but changes to Spotify's API stopped that from working."
 note = "Its page has no password. Settings can also be changed on its page."
 maker = "Lidify"
 licence = "MIT"

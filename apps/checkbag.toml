@@ -1,6 +1,6 @@
 title = "CheckBag"
 kind = "Server"
-about = "Sits between your reverse proxy and your services and shows graphs and analytics of who is trying to reach what on your homelab."
+about = "Sits between your reverse proxy and your services and shows graphs and analytics of who is trying to reach what on your homelab. It records the traffic that actually gets through to your services and lets you filter it. The dashboard shows where requests come from and which services they hit. It is for homelab owners who want to see what their open services attract."
 note = "It is two containers that belong together: CheckBag and Valkey. Point your reverse proxy at CheckBag instead of the services."
 maker = "benjaminroberts01375"
 licence = "GPL-3.0"

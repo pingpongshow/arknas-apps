@@ -1,6 +1,6 @@
 title = "Localtonet"
 kind = "Server"
-about = "The Localtonet client: makes apps on your home network reachable from the internet through Localtonet's tunnels, without opening ports on your router."
+about = "The Localtonet client: makes apps on your home network reachable from the internet through Localtonet's tunnels, without opening ports on your router. It is useful when your provider blocks incoming connections or you have no fixed address. Tunnels are managed from your account on the Localtonet website."
 note = "Needs a Localtonet account; paid plans add more tunnels. Copy your auth token from its dashboard. Tunnels are set up on the Localtonet website. No web page."
 maker = "Localtonet"
 licence = "Proprietary, free tier with paid plans"

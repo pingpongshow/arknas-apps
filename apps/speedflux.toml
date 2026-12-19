@@ -1,6 +1,6 @@
 title = "SpeedFlux"
 kind = "Server"
-about = "Runs Ookla speed tests and pings on a schedule and writes the results to InfluxDB, for Grafana charts."
+about = "Runs Ookla speed tests and pings on a schedule and writes the results to InfluxDB, for Grafana charts. It uses Ookla's own speed test program, so the figures match the speedtest site. A ready-made Grafana dashboard shows your internet speed over days and months."
 note = "The image accepts Ookla's licence and privacy terms each time it runs; type yes in Accept terms to install it. Needs an InfluxDB 1.x server."
 maker = "breadlysm"
 licence = "MIT"

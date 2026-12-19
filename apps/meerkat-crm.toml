@@ -1,6 +1,6 @@
 title = "Meerkat CRM"
 kind = "Home"
-about = "A personal CRM for the people in your life: contacts grouped into circles, relationships, jobs, notes and an activity timeline, birthday and keep-in-touch reminders, a network graph, and CardDAV and calendar sync with your phone."
+about = "A personal CRM for the people in your life: contacts grouped into circles, relationships, jobs, notes and an activity timeline, birthday and keep-in-touch reminders, a network graph, and CardDAV and calendar sync with your phone. It helps you remember details such as a partner's name or what someone can't eat. Contacts sync both ways with your phone's address book."
 note = "Open its page and register your account; set Turn off registration to true afterwards if only you should have one."
 maker = "fbuchner"
 licence = "MIT"

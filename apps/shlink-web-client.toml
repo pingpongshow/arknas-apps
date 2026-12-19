@@ -1,6 +1,6 @@
 title = "Shlink Web Client"
 kind = "Server"
-about = "The page to make and follow the short links of your Shlink servers."
+about = "The page to make and follow the short links of your Shlink servers. Create and edit short links, add tags, and see visits with charts of where they came from. Several Shlink servers can be managed from the same page."
 note = "Give the address and key of Shlink here, or add servers on its page."
 maker = "Shlink"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "VibraVid"
 kind = "Downloads"
-about = "Downloads films, series and anime from streaming sites and HLS or DASH streams, with a web page for searching, a queue, a watchlist and hooks for Sonarr and Radarr."
+about = "Downloads films, series and anime from streaming sites and HLS or DASH streams. A web page offers search, a download queue and a watchlist. It can be driven by Seerr, Sonarr and Radarr, from a Telegram bot, and can run your own scripts when a download finishes."
 note = "Sign in as admin with the password in its settings. Some sites need an account of yours; see its login guide."
 show = ["VIBRAVID_PASSWORD"]
 maker = "AstraeLabs"

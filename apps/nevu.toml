@@ -1,6 +1,6 @@
 title = "Nevu"
 kind = "Media"
-about = "A new look for Plex in the browser, using your own Plex server, with watch-together and reviews."
+about = "A new look for Plex in the browser, using your own Plex server, with watch-together and reviews. It covers film and TV libraries with browsing, search, recommendations and a built-in watchlist, and keeps the same audio and subtitle language across episodes. It is made for computers rather than phones or TVs and is still in development."
 note = "It needs your Plex server's address below; sign in with your Plex account. Port 44201 is for finding it on the network."
 maker = "Ipmake"
 licence = "GPL-3.0"

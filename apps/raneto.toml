@@ -1,6 +1,6 @@
 title = "Raneto"
 kind = "Server"
-about = "A knowledge base made from a folder of Markdown files, with search and editing on its page."
+about = "A knowledge base made from a folder of Markdown files, with search and editing on its page. Every page is a plain file, so notes are easy to back up, move or edit with other tools. A sign-in protects editing, and it suits home documentation, how-tos and team wikis."
 note = "Sign in as admin with the password password; change it in config/config.js in its folder."
 maker = "Raneto"
 packer = "LinuxServer.io"

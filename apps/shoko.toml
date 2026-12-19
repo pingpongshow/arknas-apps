@@ -1,6 +1,6 @@
 title = "Shoko Server"
 kind = "Media"
-about = "Recognises your anime files by their hashes on AniDB, and gives Plex, Jellyfin and Emby the right titles, episodes and pictures."
+about = "Recognises your anime files by their hashes on AniDB, and gives Plex, Jellyfin and Emby the right titles, episodes and pictures. There is no need to rename files to a special pattern for them to be found. It handles small and very large collections alike, and keeps track of what you have and what is missing."
 note = "The first visit to its page runs the setup with your AniDB account."
 maker = "Shoko"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "theme.park"
 kind = "Server"
-about = "Hosts theme.park's CSS themes for about 50 apps yourself, for use with reverse proxies or container mods."
+about = "Hosts theme.park's CSS themes for about 50 apps yourself, for use with reverse proxies or container mods. Themes cover apps such as Sonarr, Radarr, Plex, Jellyfin, qBittorrent, Portainer and Pi-hole, so they all share one look. Serving them from your own server means the themes keep working without the public website."
 note = "Port 80 is moved to 8089."
 maker = "theme.park"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Lightarr"
 kind = "Home"
-about = "Connects a Plex server to WiZ light bulbs: lights dim, brighten or change when playback starts, pauses or stops, by rules you set."
+about = "Connects a Plex server to WiZ light bulbs: lights dim, brighten or change when playback starts, pauses or stops, by rules you set. That makes movie night easier, since nobody has to get up to switch the lights off. It fits alongside Sonarr, Radarr and similar apps on a home server."
 note = "Needs a Plex token. The project states no licence."
 maker = "AradD7"
 source = "https://github.com/AradD7/lightarr"

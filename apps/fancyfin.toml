@@ -1,6 +1,6 @@
 title = "Fancyfin"
 kind = "Media"
-about = "A cinematic web client for Jellyfin: browse and watch your library in a glass-style page with a banner of what is popular, subtitles and Radarr and Sonarr links."
+about = "A cinematic web client for Jellyfin: browse and watch your library in a glass-style page with a banner of what is popular, subtitles and Radarr and Sonarr links. It plays directly or transcoded, handles SRT, VTT and ASS subtitles, and lets you pick audio tracks. It uses only Jellyfin's public API, so your server stays unchanged. It is a first release with some rough edges."
 note = "Needs Jellyfin."
 maker = "zombifiedturkey"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "YAMZ"
 kind = "Media"
-about = "A poster wall for your film and TV collection from Plex or Jellyfin, with ratings, cast, photos, lists and a gaps finder."
+about = "A poster wall for your film and TV collection from Plex or Jellyfin, with ratings, cast, photos, lists and a gaps finder. It helps you find what is missing from your collection, discover what to watch next and follow new releases. Titles can be sent straight to Radarr and Sonarr."
 maker = "zombifiedturkey"
 licence = "MIT"
 source = "https://github.com/zombifiedturkey/YAMZ"

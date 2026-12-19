@@ -1,6 +1,6 @@
 title = "melonDS"
 kind = "Games"
-about = "melonDS, an emulator for Nintendo DS games, in a window in the browser."
+about = "melonDS, an emulator for Nintendo DS games, in a window in the browser. It aims to run games accurately and fast, and can boot either straight into a game or through a firmware dump from a real DS. Some DSi support is included as well."
 note = "Its page is at https, with its own certificate, and has no password unless set below. Games, and any BIOS or system files they need, are your own to add."
 maker = "melonDS"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "Requestrr"
 kind = "Media"
-about = "A chat bot for Discord that lets friends ask for films and series, and passes the requests to Sonarr, Radarr or Overseerr."
+about = "A chat bot for Discord that lets friends ask for films and series, and passes the requests to Sonarr, Radarr or Overseerr. Requests are made with slash commands and buttons, and people are told when what they asked for is ready. It also works with Lidarr, Seerr and Ombi, respects per-user limits, and is set up on its own web page."
 note = "The first visit to its page makes the admin account."
 maker = "Requestrr"
 licence = "MIT"

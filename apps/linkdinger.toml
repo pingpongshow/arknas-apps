@@ -1,6 +1,6 @@
 title = "Linkdinger"
 kind = "Server"
-about = "A Telegram bot that saves links to a Linkding bookmark manager, with tags and notes, and searches the bookmarks."
+about = "A Telegram bot that saves links to a Linkding bookmark manager, with tags and notes, and searches the bookmarks. Send it a link with hashtags and a note, and it lands in Linkding at once. It spots duplicate links, can list recent bookmarks, and can be limited to chosen Telegram users."
 note = "Needs a Telegram bot token from BotFather and a Linkding API token."
 maker = "lmmendes"
 licence = "MIT"

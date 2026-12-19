@@ -1,6 +1,6 @@
 title = "rotki"
 kind = "Home"
-about = "Keeps track of your crypto and other assets, trades and taxes, privately on your own server."
+about = "Keeps track of your crypto and other assets, trades and taxes, privately on your own server. It gathers balances from exchanges, wallets and blockchains, shows your portfolio and its history, and makes profit and loss reports for taxes. Your data is stored encrypted on your own disk instead of with a company."
 note = "The first visit to its page makes a local account with its own password; data is encrypted with it. Some functions need a paid membership."
 maker = "rotki"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Nexview"
 kind = "Media"
-about = "A page to discover and request films and series for Radarr and Sonarr or nexcrate, with Plex, Jellyfin, Emby or OpenID Connect sign-in, roles, approvals, quotas and child accounts with age limits."
+about = "A page to discover and request films and series for Radarr and Sonarr or nexcrate, with Plex, Jellyfin, Emby or OpenID Connect sign-in, roles, approvals, quotas and child accounts with age limits. It shows new releases from TMDB and marks what is already in your library. It downloads nothing itself and is meant as a front door for a household or circle of friends."
 note = "The setup wizard on the first visit makes the owner account and connects your servers."
 maker = "DerKezorm"
 licence = "AGPL-3.0"

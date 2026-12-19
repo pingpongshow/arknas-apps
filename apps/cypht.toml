@@ -1,6 +1,6 @@
 title = "Cypht"
 kind = "Home"
-about = "Webmail that reads many accounts at once: IMAP, JMAP, SMTP and feeds, with combined views of all your inboxes, and many modules."
+about = "Webmail that reads many accounts at once: IMAP, JMAP, SMTP and feeds, with combined views of all your inboxes, and many modules. It also works as a normal mail client for reading, sending and sorting into folders, and can reach Microsoft Exchange. Every feature is a module, so you can turn on only the parts you need."
 note = "It is two containers that belong together: Cypht and its database. Sign in as admin with the password from the settings (ADMIN_PASSWORD), then add your mail accounts."
 show = ["ADMIN_PASSWORD"]
 maker = "Cypht"

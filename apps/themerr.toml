@@ -1,6 +1,6 @@
 title = "Themerr"
 kind = "Media"
-about = "Adds theme music to the films, series and collections in Plex and Jellyfin, from the ThemerrDB list, on library updates or on a schedule."
+about = "Adds theme music to the films, series and collections in Plex and Jellyfin, from the ThemerrDB list, on library updates or on a schedule. When you browse a title, its theme tune plays as it does on streaming services. Plex needs no plug-in, and for Jellyfin it installs its own connector."
 note = "Connect your Plex or Jellyfin server on its page; for Jellyfin it installs its own connector. Its sign-in tokens are encrypted with the key file in its folder; keep a copy of that file."
 maker = "LizardByte"
 licence = "AGPL-3.0"

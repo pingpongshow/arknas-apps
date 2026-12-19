@@ -1,6 +1,6 @@
 title = "Open Watch Party relay"
 kind = "Media"
-about = "A relay for Open Watch Party, which keeps playback in sync for Watch Together in Plezy and other Open Watch Party apps."
+about = "A relay for Open Watch Party, which keeps playback in sync for Watch Together in Plezy and other Open Watch Party apps. Someone opens a room and shares a short code, and each person plays their own copy of the title, even in different apps. The relay only holds the shared timeline and position; it never sees a file or a stream."
 note = "No web page. Set the custom relay in each app to http://this-server:9977."
 maker = "edde746"
 licence = "Apache-2.0"

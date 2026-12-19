@@ -1,6 +1,6 @@
 title = "Plexmo"
 kind = "Media"
-about = "Watches one or more Plex servers in one place: who is watching what, statistics, history and rules, an alternative to Tautulli."
+about = "Watches one or more Plex servers in one place: who is watching what, statistics, history and rules, an alternative to Tautulli. Users are known by their Plex account, so someone who watches on several of your servers counts as one person with one history. Servers can be added and removed without losing data."
 maker = "thu3n"
 licence = "MIT"
 source = "https://github.com/thu3n/Plexmo"

@@ -1,6 +1,6 @@
 title = "step-ca"
 kind = "Server"
-about = "Your own certificate authority, which gives out certificates for the home network by ACME, like Let's Encrypt."
+about = "Your own certificate authority, which gives out certificates for the home network by ACME, like Let's Encrypt. It can issue HTTPS certificates for servers and clients that browsers accept once its root is trusted, and SSH certificates for people and hosts. Renewal is automatic for any ACME client, such as Caddy, Traefik or certbot."
 note = "It sets itself up at the first start; the password of the authority is in secrets/password in its folder. Devices have to trust its root certificate."
 maker = "Smallstep"
 licence = "Apache-2.0"

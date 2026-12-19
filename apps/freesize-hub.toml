@@ -1,6 +1,6 @@
 title = "FreeSize Hub"
 kind = "Files"
-about = "One dashboard for the storage of all your devices: phones, PCs and servers running FreeSize report their disks, biggest folders and cleanup candidates to it."
+about = "One dashboard for the storage of all your devices: phones, PCs and servers running FreeSize report their disks, biggest folders and cleanup candidates to it. FreeSize is a disk space analyser in the spirit of TreeSize, with apps for Windows, macOS, Linux and Android. The hub brings their scans together so you can see where space goes on every machine."
 note = "Sign-in goes through Authentik; set up an OIDC provider there first. Serves HTTPS with its own certificate."
 maker = "McGeaverBeaver"
 licence = "GPL-3.0"

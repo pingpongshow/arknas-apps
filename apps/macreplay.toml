@@ -1,6 +1,6 @@
 title = "MacReplay V2"
 kind = "Media"
-about = "An IPTV portal proxy: manages MAC-address portals with MAC rotation, channel editing and EPG, and serves the channels to media servers such as Plex and Jellyfin."
+about = "An IPTV portal proxy: manages MAC-address portals with MAC rotation, channel editing and EPG, and serves the channels to media servers such as Plex and Jellyfin. It makes M3U playlists and XMLTV guides that any M3U-capable player can use. The channel editor removes duplicates, sets fallback chains and filters channels quickly."
 note = "The author calls it a test sandbox with no formal support."
 maker = "T4s3rF4c3"
 licence = "MIT"

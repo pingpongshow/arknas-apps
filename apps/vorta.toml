@@ -1,6 +1,6 @@
 title = "Vorta"
 kind = "Files"
-about = "The Vorta desktop app for BorgBackup, in the browser: encrypted, deduplicated backups of your shares to local or remote Borg repositories such as BorgBase, with schedules, pruning and archive browsing."
+about = "The Vorta desktop app for BorgBackup, in the browser: encrypted, deduplicated backups of your shares to local or remote Borg repositories such as BorgBase. Backups run on schedules, old archives are pruned, and you can browse archives to get files back."
 note = "Open its page to use the Vorta window. The shared folder is mounted read-only as the backup source; backups can go to the destination folder or a remote repository. Mounting an archive to restore needs extra permissions that this setup does not give; extract files instead."
 maker = "BorgBase"
 licence = "GPL-3.0"

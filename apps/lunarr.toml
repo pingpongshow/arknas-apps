@@ -1,6 +1,6 @@
 title = "Lunarr"
 kind = "Media"
-about = "A media server for your films and series: scans libraries, fetches artwork and details, and streams to the browser with HLS."
+about = "A media server for your films and series: scans libraries, fetches artwork and details, and streams to the browser with HLS. Libraries can sit on local disks, SFTP or WebDAV, and it can play files directly or convert them on the fly, with Chromecast and AirPlay. It offers continue watching, a watchlist per user, subtitles, intro skipping and apps for phones and TVs."
 note = "Make the first admin at the first visit, add a library with a folder under /media, then scan it. If you change its port, change the address in its settings too."
 maker = "Lunarr"
 licence = "Apache-2.0"

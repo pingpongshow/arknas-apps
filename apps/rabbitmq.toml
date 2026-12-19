@@ -1,6 +1,6 @@
 title = "RabbitMQ"
 kind = "Server"
-about = "Passes messages between programs, and keeps them until they are taken."
+about = "Passes messages between programs, and keeps them until they are taken. It speaks AMQP, MQTT and STOMP, also over WebSocket, so many kinds of apps and devices can use it. A management page shows queues and traffic, and it can stream messages as well as queue them."
 maker = "Broadcom"
 licence = "MPL-2.0"
 source = "https://github.com/rabbitmq/rabbitmq-server"

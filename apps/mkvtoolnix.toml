@@ -1,6 +1,6 @@
 title = "MKVToolNix"
 kind = "Media"
-about = "Joins, splits and edits MKV videos: tracks, languages, chapters, the whole MKVToolNix program shown as a window in the browser."
+about = "Joins, splits and edits MKV videos: tracks, languages, chapters, the whole MKVToolNix program shown as a window in the browser. It can create, change and inspect Matroska files, for example to add or remove subtitle and audio tracks or set which one plays by default. Useful for tidying a film library straight on the server."
 note = "Its page has no password unless set with the variables below."
 maker = "MKVToolNix"
 packer = "jlesage"

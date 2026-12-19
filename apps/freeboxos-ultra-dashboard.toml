@@ -1,6 +1,6 @@
 title = "Freebox OS Ultra Dashboard"
 kind = "Server"
-about = "A modern web page to run a Freebox: live speed, connection state, devices, Wi-Fi, downloads, virtual machines and more."
+about = "A web page to run a Freebox: live speed, connection state, devices, Wi-Fi, downloads, virtual machines and more. It is an alternative to the stock Freebox OS interface, with real-time data. It fully supports the Freebox Ultra, Delta and Pop, with virtual machines on Ultra and Delta only, and is still in beta."
 note = "Allow the app on the Freebox's screen the first time it connects."
 maker = "HGHugo"
 licence = "MIT"

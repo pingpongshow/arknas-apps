@@ -1,6 +1,6 @@
 title = "WPS Office"
 kind = "Files"
-about = "WPS Office, an office suite for documents, spreadsheets, slides and PDFs that opens Microsoft Office files, in a window in the browser."
+about = "WPS Office, an office suite for documents, spreadsheets, slides and PDFs that opens Microsoft Office files, in a window in the browser. Its writer, spreadsheet and presentation programs look and work much like Microsoft Office. Running it on the server lets you open and edit office files from any computer with a browser."
 note = "It isn't open source. Its page is at https, with its own certificate, and has no password unless set below."
 maker = "WPS Office"
 packer = "LinuxServer.io"

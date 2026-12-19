@@ -1,6 +1,6 @@
 title = "deadair"
 kind = "Media"
-about = "Your own internet radio station with an AI presenter: it picks the records, writes and speaks what goes between them, and streams it to everyone at once."
+about = "Your own internet radio station with an AI presenter: it picks the records, writes and speaks what goes between them, and streams it to everyone at once. It plays your own music, and every listener hears the same thing at the same moment, like real radio. There is no skip button and no shuffle per listener: the station decides what is on."
 note = "This version has its database and cache inside. The first start takes a few minutes; then make the admin on Set up deadair. Needs an AI provider, local or online."
 maker = "robert-dean"
 licence = "MIT"

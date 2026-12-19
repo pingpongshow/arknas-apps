@@ -1,6 +1,6 @@
 title = "Plex exporter"
 kind = "Media"
-about = "Puts a Plex server's streams, transcodes, bandwidth and library sizes into Prometheus metrics, for graphs and alerts in Grafana."
+about = "Puts a Plex server's streams, transcodes, bandwidth and library sizes into Prometheus metrics, for graphs and alerts in Grafana. It shows who watches what on which device, and whether it plays directly or is transcoded. It only reads from Plex, and comes with a Grafana dashboard and ready alert rules."
 note = "Signs in to your Plex server with its token. Prometheus reads /metrics on port 9594."
 maker = "cplieger"
 licence = "GPL-3.0"

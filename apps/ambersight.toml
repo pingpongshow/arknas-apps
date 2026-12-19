@@ -1,6 +1,6 @@
 title = "AmberSight"
 kind = "Home"
-about = "Records your IP cameras and detects people, vehicles and animals with AI: live view, timeline playback, motion and detection events, camera discovery, notifications, and Home Assistant and Apple Home links."
+about = "Records your IP cameras and detects people, vehicles and animals with AI: live view, timeline playback, motion and detection events, camera discovery, notifications, and Home Assistant and Apple Home links. It saves motion clips with a few seconds before and after each event. There are apps for Android, iPhone, Apple TV and Fire TV."
 note = "Free for non-commercial use. Uses host networking, which its docs need for finding cameras and for Apple Home. Open its page on port 8090 and add the first user under Settings, Users & security before anything else; until then anyone on the network can watch the cameras."
 maker = "huskerminion"
 licence = "PolyForm Noncommercial 1.0.0"

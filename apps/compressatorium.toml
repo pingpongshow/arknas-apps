@@ -1,6 +1,6 @@
 title = "Compressatorium"
 kind = "Games"
-about = "Converts and compresses your own game disc and cartridge images to CHD, RVZ, CSO, NSZ and other formats, from a web page with a queue."
+about = "Converts and compresses your own game disc and cartridge images to CHD, RVZ, CSO, NSZ and other formats, from a web page with a queue. It bundles a dozen tools, among them chdman from MAME, dolphin-tool, maxcso and nsz, covering many consoles from PlayStation and GameCube to Wii U, Xbox and Switch. Smaller files save space on the server and still load in emulators such as RetroArch."
 note = "Sign in as admin with the password below. Each game folder you mount under /data is found at start. Switch games need your own keys."
 show = ["COMPRESSATORIUM_AUTH_TOKEN"]
 maker = "pacnpal"

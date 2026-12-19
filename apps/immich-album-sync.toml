@@ -1,6 +1,6 @@
 title = "Immich Album Sync"
 kind = "Files"
-about = "One-way album sync between two Immich servers with a web page: copies chosen albums from one server to another on a schedule, using immich-go."
+about = "One-way album sync between two Immich servers with a web page: copies chosen albums from one server to another on a schedule, using immich-go. Original files keep their metadata, live photos stay paired and duplicates are skipped. Unchanged albums transfer almost nothing, and photos removed at the source stay at the destination unless you choose otherwise."
 note = "Sign in as admin / admin and change the password."
 maker = "NightCrawler1016"
 licence = "MIT"

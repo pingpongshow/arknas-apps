@@ -1,6 +1,6 @@
 title = "docker-mailserver"
 kind = "Server"
-about = "A whole mail server without a page: sending, receiving, IMAP, spam filter and DKIM, set by files and commands."
+about = "A whole mail server without a web page: sending, receiving, IMAP and POP3, spam filtering and DKIM, set up by files and commands. It bundles Postfix, Dovecot with Sieve filters and quotas, Rspamd or SpamAssassin, ClamAV virus scanning, DMARC checks and Fail2ban. It needs no database, and can also fetch mail from other accounts."
 note = "Add mail accounts in its console at Docker with setup email add. Mail from the internet needs your own domain, its DNS records and port 25 open, which many home providers block."
 maker = "docker-mailserver"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Share Note Server"
 kind = "Server"
-about = "Your own server for the Share Note Obsidian plugin: share a note with its full theme, encrypted by default so only you and the person you send it to can read it."
+about = "Your own server for the Share Note plugin for Obsidian, so shared notes live on your hardware. A note is shared with its full theme, and it is encrypted by default, so only you and the person you send the link to can read it. Point the plugin at this server and all your synced devices follow."
 note = "Set the public address the plugin and readers use."
 maker = "note-sx"
 licence = "PolyForm-Perimeter-1.0.0"

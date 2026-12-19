@@ -1,6 +1,6 @@
 title = "Shopping Hub"
 kind = "Home"
-about = "Compares prices across online marketplaces (AliExpress, Alibaba, DHgate, Banggood, eBay and others): it crawls them on a schedule and groups listings of the same product."
+about = "Compares prices across online marketplaces (AliExpress, Alibaba, DHgate, Banggood, eBay and others): it crawls them on a schedule and groups listings of the same product. Each product gets one page with every site's price, minimum order and shipping, translated to English. A US retail price beside them shows whether importing is really cheaper."
 note = "The admin pages need the admin token below. The crawl schedule is in config.yaml in the data folder. Marketplace API keys are optional."
 show = ["SOURCEHUB_ADMIN_TOKEN"]
 maker = "aon082910"

@@ -1,6 +1,6 @@
 title = "Codex"
 kind = "Media"
-about = "A comic book server and reader in the browser for CBZ, CBR and PDF, with OPDS for reading apps."
+about = "A comic book server and reader in the browser for CBZ, CBR and PDF, with OPDS for reading apps. It watches your folders and imports new or changed comics on its own. Browse by publisher, series and volume, your folder tree or reading lists, search the collection and keep separate reading progress for each user."
 note = "Sign in as admin with the password admin, then change it."
 maker = "Codex"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "TeslaMate ABRP"
 kind = "Home"
-about = "Sends your car's live data from TeslaMate to A Better Route Planner, for route plans that know the real charge."
+about = "Sends your car's live data from TeslaMate to A Better Route Planner, for route plans that know the real charge. It sends updates more or less often depending on whether the car is driving, charging or parked. The connection to the MQTT broker can be secured, and the car's location can be blurred if you prefer."
 note = "It has no page of its own. It needs TeslaMate's MQTT broker and a user token from A Better Route Planner's live data settings."
 maker = "fetzu"
 licence = "MIT"

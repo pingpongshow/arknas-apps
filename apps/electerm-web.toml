@@ -1,6 +1,6 @@
 title = "electerm web"
 kind = "Server"
-about = "A terminal, SSH, SFTP, FTP, telnet, RDP and VNC client in the browser, with saved bookmarks, tabs and file transfer."
+about = "A terminal, SSH, SFTP, FTP, telnet, RDP and VNC client in the browser, with saved bookmarks, tabs and file transfer. It is the web edition of the electerm desktop app and has almost the same features. Handy for reaching your servers and computers from any browser."
 note = "Sign in with the password below."
 show = ["SERVER_PASS"]
 maker = "electerm"

@@ -1,6 +1,6 @@
 title = "DroppedNeedle"
 kind = "Media"
-about = "A multi-user music request and discovery app with its own library engine: scans, tags, fingerprints and organises music, and fetches requests from Soulseek (through slskd), torrents and Usenet."
+about = "A multi-user music request and discovery app with its own library engine: scans, tags, fingerprints and organises music, and fetches requests from Soulseek (through slskd), torrents and Usenet. People search MusicBrainz and ask for an album or a single track. The music then plays in the browser or in Subsonic and Jellyfin apps such as Symfonium, Finamp and Feishin, with no need for Lidarr."
 note = "Mount one folder holding both your music and the download clients' finished downloads at /data, so imports are quick. Open its page to make the first user and add sources."
 maker = "DroppedNeedle"
 licence = "AGPL-3.0"

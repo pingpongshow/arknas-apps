@@ -1,6 +1,6 @@
 title = "Keen Kestrel"
 kind = "Server"
-about = "Error tracking and privacy-friendly web analytics in one small Rust program with SQLite; takes events from Sentry SDKs and its own scripts."
+about = "Error tracking and privacy-friendly web analytics in one small program. Your apps send errors through the official Sentry SDKs, which it scrubs of personal data, groups into issues and shows with stack traces and search. It can alert on new issues, regressions and spikes to Slack, Discord, Telegram, ntfy, email and many more, and tracks visits to your sites with its own script. It is an early release."
 note = "Make the first account on its setup page."
 maker = "Hedgerow Tools"
 licence = "AGPL-3.0"

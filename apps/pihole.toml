@@ -1,6 +1,6 @@
 title = "Pi-hole"
 kind = "Server"
-about = "Blocks advertisements and trackers for every device at home, and can give names to devices."
+about = "Blocks advertisements and trackers for every device at home, and can give names to devices. It works at the DNS level, so it also blocks ads in phone apps and on smart TVs without installing anything on them. A dashboard shows what was asked and blocked, and it can also hand out addresses as a DHCP server."
 note = "Give the server a fixed address first, on the page Network. Then enter that address as the name server in your router. While this program or the storage is stopped, devices that use only this name server can't open pages."
 show = ["FTLCONF_webserver_api_password"]
 maker = "Pi-hole"

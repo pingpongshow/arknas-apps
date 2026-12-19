@@ -1,6 +1,6 @@
 title = "Messer Swipe"
 kind = "Media"
-about = "Swipe through your Jellyfin library with friends to pick what to watch: like a dating app for films, with matches when you agree."
+about = "Swipe through your Jellyfin library with friends to pick what to watch: like a dating app for films, with matches when you agree. One person starts a session and others join from their phones. The app shows the titles two people liked, or that everyone did, so the group can stop debating."
 note = "Sign in with your Jellyfin account."
 maker = "jakobbjelver"
 licence = "MIT"

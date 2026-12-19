@@ -1,6 +1,6 @@
 title = "LibreDB Studio"
 kind = "Server"
-about = "Works with databases in the browser: PostgreSQL, MySQL, SQLite, MongoDB, Redis and more, with a query editor, charts and schema views."
+about = "Works with databases in the browser: PostgreSQL, MySQL, SQLite, MongoDB, Redis and more, with a query editor, charts and schema views. It runs next to your data on the server, so you need nothing installed on your laptop. Handy for checking and editing the databases of your other apps from any computer."
 note = "Sign in with the admin e-mail and password below."
 show = ["ADMIN_PASSWORD"]
 maker = "LibreDB"

@@ -1,6 +1,6 @@
 title = "NutriTrace"
 kind = "Home"
-about = "A personal nutrition tracker: log meals and recipes, look up foods in Open Food Facts, and follow calories and goals, with an Android app."
+about = "A personal nutrition tracker: log meals and recipes, look up foods in Open Food Facts, and follow calories and goals. It runs in the browser as an installable web app and has a native Android app. There are no trackers or outside accounts, and it can serve one person or a household."
 note = "The first visit runs a setup wizard to make the admin account; skipping user management runs it for one person."
 maker = "TraceApps"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "AdGuard Buddy"
 kind = "Server"
-about = "One dashboard for several AdGuard Home servers: status and protection toggles, a merged query log with one-click block and unblock, hourly statistics, and settings kept in sync from a master server on a schedule."
+about = "One dashboard for several AdGuard Home servers: status and protection toggles, a merged query log with one-click block and unblock, hourly statistics, and settings kept in sync from a master server on a schedule. A sync view shows which servers have drifted from the master. It suits homes with more than one AdGuard Home for backup."
 note = "Open its page and add your AdGuard Home servers. Set the user and password below to require a sign-in."
 maker = "chrizzo84"
 licence = "MIT"

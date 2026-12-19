@@ -1,6 +1,6 @@
 title = "Redis Insight"
 kind = "Server"
-about = "Looks into Redis and Valkey databases on a web page: browse and edit keys, run commands, and see memory use and slow commands."
+about = "Looks into Redis and Valkey databases on a web page: browse and edit keys, run commands, and see memory use and slow commands. It shows values in several formats such as JSON, handles lists, hashes, sets and streams, and has a workbench for running queries. It is a handy tool for checking what an app keeps in Redis."
 maker = "Redis"
 licence = "SSPL-1.0"
 source = "https://github.com/RedisInsight/RedisInsight"

@@ -1,6 +1,6 @@
 title = "Pingvin Share X"
 kind = "Files"
-about = "Shares files by link, like WeTransfer: expiry dates, passwords, download limits, reverse shares and email."
+about = "Shares files by link, like WeTransfer: expiry dates, passwords, download limits, reverse shares and email. Files can be as large as your disk allows. Reverse shares let others upload to you by link, and uploads can be checked by ClamAV. It is a continued fork of Pingvin Share."
 note = "The first account made becomes the administrator."
 maker = "smp46"
 licence = "BSD-2-Clause"

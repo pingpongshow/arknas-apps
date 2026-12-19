@@ -1,6 +1,6 @@
 title = "monetr"
 kind = "Home"
-about = "A budgeting app built around recurring expenses: tells you how much you can safely spend now, with goals, forecasts and file or bank imports."
+about = "A budgeting app built around recurring expenses: tells you how much you can safely spend now, with goals, forecasts and file or bank imports. It sets money aside for bills and goals before each payday so what remains is clear. It follows the ideas of the former Simple bank app and is free to run at home."
 note = "It is two containers that belong together: monetr and its database. Make the first account on its page; then turn off new sign-ups if only your household uses it. Free to self-host; the licence turns MIT later."
 maker = "monetr"
 licence = "FSL-1.1-MIT"

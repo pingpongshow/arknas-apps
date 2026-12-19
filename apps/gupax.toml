@@ -1,6 +1,6 @@
 title = "Gupax"
 kind = "Server"
-about = "Mines Monero from the browser: the Gupax program, with P2Pool and XMRig, shown as a desktop over noVNC, with Tor if wanted."
+about = "Mines Monero from the browser: the Gupax program, with P2Pool and XMRig, shown as a desktop over noVNC. P2Pool lets you mine in a decentralized pool without a central operator. A dashboard shows hashrate, shares and payouts, and a Tor hidden service can be used for private relay if wanted."
 note = "Mining uses all the processor time it's given. The Monero blockchain needs a lot of disk space."
 show = ["VNC_AUTH_TOKEN"]
 maker = "Gupax"

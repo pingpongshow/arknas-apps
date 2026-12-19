@@ -1,6 +1,6 @@
 title = "HRConvert2"
 kind = "Files"
-about = "Converts files between over 530 formats, documents, pictures, audio, video, e-books and archives, and reads text from scans, in the browser."
+about = "Converts files between over 530 formats, documents, pictures, audio, video, e-books and archives, and reads text from scans, in the browser. Everything is converted on your own server, and files are deleted on a schedule you set. Each converter runs in its own sandbox, steps can be chained, and the page comes in 26 languages."
 note = "It may change system settings inside its container to build a sandbox for each converter (its docs require this)."
 maker = "zelon88"
 licence = "GPL-3.0"

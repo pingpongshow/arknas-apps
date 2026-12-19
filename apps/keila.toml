@@ -1,6 +1,6 @@
 title = "Keila"
 kind = "Server"
-about = "Send newsletters: manage contacts and sign-up forms, write campaigns in a block editor or Markdown, and see opens and clicks."
+about = "Sends newsletters: manage contacts and sign-up forms, write campaigns in a block editor or Markdown, and see opens and clicks. It is an open alternative to Mailchimp and similar services. Small lists can go out through your own mailbox, and larger ones through services such as Mailgun, Postmark, Sendgrid or Amazon SES."
 note = "It is two containers that belong together: Keila and its database. Sign in with the email address you give and the password from this group's settings (ADMIN_PASSWORD). Sending goes through your mail server."
 show = ["ADMIN_PASSWORD"]
 maker = "Pentacent"

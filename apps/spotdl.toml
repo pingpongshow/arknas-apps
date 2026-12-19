@@ -1,6 +1,6 @@
 title = "spotDL"
 kind = "Media"
-about = "Downloads songs, albums and playlists found on Spotify by matching them on YouTube, with album art, lyrics and metadata, here with its web page for pasting links."
+about = "Downloads songs, albums and playlists found on Spotify by matching them on YouTube, with album art, lyrics and metadata. This version has its own web page: paste a Spotify link and the music lands in your folder, tagged and ready for your music player or server. No Spotify account is needed."
 note = "Paste a Spotify link on its page. It runs as user 1000 inside, so the music folder must be writable by that user."
 maker = "spotDL"
 licence = "MIT"

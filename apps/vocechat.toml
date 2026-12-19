@@ -1,6 +1,6 @@
 title = "VoceChat"
 kind = "Server"
-about = "A small chat server for a family, team or website: channels, direct messages, files and apps for phones and computers."
+about = "A small chat server for a family, team or website: channels, direct messages, files and apps for phones and computers. It is very light and can also be added to a website as a chat widget. Messages stay on your own server."
 note = "The first visit to its page makes the administrator. Its image is free for non-commercial use."
 maker = "VoceChat"
 licence = "Big Time Public License 2.0; image CC BY-NC 4.0"

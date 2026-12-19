@@ -1,6 +1,6 @@
 title = "MyBabyNotes"
 kind = "Home"
-about = "A baby tracker for one household: feeds, sleep, nappies and growth for up to ten children, shared by up to six adults."
+about = "A baby tracker for one household: feeds, sleep, nappies and growth for up to ten children, shared by up to six adults. Entries sync live between every phone and can be logged offline when there is no signal. It guesses what you are about to log, such as which side or bottle amount, and everything can be exported as CSV."
 maker = "straplocked"
 licence = "AGPL-3.0"
 source = "https://github.com/straplocked/mybabynotes"

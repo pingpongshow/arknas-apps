@@ -1,6 +1,6 @@
 title = "MultiVibe Host"
 kind = "Server"
-about = "An API proxy with a dashboard for AI provider accounts: connect several subscriptions or keys and share them out to your tools through one endpoint, with usage and limits."
+about = "An API proxy with a dashboard for AI provider accounts: connect several subscriptions or keys and share them out to your tools through one endpoint, with usage and limits. It checks how much quota each account has left and sends requests to one that still has room, so a coding session does not stop at a rate limit. Existing clients only need to point at its address."
 note = "Signs in to your AI provider accounts. Set Its address to how you open it."
 maker = "thibautrey"
 licence = "Apache-2.0"

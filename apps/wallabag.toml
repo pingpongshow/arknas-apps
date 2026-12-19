@@ -1,6 +1,6 @@
 title = "wallabag"
 kind = "Server"
-about = "Keeps web articles to read later, without ads, on any device and in e-readers."
+about = "Keeps web articles to read later, without ads, on any device and in e-readers. It strips pages down to the text and pictures, and articles can be tagged, searched and exported as ebooks. There are apps for Android and iPhone and extensions for browsers."
 note = "Sign in as wallabag with the password wallabag, then change it. If you open it by another address than this server's, change Its address."
 maker = "wallabag"
 licence = "MIT"

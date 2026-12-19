@@ -1,6 +1,6 @@
 title = "StreamForge"
 kind = "Media"
-about = "A control centre for a Jellyfin, Plex, Emby or Silo server and the apps around it: Sonarr, Radarr, Lidarr, Bazarr, Prowlarr, Seerr, Tdarr, Audiobookshelf and download clients, in one page."
+about = "A control centre for a Jellyfin, Plex, Emby or Silo server and the apps around it: Sonarr, Radarr, Lidarr, Bazarr, Prowlarr, Seerr, Tdarr, Audiobookshelf and download clients, in one page. It finds your apps on the network, so you mostly only paste their keys. Download clients such as qBittorrent, Transmission, Deluge, SABnzbd and NZBGet are covered too."
 note = "Each install watches one media server, chosen on first run; sign in with that server's account."
 maker = "ashveebee"
 licence = "GPL-2.0"

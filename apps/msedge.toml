@@ -1,6 +1,6 @@
 title = "Microsoft Edge"
 kind = "Server"
-about = "The Microsoft Edge web browser, in a window in the browser, to browse from the server."
+about = "The Microsoft Edge web browser, in a window in the browser, to browse from the server. Edge is built on Chromium, so sites look as they do in Chrome. Useful for reaching pages only the server can see, or for keeping a browser session that stays open on the server."
 note = "It isn't open source. Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Microsoft"
 packer = "LinuxServer.io"

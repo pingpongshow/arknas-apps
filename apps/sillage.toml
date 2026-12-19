@@ -1,6 +1,6 @@
 title = "Sillage"
 kind = "Server"
-about = "A web workspace that drives coding-agent command-line tools such as Claude Code, Codex, OpenCode and Grok Build on your own repositories, with sessions, worktrees and reviews."
+about = "A web workspace that drives coding-agent command-line tools such as Claude Code, Codex, OpenCode and Grok Build on your own repositories, with sessions, worktrees and reviews. Each agent keeps its own plans, models and limits, with the accounts you already have. Review their changes and pick up any session from your computer or your phone."
 note = "Signs in to your accounts with those tools; sign in to each from its page. Projects go in the Projects folder."
 maker = "MarlBurroW"
 licence = "MIT"

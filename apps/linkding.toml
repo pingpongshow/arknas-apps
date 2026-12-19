@@ -1,6 +1,6 @@
 title = "linkding"
 kind = "Server"
-about = "Keeps bookmarks with tags and notes, fast to search, with browser extensions and saved copies."
+about = "Keeps bookmarks with tags and notes, fast to search, with browser extensions and saved copies. It fills in titles, descriptions and icons for you, has a read-it-later list and bulk editing, and can share bookmarks with other users or guests. Pages can be archived locally or on the Internet Archive, so links stay useful when sites go away."
 note = "Sign in as admin with the password below."
 show = ["LD_SUPERUSER_PASSWORD"]
 maker = "linkding"

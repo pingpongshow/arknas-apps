@@ -1,6 +1,6 @@
 title = "Tile38"
 kind = "Server"
-about = "A fast in-memory store for places and shapes, with nearby and within searches and live geofences, for other programs."
+about = "A fast in-memory store for places and shapes, with nearby and within searches and live geofences, for other programs. It holds points, boxes, GeoJSON shapes, geohashes and map tiles. Geofences can send webhooks or messages when something enters or leaves an area, which suits tracking vehicles, devices or people on a map."
 note = "No web page. Programs talk to it over the Redis protocol or HTTP on port 9851."
 maker = "Josh Baker"
 licence = "MIT"

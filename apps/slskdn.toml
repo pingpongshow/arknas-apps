@@ -1,6 +1,6 @@
 title = "slskdN"
 kind = "Downloads"
-about = "A Soulseek web client, a feature-rich fork of slskd: replaces stuck downloads, adds a mesh between users and more."
+about = "A Soulseek web client, a feature-rich fork of slskd: replaces stuck downloads, adds a mesh between users and more. It adds wider search and automation to the slskd you may know. Some of its extra features are still experimental, so check their status before relying on them."
 note = "Works without an open port, with fewer peers. Change the default page password."
 show = ["SLSKD_PASSWORD"]
 maker = "snapetech"

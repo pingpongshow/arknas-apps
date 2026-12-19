@@ -1,6 +1,6 @@
 title = "YTPTube"
 kind = "Downloads"
-about = "A page for yt-dlp: downloads videos and audio from many sites, with queues, presets, schedules for channels and playlists, and a file browser."
+about = "A page for yt-dlp: downloads videos and audio from many sites, with queues, presets, schedules for channels and playlists, and a file browser. Presets keep your favourite yt-dlp options, and scheduled tasks check channels, playlists and feeds for new videos. Rules can pick options based on each video's details."
 note = "It needs a local account to sign in; see its authentication docs. It runs as the user set in options; untested: user override."
 maker = "arabcoders"
 licence = "MIT"

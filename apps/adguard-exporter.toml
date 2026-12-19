@@ -1,6 +1,6 @@
 title = "AdGuard Exporter"
 kind = "Server"
-about = "Exports AdGuard Home's statistics (queries, blocked requests, clients, upstreams) as Prometheus metrics, with a Grafana dashboard."
+about = "Exports AdGuard Home's statistics (queries, blocked requests, clients, upstreams) as Prometheus metrics, with a Grafana dashboard. One copy can watch several AdGuard Home servers at once. With Prometheus and Grafana you can keep a long history of your DNS traffic and see trends that AdGuard Home's own page does not keep."
 maker = "henrywhitaker3"
 licence = "MIT"
 source = "https://github.com/henrywhitaker3/adguard-exporter"

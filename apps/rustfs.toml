@@ -1,6 +1,6 @@
 title = "RustFS"
 kind = "Files"
-about = "Object storage that speaks S3, for backups and programs that keep files in buckets, with a console page."
+about = "Object storage that speaks S3, for backups and programs that keep files in buckets, with a console page. It is an open alternative to MinIO, under the Apache licence. Backup tools, photo apps and anything else that can write to S3 can keep its data here instead of in a paid cloud."
 note = "Sign in to its console with the access key and secret key below."
 maker = "RustFS"
 licence = "Apache-2.0"

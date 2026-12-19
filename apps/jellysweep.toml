@@ -1,6 +1,6 @@
 title = "Jellysweep"
 kind = "Media"
-about = "Cleans old and unwatched media out of a Jellyfin library by rules per library, through Sonarr and Radarr, with a grace period, keep requests from users, Leaving collections and shorter delays as the disk fills."
+about = "Cleans old and unwatched media out of a Jellyfin library by rules per library, through Sonarr and Radarr, with a grace period, keep requests from users, Leaving collections and shorter delays as the disk fills. It looks at viewing statistics from Jellystat or Streamystats and requests in Jellyseerr. Users and admins can be notified about what is about to go."
 note = "It starts in dry-run mode. Put your Jellyfin, Sonarr, Radarr, Jellyseerr and Jellystat addresses and API keys and your library names in config.yml in its folder, then set dry_run to false and restart it. Sign in with a Jellyfin account."
 maker = "jon4hz"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Elasticsearch"
 kind = "Server"
-about = "Searches and analyses large amounts of text and logs, for other programs."
+about = "Searches and analyses large amounts of text and logs, for other programs. It is a search and analytics engine that answers in near real time, also over very large data sets. Apps use it for full-text search, logs and metrics, and vector search, often with Kibana to look at the data."
 note = "It has no page of its own; Kibana shows it. It answers over https with a certificate of its own. Its image has no tag that moves with new versions, so this description names one."
 maker = "Elastic"
 licence = "AGPL-3.0"

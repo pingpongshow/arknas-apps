@@ -1,6 +1,6 @@
 title = "qBitrr"
 kind = "Downloads"
-about = "Looks after qBittorrent for the arrs: finds stalled or bad torrents, searches again, checks files, and keeps searches going, with a page for it all."
+about = "Looks after qBittorrent for the arrs: finds stalled or bad torrents, searches again, checks files, and keeps searches going, with a page for it all. It works with Radarr, Sonarr and Lidarr, can trigger imports as soon as downloads finish, look for quality upgrades and watch disk space. Its dashboard shows live progress of everything it does."
 note = "The first start writes config.toml; set qBittorrent and the arrs on its page or in that file, then restart."
 maker = "Feramance"
 licence = "MIT"

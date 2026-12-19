@@ -1,6 +1,6 @@
 title = "Budibase"
 kind = "Server"
-about = "Builds internal apps, forms and portals on top of your databases and interfaces, with little or no code, and automations."
+about = "Builds internal apps, forms and portals on top of your databases and interfaces, with little or no code, and automations. It connects to existing databases and services or keeps data of its own. Automations can handle requests and approvals, and newer versions add AI agents. Some functions need a paid plan."
 note = "The first visit to its page makes the administrator. Some functions need a paid plan."
 maker = "Budibase"
 licence = "GPL-3.0, some parts paid"

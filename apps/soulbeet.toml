@@ -1,6 +1,6 @@
 title = "Soulbeet"
 kind = "Media"
-about = "Music downloader and manager: search Soulseek through slskd, download albums or tracks, and have beets tag and file them into your library, ready for Navidrome."
+about = "Music downloader and manager: search Soulseek through slskd, download albums or tracks, and have beets tag and file them into your library, ready for Navidrome. Missing music is fetched in one tap, from several sources. Listen in the browser, on desktop or Android, and it has an MCP connection for AI assistants."
 note = "Needs slskd. Give it slskd's address and API key, and mount slskd's download folder at /downloads. Open its page to make the first user."
 maker = "terry90"
 licence = "MIT"

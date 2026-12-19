@@ -1,6 +1,6 @@
 title = "syslog-ng"
 kind = "Server"
-about = "syslog-ng collects logs from devices and servers on the network over syslog, and sorts, filters and stores them."
+about = "syslog-ng collects logs from devices and servers on the network over syslog, and sorts, filters and stores them. Routers, switches, access points and other servers can all send their logs to one place, where rules decide which file each message goes to. It accepts logs over UDP, TCP and TLS."
 note = "Devices send to this server on port 5515 (UDP; port 514 is kept by ArkNAS for its own log of other devices), 601 (TCP) or 6514 (TLS); rules go into syslog-ng.conf in its settings folder."
 maker = "syslog-ng"
 packer = "linuxserver"

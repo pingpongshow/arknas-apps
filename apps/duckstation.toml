@@ -1,6 +1,6 @@
 title = "DuckStation"
 kind = "Games"
-about = "DuckStation, an accurate PlayStation 1 emulator, in a window in the browser."
+about = "DuckStation, an accurate PlayStation 1 emulator, in a window in the browser. It aims to play games as faithfully as possible while staying fast on modest hardware, and most games run well with its default settings. It needs a PlayStation BIOS file, which you supply yourself."
 note = "It isn't open source. Its page is at https, with its own certificate, and has no password unless set below. Games, and any BIOS or system files they need, are your own to add."
 maker = "DuckStation"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "Docker Compose Maker"
 kind = "Server"
-about = "A website for picking self-hosted containers and building a docker-compose.yml for a home server, with a catalogue to discover new apps."
+about = "A website for picking self-hosted containers and building a docker-compose.yml for a home server, with a catalogue to discover new apps. Choose the apps you want and it writes the Compose file and a matching settings file to run with Docker Compose. It is a quick start for people setting up a new home server."
 maker = "ajnart"
 licence = "Apache-2.0"
 source = "https://github.com/ajnart/docker-compose-maker"

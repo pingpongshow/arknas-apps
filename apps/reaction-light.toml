@@ -1,6 +1,6 @@
 title = "Reaction Light"
 kind = "Home"
-about = "A reaction-role Discord bot: members get roles by reacting to a message, set up with slash commands."
+about = "A reaction-role Discord bot: members get roles by reacting to a message, set up with slash commands. You can make your own messages with reactions and roles or add them to existing ones, and limit members to one role at a time. One copy of the bot can serve several Discord servers and speaks several languages."
 note = "Needs your own Discord bot token; see its docs for the bot's permissions."
 maker = "eibex"
 licence = "MIT"

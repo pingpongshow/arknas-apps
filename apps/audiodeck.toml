@@ -1,6 +1,6 @@
 title = "AudioDeck"
 kind = "Media"
-about = "Shows spectrograms of the MP3, FLAC and WAV files in your music library in the browser, to spot fake lossless files."
+about = "Shows spectrograms of the MP3, FLAC and WAV files in your music library in the browser, to spot fake lossless files. It works like the classic Spek analyser, but on a web page. A spectrogram makes it easy to see a FLAC that was really made from a low-quality MP3."
 note = "Its page has no password. It only reads the music folder."
 maker = "casantosmu"
 licence = "AGPL-3.0"

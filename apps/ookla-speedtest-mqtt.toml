@@ -1,6 +1,6 @@
 title = "Ookla speed test to MQTT"
 kind = "Home"
-about = "Runs Ookla's speed test on a schedule and sends the results to an MQTT broker."
+about = "Runs Ookla's speed test on a schedule and sends the results to an MQTT broker. The results come as JSON, ready for Home Assistant, Telegraf or anything else that reads MQTT. You choose how often it tests and can pin a specific test server."
 note = "The image accepts Ookla's licence and privacy terms each time it runs; type yes in Accept terms to install it. Needs an MQTT broker."
 maker = "ccmpbll"
 licence = "GPL-3.0"

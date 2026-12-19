@@ -1,6 +1,6 @@
 title = "CrowdSec Web UI"
 kind = "Server"
-about = "A page for CrowdSec: alerts, decisions and blocked addresses, with charts, and adding or removing bans by hand."
+about = "A page for CrowdSec: alerts, decisions and blocked addresses, with charts, and adding or removing bans by hand. The dashboard shows where attacks come from, which addresses keep coming back and how things change over time, for one or more CrowdSec engines. Saved searches, JSON export and notifications through ntfy, Gotify, email or webhooks help you keep an eye on your server."
 note = "The first visit to its page makes the administrator. Add a machine login for it in CrowdSec first."
 maker = "CrowdSec Web UI"
 licence = "AGPL-3.0"

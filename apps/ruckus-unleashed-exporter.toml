@@ -1,6 +1,6 @@
 title = "Ruckus Unleashed exporter"
 kind = "Server"
-about = "A Prometheus exporter for Ruckus Unleashed Wi-Fi: metrics per access point, radio, client and network name."
+about = "A Prometheus exporter for Ruckus Unleashed Wi-Fi: metrics per access point, radio, client and network name. It reads the controller of the Unleashed network on a schedule. Use it with Grafana to chart clients, traffic and radio use of your home or office Wi-Fi over time."
 note = "Metrics are at /metrics. Needs a Ruckus Unleashed admin login."
 maker = "ccmpbll"
 licence = "GPL-3.0"

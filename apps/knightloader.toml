@@ -1,6 +1,6 @@
 title = "KnightLoader"
 kind = "Downloads"
-about = "A download manager for file hosters, debrid services, torrents, Usenet and video sites, with a browser extension and apps; it can take over JDownloader's settings."
+about = "A download manager for file hosters, debrid services, torrents, Usenet and video sites. Feed it links from the web page, your phone or a browser extension, and it fetches them on the server while you do something else. It can take over JDownloader's settings, which makes moving from it easy."
 note = "Downloads go to the downloads folder."
 maker = "junkerderprovinz"
 licence = "AGPL-3.0"

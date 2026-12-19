@@ -1,6 +1,6 @@
 title = "Luanti server"
 kind = "Games"
-about = "A server for Luanti (formerly Minetest), the open voxel game engine with many games and mods."
+about = "A server for Luanti (formerly Minetest), the open voxel game engine with many games and mods. Friends can build and explore together in a shared world that you host. Luanti is free, easy to mod, and players join from its desktop and phone clients."
 note = "Games are added in its folder or with the start options. Players join at port 30000."
 maker = "Luanti"
 packer = "LinuxServer.io"

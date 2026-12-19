@@ -1,6 +1,6 @@
 title = "Medusa"
 kind = "Downloads"
-about = "Follows your TV series and fetches new episodes through Usenet or torrents, then sorts and names them."
+about = "Follows your TV series and fetches new episodes through Usenet or torrents, then sorts and names them. It adds details and subtitles to the files and can tell Kodi, Plex or Emby when new episodes arrive. It needs a torrent or Usenet provider and a download client to work with."
 maker = "pyMedusa"
 packer = "LinuxServer.io"
 licence = "GPL-3.0"

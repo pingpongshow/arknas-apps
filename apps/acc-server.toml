@@ -1,6 +1,6 @@
 title = "Assetto Corsa Competizione server"
 kind = "Games"
-about = "A dedicated server for Assetto Corsa Competizione, the GT racing game, so races run without a host player."
+about = "A dedicated server for Assetto Corsa Competizione, the GT racing game, so races run without a host player. It runs the official Windows server files with Wine, so you can hold practice, qualifying and race sessions for friends or a league. Tracks, cars, entries and session times are set in its JSON settings files."
 note = "Copy the dedicated server files from Steam's Tools section (the server folder) into its folder first; it runs them with Wine. Settings are the JSON files in its cfg folder."
 maker = "Kunos Simulazioni"
 packer = "ich777"

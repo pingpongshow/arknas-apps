@@ -1,6 +1,6 @@
 title = "Maloja"
 kind = "Media"
-about = "Keeps your own record of all the music you play, with charts, top lists and pulse, and takes scrobbles from players and multi-scrobbler."
+about = "Keeps your own record of all the music you play, with charts, top lists and pulse, and takes scrobbles from players and multi-scrobbler. Your data stays in a simple format and follows your own tagging, not an outside database. It handles tracks with several artists and links bands with their members' side projects. It now gets only security fixes."
 note = "Sign in to its admin pages with the password below."
 show = ["MALOJA_FORCE_PASSWORD"]
 maker = "Maloja"

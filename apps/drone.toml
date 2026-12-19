@@ -1,6 +1,6 @@
 title = "Drone"
 kind = "Server"
-about = "Builds and tests the code of your Git repositories each time it changes, in containers."
+about = "Builds and tests the code of your Git repositories each time it changes, in containers. Each repository describes its pipeline steps in a file, and the results show on Drone's page and next to your commits. It connects to a Git server such as Gitea and hands the work to a runner."
 note = "This description connects it to Gitea: make an OAuth application in Gitea with the address http://<this server>:8090/login first. It needs a runner too, such as Drone Runner, to do the work. It is free for persons and small companies."
 maker = "Harness"
 licence = "PolyForm Small Business 1.0.0"

@@ -1,6 +1,6 @@
 title = "Unmanic"
 kind = "Media"
-about = "Goes through a video library and converts or cleans the files by plugins, such as to H.265 or without extra sound tracks."
+about = "Goes through a video library and converts or cleans the files by plugins, such as to H.265 or without extra sound tracks. It scans the library on a schedule and also watches for new or changed files. Several workers can process files at once, and many plugins are available."
 maker = "Unmanic"
 licence = "GPL-3.0"
 source = "https://github.com/Unmanic/unmanic"

@@ -1,6 +1,6 @@
 title = "Speedtest Monitor"
 kind = "Server"
-about = "Runs Cloudflare's speed test on a schedule, keeps every result and shows a live dashboard with history, plus alerts by email, ntfy, Discord, Slack, Telegram or webhook."
+about = "Runs Cloudflare's speed test on a schedule, keeps every result and shows a live dashboard with history. The schedule can be changed from its page while it runs. Alerts can go out by email, ntfy, Discord, Slack, Telegram or webhook, so you hear when your line gets slower than it should be."
 maker = "Greite"
 licence = "MIT"
 source = "https://github.com/Greite/speedtest-monitor"

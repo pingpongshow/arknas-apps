@@ -1,6 +1,6 @@
 title = "Brick Work"
 kind = "Home"
-about = "Tracks a LEGO collection: sets and parts, missing pieces, loose stock, wishlists and prices, synced with Rebrickable, Brickset and Brick Owl, with BrickLink orders and imports from their files."
+about = "Tracks a LEGO collection: sets and parts, missing pieces, loose stock, wishlists and prices, synced with Rebrickable, Brickset and Brick Owl, with BrickLink orders and imports from their files. It can download the parts catalogue on first start without a key. Each set can note which pieces are missing, and loose parts are kept as stock. It is a workbench for builders who want their whole collection in one place."
 note = "Sign in with the password below. On first start, choose Download the catalogue; it needs no key."
 maker = "Ulef1005"
 licence = "MIT"

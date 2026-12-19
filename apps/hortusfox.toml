@@ -1,6 +1,6 @@
 title = "HortusFox"
 kind = "Home"
-about = "Keeps track of your plants together with your household: locations, care, watering and tasks, photos, inventory, a calendar and chat, with reminders."
+about = "Keeps track of your plants together with your household: locations, care, watering and tasks, photos, inventory, a calendar and chat, with reminders. Each plant belongs to a location, and you can keep notes, logs and details for it, then search across all of them. It has themes and an API for other programs."
 note = "It is two containers that belong together: HortusFox and its database. Sign in with the admin email and password set below."
 show = ["ADMIN_PASSWORD"]
 maker = "danielbrendel"

@@ -1,6 +1,6 @@
 title = "Netronome"
 kind = "Server"
-about = "Network speed tests and server monitoring: scheduled tests with Speedtest.net, iperf3 or LibreSpeed, traceroutes, packet-loss and DNS watching, agents that report from other servers, and alerts past set limits."
+about = "Network speed tests and server monitoring: scheduled tests with Speedtest.net, iperf3 or LibreSpeed, traceroutes, packet-loss and DNS watching, agents that report from other servers, and alerts past set limits. Agents send system and bandwidth data from each machine, and you get a notification when a value crosses its limit."
 note = "Open its page and make your user."
 maker = "autobrr"
 licence = "GPL-2.0"

@@ -1,6 +1,6 @@
 title = "Kavita"
 kind = "Media"
-about = "Reads manga, comics and e-books in the browser, with libraries, reading lists and progress for each person."
+about = "Reads manga, comics and e-books in the browser, with libraries, reading lists and progress for each person. It serves CBZ, CBR, ZIP, 7z and raw images as well as EPUB and PDF, with readers that work on phones, tablets and desktops. You can fetch metadata and ratings, build smart shelves, change themes and share your collection with friends and family."
 note = "The first visit to its page makes the administrator."
 maker = "Kavita"
 licence = "GPL-3.0"

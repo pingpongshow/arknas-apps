@@ -1,6 +1,6 @@
 title = "Navidrome"
 kind = "Media"
-about = "Plays your music in the browser and in many apps for phones, from your own collection."
+about = "Plays your music in the browser and in many apps for phones, from your own collection. It works like a personal Spotify for the music you already have, with playlists and support for many users. Because it speaks the Subsonic protocol, a wide range of phone and desktop music apps can connect to it."
 note = "The first visit to its page makes the administrator. Apps that speak Subsonic can use it too."
 maker = "Navidrome"
 licence = "GPL-3.0"

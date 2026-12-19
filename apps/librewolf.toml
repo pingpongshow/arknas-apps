@@ -1,6 +1,6 @@
 title = "LibreWolf"
 kind = "Server"
-about = "The LibreWolf browser, a Firefox made for privacy, in a window in the browser."
+about = "The LibreWolf browser, a Firefox made for privacy, in a window in the browser. It comes with tracking protection and an ad blocker, and leaves out telemetry. Running it on the server lets you browse from a separate machine and keep a browser with its sessions that you can reach from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "LibreWolf"
 packer = "LinuxServer.io"

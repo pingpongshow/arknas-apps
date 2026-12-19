@@ -1,6 +1,6 @@
 title = "YAHLP"
 kind = "Server"
-about = "Yet Another HomeLab Portal: one dashboard and reverse proxy for download, *arr and media apps, with basic, Entra ID or Google sign-in."
+about = "Yet Another HomeLab Portal: one dashboard and reverse proxy for download, arr and media apps, with basic, Entra ID or Google sign-in. It shows the health and live figures of each service, such as disk space, queue sizes and streams. It can also get HTTPS certificates on its own, and new services can be added by config files."
 note = "Turn on each app and give its address below. Its page is on port 8255 here; for internet access with Let's Encrypt it needs ports 80 and 443, which are moved."
 show = ["BASIC_AUTH_CREDENTIALS"]
 maker = "auskento"

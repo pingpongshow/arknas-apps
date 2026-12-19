@@ -1,6 +1,6 @@
 title = "bonob"
 kind = "Media"
-about = "Puts the music of a Subsonic server, such as Navidrome or Gonic, on Sonos speakers as a music service."
+about = "Puts the music of a Subsonic server, such as Navidrome or Gonic, on Sonos speakers as a music service. In the Sonos app you can browse by artist, album, genre, year, playlist and recent additions, and search your library. Ratings, favourites and playlist edits made in the Sonos app go back to the server, and plays are scrobbled. It works with Sonos S1 and S2."
 note = "Sonos S2 needs its address to be a public HTTPS name. Add it as a service in the Sonos app afterwards."
 maker = "simojenki"
 licence = "GPL-3.0"

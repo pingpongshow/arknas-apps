@@ -1,6 +1,6 @@
 title = "WineGUI"
 kind = "Server"
-about = "WineGUI, a manager for Wine bottles that run Windows programs, in a window in the browser."
+about = "WineGUI, a manager for Wine bottles that run Windows programs, in a window in the browser. Each bottle is a separate Windows setup where you can install and start programs. Running it on the server lets you use some Windows programs from any browser."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "WineGUI"
 packer = "LinuxServer.io"

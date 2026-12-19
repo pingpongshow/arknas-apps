@@ -1,6 +1,6 @@
 title = "AHE ICS"
 kind = "Home"
-about = "Serves the class timetable of AHE Łódź (Akademia Humanistyczno-Ekonomiczna) as an iCalendar feed for calendar apps, signing in to WPS with your student login."
+about = "Serves the class timetable of AHE Łódź (Akademia Humanistyczno-Ekonomiczna) as an iCalendar feed for calendar apps, signing in to WPS with your student login. Add the feed by its address to Google Calendar, Apple Calendar or Outlook, and classes and exams stay up to date on their own. It is only useful to students of that university."
 note = "Subscribe to /calendar.ics?token= with the access token below."
 show = ["AHE_CAL_TOKEN"]
 maker = "wielorzeczownik"

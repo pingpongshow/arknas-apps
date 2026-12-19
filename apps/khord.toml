@@ -1,6 +1,6 @@
 title = "Khord"
 kind = "Media"
-about = "Music sharing: share a song once and everyone listens on their own streaming service, such as Spotify, Apple Music, YouTube Music or Deezer."
+about = "Music sharing: share a song once and everyone listens on their own streaming service, such as Spotify, Apple Music, YouTube Music or Deezer. Search for a song, add a note, and Khord finds the links for each service along with the album art. Since playback happens in each person's own service, artists are paid as usual."
 note = "The first account becomes the owner."
 maker = "khordapp"
 licence = "AGPL-3.0"

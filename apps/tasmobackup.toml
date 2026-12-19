@@ -1,6 +1,6 @@
 title = "TasmoBackup"
 kind = "Home"
-about = "Finds your Tasmota devices on the network and backs up their settings by schedule."
+about = "Finds your Tasmota devices on the network and backs up their settings by schedule. It also handles OpenBeken devices and Berry scripts on Tasmota32. Backups can be locked so they are never pruned, downloaded together as one zip, and restored, and commands can be sent to many devices at once."
 note = "Its page has no password, so only use it at home."
 maker = "TasmoBackup"
 licence = "MIT"

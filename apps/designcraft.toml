@@ -1,6 +1,6 @@
 title = "DesignCraft"
 kind = "Files"
-about = "Page layout and publishing for print and PDF, in a window in the browser."
+about = "Page layout and publishing for print and PDF, in a window in the browser. It lays out text in columns, wraps it around pull quotes and adds page numbers from parent pages. Use it for magazines, newsletters, flyers and other printed pages, from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
 maker = "storytold"
 packer = "junkerderprovinz"

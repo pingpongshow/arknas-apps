@@ -1,6 +1,6 @@
 title = "TidyQuest"
 kind = "Home"
-about = "Turns household chores into a game, where each chore has a health bar that drops until done, and coins buy rewards the family picks."
+about = "Turns household chores into a game, where each chore has a health bar that drops until done, and coins buy rewards the family picks. Chores come due every few days, on set weekdays, monthly or once, and each room shows its own to-do list. It is an early-stage project that changes quickly, so keep backups."
 note = "The first account registered is the parent (admin); a setup wizard follows."
 maker = "TidyQuest"
 licence = "AGPL-3.0"

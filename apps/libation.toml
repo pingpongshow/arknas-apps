@@ -1,6 +1,6 @@
 title = "Libation"
 kind = "Media"
-about = "Downloads the audiobooks you own at Audible, removes the copy protection and keeps them as plain files."
+about = "Downloads the audiobooks you own at Audible, removes the copy protection and keeps them as plain files. It works with many Audible regions, including the US, UK, Canada, Germany, France and Australia. With the books as ordinary files you can play them in Audiobookshelf, Plex or any player you like."
 note = "It has no page. It signs in to your Audible account in its console once (below); the sign-in is kept in its own folder."
 finish = "In its console run: LibationCli login-external --libationFiles /config --locale us --account you@example.com (your address and country code), open the address it prints, sign in, and paste the final address back."
 maker = "Libation"

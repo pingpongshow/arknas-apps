@@ -1,6 +1,6 @@
 title = "OpenVPN Client"
 kind = "Downloads"
-about = "Connects to an OpenVPN server, so that other containers can go to the internet only through it."
+about = "Connects to an OpenVPN server, so that other containers can go to the internet only through it. Download clients and similar apps share its network, and their traffic stops if the VPN is down. It works with the .ovpn files most VPN providers give out."
 note = "Put your provider's .ovpn file (and its password file, if any) into its folder and restart it. Other containers use it by setting their network to container:openvpn-client; their ports are then given here."
 maker = "OpenVPN"
 packer = "ich777"

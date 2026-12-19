@@ -1,6 +1,6 @@
 title = "nexcanvas"
 kind = "Home"
-about = "A whiteboard like Apple Freeform: notes, shapes, drawings and photos, edited live together, with a shape library."
+about = "A whiteboard like Apple Freeform: notes, shapes, drawings and photos, edited live together, with a shape library. The board is endless and also takes text, lines, a highlighter and PDFs. Templates help with things like network plans or floor plans drawn to scale, and it suits a family or small team."
 note = "The first account made is the operator; it needs the setup code below, or the one in its log."
 show = ["NEXCANVAS_SETUP_TOKEN"]
 maker = "DerKezorm"

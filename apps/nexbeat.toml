@@ -1,6 +1,6 @@
 title = "nexbeat"
 kind = "Media"
-about = "Find music and request it from Lidarr or nexcrate with one click: recommendations from your library, accounts with invitations, quotas and optional approval."
+about = "Find music and request it from Lidarr or nexcrate with one click: recommendations from your library, accounts with invitations, quotas and optional approval. Its discovery page suggests artists from ListenBrainz data based on what each user already has. You can also browse twenty main genres and weekly trends, so a household can ask for music without access to Lidarr."
 note = "The first account made on its page becomes the operator; make it right away."
 maker = "DerKezorm"
 licence = "AGPL-3.0"

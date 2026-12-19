@@ -1,6 +1,6 @@
 title = "Matomo"
 kind = "Server"
-about = "Counts the visitors of your web sites and shows where they come from and what they read, without giving the data to others."
+about = "Counts the visitors of your web sites and shows where they come from and what they read, without giving the data to others. You add a small tracking code to each site, and reports update in real time. It is a free alternative to Google Analytics used on more than a million sites, and keeps all the data on your server."
 note = "It is two containers that belong together: the site and its database. The first visit to its page sets it up; the database is already filled in."
 maker = "Matomo"
 licence = "GPL-3.0"

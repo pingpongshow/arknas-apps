@@ -1,6 +1,6 @@
 title = "FilmCraft"
 kind = "Media"
-about = "A nonlinear video editor with a timeline, effect controls, captions and export, in a window in the browser."
+about = "A nonlinear video editor with a timeline, effect controls, captions and export, in a window in the browser. It covers editing, color grading, sound, titles and effects in one program. Useful for cutting and finishing videos without installing an editor on each computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
 maker = "storytold"
 packer = "junkerderprovinz"

@@ -1,6 +1,6 @@
 title = "FTPGrab"
 kind = "Downloads"
-about = "Fetches new files from a remote FTP or SFTP server on a schedule, and remembers what it already has."
+about = "Fetches new files from a remote FTP or SFTP server on a schedule, and remembers what it already has. It can watch several remote sources, filter what to download and send notifications after each run. Well suited to bringing finished downloads home from a seedbox without watching over it."
 note = "No web page. Its settings go in ftpgrab.yml in its folder; see its docs."
 maker = "CrazyMax"
 licence = "MIT"

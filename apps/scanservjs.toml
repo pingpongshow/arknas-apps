@@ -1,6 +1,6 @@
 title = "scanservjs"
 kind = "Home"
-about = "A web page for your scanner: scan from any browser to PDF or images, with preview, cropping, OCR and batch scans, from USB or network scanners."
+about = "A web page for your scanner: scan from any browser to PDF or images, with preview, cropping, OCR and batch scans, from USB or network scanners. It keeps old scanners useful without drivers or the maker's software on each computer. It also helps when a scanner's own buttons or screen no longer work."
 note = "Network scanners are found by themselves or set below. For a USB scanner give it the USB bus below; its docs run it privileged for USB, this gives only the bus."
 maker = "sbs20"
 licence = "GPL-2.0"

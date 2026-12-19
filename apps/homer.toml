@@ -1,6 +1,6 @@
 title = "Homer"
 kind = "Server"
-about = "A simple start page with links to your programs, set with one file."
+about = "A simple start page with links to your programs, set with one file. Links can be grouped and spread over several pages, and a quick search with keyboard shortcuts finds them fast. Some cards show extra details from the programs they link to, and the page can be installed on a phone like an app."
 note = "Write the links into config.yml in its folder; an example is put there at the first start."
 maker = "Homer"
 licence = "Apache-2.0"

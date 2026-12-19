@@ -1,6 +1,6 @@
 title = "Keeper Automator"
 kind = "Server"
-about = "Approves new devices instantly after a successful single sign-on, for companies using Keeper with SSO, instead of waiting for an admin or another device."
+about = "Approves new devices instantly after a successful single sign-on, for companies using Keeper with SSO, instead of waiting for an admin or another device. It can also approve team memberships automatically. It is a service for Keeper Enterprise and has no use without it."
 note = "Part of Keeper Enterprise with SSO, which is paid. Set it up with Keeper Commander, then point Keeper's SSO settings at it. It serves https only."
 maker = "Keeper Security"
 licence = "Proprietary, paid"

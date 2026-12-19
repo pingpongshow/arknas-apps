@@ -1,6 +1,6 @@
 title = "FireSight"
 kind = "Server"
-about = "A firewall log analyser and syslog server for UniFi routers: receives their logs over syslog, adds country and threat data, and shows them in a searchable dashboard."
+about = "A firewall log analyser and syslog server for UniFi routers. It receives their firewall and other events over syslog, adds country, network and threat data to outside addresses, and shows it all in a dashboard. Full-text search works quickly even over weeks of logs, and it needs no outside services."
 note = "Uses host networking so log sources keep their real address; its page is on port 8095. Send the router's logs to UDP port 1514, since 514 is ArkNAS's own. First sign-in is admin / admin, and a new password is asked at once. Set the time zone to your router's."
 maker = "Tjindarr"
 licence = "MIT"

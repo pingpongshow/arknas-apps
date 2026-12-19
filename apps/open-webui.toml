@@ -1,6 +1,6 @@
 title = "Open WebUI"
 kind = "Server"
-about = "A page for talking with language models that run on your own server."
+about = "A page for talking with language models that run on your own server. It connects to Ollama and to any OpenAI-compatible service, local or in the cloud, and keeps chats, users and settings in one place. It can also work with your documents and other tools, and runs entirely offline if you want."
 note = "It needs Ollama, or another program that runs models. The first account that is made becomes the administrator."
 maker = "Open WebUI"
 source = "https://github.com/open-webui/open-webui"

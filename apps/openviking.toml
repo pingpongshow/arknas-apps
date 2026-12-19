@@ -1,6 +1,6 @@
 title = "OpenViking"
 kind = "Server"
-about = "A context database for AI agents: one file tree for what an agent knows (imported documents and code, memories from its conversations, and skills), with semantic search, reached over an HTTP API, an MCP server, a command line and SDKs, plus a Studio web page."
+about = "A context database for AI agents: one file tree for what an agent knows, from imported documents and code to memories from its conversations and skills. Agents and people can browse and edit it like folders, and every folder carries a summary. It offers semantic search over an HTTP API, an MCP server, a command line and SDKs, plus a Studio web page."
 note = "Needs a model provider with an embedding model and a vision-language model (OpenAI, Volcengine, Kimi, GLM, Ollama and others). Until it is set up, every request says so: run openviking-server init in its console, pick the provider and models, then restart it. Studio is at /studio/."
 maker = "Volcengine"
 licence = "AGPL-3.0"

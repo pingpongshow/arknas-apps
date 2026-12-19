@@ -1,6 +1,6 @@
 title = "ViewTube"
 kind = "Media"
-about = "Watch YouTube without ads or tracking: search, channels, subscriptions and history on your own server, with optional accounts."
+about = "Watch YouTube without ads or tracking: search, channels, subscriptions and history on your own server, with optional accounts. It works well on phones and computers, with a touch-friendly player, dark and light themes and comments. Subscriptions can send notices of new uploads."
 note = "It is three containers that belong together: ViewTube, its database and a cache. Make an account named admin to be the administrator. It uses the dev image, as the last release is from 2024."
 maker = "Maurice Oegerli"
 licence = "AGPL-3.0"

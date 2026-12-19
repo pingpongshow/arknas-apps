@@ -1,6 +1,6 @@
 title = "Playroom"
 kind = "Games"
-about = "Your whole video game collection in one place: Steam, PlayStation, Xbox, GOG, Epic, RomM and more, with covers, playtime, achievements and trophies, an activity calendar and the backlog you never started."
+about = "Your whole video game collection in one place: Steam, PlayStation, Xbox, GOG, Epic, RomM and more, with covers, playtime, achievements and trophies, an activity calendar and the backlog you never started. Other stores come in through a Playnite import, and Nintendo games can be added by hand. Filters by genre and platform help pick what to play next."
 note = "Open its page; setup asks for the setup code printed in its log, then a user name, a password and your platform API keys."
 maker = "HexGuardSec"
 licence = "AGPL-3.0"

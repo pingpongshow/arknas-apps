@@ -1,6 +1,6 @@
 title = "WiFi Card"
 kind = "Home"
-about = "Makes a printable card with a QR code that phones scan to join your Wi-Fi."
+about = "Makes a printable card with a QR code that phones scan to join your Wi-Fi. It handles WPA, WPA2, WPA3, enterprise, WEP, open and hidden networks, and can print several cards in landscape or portrait. The password can be hidden on the card, the page comes in over 40 languages, and nothing you type leaves your browser."
 note = "Nothing typed is sent anywhere; the card is made in the browser."
 maker = "WiFi Card"
 licence = "MIT"

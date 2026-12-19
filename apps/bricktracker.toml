@@ -1,6 +1,6 @@
 title = "BrickTracker"
 kind = "Home"
-about = "Organises and tracks LEGO sets, parts and minifigures using Rebrickable data, with missing and damaged pieces, wishlists and storage."
+about = "Organises and tracks LEGO sets, parts and minifigures using Rebrickable data, with missing and damaged pieces, wishlists and storage. Add a set by its number and it fetches the parts list and pictures from Rebrickable. You can then mark which pieces are missing or damaged and where each set is stored. It needs a free Rebrickable API key."
 note = "Needs a free Rebrickable API key."
 show = ["BK_AUTHENTICATION_KEY"]
 maker = "FrederikBaerentsen"

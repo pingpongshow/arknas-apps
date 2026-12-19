@@ -1,6 +1,6 @@
 title = "Addarr"
 kind = "Media"
-about = "Addarr is a Telegram bot that adds shows to Sonarr and films to Radarr with a few commands, and lists what is there."
+about = "Addarr is a Telegram bot that adds shows to Sonarr and films to Radarr with a few commands, and lists what is there. People pick from buttons in the chat, and new chats must give a password first. It can also change the speed limits of Transmission or SABnzbd, and speaks several languages."
 note = "People start a chat with the bot and send the password below once. Its starting config.yaml in its own folder holds the values given at install; Transmission and SABnzbd commands can be turned on there."
 show = ["BOT_PASSWORD"]
 maker = "Waterboy1602"

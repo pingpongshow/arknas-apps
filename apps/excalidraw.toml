@@ -1,6 +1,6 @@
 title = "Excalidraw"
 kind = "Files"
-about = "A whiteboard for sketching diagrams that look hand-drawn, in the browser."
+about = "A whiteboard for sketching diagrams that look hand-drawn, in the browser. It has an endless canvas with shapes, arrows that stick to them, text, sticky notes, frames and free drawing. Drawings can be exported as PNG or SVG, and it works in light or dark mode."
 note = "Drawings are kept in the browser; save them as files to keep them. Its page has no password."
 maker = "Excalidraw"
 licence = "MIT"

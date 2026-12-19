@@ -1,6 +1,6 @@
 title = "dupeGuru"
 kind = "Files"
-about = "dupeGuru finds duplicate files by name or content, also similar pictures and music, in a window in the browser."
+about = "dupeGuru finds duplicate files by name or content, also similar pictures and music, in a window in the browser. Its name scan uses fuzzy matching, so near-identical names are found too. You review the groups it finds and choose which copies to delete or move."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "dupeGuru"
 packer = "jlesage"

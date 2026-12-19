@@ -1,6 +1,6 @@
 title = "GPU Hot"
 kind = "Server"
-about = "Shows live use, temperature, power and memory of Nvidia graphics cards on a web page, with charts and the processes using each card."
+about = "Shows live use, temperature, power and memory of Nvidia graphics cards on a web page, with charts and the processes using each card. It also shows fan speed, clocks, throttle state and the server's processor and memory. One page can follow a single machine or several."
 note = "Needs an Nvidia card and the Nvidia driver plugin."
 maker = "psalias2006"
 licence = "MIT"

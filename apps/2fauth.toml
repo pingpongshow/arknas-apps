@@ -1,6 +1,6 @@
 title = "2FAuth"
 kind = "Server"
-about = "Keeps your two-factor codes (TOTP and HOTP) on your server and shows them on a page, instead of on one phone."
+about = "Keeps your two-factor codes (TOTP and HOTP) on your server and shows them on a page, instead of on one phone. It works in phone and desktop browsers, so you need not take out your phone to sign in on a computer. The codes sit in one database that is easy to back up, so losing a phone does not lose your accounts."
 note = "The first visit to its page makes your account. Keep a backup of its folder: it holds the keys to your accounts."
 maker = "2FAuth"
 licence = "AGPL-3.0"

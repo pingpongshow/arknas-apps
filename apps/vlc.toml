@@ -1,6 +1,6 @@
 title = "VLC"
 kind = "Media"
-about = "VLC, the media player for nearly every video and audio format, in a window in the browser."
+about = "VLC, the media player for nearly every video and audio format, in a window in the browser. It plays files, streams and discs without extra codecs and can also convert and stream media. Handy for checking or playing files kept on the server from any device."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "VideoLAN"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "Vigilant Vole"
 kind = "Server"
-about = "A small uptime monitor written in Rust: HTTP, TCP, ping, DNS and other checks, status pages, notifications and Prometheus metrics; an Uptime Kuma alternative."
+about = "A small uptime monitor: HTTP, TCP, ping, DNS and many other checks, with status pages, notifications and Prometheus metrics. It is an Uptime Kuma alternative that can import from Kuma, find containers by their Docker labels and use remote agents."
 maker = "Hedgerow Tools"
 licence = "AGPL-3.0"
 source = "https://github.com/Ferdinand99/Vigilant-Vole"

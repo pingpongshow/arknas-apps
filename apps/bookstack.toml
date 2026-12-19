@@ -1,6 +1,6 @@
 title = "BookStack"
 kind = "Server"
-about = "A wiki for manuals and notes, ordered as shelves, books, chapters and pages, with an easy editor."
+about = "A wiki for manuals and notes, ordered as shelves, books, chapters and pages, with an easy editor. Anyone with basic word-processing skills can write in it, and a Markdown editor is there for those who prefer it. Pages can be searched, linked and kept with revisions, and access can be limited by role. It suits home documentation, family manuals and small team knowledge bases."
 note = "It is two containers that belong together: BookStack and its database. Sign in as admin@admin.com with the password password, then change both. If you open it by another address than this server's, change Its address."
 maker = "BookStack"
 packer = "LinuxServer.io"

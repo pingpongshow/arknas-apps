@@ -1,6 +1,6 @@
 title = "Maki"
 kind = "Downloads"
-about = "A manga collection manager for the arr family: follows series across scraper sources and torrent trackers, downloads chapters into CBZ files and keeps Kavita or Komga up to date."
+about = "A manga collection manager for the arr family: follows series across scraper sources and torrent trackers, downloads chapters into CBZ files and keeps Kavita or Komga up to date. The files carry ComicInfo metadata, so most comic readers understand them. It has its own reader, an OPDS feed for apps such as Panels and KOReader, and suggestions based on your library."
 note = "Open its page to make the first account. Mount your manga library at /library."
 maker = "OrbitMPGH"
 licence = "GPL-3.0"

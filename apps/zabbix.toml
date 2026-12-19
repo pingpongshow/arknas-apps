@@ -1,6 +1,6 @@
 title = "Zabbix"
 kind = "Server"
-about = "Monitors servers, network devices, services and applications, with graphs, maps, triggers and alerts, through agents, SNMP and many templates."
+about = "Monitors servers, network devices, services and applications, with graphs, maps, triggers and alerts, through agents, SNMP and many templates. It can discover devices on its own and watch anything from one program to a large network. Alerts go out when something breaks or crosses a limit, and dashboards show how everything is doing."
 note = "It is four containers that belong together: the Zabbix server, its web page, its database and an agent. Sign in as Admin with the password zabbix and change it at once. To watch this server, set the interface of the host named Zabbix server to DNS zabbix-agent."
 maker = "Zabbix"
 licence = "AGPL-3.0"

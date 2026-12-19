@@ -1,6 +1,6 @@
 title = "Meilisearch"
 kind = "Server"
-about = "A fast search engine for other programs, which finds results while you type, also with typing errors."
+about = "A fast search engine for other programs, which finds results while you type, also with typing errors. Apps and web sites send it their data and get relevant results back almost at once. It supports full-text, meaning-based and mixed search, and many apps can use it to power their search box."
 note = "Programs sign in with the master key below."
 maker = "Meili"
 licence = "MIT, some parts BUSL-1.1"

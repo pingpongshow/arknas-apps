@@ -1,6 +1,6 @@
 title = "auto-mcs"
 kind = "Games"
-about = "Makes and runs Minecraft servers (Paper, Purpur, Fabric, Forge, Spigot, Vanilla) with updates, backups, modpacks, add-ons and access control."
+about = "Makes and runs Minecraft servers (Paper, Purpur, Fabric, Forge, Spigot, Vanilla) with updates, backups, modpacks, add-ons and access control. A server can be made in under a minute, and mods and plugins come from Modrinth. You can import modpacks or an existing server and switch worlds, versions or loaders later."
 note = "Its page is a terminal: sign in as root with the password below, then make and start servers there (press ? for help). The auto-mcs desktop app can manage it through Telepath. Server files download when a server is made."
 show = ["WEB_PASSWORD"]
 maker = "Kaleb Efflandt"

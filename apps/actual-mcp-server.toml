@@ -1,6 +1,6 @@
 title = "Actual MCP Server"
 kind = "Server"
-about = "Lets AI assistants read and change your Actual Budget through MCP: accounts, transactions, categories, budgets and reports."
+about = "Lets AI assistants read and change your Actual Budget through MCP: accounts, transactions, categories, budgets and reports. You can ask in plain words where the money went or whether you are on track this month. It can also add and categorise transactions or move budget money, after you approve each change."
 note = "Clients send the token below as a Bearer token. The budget's Sync ID is in Actual under Settings, Show advanced settings."
 show = ["MCP_SSE_AUTHORIZATION"]
 maker = "agigante80"

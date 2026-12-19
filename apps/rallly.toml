@@ -1,6 +1,6 @@
 title = "Rallly"
 kind = "Home"
-about = "Find a date for a meeting or event: make a poll of possible times, share the link, and see which time suits most people, without anyone needing an account."
+about = "Find a date for a meeting or event: make a poll of possible times, share the link, and see which time suits most people, without anyone needing an account. People can leave comments, you are notified when someone answers, and once you pick the final date everyone is told. It is available in more than 15 languages."
 note = "It is two containers that belong together: Rallly and its database. Sign-in is by codes sent by email, so it needs a mail server; the administrator is the email address given here."
 maker = "Luke Vella"
 licence = "AGPL-3.0"

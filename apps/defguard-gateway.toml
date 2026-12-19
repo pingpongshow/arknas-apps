@@ -1,6 +1,6 @@
 title = "defguard Gateway"
 kind = "Server"
-about = "The WireGuard gateway for defguard: carries the VPN traffic for a network set up in defguard."
+about = "The WireGuard gateway for defguard: carries the VPN traffic for a network set up in defguard. Defguard itself handles who may connect, with sign-in and multi-factor checks, while this gateway runs the WireGuard server the devices connect to. Several gateways can serve different networks or places from one defguard."
 note = "Needs defguard. Create the network in defguard first and paste the token it gives here."
 maker = "defguard"
 licence = "AGPL-3.0 and defguard Enterprise License"

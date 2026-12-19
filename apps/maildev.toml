@@ -1,6 +1,6 @@
 title = "MailDev"
 kind = "Server"
-about = "Catches the e-mail that your programs send and shows it on a web page instead of delivering it, for testing."
+about = "Catches the e-mail that your programs send and shows it on a web page instead of delivering it, for testing. It is handy while building a web app or trying out notices from other programs, since no message reaches a real inbox. The page lists every caught message with its content and attachments."
 note = "Point a program's SMTP settings at port 1026 of the server. Mail is kept in memory only."
 maker = "MailDev"
 licence = "MIT"

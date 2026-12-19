@@ -1,6 +1,6 @@
 title = "flatnotes"
 kind = "Files"
-about = "Notes kept as plain Markdown files in a folder, with search, tags and a clean editor in the browser."
+about = "Notes kept as plain Markdown files in a folder, with search, tags and a clean editor in the browser. There are no notebooks or folders to sort, just your notes with quick full-text search. Because there is no database, the notes stay readable and easy to back up or edit with other tools."
 note = "Sign in with the name and password below."
 show = ["FLATNOTES_PASSWORD"]
 maker = "flatnotes"

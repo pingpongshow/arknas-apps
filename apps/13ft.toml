@@ -1,6 +1,6 @@
 title = "13ft"
 kind = "Home"
-about = "Shows the text of a web page the way search crawlers see it, without pop-ups and paywall overlays: paste a link, or put its address in front of one."
+about = "Shows the text of a web page the way search crawlers see it, without pop-ups and paywall overlays: paste a link, or put its address in front of one. It is meant for reading a single article now and then on news and blog sites that hide it. When the first way fails it tries other sources, and it can be used from a browser bookmarklet."
 note = "No sign-in; keep it on the home network."
 maker = "wasi-master"
 licence = "MIT"

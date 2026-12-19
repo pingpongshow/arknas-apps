@@ -1,6 +1,6 @@
 title = "Kdenlive"
 kind = "Media"
-about = "The Kdenlive video editor from KDE, with many tracks, effects and transitions, in a window in the browser."
+about = "The Kdenlive video editor from KDE, with many tracks, effects and transitions, in a window in the browser. It is a free editor that handles anything from a family video to a longer project, with titles, colour correction and keyframes. Running it on the server lets you edit footage stored there from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "KDE"
 packer = "LinuxServer.io"

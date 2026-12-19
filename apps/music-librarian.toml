@@ -1,6 +1,6 @@
 title = "Music Librarian"
 kind = "Media"
-about = "Fills a Navidrome and Soulbeet music library by your household's taste: seeds from what you play, finds similar music and downloads it in FLAC where it can, resuming where it left off."
+about = "Fills a Navidrome and Soulbeet music library by your household's taste: seeds from what you play, finds similar music and downloads it in FLAC where it can, resuming where it left off. It reads play counts from Navidrome and Plex, finds related artists through Last.fm and keeps favourite artists' discographies complete with MusicBrainz. It can also replace lossy albums with FLAC copies later."
 note = "Needs Soulbeet and Navidrome. Fill in the keys in config.env in its config folder after first start. Keep it on your home network only."
 maker = "asherflynt"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "HomeboxLabel"
 kind = "Home"
-about = "A label service for Homebox that makes 4 by 6 inch location labels, keeps compact item labels, and adds QR links back to Homebox."
+about = "A label service for Homebox that makes 4 by 6 inch location labels, keeps compact item labels, and adds QR links back to Homebox. The large labels suit totes and storage boxes, and long names are wrapped and shrunk to fit. Homebox sends its label requests here and gets ready images back for printing."
 note = "Point Homebox's external label service at this app's port."
 maker = "kevinatlee"
 licence = "MIT"

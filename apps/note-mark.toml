@@ -1,6 +1,6 @@
 title = "Note Mark"
 kind = "Files"
-about = "A fast Markdown notes app in the browser: notebooks and notes for each user, sharing, assets, a live preview and optional single sign-on."
+about = "A fast Markdown notes app in the browser, with notebooks and notes for each user. It uses GitHub-flavoured Markdown with a live preview, keyboard shortcuts, attached files and sharing of notes. Notes are kept as plain files and folders, the pages work on phones, and single sign-on is optional."
 note = "Open its page and sign up; turn sign-ups off afterwards if you like. Set the address it is opened by, without a trailing slash."
 maker = "enchant97"
 licence = "AGPL-3.0"

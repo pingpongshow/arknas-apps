@@ -1,6 +1,6 @@
 title = "Coworkee"
 kind = "Home"
-about = "An HR platform for a single company, in English and German: employees, absences and leave, time tracking, documents, onboarding and an org chart."
+about = "An HR platform for a single company, in English and German: employees, absences and leave, time tracking, documents, onboarding and an org chart. Leave requests go through an approval step, with balances and a team overview, and staff can clock in and out. It is meant for a small or mid-sized business that wants its personnel records in its own hands."
 note = "It is two containers that belong together: Coworkee and Postgres. A setup wizard runs on first open."
 maker = "fgilde"
 licence = "AGPL-3.0"

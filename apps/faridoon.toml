@@ -1,6 +1,6 @@
 title = "Faridoon"
 kind = "Home"
-about = "Saves and publishes your favourite chat quotes, like a small quote board of your own: users, voting, moderation and an approval queue for guest submissions."
+about = "Saves and publishes your favourite chat quotes, like a small quote board of your own: users, voting, moderation and an approval queue for guest submissions. Paste a chat log and a preview shows how the quote will look, with each name in its own colour. Every quote has its own page, easy to link and share."
 note = "It is two containers that belong together: Faridoon and its database. Open its page and register; the first account becomes the administrator. Then turn off registration under Account, Settings if others should not join."
 maker = "jamesread"
 licence = "AGPL-3.0"

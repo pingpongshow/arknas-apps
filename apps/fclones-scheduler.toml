@@ -1,6 +1,6 @@
 title = "fclones scheduler"
 kind = "Files"
-about = "Runs the fclones duplicate finder on a share on a schedule and can get back the space duplicate files take, by replacing extra copies with hard links or removing them."
+about = "Runs the fclones duplicate finder on a share on a schedule and can get back the space duplicate files take, by replacing extra copies with hard links or removing them. It has no web page and writes what it found and freed to its log. Made for media libraries and file shares on a server that is always on."
 note = "Action group, the default, only lists duplicates; the other actions change files in the scanned folder. Scans every 3 hours."
 maker = "cplieger"
 licence = "Apache-2.0"

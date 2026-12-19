@@ -1,6 +1,6 @@
 title = "Lore Server"
 kind = "Server"
-about = "The central server for Lore, Epic Games' open-source version control system: your team pushes to it and clones from it."
+about = "The central server for Lore, Epic Games' open-source version control system: your team pushes to it and clones from it. Lore is made for projects that mix code with large binary files, such as games and films, and for both programmers and artists. It is still before version 1.0, so formats may change between releases."
 note = "Sign-in is off by default; keep it on your home network or set up auth in local.toml in its config folder."
 maker = "Epic Games"
 licence = "MIT"

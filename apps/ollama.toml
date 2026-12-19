@@ -1,6 +1,6 @@
 title = "Ollama"
 kind = "Server"
-about = "Runs language models on your own server."
+about = "Runs language models on your own server. It downloads open models and answers requests from other programs, such as Open WebUI, coding tools and Home Assistant, so your chats stay at home. It has no page of its own, and a graphics card makes it much faster."
 note = "It has no page of its own. Other programs use it. Without a graphics card it's slow."
 maker = "Ollama"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "dusk bot"
 kind = "Server"
-about = "AI bots you text like contacts: each has its own memory, files, a browser it can drive and scheduled routines, running on your AI subscriptions or API keys."
+about = "AI bots you text like contacts: each has its own memory, files, a browser it can drive and scheduled routines, running on your AI subscriptions or API keys. You give a bot a job in plain words and it works on its own, stopping to ask when a person is needed. It can use ChatGPT, Claude or Grok, and bots, chats and files stay on your server."
 note = "Free for personal use; commercial use needs a licence from its makers. Set it up on its page on first open."
 maker = "dusk bot"
 licence = "PolyForm-Noncommercial-1.0.0"

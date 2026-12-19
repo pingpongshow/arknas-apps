@@ -1,6 +1,6 @@
 title = "SelfArchiver"
 kind = "Files"
-about = "An email archiver: choose IMAP folders, build rules by sender, subject, attachment or age, and keep the mail as searchable .eml files."
+about = "An email archiver: choose IMAP folders, build rules by sender, subject, attachment or age, and keep the mail as searchable .eml files. It archives only what your rules pick, not a whole account, and can then delete that mail from the mailbox. That keeps a small free mailbox quota enough while old mail stays safe at home."
 show = ["AUTH_PASSWORD"]
 maker = "s3lfcod3r"
 licence = "Proprietary"

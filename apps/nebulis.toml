@@ -1,6 +1,6 @@
 title = "Nebulis"
 kind = "Media"
-about = "An image library, observation planner and sky forecast for smart telescopes, working with ZWO SeeStar and DWARFLAB scopes or any folder of images."
+about = "An image library, observation planner and sky forecast for smart telescopes, working with ZWO SeeStar and DWARFLAB scopes or any folder of images. It copies pictures off the telescope and sorts them by object and night, so you know what you have already captured. It also helps you choose what to shoot next, and ZWO ASIAIR is supported too."
 maker = "nebulis-app"
 licence = "AGPL-3.0"
 source = "https://github.com/nebulis-app/nebulis"

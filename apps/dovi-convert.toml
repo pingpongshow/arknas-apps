@@ -1,6 +1,6 @@
 title = "DoVi Convert"
 kind = "Media"
-about = "Converts Dolby Vision Profile 7 MKV files to Profile 8.1 from a web page, so more players can show them, keeping backups of the originals."
+about = "Converts Dolby Vision Profile 7 MKV files to Profile 8.1 from a web page, so more players can show them, keeping backups of the originals. Profile 7 files from UHD Blu-ray rips often fail on Apple TV, Nvidia Shield, Zidoo players and many TVs. The conversion keeps the Dolby Vision data, so they do not fall back to plain HDR10, and many files can be done in one batch."
 note = "Scan the media folder on its page and pick the files to convert."
 maker = "smidley"
 licence = "MIT"

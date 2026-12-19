@@ -1,6 +1,6 @@
 title = "WebGrab+Plus"
 kind = "Media"
-about = "Collects TV guide data from TV guide web sites into an XMLTV file, for Plex, Jellyfin, Emby, TVHeadend and other TV programs."
+about = "Collects TV guide data from TV guide web sites into an XMLTV file, for Plex, Jellyfin, Emby, TVHeadend and other TV programs. It can grab from many sites at once and runs once a day on a schedule. Pair it with a TV tuner or IPTV source so your live TV comes with a full program guide."
 note = "No web page. Choose your channels in WebGrab++.config.xml in its config folder; it runs once a day."
 maker = "WebGrab+Plus"
 packer = "LinuxServer.io"

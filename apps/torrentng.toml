@@ -1,6 +1,6 @@
 title = "TorrentNG"
 kind = "Downloads"
-about = "A torrent manager for heavy seeding, built for 10,000 to 100,000+ torrents, with a web page and a qBittorrent-compatible API for the arr apps."
+about = "A torrent manager for heavy seeding, built for 10,000 to 100,000+ torrents. It has a web page and a qBittorrent-compatible API, so Sonarr, Radarr and other arr apps can send to it as they would to qBittorrent. Torrents and files stay on the storage you choose, with no outside account needed."
 note = "Sign in with the API token."
 show = ["TORRENTNGD_API_TOKEN"]
 maker = "snapetech"

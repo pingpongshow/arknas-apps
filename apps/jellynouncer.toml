@@ -1,6 +1,6 @@
 title = "Jellynouncer"
 kind = "Media"
-about = "Announces new films, episodes and music from Jellyfin in Discord, notices quality upgrades and sends each kind to its own channel, with templates of your own."
+about = "Announces new films, episodes and music from Jellyfin in Discord, notices quality upgrades and sends each kind to its own channel, with templates of your own. An upgrade such as 1080p to 4K or stereo to surround gets its own post, while worse copies are ignored. Posts include ratings and artwork from services such as TMDb and OMDb."
 note = "In Jellyfin's Webhook plugin add http://server:1984/webhook with Item Added and Send All Properties on. Its page is on port 1985."
 maker = "MarkusMcNugen"
 licence = "MIT"

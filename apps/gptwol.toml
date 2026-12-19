@@ -1,6 +1,6 @@
 title = "GPTWOL"
 kind = "Server"
-about = "Wakes computers with Wake-on-LAN from a page, shows which are on, and can put them to sleep or wake them on a schedule."
+about = "Wakes computers with Wake-on-LAN from a page, shows which are on, and can put them to sleep or wake them on a schedule. It checks status by ping, ARP or TCP and can scan the network to add computers. Sleep needs a Sleep-on-LAN helper on each computer, and it uses very little memory."
 note = "It uses the server's own network, because Wake-on-LAN packets need it (its docs require this). Its page is at port 5000 and has no password unless login is turned on below."
 show = ["PASSWORD"]
 maker = "Misterbabou"

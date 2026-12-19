@@ -1,6 +1,6 @@
 title = "Kometa"
 kind = "Media"
-about = "Builds collections, overlays and playlists and fixes metadata in a Plex server, from lists, charts and rules, on a schedule."
+about = "Builds collections, overlays and playlists and fixes metadata in a Plex server, from lists, charts and rules, on a schedule. It draws on services such as TMDb, IMDb, Trakt and others to make collections like top rated or new releases, and puts badges such as resolution or ratings on posters. You can also change artwork, titles and summaries across a whole library."
 note = "Its starting config.yml uses a library named Movies; change the names and add more in config.yml in its folder, or build one with Kometa Quickstart. It runs every day at 05:00."
 maker = "Kometa-Team"
 licence = "MIT"

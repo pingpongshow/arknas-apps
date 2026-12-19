@@ -1,6 +1,6 @@
 title = "BitPlay"
 kind = "Media"
-about = "Streams video straight from torrents in the browser, with optional SOCKS5 proxy and Prowlarr or Jackett search."
+about = "Streams video straight from torrents in the browser, with optional SOCKS5 proxy and Prowlarr or Jackett search. You can start watching from a magnet link or torrent file before the download finishes. MKV files are repackaged on the fly and files with several audio tracks get a track picker. If a codec cannot play in the browser, it gives you a link to open in VLC or mpv."
 maker = "aculix"
 licence = "MIT"
 source = "https://github.com/aculix/bitplay"

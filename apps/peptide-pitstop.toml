@@ -1,6 +1,6 @@
 title = "Peptide Pitstop"
 kind = "Home"
-about = "A private tracker for peptide and GLP-1 doses: dose log, titration schedules, protocols, blood work and wellness numbers, for one user."
+about = "A private tracker for peptide and GLP-1 doses: dose log, titration schedules, protocols, blood work and wellness numbers, for one user. It does the mixing math for vials and logs injections, oral doses and nasal sprays. It can be installed on a phone as an offline web app, and your health data stays on your server."
 note = "Make your account at the first visit."
 maker = "kavo91"
 licence = "AGPL-3.0"

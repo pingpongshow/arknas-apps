@@ -1,6 +1,6 @@
 title = "phoenixd"
 kind = "Server"
-about = "phoenixd is the server version of the Phoenix Bitcoin Lightning wallet: a self-custodial Lightning node with automatic liquidity, run over an HTTP API."
+about = "phoenixd is the server version of the Phoenix Bitcoin Lightning wallet: a self-custodial Lightning node with automatic liquidity, run over an HTTP API. You hold the keys yourself, while channels are opened for you when needed. It suits shops, tools and other programs that need to send or receive Lightning payments."
 note = "It holds real money: back up the seed in its data folder. The API password is in phoenix.conf in that folder. Channels are opened by ACINQ for a fee."
 maker = "ACINQ"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "nexpulse"
 kind = "Server"
-about = "Tests the speed of your internet line on a schedule, with a live gauge, history charts, alerts and an API; it measures with Cloudflare, LibreSpeed or iperf3."
+about = "Tests the speed of your internet line on a schedule, with a live gauge, history charts, alerts and an API; it measures with Cloudflare, LibreSpeed or iperf3. Besides download and upload it records ping, jitter, packet loss and latency under load. It tells you when the line is slower than what you pay for, and Ookla can be added if you choose."
 note = "There is no account and no password at first. Set a password under Settings, Access and API if it can be reached from outside your network."
 maker = "DerKezorm"
 licence = "AGPL-3.0"

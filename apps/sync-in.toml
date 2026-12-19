@@ -1,6 +1,6 @@
 title = "Sync-in"
 kind = "Files"
-about = "Share and sync files with your team: personal and shared spaces, links, comments, full-text search, WebDAV, desktop sync clients, and editing in Collabora or OnlyOffice."
+about = "Share and sync files with your team: personal and shared spaces, links, comments, full-text search, WebDAV, desktop sync clients, and editing in Collabora or OnlyOffice. Files stay readable as normal files on disk. The web page has drag and drop, a gallery view and file previews, and comes in more than 50 languages."
 note = "It is two containers that belong together: Sync-in and its database. Sign in as admin with the password from the settings (ADMIN_PASSWORD)."
 show = ["ADMIN_PASSWORD"]
 maker = "Sync-in"

@@ -1,6 +1,6 @@
 title = "Reactive Resume"
 kind = "Home"
-about = "Write and design résumés in the browser with many templates, share them by link and download them as PDF, with optional AI help."
+about = "Write and design résumés in the browser with many templates, share them by link and download them as PDF, with optional AI help. You see the finished page as you type, can import an existing résumé, and can also write cover letters and track job applications. It has no ads and no tracking."
 note = "It is two containers that belong together: Reactive Resume and its database. Make your account at the first visit; turn off sign-ups afterwards if others can reach it."
 maker = "Amruth Pillai"
 licence = "MIT"

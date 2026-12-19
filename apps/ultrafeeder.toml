@@ -1,6 +1,6 @@
 title = "ADS-B Ultrafeeder"
 kind = "Home"
-about = "Receives aircraft positions with an RTL-SDR USB stick, shows them on a tar1090 map with graphs, and can feed many tracking sites at once."
+about = "Receives aircraft positions with an RTL-SDR USB stick and shows them on a tar1090 map with graphs. It can feed many flight tracking sites at once and send position data to other feeders on this server. Gain is tuned on its own for the best reception."
 note = "It needs an RTL-SDR USB stick. Other feeders here, such as Flightradar24 and AirNav Radar, read from it at port 30005. The sites to feed are listed in the feeds variable, as in its docs."
 maker = "SDR Enthusiasts"
 licence = "GPL-3.0"

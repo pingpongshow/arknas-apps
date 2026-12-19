@@ -1,6 +1,6 @@
 title = "Databasement"
 kind = "Server"
-about = "Backs up MySQL, MariaDB, PostgreSQL and other databases by schedule, keeps the copies here or on S3, and restores them."
+about = "Backs up MySQL, MariaDB, PostgreSQL and other databases by schedule, keeps the copies here or on S3, and restores them. It also handles SQL Server, MongoDB, SQLite, Firebird and Redis from the same page. Databases in private networks can be reached through an SSH jump host, or by a small agent that sends its dumps out without any open port."
 note = "The first visit to its page makes the administrator."
 maker = "Databasement"
 licence = "MIT"

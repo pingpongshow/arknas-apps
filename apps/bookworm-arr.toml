@@ -1,6 +1,6 @@
 title = "Bookworm"
 kind = "Media"
-about = "Downloads the Audible books you bought, with your own Audible sign-in, and converts them to M4B or MP3 with covers, chapters and series details."
+about = "Downloads the Audible books you bought, with your own Audible sign-in, and converts them to M4B or MP3 with covers, chapters and series details. Once a book is converted it tells Audiobookshelf to look for it, so it appears in your library. It has a simple page that also works from a phone. It is for people who want to keep their Audible purchases as ordinary files."
 note = "Signs in to your Audible account."
 maker = "mottipython"
 licence = "AGPL-3.0"

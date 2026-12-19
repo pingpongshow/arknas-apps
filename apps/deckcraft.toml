@@ -1,6 +1,6 @@
 title = "DeckCraft"
 kind = "Files"
-about = "Presentations and slide shows that open and save PowerPoint decks, in a window in the browser."
+about = "Presentations and slide shows that open and save PowerPoint decks, in a window in the browser. Build slides with themes, layouts, shapes, pictures, tables, charts, transitions and animations, then present them full screen. Older PowerPoint files can be opened too, so it can stand in for an office slide program."
 note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
 maker = "storytold"
 packer = "junkerderprovinz"

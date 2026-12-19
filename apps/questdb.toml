@@ -1,6 +1,6 @@
 title = "QuestDB"
 kind = "Server"
-about = "A fast database for time series, with SQL, a web console and the InfluxDB and PostgreSQL interfaces."
+about = "A fast database for time series, with SQL, a web console and the InfluxDB and PostgreSQL interfaces. It takes in very large numbers of readings per second and keeps years of history ready for queries. It suits sensor data, metrics, logs and market data, and tools like Grafana can read from it."
 note = "Its web console has no password; set one in server.conf in its folder before others can reach it."
 maker = "QuestDB"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "KodBox"
 kind = "Files"
-about = "A file manager and online office in the browser, like a desktop: browse, share, preview and edit documents, with users and groups."
+about = "A file manager and online office in the browser, like a desktop: browse, share, preview and edit documents, with users and groups. It works like a private cloud disk with a Windows-like feel, and can also edit code right in the browser. It can link to several cloud storage services and suits families or small teams sharing files."
 note = "The first visit runs the setup; pick SQLite unless you have a MySQL server. The pages are in Chinese and English."
 maker = "kodcloud"
 licence = "GPL-3.0"

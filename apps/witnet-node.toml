@@ -1,6 +1,6 @@
 title = "Witnet node"
 kind = "Server"
-about = "A full node of Witnet, a decentralised oracle network that brings outside data to smart contracts; it can also take part in mining and data requests."
+about = "A full node of Witnet, a decentralised oracle network that brings outside data to smart contracts; it can also take part in mining and data requests. The node validates and keeps the whole Witnet blockchain and helps the network by sharing blocks with peers. Running one supports the network and lets you take part in its work."
 note = "Its chain data downloads at first start. Works without an open port, with fewer peers."
 maker = "Witnet"
 licence = "GPL-3.0"

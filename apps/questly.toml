@@ -1,6 +1,6 @@
 title = "Questly"
 kind = "Home"
-about = "A family points-and-rewards app: quests and chores earn points that children trade for rewards, with daily and weekly resets, made for phones."
+about = "A family points-and-rewards app: quests and chores earn points that children trade for rewards, with daily and weekly resets, made for phones. Grown-ups award points and run a shop of rewards they choose, and children spend their points there. Spending can need a parent's approval, and children sign in with a PIN."
 note = "It is two containers that belong together: Questly and its database. Open it from phones on the home network; it can be added to the home screen."
 maker = "mahansford"
 licence = "AGPL-3.0"

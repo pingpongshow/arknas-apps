@@ -1,6 +1,6 @@
 title = "Immich Public Proxy"
 kind = "Media"
-about = "Shares Immich albums and photos with people outside, without opening Immich itself to the internet."
+about = "Shares Immich albums and photos with people outside, without opening Immich itself to the internet. It only lets through what you have shared from Immich, needs no API key and keeps no data of its own. Guests can even add their own photos to a shared album, for example at a wedding."
 note = "Share links in Immich then point at this proxy; set the external domain in Immich to Its public address."
 maker = "Immich Public Proxy"
 licence = "AGPL-3.0"

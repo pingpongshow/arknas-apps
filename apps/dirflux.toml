@@ -1,6 +1,6 @@
 title = "Dirflux"
 kind = "Files"
-about = "A two-pane file manager in the browser with uploads, previews, editing and share links, limited to one folder."
+about = "A two-pane file manager in the browser with uploads, previews, editing and share links, limited to one folder. Browse two folders side by side, edit text files and preview images, PDFs and media. Deleted files can be recovered, which makes it safer to hand to family members."
 note = "Sign in with the first admin password set here."
 show = ["INITIAL_ADMIN_PASSWORD"]
 maker = "marcvandecoevering"

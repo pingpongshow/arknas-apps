@@ -1,6 +1,6 @@
 title = "Music Assistant"
 kind = "Media"
-about = "A music library manager that joins your own files and streaming services into one library and plays to speakers around the home: AirPlay, Chromecast, Sonos, DLNA, Squeezebox and more."
+about = "A music library manager that joins your own files and streaming services into one library and plays to speakers around the home: AirPlay, Chromecast, Sonos, DLNA, Squeezebox and more. It is made with automation in mind and works side by side with Home Assistant. It needs to run on an always-on machine, which makes the server a good home for it."
 note = "Uses the server's own network, as its docs require, so it can find players and stream to them; its page is on port 8095. Works side by side with Home Assistant. Needs at least 2 GB of memory."
 maker = "Music Assistant"
 licence = "Apache-2.0"

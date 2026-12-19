@@ -1,6 +1,6 @@
 title = "Kutt"
 kind = "Server"
-about = "Makes short links, with your own domain, statistics and an interface."
+about = "Makes short links, with your own domain, statistics and an interface. You can create and edit links, set custom endings, passwords or expiry, and see how often each is opened and from where. Several users can share it, and a browser extension and an API make new links quick."
 note = "The first visit to its page makes the administrator. Set Its address to the domain the short links should use."
 maker = "Kutt"
 licence = "MIT"

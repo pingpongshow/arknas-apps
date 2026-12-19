@@ -1,6 +1,6 @@
 title = "Readeck"
 kind = "Files"
-about = "Saves web pages to read later, with their text and pictures kept on the server, highlights, labels and e-book export."
+about = "Saves web pages to read later, with their text and pictures kept on the server, highlights, labels and e-book export. Paste a link and it keeps the readable part of the page, also handling pages that are mainly a picture or a video. It works as a bookmark manager too, with favourites, collections and search."
 note = "The first visit to its page makes the administrator."
 maker = "Readeck"
 licence = "AGPL-3.0"

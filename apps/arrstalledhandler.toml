@@ -1,6 +1,6 @@
 title = "ArrStalledHandler"
 kind = "Downloads"
-about = "Finds downloads that have stalled in Radarr, Sonarr, Lidarr and Readarr, then removes or blocklists them and searches again."
+about = "Finds downloads that have stalled in Radarr, Sonarr, Lidarr and Readarr, then removes or blocklists them and searches again. It runs on a schedule, so a stuck torrent does not hold up a film or episode for days. It can watch several copies of each app."
 note = "Leave an address empty to skip that app. Several of one app are separated by commas, with their keys in the same order."
 maker = "tommyvange"
 licence = "GPL-3.0"

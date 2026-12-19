@@ -1,6 +1,6 @@
 title = "Aggregatarr"
 kind = "Downloads"
-about = "One dashboard for a home media stack: the live download queue across qBittorrent and SABnzbd matched to Sonarr, Radarr and Lidarr, with calendars and health."
+about = "One dashboard for a home media stack: the live download queue across qBittorrent and SABnzbd matched to Sonarr, Radarr and Lidarr, with calendars and health. It also shows recent grabs and imports from Prowlarr and Bazarr, and the warnings those apps already raise. Keys and passwords stay on the server, and the page works on a phone."
 note = "Open its page to add your download and media tools."
 maker = "007darkmatter5"
 licence = "MIT"

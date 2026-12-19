@@ -1,6 +1,6 @@
 title = "qbitwebui"
 kind = "Downloads"
-about = "A modern web page for running several qBittorrent instances from one place: statistics, filters and custom views, bulk actions, RSS rules, Prowlarr search, a file browser and experimental cross-seeding."
+about = "A modern web page for running several qBittorrent instances from one place: statistics, filters and custom views, bulk actions, RSS rules, Prowlarr search, a file browser and experimental cross-seeding. It shows live speeds and progress, lets you add torrents by magnet or file and manage trackers and peers, and has a layout for phones."
 note = "Open its page and register; then add your qBittorrent instances. Turn registration off afterwards if you like."
 maker = "mkbula"
 licence = "MIT"

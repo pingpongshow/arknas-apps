@@ -1,6 +1,6 @@
 title = "HA Pass Invitations"
 kind = "Home"
-about = "Shareable, schedulable guest links for chosen Home Assistant entities such as lights, locks and thermostats; guests get a mobile page and every use is logged."
+about = "Shareable, schedulable guest links for chosen Home Assistant entities such as lights, locks and thermostats; guests get a mobile page and every use is logged. A link can start at a future date or only work in a weekly time window, and you can be told when a guest first opens it. Door and gate actions can be limited to guests on your home network."
 note = "Needs Home Assistant and a long-lived access token from it."
 maker = "Nebur692"
 licence = "MIT"

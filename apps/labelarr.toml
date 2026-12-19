@@ -1,6 +1,6 @@
 title = "Labelarr"
 kind = "Media"
-about = "Adds TMDb keywords to your Plex movies and shows as labels, so you can search and filter by them."
+about = "Adds TMDb keywords to your Plex movies and shows as labels or genres, so you can search and filter by them. It runs on a timer or reacts to Plex webhooks as new titles arrive. That makes smart collections and filters such as heist, time travel or based on a novel easy to build."
 note = "Needs a Plex token and a TMDb read access token."
 maker = "nullable-eth"
 licence = "MIT"

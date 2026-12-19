@@ -1,6 +1,6 @@
 title = "BookBounty"
 kind = "Downloads"
-about = "Finds the books missing from your Readarr library and downloads them from Library Genesis, with a small web page to pick what to fetch."
+about = "Finds the books missing from your Readarr library and downloads them from Library Genesis, with a small web page to pick what to fetch. It reads Readarr's list of wanted books, searches for them and saves the files where Readarr can import them. It also works with Chaptarr, a Readarr replacement. It suits readers who use Readarr but lack a regular book indexer."
 note = "Give it Readarr's address and API key. Downloads go to its downloads folder; point Readarr at the same folder to import them."
 maker = "TheWicklowWolf"
 licence = "MPL-2.0"

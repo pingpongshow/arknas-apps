@@ -1,6 +1,6 @@
 title = "Zerobyte"
 kind = "Files"
-about = "Backup automation built on restic: schedule encrypted, deduplicated backups of folders to local disks, S3, Google Cloud, Azure or any rclone remote, and restore in a few clicks."
+about = "Backup automation built on restic: schedule encrypted, deduplicated backups of folders to local disks, S3, Google Cloud, Azure or any rclone remote, and restore in a few clicks. It also watches backups and takes care of repository upkeep. Backups stay normal restic repositories, so they can be opened with restic even without Zerobyte."
 note = "Open its page and make the admin account. This setup backs up the folder mounted below and can't mount network shares itself. Keep it off the internet."
 maker = "nicotsx"
 licence = "AGPL-3.0"

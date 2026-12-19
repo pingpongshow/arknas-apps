@@ -1,6 +1,6 @@
 title = "RClone Manager"
 kind = "Files"
-about = "A web front end for rclone: set up cloud remotes, browse and preview their files, copy, sync and mount, serve them over WebDAV, SFTP or HTTP, and build scheduled multi-step workflows."
+about = "A web front end for rclone: set up cloud remotes, browse and preview their files, copy, sync and mount, serve them over WebDAV, SFTP or HTTP, and build scheduled multi-step workflows. Its file manager can preview videos, pictures, PDFs, audio and text. It makes rclone usable without learning its command line."
 note = "Set a user and password below before opening it from other computers. Cloud sign-ins that open a browser need the docs' tip for remote servers."
 maker = "Zarestia-Dev"
 licence = "GPL-3.0"

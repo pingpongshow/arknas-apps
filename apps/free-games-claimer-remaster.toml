@@ -1,6 +1,6 @@
 title = "Free Games Claimer Remaster"
 kind = "Games"
-about = "Claims the free games of Epic, Prime Gaming, GOG, Steam, Ubisoft and other stores on a schedule, with a browser window shown over noVNC for the first logins."
+about = "Claims the free games of Epic, Prime Gaming, GOG, Steam, Ubisoft and other stores on a schedule. A browser window shown over noVNC lets you do the first logins by hand. It can also pick up Epic's weekly mobile games and, if you choose, free assets from Fab and the Unity Asset Store."
 note = "Signs in to your store accounts. Log in once in the browser window on its page; then it runs by itself."
 show = ["VNC_PASSWORD"]
 maker = "P-Adamiec"

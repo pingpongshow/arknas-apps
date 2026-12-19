@@ -1,6 +1,6 @@
 title = "SOP-Hub"
 kind = "Files"
-about = "Turns a workflow into a step-by-step picture guide: record it with its browser extension or upload screenshots, blur private parts, and share it as a link, PDF, HTML or Markdown."
+about = "Turns a workflow into a step-by-step picture guide: record it with its browser extension or upload screenshots, blur private parts, and share it as a link, PDF, HTML or Markdown. Click through a task once and the guide builds itself, a screenshot per click. AI from Ollama or a cloud service can describe steps and write titles."
 note = "The first visit makes the admin account. AI help with steps and titles uses Ollama at the address below, or another AI service chosen in its settings."
 maker = "aon082910"
 licence = "MIT"

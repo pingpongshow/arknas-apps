@@ -1,6 +1,6 @@
 title = "endlessh-go"
 kind = "Server"
-about = "endlessh-go is an SSH tarpit: it sends a slow, endless banner to SSH scanners and keeps them stuck for hours, with Prometheus metrics of who connected."
+about = "endlessh-go is an SSH tarpit: it sends a slow, endless banner to SSH scanners and keeps them stuck for hours, with Prometheus metrics of who connected. This wastes the time of bots that try to break into SSH. A Grafana dashboard can show where the attempts come from on a world map."
 note = "It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk. Looks up the country of each address at ip-api.com."
 maker = "shizunge"
 licence = "GPL-3.0"

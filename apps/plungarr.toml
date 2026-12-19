@@ -1,6 +1,6 @@
 title = "Plungarr"
 kind = "Downloads"
-about = "Unclogs your Sonarr and Radarr download pipeline: fixes stuck imports, removes dead Usenet posts stalling SABnzbd and blocklists junk releases."
+about = "Unclogs your Sonarr and Radarr download pipeline: fixes stuck imports, removes dead Usenet posts stalling SABnzbd and blocklists junk releases. It watches the queues on its own, so stuck items no longer sit until someone notices. What it cannot fix safely it only reports, and it handles several Sonarr and Radarr instances sharing one SABnzbd."
 note = "Try it with dry run on first."
 maker = "stove-bison"
 licence = "MIT"

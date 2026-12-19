@@ -1,6 +1,6 @@
 title = "AzuraRelay"
 kind = "Media"
-about = "A relay for an AzuraCast radio server elsewhere: it carries the same stations on its own Icecast servers, so listeners can tune in through it, and reports its listeners back to AzuraCast."
+about = "A relay for an AzuraCast radio server elsewhere: it carries the same stations on its own Icecast servers, so listeners can tune in through it, and reports its listeners back to AzuraCast. It finds the parent's streams by itself and uses the same ports and paths. This spreads the load of many listeners over more than one server."
 note = "The stations use the same ports as on the AzuraCast server (8000, 8010 and so on). Listeners reach it only at the relay address you give, usually one open to the internet."
 maker = "AzuraCast"
 licence = "AGPL-3.0"

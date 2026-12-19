@@ -1,6 +1,6 @@
 title = "Qwen3-TTS API"
 kind = "Server"
-about = "An OpenAI-compatible text-to-speech API with Qwen3-TTS and CUDA graphs: 10 languages, built-in voices, voice cloning, emotion control and streaming."
+about = "An OpenAI-compatible text-to-speech API with Qwen3-TTS and CUDA graphs: 10 languages, built-in voices, voice cloning, emotion control and streaming. A voice can be cloned from about three seconds of sample audio, and speech is made in real time on mid-range Nvidia cards. Programs that speak OpenAI's speech API can use it directly."
 note = "Needs an Nvidia card and the Nvidia driver plugin. It has no page and no key; programs use its OpenAI-style API on port 8277, so keep it on your own network. The model downloads at first start. Unofficial: not made by the model's makers. The project states no licence."
 maker = "hsiang-han"
 licence = "No licence given"

@@ -1,6 +1,6 @@
 title = "Docling Serve"
 kind = "Server"
-about = "An API that turns documents into structured text: PDF, Word, PowerPoint, HTML and images to Markdown, JSON or HTML, with layout, tables and OCR, plus a small web page for trying conversions."
+about = "An API that turns documents into structured text: PDF, Word, PowerPoint, HTML and images to Markdown, JSON or HTML, with layout, tables and OCR. A small web page lets you try conversions by hand. Other apps, such as AI tools and search indexes, can call it to read documents they could not read before."
 note = "Its web page is at /ui and the API docs at /docs. Set an API key if other apps call it. This is the CPU build."
 maker = "Docling project"
 licence = "MIT"

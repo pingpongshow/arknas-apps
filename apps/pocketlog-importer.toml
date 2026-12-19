@@ -1,6 +1,6 @@
 title = "PocketLog Importer"
 kind = "Home"
-about = "A companion for PocketLog that turns bank CSV exports into PocketLog transactions on a schedule, sorting them with your own rules."
+about = "A companion for PocketLog that turns bank CSV exports into PocketLog transactions on a schedule, sorting them with your own rules. Each booking is matched against your rules for description, category and tags. Bookings no rule matches are not imported but saved to a separate file for review, so you can add a rule later."
 note = "No web page. The first start writes config.yaml and rules.yaml in its config folder; set PocketLog's address and your rules there, and drop bank CSV files into data/input."
 maker = "anym001"
 licence = "AGPL-3.0"

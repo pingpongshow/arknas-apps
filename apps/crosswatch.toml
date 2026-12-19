@@ -1,6 +1,6 @@
 title = "CrossWatch"
 kind = "Media"
-about = "Keeps your watch history, ratings and watchlists the same across Plex, Jellyfin, Emby, Trakt and SIMKL."
+about = "Keeps your watch history, ratings and watchlists the same across Plex, Jellyfin, Emby, Trakt and SIMKL. It can also sync playback progress and collections, between two media servers, two trackers or from a server to a tracker. Its own watcher records what you play without needing Plex Pass or Emby Premiere, for several servers and users."
 note = "Its page has no password; set up the services there."
 maker = "CrossWatch"
 licence = "AGPL-3.0"

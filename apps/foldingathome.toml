@@ -1,6 +1,6 @@
 title = "Folding@home"
 kind = "Server"
-about = "Lends the server's spare computing power to disease research, by simulating how proteins fold."
+about = "Lends the server's spare computing power to disease research, by simulating how proteins fold. Folding@home is a distributed computing project that joins computers around the world into one large research machine. Its work helps the study of illnesses such as Alzheimer's, Parkinson's and many cancers."
 note = "It uses the processor fully while it works; set how much on its page. A graphics card can be added at Devices."
 maker = "Folding@home"
 packer = "LinuxServer.io"

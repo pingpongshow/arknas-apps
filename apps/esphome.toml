@@ -1,6 +1,6 @@
 title = "ESPHome"
 kind = "Home"
-about = "Makes the programs for ESP32 and ESP8266 boards from short settings files, and sends them over Wi-Fi, for sensors and switches in Home Assistant."
+about = "Makes the programs for ESP32 and ESP8266 boards from short settings files, and sends them over Wi-Fi, for sensors and switches in Home Assistant. You describe the sensors, lights and relays on a board, and it builds and installs the firmware for you. Boards then show up in Home Assistant by themselves."
 note = "It uses the server's own network, to find the boards. Its page has no password; set one with the variables below, or only use it at home. A board on USB has to be added at Devices, for the first upload."
 maker = "ESPHome"
 licence = "MIT and GPL-3.0"

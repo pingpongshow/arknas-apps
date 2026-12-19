@@ -1,6 +1,6 @@
 title = "Kino-Swipe"
 kind = "Media"
-about = "Pick a film together by swiping: two people swipe through movies from Plex or Jellyfin and get a match when both like the same one."
+about = "Pick a film together by swiping: two people swipe through movies from Plex or Jellyfin and get a match when both like the same one. It works like a dating app, with right to like and left to pass. You can filter by genre, see details and trailers, and also use a solo mode."
 note = "The first visit runs a setup page for the Plex or Jellyfin server and an optional TMDB key for trailers. Installing it as a phone app needs https."
 maker = "Bergasha"
 licence = "MIT"

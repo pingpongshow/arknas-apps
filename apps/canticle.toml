@@ -1,6 +1,6 @@
 title = "Canticle"
 kind = "Media"
-about = "Fetches time-synced lyrics (.lrc) for a music library from several providers, on a schedule, when files change and from Lidarr webhooks, and writes them next to the audio files."
+about = "Fetches time-synced lyrics (.lrc) for a music library from several providers, on a schedule, when files change and from Lidarr webhooks, and writes them next to the audio files. Sources include Musixmatch, Petit Lyrics and YouTube Music. When only plain lyrics exist it saves a text file instead, and it marks instrumentals. Music players that read .lrc files can then show the words in time with the song."
 note = "Set the providers in its page. It writes into the music folder."
 maker = "sydlexius"
 licence = "GPL-3.0"

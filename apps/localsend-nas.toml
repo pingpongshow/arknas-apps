@@ -1,6 +1,6 @@
 title = "LocalSend NAS"
 kind = "Files"
-about = "Sends files from the server's shares to phones and computers running LocalSend: browse the shares in a browser, pick files and a nearby device, and send."
+about = "Sends files from the server's shares to phones and computers running LocalSend: browse the shares in a browser, pick files and a nearby device, and send. The files go straight from the server, not through your laptop. It can also receive files sent from other devices, with a prompt to accept them into a share of your choice."
 note = "Uses the server's own network, as its docs require for LocalSend to find devices; its page is on port 8080. Name each share as name=/srv/folder and mount that folder there."
 maker = "alexindigo"
 licence = "LGPL-3.0"

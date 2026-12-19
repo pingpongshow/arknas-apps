@@ -1,6 +1,6 @@
 title = "hiSHtory Server"
 kind = "Server"
-about = "Keeps your shell history from all your computers in one place, encrypted, searchable with the hishtory command."
+about = "Keeps your shell history from all your computers in one place, encrypted, searchable with the hishtory command. Each command is saved with its context, such as the folder, whether it worked and how long it took, for bash, zsh and fish. History is encrypted on each computer before syncing, so this server never sees your commands in plain text."
 note = "It has no page. On each computer set HISHTORY_SERVER to http://this-server:8080 before hishtory init."
 maker = "hiSHtory"
 packer = "LinuxServer.io"

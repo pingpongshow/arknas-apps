@@ -1,6 +1,6 @@
 title = "Beltr"
 kind = "Media"
-about = "Karaoke night from your own music: strips the vocals with local AI, shows word-synced lyrics on the TV, and lets guests queue songs and sing into their phones."
+about = "Karaoke night from your own music: strips the vocals with local AI, shows word-synced lyrics on the TV, and lets guests queue songs and sing into their phones. Songs you import are processed on your own server and added to a karaoke library. Guests use their phones to pick songs and as microphones. It is a paid product that needs a licence key."
 note = "Needs a paid Beltr licence key. Imported songs are copied to the karaoke library, about 60 to 120 MB each. Phone microphones need its https port, which has its own certificate."
 maker = "casavargas"
 licence = "Proprietary, paid licence"

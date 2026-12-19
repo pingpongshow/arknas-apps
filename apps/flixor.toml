@@ -1,6 +1,6 @@
 title = "Flixor"
 kind = "Media"
-about = "A fast, streaming-service style web app for your Plex library: browse rows, see IMDb and Rotten Tomatoes details, and play in the browser."
+about = "A fast, streaming-service style web app for your Plex library: browse rows, see IMDb and Rotten Tomatoes details, and play in the browser. It shows rich details with ratings from several sources. The same client also exists as apps for macOS, iOS and Android."
 note = "Sign in with your Plex account on its page."
 maker = "Flixorui"
 licence = "AGPL-3.0"

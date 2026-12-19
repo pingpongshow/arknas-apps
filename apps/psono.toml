@@ -1,6 +1,6 @@
 title = "Psono"
 kind = "Files"
-about = "A password manager for families and teams: shared folders and passwords, end-to-end encrypted, with browser add-ons, phone apps and a web client."
+about = "A password manager for families and teams: shared folders and passwords, end-to-end encrypted, with browser add-ons, phone apps and a web client. Everyone keeps a private vault and can share single entries or whole folders with others, and an admin portal manages the users. Your passwords stay on your own server instead of a paid cloud service."
 note = "It is two containers that belong together: Psono (server, web client and admin portal) and its database. Sign in as admin@ and your domain with the password shown after install; the admin portal is at /portal/. Users sign up with e-mail checks, so set an SMTP server for that; its makers advise HTTPS for real use."
 show = ["ADMIN_PASSWORD"]
 maker = "esaqa"

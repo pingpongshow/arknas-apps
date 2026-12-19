@@ -1,6 +1,6 @@
 title = "Double Take"
 kind = "Home"
-about = "Recognises faces in snapshots from Frigate and other cameras with CompreFace, DeepStack and others, and sends the result over MQTT to Home Assistant."
+about = "Recognises faces in snapshots from Frigate and other cameras with CompreFace, DeepStack and others, and sends the result over MQTT to Home Assistant. Its page lets you train it with pictures of each person and review what it has matched. Detection can be paused on a schedule, and other apps can call its API."
 note = "Its settings are edited on its page."
 maker = "Double Take"
 licence = "MIT"

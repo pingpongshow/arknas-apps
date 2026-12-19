@@ -1,6 +1,6 @@
 title = "Valheim server"
 kind = "Games"
-about = "A server for Valheim, the Viking survival game, with backups of the world."
+about = "A server for Valheim, the Viking survival game, with backups of the world. Friends can join to explore, build and fight together on a world that keeps running when you are offline. The Steam dedicated server is downloaded and kept up to date at each start."
 note = "The game files are downloaded at the first start and can be large; that start takes a while."
 show = ["SRV_PWD"]
 maker = "Iron Gate"

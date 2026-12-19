@@ -1,6 +1,6 @@
 title = "ntopng"
 kind = "Server"
-about = "Watches the traffic of your network in real time: hosts, flows, applications and protocols, with charts, alerts and history."
+about = "Watches the traffic of your network in real time: hosts, flows, applications and protocols, with charts, alerts and history. It shows which devices talk to whom and how much, and which programs use the bandwidth. It is the successor of the classic ntop tool, and the free Community edition runs without a licence."
 note = "It uses the server's own network to see its traffic (its docs require this); its page is on port 3022. Sign in as admin with the password admin; it asks for a new one. Without a licence it runs as the free Community edition."
 maker = "ntop"
 licence = "GPL-3.0"

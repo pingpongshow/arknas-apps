@@ -1,6 +1,6 @@
 title = "WYGIWYH"
 kind = "Home"
-about = "Track your money by months instead of budgets: accounts in many currencies, transactions, recurring entries, installments, and clear monthly views of what you have."
+about = "Track your money by months instead of budgets: accounts in many currencies, transactions, recurring entries, installments, and clear monthly views of what you have. The idea is to use what you earn this month for this month, and save the rest. It also tracks dollar-cost averaging for investments."
 note = "It is two containers that belong together: WYGIWYH and its database. Sign in with the email address you give and the password from this group's settings (ADMIN_PASSWORD)."
 show = ["ADMIN_PASSWORD"]
 maker = "Herculino Trotta"

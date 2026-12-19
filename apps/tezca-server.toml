@@ -1,6 +1,6 @@
 title = "Tezca"
 kind = "Files"
-about = "A sync server for Obsidian: live, end-to-end encrypted sync between your devices, and shared folders you edit together in real time, with the Tezca plugin."
+about = "A sync server for Obsidian: live, end-to-end encrypted sync between your devices, and shared folders you edit together in real time, with the Tezca plugin. Changes appear on other devices as you type, along with other people's cursors. Notes, images, PDFs and other files sync, plus Obsidian's settings, themes and plugins if you want, and the server never sees your notes."
 note = "Install the Tezca plugin in Obsidian and point it at this server's address and port 8258."
 maker = "alexjsp"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Plex Auto Languages"
 kind = "Media"
-about = "Sets the audio and subtitle language of the next TV episodes in Plex to the ones picked for the episode being watched, for each user."
+about = "Sets the audio and subtitle language of the next TV episodes in Plex to the ones picked for the episode being watched, for each user. Choices are kept per show, so one series can play in Korean with English subtitles and another in French. Your global Plex settings and those of other users stay untouched."
 note = "Signs in to your Plex server with its token."
 maker = "JourneyDocker"
 licence = "MIT"

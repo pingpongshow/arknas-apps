@@ -1,6 +1,6 @@
 title = "Chromium"
 kind = "Server"
-about = "The Chromium web browser, in a window in the browser, to browse from the server."
+about = "The Chromium web browser, in a window in the browser, to browse from the server. Chromium is the open-source base of Google Chrome, so most sites work as they do in Chrome. Running it on the server gives you a browser with its own sessions that you can reach from any device. Downloads stay on the server."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Chromium"
 packer = "LinuxServer.io"

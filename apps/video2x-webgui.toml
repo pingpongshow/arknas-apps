@@ -1,6 +1,6 @@
 title = "Video2X WebGUI"
 kind = "Media"
-about = "A web page for Video2X: AI upscaling (Real-ESRGAN, Real-CUGAN, Anime4K) and frame interpolation (RIFE) of videos on your graphics card."
+about = "A web page for Video2X: AI upscaling (Real-ESRGAN, Real-CUGAN, Anime4K) and frame interpolation (RIFE) of videos on your graphics card. Every Video2X option is in the browser, and whole folders can be processed unattended. Work can be shared across several graphics cards."
 note = "Needs a graphics card with Vulkan; for Nvidia, the Nvidia driver plugin."
 maker = "sognix"
 licence = "AGPL-3.0"

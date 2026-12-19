@@ -1,6 +1,6 @@
 title = "Engram"
 kind = "Media"
-about = "Rips DVDs and Blu-rays with MakeMKV, identifies films and TV episodes, matches episodes by subtitles and files them into your library, with a live web dashboard."
+about = "Rips DVDs and Blu-rays with MakeMKV, identifies films and TV episodes, matches episodes by subtitles and files them into your library, with a live web dashboard. It starts by itself when a disc goes in and tells series from films with TMDB and TheDiscDB. Episodes are matched by transcribing the audio, and uncertain matches wait for you to review."
 note = "Needs an optical drive; set the drive below (usually /dev/sr0). Its docs run it privileged for full drive control; this uses only the drive, so eject may not work. MakeMKV needs a licence key or the free beta key."
 maker = "jsakkos"
 licence = "AGPL-3.0"

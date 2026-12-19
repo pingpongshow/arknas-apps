@@ -1,6 +1,6 @@
 title = "Print Handy"
 kind = "Home"
-about = "A print helper for 3D printers of many brands: send a model link or STL/3MF through Discord, Telegram, Matrix or its web page and it slices, prints and tracks the job, with a bundled Spoolman."
+about = "A print helper for 3D printers of many brands: send a model link or STL/3MF through Discord, Telegram, Matrix or its web page and it slices, prints and tracks the job, with a bundled Spoolman. It guides colours, copies and bed fit, then keeps you posted while the printer works. You can also ask in plain words what filament is loaded or what a print will cost."
 note = "Set the web page login in the first-run walkthrough."
 maker = "catduckgnaf"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "SPT server"
 kind = "Games"
-about = "The server for SPT (C# edition), the single-player Escape from Tarkov mod; it works with the Fika co-op mod when that is added."
+about = "The server for SPT (C Sharp edition), the single-player Escape from Tarkov mod. It answers the modified game client, so you can play the game's raids, quests and progression offline on your own server. With the Fika mod added, friends can join the same raids for co-op play."
 note = "Its SPT version must match the players' ones. Set the advertised address to this server's address. Needs a copy of Escape from Tarkov for each player."
 maker = "SP-Tushonka"
 licence = "CC BY-NC-SA 4.0"

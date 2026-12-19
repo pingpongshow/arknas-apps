@@ -1,6 +1,6 @@
 title = "Homepage"
 kind = "Server"
-about = "A fast start page for your programs and services, with live widgets for more than 100 of them, set in YAML files."
+about = "A fast start page for your programs and services, with live widgets for more than 100 of them, set in YAML files. It also has bookmarks, weather, quick search and container status. Requests to your services go through the server, so API keys are never shown in the browser, and it comes in over 40 languages."
 note = "Change it in the YAML files in its folder; they are made at the first start. If you open it by another address, add it to Allowed addresses."
 maker = "Homepage"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Smart Garage"
 kind = "Home"
-about = "Vehicle management: maintenance, fuel analytics, expenses, documents and reminders, with optional German fuel prices and single sign-on."
+about = "Vehicle management: maintenance, fuel analytics, expenses, documents and reminders, with optional German fuel prices and single sign-on. Each vehicle has a profile with photos and specs, a service log with parts, and due dates for inspections. Service history and receipts stay on your own server instead of in a cloud app."
 maker = "flizzy27"
 note = "The first account to register becomes the admin."
 licence = "MIT"

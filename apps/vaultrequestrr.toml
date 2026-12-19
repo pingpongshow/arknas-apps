@@ -1,6 +1,6 @@
 title = "VaultRequestrr"
 kind = "Media"
-about = "A Discord bot that requests films and shows through Seerr; people sign in with Plex once, so requests go under their own account."
+about = "A Discord bot that requests films and shows through Seerr; people sign in with Plex once, so requests go under their own account. This keeps each person's quotas and limits working without an admin typing in Discord IDs. Handy for families and friend groups who share a Plex server."
 note = "Needs Seerr and a Discord bot of your own."
 show = ["WEB_PASSWORD"]
 maker = "vancityactivist"

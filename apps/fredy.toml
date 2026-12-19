@@ -1,6 +1,6 @@
 title = "Fredy"
 kind = "Home"
-about = "Watches German property sites such as ImmoScout24, Immowelt, Kleinanzeigen and WG-Gesucht for new flats and houses matching your searches, and notifies you by Telegram, email, Slack, ntfy and more."
+about = "Watches property sites in Germany and other European countries, such as ImmoScout24, Immowelt, Kleinanzeigen, WG-Gesucht, idealista and Funda, for new flats and houses matching your searches. New listings reach you by Telegram, email, Slack, ntfy, Discord and more. The same flat on several sites reaches you once, and searches are set up in a web page."
 note = "Sign in with admin / admin on first open and change it."
 maker = "orangecoding"
 licence = "Apache-2.0"

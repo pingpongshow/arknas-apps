@@ -1,6 +1,6 @@
 title = "prefetcharr"
 kind = "Media"
-about = "prefetcharr watches what is played on Jellyfin, Emby or Plex and has Sonarr fetch the next episodes of that show just in time."
+about = "prefetcharr watches what is played on Jellyfin, Emby or Plex and has Sonarr fetch the next episodes of that show just in time. You set how many episodes ahead it should keep ready. When no seasons are left, it has Sonarr watch the show for new ones, so you only store what people actually watch."
 note = "Its starting config.toml in its own folder holds the values given at install; more settings are in that file."
 maker = "p-hueber"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Missing Trailer Downloader for Plex"
 kind = "Media"
-about = "Finds movies and shows in your Plex libraries that have no trailer and downloads one from YouTube with yt-dlp, on a schedule, with a web page for settings and runs."
+about = "Finds movies and shows in your Plex libraries that have no trailer and downloads one from YouTube with yt-dlp, on a schedule, with a web page for settings and runs. Trailers are saved the way Plex expects and the items are refreshed so Plex picks them up. You can skip genres such as concerts or shorts, and it can watch Plex for new items as they arrive."
 note = "Set its password on the first visit to its page, then enter your Plex address and token. The media folder must be the same one Plex uses, mounted at /data like the Plex app. A YouTube cookies.txt can go in its cookies folder. The project states no licence."
 maker = "netplexflix"
 licence = "No licence given"

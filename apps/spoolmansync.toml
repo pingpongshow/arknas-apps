@@ -1,6 +1,6 @@
 title = "SpoolmanSync"
 kind = "Home"
-about = "Links Bambu Lab and Creality printers to Spoolman: tracks filament use per print, matches spools to trays, and warns before a spool runs out."
+about = "Links Bambu Lab and Creality printers to Spoolman: tracks filament use per print, matches spools to trays, and warns before a spool runs out. It knows which spool sits in each AMS or CFS slot, takes off the filament used after every print and watches the humidity of the units. It works with filament of any brand and needs no YAML editing."
 note = "It is two containers that belong together: SpoolmanSync and its own Home Assistant with the printer connectors. Enter your Spoolman address and add your printers in its settings."
 maker = "gibz104"
 licence = "MIT"

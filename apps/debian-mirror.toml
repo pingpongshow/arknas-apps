@@ -1,6 +1,6 @@
 title = "Debian Mirror"
 kind = "Server"
-about = "A local mirror of Debian's package repositories, made with apt-mirror and served by Apache, so your machines install and update from your own network."
+about = "A local mirror of Debian's package repositories, made with apt-mirror and served by Apache, so your machines install and update from your own network. You choose which repositories and parts to copy, and it refreshes the mirror every night. Useful when you run many Debian machines or want installs to work without the internet."
 note = "Choose the repositories in mirror.list in its settings folder, then restart it; it updates every night at 01:00. The first sync of stable main contrib non-free needs about 200 GB. Point apt at http://this-server:980/debian. The project states no licence."
 maker = "apt-mirror"
 packer = "ich777"

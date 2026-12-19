@@ -1,6 +1,6 @@
 title = "Quickshare"
 kind = "Files"
-about = "Shares and syncs files in the browser for several users, with resumable uploads and share links."
+about = "Shares and syncs files in the browser for several users, with resumable uploads and share links. You can upload hundreds of files at once, search, move and organise folders, and share a folder with others, even without an account, also through a QR code. Each user has a role and their own space."
 note = "Sign in with the admin name and password below."
 show = ["DEFAULTADMINPWD"]
 maker = "Quickshare"

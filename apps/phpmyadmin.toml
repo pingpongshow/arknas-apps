@@ -1,6 +1,6 @@
 title = "phpMyAdmin"
 kind = "Server"
-about = "Manages MySQL and MariaDB databases in the browser: tables, queries, users, import and export."
+about = "Manages MySQL and MariaDB databases in the browser: tables, queries, users, import and export. You can browse and edit rows, run SQL, change table layouts and manage user rights. It is a long-standing, widely used tool for anyone who keeps a MySQL or MariaDB database."
 note = "Sign in with the address, name and password of a database server."
 maker = "phpMyAdmin"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "MQTT Exporter"
 kind = "Home"
-about = "Reads the messages of devices on an MQTT broker, such as Zigbee2MQTT and Tasmota sensors, and gives them to Prometheus as numbers."
+about = "Reads the messages of devices on an MQTT broker, such as Zigbee2MQTT and Tasmota sensors, and gives them to Prometheus as numbers. Every numeric value it sees becomes a metric with no per-device setup. It also handles Shelly, ESPHome, Z-Wave JS UI and Meshtastic, so you can graph sensor history in Grafana."
 note = "It has no page; Prometheus reads it at port 9000."
 maker = "mqtt-exporter"
 licence = "MIT"

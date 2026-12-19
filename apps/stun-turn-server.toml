@@ -1,6 +1,6 @@
 title = "STUN and TURN server"
 kind = "Server"
-about = "A STUN and TURN server (coturn) for video calls through firewalls, such as Nextcloud Talk, which makes its own certificate and secret."
+about = "A STUN and TURN server (coturn) for video calls through firewalls, such as Nextcloud Talk, which makes its own certificate and secret. When two people cannot connect directly, it passes their audio and video along so the call still works. Everything it needs is created on its own at the first start."
 note = "Enter this server's address with port 5349 and the secret below in Nextcloud Talk's settings. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk."
 maker = "coturn"
 packer = "ich777"

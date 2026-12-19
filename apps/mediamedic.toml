@@ -1,6 +1,6 @@
 title = "MediaMedic"
 kind = "Media"
-about = "A Discord-driven repair helper for Radarr and Sonarr: trusted users report a corrupt, wrong or poor-quality file in Discord, and it searches for a replacement and tracks the fix."
+about = "A Discord-driven repair helper for Radarr and Sonarr: trusted users report a corrupt, wrong or poor-quality file in Discord, and it searches for a replacement and tracks the fix. Users can report a film, an episode or a whole season, and must confirm the exact file before anything is removed. The bad release is blocklisted, and Discord shows progress through download and import."
 note = "Open its page to connect Discord, Radarr and Sonarr."
 maker = "BMJ812"
 licence = "Zlib"

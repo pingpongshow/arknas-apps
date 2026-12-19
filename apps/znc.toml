@@ -1,6 +1,6 @@
 title = "ZNC"
 kind = "Server"
-about = "Stays on IRC for you, keeps what was said while you were away, and lets several devices share one connection."
+about = "Stays on IRC for you, keeps what was said while you were away, and lets several devices share one connection. Your IRC programs connect to it instead of to the networks, so you never miss messages. Modules add features such as logging and more ways to sign in."
 note = "Sign in to its page as admin with the password admin, then change it."
 maker = "ZNC"
 packer = "LinuxServer.io"

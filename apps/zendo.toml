@@ -1,6 +1,6 @@
 title = "ZenDo"
 kind = "Home"
-about = "A minimal weekly task manager: assign tasks to days, jump to any week with a calendar or plain-language dates, tags and filters, progress, and three views."
+about = "A minimal weekly task manager: assign tasks to days, jump to any week with a calendar or plain-language dates, tags and filters, progress, and three views. The views show the week as cards, today's tasks, or all tasks of the week. It can be installed as an app on phones and computers."
 note = "Open its page. It has no sign-in, so keep it on the home network."
 maker = "rishikanthc"
 licence = "MIT"

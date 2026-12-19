@@ -1,6 +1,6 @@
 title = "SPT server with Fika"
 kind = "Games"
-about = "A server for SPT, the single-player Escape from Tarkov mod, with the Fika co-op mod, mods download and profile backups."
+about = "A server for SPT, the single-player Escape from Tarkov mod, with the Fika co-op mod, mods download and profile backups. With Fika, friends can raid together on your server. It keeps itself updated and lets you change the server files as you wish."
 note = "The server files download at first start. The SPT and Fika versions must match the players' ones. Needs a copy of Escape from Tarkov for each player."
 maker = "zhliau"
 licence = "CC BY-NC-SA 4.0"

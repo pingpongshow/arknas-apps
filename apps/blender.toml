@@ -1,6 +1,6 @@
 title = "Blender"
 kind = "Media"
-about = "Models, animates and renders in 3D, the whole Blender program shown as a window in the browser."
+about = "Models, animates and renders in 3D, the whole Blender program shown as a window in the browser. Blender covers modelling, sculpting, animation, rendering, video editing and more, and it is free and open source. Running it on the server lets you work from any computer with a browser, and a graphics card can be passed to it for faster rendering."
 note = "Its page has no password; set one with the variables below, or only use it at home. A graphics card can be added at Devices."
 maker = "Blender"
 packer = "LinuxServer.io"

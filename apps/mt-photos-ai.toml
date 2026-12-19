@@ -1,6 +1,6 @@
 title = "MT Photos AI"
 kind = "Media"
-about = "MT Photos' recognition service: text recognition (OCR), picture content recognition and search by text, for MT Photos; this build runs on the processor."
+about = "MT Photos' recognition service: text recognition (OCR), picture content recognition and search by text, for MT Photos; this build runs on the processor. It reads text in photos and works out what pictures show, so MT Photos can find images by a written description. Running it as a separate service keeps this heavy work apart from the main photo app."
 note = "In MT Photos, set the AI service to this server's address, port 8060 and the API key set here. Closed source, from its maker's own image."
 show = ["API_AUTH_KEY"]
 maker = "MT Photos"

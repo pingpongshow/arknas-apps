@@ -1,6 +1,6 @@
 title = "JellyPlex-Watched"
 kind = "Media"
-about = "Keeps what has been watched the same between Plex, Jellyfin and Emby servers, for each user, on a schedule."
+about = "Keeps what has been watched the same between Plex, Jellyfin and Emby servers, for each user, on a schedule. It matches films and episodes by file name and by database IDs, and also syncs progress and the dates you watched. Sync can go one way or both ways, between as many servers as you like."
 note = "It only reports what it would change until Dry run is set to false."
 maker = "luigi311"
 licence = "GPL-3.0"

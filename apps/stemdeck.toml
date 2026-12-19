@@ -1,6 +1,6 @@
 title = "StemDeck"
 kind = "Media"
-about = "Splits any song into stems (vocals, drums, bass, guitar, piano, other) and plays them in a multitrack player; paste a link or upload a file."
+about = "Splits any song into stems (vocals, drums, bass, guitar, piano, other) and plays them in a multitrack player; paste a link or upload a file. You can mute, solo, slow down, loop and change the key of each part, and play along with a click track or sing in a karaoke mode. It is meant for musicians who want to practise with real songs."
 maker = "StemDeck"
 licence = "AGPL-3.0"
 source = "https://github.com/stemdeckapp/stemdeck"

@@ -1,6 +1,6 @@
 title = "Sharkord"
 kind = "Server"
-about = "A small chat server for groups: text channels, voice, video and screen sharing, in the browser or its desktop app."
+about = "A small chat server for groups: text channels, voice, video and screen sharing, in the browser or its desktop app. It brings the main Discord features to your own server, with direct messages, threads, reactions and search. Roles and permissions can be set per channel; the project is still in alpha, so expect changes."
 note = "At the first start it shows a secret owner token once in its log at Docker; keep it safe, it gives full control. Port 40000 carries voice and video."
 maker = "Sharkord"
 licence = "MIT"

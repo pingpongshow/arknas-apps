@@ -1,6 +1,6 @@
 title = "tsMuxer"
 kind = "Media"
-about = "tsMuxer remuxes video and audio streams into TS, M2TS and Blu-ray folders or ISO files, in a window in the browser."
+about = "tsMuxer remuxes video and audio streams into TS, M2TS and Blu-ray folders or ISO files, in a window in the browser. It reads MKV, MP4, VOB and other files and handles H.264, VC-1 and MPEG-2 video with AAC, AC3, E-AC3 and DTS audio. Useful for making discs or files that play on Blu-ray players and TVs."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "tsMuxer"
 packer = "jlesage"

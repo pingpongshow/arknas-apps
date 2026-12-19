@@ -1,6 +1,6 @@
 title = "Technitium DNS Server"
 kind = "Server"
-about = "Answers the home network's name lookups itself, blocks ads and trackers, and can serve DHCP and local names."
+about = "Answers the home network's name lookups itself, blocks ads and trackers, and can serve DHCP and local names. It works as a recursive resolver or forwards queries through encrypted DNS, so your provider sees less of what you visit. It can also host your own zones, and everything is set from a web console in the browser."
 note = "Sign in as admin with the password below. Point your router's DNS to this server. Only one program can answer DNS on port 53."
 show = ["DNS_SERVER_ADMIN_PASSWORD"]
 maker = "Technitium"

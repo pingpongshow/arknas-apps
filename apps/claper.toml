@@ -1,6 +1,6 @@
 title = "Claper"
 kind = "Files"
-about = "Turns presentations into a live conversation: upload slides, and the audience joins from their phones to ask questions, answer polls, quizzes and forms, and react while you present."
+about = "Turns presentations into a live conversation: upload slides, and the audience joins from their phones to ask questions, answer polls, quizzes and forms, and react while you present. Listeners need no app or account to take part. It is an open alternative to Mentimeter and Slido, with no limit on attendees when you host it. It suits teachers, speakers and meetings."
 note = "It is two containers that belong together: Claper and its database. Open its page and register an account. Email is not sent from here, so account confirmation is turned off."
 maker = "ClaperCo"
 licence = "AGPL-3.0"

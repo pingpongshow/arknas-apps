@@ -1,6 +1,6 @@
 title = "AutoDate"
 kind = "Files"
-about = "Scans a folder on a schedule and reads the original dates of files inside every archive (zip, rar, 7z, tar), so you can sort by real age."
+about = "Scans a folder on a schedule and reads the original dates of files inside every archive (zip, rar, 7z, tar), so you can sort by real age. Nothing needs to be unpacked. It finds archives that look new but hold old files, and can rename them with the year of their contents or move them away."
 maker = "rcodehub"
 licence = "MIT"
 source = "https://github.com/rcodehub/AutoDate"

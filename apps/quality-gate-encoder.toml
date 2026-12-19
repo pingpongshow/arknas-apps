@@ -1,6 +1,6 @@
 title = "Quality Gate Encoder"
 kind = "Media"
-about = "Watches a Jellyfin library and adds a 720p copy beside each film and episode, so phones and remote viewers play the copy directly instead of transcoding."
+about = "Watches a Jellyfin library and adds a 720p copy beside each film and episode, so phones and remote viewers play the copy directly instead of transcoding. The original file is left untouched, and Jellyfin lists the copy as a second version of the same title rather than a duplicate. An optional Jellyfin plugin can keep chosen users on the copy and decide which titles are made first."
 note = "The source folder must be writable: a link to each copy is written beside the original. Set the copies' path to the copies folder as Jellyfin sees it. Uses an Intel GPU given below."
 maker = "GeiserX"
 licence = "GPL-3.0"

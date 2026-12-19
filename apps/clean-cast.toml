@@ -1,6 +1,6 @@
 title = "CleanCast"
 kind = "Media"
-about = "Makes an audio-only podcast RSS feed from a YouTube playlist or channel, with sponsor sections cut out, for any podcast app."
+about = "Makes an audio-only podcast RSS feed from a YouTube playlist or channel, with sponsor sections cut out, for any podcast app. Episodes are downloaded from YouTube only when you play them. It is handy for shows that are published on YouTube but that you would rather hear in a podcast player. It has no page of its own."
 note = "It has no page of its own. Feeds are at /rss/PLAYLIST-ID or /channel/CHANNEL-ID on its port; with a token set, add ?token= to them. Settings such as notifications go in properties.yml in its folder."
 show = ["TOKEN"]
 maker = "ikoyhn"

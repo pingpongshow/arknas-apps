@@ -1,6 +1,6 @@
 title = "ThunderHub"
 kind = "Server"
-about = "A web page for managing a Lightning Network node (LND): channels, payments and invoices, rebalancing, fees, forwards and on-chain funds."
+about = "A web page for managing a Lightning Network node (LND): channels, payments and invoices, rebalancing, fees, forwards and on-chain funds. It gives a clear overview of your node's balances and channel health, so you can open and close channels or adjust fees without the command line. Several nodes can be managed from one install."
 note = "It needs an LND node of yours: give the address of its gRPC port and its data folder (with tls.cert and the admin macaroon). Sign in with the password in its settings; ThunderHub replaces it in thubConfig.yaml with a hash at first start. More nodes go in that file."
 show = ["LOGIN_PASSWORD"]
 maker = "Anthony Potdevin"

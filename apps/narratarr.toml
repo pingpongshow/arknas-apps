@@ -1,6 +1,6 @@
 title = "Narratarr"
 kind = "Media"
-about = "Finds and plays free, legal audiobooks and radio shows from LibriVox and Old-Time Radio: browse by genre, typo-tolerant search, one-click downloads filed into your library, and a built-in player with chapters, speeds and a sleep timer."
+about = "Finds and plays free, legal audiobooks and radio shows from LibriVox and Old-Time Radio: browse by genre, typo-tolerant search, one-click downloads filed into your library, and a built-in player with chapters, speeds and a sleep timer. It offers more than 30,000 titles to browse by popularity, language and format. Downloads arrive tagged and sorted."
 note = "Open its page and browse; finished books go to the audiobooks folder."
 maker = "Narratarr"
 licence = "MIT"

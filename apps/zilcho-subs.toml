@@ -1,6 +1,6 @@
 title = "Zilcho Subs"
 kind = "Media"
-about = "Makes subtitles and song lyrics for your own media library: listens to the audio with a local Whisper model and writes subtitle files next to the media, with offline translation."
+about = "Makes subtitles and song lyrics for your own media library: listens to the audio with a local Whisper model and writes subtitle files next to the media, with offline translation. Jellyfin, Emby, Plex and most players pick up the files on their own. Nothing is sent to a cloud service, and graphics hardware can speed it up."
 note = "The one-time setup code for the Super Admin account is in its log. Passing /dev/dri speeds it up on Intel, AMD or NVIDIA graphics."
 maker = "zilcho-labs"
 licence = "GPL-3.0"

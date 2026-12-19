@@ -1,6 +1,6 @@
 title = "Flarum"
 kind = "Server"
-about = "A modern forum for a community, simple and fast, with many extensions."
+about = "A forum for a community, simple and fast, with many extensions. Flarum offers discussions, replies, tags and notifications with a light interface that works on phones. Extensions add features, and it can send mail through SMTP."
 note = "It is two containers that belong together: Flarum and its database. Sign in as flarum with the password flarum, then change it. Set Its address if you open it by another address."
 maker = "Flarum"
 packer = "docker-flarum"

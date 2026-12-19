@@ -1,6 +1,6 @@
 title = "Ultra Explorer"
 kind = "Files"
-about = "A file explorer for cloud storage and server folders, built on rclone: browse, copy, move and sync files between about 40 storage providers, with share links."
+about = "A file explorer for cloud storage and server folders, built on rclone. Browse, copy, move and sync files between about 40 storage providers and your own folders from one page, and make share links for others. It is closed source, with a free version and paid plans."
 note = "Closed source; a free version with paid Pro and Lifetime plans. Set the admin password here or in the browser."
 maker = "Sudo-Rahman"
 licence = "Proprietary"

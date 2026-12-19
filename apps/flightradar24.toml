@@ -1,6 +1,6 @@
 title = "Flightradar24 Feeder"
 kind = "Home"
-about = "Shares aircraft positions from your own receiver with Flightradar24, for a free business account."
+about = "Shares aircraft positions from your own receiver with Flightradar24, for a free business account. It reads the BEAST or Mode S data from another receiver container, such as ultrafeeder, and sends it to Flightradar24 with your sharing key. It works on x86 and ARM machines and can also handle UAT data in the USA."
 note = "It reads from a receiver such as ADS-B Ultrafeeder or PiAware. Get a sharing key first by running fr24feed --signup in its console at Docker, as its docs show."
 maker = "SDR Enthusiasts"
 licence = "Feeder by Flightradar24, free to use"

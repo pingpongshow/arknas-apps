@@ -1,6 +1,6 @@
 title = "Bookshelf"
 kind = "Downloads"
-about = "A revival of Readarr: manages an ebook or audiobook collection for Usenet and BitTorrent users, follows authors' new books by RSS, and grabs, sorts and renames them. This build uses Hardcover for book data."
+about = "A revival of Readarr: manages an ebook or audiobook collection for Usenet and BitTorrent users, follows authors' new books by RSS, and grabs, sorts and renames them. This build uses Hardcover for book data. It works much like Sonarr and Radarr, passing finds to your download client and filing the results. One instance handles one kind of book, so run two for ebooks and audiobooks."
 note = "Open its page, then add a root folder, a download client and indexers. One instance handles one kind, ebooks or audiobooks."
 maker = "pennydreadful"
 licence = "GPL-3.0"

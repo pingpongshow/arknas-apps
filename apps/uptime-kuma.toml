@@ -1,6 +1,6 @@
 title = "Uptime Kuma"
 kind = "Server"
-about = "Watches whether your sites, programs and devices answer, and tells you by many ways when one is down."
+about = "Watches whether your sites, programs and devices answer, and tells you by many ways when one is down. It checks websites, ports, ping, DNS, Docker containers and game servers as often as every 20 seconds. Alerts go to Telegram, Discord, email and over 90 other services, and public status pages can be shared."
 note = "The first visit to its page makes the administrator."
 maker = "Uptime Kuma"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Hikvision Doorbell"
 kind = "Home"
-about = "Connects Hikvision video doorbells and indoor stations to MQTT: rings, motion and door events go to Home Assistant, and commands such as opening the door or rejecting a call go back."
+about = "Connects Hikvision video doorbells and indoor stations to MQTT: rings, motion and door events go to Home Assistant, and commands such as opening the door or rejecting a call go back. It talks to the devices directly on your home network, with no cloud or Hik-Connect account. Events arrive at once, also on models where the usual web commands are limited."
 note = "The doorbells are given as JSON, as in its docs: name, ip, username and password for each."
 maker = "pergolafabio"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Yopass"
 kind = "Server"
-about = "Shares passwords, files and other secrets as one-time links: the secret is encrypted in the browser, kept only in memory, and deleted after it is read or expires."
+about = "Shares passwords, files and other secrets as one-time links: the secret is encrypted in the browser, kept only in memory, and deleted after it is read or expires. The key is never stored with the secret, so the server cannot read it. Use it instead of putting passwords in email or chat; no accounts are needed."
 note = "It is two containers that belong together: Yopass and an in-memory store, so secrets are gone after a restart. Its docs mean it to be reached through a reverse proxy with HTTPS."
 maker = "jhaals"
 licence = "Apache-2.0"

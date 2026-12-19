@@ -1,6 +1,6 @@
 title = "Postiz"
 kind = "Server"
-about = "Plans and schedules posts for many social networks from one calendar, with teams, comments, previews, analytics and an AI helper."
+about = "Plans and schedules posts for many social networks from one calendar, with teams, comments, previews, analytics and an AI helper. Networks include X, LinkedIn, Facebook, Instagram, Mastodon, Bluesky and Reddit among others. It also has a public API and works with automation tools such as n8n and Make."
 note = "It is six containers that belong together: Postiz, its database and cache, and a Temporal workflow server with its own database and search. Make your account at the first visit. Each network needs an app and its keys from that network's developer site, set as variables of the postiz container; see the docs."
 maker = "Gitroom"
 licence = "AGPL-3.0"

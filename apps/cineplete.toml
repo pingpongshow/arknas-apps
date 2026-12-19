@@ -1,6 +1,6 @@
 title = "CinePlete"
 kind = "Media"
-about = "Scans your Plex, Jellyfin or Emby film library and shows what is missing from collections, directors and actors, plus metadata problems, with charts."
+about = "Scans your Plex, Jellyfin or Emby film library and shows what is missing from collections, directors and actors, plus metadata problems, with charts. It points out gaps in franchises, films by directors you collect and popular films by actors already in your library. It also suggests classics and picks based on your taste. Missing titles can be sent to Radarr."
 note = "Set the media server and a TMDB key on its Config page."
 maker = "sdblepas"
 licence = "MIT"

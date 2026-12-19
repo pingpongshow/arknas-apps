@@ -1,6 +1,6 @@
 title = "Clockspan"
 kind = "Home"
-about = "A one-page focus sheet for getting through a workday with ADHD: a punch-style timeclock that works out when lunch is due and when the day ends, with a short task list."
+about = "A one-page focus sheet for getting through a workday with ADHD: a punch-style timeclock that works out when lunch is due and when the day ends, with a short task list. The page also holds the day's meetings, a focus timer that logs what you did and a look back that sets the plan next to what happened. Alarms warn as deadlines near, every day is saved, and history rolls days up into weeks, months and quarters."
 maker = "geransmith"
 licence = "MIT"
 source = "https://github.com/geransmith/clockspan"

@@ -1,6 +1,6 @@
 title = "speedrr"
 kind = "Downloads"
-about = "Changes the upload and download limits of torrent clients on its own: lowers them while Plex, Jellyfin or Emby stream, and follows a time schedule."
+about = "Changes the upload and download limits of torrent clients on its own: lowers them while Plex, Jellyfin or Emby stream, and follows a time schedule. It watches one or more media servers, Tautulli included, and works with qBittorrent and Transmission. With several clients, the bandwidth is split between them by how many torrents each is moving. Useful on a home line with a small upload speed."
 note = "Its starting config.yaml has your qBittorrent and fixed speed limits; add media servers, schedules and more clients there, then restart it."
 maker = "itschasa"
 licence = "GPL-3.0"

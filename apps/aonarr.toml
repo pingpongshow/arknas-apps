@@ -1,6 +1,6 @@
 title = "AoNarr"
 kind = "Downloads"
-about = "One media manager for every library the arr apps split up: films, shows, anime, music, books, audiobooks, comics, games and adult content, searching your indexers and sending releases to your download clients."
+about = "One media manager for every library the arr apps split up: films, shows, anime, music, books, audiobooks, comics, games and adult content, searching your indexers and sending releases to your download clients. It does the job of Sonarr, Radarr, Lidarr, Readarr, Prowlarr, Bazarr and Whisparr in one app. Quality profiles can be tuned, and family members get accounts with read access to their libraries."
 note = "Open its page to make the administrator, then add root folders under /media and your download clients. Its download client must save to the folder mounted at /downloads."
 maker = "aon082910"
 licence = "MIT"

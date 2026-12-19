@@ -1,6 +1,6 @@
 title = "jfa-go"
 kind = "Media"
-about = "jfa-go manages users of Jellyfin and Emby: invite links that make accounts, password resets, expiry, notices by mail, Discord, Telegram or Matrix, and a page for users."
+about = "Manages the users of a Jellyfin or Emby server, starting with invite links that let people make their own accounts. Invites can apply profiles with library access and other settings, limit uses or time, and set account expiry. Users can reset passwords and edit their details on their own page, and jfa-go can reach them by mail, Discord, Telegram or Matrix with notices and announcements."
 note = "Set it up at the first visit with your Jellyfin or Emby address and an administrator's name and password."
 maker = "hrfee"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Restreamer"
 kind = "Media"
-about = "Takes a video stream from a camera or OBS and sends it live to YouTube, Twitch and other places at once, with its own player page."
+about = "Takes a video stream from a camera or OBS and sends it live to YouTube, Twitch and other places at once, with its own player page. A wizard helps set up sources, and it handles several inputs and outputs over RTMP, SRT and other protocols. You can also embed the stream on your own website."
 note = "The first visit to its page makes the account."
 maker = "datarhei"
 licence = "Apache-2.0"

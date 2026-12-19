@@ -1,6 +1,6 @@
 title = "OpenFAN Service"
 kind = "Server"
-about = "Automatic fan control for the OpenFAN USB controller: make fan curves on a web page and drive them from disk, CPU or other temperatures, with fail-safe behaviour."
+about = "Automatic fan control for the OpenFAN USB controller: make fan curves on a web page and drive them from disk, CPU or other temperatures. Temperatures can also come from scripts, files or other programs. If a sensor fails or goes stale, its fans run at full speed and you get a warning or notification, and history graphs show temperature and fan speed."
 note = "Needs an OpenFAN controller on USB at /dev/ttyACM0. Add a Linux hwmon sensor source on its page for CPU, NVMe and disk temperatures. Sign in with the password in its settings. The project states no licence."
 show = ["OPENFAN_PASSWORD"]
 maker = "SasaKaranovic"

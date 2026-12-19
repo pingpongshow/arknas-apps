@@ -1,6 +1,6 @@
 title = "DumbWhois"
 kind = "Server"
-about = "Looks up WHOIS, IP address and ASN details in one search box, with tidy results."
+about = "Looks up WHOIS, IP address and ASN details in one search box, with tidy results. It tells by itself whether you typed a domain, an address or an AS number. IP lookups show location and fall back to other free services when one fails, and IPv6 works too."
 note = "Its page has no password. Lookups use free public services."
 maker = "DumbWare"
 licence = "GPL-3.0"

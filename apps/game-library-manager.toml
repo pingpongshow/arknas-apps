@@ -1,6 +1,6 @@
 title = "Game Library Manager"
 kind = "Games"
-about = "A video game collection manager for physical and digital games on every console and PC, with cover art and details from IGDB, SteamGridDB, Steam and ScreenScraper."
+about = "A video game collection manager for physical and digital games on every console and PC, with cover art and details from IGDB, SteamGridDB, Steam and ScreenScraper. It adds CSV import, statistics, a wishlist and a list of games you lent out. The interface is in English and Spanish."
 note = "Set a login user and password unless it stays on a network you trust."
 show = ["AUTH_PASSWORD"]
 maker = "dodert"

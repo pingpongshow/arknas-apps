@@ -1,6 +1,6 @@
 title = "VERT"
 kind = "Files"
-about = "Converts images, audio and documents in your browser with WebAssembly, so files stay on your device: drag files in, pick a format, download the results."
+about = "Converts images, audio and documents in your browser with WebAssembly, so files stay on your device: drag files in, pick a format, download the results. It supports over 250 file formats with no size limits. Video conversion can use a vertd server of your own."
 note = "Conversion happens in the browser. The prebuilt image has its settings fixed at build time: video conversion, if you choose it, goes to VERT's own server."
 maker = "VERT-sh"
 licence = "AGPL-3.0"

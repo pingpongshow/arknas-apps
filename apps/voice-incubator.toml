@@ -1,6 +1,6 @@
 title = "Voice Incubator"
 kind = "Home"
-about = "The Open Home Foundation's experimental local voice assistant for Home Assistant: speech recognition, text-to-speech, command matching and satellites, with a Wyoming endpoint."
+about = "The Open Home Foundation's experimental local voice assistant for Home Assistant: speech recognition, text-to-speech, command matching and satellites, with a Wyoming endpoint. You make your own commands or start from a library for lights, timers, music, weather and more. It hears and speaks English."
 note = "Uses host networking, which its docs need to find satellites by mDNS; its page is on port 8099 and Wyoming on 10800. Its page has no sign-in and can run Home Assistant actions."
 maker = "Open Home Foundation"
 licence = "Apache-2.0"

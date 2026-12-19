@@ -1,6 +1,6 @@
 title = "Letopis"
 kind = "Games"
-about = "An idle civilisation simulation that runs on its own: a few Stone Age families grow through nine ages while you watch and read the chronicle."
+about = "An idle civilisation simulation that runs on its own: a few Stone Age families grow through nine ages while you watch and read the chronicle. With nobody pressing a button, they discover fire, farming, writing, kingdoms, steam and finally rockets to Mars. The world keeps living on your server, and you can look in from a browser, the TV or an Android app."
 maker = "leppermesiah"
 licence = "MIT"
 source = "https://github.com/leppermesiah/letopis"

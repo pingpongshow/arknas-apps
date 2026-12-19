@@ -1,6 +1,6 @@
 title = "PocketLog"
 kind = "Home"
-about = "A household budget book as a phone web app: log income and spending, with categories, tags, recurring entries, reports and CSV import."
+about = "A household budget book as a phone web app: log income and spending, with categories, tags, recurring entries, reports and CSV import. It also has savings goals and budgets per category. It installs to the home screen on phones and computers, makes no outside connections, and has an API for automation."
 note = "The first visit asks for the first admin account; the password needs 12 characters with upper and lower case, a number and a symbol."
 maker = "anym001"
 licence = "AGPL-3.0"

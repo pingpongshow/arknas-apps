@@ -1,6 +1,6 @@
 title = "My Cloud"
 kind = "Files"
-about = "A light file-sharing platform in the spirit of Nextcloud with no database: several users, a fast web file browser with previews, and share links."
+about = "A light file-sharing platform in the spirit of Nextcloud with no database: several users, a fast web file browser with previews, and share links. Files stay as ordinary files on disk, so other tools and backups can reach them directly. Each user gets a home folder with an optional quota, and uploads work by drag and drop. It suits households with modest amounts of files."
 note = "Create the admin account on first open."
 maker = "evilgenius79"
 licence = "MIT"

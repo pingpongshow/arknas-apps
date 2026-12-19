@@ -1,6 +1,6 @@
 title = "rTorrent with Flood"
 kind = "Downloads"
-about = "The rTorrent download client with Flood, a modern web page to run it."
+about = "The rTorrent download client with Flood, a modern web page to run it. Flood shows your torrents with speeds and progress, lets you add, sort and tag them, and works well on phones. rTorrent handles large numbers of torrents with little memory, which suits long-term seeding."
 note = "Make the Flood account at the first visit and connect it to rTorrent. The RPC password is in the log at the first start."
 maker = "jesec"
 packer = "hotio"

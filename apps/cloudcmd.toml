@@ -1,6 +1,6 @@
 title = "Cloud Commander"
 kind = "Files"
-about = "A file manager with two panels in the browser, with an editor and a console."
+about = "A file manager with two panels in the browser, with an editor and a console. Copy, move, rename and delete files between the two panels much like in a classic desktop commander. It can view images and text, pack and unpack archives, and its console runs commands right on the files you manage."
 note = "Its console runs commands inside the container. Set a password at Config in its page, or only use it at home."
 maker = "Cloud Commander"
 licence = "MIT"

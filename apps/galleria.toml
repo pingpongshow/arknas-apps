@@ -1,6 +1,6 @@
 title = "Galleria"
 kind = "Media"
-about = "A photo and video portfolio: organise albums, publish a gallery, share private media and manage users, with video processing built in."
+about = "A photo and video portfolio: organise albums, publish a gallery, share private media and manage users, with video processing built in. Everything is managed from the browser, and the gallery can be public while some media stays private. It suits photographers and families who want their own gallery site."
 note = "The first visit makes the administrator, so open it straight away. Upload photos in the admin panel at /admin and publish albums when ready."
 maker = "BuiltByTed"
 licence = "GPL-3.0"

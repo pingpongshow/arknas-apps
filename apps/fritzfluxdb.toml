@@ -1,6 +1,6 @@
 title = "fritzFluxDB"
 kind = "Home"
-about = "Collects a FRITZ!Box's line, Wi-Fi, VPN, call, smart-home and router data and writes it to InfluxDB or QuestDB, with Grafana dashboards included."
+about = "Collects a FRITZ!Box's line, Wi-Fi, VPN, call, smart-home and router data and writes it to InfluxDB or QuestDB, with Grafana dashboards included. It also records the call list, router log, network hosts and system statistics. The ready-made dashboards give a long-term view of how your connection and home network behave."
 note = "Needs a FRITZ!Box user with TR-064 access and an InfluxDB or QuestDB server."
 maker = "Gill-Bates"
 licence = "MIT"

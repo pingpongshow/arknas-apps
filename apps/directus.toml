@@ -1,6 +1,6 @@
 title = "Directus"
 kind = "Server"
-about = "Turns a database into an interface and a page to edit it, for web sites and apps (a headless CMS)."
+about = "Turns a database into an interface and a page to edit it, for web sites and apps (a headless CMS). It wraps a SQL database with REST and GraphQL interfaces and a visual studio where people edit content without writing code. Fine-grained access rules decide who sees and changes what, and AI agents can work with the data through its MCP server."
 note = "Sign in with the address and password below. It keeps its data in SQLite here; other databases can be set with variables. It is free for persons and companies with less than 5 million dollars a year."
 show = ["ADMIN_PASSWORD"]
 maker = "Monospace"

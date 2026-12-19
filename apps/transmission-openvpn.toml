@@ -1,6 +1,6 @@
 title = "Transmission with VPN"
 kind = "Downloads"
-about = "Loads files with BitTorrent, only through your VPN provider, and stops when the VPN is down."
+about = "Loads files with BitTorrent, only through your VPN provider, and stops when the VPN is down. It pairs Transmission with OpenVPN and has built-in settings for many popular VPN providers. Your real address stays hidden from peers, and Transmission's web page works as usual."
 note = "It may change its own network settings, to build the VPN. Its page is only reached from the network you give under Home network."
 maker = "haugene"
 licence = "GPL-3.0"

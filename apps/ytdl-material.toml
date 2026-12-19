@@ -1,6 +1,6 @@
 title = "YoutubeDL-Material"
 kind = "Downloads"
-about = "Downloads videos and music from YouTube and other sites with yt-dlp, with subscriptions to channels and playlists, a player, and users."
+about = "Downloads videos and music from YouTube and other sites with yt-dlp, with subscriptions to channels and playlists, a player, and users. Paste a link to download, or subscribe and new uploads arrive on their own. Everything goes into a library you can watch from any browser."
 maker = "voc0der"
 licence = "MIT"
 source = "https://github.com/voc0der/ytdl-material"

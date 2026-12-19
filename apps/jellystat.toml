@@ -1,6 +1,6 @@
 title = "Jellystat"
 kind = "Media"
-about = "Shows who watched what on Jellyfin, and when, with statistics for libraries and people."
+about = "Shows who watched what on Jellyfin, and when, with statistics for libraries and people. It logs every session, so you get a full watch history and an overview of each user's activity. Library items are synced on their own, and its data can be backed up and restored."
 note = "It is two containers that belong together: Jellystat and its database. The first visit to its page makes the account and asks for Jellyfin's address and an API key."
 maker = "Jellystat"
 licence = "MIT"

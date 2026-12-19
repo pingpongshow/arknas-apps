@@ -1,6 +1,6 @@
 title = "Pictaria Server"
 kind = "Media"
-about = "Photo intelligence for your Immich library: explore, enrich, curate and automate your collection."
+about = "Photo intelligence for your Immich library: explore, enrich, curate and automate your collection. Insights show photos per year, trips, people and places, and AI can tag photos with a local model or a cloud service. Smart Albums keep real Immich albums up to date from saved searches, and it can also choose what a Pictaria Frame shows."
 note = "Needs Immich and an Immich API key."
 show = ["APP_PASSWORD"]
 maker = "Pictaria"

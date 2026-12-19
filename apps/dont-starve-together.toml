@@ -1,6 +1,6 @@
 title = "Don't Starve Together server"
 kind = "Games"
-about = "A server for Don't Starve Together, the survival game with friends, with or without caves."
+about = "A server for Don't Starve Together, the survival game with friends, with or without caves. Your group's world keeps running on the server, so players can join and leave without the host being online. The game files come through Steam's server tools, and it needs a cluster token from your Klei account."
 note = "After the first start, put your cluster_token.txt from Klei's site into token/Cluster_1 in its folder, then restart it. The game files are downloaded at the first start and can be large; that start takes a while."
 maker = "Klei Entertainment"
 packer = "docker-steamcmd-server"

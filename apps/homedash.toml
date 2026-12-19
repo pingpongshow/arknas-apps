@@ -1,6 +1,6 @@
 title = "HomeDash"
 kind = "Home"
-about = "A dense Home Assistant dashboard for wall-mounted screens: live entity states, a layout you arrange, chores, photos, and views for kids and phones."
+about = "A dense Home Assistant dashboard for wall-mounted screens: live entity states, a layout you arrange, chores, photos, and views for kids and phones. It fits a lot of information on one screen, and you change the layout in an edit mode. Its settings, chores and photos are kept on the server."
 note = "Open its page, press the gear, and enter Home Assistant's address and a long-lived access token. Home Assistant must allow this page's address in cors_allowed_origins."
 maker = "tjindarr"
 licence = "MIT"

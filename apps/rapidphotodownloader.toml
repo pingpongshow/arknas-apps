@@ -1,6 +1,6 @@
 title = "Rapid Photo Downloader"
 kind = "Media"
-about = "Copies photos and videos from cards and folders into a tidy folder tree, renaming them by date and backing them up, in a window in the browser."
+about = "Copies photos and videos from cards and folders into a tidy folder tree, renaming them by date and backing them up, in a window in the browser. You choose how folders and file names are built, and it can make a second copy as it imports. It is handy for photographers who move many shoots onto a server."
 note = "Its page has no password."
 maker = "Damon Lynch"
 packer = "ich777"

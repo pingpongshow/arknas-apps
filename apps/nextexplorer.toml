@@ -1,6 +1,6 @@
 title = "nextExplorer"
 kind = "Files"
-about = "A file manager in the browser for your shares, with previews, search, editing, sharing links and users."
+about = "A file manager in the browser for your shares, with previews, search, editing, sharing links and users. It shows thumbnails and plays images, videos and PDFs, and searches both file names and file contents. Shares can be read-only or editable, and there are users, groups and optional single sign-on."
 note = "The first visit to its page makes the administrator."
 maker = "nextExplorer"
 licence = "MIT"

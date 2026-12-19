@@ -1,6 +1,6 @@
 title = "MetaMagic"
 kind = "Media"
-about = "A Plex library manager with a full GUI: Kometa-style collections, overlays and metadata with per-item control and mass edits, no YAML needed."
+about = "A Plex library manager with a full GUI: Kometa-style collections, overlays and metadata with per-item control and mass edits, no YAML needed. Posters and backgrounds can come from TMDb, MediUX or ThePosterDB, and collections can be built by franchise or studio. Missing films and seasons can be requested from Radarr and Sonarr."
 note = "Make the admin account on first open, then sign in to Plex."
 maker = "drxen00"
 licence = "MIT"

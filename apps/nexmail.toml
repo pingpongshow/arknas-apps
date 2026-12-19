@@ -1,6 +1,6 @@
 title = "nexmail"
 kind = "Home"
-about = "A web mail client that brings several IMAP mailboxes together, with tasks and tags, in one container with one SQLite file."
+about = "A web mail client that brings several IMAP mailboxes together, with tasks and tags, in one container with one SQLite file. It reads, writes, searches, sorts, schedules and prints mail and can answer while you are away. It also keeps a calendar and address books in sync with iCloud or Google, and should feel familiar to anyone who knows Outlook."
 note = "The first visit makes the operator account and asks for the setup code set below."
 show = ["NEXMAIL_SETUP_TOKEN"]
 maker = "DerKezorm"

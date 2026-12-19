@@ -1,6 +1,6 @@
 title = "Globalping probe"
 kind = "Server"
-about = "Joins the Globalping network as a probe, so that people anywhere can run ping, traceroute, DNS and HTTP tests from your location."
+about = "Joins the Globalping network as a probe, so that people anywhere can run ping, traceroute, DNS and HTTP tests from your location. Globalping is a free service built on probes hosted by its community. Hosting one helps others measure the internet from your region, using very little of your bandwidth."
 note = "Uses the host's network, as its docs require. An adoption token from a Globalping account ties the probe to it and earns credits."
 maker = "jsDelivr"
 licence = "ISC"

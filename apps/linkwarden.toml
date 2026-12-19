@@ -1,6 +1,6 @@
 title = "Linkwarden"
 kind = "Files"
-about = "Collects and keeps your bookmarks for good: it saves a screenshot, PDF and readable copy of each page, with collections, tags, full-text search and sharing with others."
+about = "Collects and keeps your bookmarks for good: it saves a screenshot, PDF and readable copy of each page, so they last even if the site goes away. Links go into collections with tags and full-text search, and you can read and highlight them later. Collections can be shared with others for working together, and browser add-ons and phone apps make saving easy."
 note = "It is three containers that belong together: Linkwarden, its database and a search engine. Open its page and register; the first account is the admin. If you open it by another address than this server's, change Its address."
 maker = "Linkwarden"
 licence = "AGPL-3.0"

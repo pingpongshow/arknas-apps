@@ -1,6 +1,6 @@
 title = "Roadlog"
 kind = "Home"
-about = "Tracks fuel, charging and other costs of your vehicles, with consumption and price figures per car, reminders for service and receipts."
+about = "Tracks fuel, charging and other costs of your vehicles, with consumption and price figures per car, reminders for service and receipts. A dashboard shows trends across all your vehicles, and it can link with EVCC for home solar charging of electric cars. Several people can share it with their own accounts."
 note = "Sign in with admin@roadlog.local and roadlog, then change the password straight away. Only the first account can sign up by itself; add the others under Settings, Users."
 maker = "stomko11"
 licence = "MIT"

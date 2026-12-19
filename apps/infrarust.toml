@@ -1,6 +1,6 @@
 title = "Infrarust"
 kind = "Games"
-about = "A Minecraft proxy: players join on one address, and it sends each to the right server by the domain name they typed, with a web dashboard and plugins."
+about = "A Minecraft proxy: players join on one address, and it sends each to the right server by the domain name they typed, with a web dashboard and plugins. One port can serve many Minecraft servers, and servers running in containers can be found on their own. It also has rate limits, IP filters and bans, and plugins can wake a sleeping server or queue players."
 note = "Add a file per server under config/servers in its folder, with its domains and address, and restart it. The key for its web page is in config/infrarust.toml."
 maker = "Shadowner"
 licence = "AGPL-3.0"

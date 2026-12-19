@@ -1,6 +1,6 @@
 title = "Sara"
 kind = "Server"
-about = "An AI companion and coding partner on your own server: chat, memory, a planner, coding projects with sandboxes, photos and voice, using Ollama or your own AI provider."
+about = "An AI companion and coding partner on your own server: chat, memory, a planner, coding projects with sandboxes, photos and voice, using Ollama or your own AI provider. It works with local models and cloud services, and asks before running tools. The companion personality can be tuned or switched off, and there are apps for Android and iPhone."
 note = "Sign in with the one-time setup code from its log on first open."
 maker = "farena-ai"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Kometa Overlay Reset"
 kind = "Media"
-about = "Removes the overlays Kometa put on the posters of a Plex library, restoring the originals from Kometa's folders, TMDb or Plex."
+about = "Removes the overlays Kometa put on the posters of a Plex library, restoring the originals from Kometa's folders, TMDb or Plex. Use it when overlays went wrong or you want to stop using them. It runs once over the library and then stops."
 note = "It runs once over the library and stops. Settings can also go in a .env file in its folder."
 maker = "Kometa"
 licence = "MIT"

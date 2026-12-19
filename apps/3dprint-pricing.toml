@@ -1,6 +1,6 @@
 title = "3D Print Pricing"
 kind = "Home"
-about = "A cost price calculator and stock list for a 3D-print business: filament, parts, printer wear and energy, with orders, customers, invoices and Spoolman sync."
+about = "A cost price calculator and stock list for a 3D-print business: filament, parts, printer wear and energy, with orders, customers, invoices and Spoolman sync. It works out what each print really costs, keeps track of filament stock, and turns customer orders into invoices. It is usable from a phone or a desk."
 note = "Make the first account with the setup code in its settings. Sign in with a password on your own network; passkeys need HTTPS and a domain name. The interface is in Dutch and English. The project states no licence."
 maker = "Flux76HQ"
 licence = "No licence given"

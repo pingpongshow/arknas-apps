@@ -1,6 +1,6 @@
 title = "Orbia"
 kind = "Server"
-about = "A fast link launcher: save your favourite links and open any of them in three keystrokes."
+about = "A fast link launcher: save your favourite links and open any of them in three keystrokes. Short codes on the dashboard open fixed links, look up tickets or run searches on other sites. A bookmark library searches titles, addresses, descriptions and notes, with tag filters. It is made for one person."
 note = "On the first visit, choose a password of at least 12 characters. The project states no licence."
 maker = "Ranitzky"
 licence = "No licence given"

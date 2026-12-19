@@ -1,6 +1,6 @@
 title = "Kibana"
 kind = "Server"
-about = "Searches and shows what Elasticsearch keeps, with dashboards, charts and a view of logs."
+about = "Searches and shows what Elasticsearch keeps, with dashboards, charts and a view of logs. You can query and filter your data, build visualisations, and manage the Elasticsearch cluster from the same page. It is the usual front end for anyone collecting logs or metrics into Elasticsearch."
 note = "The first visit to its page asks for a token from Elasticsearch: open Elasticsearch's console and run bin/elasticsearch-create-enrollment-token -s kibana. Its image has no tag that moves with new versions; keep it at the same version as Elasticsearch."
 maker = "Elastic"
 licence = "AGPL-3.0"

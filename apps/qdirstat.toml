@@ -1,6 +1,6 @@
 title = "QDirStat"
 kind = "Files"
-about = "Shows what fills your disks, as a tree and a map of blocks, in a window in the browser."
+about = "Shows what fills your disks, as a tree and a map of blocks, in a window in the browser. You can sort folders by size, spot large or forgotten files at a glance and clean them up from the same window. It helps when a share or disk is filling up and you do not know why."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "QDirStat"
 packer = "jlesage"

@@ -1,6 +1,6 @@
 title = "wanderer"
 kind = "Home"
-about = "Keep your hiking, cycling and running trails: upload GPX, FIT or KML tracks, plan routes on the map, log trips, and share lists with others."
+about = "Keeps your hiking, cycling and running trails in one searchable catalogue. Upload GPX, FIT or KML tracks or draw new routes on the map, add details and photos, and log your trips. Filters and search help you find a trail again, custom lists keep them in order, and you can share trails with other people and explore theirs."
 note = "It is three containers that belong together: wanderer, its database and its search. Make your account at the first visit. Route planning and place search use the public OpenStreetMap services by default."
 maker = "Flomp"
 licence = "AGPL-3.0"

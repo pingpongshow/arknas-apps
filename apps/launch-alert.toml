@@ -1,6 +1,6 @@
 title = "Launch Alert"
 kind = "Home"
-about = "Sends rocket launch reminders to your phones and computers through ntfy, about 30 minutes before launches that have a livestream, with a watch link."
+about = "Sends rocket launch reminders to your phones and computers through ntfy, about 30 minutes before launches that have a livestream, with a watch link. Launch times and streams come from The Space Devs Launch Library. It runs quietly in the background, so you never miss a launch you would like to watch."
 note = "Choose a private, hard-to-guess ntfy topic and subscribe to it in the ntfy app."
 maker = "hmallen"
 licence = "MIT"

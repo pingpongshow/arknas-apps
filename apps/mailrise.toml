@@ -1,6 +1,6 @@
 title = "Mailrise"
 kind = "Server"
-about = "Mailrise is a mail server for the home network that turns the mails it gets into Apprise notices, so devices that can only send mail can notify any of Apprise's services."
+about = "Mailrise is a mail server for the home network that turns the mails it gets into Apprise notices, so devices that can only send mail can notify any of Apprise's services. Old software, cameras, Linux servers and smart devices can then reach over 60 services such as Matrix, Nextcloud, phone push apps or a desktop. Different addresses can lead to different services."
 note = "Mail to notify@mailrise.xyz goes to the Apprise address given at install; more senders and addresses go into mailrise.conf in its own folder."
 maker = "YoRyan"
 licence = "MIT"

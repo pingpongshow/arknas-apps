@@ -1,6 +1,6 @@
 title = "Firefly III Data Importer"
 kind = "Home"
-about = "Brings bank statements from CSV files and banking services into Firefly III."
+about = "Brings bank statements from CSV files and banking services into Firefly III. It runs apart from Firefly III and sends the transactions in through its API. Bank connections go through third-party data providers, some of them free, and CSV imports can be saved as reusable settings."
 note = "Make a personal access token in Firefly III at Options, Profile, OAuth, and give it here."
 maker = "Firefly III"
 licence = "AGPL-3.0"

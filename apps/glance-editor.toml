@@ -1,6 +1,6 @@
 title = "Glance Editor"
 kind = "Server"
-about = "Your Glance dashboard and a no-code editor for it in one container: build pages, columns and widgets, pick a theme, icons and a background, all in the browser."
+about = "Your Glance dashboard and a no-code editor for it in one container: build pages, columns and widgets, pick a theme, icons and a background, all in the browser. You see the result before it goes live, with no YAML to write. The editor saves Glance's own settings file, so the dashboard stays a plain Glance dashboard."
 note = "The Docker containers widget is left out, as it needs Docker's socket."
 maker = "gcarstoiu"
 licence = "GPL-3.0"

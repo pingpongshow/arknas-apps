@@ -1,6 +1,6 @@
 title = "VehicleVault"
 kind = "Home"
-about = "Keeps the records of your vehicles: fuel and charging, maintenance on distance and time intervals, tyres, trips, documents and the total cost of ownership, with receipt scanning by AI, Home Assistant sensors and several users and drivers."
+about = "Keeps the records of your vehicles: fuel and charging, maintenance on distance and time intervals, tyres, trips, documents and the total cost of ownership. AI can read fuel receipts and repair invoices for you. It offers Home Assistant sensors and supports several users and drivers."
 note = "Open its page and register; the first account becomes the administrator."
 maker = "TeeCodeDev"
 licence = "MIT"

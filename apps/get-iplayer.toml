@@ -1,6 +1,6 @@
 title = "get_iplayer"
 kind = "Downloads"
-about = "Records the BBC iPlayer TV and radio shows you list, by schedule, like a video recorder."
+about = "Records the BBC iPlayer TV and radio shows you list, by schedule, like a video recorder. You save searches for programmes, and new episodes are fetched as they become available. You can then watch them when you like and on devices that cannot stream iPlayer."
 note = "It has no page; shows are listed by name or programme id below. BBC iPlayer works only from the UK."
 maker = "get_iplayer"
 packer = "binhex"

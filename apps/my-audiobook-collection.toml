@@ -1,6 +1,6 @@
 title = "My Audiobook Collection"
 kind = "Media"
-about = "Keeps an audiobook collection in order by genre, author, series and book: writes MP3 tags, looks up missing details at Google Books, converts m4b and ogg to MP3 and plays books with a saved place per user."
+about = "Keeps an audiobook collection in order by genre, author, series and book: writes MP3 tags, looks up missing details at Google Books, converts m4b and ogg to MP3 and plays books with a saved place per user. Tags are written into the files themselves, so other players see them too. Each chapter of an m4b becomes its own track during conversion."
 note = "The first visit asks you to make an administrator. The audiobooks folder is read and written, so tags can be saved. Sending anonymous use figures to its author is turned off here."
 maker = "Starf0x"
 licence = "MIT"

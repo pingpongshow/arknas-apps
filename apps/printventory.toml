@@ -1,6 +1,6 @@
 title = "Printventory"
 kind = "Files"
-about = "A library for 3D print files (STL, 3MF, STEP) with previews, tags and collections, plus an inventory of filament and printed things."
+about = "A library for 3D print files (STL, 3MF, STEP) with previews, tags and collections, plus an inventory of filament and printed things. It scans your folders on its own, makes thumbnails and finds duplicate files. Designers can be recorded for each model, and the catalogue can be backed up and restored."
 maker = "TechJeeper"
 licence = "MIT"
 source = "https://github.com/TechJeeper/Printventory"

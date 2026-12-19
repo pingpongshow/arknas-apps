@@ -1,6 +1,6 @@
 title = "MediaRoulette"
 kind = "Media"
-about = "Can't decide what to watch? Randomly picks from your Plex films, shows or both, with filters for genre, rating and more."
+about = "Can't decide what to watch? Randomly picks from your Plex films, shows or both, with filters for genre, rating and more. Picks you like can go on a watchlist, which can be exported. It signs in through Plex and is most helpful with large libraries where scrolling gets tiring."
 note = "Connect your Plex server on its page."
 maker = "KelTech-Services"
 licence = "MIT"

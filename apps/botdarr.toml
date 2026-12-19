@@ -1,6 +1,6 @@
 title = "Botdarr"
 kind = "Media"
-about = "Botdarr is a chat bot for Radarr, Sonarr and Lidarr: search and add films, shows and music, and see downloads, from Telegram, Discord, Matrix or Slack."
+about = "Botdarr is a chat bot for Radarr, Sonarr and Lidarr: search and add films, shows and music, and see downloads, from Telegram, Discord, Matrix or Slack. You can add titles by search or by their database ID and see what is downloading. It is handy for sharing requests with friends or family without giving them access to the arr apps themselves."
 note = "Set up here for Telegram and Radarr; Sonarr, Lidarr and other chats take more variables, as its docs say."
 maker = "shayaantx"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Rewindarr"
 kind = "Media"
-about = "A yearly rewind for Plex and Jellyfin, in the style of Spotify Wrapped: viewing stories, a dashboard, live activity, history and emailed newsletters, using statistics from Tautulli or Tracearr and requests from Seerr."
+about = "A yearly rewind for Plex and Jellyfin, in the style of Spotify Wrapped: viewing stories, a dashboard, live activity, history and emailed newsletters, using statistics from Tautulli or Tracearr and requests from Seerr. Each viewer sees their own habits and favourites, and you choose which pages are for everyone and which only for admins."
 note = "Open its page and connect Tautulli or Tracearr; viewers sign in with their Plex or Jellyfin account. The first history read can take a while."
 maker = "RaunoT"
 licence = "GPL-3.0"

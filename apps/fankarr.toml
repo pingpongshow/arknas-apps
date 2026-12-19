@@ -1,6 +1,6 @@
 title = "FanKarr"
 kind = "Downloads"
-about = "A download manager for the Fankai catalogue (Kai and Yabai fan edits), in the style of Radarr and Sonarr: sends releases to your torrent client in one click and sorts them into your library."
+about = "A download manager for the Fankai catalogue (Kai and Yabai fan edits), in the style of Radarr and Sonarr: sends releases to your torrent client in one click and sorts them into your library. You can fetch one episode, a season or a whole series, and watch for new episodes. Each download is followed from start to import. The interface is in French."
 note = "Make your account on its page at first start. The project states no licence."
 maker = "Masutayunikon"
 licence = "No licence given"

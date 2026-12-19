@@ -1,6 +1,6 @@
 title = "Actual Sync"
 kind = "Home"
-about = "Runs bank syncs of Actual Budget on a schedule, for one or more budgets and servers, with a dashboard, history, alerts for missed scheduled payments, and notices."
+about = "Runs bank syncs of Actual Budget on a schedule, for one or more budgets and servers, with a dashboard, history, alerts for missed scheduled payments, and notices. It saves you from pressing sync by hand, so your accounts stay current. Health checks and a sync history show when something went wrong."
 note = "Its starting config.json has one budget from the values given at install; more budgets, schedules and notices go into config.json in its config folder."
 maker = "agigante80"
 licence = "MIT"

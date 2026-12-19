@@ -1,6 +1,6 @@
 title = "Floppy"
 kind = "Media"
-about = "One log for everything you watch, read, play and listen to: films, shows, music, podcasts, books, games, board games and comics, with play history from Plex, Jellyfin, Emby and Last.fm, recaps, lists and imports from many services."
+about = "One log for everything you watch, read, play and listen to: films, shows, music, podcasts, books, games, board games and comics. Play history fills in from Plex, Jellyfin, Emby, Pocket Casts and Last.fm, and you can import from many services. It shows what to pick up next, keeps lists, and gives a yearly recap of how you spent your time."
 note = "It is two containers that belong together: Floppy and a cache. Open its page and make an account."
 maker = "dannyvfilms"
 licence = "AGPL-3.0"

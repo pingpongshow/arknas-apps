@@ -1,6 +1,6 @@
 title = "Batcharr"
 kind = "Media"
-about = "Requests films and shows in bulk to Radarr and Sonarr: import lists, pasted titles or TXT, CSV and JSON files, review the matches, then send them."
+about = "Requests films and shows in bulk to Radarr and Sonarr: import lists, pasted titles or TXT, CSV and JSON files, review the matches, then send them. Instead of adding titles one at a time, you give it a mixed list, check what it found, skip duplicates or wrong matches, and submit only what you approve. It can also import public TMDb lists and take requests from Discord. It does not download anything itself; Radarr and Sonarr still do that."
 show = ["BATCHARR_PASSWORD"]
 maker = "BMJ812"
 licence = "Zlib"

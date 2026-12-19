@@ -1,6 +1,6 @@
 title = "Docker Socket Proxy"
 kind = "Server"
-about = "Lets other programs read Docker through a filter, so they get only the parts of Docker's API you allow instead of the whole socket."
+about = "Lets other programs read Docker through a filter, so they get only the parts of Docker's API you allow instead of the whole socket. Each part, such as containers, images or networks, is turned on or off by a setting, and anything blocked is refused. Use it for dashboards, reverse proxies and monitors that only need to watch Docker."
 note = "It can control Docker on this server. No web page. Anyone who can reach port 2375 gets what is allowed here; by default only reading, no changes. Keep the port off the internet."
 maker = "Tecnativa"
 licence = "Apache-2.0"

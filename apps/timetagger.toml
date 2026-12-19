@@ -1,6 +1,6 @@
 title = "TimeTagger"
 kind = "Home"
-about = "Time tracking on an interactive timeline: record what you work on with #tags, see days, weeks and years at a glance, get reports per tag and export them, and keep using it offline."
+about = "Time tracking on an interactive timeline: record what you work on with tags, see days, weeks and years at a glance, get reports per tag and export them, and keep using it offline. Reports come as PDF or CSV, and you can set daily, weekly or monthly targets. It is aimed at individuals and freelancers."
 note = "Sign-in needs a line of the form name:hash; make one at timetagger.app/cred and paste it into Sign-in below. Several lines can be joined with commas."
 maker = "Almar Klein"
 licence = "GPL-3.0"

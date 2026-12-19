@@ -1,6 +1,6 @@
 title = "PosterView"
 kind = "Media"
-about = "Manages the artwork of Plex, Jellyfin and Emby: browse libraries and collections and replace posters, backgrounds and logos from several artwork sources."
+about = "Manages the artwork of Plex, Jellyfin and Emby: browse libraries and collections and replace posters, backgrounds and logos from several artwork sources. Sources include ThePosterDB, Fanart.tv, TheTVDB, AniList and MediUX, and it also handles manga and book covers. Every change is remembered, so a bad pick is one click to undo."
 note = "Sign in as admin with the password set here."
 show = ["POSTERVIEW_PASSWORD"]
 maker = "bamcel"

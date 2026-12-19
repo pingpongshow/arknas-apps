@@ -1,6 +1,6 @@
 title = "Ardour"
 kind = "Media"
-about = "Ardour, a digital audio workstation for recording, editing and mixing, in a window in the browser."
+about = "Ardour, a digital audio workstation for recording, editing and mixing, in a window in the browser. It handles multitrack audio and MIDI, with plugins, automation and a full mixer. Running it on the server lets you work on a session from any computer, as a free alternative to commercial studio software."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Ardour"
 packer = "LinuxServer.io"

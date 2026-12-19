@@ -1,6 +1,6 @@
 title = "Proxy Server"
 kind = "Downloads"
-about = "An HTTP/HTTPS and SOCKS5 proxy with sign-in, meant to run behind a VPN container so other devices can use its connection."
+about = "An HTTP/HTTPS and SOCKS5 proxy with sign-in, meant to run behind a VPN container so other devices can use its connection. Point a browser or app on another machine at it and that program's traffic leaves through the VPN, while the rest of the device keeps its normal connection."
 note = "Clients sign in with the names and passwords set here. The project states no licence."
 show = ["HTTP_PROXY_PWD", "SOCKS5_PROXY_PWD"]
 maker = "ich777"

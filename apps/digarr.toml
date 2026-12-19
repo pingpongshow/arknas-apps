@@ -1,6 +1,6 @@
 title = "Digarr"
 kind = "Media"
-about = "Music discovery for your library: suggests artists and albums from your listening history or a mood, lets you preview them, and sends what you approve to Lidarr."
+about = "Music discovery for your library: suggests artists and albums from your listening history or a mood, lets you preview them, and sends what you approve to Lidarr. Picks can also go to slskd or into a playlist, and Lidarr is optional. It uses an AI provider of your choice, local or online, to make the suggestions."
 note = "Needs an AI provider, local or online. The first account becomes admin. Keep the encryption key: without it saved sign-ins cannot be read."
 maker = "iuliandita"
 licence = "MIT"

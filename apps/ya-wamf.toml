@@ -1,6 +1,6 @@
 title = "YA-WAMF"
 kind = "Home"
-about = "Identifies the birds in Frigate camera events with local models, keeps photographs and visit history, matches BirdNET-Go calls, and offers an explorer, video analysis, favourites and an optional read-only public view."
+about = "Identifies the birds in Frigate camera events with local models, keeps photographs and visit history, and matches BirdNET-Go calls. An explorer, video analysis and favourites help you look back at who came to your feeder. An optional read-only public view lets you share the sightings with others."
 note = "Needs Frigate with bird detection and an MQTT broker. Open its page, create the owner password and test the connections, then pick a model under Settings, Identifying birds."
 maker = "Jellman86"
 licence = "MIT"

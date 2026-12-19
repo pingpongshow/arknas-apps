@@ -1,6 +1,6 @@
 title = "Vector"
 kind = "Server"
-about = "Collects logs and measurements, changes them, and sends them on, such as to Loki or Elasticsearch."
+about = "Collects logs and measurements, changes them, and sends them on, such as to Loki or Elasticsearch. It can read from files, Docker, syslog and many other sources, and filter, parse or enrich the data on the way. One program can replace several separate log shippers and agents."
 note = "It does nothing before you write its file vector.yaml into its folder. Ports on which it should receive data have to be added."
 maker = "Datadog"
 licence = "MPL-2.0"

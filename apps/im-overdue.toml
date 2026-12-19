@@ -1,6 +1,6 @@
 title = "I'm Overdue"
 kind = "Home"
-about = "A personal time account: imports calendar evidence, records working time and leave, and shows overtime balances and reports. Single-user."
+about = "A personal time account: imports calendar evidence, records working time and leave, and shows overtime balances and reports. Single-user. You can compare exports from your calendar, Slack and GitHub with the hours you enter yourself, without the app connecting to those services. It has week and month views, templates and a balance with payouts and corrections, in English and German."
 note = "Sign in with the password set here."
 show = ["IM_OVERDUE_PASSWORD"]
 maker = "ill-yes"

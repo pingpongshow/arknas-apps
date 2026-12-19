@@ -1,6 +1,6 @@
 title = "PeaNUT"
 kind = "Server"
-about = "Shows the state of your UPS on a page and in charts: battery, load and time left, from a NUT server."
+about = "Shows the state of your UPS on a page and in charts: battery, load and time left, from a NUT server. It can watch several UPS units, run their commands and switch single outlets where the driver allows. Readings can go to InfluxDB for Grafana or to Prometheus, and it offers widgets for the Homepage dashboard."
 note = "Add ArkNAS's own NUT server on its page: this server's address and port 3493, with UPS sharing turned on in ArkNAS."
 show = ["WEB_PASSWORD"]
 maker = "PeaNUT"

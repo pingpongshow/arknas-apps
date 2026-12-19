@@ -1,6 +1,6 @@
 title = "NZBHydra 2"
 kind = "Downloads"
-about = "Searches several Usenet indexers at once, for you and for programs such as Sonarr and Radarr."
+about = "Searches several Usenet indexers at once, for you and for programs such as Sonarr and Radarr. Results from all indexers, and from torrent trackers through Jackett, are merged, filtered and cleared of duplicates. It understands IMDb, TMDB and TVDB IDs and can send results straight to NZBGet or SABnzbd."
 source = "https://github.com/theotherp/nzbhydra2"
 
 [app]

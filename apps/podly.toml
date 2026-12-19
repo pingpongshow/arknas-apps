@@ -1,6 +1,6 @@
 title = "Podly"
 kind = "Media"
-about = "Removes ads from podcasts: it downloads each episode you request, transcribes it with Whisper, has a language model mark the ad segments, cuts them out and serves the clean episode in a feed for your podcast app."
+about = "Removes ads from podcasts: it downloads each episode you request, transcribes it with Whisper, has a language model mark the ad segments, cuts them out and serves the clean episode in a feed for your podcast app. You keep using the podcast app you like. The language model can be a hosted service or one you run yourself."
 note = "Open its Config page and add a language model, such as an OpenAI key or another provider. Sign in with the admin name and password set below."
 maker = "Podly Pure Podcasts"
 licence = "MIT"

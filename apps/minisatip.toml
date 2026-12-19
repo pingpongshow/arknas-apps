@@ -1,6 +1,6 @@
 title = "minisatip"
 kind = "Media"
-about = "Shares DVB-S, DVB-C and DVB-T tuners in this server over the network as a SAT>IP server."
+about = "Shares DVB-S, DVB-C and DVB-T tuners in this server over the network as a SAT>IP server. Several viewers can watch from one tuner at once when the channels share a transponder. Tvheadend, DVBViewer, VLC and SAT>IP apps on phones can use it to watch and record live TV."
 note = "It needs a TV tuner in the server. Players find it by its discovery port."
 maker = "minisatip"
 packer = "LinuxServer.io"

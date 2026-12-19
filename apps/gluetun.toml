@@ -1,6 +1,6 @@
 title = "Gluetun"
 kind = "Downloads"
-about = "Connects to your VPN provider, so that other containers can go to the internet only through it."
+about = "Connects to your VPN provider, so that other containers can go to the internet only through it. It supports many providers, such as Mullvad, NordVPN, ProtonVPN and AirVPN, over WireGuard or OpenVPN. A built-in firewall blocks traffic if the VPN drops, and it can forward ports for download programs."
 note = "Other containers use it by setting their network to container:gluetun; their ports are then given here. Without the VPN they have no internet."
 maker = "Quentin McGaw"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Element"
 kind = "Server"
-about = "The Matrix chat app as a web page of your own, for Synapse or any other Matrix server."
+about = "The Matrix chat app as a web page of your own, for Synapse or any other Matrix server. It offers group and direct chats, rooms, file sharing, and voice and video calls, with end-to-end encryption. It works in current Chrome, Firefox, Edge and Safari."
 note = "It asks for the server at sign-in. A default server can be set in config.json; see its docs."
 maker = "Element"
 licence = "AGPL-3.0"

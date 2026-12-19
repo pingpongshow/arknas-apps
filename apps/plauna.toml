@@ -1,6 +1,6 @@
 title = "Plauna"
 kind = "Home"
-about = "Sorts your email into your own categories by learning from examples, reading from IMAP mailboxes or mbox files and moving new mail into folders."
+about = "Sorts your email into your own categories by learning from examples, reading from IMAP mailboxes or mbox files and moving new mail into folders. You decide how many categories there are, it handles several languages and several mail accounts, and shows statistics about your mail. All its data stays on your server."
 note = "Its page has no password. It keeps your mail's text and headers in its folder, not attachments."
 maker = "ozangulle"
 licence = "EUPL-1.2"

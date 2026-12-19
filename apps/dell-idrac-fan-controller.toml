@@ -1,6 +1,6 @@
 title = "Dell iDRAC Fan Controller"
 kind = "Server"
-about = "Holds the fans of a Dell PowerEdge at a quiet speed over IPMI, and gives control back to the server when the processor gets hot."
+about = "Holds the fans of a Dell PowerEdge at a quiet speed over IPMI, and gives control back to the server when the processor gets hot. It checks the temperature at a set interval and switches between your fixed speed and Dell's own fan control. It makes a rack server in a home much quieter, but only works with iDRAC firmware that still accepts the needed commands."
 note = "It has no page. Turn on IPMI over LAN in the iDRAC first. Untested here; watch the temperatures after starting it."
 maker = "Dell iDRAC fan controller"
 licence = "AGPL-3.0"

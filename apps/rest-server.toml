@@ -1,6 +1,6 @@
 title = "restic REST Server"
 kind = "Files"
-about = "A place on this server where restic and Backrest on other computers keep their backups, over http."
+about = "A place on this server where restic and Backrest on other computers keep their backups, over http. Each user can get a private folder, and it can be set to only add backups so a hacked computer cannot erase old ones. It is a simple, fast target for restic backups of laptops and other servers."
 note = "Add a user in its console at Docker with create_user and a name; restic then uses rest:http://name:password@this-server:8000/name."
 maker = "restic"
 licence = "BSD-2-Clause"

@@ -1,6 +1,6 @@
 title = "Bambu Controller"
 kind = "Home"
-about = "Monitors and controls Bambu Lab 3D printers in LAN-only mode with no cloud or account: live camera, print control, file library and timelapses."
+about = "Monitors and controls Bambu Lab 3D printers in LAN-only mode with no cloud or account: live camera, print control, file library and timelapses. It shows temperatures, progress, AMS trays and alerts, and can skip single objects mid-print. Lights, fans, speed and heating can be controlled from its page."
 note = "Uses host networking, which its docs need to find printers; its page is on port 8080. Printers must be in LAN-only mode."
 maker = "mrquentin"
 licence = "MIT"

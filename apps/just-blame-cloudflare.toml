@@ -1,6 +1,6 @@
 title = "Just Blame Cloudflare"
 kind = "Server"
-about = "A maintenance page for your sites that looks like a Cloudflare outage, with the browser and host working and Cloudflare at fault."
+about = "A maintenance page for your sites that looks like a Cloudflare outage, with the browser and host working and Cloudflare at fault. It copies the real error page, fills in the host name and time, and guesses the nearest Cloudflare city. Every address on the site gets the page, and Cloudflare itself is not needed."
 maker = "theodorecharles"
 licence = "MIT"
 source = "https://github.com/theodorecharles/JustBlameCloudflare"

@@ -1,6 +1,6 @@
 title = "webtrees"
 kind = "Home"
-about = "Builds your family tree together online, with sources, pictures, charts and reports, and reads GEDCOM files."
+about = "Builds your family tree together online, with sources, pictures, charts and reports, and reads GEDCOM files. Several family members can work on the same tree at once, and privacy rules decide who sees what. Pedigree, fan, descendant and relationship charts help explore the tree, and GEDCOM export keeps it usable in desktop genealogy programs."
 note = "The first visit to its page runs the setup; choose SQLite, then make the administrator."
 maker = "webtrees"
 packer = "docker-webtrees"

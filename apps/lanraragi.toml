@@ -1,6 +1,6 @@
 title = "LANraragi"
 kind = "Media"
-about = "Keeps and shows your comics and manga archives, with tags, search and a reader in the browser."
+about = "Keeps and shows your comics and manga archives, with tags, search and a reader in the browser. Files stay in their zip, rar or other archive format, and plugins can fetch tags and other details for you. It can sort archives into categories and serves them to reading apps through OPDS."
 note = "Sign in to change settings with the password kamui, then change it."
 maker = "LANraragi"
 licence = "MIT"

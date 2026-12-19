@@ -1,6 +1,6 @@
 title = "WatchSense"
 kind = "Media"
-about = "Suggests TV series to watch next from your own viewing history and an AI model of your choice; imports history from Netflix, Trakt and others."
+about = "Suggests TV series to watch next from your own viewing history and an AI model of your choice. It imports what you watched from Netflix, Prime Video, Stremio and Trakt, adds details from TMDB, and asks a cloud or local AI model for ideas. Your likes, dislikes and finished or dropped series feed back into the next suggestions."
 note = "Needs a TMDB key and an AI model; its page walks you through setup."
 maker = "peppeg"
 licence = "MIT"

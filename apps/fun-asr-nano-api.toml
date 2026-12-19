@@ -1,6 +1,6 @@
 title = "Fun-ASR-Nano API"
 kind = "Server"
-about = "An OpenAI-compatible speech-to-text API with Fun-ASR-Nano (800M, FunAudioLLM): 31 languages, Chinese dialects and hotwords."
+about = "An OpenAI-compatible speech-to-text API with Fun-ASR-Nano (800M, FunAudioLLM): 31 languages, Chinese dialects and hotwords. It adds punctuation, splits long audio by voice activity and can tell speakers apart. Programs that talk to OpenAI's transcription API can use it instead."
 note = "Needs an Nvidia card and the Nvidia driver plugin. It has no page and no key; programs use its OpenAI-style API on port 8274, so keep it on your own network. The model downloads at first start. Unofficial: not made by the model's makers. The project states no licence."
 maker = "hsiang-han"
 licence = "No licence given"

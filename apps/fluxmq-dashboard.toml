@@ -1,6 +1,6 @@
 title = "FluxMQ Dashboard"
 kind = "Server"
-about = "A web dashboard for a FluxMQ message broker: live message and traffic charts, connected and offline sessions, subscriptions and broker details."
+about = "A web dashboard for a FluxMQ message broker: live message and traffic charts, connected and offline sessions, subscriptions and broker details. FluxMQ handles MQTT and AMQP, with durable queues shared between them. The dashboard helps you see what the broker and its clients are doing at a glance."
 note = "Needs a FluxMQ broker; give it the broker's admin API address. Its page is at /dashboard."
 maker = "Abstract Machines"
 licence = "Apache-2.0"

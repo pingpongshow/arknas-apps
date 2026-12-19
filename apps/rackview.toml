@@ -1,6 +1,6 @@
 title = "RackView"
 kind = "Server"
-about = "Documents server racks and home networks: devices by rack unit with front and rear view, port-to-port cables, a network map, IP addresses and backups."
+about = "Documents server racks and home networks: devices by rack unit with front and rear view, port-to-port cables, a network map, IP addresses and backups. It also tracks VLANs, power outlets and warranty dates, and can print QR labels for your devices. Everything runs in one container with its own database."
 note = "The first account becomes the admin; then turn off self-registration if it is reachable from outside. Its pages are in German and English."
 maker = "alexanderschubert"
 licence = "MIT"

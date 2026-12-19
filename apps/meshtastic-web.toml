@@ -1,6 +1,6 @@
 title = "Meshtastic Web"
 kind = "Home"
-about = "The official browser client for Meshtastic mesh radios: messages, channels, nodes on a map and radio settings, connecting to a radio over its network address."
+about = "The official browser client for Meshtastic mesh radios: messages, channels, nodes on a map and radio settings, connecting to a radio over its network address. It sends channel and direct messages and shows unread counts per conversation. It behaves like the Meshtastic phone and desktop apps, with nothing to install on the computer."
 note = "It connects to radios over their HTTP address. Connecting by USB or Bluetooth needs a Chromium browser and an HTTPS address, so put it behind a reverse proxy for that."
 maker = "Meshtastic"
 licence = "GPL-3.0"

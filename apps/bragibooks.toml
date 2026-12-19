@@ -1,6 +1,6 @@
 title = "Bragibooks"
 kind = "Media"
-about = "Tags and files audiobooks with metadata from Audible through AudiobookDB, with a web page to match and process them in batches."
+about = "Tags and files audiobooks with metadata from Audible through AudiobookDB, with a web page to match and process them in batches. It merges MP3, M4A and M4B chapter files, converts audio, cleans old tags and writes new ones. You can follow each job as it runs. It needs no account and sends no data home."
 maker = "djdembeck"
 licence = "GPL-3.0"
 source = "https://github.com/djdembeck/bragibooks"

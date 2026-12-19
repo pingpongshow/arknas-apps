@@ -1,6 +1,6 @@
 title = "Akaunting"
 kind = "Home"
-about = "Accounting for small businesses and freelancers in the browser: invoices, bills, payments, bank accounts, customers and reports."
+about = "Accounting for small businesses and freelancers in the browser: invoices, bills, payments, bank accounts, customers and reports. It keeps track of income and expenses, vendors and taxes, and can handle more than one company and currency. An app store adds extra modules."
 note = "It is two containers that belong together: Akaunting and its database. The first start sets up the company and the administrator from the answers here; sign in with that email address and password."
 show = ["ADMIN_PASSWORD"]
 maker = "Akaunting"

@@ -1,6 +1,6 @@
 title = "AutoExtract"
 kind = "Downloads"
-about = "Scans a folder on a schedule and extracts zip, rar, 7z and tar archives, including multi-part sets and archives inside archives."
+about = "Scans a folder on a schedule and extracts zip, rar, 7z and tar archives, including multi-part sets and archives inside archives. Files are unpacked into the folder the archive sits in. Afterwards the archives and junk files can be moved to a trash folder or deleted, and it can set permissions and ownership on what it unpacked."
 maker = "rcodehub"
 licence = "MIT"
 source = "https://github.com/rcodehub/AutoExtract"

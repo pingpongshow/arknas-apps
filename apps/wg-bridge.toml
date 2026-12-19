@@ -1,6 +1,6 @@
 title = "WireGuard Bridge"
 kind = "Server"
-about = "Connects to a WireGuard VPN server (IPv4, dual-stack or IPv6-only) and offers it to your devices and other programs through a SOCKS5 proxy (microsocks) and an HTTP proxy (Privoxy)."
+about = "Connects to a WireGuard VPN server (IPv4, dual-stack or IPv6-only) and offers it to your devices and other programs through a SOCKS5 proxy and an HTTP proxy. Programs that point at a proxy then reach the internet through the VPN, without running a VPN themselves. Traffic is forced through the tunnel, so nothing leaks if the VPN drops."
 note = "It has no page. Put your WireGuard .conf file in its folder, then restart it. Traffic is forced through the tunnel unless tunnel enforcement is turned off. The proxies have no password; only the networks set here may use them. The project states no licence."
 maker = "Mainfrezzer"
 licence = "No licence given"

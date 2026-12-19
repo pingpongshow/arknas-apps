@@ -1,6 +1,6 @@
 title = "Voyager"
 kind = "Home"
-about = "A mobile-first web client for Lemmy, the federated link aggregator: browse communities, vote, comment and post from any browser, installable as an app on phones."
+about = "A mobile-first web client for Lemmy, the federated link aggregator: browse communities, vote, comment and post from any browser, installable as an app on phones. It supports several accounts, messages, swipe gestures and saved posts. It works well on computers too."
 note = "Open its page on a phone or computer and sign in to your Lemmy server. It keeps nothing on this server."
 maker = "aeharding"
 licence = "AGPL-3.0"

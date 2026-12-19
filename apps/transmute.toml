@@ -1,6 +1,6 @@
 title = "Transmute"
 kind = "Files"
-about = "Converts images, video, audio, documents, spreadsheets, subtitles and fonts on your own server, with no size limits."
+about = "Converts images, video, audio, documents, spreadsheets, subtitles and fonts on your own server, with no size limits. Files never leave your server and get no watermarks. It can also compress supported files to make them smaller, and it supports single sign-on with providers such as Authentik."
 maker = "Transmute"
 licence = "MIT"
 source = "https://github.com/transmute-app/transmute"

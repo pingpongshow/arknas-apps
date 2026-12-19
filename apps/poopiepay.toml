@@ -1,6 +1,6 @@
 title = "PoopiePay"
 kind = "Home"
-about = "A minimal UPI QR code generator: enter an amount and remark to make a payment QR code for your saved UPI ID."
+about = "A minimal UPI QR code generator: enter an amount and remark to make a payment QR code for your saved UPI ID. It remembers your UPI ID and last remark, so at a counter you only type the amount. It is small and quick, for shops and people taking UPI payments in India."
 note = "For India's UPI payments."
 maker = "akshaybhandare"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Filmhound"
 kind = "Media"
-about = "Film and TV recommendations built from your own Plex library, ratings and watch history, with Letterboxd and Trakt; a list to browse, never automatic downloads, and each pick says why."
+about = "Film and TV recommendations built from your own Plex library, ratings and watch history, with Letterboxd and Trakt. Each pick says why it was chosen, and one click sends it to Radarr, Sonarr or Seerr; nothing is ever requested automatically. You can filter by genre, decade, rating and more, rate what you watched, and see gaps in your collections."
 note = "A setup walkthrough connects Plex and asks for a free TMDB key."
 maker = "ShadeRF"
 licence = "AGPL-3.0"

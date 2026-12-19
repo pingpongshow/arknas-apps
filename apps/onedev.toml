@@ -1,6 +1,6 @@
 title = "OneDev"
 kind = "Server"
-about = "Git server with code search and review, issues and boards, packages and CI/CD pipelines, all in one program."
+about = "Git server with code search and review, issues and boards, packages and CI/CD pipelines, all in one program. Code search understands symbols, so you can jump to where something is defined or used in any commit. It suits a person or a team that wants one place for code, planning and builds."
 note = "Make the administrator at the first visit. Build jobs need a OneDev agent; this runs without the Docker socket, so add an agent on another machine for CI."
 maker = "OneDev"
 licence = "MIT"

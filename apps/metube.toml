@@ -1,6 +1,6 @@
 title = "MeTube"
 kind = "Downloads"
-about = "Saves videos and music from YouTube and many other sites, from a link that you paste."
+about = "Saves videos and music from YouTube and many other sites, from a link that you paste. Single videos, whole playlists or entire channels can be fetched, with subtitles and thumbnails. You can subscribe to channels so new uploads download by themselves, and choose the quality, format and folder for each download."
 licence = "AGPL-3.0"
 source = "https://github.com/alexta69/metube"
 

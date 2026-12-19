@@ -1,6 +1,6 @@
 title = "Fast Music Remover"
 kind = "Media"
-about = "Removes music, sound effects and noise from videos and audio, leaving the speech, in about a tenth of the source's length."
+about = "Removes music, sound effects and noise from videos and audio, leaving the speech, in about a tenth of the source's length. It is used from a simple web page. Handy for interviews, lectures and talks with distracting background music."
 maker = "omeryusufyagci"
 licence = "MIT"
 source = "https://github.com/omeryusufyagci/fast-music-remover"

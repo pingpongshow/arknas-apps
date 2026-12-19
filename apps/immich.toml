@@ -1,6 +1,6 @@
 title = "Immich"
 kind = "Media"
-about = "Keeps the photos and videos of your phones, finds people and places in them, and shows them in albums."
+about = "Keeps the photos and videos of your phones, finds people and places in them, and shows them in albums. Its phone apps back up new pictures automatically, and you can search by face, place, object or date. It supports several users, shared albums, a map and memories, as a private replacement for cloud photo services."
 note = "It is four containers that belong together."
 maker = "Immich"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Weaviate"
 kind = "Server"
-about = "A vector database for AI programs: it keeps objects with their embeddings and searches them by meaning, by keywords or both."
+about = "A vector database for AI programs: it keeps objects with their embeddings and searches them by meaning, by keywords or both. It is used for retrieval-augmented generation, semantic and image search, recommendations, chatbots and sorting content. Programs talk to it through its API and client libraries for Python, JavaScript, Go and Java."
 note = "Programs sign in with the API key made up for you. Vectorizer modules are off; programs send their own vectors."
 show = ["AUTHENTICATION_APIKEY_ALLOWED_KEYS"]
 maker = "Weaviate"

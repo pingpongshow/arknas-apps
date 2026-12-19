@@ -1,6 +1,6 @@
 title = "Itemized"
 kind = "Home"
-about = "Household inventory with expiry tracking, automatic shopping lists, barcode and QR scanning from phone or USB, and direct Zebra label printing."
+about = "Household inventory with expiry tracking, automatic shopping lists, barcode and QR scanning from phone or USB, and direct Zebra label printing. It covers pantry, fridge, freezer and storage shelves, with alerts for items due soon or overdue. Storage areas and categories can be nested, and push notices remind you before food goes off."
 maker = "itemizedapp"
 licence = "AGPL-3.0"
 source = "https://github.com/itemizedapp/itemized"

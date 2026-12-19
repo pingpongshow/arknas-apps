@@ -1,6 +1,6 @@
 title = "Castopod"
 kind = "Media"
-about = "Host your own podcasts: publish episodes with an RSS feed for all podcast apps, see listening statistics, and talk with listeners through the fediverse."
+about = "Host your own podcasts: publish episodes with an RSS feed for all podcast apps, see listening statistics, and talk with listeners through the fediverse. Each podcast gets its own pages and feed, so it can be listed in the usual podcast directories. Listeners on Mastodon and similar networks can follow, comment and share. It needs the server to be reachable from the internet for listeners."
 note = "It is four containers that belong together: Castopod, its database, a cache and a setup step. Open http://this-server:port/cp-install at the first visit to make the administrator. Listeners can only reach the podcasts if the server is reachable from the internet."
 maker = "Ad Aures"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "RustRover"
 kind = "Server"
-about = "JetBrains RustRover, the IDE for Rust with Cargo, debugging and testing tools, shown as its own window in the browser."
+about = "JetBrains RustRover, the IDE for Rust with Cargo, debugging and testing tools, shown as its own window in the browser. It completes code as you type, checks it while you write and offers quick fixes. Refactorings work across the whole project, so a Rust project can be written from any computer."
 note = "Free for non-commercial use; commercial use needs a paid JetBrains licence. Its page has no password; set one below, or only use it at home."
 maker = "JetBrains"
 packer = "binhex"

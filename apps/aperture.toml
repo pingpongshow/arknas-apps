@@ -1,6 +1,6 @@
 title = "Aperture"
 kind = "Media"
-about = "Builds personal recommendation libraries for each Emby or Jellyfin user, using AI embeddings and similarity search over what they watch."
+about = "Builds personal recommendation libraries for each Emby or Jellyfin user, using AI embeddings and similarity search over what they watch. The picks show up as virtual libraries on each person's home screen. It covers both movies and TV series, and needs an OpenAI key for the embeddings."
 note = "It is two containers that belong together: Aperture and Postgres with pgvector. Set the AI key and media server on its page. Its libraries folder should sit inside your media."
 maker = "dgruhin-hrizn"
 licence = "AGPL-3.0"

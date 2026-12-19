@@ -1,6 +1,6 @@
 title = "cryptgeon"
 kind = "Files"
-about = "Shares notes and files that destroy themselves after a set number of views or a set time, encrypted in the browser so the server never sees them."
+about = "Shares notes and files that destroy themselves after a set number of views or a set time, encrypted in the browser so the server never sees them. Send the link to someone and the note is gone once read or once its time is up. Notes live only in memory, which makes it handy for passing passwords or other secrets."
 note = "It is two containers that belong together: cryptgeon and a cache that keeps notes in memory only, so a restart wipes them. Browsers allow its encryption only over HTTPS, so put it behind a reverse proxy."
 maker = "cupcakearmy"
 licence = "MIT"

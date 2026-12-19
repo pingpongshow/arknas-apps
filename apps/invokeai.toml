@@ -1,6 +1,6 @@
 title = "InvokeAI"
 kind = "Media"
-about = "A creative engine for Stable Diffusion and FLUX image models: text-to-image, image-to-image, a canvas with inpainting, and node workflows."
+about = "A creative engine for Stable Diffusion and FLUX image models: text-to-image, image-to-image, a canvas with inpainting, and node workflows. On its layered canvas you mask an area, describe what belongs there and paint with brushes and blend modes. Boards keep your images in order, and you can search them by prompt."
 note = "Built for NVIDIA graphics cards; on the CPU it is very slow. Models are installed from its page."
 maker = "Invoke"
 licence = "Apache-2.0"

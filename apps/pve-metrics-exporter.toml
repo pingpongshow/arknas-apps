@@ -1,6 +1,6 @@
 title = "PVE Metrics Exporter"
 kind = "Server"
-about = "Exports Proxmox VE node, VM and container metrics, plus processor, graphics card and NVMe temperatures, for Prometheus and Glance."
+about = "Exports Proxmox VE node, VM and container metrics, plus processor, graphics card and NVMe temperatures, for Prometheus and Glance. Storage use is included, and the same data is also offered as ready-made figures for dashboards that show values directly. Both outputs share one short cache, so reading them often does not add load on Proxmox."
 note = "Needs a Proxmox API token."
 maker = "drumandbytes"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "LAN Orangutan"
 kind = "Server"
-about = "Finds the devices on your network with nmap and the ARP table, IPv4 and IPv6: labels, groups and notes, snapshots to compare, alerts by webhook when something new appears or goes missing, and reports."
+about = "Finds the devices on your network with nmap and the ARP table, over IPv4 and IPv6, and remembers every device it has met. Give devices labels, groups and notes, take snapshots to compare, and get webhook alerts when something new appears or goes missing. It can also scan Tailscale networks, and makes reports of what is on your network."
 note = "Uses the server's own network, as its docs require for scanning; its page is on port 291. Open it and set a password first."
 maker = "291 Group"
 licence = "MIT"

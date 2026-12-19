@@ -1,6 +1,6 @@
 title = "NetLens"
 kind = "Server"
-about = "A dashboard for a UniFi network: traffic per device and app, Wi-Fi quality, equipment health and security events, with history kept longer than UniFi keeps it."
+about = "A dashboard for a UniFi network: traffic per device and app, Wi-Fi quality, equipment health and security events, with history kept longer than UniFi keeps it. It explains findings in plain language and shows each device's day hour by hour. A network map shows gateways, switches and access points with the traffic on each port."
 note = "The first visit asks for the UniFi console's address, a local API key from its Integrations settings, and a login password; set one, as it can block devices."
 maker = "GeorgeAL78"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Blocky"
 kind = "Server"
-about = "A fast name server for the home network that blocks ads and trackers from block lists, with DNS over HTTPS upstream, per-client groups, caching and Prometheus metrics."
+about = "A fast name server for the home network that blocks ads and trackers from block lists, with DNS over HTTPS upstream, per-client groups, caching and Prometheus metrics. Different groups of devices, such as children's tablets or smart home gear, can get their own block and allow lists. It can also answer custom names and forward some domains to other servers. It is a light alternative to Pi-hole without a web page."
 note = "Settings are in config.yml in its folder; restart it after a change. Give the server a fixed address and enter it as the name server in your router. Only one name server can answer at port 53."
 maker = "0xERR0R"
 licence = "Apache-2.0"

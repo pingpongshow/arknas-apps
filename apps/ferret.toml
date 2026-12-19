@@ -1,6 +1,6 @@
 title = "Ferret"
 kind = "Home"
-about = "A home inventory for everything you own: places, boxes, photos, receipts and warranties, with barcode scanning on the phone and sharing in a household."
+about = "A home inventory for everything you own: places, boxes, photos, receipts and warranties, with barcode scanning on the phone and sharing in a household. Scan a QR label on a box to see what is inside, or search and it tells you where a thing is. It also keeps manuals, maintenance schedules and records for insurance claims."
 note = "The first account made is the server admin. Make the key file under Settings, Server, Access, Keys and keep it off the server; without it, uploaded files can't be read."
 maker = "ferret-project"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "BudMinder"
 kind = "Home"
-about = "A grow journal for home cannabis growers: daily notes, measurements and photos for each plant from seed to harvest, live sensor readings with alerts, a seed vault and an optional read-only guest view."
+about = "A grow journal for home cannabis growers: daily notes, measurements and photos for each plant from seed to harvest, live sensor readings with alerts, a seed vault and an optional read-only guest view. Each plant has a stage track and one notebook entry per day beside that day's photos. Sensors from AC Infinity, Vivosun, Ecowitt or Home Assistant can feed live readings. Everything stays on your own hardware."
 note = "Create your account on first open."
 maker = "SirBusta"
 licence = "MIT"

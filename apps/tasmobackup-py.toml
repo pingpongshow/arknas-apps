@@ -1,6 +1,6 @@
 title = "TasmoBackup-py"
 kind = "Home"
-about = "Backs up all your Tasmota and WLED devices from one web page: scheduled and on-demand backups, one-click restore and device discovery. A Python rewrite of TasmoBackup."
+about = "Backs up all your Tasmota and WLED devices from one web page: scheduled and on-demand backups, one-click restore and device discovery. It can also update Tasmota firmware when you turn that on for a device, always making a backup first. Device passwords are stored encrypted. It is a Python rewrite of TasmoBackup."
 note = "The admin user and password are only used on first start."
 show = ["TB_ADMIN_PASSWORD"]
 maker = "blacksheep8732"

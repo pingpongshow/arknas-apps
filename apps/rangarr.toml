@@ -1,6 +1,6 @@
 title = "Rangarr"
 kind = "Media"
-about = "Rangarr has Radarr and Sonarr search for missing and upgradable items in small batches on a schedule, so indexers aren't flooded."
+about = "Rangarr has Radarr and Sonarr search for missing and upgradable items in small batches on a schedule, so indexers aren't flooded. It can also drive Lidarr, Readarr and Whisparr, and spreads searches evenly across several instances that share indexers. Over time your library fills in without hitting API limits."
 note = "Set up for one Radarr and one Sonarr; leave an API key empty to skip that one. More instances are RANGARR_INSTANCE_2_ and up variables."
 maker = "JudoChinX"
 licence = "MIT"

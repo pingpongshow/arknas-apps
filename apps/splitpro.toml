@@ -1,6 +1,6 @@
 title = "SplitPro"
 kind = "Home"
-about = "Share expenses with friends and groups: add who paid what, split equally, by shares or percentages, settle up, and see balances in many currencies."
+about = "Share expenses with friends and groups: add who paid what, split equally, by shares or percentages, settle up, and see balances in many currencies. It is an open-source replacement for Splitwise, with categories, receipt attachments, refunds as negative expenses and an activity feed of edits. It installs on phones as a web app with push notifications."
 note = "It is two containers that belong together: SplitPro and its database. Sign-in is by links sent by email, so it needs a mail server."
 maker = "OSS Apps"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Lychee"
 kind = "Media"
-about = "A photo gallery with albums, sharing by link and a clean look, for your own photos."
+about = "A photo gallery with albums, sharing by link and a clean look, for your own photos. You can upload, sort and manage pictures in the browser much like a desktop photo app. Albums can be kept private, made public or shared with chosen people."
 note = "The first visit to its page makes the administrator."
 maker = "Lychee"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "EncodeHarbor"
 kind = "Media"
-about = "Compresses videos automatically with FFmpeg: watch folders, quality profiles and working hours, with progress in a web page. Originals are never overwritten."
+about = "Compresses videos automatically with FFmpeg: watch folders, quality profiles and working hours, with progress in a web page. Originals are never overwritten. Each video becomes an H.264 MP4 copy in a separate folder, checked fully before it is published. You choose High quality, Balanced or Small file, and see the space saved in a searchable history."
 maker = "marcvandecoevering"
 licence = "MIT"
 source = "https://github.com/marcvandecoevering/EncodeHarbor"

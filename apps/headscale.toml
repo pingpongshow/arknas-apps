@@ -1,6 +1,6 @@
 title = "Headscale"
 kind = "Server"
-about = "Your own control server for Tailscale clients, so that your private network doesn't depend on Tailscale's."
+about = "Your own control server for Tailscale clients, so that your private network doesn't depend on Tailscale's. It hands out addresses, keeps users apart, shares routes and lets machines find each other, while the normal Tailscale apps on computers and phones connect to it. It suits one person or a family who want the whole private network in their own hands."
 note = "It does nothing before you write config.yaml into its folder; its docs have an example. Clients need a public https address for it, usually through a reverse proxy. ArkNAS's own Tailscale can use it."
 maker = "Headscale"
 licence = "BSD-3-Clause"

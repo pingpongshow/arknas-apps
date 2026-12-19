@@ -1,6 +1,6 @@
 title = "Erugo"
 kind = "Files"
-about = "Sends large files and folders to people by link, with passwords, expiry and reverse shares, like WeTransfer."
+about = "Sends large files and folders to people by link, with passwords, expiry and reverse shares, like WeTransfer. Reverse shares let others upload files to you. It is kept up to date with security fixes by a small team of maintainers."
 note = "The first visit to its page makes the administrator."
 maker = "Erugo"
 licence = "MIT"

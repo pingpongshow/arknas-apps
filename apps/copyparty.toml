@@ -1,6 +1,6 @@
 title = "copyparty"
 kind = "Files"
-about = "A file server in one program: upload, download and browse in the browser with resumable uploads, media playback, thumbnails and search, plus WebDAV, FTP and SMB."
+about = "A file server in one program: upload, download and browse in the browser with resumable uploads, media playback, thumbnails and search, plus WebDAV, FTP and SMB. Large uploads continue after a dropped connection, and folders can be downloaded as zip files. Accounts and per-folder rights let you share some folders with friends, and an Android app and iPhone shortcuts can upload from phones."
 note = "Sign in as admin with the password under its settings. Accounts and shares are in copyparty.conf in its settings folder; restart it after a change."
 show = ["ADMIN_PASSWORD"]
 maker = "ed"

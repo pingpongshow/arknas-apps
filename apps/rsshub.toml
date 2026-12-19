@@ -1,6 +1,6 @@
 title = "RSSHub"
 kind = "Server"
-about = "Makes RSS feeds from thousands of sites and social networks that have none, for any news reader."
+about = "Makes RSS feeds from thousands of sites and social networks that have none, for any news reader. A large open community keeps adding routes for new sites and fixing the old ones. Follow video channels, forums, shops and social accounts in the same reader as your other feeds."
 maker = "RSSHub"
 licence = "AGPL-3.0"
 source = "https://github.com/DIYgod/RSSHub"

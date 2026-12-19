@@ -1,6 +1,6 @@
 title = "OpenTTD server"
 kind = "Games"
-about = "A server for OpenTTD, the open transport game of trains, ships, planes and road vehicles, with a console page."
+about = "A server for OpenTTD, the open transport game of trains, ships, planes and road vehicles, with a console page. Players connect to one shared map to build transport networks together or compete for profit. The server can follow the latest release or a testing build, and updates on restart."
 note = "The game files are downloaded at the first start and can be large. Players join at port 3979."
 maker = "OpenTTD"
 packer = "docker-openttd-server"

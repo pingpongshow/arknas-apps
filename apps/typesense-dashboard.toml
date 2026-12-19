@@ -1,6 +1,6 @@
 title = "Typesense Dashboard"
 kind = "Server"
-about = "A web dashboard for a Typesense search server: browse and search collections, edit documents, schemas, synonyms, curations and API keys."
+about = "A web dashboard for a Typesense search server: browse and search collections, edit documents, schemas, synonyms, curations and API keys. It also imports and exports documents, which makes it handy for checking and fixing the search data your other programs use."
 note = "Sign in with your Typesense server's address and API key; they stay in the browser."
 maker = "bfritscher"
 licence = "GPL-3.0"

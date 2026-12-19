@@ -1,6 +1,6 @@
 title = "OpenConnect VPN server"
 kind = "Server"
-about = "An SSL VPN server (ocserv) that OpenConnect and Cisco Secure Client (AnyConnect) apps connect to over TLS, with a UDP channel for speed."
+about = "An SSL VPN server (ocserv) that OpenConnect and Cisco Secure Client (AnyConnect) apps connect to over TLS, with a UDP channel for speed. It lets phones and laptops reach your home network securely from anywhere. Its default settings are hardened to stop leaks through IPv6 and DNS."
 note = "Add users with ocpasswd -c /config/ocpasswd NAME in its console and connect with the certificate pin the log prints. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk."
 maker = "MarkusMcNugen"
 licence = "GPL-3.0"

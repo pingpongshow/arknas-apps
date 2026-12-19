@@ -1,6 +1,6 @@
 title = "Gitea"
 kind = "Server"
-about = "Keeps Git repositories, with issues, pull requests and a web page, like a small GitHub of your own."
+about = "Keeps Git repositories, with issues, pull requests and a web page, like a small GitHub of your own. Gitea also has code review, project boards, wikis, a package registry and Actions that can reuse GitHub workflows. It is light enough to run on a home server for your code, scripts and configs."
 note = "The first visit to its page sets it up. SQLite is enough for a home; the database needs nothing else."
 maker = "Gitea"
 licence = "MIT"

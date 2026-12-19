@@ -1,6 +1,6 @@
 title = "TrickWork"
 kind = "Media"
-about = "Turns pictures into ASCII art with a live preview, aware of proportional fonts, and exports TXT, XHTML, RTF or PNG."
+about = "Turns pictures into ASCII art with a live preview, aware of proportional fonts. Characters are picked by how much of the cell they fill at your chosen font, so non-monospace fonts look right instead of stretched. Results export as TXT, XHTML, RTF or PNG, and nothing is stored on the server."
 note = "Its page has no password and keeps nothing."
 maker = "junkerderprovinz"
 licence = "AGPL-3.0"

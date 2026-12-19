@@ -1,6 +1,6 @@
 title = "RomM"
 kind = "Games"
-about = "Orders your collection of old game files with covers and details, and plays many of them in the browser."
+about = "Orders your collection of old game files with covers and details, and plays many of them in the browser. It covers more than 400 systems, pulls details and art from sources such as IGDB and ScreenScraper, and keeps saves and states in step across your devices. Several users can share one library."
 note = "It is two containers that belong together: RomM and its database. The first visit to its page makes the administrator. Its docs show how to order the games folder, by system. Keys for metadata sites can be added in this group's settings."
 maker = "RomM"
 licence = "AGPL-3.0"

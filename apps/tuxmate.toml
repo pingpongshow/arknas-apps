@@ -1,6 +1,6 @@
 title = "TuxMate"
 kind = "Server"
-about = "A web tool that makes install scripts for Linux distributions: pick the apps you want, then copy one command or a full script."
+about = "A web tool that makes install scripts for Linux distributions: pick the apps you want, then copy one command or a full script. It supports the package managers of many popular distributions, so setting up a fresh machine takes one step. It only writes the commands; you check and run them yourself."
 maker = "abusoww"
 licence = "GPL-3.0"
 source = "https://github.com/abusoww/tuxmate"

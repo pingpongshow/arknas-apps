@@ -1,6 +1,6 @@
 title = "NeonLink"
 kind = "Home"
-about = "A bookmark page for your links, in groups, with tags, search and your own backgrounds."
+about = "A bookmark page for your links, in groups, with tags, search and your own backgrounds. It fills in each link's icon, title and description by itself and can show your bookmarks as a dashboard. It is light enough to run on small machines such as a Raspberry Pi."
 note = "Its page has no password."
 maker = "NeonLink"
 licence = "MIT"

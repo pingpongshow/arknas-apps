@@ -1,6 +1,6 @@
 title = "Jellyfin Newsletter"
 kind = "Media"
-about = "Emails your Jellyfin users a newsletter of the films and series added lately, with posters and descriptions from TMDB, on a schedule and in several languages and themes."
+about = "Emails your Jellyfin users a newsletter of the films and series added lately, with posters and descriptions from TMDB, on a schedule and in several languages and themes. Series are grouped by season, and you choose which folders to watch and who gets the mail. It is a simple way to tell family and friends what is new on your server."
 note = "No web page. Fill in config.yml in its folder (Jellyfin address and API key, TMDB key, mail server and recipients), then restart it. It sends on the 1st of each month at 08:00."
 maker = "SeaweedbrainCY"
 licence = "AGPL-3.0"

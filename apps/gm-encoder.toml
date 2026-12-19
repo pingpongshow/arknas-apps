@@ -1,6 +1,6 @@
 title = "GM-Encoder"
 kind = "Media"
-about = "A watch-folder video encoder: it searches for the smallest file that meets your VMAF quality target, encodes it and keeps all audio and subtitle tracks."
+about = "A watch-folder video encoder: it searches for the smallest file that meets your VMAF quality target, encodes it and keeps all audio and subtitle tracks. VMAF measures how close the result looks to the original, so each video gets only as much bitrate as it needs. Drop videos in the input folder and the smaller copies appear in the output folder."
 maker = "turkushan490"
 licence = "MIT"
 source = "https://github.com/turkushan490/gm-encoder"

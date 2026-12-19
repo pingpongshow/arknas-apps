@@ -1,6 +1,6 @@
 title = "CNCjs"
 kind = "Home"
-about = "A web controller for CNC machines running Grbl, Marlin, Smoothieware or TinyG: jog, load and send G-code, watch the tool path in 3D and run macros."
+about = "A web controller for CNC machines running Grbl, Marlin, Smoothieware or TinyG: jog, load and send G-code, watch the tool path in 3D and run macros. It shows a six-axis readout and lets several browsers connect to the same machine at once. The page also works on small phone and tablet screens, handy next to the machine in the workshop."
 note = "The machine's USB port has to be added at Devices, such as /dev/ttyUSB0 or /dev/ttyACM0."
 maker = "Cheton Wu"
 licence = "MIT"

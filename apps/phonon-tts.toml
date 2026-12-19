@@ -1,6 +1,6 @@
 title = "Phonon TTS"
 kind = "Home"
-about = "Local text-to-speech with Gradium's small Phonon models, served as an OpenAI-compatible speech API, so apps and Home Assistant can speak without a cloud service. Runs on the CPU."
+about = "Local text-to-speech with Gradium's small Phonon models, served as an OpenAI-compatible speech API, so apps and Home Assistant can speak without a cloud service. Runs on the CPU. The models speak fifteen languages, including English, French, German and Spanish, and come in several sizes to trade quality against speed."
 note = "Point apps at http://server:8880/v1 as an OpenAI speech service. It downloads the model on first use. The Phonon models are for non-commercial use only."
 maker = "Gradium"
 licence = "Apache-2.0"

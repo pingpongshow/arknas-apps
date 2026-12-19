@@ -1,6 +1,6 @@
 title = "Healthchecks"
 kind = "Server"
-about = "Warns you when your scheduled jobs and backups stop reporting, by mail, chat and many other ways."
+about = "Warns you when your scheduled jobs and backups stop reporting, by mail, chat and many other ways. Each job pings it by web request or mail, and if a ping is late beyond the grace time you set, it sends an alert through more than 25 integrations. It also has a live dashboard, cron-style schedules, monthly reports and teams with shared projects."
 note = "Sign in with the e-mail address and password below. If you open it by another address than this server's, change Its address."
 show = ["SUPERUSER_PASSWORD"]
 maker = "Healthchecks"

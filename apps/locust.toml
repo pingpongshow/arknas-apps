@@ -1,6 +1,6 @@
 title = "Locust"
 kind = "Server"
-about = "Tests how much load a web site or service can take, with many simulated users whose steps are written in Python."
+about = "Tests how much load a web site or service can take, with many simulated users whose steps are written in Python. Its web page shows requests per second, response times and errors as the test runs, and results can be exported. Because tests are plain Python, they can loop, branch and use any Python library."
 note = "It starts with a small example locustfile.py in its folder; change it to describe what your users do."
 maker = "Locust"
 licence = "MIT"

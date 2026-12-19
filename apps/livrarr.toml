@@ -1,6 +1,6 @@
 title = "Livrarr"
 kind = "Downloads"
-about = "An ebook and audiobook library manager for the arr family: finds, grabs and organises your books through your indexers and download client."
+about = "An ebook and audiobook library manager for the arr family: finds, grabs and organises your books through your indexers and download client. It searches Torznab and Newznab indexers such as Prowlarr or Jackett, sends grabs to qBittorrent, Transmission or SABnzbd, and fills in details from OpenLibrary, Hardcover, Audible and more. A reader and audiobook player are built in, and Calibre-Web Automated, Audiobookshelf and Kavita can use its library."
 note = "Alpha."
 maker = "kkodecs"
 licence = "GPL-3.0"

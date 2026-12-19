@@ -1,6 +1,6 @@
 title = "MUM"
 kind = "Media"
-about = "Manages users across media servers in one place: Plex, Jellyfin, Emby, Kavita, Komga, Audiobookshelf and RomM, with invites, library sharing and live sessions."
+about = "Manages users across media servers in one place: Plex, Jellyfin, Emby, Kavita, Komga, Audiobookshelf and RomM, with invites, library sharing and live sessions. You can create invite links that set up new users with the right libraries on each service. It suits anyone who shares their media servers with family and friends and is tired of managing accounts one server at a time."
 note = "Set it up on its page on first open."
 maker = "MrRobotjs"
 licence = "AGPL-3.0"

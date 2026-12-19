@@ -1,6 +1,6 @@
 title = "Factorio Server Control"
 kind = "Games"
-about = "Runs and manages one Factorio dedicated server from a web page: installs the game version you pick, with saves, mods and mod packs, Space Age mode, server settings and RCON console."
+about = "Runs and manages one Factorio dedicated server from a web page: installs the game version you pick, with saves, mods and mod packs, Space Age mode, server settings and RCON console. It can create new worlds, keep fixed checkpoints of saves, and show the server's logs. Several users can share the management page."
 note = "The first admin password is in initial-admin-password.txt in its manager data folder; it is removed once you change it."
 maker = "Tricade"
 licence = "MIT"

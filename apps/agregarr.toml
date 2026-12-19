@@ -1,6 +1,6 @@
 title = "Agregarr"
 kind = "Media"
-about = "Keeps the Plex home screen fresh with collections from Trakt, IMDb, Letterboxd, Tautulli and Overseerr, and can fetch what is missing."
+about = "Keeps the Plex home screen fresh with collections from Trakt, IMDb, Letterboxd, Tautulli and Overseerr, and can fetch what is missing. It also takes lists from TMDB, MDBList, FlixPatrol, AniList and MyAnimeList. Collections can be ordered on the home and library tabs and shown only on certain days, and missing titles can be requested through Overseerr or sent to Radarr and Sonarr."
 note = "The first visit to its page signs in with Plex."
 maker = "Agregarr"
 licence = "GPL-3.0"

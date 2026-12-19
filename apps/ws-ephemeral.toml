@@ -1,6 +1,6 @@
 title = "ws-ephemeral"
 kind = "Downloads"
-about = "Opens an ephemeral port on Windscribe VPN every week and sets it as qBittorrent's listening port, so peers can reach it through the VPN."
+about = "Opens an ephemeral port on Windscribe VPN every week and sets it as qBittorrent's listening port, so peers can reach it through the VPN. Windscribe's ephemeral ports run out after a week, so this renews it before then without you doing anything. An open port gives better connections and speeds for torrents behind the VPN."
 note = "Signs in to your Windscribe account."
 maker = "dhruvinsh"
 licence = "GPL-3.0"

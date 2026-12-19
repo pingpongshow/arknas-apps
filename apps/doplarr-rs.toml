@@ -1,6 +1,6 @@
 title = "Doplarr_rs"
 kind = "Media"
-about = "A Discord bot for asking for films and series: people request them in chat and it adds them to Sonarr, Radarr or Seerr."
+about = "A Discord bot for asking for films and series: people request them in chat and it adds them to Sonarr, Radarr or Seerr. Each backend you set up gets its own request slash command, such as one for movies and one for series. It can post each request in the channel so everyone sees what was asked for."
 note = "It has no page of its own. At the first start it writes config.toml in its folder; stop it, fill in the Discord bot token and the addresses and keys there, and start it again."
 maker = "activexray"
 packer = "LinuxServer.io"

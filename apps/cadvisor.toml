@@ -1,6 +1,6 @@
 title = "cAdvisor"
 kind = "Server"
-about = "Measures what each container uses of processor, memory, disks and network, and shows it."
+about = "Measures what each container uses of processor, memory, disks and network, and shows it. It keeps a short history for each container and draws graphs on its page. The numbers can also be collected by Prometheus for longer-term dashboards. It is a tool from Google for understanding where a server's resources go."
 note = "It can control Docker on this server. It reads Docker's files and the server's hardware, read-only, to measure the containers. It runs without full access, so it doesn't measure the processes inside containers. ArkNAS shows the use of each container too, at Docker."
 maker = "Google"
 licence = "Apache-2.0"

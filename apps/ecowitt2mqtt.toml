@@ -1,6 +1,6 @@
 title = "ecowitt2mqtt"
 kind = "Home"
-about = "Takes readings from Ecowitt, Ambient Weather, Froggit and other Fine Offset weather stations and sends them to MQTT, optionally with Home Assistant discovery."
+about = "Takes readings from Ecowitt, Ambient Weather, Froggit and other Fine Offset weather stations and sends them to MQTT, optionally with Home Assistant discovery. It can change units, add calculated values such as dew point and feels-like temperature, and report battery levels. Readings can go to more than one MQTT broker."
 note = "It has no page of its own. Set the station's custom upload to this server, its port and the path /data/report."
 maker = "Aaron Bach"
 licence = "MIT"

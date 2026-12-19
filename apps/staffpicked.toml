@@ -1,6 +1,6 @@
 title = "StaffPicked"
 kind = "Media"
-about = "Builds collections and playlists on Emby and Jellyfin from MDBList, Trakt or your own Markdown lists, kept in sync on a schedule, with artwork from TMDB, fanart.tv or your own files."
+about = "Builds collections and playlists on Emby and Jellyfin from MDBList, Trakt or your own Markdown lists, kept in sync on a schedule, with artwork from TMDB, fanart.tv, MediUX or your own files. Collections can be seasonal and show only within a date window. Playlists keep the list order and can skip what you have already watched, on one media server or several."
 note = "The first visit runs a setup screen to connect your media server."
 maker = "cj0r"
 licence = "GPL-3.0"

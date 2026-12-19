@@ -1,6 +1,6 @@
 title = "Apache Answer"
 kind = "Server"
-about = "A questions and answers site for a team or community, with votes, tags, reputation and plugins."
+about = "A questions and answers site for a team or community, with votes, tags, reputation and plugins. It suits a community forum, a help centre or a knowledge base where good answers rise to the top. It is an Apache project, and plugins add features such as other sign-in methods and search."
 note = "The first visit to its page runs the setup: choose SQLite, then make the administrator."
 maker = "Apache Software Foundation"
 licence = "Apache-2.0"

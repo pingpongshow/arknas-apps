@@ -1,6 +1,6 @@
 title = "Homebridge"
 kind = "Home"
-about = "Brings devices that Apple Home doesn't know into the Home app, through thousands of plugins."
+about = "Brings devices that Apple Home doesn't know into the Home app, through thousands of plugins. Plugins exist for many brands of lights, cameras, sensors and other gear that lack HomeKit support. It has its own page to find and set up plugins, so Siri and the Home app on iPhone, iPad and Mac can control them."
 note = "It uses the server's own network, so that iPhones find it. Sign in to its page as admin with the password admin, then change it."
 maker = "Homebridge"
 licence = "Apache-2.0"

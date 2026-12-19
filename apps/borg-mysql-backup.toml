@@ -1,6 +1,6 @@
 title = "Borg MySQL backup"
 kind = "Files"
-about = "Backs up MySQL or MariaDB dumps, and other files, to local and remote Borg repositories, on a cron schedule."
+about = "Backs up MySQL or MariaDB dumps, and other files, to local and remote Borg repositories, on a cron schedule. It can also dump Postgres databases, or skip dumps and back up files only. Scripts for restore, listing, deleting and notification tests are included. Backups are deduplicated and can be sent to a remote repository over SSH."
 note = "Put a file named crontab (and id_rsa, a key without a passphrase, for remote repositories) in the settings folder, then restart. The project states no licence."
 show = ["BORG_PASSPHRASE"]
 maker = "laur89"

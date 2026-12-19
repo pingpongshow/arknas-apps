@@ -1,6 +1,6 @@
 title = "OpenClaw"
 kind = "Server"
-about = "A personal AI assistant that answers in Telegram, Discord, WhatsApp and other chats, using Claude or other models, with files, shell commands, web browsing and scheduled jobs."
+about = "A personal AI assistant that answers in Telegram, Discord, WhatsApp and other chats, using Claude or other models. It can work with files, run shell commands, browse the web and do jobs on a schedule. Its memory and keys stay on your server, and models can be swapped without changing anything else."
 note = "It can run commands and change files in its workspace, and it keeps your model and chat accounts' keys. Its page signs in with the gateway token below. Plain http works at home; prefer HTTPS from outside."
 finish = "In its console run: node openclaw.mjs onboard, choose a model and its key, and add chats. Then open its page and paste the gateway token from its settings."
 maker = "OpenClaw"

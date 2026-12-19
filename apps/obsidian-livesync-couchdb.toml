@@ -1,6 +1,6 @@
 title = "CouchDB for Obsidian LiveSync"
 kind = "Files"
-about = "CouchDB set up for the Self-hosted LiveSync plugin of Obsidian, to keep your vaults in step between devices."
+about = "CouchDB set up for the Self-hosted LiveSync plugin of Obsidian, to keep your vaults in step between devices. The settings the plugin needs are applied automatically, so there is no manual database tuning. Your notes then sync through your own server instead of a paid service."
 note = "Use the user and password below in the plugin. Put it behind an HTTPS proxy for phones."
 maker = "oleduc"
 licence = "Apache-2.0"

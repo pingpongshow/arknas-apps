@@ -1,6 +1,6 @@
 title = "Translarr"
 kind = "Media"
-about = "Translates subtitle tracks into your language with AI. It takes webhooks from Sonarr, Radarr, Emby, Jellyfin and Plex and writes translated .srt files next to the video."
+about = "Translates subtitle tracks into your language with AI. It takes webhooks from Sonarr, Radarr, Emby, Jellyfin and Plex, pulls out a subtitle in the wrong language, translates it and adjusts the timing for comfortable reading. The result is a clean .srt file next to the video."
 note = "Paid AI providers charge per use; set the daily cost cap."
 maker = "jesposito"
 licence = "MIT"

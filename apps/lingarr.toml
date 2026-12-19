@@ -1,6 +1,6 @@
 title = "Lingarr"
 kind = "Media"
-about = "Lingarr translates subtitle files of films and shows into the languages you pick, with LibreTranslate, DeepL or an AI service, and can work through Radarr and Sonarr."
+about = "Translates subtitle files of films and shows into the languages you pick, with LibreTranslate, DeepL or an AI service, including local models through Ollama. It can find media through Radarr and Sonarr and translate new subtitles on a schedule. Useful when a film only has subtitles in a language your household doesn't read."
 note = "Pick the translation service and languages on its settings page."
 maker = "lingarr-translate"
 licence = "AGPL-3.0"

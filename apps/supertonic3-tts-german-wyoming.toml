@@ -1,6 +1,6 @@
 title = "Supertonic 3 German TTS (Wyoming)"
 kind = "Home"
-about = "Local German text-to-speech for Home Assistant with Supertonic 3, through the Wyoming protocol, on a fast Rust and ONNX Runtime backend."
+about = "Local German text-to-speech for Home Assistant with Supertonic 3, through the Wyoming protocol, on a fast Rust and ONNX Runtime backend. It runs well on a plain processor without a graphics card and has ten voices, five female and five male. After the first model download it works offline, so your voice assistant can speak German without any cloud service."
 note = "Add it in Home Assistant's Wyoming integration with this server's address and port 10201. The model downloads at first start."
 maker = "marco-taylor"
 licence = "MIT"

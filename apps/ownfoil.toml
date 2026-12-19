@@ -1,6 +1,6 @@
 title = "Ownfoil"
 kind = "Games"
-about = "Ownfoil manages a library of Switch game files: it names and sorts them, shows missing updates and add-ons, and serves the library as a shop for Tinfoil."
+about = "Manages a library of Switch game files: it names and sorts them, shows missing updates and add-ons, and serves the library as a shop for Tinfoil. A web page lets you browse and set up the library, with accounts for several users. It can also check and compress files and customise the shop."
 note = "Make the administrator at the first visit."
 maker = "a1ex4"
 licence = "AGPL-3.0"

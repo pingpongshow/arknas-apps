@@ -1,6 +1,6 @@
 title = "OpenFamily"
 kind = "Home"
-about = "A family organiser: shopping lists, tasks and chores, a shared calendar, weekly planning, recipes and meal plans, a pantry and a household budget, with an Android app and a kiosk mode."
+about = "A family organiser: shopping lists, tasks and chores, a shared calendar, weekly planning, recipes and meal plans, a pantry and a household budget. It replaces apps like Cozi or FamilyWall, with the family's data on your own server. An Android app connects to it, and a kiosk mode suits a tablet on the wall."
 note = "Make your account, then turn sign-up off."
 maker = "NexaFlow France"
 licence = "AGPL-3.0"

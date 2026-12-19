@@ -1,6 +1,6 @@
 title = "Baby Buddy"
 kind = "Home"
-about = "Logs a baby's sleep, feeding, nappies and tummy time, and shows patterns, so carers can share the work."
+about = "Logs a baby's sleep, feeding, nappies and tummy time, and shows patterns, so carers can share the work. Graphs and reports help you learn the baby's rhythm and predict what they need next, with less guesswork. Each carer can have their own account, and the language can be set per user from a long list of translations."
 note = "Sign in as admin with the password admin, then change it."
 maker = "Baby Buddy"
 packer = "LinuxServer.io"

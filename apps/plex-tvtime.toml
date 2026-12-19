@@ -1,6 +1,6 @@
 title = "Plex-TVTime"
 kind = "Media"
-about = "A Plex webhook handler that marks TV episodes as watched in TV Time when you finish them in Plex."
+about = "A Plex webhook handler that marks TV episodes as watched in TV Time when you finish them in Plex. Once the webhook is added in Plex it works on its own, so your TV Time history stays current without ticking off episodes by hand. Its page shows the address to give Plex."
 note = "Signs in to your TV Time account. Needs Plex Pass for webhooks; its page shows the webhook address to add in Plex. The project states no licence."
 maker = "Zggis"
 licence = "No licence given"

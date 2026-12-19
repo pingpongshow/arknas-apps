@@ -1,6 +1,6 @@
 title = "Snipe-IT"
 kind = "Server"
-about = "Keeps a list of computers, licences and other things, who has them and since when."
+about = "Keeps a list of computers, licences and other things, who has them and since when. It records when each item was bought so its value can be written down over time, and tracks software licences and where they are used. Made for IT teams, it also suits anyone who lends out equipment."
 note = "It is two containers that belong together: Snipe-IT and its database. The first visit to its page sets it up. If you open it by another address than this server's, change Its address."
 maker = "Grokability"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Hevy My Progress"
 kind = "Home"
-about = "A private dashboard for your Hevy workouts: progress, personal records, muscle heat maps, a training calendar and monthly reports, synced by API or imported from CSV."
+about = "A private dashboard for your Hevy workouts: progress, personal records, muscle heat maps, a training calendar and monthly reports, synced by API or imported from CSV. It is an unofficial project, not made by Hevy, and was built around one lifter's habits, so some defaults may need adjusting. It suits Hevy users who want their training data in their own hands."
 note = "Sync needs a Hevy API key from a Hevy Pro account; otherwise import a CSV export. Set a username and password to protect the page."
 maker = "Utgard21"
 licence = "MIT"

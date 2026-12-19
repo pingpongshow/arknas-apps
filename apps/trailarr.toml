@@ -1,6 +1,6 @@
 title = "Trailarr"
 kind = "Media"
-about = "Downloads trailers for the films and series in Radarr and Sonarr, and puts them next to the videos for Plex, Jellyfin and Emby."
+about = "Downloads trailers for the films and series in Radarr and Sonarr, and puts them next to the videos for Plex, Jellyfin and Emby. It can also fetch teasers, clips and featurettes, one trailer per season of a series, and skips titles that already have one. TMDB can be used to find official trailers."
 note = "Add Radarr and Sonarr on its page; set path mappings if they see the media at other paths."
 maker = "Trailarr"
 licence = "GPL-3.0"

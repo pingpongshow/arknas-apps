@@ -1,6 +1,6 @@
 title = "BladeVault"
 kind = "Home"
-about = "Keeps a catalogue of your knife collection with photos, specs and smart collections, a wishlist that watches shop prices, and optional AI chat."
+about = "Keeps a catalogue of your knife collection with photos, specs and smart collections, a wishlist that watches shop prices, and optional AI chat. You can paste a shop link to import a knife's details, or enter one by hand with its provenance and notes. The wishlist tells you when prices drop, and a showcase view presents the collection. Your data stays local, on your own server."
 note = "Its page has no sign-in of its own, so only use it at home."
 maker = "dedkola"
 licence = "MIT"

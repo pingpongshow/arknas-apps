@@ -1,6 +1,6 @@
 title = "Bambu Lab Metrics Exporter"
 kind = "Home"
-about = "A Prometheus exporter for Bambu Lab 3D printers over the local network or Bambu Cloud: temperatures, progress, fans and errors on /metrics, plus a status page."
+about = "A Prometheus exporter for Bambu Lab 3D printers over the local network or Bambu Cloud: temperatures, progress, fans and errors on /metrics, plus a status page. It also reports AMS filament and firmware, and there is a ready-made Grafana dashboard. It only reads data and never controls the printer."
 note = "Connect the printer on its /auth page."
 maker = "TheBlackBush"
 licence = "GPL-3.0"

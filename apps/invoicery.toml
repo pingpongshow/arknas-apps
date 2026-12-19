@@ -1,6 +1,6 @@
 title = "Invoicery"
 kind = "Server"
-about = "Invoices, expenses and inventory for a small business, with automatic Indian GST reports (GSTR-1 and GSTR-3B) and an API for scripts and scanners."
+about = "Invoices, expenses and inventory for a small business, with automatic Indian GST reports (GSTR-1 and GSTR-3B) and an API for scripts and scanners. It works fully on your own network with a customer ledger and no outside services or fees. Tax types are sorted for you as you enter sales, which suits small traders in India."
 note = "Its page has no sign-in; anyone on your network can see and change the books, so keep it on your own network. API keys for scripts are made in its settings. The project states no licence."
 maker = "akshaybhandare"
 licence = "No licence given"

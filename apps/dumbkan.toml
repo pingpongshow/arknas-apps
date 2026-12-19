@@ -1,6 +1,6 @@
 title = "DumbKan"
 kind = "Home"
-about = "A very simple kanban board with lists and cards, saved on the server, behind an optional PIN."
+about = "A very simple kanban board with lists and cards, saved on the server, behind an optional PIN. Tasks are dragged between columns, and there can be several boards, such as Work and Personal. It is easy to use on phones, with touch gestures to edit and move cards."
 note = "Set a PIN below unless only people at home can reach it."
 maker = "DumbWare"
 licence = "GPL-3.0"

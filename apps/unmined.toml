@@ -1,6 +1,6 @@
 title = "uNmINeD"
 kind = "Games"
-about = "uNmINeD, a fast viewer and mapper of Minecraft Java and Bedrock worlds that renders a browsable map, in a window in the browser."
+about = "uNmINeD, a fast viewer and mapper of Minecraft Java and Bedrock worlds, in a window in the browser. It reads your world files and renders a browsable 2D overview map that you can export. Mount worlds read-only so it never changes them."
 note = "Its page has no password; only use it at home."
 maker = "uNmINeD"
 packer = "ich777"

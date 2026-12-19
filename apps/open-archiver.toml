@@ -1,6 +1,6 @@
 title = "Open Archiver"
 kind = "Files"
-about = "Archives email from Google Workspace, Microsoft 365, IMAP accounts and PST or mbox files, with full-text search across messages and attachments, retention rules, legal holds and an audit log."
+about = "Archives email from Google Workspace, Microsoft 365, IMAP accounts and PST or mbox files into one place you control. Full-text search covers messages and attachments, with filters. Retention rules, legal holds and an audit log keep a permanent, tamper-proof record, for a household or a business that must keep its mail."
 note = "It is five containers that belong together: Open Archiver, its database, its search engine, its cache and a text extractor for attachments. Make the administrator at the first visit."
 maker = "LogicLabs"
 licence = "AGPL-3.0"

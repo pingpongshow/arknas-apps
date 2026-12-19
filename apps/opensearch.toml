@@ -1,6 +1,6 @@
 title = "OpenSearch"
 kind = "Server"
-about = "Searches and analyses large amounts of text and logs, for other programs."
+about = "Searches and analyses large amounts of text and logs, for other programs. It is an open search and analytics engine, a community-led relative of Elasticsearch, used for site search, log analysis and monitoring. It has no page of its own; OpenSearch Dashboards shows its data."
 note = "It has no page of its own; OpenSearch Dashboards shows it. It answers over https with a certificate of its own."
 maker = "OpenSearch Software Foundation"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "SideQuests"
 kind = "Home"
-about = "A simple to-do list made for phones: quests hold objectives, and a quest is done when all its objectives are."
+about = "A simple to-do list made for phones: quests hold objectives, and a quest is done when all its objectives are. A quest without a title gets today's date. Items can be moved by drag and drop, it has dark mode, and it installs as an app on the phone's home screen."
 note = "Sign in with the admin name and password below."
 show = ["ADMIN_PASSWORD"]
 maker = "need4swede"

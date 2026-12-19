@@ -1,6 +1,6 @@
 title = "Krita"
 kind = "Media"
-about = "Krita, a painting program for illustration, comics and textures, in a window in the browser."
+about = "Krita, a painting program for illustration, comics and textures, in a window in the browser. It is used by comic artists, illustrators and concept artists, with many brushes, layers and animation tools. Running it on the server lets you reach your artwork from any computer, though a drawing tablet works best on a local install."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "KDE"
 packer = "LinuxServer.io"

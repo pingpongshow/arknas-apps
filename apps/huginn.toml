@@ -1,6 +1,6 @@
 title = "Huginn"
 kind = "Server"
-about = "Agents that watch the web, read feeds and mails, and act for you, like a self-hosted IFTTT."
+about = "Agents that watch the web, read feeds and mails, and act for you, like a self-hosted IFTTT. They can tell you when a web page changes, watch RSS, mailboxes and MQTT, and send digests at set times. Results can go out by mail or to Slack, Telegram, Pushover and many other services."
 note = "Sign in as admin with the password password, then change it. This image keeps its own MySQL inside."
 maker = "Huginn"
 licence = "MIT"

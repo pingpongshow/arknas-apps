@@ -1,6 +1,6 @@
 title = "Slash"
 kind = "Home"
-about = "Short links for your bookmarks: give a long address a short name like s/wiki, share it, and open it from the browser's address bar."
+about = "Short links for your bookmarks: give a long address a short name like s/wiki, share it, and open it from the browser's address bar. Tags sort links into groups, and links can be shared with others or with everyone. It ends the hunt through emails and messages for that one link."
 note = "Make your account at the first visit; the first one is the administrator. Uses a release candidate of 1.0, the newest image."
 maker = "yourselfhosted"
 licence = "AGPL-3.0"

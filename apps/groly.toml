@@ -1,6 +1,6 @@
 title = "Groly"
 kind = "Home"
-about = "Grocery lists, checklists, recipes and meal plans for a household, with shared lists that sync live and work offline, barcode scanning, recipe import, and tracking of calories, nutrients, water, mood and more."
+about = "Grocery lists, checklists, recipes and meal plans for a household, with shared lists that sync live and work offline. It has barcode scanning and recipe import from websites, and adds ingredients straight to the shopping list. It also tracks calories, nutrients, water, caffeine, mood and more, with goals and reminders."
 note = "Sign in as admin with the password below and invite others by one-time link. Offline use, home-screen install, push and barcode scanning need HTTPS through a reverse proxy."
 maker = "peterthepeter"
 licence = "AGPL-3.0"

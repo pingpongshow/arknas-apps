@@ -1,6 +1,6 @@
 title = "Paperless Telegram bot"
 kind = "Files"
-about = "A Telegram bot for Paperless-ngx: send a photo or file from your phone and it lands in your archive; search, tag and download documents from the chat."
+about = "A Telegram bot for Paperless-ngx: send a photo or file from your phone and it lands in your archive. Right after the upload you can set tags, correspondent and type with buttons, and later search and download documents from the chat. It needs no open port or VPN, so Paperless can stay on your home network."
 note = "Needs a Telegram bot token from BotFather, a Paperless API token and the Telegram user IDs allowed to use it."
 maker = "GeiserX"
 licence = "GPL-3.0"

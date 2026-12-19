@@ -1,6 +1,6 @@
 title = "VoidLLM"
 kind = "Server"
-about = "An OpenAI-compatible gateway in front of Ollama, vLLM, OpenAI, Anthropic and other providers, with routing, keys, usage limits and a web page."
+about = "An OpenAI-compatible gateway in front of Ollama, vLLM, OpenAI, Anthropic and other providers, with routing, keys, usage limits and a web page. It tracks who used which model and how much, and spreads load across deployments. Prompts and answers are never stored."
 note = "Some features need a paid Enterprise licence."
 show = ["VOIDLLM_ADMIN_KEY"]
 maker = "VoidMind"

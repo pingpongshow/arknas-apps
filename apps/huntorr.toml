@@ -1,6 +1,6 @@
 title = "Huntorr"
 kind = "Downloads"
-about = "Searches public torrent sites from one page and adds the chosen result straight to qBittorrent, then asks Plex or Jellyfin to rescan."
+about = "Searches public torrent sites from one page and adds the chosen result straight to qBittorrent, then asks Plex or Jellyfin to rescan. It is for finding a torrent by hand when you want something specific, rather than an automatic grabber. Results go to qBittorrent with one click."
 note = "Give it qBittorrent's address and sign-in. It has no sign-in of its own, so keep it on the home network."
 maker = "TheWicklowWolf"
 licence = "MIT"

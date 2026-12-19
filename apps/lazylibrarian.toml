@@ -1,6 +1,6 @@
 title = "LazyLibrarian"
 kind = "Downloads"
-about = "Keeps track of authors and books, finds new books and audiobooks, and sorts them into your library."
+about = "Keeps track of authors and books, finds new books and audiobooks, and sorts them into your library. It takes author and book details from HardCover, OpenLibrary and other sources, and searches your Usenet and torrent indexers for wanted titles. It can also handle magazines and comics, and works with Calibre."
 maker = "LazyLibrarian"
 packer = "LinuxServer.io"
 licence = "GPL-3.0"

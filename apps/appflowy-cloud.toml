@@ -1,6 +1,6 @@
 title = "AppFlowy Cloud"
 kind = "Files"
-about = "The server for AppFlowy, an open-source workspace for notes, documents, wikis, databases and boards: keeps your AppFlowy apps on computers and phones in sync and adds a web app and sharing."
+about = "The server for AppFlowy, an open-source workspace for notes, documents, wikis, databases and boards: keeps your AppFlowy apps on computers and phones in sync and adds a web app and sharing. Your pages and databases then live on your own server instead of AppFlowy's cloud. Several people can work in the same workspace, and an admin console manages the users."
 note = "It is ten containers that belong together: nginx, the AppFlowy server, its web app, admin console, worker and search, sign-in, the database, a cache and object storage. Sign in to the admin console at /console as admin@example.com with the admin password in its settings. In the AppFlowy apps, choose a self-hosted server and enter http://server-address:8029. AI features are off."
 show = ["ADMIN_PASSWORD"]
 maker = "AppFlowy"

@@ -1,6 +1,6 @@
 title = "CouchElephant"
 kind = "Media"
-about = "A DVR server that doesn't need Plex: records live TV from an HDHomeRun, a tuner emulator such as Threadfin or Dispatcharr, or an M3U playlist, with series rules, a guide and apps."
+about = "A DVR server that doesn't need Plex: records live TV from an HDHomeRun, a tuner emulator such as Threadfin or Dispatcharr, or an M3U playlist, with series rules, a guide and apps. It follows your teams and shows, picks the live broadcast over a repeat and plays recordings in its own pages, even while they are still recording. If you already use Plex's DVR, it can fix Plex's choice of airing and hand finished recordings to your Plex library."
 note = "Uses host networking, which its docs need so the apps and tuners find it; its page is on port 8710. The welcome page asks whether you use Plex."
 maker = "beamflash"
 licence = "MIT"

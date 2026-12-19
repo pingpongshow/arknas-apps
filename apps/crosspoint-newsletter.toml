@@ -1,6 +1,6 @@
 title = "CrossPoint Newsletter"
 kind = "Media"
-about = "Turns email newsletters from an IMAP mailbox into EPUB books for e-ink readers (Kobo, Kindle, ESP32 displays) and serves them in an OPDS catalogue."
+about = "Turns email newsletters from an IMAP mailbox into EPUB books for e-ink readers (Kobo, Kindle, ESP32 displays) and serves them in an OPDS catalogue. It checks the mailbox on a schedule and strips tracking pixels and ads from the email before converting it. A web dashboard shows the issues, and any OPDS reading app can fetch them."
 note = "Use an app password for Gmail. The web page is at /ui/ and the OPDS catalogue on the same port."
 maker = "tisanina"
 licence = "MIT"

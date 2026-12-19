@@ -1,6 +1,6 @@
 title = "Belltower"
 kind = "Home"
-about = "A small single-user issue tracker for your homelab: a board with cards, labels, checklists, attachments, due dates, a calendar, search and recurring tasks, plus a page where others can submit tickets."
+about = "A small single-user issue tracker for your homelab: a board with cards, labels, checklists, attachments, due dates, a calendar, search and recurring tasks, plus a page where others can submit tickets. You make a card when something breaks or needs doing, move it across the board as work goes on, and note what you tried. Later you can search to see how you fixed the same thing before. It is meant for whoever looks after the home server or a small office."
 note = "The one-time setup code for your account is in its log."
 maker = "bernie-sandler"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "MySQL"
 kind = "Server"
-about = "A database for other programs."
+about = "A database for other programs. MySQL is a widely used SQL database server that many web apps store their data in. MariaDB does nearly the same job, so pick MySQL only when a program asks for it."
 note = "MariaDB does nearly the same. Take MySQL only if a program asks for it."
 maker = "Oracle"
 licence = "GPL-2.0"

@@ -1,6 +1,6 @@
 title = "Nginx"
 kind = "Server"
-about = "Shows your own web pages."
+about = "Shows your own web pages. Nginx is one of the most used web servers and can also pass traffic on to other programs as a reverse proxy, balance load and cache content. It is a good fit for serving a static site or a small homepage from the server."
 maker = "Nginx"
 licence = "BSD-2-Clause"
 source = "https://github.com/nginx/nginx"

@@ -1,6 +1,6 @@
 title = "CouchDB"
 kind = "Server"
-about = "A database of documents that other programs and phones can copy and keep in step, also when offline."
+about = "A database of documents that other programs and phones can copy and keep in step, also when offline. Data is stored as JSON documents and reached over plain web requests, with a web page for managing databases. Its replication lets apps such as Obsidian sync plugins or PouchDB keep their own copy and merge changes later."
 note = "Its page is at /_utils, where you sign in as the administrator below."
 maker = "Apache Software Foundation"
 licence = "Apache-2.0"

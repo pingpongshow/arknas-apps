@@ -1,6 +1,6 @@
 title = "Bindery"
 kind = "Downloads"
-about = "Follows the authors you read, finds their new ebooks and audiobooks through your Usenet and torrent indexers, checks them and files them for your reading apps."
+about = "Follows the authors you read, finds their new ebooks and audiobooks through your Usenet and torrent indexers, checks them and files them for your reading apps. It works much like Readarr did: follow an author, and it searches, grabs, checks and renames. One book can hold both an ebook and an audiobook, and the metadata comes from open sources. It hands downloads to your usual download client."
 note = "The first visit makes the admin account; then add an indexer and a download client."
 maker = "vavallee"
 licence = "MIT"

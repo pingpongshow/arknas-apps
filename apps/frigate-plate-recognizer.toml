@@ -1,6 +1,6 @@
 title = "Frigate Plate Recognizer"
 kind = "Home"
-about = "Reads licence plates on Frigate's car events through Plate Recognizer or CodeProject.AI and adds them to the events as sub-labels."
+about = "Reads licence plates on Frigate's car events through Plate Recognizer or CodeProject.AI and adds them to the events as sub-labels. It listens to Frigate over MQTT and can be limited to certain cameras and zones. The plates then show up in Frigate and Home Assistant, so you can see which car arrived."
 note = "It has no page. Needs Frigate and its MQTT server, and a Plate Recognizer API key (free for 2,500 lookups a month) or a CodeProject.AI server. Set the cameras and regions in config.yml in its data folder, then restart it. The project states no licence."
 maker = "ljmerza"
 licence = "No licence given"

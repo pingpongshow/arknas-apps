@@ -1,6 +1,6 @@
 title = "Siftr"
 kind = "Files"
-about = "Sifts through a photo and video library: smart renaming, organising into folders by date, finding duplicates (also near-duplicates), and a trash folder for what you remove."
+about = "Sifts through a photo and video library: smart renaming, organising into folders by date, finding duplicates (also near-duplicates), and a trash folder for what you remove. Its library grid stays quick with thousands of items. Duplicates can be compared side by side, videos included, before you pick which copy to keep."
 note = "It renames and moves files in your photo folder and writes EXIF data."
 maker = "Daneng66"
 licence = "MIT"

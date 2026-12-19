@@ -1,6 +1,6 @@
 title = "PiGallery 2"
 kind = "Media"
-about = "A fast photo gallery for a folder of pictures and videos, with search, maps, faces and albums, that leaves the folder as it is."
+about = "A fast photo gallery for a folder of pictures and videos, with search, maps, faces and albums, that leaves the folder as it is. It shows your folders just as they are and never changes your photos. It is made to run well even on small, low-power hardware, and can share albums by link."
 note = "Sign in as admin with the password admin, then change it in its settings."
 maker = "PiGallery 2"
 licence = "MIT"

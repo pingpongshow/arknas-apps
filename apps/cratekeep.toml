@@ -1,6 +1,6 @@
 title = "Cratekeep"
 kind = "Media"
-about = "A web interface for a beets music library: review MusicBrainz matches, import music from an inbox, and edit metadata and tags."
+about = "A web interface for a beets music library: review MusicBrainz matches, import music from an inbox, and edit metadata and tags. New downloads land in inbox folders and are copied into your library and tagged, leaving the originals until you remove them. You can compare track names and details before importing an album, fix artwork, or bring in an existing collection without moving its files."
 maker = "kylejschultz"
 licence = "GPL-3.0"
 source = "https://github.com/kylejschultz/cratekeep"

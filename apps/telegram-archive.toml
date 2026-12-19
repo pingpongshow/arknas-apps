@@ -1,6 +1,6 @@
 title = "Telegram Archive"
 kind = "Files"
-about = "Backs up your Telegram chats, groups and channels with their media on a schedule and keeps listening for new messages, with a web page to read, search and browse the archive."
+about = "Backs up your Telegram chats, groups and channels with their media on a schedule and keeps listening for new messages, with a web page to read, search and browse the archive. Unlike Telegram's own export it keeps earlier versions of edited messages and messages that were later deleted. It can also import an existing Telegram Desktop export."
 note = "It is two containers that belong together: the backup and its viewer. Signs in to your Telegram account with an API ID and hash from my.telegram.org; do the sign-in once with its setup step (below). The viewer's sign-in is admin and the password shown after install."
 finish = "Run its setup step \"Sign in to Telegram\" and type the code Telegram sends you."
 show = ["VIEWER_PASSWORD"]

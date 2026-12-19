@@ -1,6 +1,6 @@
 title = "Plekt"
 kind = "Media"
-about = "Keeps watched state and resume points in sync across Plex, Jellyfin, Emby, Silo, Trakt and Seerr: two-way sync, full-sync wizard, cross-server resume, an Up Next queue pushed to your apps, and history that follows rebuilt libraries."
+about = "Keeps watched state and resume points in sync across Plex, Jellyfin, Emby, Silo, Trakt and Seerr: two-way sync, full-sync wizard, cross-server resume, an Up Next queue pushed to your apps, and history that follows rebuilt libraries. It suits homes that run more than one media server and want to stop where they left off on any of them."
 note = "Sign in as admin with the password below and follow the setup. Back it up under Settings, Backup before big syncs; it writes watched state to your media servers."
 maker = "Lasikiewicz"
 licence = "AGPL-3.0"

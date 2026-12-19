@@ -1,6 +1,6 @@
 title = "Browserless"
 kind = "Server"
-about = "A Chrome browser without a screen, which other programs use to open pages, take screenshots and make PDF files."
+about = "A Chrome browser without a screen, which other programs use to open pages, take screenshots and make PDF files. Scripts written for Puppeteer or Playwright connect to it instead of starting their own browser. It is useful for automation, scraping and tools that need a real browser, such as change detectors. It is free for personal use; companies need a licence."
 note = "It is free for your own use; companies need a licence from its makers."
 show = ["TOKEN"]
 maker = "Browserless"

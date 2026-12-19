@@ -1,6 +1,6 @@
 title = "Firecrawl"
 kind = "Server"
-about = "A web crawling and scraping API that turns websites into clean Markdown or structured data for AI tools, with JavaScript pages rendered in a headless browser."
+about = "A web crawling and scraping API that turns websites into clean Markdown or structured data for AI tools. Pages that need JavaScript are rendered in a headless browser first. It can crawl whole sites or single pages, and offers an MCP server so AI agents can read the web through it."
 note = "It is five containers that belong together: the API, a browser service, Postgres, Redis and RabbitMQ. The API on port 3002 has no sign-in by default; keep it on your own network."
 maker = "Firecrawl"
 licence = "AGPL-3.0"

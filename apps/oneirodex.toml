@@ -1,6 +1,6 @@
 title = "Oneirodex"
 kind = "Games"
-about = "A game library for your household: browse a shared catalogue with metadata and artwork, organise collections, chat, and play supported systems in the browser or a TV-friendly Big Picture view."
+about = "A game library for your household: point it at folders of DRM-free games and ROMs and it identifies them with artwork and details. The family can browse a shared catalogue, organise collections, chat, download, and play supported systems in the browser or a TV-friendly Big Picture view. A desktop companion and handheld sync handle PC games and saves."
 note = "Make the admin account with the setup code in its settings. It runs its own PostgreSQL inside. Encrypted emulator saves use the key ring made at install; keep the keys folder with your backups."
 maker = "cephyrixzyth"
 licence = "AGPL-3.0"

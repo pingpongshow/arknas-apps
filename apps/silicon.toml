@@ -1,6 +1,6 @@
 title = "Silicon Notes"
 kind = "Files"
-about = "A light personal knowledge base: Markdown pages with links between them, history of every change, search and a to-do list."
+about = "A light personal knowledge base: Markdown pages with links between them, history of every change, search and a to-do list. Links work both ways, so each page shows what links to it. Code blocks are highlighted, there is a table of contents beside each page, and it works well on a phone."
 note = "It has no sign-in at all; only use it at home, or put a sign-in in front of it."
 maker = "cu"
 licence = "Apache-2.0"

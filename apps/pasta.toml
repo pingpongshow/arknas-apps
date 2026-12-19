@@ -1,6 +1,6 @@
 title = "PASTA"
 kind = "Media"
-about = "Sets the audio and subtitle tracks for whole shows or seasons in Plex at once, and can keep doing it for new episodes."
+about = "Sets the audio and subtitle tracks for whole shows or seasons in Plex at once, and can keep doing it for new episodes. It shows the real details of each track, so you can tell apart two tracks with the same language. It helps with dual-audio anime and with episodes that Sonarr replaced, which would otherwise lose your choice."
 note = "The first sign-in with Plex makes you the owner of this server."
 maker = "PASTA"
 licence = "GPL-3.0"

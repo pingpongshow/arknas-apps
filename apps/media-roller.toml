@@ -1,6 +1,6 @@
 title = "Media Roller"
 kind = "Downloads"
-about = "A mobile-friendly page for downloading videos from social media and video sites with yt-dlp and ffmpeg; also a direct /api/download?url= link."
+about = "A mobile-friendly page for downloading videos from social media and video sites with yt-dlp and ffmpeg; also a direct /api/download?url= link. Paste a link from YouTube, Reddit, Twitter or many other sites and get back one mp4 file to save. yt-dlp keeps itself up to date so downloads keep working when sites change."
 note = "It has no sign-in, so keep it on your own network. The project states no licence."
 maker = "rroller"
 licence = "No licence given"

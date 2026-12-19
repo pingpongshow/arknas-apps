@@ -1,6 +1,6 @@
 title = "Poptonium server"
 kind = "Media"
-about = "The companion server for the Poptonium Plex client: custom home sections and curations, ratings from MDBList, requests through Overseerr and subtitles from OpenSubtitles."
+about = "The companion server for the Poptonium Plex client: custom home sections and curations, ratings from MDBList, requests through Overseerr and subtitles from OpenSubtitles. The rows and highlights you build show on everyone's library page in the app. Poptonium itself is a Plex player for iPhone and Android."
 note = "Needs your Plex address and token. Keep it on port 3654, which the app expects without a reverse proxy. The admin page is at /admin."
 maker = "Benjafin"
 licence = "MIT"

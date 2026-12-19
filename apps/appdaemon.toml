@@ -1,6 +1,6 @@
 title = "AppDaemon"
 kind = "Home"
-about = "Runs your own Python programs for Home Assistant, for rules that are too much for automations, with dashboards."
+about = "Runs your own Python programs for Home Assistant, for rules that are too much for automations, with dashboards. Apps react to events and state changes and can also talk to MQTT. Its HADashboard makes simple dashboards that suit tablets on a wall."
 note = "Put your programs into apps in its folder. Make a long-lived token in your Home Assistant profile for it."
 maker = "AppDaemon"
 licence = "Apache-2.0"

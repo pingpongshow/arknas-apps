@@ -1,6 +1,6 @@
 title = "WeKan"
 kind = "Server"
-about = "Boards with cards in lists, to plan work alone or in a team (kanban)."
+about = "Boards with cards in lists, to plan work alone or in a team (kanban). Cards can carry checklists, labels, due dates, attachments and comments, and you move them between lists as work moves on. It suits a personal to-do list, holiday planning with friends, or a team project."
 note = "It is two containers that belong together: WeKan and its database. The first account made is the administrator. If you open it by another address than this server's, change Its address."
 maker = "WeKan"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "HolyArrs"
 kind = "Downloads"
-about = "One app for shows, films and music: requests, searching your sources, picking releases, sending them to your download client, subtitles and filing, in place of several separate apps."
+about = "One app for shows, films and music: requests, searching your sources, picking releases, sending them to your download client, subtitles and filing, in place of several separate apps. You browse it like a streaming service, ask for what you want, and it handles the rest. It is light on memory and has its page in many languages."
 note = "The first visit makes the owner account; a short setup asks for folders, a download client and a source. Give the download client the downloads folder at the same path."
 maker = "HolyArrs"
 licence = "AGPL-3.0"

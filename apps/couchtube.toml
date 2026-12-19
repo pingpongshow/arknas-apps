@@ -1,6 +1,6 @@
 title = "CouchTube"
 kind = "Media"
-about = "Plays YouTube videos as TV channels: it schedules playback from your channel lists so every channel feels like live television."
+about = "Plays YouTube videos as TV channels: it schedules playback from your channel lists so every channel feels like live television. What plays depends on the time of day, so tuning in drops you into a video already running, just like flipping channels. You can load your own channel lists from a JSON file and share them with others."
 maker = "ozencb"
 licence = "GPL-3.0"
 source = "https://github.com/ozencb/couchtube"

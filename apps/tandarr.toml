@@ -1,6 +1,6 @@
 title = "Tandarr"
 kind = "Media"
-about = "Picks a film for movie night: everyone in the room swipes through your Plex films on their phone, and when all agree it is a match."
+about = "Picks a film for movie night: everyone in the room swipes through your Plex films on their phone, and when all agree it is a match. Posters, ratings and details come straight from your Plex library. Guests need no account or app, and it all stays on your home network, which turns choosing a film into a quick game."
 note = "Guests need no account. Connect your Plex server on its page."
 maker = "liorbass"
 licence = "GPL-3.0"

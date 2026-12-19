@@ -1,6 +1,6 @@
 title = "Grafana Mimir"
 kind = "Server"
-about = "Keeps measurements of Prometheus for a long time, and lets Grafana search them quickly."
+about = "Keeps measurements of Prometheus for a long time, and lets Grafana search them quickly. It can combine metrics from many Prometheus servers into one view and handle far more data than one Prometheus alone. It comes with ready dashboards and alerts to watch its own health."
 note = "It does nothing before you write its file mimir.yaml into its folder. It is made for many servers; for one home, Prometheus alone is often enough."
 maker = "Grafana Labs"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "FreeCAD"
 kind = "Files"
-about = "The FreeCAD 3D modelling program for parts and buildings, in a window in the browser."
+about = "The FreeCAD 3D modelling program for parts and buildings, in a window in the browser. FreeCAD is a parametric modeller, so you change a design by editing values in its history. You can sketch 2D shapes, build 3D parts from them and make production drawings, for product design, engineering and architecture."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "FreeCAD"
 packer = "LinuxServer.io"

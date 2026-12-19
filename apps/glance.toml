@@ -1,6 +1,6 @@
 title = "Glance"
 kind = "Server"
-about = "A fast start page with feeds, weather, calendars, markets and the state of your programs, set in one file."
+about = "A fast start page with feeds, weather, calendars, markets and the state of your programs, set in one file. Widgets cover RSS, Reddit, Hacker News, YouTube and Twitch channels, Docker containers, server stats and more. It uses little memory, and pages and widgets are set in a YAML file."
 note = "It does nothing before you write glance.yml into its folder; its docs have an example."
 maker = "Glance"
 licence = "AGPL-3.0"

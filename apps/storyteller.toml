@@ -1,6 +1,6 @@
 title = "Storyteller"
 kind = "Media"
-about = "Makes ebooks with guided narration: aligns an audiobook with its EPUB so you can read and listen together, with its own reading apps."
+about = "Makes ebooks with guided narration: aligns an audiobook with its EPUB so you can read and listen together, with its own reading apps. You use audiobooks and ebooks you already own, and it syncs them on its own. The finished books can be read, heard or both in its web page and its phone apps, with the text following the voice."
 note = "Aligning books is slow on CPU."
 maker = "Storyteller"
 licence = "MIT"

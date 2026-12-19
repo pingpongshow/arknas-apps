@@ -1,6 +1,6 @@
 title = "ZoneMinder"
 kind = "Home"
-about = "Video surveillance for IP and USB cameras: records, detects motion, keeps events and shows live views in the browser."
+about = "Video surveillance for IP and USB cameras: records, detects motion, keeps events and shows live views in the browser. Zones in each camera's view decide where motion counts. Recorded events can be reviewed, exported and kept as long as you wish."
 note = "It is two containers that belong together: ZoneMinder and its database. Open it at /zm and finish its first-run setup. Turn on its own sign-in under Options; live views through go2rtc need no sign-in, so keep it at home."
 maker = "ZoneMinder"
 licence = "GPL-2.0"

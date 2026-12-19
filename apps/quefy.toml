@@ -1,6 +1,6 @@
 title = "Quefy"
 kind = "Media"
-about = "Shared listening rooms: the host opens a room and shares its code, the others queue songs from YouTube, Spotify or SoundCloud, and the host's device plays them."
+about = "Shared listening rooms: the host opens a room and shares its code, the others queue songs from YouTube, Spotify or SoundCloud, and the host's device plays them. It suits parties, offices and car trips where everyone wants a say in the music without passing one phone around."
 note = "Spotify needs your own Spotify app's client ID and secret, with its redirect address set to this page's /api/spotify/callback. YouTube may ask for a cookies file, which can be uploaded in a room."
 maker = "Snoozyman"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Prunerr"
 kind = "Media"
-about = "Cleans up a Plex, Jellyfin or Emby library by rules, such as films nobody has watched in months, through a queue you review, and removes them in Sonarr and Radarr too."
+about = "Cleans up a Plex, Jellyfin or Emby library by rules, such as films nobody has watched in months, through a queue you review, and removes them in Sonarr and Radarr too. Rules can combine conditions like age, size and watch history, and every deletion waits in a queue with a grace period first, so nothing goes without you knowing. It is for owners whose disks keep filling up."
 note = "Connections can be set below or later on its page."
 maker = "helliott20"
 licence = "MIT"

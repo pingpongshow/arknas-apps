@@ -1,6 +1,6 @@
 title = "Sasta"
 kind = "Home"
-about = "A deal finder for Indian shopping sites (Amazon, Flipkart, Myntra, Croma and more): it hunts for big discounts and items matching your own words, and alerts you on Telegram or ntfy."
+about = "A deal finder for Indian shopping sites (Amazon, Flipkart, Myntra, Croma and more): it hunts for big discounts and items matching your own words, and alerts you on Telegram or ntfy. It also reads deal-community feeds and keeps each product's price over time. That history shows whether a deal is real or only the usual price with a fake discount."
 note = "Choose its password on the first visit; the first hunt then starts by itself. The project states no licence."
 maker = "bdlnaredi"
 licence = "No licence given"

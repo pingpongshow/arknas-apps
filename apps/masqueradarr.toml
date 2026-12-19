@@ -1,6 +1,6 @@
 title = "masqueradarr"
 kind = "Media"
-about = "An IPTV aggregator: pulls channel playlists and guide data from online IPTV services, cleans and merges them, and serves one M3U playlist and XMLTV guide to Plex, Jellyfin, Channels or any IPTV player."
+about = "An IPTV aggregator: pulls channel playlists and guide data from online IPTV services, cleans and merges them, and serves one M3U playlist and XMLTV guide to Plex, Jellyfin, Channels or any IPTV player. Channels from many sources end up in a single catalog behind one address. It is the successor to TVApp2."
 note = "This all-in-one image includes its own MongoDB, which needs a CPU with AVX. Open its page to make the administrator. Set Address to the address you open it at."
 maker = "TheBinaryNinja"
 licence = "MIT"

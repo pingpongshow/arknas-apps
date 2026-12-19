@@ -1,6 +1,6 @@
 title = "Jellyfin Discord Music Bot"
 kind = "Media"
-about = "A light Discord bot that plays music from your Jellyfin server in voice channels, with search, queues and playlists."
+about = "A light Discord bot that plays music from your Jellyfin server in voice channels, with search, queues and playlists. Songs, albums and playlists are started with simple slash commands, with shuffle and random mixes. You can also control it from Jellyfin's own player, and what it plays is recorded in Jellyfin."
 note = "Needs a Discord bot token and a Jellyfin user."
 maker = "manuel-rw"
 licence = "MIT"

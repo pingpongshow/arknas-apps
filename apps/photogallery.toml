@@ -1,6 +1,6 @@
 title = "PhotoGallery"
 kind = "Media"
-about = "Photo galleries from your folders: public, unlisted or password-protected galleries, share links with expiry, slideshows, full-size downloads, guest uploads and teams with rosters."
+about = "Photo galleries from your folders: public, unlisted or password-protected galleries, share links with expiry, slideshows, full-size downloads, guest uploads and teams with rosters. It was made for sharing youth team photos with parents, with player tags, per-player pages and mails when new photos are up. Viewers need no account."
 note = "Galleries start protected. Choose the admin password the first time you sign in if it is left empty."
 maker = "darroll"
 licence = "MIT"

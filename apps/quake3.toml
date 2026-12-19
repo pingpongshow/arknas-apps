@@ -1,6 +1,6 @@
 title = "Quake III Arena server"
 kind = "Games"
-about = "A server for Quake III Arena, the classic arena shooter, using id Software's own 1.32 server."
+about = "A server for Quake III Arena, the classic arena shooter, using id Software's own 1.32 server. Friends can join fast deathmatch and other matches on your own server with your choice of maps and map rotation. The game files come from your own copy of the game."
 note = "It needs the pak*.pk3 files from your own copy of Quake III Arena, copied into .q3a/baseq3 in its folder after the first start; then restart it. Its settings are in server.cfg there."
 maker = "id Software"
 packer = "ich777"

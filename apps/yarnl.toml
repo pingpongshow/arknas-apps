@@ -1,6 +1,6 @@
 title = "Yarnl"
 kind = "Home"
-about = "A crochet companion: keep your patterns as PDFs or Markdown, follow them with row counters and timers, and track your projects and yarn."
+about = "A crochet companion: keep your patterns as PDFs or Markdown, follow them with row counters and timers, and track your projects and yarn. The built-in PDF viewer has counters, zoom and notes right next to the pattern. Patterns can be sorted by category and hashtag, and projects show how far you have come."
 note = "It is two containers that belong together: Yarnl and its database. Sign in as admin with the password from this group's settings (ADMIN_PASSWORD)."
 show = ["ADMIN_PASSWORD"]
 maker = "titandrive"

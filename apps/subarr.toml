@@ -1,6 +1,6 @@
 title = "Subarr"
 kind = "Media"
-about = "Checks whether subtitles in your Sonarr and Radarr library match the audio, re-times the ones that don't, and makes new ones with Whisper when a file has none."
+about = "Checks whether subtitles in your Sonarr and Radarr library match the audio, re-times the ones that don't, and makes new ones with Whisper when a file has none. It compares when people speak with when the lines show at several spots in each file. It works alongside Bazarr, which finds the subtitles while Subarr makes sure they are in sync, all on your own server."
 note = "Needs Sonarr or Radarr. Map the media folder with the same path they use. This image runs on the processor; the maker also offers a cuda tag for NVIDIA."
 maker = "Jetring1992"
 licence = "GPL-3.0"

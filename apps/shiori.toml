@@ -1,6 +1,6 @@
 title = "Shiori"
 kind = "Files"
-about = "A simple bookmark manager: save links with tags, keep an offline readable copy of each page, search them, and import or export from browsers and Pocket."
+about = "A simple bookmark manager: save links with tags, keep an offline readable copy of each page, search them, and import or export from browsers and Pocket. It is meant as a simple stand-in for Pocket, so articles stay readable after the site is gone. There is a browser add-on to save the page you are on."
 note = "Sign in as shiori with the password gopher, then make your own account and remove the default one."
 maker = "go-shiori"
 licence = "MIT"

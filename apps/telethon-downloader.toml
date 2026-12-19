@@ -1,6 +1,6 @@
 title = "Telethon Downloader"
 kind = "Downloads"
-about = "A Telegram bot that saves the files, videos and links sent to it, up to 2 GB each, into download folders sorted by type."
+about = "A Telegram bot that saves the files, videos and links sent to it, up to 2 GB each, into download folders sorted by type. It can also fetch videos or audio from YouTube and files from direct links. Torrent files sent to it are passed on to your torrent client, which makes it a handy way to start downloads from your phone."
 note = "Needs a Telegram API ID and hash from my.telegram.org, a bot token from @BotFather, and your own Telegram user ID."
 maker = "jsavargas"
 licence = "GPL-3.0"

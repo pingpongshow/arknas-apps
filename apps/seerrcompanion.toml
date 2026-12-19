@@ -1,6 +1,6 @@
 title = "Seerr Companion"
 kind = "Media"
-about = "Works beside Seerr (Overseerr or Jellyseerr): trims new multi-season requests to the first season and marks series nobody watched for deletion, with a page to keep or delete them."
+about = "Works beside Seerr (Overseerr or Jellyseerr): trims new multi-season requests to the first season and marks series nobody watched for deletion, with a page to keep or delete them. It reads watch state from Tautulli or from Seerr itself. Notifications go out through Apprise, so it fits a family server where requests pile up."
 note = "It starts in dry run: it only logs what it would do until you turn dry run off. Nothing is ever deleted unless you set the days. Sign in to its page with the name and password in its settings. The project states no licence."
 show = ["WEBUI_PASSWORD"]
 maker = "Poag"

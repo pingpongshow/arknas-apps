@@ -1,6 +1,6 @@
 title = "Will My Show Fit"
 kind = "Media"
-about = "Describe a show's screens, layers, sources and outputs and it works out which video switchers can take it."
+about = "Describe a show's screens, layers, sources and outputs and it works out which video switchers can take it. It checks more than input counts, using figures from published vendor documents for each device. Treat a fit as a shortlist to check further, since its results are not tested on real hardware."
 maker = "Stoatworks Labs"
 licence = "MIT"
 source = "https://github.com/stoatworks-labs/willmyshowfit"

@@ -1,6 +1,6 @@
 title = "Chhoto URL"
 kind = "Server"
-about = "A tiny link shortener: make short links, with expiry and hit counts, and a QR code for each."
+about = "A tiny link shortener: make short links, with expiry and hit counts, and a QR code for each. You can let it pick a random short name or choose your own. It is deliberately small and fast, with no extra features. Only you can make links, but anyone can use them."
 note = "Sign in with the password below to make links; the short links themselves work for everyone."
 show = ["CHHOTO_PASSWORD"]
 maker = "Chhoto URL"

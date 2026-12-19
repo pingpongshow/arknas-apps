@@ -1,6 +1,6 @@
 title = "turkushan-auth"
 kind = "Server"
-about = "A sign-in portal for forward auth in front of your subdomains: people register, you approve who may open which site, and one sign-in covers all of them."
+about = "A sign-in portal for forward auth in front of your subdomains: people register, you approve who may open which site, and one sign-in covers all of them. Each site can be open to anyone signed in or need approval. Sign-in with Discord or Google is optional, and a Discord role can unlock chosen sites."
 note = "Needs a reverse proxy with forward auth, such as Nginx Proxy Manager."
 show = ["ADMIN_PASSWORD"]
 maker = "turkushan490"

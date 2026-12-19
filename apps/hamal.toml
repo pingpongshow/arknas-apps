@@ -1,6 +1,6 @@
 title = "HAMAL"
 kind = "Files"
-about = "A fast, light file and text sharing server for the local network: send files, photos, documents and text between computers, phones and tablets from the browser."
+about = "A fast, light file and text sharing server for the local network: send files, photos, documents and text between computers, phones and tablets from the browser. You open a short-lived room, protect it with a PIN if you like, and join from other devices by QR code. Rooms and their files expire on their own, with no accounts and nothing sent to a cloud."
 note = "Free to use, also in organisations; selling it or offering it as a service is not allowed."
 maker = "i1K3R Labs"
 licence = "HAMAL Source-Available Organizational Use License 1.0"

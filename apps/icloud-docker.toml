@@ -1,6 +1,6 @@
 title = "iCloud Docker"
 kind = "Files"
-about = "Keeps a copy of your iCloud Drive and iCloud Photos on the server, and keeps it up to date."
+about = "Keeps a copy of your iCloud Drive and iCloud Photos on the server, and keeps it up to date. It checks for changes on a schedule and copies all of your files or just the folders and albums you choose. It only downloads; it does not send local files back to iCloud."
 note = "Unofficial: not made by Apple. It signs in to your Apple account once in its console (below); Apple asks for a new sign-in from time to time. Which folders and albums are copied is set in config.yaml in its own folder."
 finish = "In its console run: su-exec abc icloud --username=you@example.com --session-directory=/config/session_data (your Apple account), type the password and the two-factor code, and answer whether to keep the password."
 maker = "mandarons"

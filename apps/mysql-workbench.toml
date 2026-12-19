@@ -1,6 +1,6 @@
 title = "MySQL Workbench"
 kind = "Server"
-about = "Designs, queries and manages MySQL and MariaDB databases, the whole program shown as a window in the browser."
+about = "Designs, queries and manages MySQL and MariaDB databases, the whole program shown as a window in the browser. It lets you write and run SQL, model a database as diagrams and handle users and server settings. This is the classic version 8.0, which its makers no longer update."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "Oracle"
 packer = "LinuxServer.io"

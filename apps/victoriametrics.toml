@@ -1,6 +1,6 @@
 title = "VictoriaMetrics"
 kind = "Server"
-about = "Keeps measurements for a long time with little room and memory, and answers Grafana like Prometheus does."
+about = "Keeps measurements for a long time with little room and memory, and answers Grafana like Prometheus does. It can take the place of Prometheus as long-term storage and accepts data from many collectors. Handy for keeping years of home-lab statistics on modest hardware."
 maker = "VictoriaMetrics"
 licence = "Apache-2.0"
 source = "https://github.com/VictoriaMetrics/VictoriaMetrics"

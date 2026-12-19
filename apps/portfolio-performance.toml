@@ -1,6 +1,6 @@
 title = "Portfolio Performance"
 kind = "Home"
-about = "Works out how your investments are really doing across all accounts, with true time-weighted return and IRR, in a window in the browser."
+about = "Works out how your investments are really doing across all accounts, with true time-weighted return and IRR, in a window in the browser. You record buys, sells, dividends and fees, and it fetches prices and shows charts and reports. Running it on the server keeps your portfolio file in one place, reachable from any computer."
 note = "Its page has no password. Keep your files in its home folder."
 maker = "Portfolio Performance"
 packer = "ich777"

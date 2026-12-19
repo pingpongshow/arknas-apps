@@ -1,6 +1,6 @@
 title = "Operational"
 kind = "Server"
-about = "Collects events from your own programs and scripts (sign-ups, webhooks, cron jobs, errors) and shows them as a live feed with push alerts."
+about = "Collects events from your own programs and scripts, such as sign-ups, webhooks, cron jobs and errors, and shows them as a live feed. Important events can send push alerts to your phone or browser. Events can carry action buttons that call webhooks, and it installs on a phone as a web app."
 note = "It is two containers that belong together: Operational and its database. Make the first account on its page right after installing. Push alerts in the browser need HTTPS; the feed works over plain http."
 maker = "Operational"
 licence = "AGPL-3.0"

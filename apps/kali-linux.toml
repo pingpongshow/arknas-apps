@@ -1,6 +1,6 @@
 title = "Kali Linux"
 kind = "Server"
-about = "A Kali Linux desktop with its security testing tools, in a window in the browser."
+about = "A Kali Linux desktop with its security testing tools, in a window in the browser. Kali is the well-known distribution for penetration testing and security research, with tools for network scans, password audits and web testing. Use it to test your own network and systems from any computer without installing anything."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Kali Linux"
 packer = "LinuxServer.io"

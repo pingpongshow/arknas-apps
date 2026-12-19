@@ -1,6 +1,6 @@
 title = "SeerrNG"
 kind = "Media"
-about = "Requests and discovery for movies, TV, music, books, comics, magazines, ROMs and PC games, sending approved requests to Sonarr, Radarr, Lidarr and similar tools; a fork of Seerr."
+about = "Requests and discovery for movies, TV, music, books, comics, magazines, ROMs and PC games, sending approved requests to Sonarr, Radarr, Lidarr and similar tools; a fork of Seerr. It keeps the familiar approval workflow for Plex, Jellyfin and Emby users. Use it when the family asks for more than films and series."
 note = "Open its page to connect Plex, Jellyfin or Emby and your download tools."
 maker = "snapetech"
 licence = "MIT"

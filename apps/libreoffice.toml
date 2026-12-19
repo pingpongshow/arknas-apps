@@ -1,6 +1,6 @@
 title = "LibreOffice"
 kind = "Files"
-about = "The LibreOffice office suite, in a window in the browser, to open and edit documents in your shares."
+about = "The LibreOffice office suite, in a window in the browser, to open and edit documents in your shares. It has a word processor, spreadsheets, presentations and drawing, and reads and writes Microsoft Office files as well as its own OpenDocument formats. Useful for working on files stored on the server from any computer without installing an office suite."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "LibreOffice"
 packer = "LinuxServer.io"

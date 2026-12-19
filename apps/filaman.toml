@@ -1,6 +1,6 @@
 title = "FilaMan"
 kind = "Home"
-about = "Filament management for 3D printing: spools, manufacturers, colours and stock levels, with a community filament database, imports from Spoolman, printer integrations and an optional ESP32 scale."
+about = "Filament management for 3D printing: spools, manufacturers, colours and stock levels, with a community filament database, imports from Spoolman, printer integrations and an optional ESP32 scale. It also works with AMS units, and spools can carry RFID tags. A full manual is available in German and English."
 note = "Sign in with the admin email and password below."
 maker = "Fire-Devils"
 licence = "MIT"

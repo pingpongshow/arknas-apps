@@ -1,6 +1,6 @@
 title = "Camofox MCP Adapter"
 kind = "Server"
-about = "Adds a Streamable HTTP /mcp endpoint in front of an existing Camofox Browser REST server, so MCP clients can drive the browser. It runs no browser itself."
+about = "Adds a Streamable HTTP /mcp endpoint in front of an existing Camofox Browser REST server, so MCP clients can drive the browser. It runs no browser itself. Tools that speak MCP can then use Camofox without installing an adapter on each client. It is useful if the Camofox Browser already runs elsewhere."
 note = "It has no page. Needs a Camofox Browser server and its access key. MCP clients connect to http://this-server:9379/mcp and send the MCP key from its settings as a Bearer token. The project states no licence."
 show = ["CAMOFOX_HTTP_API_KEY"]
 maker = "MircoBlitz"

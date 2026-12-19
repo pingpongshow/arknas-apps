@@ -1,6 +1,6 @@
 title = "Boxarr"
 kind = "Media"
-about = "Follows the weekly box-office top ten and adds the films to Radarr, with a page of what is in the cinemas."
+about = "Follows the weekly box-office top ten and adds the films to Radarr, with a page of what is in the cinemas. It checks the charts each week and can add films automatically according to your preferences. That keeps the library stocked with the films people are talking about, without anyone having to request them. It needs Radarr."
 note = "Needs Radarr."
 maker = "iongpt"
 licence = "GPL-3.0"

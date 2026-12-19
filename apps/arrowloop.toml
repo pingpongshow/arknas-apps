@@ -1,6 +1,6 @@
 title = "ArrowLoop"
 kind = "Files"
-about = "Keeps two folders in step, such as a share and a laptop or a phone and a WebDAV cloud: remembers what both sides agreed on, lists every change before a run and stops rather than delete by mistake."
+about = "Keeps two folders in step, such as a share and a laptop or a phone and a WebDAV cloud: remembers what both sides agreed on, lists every change before a run and stops rather than delete by mistake. Desktop and Android apps can pair with it. It is free, with no accounts, telemetry or ads."
 note = "Add jobs on the web page. Desktop and Android apps can pair with it. Set a password as its installation guide shows."
 maker = "junkerderprovinz"
 licence = "AGPL-3.0"

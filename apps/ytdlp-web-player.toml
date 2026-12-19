@@ -1,6 +1,6 @@
 title = "YT-DLP Web Player"
 kind = "Media"
-about = "Plays videos from YouTube and other sites in a clean player of your own through yt-dlp, with quality choice, SponsorBlock skips, downloads and background play."
+about = "Plays videos from YouTube and other sites in a clean player of your own through yt-dlp, with quality choice, SponsorBlock skips, downloads and background play. Paste a link or search, and most videos start in a few seconds. Live streams work, and it can be installed as an app on phones and computers."
 note = "Videos are kept only for a while after watching."
 maker = "Matszwe02"
 licence = "GPL-2.0"

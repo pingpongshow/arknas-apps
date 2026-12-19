@@ -1,6 +1,6 @@
 title = "PassForge"
 kind = "Server"
-about = "Checks password strength with zxcvbn and entropy, checks passwords against known breaches privately, and makes strong passphrases."
+about = "Checks password strength with zxcvbn and entropy, checks passwords against known breaches privately, and makes strong passphrases. The checks run in your browser: only the first five characters of a hash are sent out to look up breaches, so the password itself never leaves your device. Passphrases come from the EFF word lists and can be made in batches."
 maker = "JPetovello"
 licence = "AGPL-3.0"
 source = "https://github.com/JPetovello/PassForge"

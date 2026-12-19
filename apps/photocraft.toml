@@ -1,6 +1,6 @@
 title = "PhotoCraft"
 kind = "Media"
-about = "A layered photo editor that opens PSD, Krita, OpenRaster and Affinity files, in a window in the browser."
+about = "A layered photo editor that opens PSD, Krita, OpenRaster and Affinity files, in a window in the browser. It has layers, masks, adjustment layers, layer styles, text, vectors and brushes, with menus and shortcuts familiar from Photoshop. Your images stay on the server while you edit them from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
 maker = "storytold"
 packer = "junkerderprovinz"

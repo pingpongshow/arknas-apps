@@ -1,6 +1,6 @@
 title = "GLAuth"
 kind = "Server"
-about = "A small LDAP server for signing in to other programs, with users and groups kept in one settings file."
+about = "A small LDAP server for signing in to other programs, with users and groups kept in one settings file. It is a light alternative to OpenLDAP or Active Directory for a home lab. It can also keep users in a database or pass on to another LDAP server, and supports two-factor sign-in that the other programs need not know about."
 note = "Add your users and groups to config.cfg in its folder (passwords as passsha256), then restart it."
 maker = "GLAuth"
 licence = "MIT"

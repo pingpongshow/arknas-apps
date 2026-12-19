@@ -1,6 +1,6 @@
 title = "SyncYomi"
 kind = "Media"
-about = "Keeps your manga library and reading progress the same on all devices running Mihon, TachiyomiSY and similar apps."
+about = "Keeps your manga library and reading progress the same on all devices running Mihon, TachiyomiSY and similar apps. The server merges what each device sends, so reading on phone and tablet no longer overwrites one or the other. It shows sync history, which devices are behind, and keeps backups of every library that can be rolled back."
 note = "The first visit to its page makes the account; then make an API key for the apps."
 maker = "SyncYomi"
 licence = "GPL-2.0"

@@ -1,6 +1,6 @@
 title = "NuviraHub Server"
 kind = "Server"
-about = "Your own server for NuviraHub, a remote desktop and remote support app for Windows, macOS and Linux: signalling, relay and app updates on one port."
+about = "Your own server for NuviraHub, a remote desktop and remote support app for Windows, macOS and Linux. It handles signalling, relay and app updates on one port, so the apps connect through your server instead of the public one. Sessions are end-to-end encrypted between the two devices; the server never sees the screen, input or files."
 note = "It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk. Its page shows the address to enter in the app. Back up its data folder; it holds the server identity."
 maker = "nuvira-hub"
 licence = "AGPL-3.0"

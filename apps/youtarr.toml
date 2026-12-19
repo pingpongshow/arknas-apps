@@ -1,6 +1,6 @@
 title = "Youtarr"
 kind = "Downloads"
-about = "Downloads YouTube channels and videos you choose on a schedule with yt-dlp, with thumbnails and metadata for Plex, Jellyfin and Emby."
+about = "Downloads YouTube channels and videos you choose on a schedule with yt-dlp, with thumbnails and metadata for Plex, Jellyfin and Emby. It can mirror your YouTube playlists as playlists in those servers and refresh their libraries after each download. Watch status comes back from the media servers, so you can filter by what has been seen."
 note = "It is two containers that belong together: Youtarr and its database. Make the administrator at the first visit."
 maker = "DialmasterOrg"
 licence = "ISC"

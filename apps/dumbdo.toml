@@ -1,6 +1,6 @@
 title = "DumbDo"
 kind = "Home"
-about = "A very simple to-do list in the browser, saved on the server, behind an optional PIN."
+about = "A very simple to-do list in the browser, saved on the server, behind an optional PIN. There is no database and nothing extra, just lists of todos, kept in files. It follows your device's light or dark mode and can be installed on a phone like an app."
 note = "Set a PIN below unless only people at home can reach it."
 maker = "DumbWare"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "FreeLLMAPI"
 kind = "Server"
-about = "One OpenAI-compatible API in front of the free tiers of over 30 AI providers, with routing, key rotation and a dashboard."
+about = "One OpenAI-compatible API in front of the free tiers of dozens of AI providers, with routing, key rotation and a dashboard. A router picks an available model for each request and moves on to the next provider when one hits its limit. It tracks usage per key to stay under every free-tier cap, stores keys encrypted and can add your own chat, embedding, image and audio endpoints."
 note = "The first visit to its page creates the dashboard account."
 maker = "tashfeenahmed"
 licence = "MIT"

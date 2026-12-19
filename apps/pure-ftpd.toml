@@ -1,6 +1,6 @@
 title = "Pure-FTPd"
 kind = "Files"
-about = "A small, secure FTP server for one folder, for scanners, cameras and old devices that send files by FTP."
+about = "A small, secure FTP server for one folder, for scanners, cameras and old devices that send files by FTP. Users get their own names and passwords, and it can encrypt connections with TLS for clients that support it. It is a simple way to let devices that only speak FTP drop files onto your server."
 note = "FTP sends names, passwords and files unencrypted; keep it on your own network. One FTP user is made at install with the password below; more are added in its console with pure-pw useradd."
 show = ["FTP_PASSWORD"]
 maker = "Frank Denis"

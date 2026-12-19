@@ -1,6 +1,6 @@
 title = "Vintage Story server"
 kind = "Games"
-about = "A server for Vintage Story, the survival and crafting game in a lovingly made world, so friends can play together."
+about = "A server for Vintage Story, the survival and crafting game in a lovingly made world, so friends can play together. The world keeps running when you are offline. It checks for a new game version at each start, or stays on a version you choose."
 note = "Change the server in serverconfig.json among its game files, then restart it. The game files are downloaded at the first start; that start takes a while."
 maker = "Anego Studios"
 packer = "ich777"

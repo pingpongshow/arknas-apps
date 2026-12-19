@@ -1,6 +1,6 @@
 title = "Grafana Tempo"
 kind = "Server"
-about = "Keeps traces of requests through your programs, so that Grafana can show where time goes and errors start."
+about = "Keeps traces of requests through your programs, so that Grafana can show where time goes and errors start. Tracing follows one request across many services and shows each step it took. Tempo works closely with Grafana, Prometheus and Loki, and suits people who run their own services and want to find slow parts."
 note = "It does nothing before you write its file tempo.yaml into its folder. Programs send it traces over OpenTelemetry."
 maker = "Grafana Labs"
 licence = "AGPL-3.0"

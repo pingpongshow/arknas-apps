@@ -1,6 +1,6 @@
 title = "UniFi Voucher Site"
 kind = "Server"
-about = "Makes and manages guest Wi-Fi vouchers for a UniFi network from a simple web page, with printing, email and QR codes."
+about = "Makes and manages guest Wi-Fi vouchers for a UniFi network from a simple web page, with printing, email and QR codes. Vouchers can carry time, data and speed limits, and can be printed on thermal receipt printers. It also has an API, single sign-on and a Home Assistant add-on."
 note = "Make an API key on the Integrations tab of UniFi OS, and turn on voucher sign-in in the hotspot portal."
 maker = "glenndehaan"
 licence = "MIT"

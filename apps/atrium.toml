@@ -1,6 +1,6 @@
 title = "Atrium"
 kind = "Files"
-about = "A client portal for agencies and freelancers: projects, shared files, invoices, contracts and approvals, with a branded page where clients follow progress."
+about = "A client portal for agencies and freelancers: projects, shared files, invoices, contracts and approvals, with a branded page where clients follow progress. Clients sign in to a portal with your logo, so files and updates no longer get lost in email. You keep the data on your own server."
 note = "It is two containers that belong together: Atrium and its database. Open /signup on its page to make your account, then invite clients by email; they use /portal. Free to self-host under the Elastic License; it may not be offered to others as a hosted service."
 maker = "Vibra Labs"
 licence = "Elastic-2.0"

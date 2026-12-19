@@ -1,6 +1,6 @@
 title = "FriRSS"
 kind = "Home"
-about = "A modern web front end for reading your FreshRSS feeds, with its own look and layout."
+about = "A web front end for reading your FreshRSS feeds, with its own look and layout. FreshRSS keeps fetching and storing the feeds, while FriRSS is only the place where you read them. It needs a working FreshRSS with its API turned on and offers themes and layout choices."
 note = "The first account made becomes the administrator. Then connect FreshRSS with its address, your user name and its API password."
 maker = "Fripix"
 licence = "MIT"

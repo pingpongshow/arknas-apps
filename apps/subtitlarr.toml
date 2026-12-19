@@ -1,6 +1,6 @@
 title = "Subtitlarr"
 kind = "Media"
-about = "Fills gaps in a Bazarr subtitle library by translating subtitles you already have into the languages you're missing, with local or online translation engines."
+about = "Fills gaps in a Bazarr subtitle library by translating subtitles you already have into the languages you're missing, with local or online translation engines. It keeps the original timing and only translates the dialogue. All reading and writing goes through Bazarr, so it never needs access to your media folders."
 note = "Needs Bazarr."
 maker = "GerardUmbert"
 licence = "AGPL-3.0"

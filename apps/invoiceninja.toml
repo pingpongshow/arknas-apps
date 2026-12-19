@@ -1,6 +1,6 @@
 title = "Invoice Ninja"
 kind = "Home"
-about = "Invoicing and billing for small businesses: clients, quotes, invoices, recurring billing, expenses, time tracking, payments through many gateways, and a client portal."
+about = "Invoicing and billing for small businesses: clients, quotes, invoices, recurring billing, expenses, time tracking, payments through many gateways, and a client portal. All the paid features of the hosted service are included here. It works with Invoice Ninja's desktop and phone apps."
 note = "It is four containers that belong together: Invoice Ninja, its web server, MySQL and Redis. Sign in with the e-mail and password given at install."
 maker = "Invoice Ninja"
 licence = "Elastic-2.0"

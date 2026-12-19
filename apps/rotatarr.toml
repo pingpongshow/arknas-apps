@@ -1,6 +1,6 @@
 title = "Rotatarr"
 kind = "Media"
-about = "Keeps the Plex home screen fresh: rotates and shuffles collection rows on a schedule, with seasonal collections and a web page."
+about = "Keeps the Plex home screen fresh: rotates and shuffles collection rows on a schedule, with seasonal collections and a web page. It shows a random choice of collections on your home screen and your friends', like a streaming service, while rows like Continue Watching stay on top. Rules per collection can keep it always, never or only in a season, such as Halloween in October."
 note = "Set a username and password below: anyone who can open its page can change what Plex shows."
 maker = "Ehnkode"
 licence = "MIT"

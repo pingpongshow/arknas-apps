@@ -1,6 +1,6 @@
 title = "LivePremier Plus"
 kind = "Media"
-about = "Adds a VPU map, a lighting-desk command line, a cue stack, MIDI control and field arithmetic to an Analog Way LivePremier switcher."
+about = "Adds a VPU map, a lighting-desk command line, a cue stack, MIDI control and field arithmetic to an Analog Way LivePremier switcher. Its panels run inside the switcher's own web control page, and it has been checked against real Aquilon and Pulse 4K units. It is a tool for show operators who want faster, keyboard-driven control."
 note = "Keep it on the show network."
 maker = "Stoatworks Labs"
 licence = "MIT"

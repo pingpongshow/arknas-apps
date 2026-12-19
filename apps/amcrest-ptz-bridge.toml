@@ -1,6 +1,6 @@
 title = "Amcrest PTZ Bridge"
 kind = "Home"
-about = "Exposes the local pan and tilt controls of an Amcrest SmartHome camera as an ONVIF PTZ service for Frigate. Video stays direct between camera and Frigate."
+about = "Exposes the local pan and tilt controls of an Amcrest SmartHome camera as an ONVIF PTZ service for Frigate. Video stays direct between camera and Frigate. This lets you move the camera from Frigate instead of the maker's phone app, and it does not reach out to the internet."
 note = "Use one container per camera, each on its own port."
 maker = "gaming09"
 licence = "MIT"

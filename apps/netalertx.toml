@@ -1,6 +1,6 @@
 title = "NetAlertX"
 kind = "Server"
-about = "Scans your home network for devices, tells you when new ones appear or known ones go away, and keeps their history."
+about = "Scans your home network for devices, tells you when new ones appear or known ones go away, and keeps their history. It shows each device's details and presence over time and can send alerts through many notification services. It helps you spot unknown devices and keep a list of everything connected, across several networks if needed."
 note = "It uses the server's own network, to scan it. Its page has no password until you set one in its settings."
 maker = "NetAlertX"
 licence = "GPL-3.0"

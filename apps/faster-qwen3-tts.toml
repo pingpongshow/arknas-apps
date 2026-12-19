@@ -1,6 +1,6 @@
 title = "Faster Qwen3-TTS Wyoming"
 kind = "Home"
-about = "Local Qwen3 text-to-speech with a web page, an OpenAI-compatible streaming API and a Wyoming endpoint for Home Assistant, on one NVIDIA GPU."
+about = "Local Qwen3 text-to-speech with a web page, an OpenAI-compatible streaming API and a Wyoming endpoint for Home Assistant, on one NVIDIA GPU. The web page lets you try voices and settings, and any app that speaks OpenAI's speech API can use it. Home Assistant can use it as the voice of its assistant, all without the cloud."
 note = "Needs an NVIDIA GPU. The model downloads on first start."
 maker = "agrestisdavid"
 licence = "MIT"

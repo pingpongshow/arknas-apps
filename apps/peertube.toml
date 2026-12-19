@@ -1,6 +1,6 @@
 title = "PeerTube"
 kind = "Media"
-about = "Your own video platform: upload, transcode and stream videos and live streams, with channels, playlists and comments, and federation with other PeerTube servers."
+about = "Your own video platform: upload, transcode and stream videos and live streams, with channels, playlists and comments, and federation with other PeerTube servers. It is a free alternative to YouTube or Vimeo without ads. Viewers on other federated servers can follow your channels and comment, and you can follow theirs."
 note = "It is three containers that belong together: PeerTube, its database and a cache. Sign in as root with the password set here. It sends no mail until you set a mail server in its settings; federation with other servers needs a domain with HTTPS."
 show = ["ROOT_PASSWORD"]
 maker = "Framasoft"

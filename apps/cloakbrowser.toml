@@ -1,6 +1,6 @@
 title = "CloakBrowser"
 kind = "Server"
-about = "A Chromium browser with its fingerprints changed in the source, served over the Chrome DevTools Protocol for Playwright, Puppeteer and other automation tools."
+about = "A Chromium browser with its fingerprints changed in the source, served over the Chrome DevTools Protocol for Playwright, Puppeteer and other automation tools. Canvas, WebGL, audio, fonts, screen and other signals are changed so that bot checks see a normal browser. It can also move the mouse, type and scroll in a human-like way, for scraping and testing scripts."
 note = "Needs a licence key, free with an e-mail address at cloakbrowser.dev. The browser itself is closed source and downloads at first start. Port 9224 has no password; only use it at home."
 maker = "CloakHQ"
 licence = "MIT"

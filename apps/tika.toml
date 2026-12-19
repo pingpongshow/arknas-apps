@@ -1,6 +1,6 @@
 title = "Apache Tika"
 kind = "Server"
-about = "Reads text and details out of over a thousand kinds of files, for other programs such as Paperless-ngx or search engines."
+about = "Reads text and details out of over a thousand kinds of files, for other programs such as Paperless-ngx or search engines. Other apps send it a document, such as a PDF, office file or e-mail, and get back the text and metadata. Newer versions can give the text as Markdown, which suits AI and search tools."
 maker = "Apache Software Foundation"
 licence = "Apache-2.0"
 source = "https://github.com/apache/tika"

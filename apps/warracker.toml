@@ -1,6 +1,6 @@
 title = "Warracker"
 kind = "Home"
-about = "Keeps track of product warranties: purchase dates, expiry, receipts and manuals, serial numbers and tags, with a dashboard of what expires soon and reminders by email or Apprise."
+about = "Keeps track of product warranties: purchase dates, expiry, receipts and manuals, serial numbers and tags. A dashboard shows what expires soon, and reminders can go out by email or Apprise. It suits a household or a small team that wants proof of purchase and warranty papers in one place instead of a drawer."
 note = "It is two containers that belong together: Warracker and its database. Open its page and make an account; the first one is the admin."
 maker = "sassanix"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "MediathekView"
 kind = "Media"
-about = "Searches and downloads programmes from the media libraries of German, Austrian and Swiss public broadcasters, in a desktop shown in the browser."
+about = "Searches and downloads programmes from the media libraries of German, Austrian and Swiss public broadcasters, in a desktop shown in the browser. It lists shows from ARD, ZDF, ORF, SRF and others so you can find and save them before they leave the libraries. It can also keep watching for new episodes of shows you follow."
 note = "Set the download folder in its settings to /output."
 maker = "MediathekView"
 packer = "michuelnik"

@@ -1,6 +1,6 @@
 title = "Jaeger"
 kind = "Server"
-about = "Collects and shows traces from your own programs over OpenTelemetry, to see where requests spend their time."
+about = "Collects and shows traces from your own programs over OpenTelemetry, to see where requests spend their time. You can follow one request across several services, see which step was slow and where errors happened. It is a long-standing open tracing tool, useful for developers who run their own services."
 note = "This all-in-one keeps traces in memory only, so they are gone after a restart. Its page has no password."
 maker = "Jaeger"
 licence = "Apache-2.0"

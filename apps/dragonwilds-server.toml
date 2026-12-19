@@ -1,6 +1,6 @@
 title = "RuneScape: Dragonwilds server"
 kind = "Games"
-about = "A dedicated server for RuneScape: Dragonwilds, the survival and crafting game, so your world goes on without the host player."
+about = "A dedicated server for RuneScape: Dragonwilds, the survival and crafting game, so your world goes on without the host player. Friends can join the shared world whenever they like. It needs a fair amount of memory, about 2 GB plus 1 GB for each player."
 note = "The game files are downloaded at the first start and can be large; that start takes a while. Your Player ID is at the bottom of the game's Settings menu."
 show = ["ADMIN_PASSWORD"]
 maker = "Jagex"

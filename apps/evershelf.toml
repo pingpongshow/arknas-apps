@@ -1,6 +1,6 @@
 title = "EverShelf"
 kind = "Home"
-about = "A pantry manager: inventory with barcode scanning, expiry dates and what to eat first, a shopping list, stocktakes, an optional medicine cabinet and AI recipe ideas from Gemini, OpenAI or a local model."
+about = "A pantry manager: inventory with barcode scanning, expiry dates and what to eat first, a shopping list, stocktakes, an optional medicine cabinet and AI recipe ideas from Gemini, OpenAI or a local model. It helps a household waste less food by showing what runs out or goes off soon. It can be installed on a phone like an app, and nothing about your pantry leaves your server."
 note = "Open its page; it asks for a pairing code, which is printed in its log. Settings are saved from the app into its settings folder."
 maker = "dadaloop82"
 licence = "MIT"

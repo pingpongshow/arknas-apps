@@ -1,6 +1,6 @@
 title = "Zandronum server"
 kind = "Games"
-about = "A server for Zandronum, which brings classic Doom online with modern features and many players."
+about = "A server for Zandronum, which brings classic Doom online with modern features and many players. Host cooperative or deathmatch games for friends with your own WAD files, such as Doom II or the free Freedoom. Settings and maps are chosen by startup options and a server config."
 note = "Put your own WAD files, such as DOOM2.WAD or the free Freedoom, in the wads folder inside its folder; the server starts once one is there."
 maker = "Zandronum"
 packer = "ich777"

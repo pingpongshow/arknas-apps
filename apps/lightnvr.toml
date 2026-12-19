@@ -1,6 +1,6 @@
 title = "LightNVR"
 kind = "Home"
-about = "A light network video recorder for IP cameras: finds cameras by ONVIF or takes an RTSP address, records, plays back, streams live over WebRTC, with motion and object detection zones and retention rules."
+about = "A light network video recorder for IP cameras: finds cameras by ONVIF or takes an RTSP address, records, plays back, and streams live over WebRTC or HLS. Motion and object detection zones, ONVIF events and licence plate search help find what matters. Retention rules keep the disk from filling, and it all runs locally with no cloud account."
 note = "Sign in as admin with the password admin; it makes you change it at once. Until then anyone who can reach its page sees the cameras."
 maker = "opensensor"
 licence = "GPL-3.0"

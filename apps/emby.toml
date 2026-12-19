@@ -1,6 +1,6 @@
 title = "Emby"
 kind = "Media"
-about = "Shows your films, series, music and photos, with covers, on televisions, phones and in the browser."
+about = "Shows your films, series, music and photos, with covers, on televisions, phones and in the browser. It sorts your files into libraries and fetches artwork, descriptions and cast details for them. Each person in the house can have an account with their own watch history, and video is converted on the fly for devices that need it."
 note = "It isn't open source. Some parts, such as converting with the graphics card or the apps for televisions, need a paid Emby Premiere."
 maker = "Emby"
 packer = "LinuxServer.io"

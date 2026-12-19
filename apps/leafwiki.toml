@@ -1,6 +1,6 @@
 title = "LeafWiki"
 kind = "Files"
-about = "A light wiki in one small program: Markdown pages kept as files, a page tree, search, revisions, users with roles, and optional Git backups."
+about = "A light wiki in one small program: Markdown pages kept as files, a page tree, search, revisions, users with roles, and optional Git backups. It is made for long-lived documentation without the upkeep of larger wikis such as Wiki.js or Outline. Pages stay readable on disk even without the wiki."
 note = "Sign in as admin with the password set below. Plain HTTP is allowed here; turn that off once it is served over HTTPS."
 maker = "perber"
 licence = "MIT"

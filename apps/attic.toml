@@ -1,6 +1,6 @@
 title = "Attic"
 kind = "Server"
-about = "A binary cache for Nix: build once, and every machine and CI job fetches the result from the server instead of building it again, with deduplication and garbage collection."
+about = "A binary cache for Nix: build once, and every machine and CI job fetches the result from the server instead of building it again, with deduplication and garbage collection. You can make separate caches, for example one for yourself and one for friends or co-workers, and they cannot spoil each other. It is still an early prototype."
 note = "Its administrator token is made at install and shown after it is installed; make more tokens in its console with atticadm -f /data/server.toml make-token. Then: attic login home http://this-server:8290/ and the token."
 maker = "Zhaofeng Li"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "qBittorrent with FileBot"
 kind = "Downloads"
-about = "qBittorrent that hands each finished download to FileBot, which renames and sorts films, series, anime and music into your media folders."
+about = "qBittorrent that hands each finished download to FileBot, which renames and sorts films, series, anime and music into your media folders. Files end up with clean names that Plex, Jellyfin or Emby recognise, without a separate sorting tool. Both programs run together in one container."
 note = "FileBot needs a paid licence: put its .psm file into the filebot folder of its settings and restart. qBittorrent's name is admin; until you set a password, a new one is in the log at each start."
 maker = "imTHAI"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Traefik certs dumper"
 kind = "Server"
-about = "Copies the Let's Encrypt certificates that Traefik gets out of its acme.json into plain certificate and key files, for other programs."
+about = "Copies the Let's Encrypt certificates that Traefik gets out of its acme.json into plain certificate and key files, for other programs. It watches for changes and writes new files whenever certificates renew. Useful when a mail server, database or other program needs the same certificates as your websites."
 note = "No web page. It watches acme.json and writes the files below certs in its folder."
 maker = "ldez"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "Wyze Bridge"
 kind = "Home"
-about = "Makes Wyze cameras watchable over RTSP, RTMP, HLS and WebRTC on your own network, for Home Assistant, Frigate and other programs."
+about = "Makes Wyze cameras watchable over RTSP, RTMP, HLS and WebRTC on your own network, for Home Assistant, Frigate and other programs. It works with most Wyze cameras, including outdoor, doorbell and 2K models, with no special firmware. Video comes straight from the camera, with no extra subscription."
 note = "Signs in to your Wyze account; it needs an API ID and key from Wyze's developer page. Its page asks for the password made up for you."
 show = ["WB_PASSWORD"]
 maker = "mrlt8"

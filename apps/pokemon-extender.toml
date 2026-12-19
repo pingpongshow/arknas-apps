@@ -1,6 +1,6 @@
 title = "Pokemon Extender"
 kind = "Media"
-about = "Turns a picture of a full-art trading card into a print-ready graded-slab frame, sized to cut and put in an acrylic case."
+about = "Turns a picture of a full-art trading card into a print-ready graded-slab frame, sized to cut and put in an acrylic case. It finds the card in your picture and uses its known size as a ruler, so the print fits a PSA- or BGS-style case exactly. The sheet includes cut lines for the outline, label and card windows; it does not paint or extend art itself."
 maker = "Racoon80"
 licence = "MIT"
 source = "https://github.com/Racoon80/pokemon-extender"

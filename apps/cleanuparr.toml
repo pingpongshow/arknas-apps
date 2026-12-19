@@ -1,6 +1,6 @@
 title = "Cleanuparr"
 kind = "Media"
-about = "Cleans up stuck, slow and unwanted downloads for Sonarr, Radarr and Lidarr, blocks malware files and asks for replacements."
+about = "Cleans up stuck, slow and unwanted downloads for Sonarr, Radarr, Lidarr and other arr apps, blocks malware files and asks for replacements. A strike system removes downloads that stall, fail to import or crawl along, then triggers a new search. It can also search for missing items and quality upgrades, end long seeding and clear orphaned files, with qBittorrent, Transmission or Deluge."
 note = "Its page has no password until you set one in its settings."
 maker = "Cleanuparr"
 licence = "GPL-3.0"

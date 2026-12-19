@@ -1,6 +1,6 @@
 title = "YACReader Library Server"
 kind = "Media"
-about = "Serves your comics in cbr, cbz and other formats to the YACReader apps on phones, tablets and computers."
+about = "Serves your comics in cbr, cbz and other formats to the YACReader apps on phones, tablets and computers. It keeps your comic library organized and lets the YACReader programs on Windows, macOS, Linux and iOS read from it over the network. Reading progress is kept with the library."
 note = "Make the library in its console at Docker with YACReaderLibraryServer create-library Comics /comics, run as user abc. Updates can be switched on at /webui/settings."
 maker = "YACReader"
 packer = "xthursdayx"

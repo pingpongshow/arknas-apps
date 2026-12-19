@@ -1,6 +1,6 @@
 title = "Filestash"
 kind = "Files"
-about = "A file manager in the browser for many kinds of storage: SFTP, S3, WebDAV, FTP, Git and more."
+about = "A file manager in the browser for many kinds of storage: SFTP, S3, SMB, WebDAV, FTP, NFS, Git and more. Plugins add viewers for many file types, from camera raw photos to maps and data files. It can also expose your data over other protocols and run automatic actions when files change."
 note = "The first visit to /admin sets its password."
 maker = "Filestash"
 licence = "AGPL-3.0"

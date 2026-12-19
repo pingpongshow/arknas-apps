@@ -1,6 +1,6 @@
 title = "Posteryard"
 kind = "Media"
-about = "Gives every film and series in Plex, Jellyfin or Emby a clean, consistent poster: picks the art, renders it and keeps it current each day."
+about = "Gives every film and series in Plex, Jellyfin or Emby a clean, consistent poster: picks the art, renders it and keeps it current each day. It uses textless art with the title logo in the same place on every poster. Badges for 4K, HDR and Atmos, the streaming service of a show, and labels such as New Episode can be added."
 note = "It starts in dry run and only shows what it would change; set dry run to false when you like the result. It needs a TMDb API key."
 maker = "SandObserver"
 licence = "Apache-2.0"

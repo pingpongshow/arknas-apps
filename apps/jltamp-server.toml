@@ -1,6 +1,6 @@
 title = "JLTamp Server"
 kind = "Media"
-about = "A music server with its own apps for Android, iOS, CarPlay and Android Auto, a built-in web player and a Subsonic API; several users with invitations."
+about = "A music server for the files you own, made as the home base of the JLTamp apps for Android and iOS. It also plays to Android Auto, CarPlay and Chromecast, and in any browser through its own web player. Several users can share it by invitation, and its Subsonic API lets other music apps connect."
 note = "Uses port 32400 like Plex; change one of them if both run."
 maker = "JLT Electronics"
 licence = "GPL-3.0"

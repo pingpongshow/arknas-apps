@@ -1,6 +1,6 @@
 title = "Octave"
 kind = "Media"
-about = "Syncs Spotify playlists into Jellyfin, requests missing albums from Lidarr, and improves matching with ListenBrainz and Last.fm. Set up in the browser."
+about = "Syncs Spotify playlists into Jellyfin, requests missing albums from Lidarr, and improves matching with ListenBrainz and Last.fm. Each playlist can be added to, mirrored or rebuilt, on a schedule or by hand. A web dashboard handles setup, playlist management and a live log, and missing albums are followed until they arrive."
 show = ["AUTH_PASSWORD"]
 maker = "johagan94"
 licence = "MIT"

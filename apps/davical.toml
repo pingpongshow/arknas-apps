@@ -1,6 +1,6 @@
 title = "DAViCal"
 kind = "Home"
-about = "A CalDAV and CardDAV server: share calendars and address books between phones, Thunderbird, Apple Calendar and other clients."
+about = "A CalDAV and CardDAV server: share calendars and address books between phones, Thunderbird, Apple Calendar and other clients. Each user gets their own calendars and contacts, and calendars can be shared with others in the household. An admin page manages users, groups and their access."
 note = "It is two containers that belong together: DAViCal and its database. It is two containers that belong together: DAViCal and its database. Sign in as admin with the password from this group's settings (ADMIN_PASSWORD) and add users and their calendars."
 show = ["ADMIN_PASSWORD"]
 maker = "DAViCal"

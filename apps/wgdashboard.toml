@@ -1,6 +1,6 @@
 title = "WGDashboard"
 kind = "Server"
-about = "Runs WireGuard and AmneziaWG tunnels and manages them from a page: peers, QR codes, share links, traffic, jobs and two-factor sign-in."
+about = "Runs WireGuard and AmneziaWG tunnels and manages them from a page: peers, QR codes, share links, traffic, jobs and two-factor sign-in. You can add peers and hand out their settings by QR code or link instead of editing files. It shows which peers are connected and how much data each one moves."
 note = "ArkNAS keeps UDP 51820 for its own WireGuard, so this tunnel is reached on 51821 outside; put that port in the peers' endpoint. Ports of more tunnels must be added here too."
 show = ["password"]
 maker = "donaldzou"

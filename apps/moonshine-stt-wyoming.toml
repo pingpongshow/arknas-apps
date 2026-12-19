@@ -1,6 +1,6 @@
 title = "Moonshine STT (Wyoming)"
 kind = "Home"
-about = "Local speech-to-text for Home Assistant with Moonshine models, through the Wyoming protocol; runs on the processor, German by default and other languages too."
+about = "Local speech-to-text for Home Assistant with Moonshine models, through the Wyoming protocol; runs on the processor, German by default and other languages too. Voice commands are understood on your own server without any outside speech service, and no graphics card is needed. It runs well on small processors such as the Intel N100, and models are kept outside the container."
 note = "Add it in Home Assistant's Wyoming integration with this server's address and port 10302. The model downloads at first start."
 maker = "marco-taylor"
 licence = "Apache-2.0"

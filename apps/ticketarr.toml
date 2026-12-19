@@ -1,6 +1,6 @@
 title = "ticketarr"
 kind = "Media"
-about = "Reads AMC A-List and Regal Unlimited ticket emails from your inbox and marks the film as watched in Trakt, Ryot or Yamtrack at the showtime; it can also request the film in Seerr or Ombi."
+about = "Reads AMC A-List and Regal Unlimited ticket emails from your inbox and marks the film as watched in Trakt, Ryot or Yamtrack at the showtime; it can also request the film in Seerr or Ombi. Cancelled reservations are handled too. It works quietly in the background with no page of its own, for people who log the films they see at the cinema."
 note = "It has no page and works in the background. Fill in the mailbox, a TMDb key and one tracker below; the others are set the same way with the variables of its README."
 maker = "jivandabeast"
 licence = "GPL-3.0"

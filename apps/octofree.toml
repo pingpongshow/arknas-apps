@@ -1,6 +1,6 @@
 title = "Octofree"
 kind = "Home"
-about = "Watches for Octopus Energy's free electricity sessions in the UK and tells you on Discord, so you never miss one."
+about = "Watches for Octopus Energy's free electricity sessions in the UK and tells you on Discord, so you never miss one. It checks the Octopus page for the next session's date and time and sends a notice when one is announced. It reminds you again shortly before the session starts and just before it ends."
 note = "It has no page; watch its log, and set a Discord webhook to get the notices. The project states no licence."
 maker = "dopeytree"
 licence = "No licence given"

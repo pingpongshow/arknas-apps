@@ -1,6 +1,6 @@
 title = "MakeMKV"
 kind = "Media"
-about = "Copies DVDs and Blu-rays to MKV files, the whole MakeMKV program shown as a window in the browser."
+about = "Copies DVDs and Blu-rays to MKV files, the whole MakeMKV program shown as a window in the browser. The video, audio tracks and subtitles are kept as they are on the disc, without loss of quality. An automatic mode can rip a disc as soon as it is put in the drive, ready for Plex, Jellyfin or any player."
 note = "The drive has to be added at Devices, as /dev/sr0 and its /dev/sg device. Its page has no password unless set with the variables below. It is free while in beta, with a key from its forum."
 maker = "MakeMKV"
 packer = "jlesage"

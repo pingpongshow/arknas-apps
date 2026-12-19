@@ -1,6 +1,6 @@
 title = "TeamCity Agent"
 kind = "Server"
-about = "Does the builds of a TeamCity server."
+about = "Does the builds of a TeamCity server. The agent connects to the TeamCity server, takes jobs from it and runs the actual build processes. This image is suited to Java work, with common build tools bundled, its own checkout for Git and Mercurial, and Docker inside the agent on Linux."
 note = "It has no page. Allow it in TeamCity at Agents after the first start."
 maker = "JetBrains"
 licence = "Proprietary, free for small use"

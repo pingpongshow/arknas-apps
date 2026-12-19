@@ -1,6 +1,6 @@
 title = "Overture"
 kind = "Media"
-about = "Chooses the posters, backgrounds, theme music and collections of Plex, Jellyfin and Emby libraries, by hand or from OvertureDB, the community catalogue of art and themes."
+about = "Chooses the posters, backgrounds, theme music and collections of Plex, Jellyfin and Emby libraries, by hand or from OvertureDB, the community catalogue of art and themes. Artwork can also come from TMDB, Mediux or your own uploads. Collections can be built from lists, franchises or people and kept in sync, with missing titles requested from Radarr and Sonarr."
 note = "It keeps your media server's key. Its page signs in with the password made up below."
 show = ["APP_PASSWORD"]
 maker = "AutoGitr"

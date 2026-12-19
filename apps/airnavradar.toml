@@ -1,6 +1,6 @@
 title = "AirNav Radar Feeder"
 kind = "Home"
-about = "Feeds ADS-B flight data from your receiver to AirNav Radar (formerly RadarBox) with its rbfeeder, with MLAT."
+about = "Feeds ADS-B flight data from your receiver to AirNav Radar (formerly RadarBox) with its rbfeeder, with MLAT. It reads aircraft data from a receiver container such as ultrafeeder and sends it on, so the planes your antenna picks up appear on that flight tracking site. It suits owners who already run an ADS-B receiver and feed other sites too."
 note = "Needs a receiver container that serves Beast data, such as ultrafeeder. At the first start without a sharing key it prints a new key in the log; put that key in Sharing key."
 maker = "AirNav Systems"
 packer = "sdr-enthusiasts"

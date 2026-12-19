@@ -1,6 +1,6 @@
 title = "WallSlide"
 kind = "Media"
-about = "Makes correctly sized, themed PowerPoint and Keynote templates and test decks for an LED wall."
+about = "Makes correctly sized, themed PowerPoint and Keynote templates and test decks for an LED wall. It works out the slide size from the wall, so content fills the screen without stretching. The files open cleanly in both PowerPoint and Keynote."
 maker = "Stoatworks Labs"
 licence = "MIT"
 source = "https://github.com/stoatworks-labs/wallslide"

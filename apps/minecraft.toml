@@ -1,6 +1,6 @@
 title = "Minecraft server"
 kind = "Games"
-about = "A world for you and your friends."
+about = "A world for you and your friends. This Minecraft Java Edition server can run many versions and server types, such as Vanilla, Paper, Fabric and Forge. Mods, plugins and whole modpacks can be downloaded for you, and server settings are set through simple options."
 maker = "Mojang"
 packer = "itzg"
 licence = "Minecraft's own licence"

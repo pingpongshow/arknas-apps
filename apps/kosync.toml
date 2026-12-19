@@ -1,6 +1,6 @@
 title = "KOReader sync server"
 kind = "Files"
-about = "Keeps your reading place in step between KOReader devices."
+about = "Keeps your reading place in step between KOReader devices. Register each e-reader or phone with the same account, and opening a book on one picks up where you stopped on another. It is the official sync server from the KOReader project, run on your own machine instead of the public one."
 note = "It answers at https, with its own certificate. Set its address as the custom sync server in KOReader and make an account there."
 maker = "KOReader"
 licence = "AGPL-3.0"

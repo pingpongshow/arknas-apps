@@ -1,6 +1,6 @@
 title = "SmarterMail"
 kind = "Server"
-about = "A mail and groupware server: webmail, calendars, contacts, tasks, chat, file storage, spam and virus filtering, and Exchange ActiveSync and EWS for phones and Outlook."
+about = "A mail and groupware server: webmail, calendars, contacts, tasks, chat, file storage, spam and virus filtering, and Exchange ActiveSync and EWS for phones and Outlook. It is made as an alternative to Microsoft Exchange. The free edition is enough for a family or a small office with one domain."
 note = "The free edition allows one domain and 10 users; more need a paid licence. Open its page to set it up. Receiving mail from the internet needs port 25 open and DNS records for your domain."
 maker = "SmarterTools"
 licence = "Proprietary, free edition with limits"

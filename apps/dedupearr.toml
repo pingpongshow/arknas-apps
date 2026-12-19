@@ -1,6 +1,6 @@
 title = "Dedupearr"
 kind = "Media"
-about = "Tells you what every video file in your media and download folders really is: the real copy, a free hardlink, a wasteful second copy or an orphan, and can fix it safely and undoably."
+about = "Tells you what every video file in your media and download folders really is: the real copy, a free hardlink, a wasteful second copy or an orphan, and can fix it safely and undoably. It walks the files every night and explains each one in a plain sentence with the evidence. It is for Sonarr, Radarr and torrent users whose hardlinks broke somewhere and now waste disk space."
 note = "Starts in dry-run; nothing changes until you set the fix mode to on."
 maker = "chrizantoz"
 licence = "GPL-3.0"

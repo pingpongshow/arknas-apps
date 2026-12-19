@@ -1,6 +1,6 @@
 title = "Modrinth App"
 kind = "Games"
-about = "The Modrinth launcher for Minecraft mods and modpacks, in a window in the browser."
+about = "The Modrinth launcher for Minecraft mods and modpacks, in a window in the browser. It finds and installs mods, modpacks, resource packs and shaders from the Modrinth catalog and keeps separate game profiles for each setup. Useful for managing Minecraft installs from the server instead of from each computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Modrinth"
 packer = "LinuxServer.io"

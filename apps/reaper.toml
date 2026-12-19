@@ -1,6 +1,6 @@
 title = "Reaper"
 kind = "Media"
-about = "Finds media nobody watches, explains why each item is expendable, and removes it safely through Sonarr and Radarr, using watch history from your media server."
+about = "Finds media nobody watches, explains why each item is expendable, and removes it safely through Sonarr and Radarr, using watch history from your media server. It spots requests that were never played, old seasons no one returns to and low-rated files taking space. It reads history from Tautulli and requests from Seerr, and refreshes Plex afterwards."
 note = "Deletion is off until you turn it on."
 maker = "scythe-labs"
 licence = "AGPL-3.0"

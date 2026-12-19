@@ -1,6 +1,6 @@
 title = "docker-registry-proxy"
 kind = "Server"
-about = "A caching proxy for Docker image pulls, so that the machines on your network download each layer once and get past Docker Hub pull limits."
+about = "A caching proxy for Docker image pulls, so the machines on your network download each layer once and get past Docker Hub pull limits. It caches images from any registry, not only Docker Hub, and can hold the login details for private registries in one place. Useful when several hosts or a cluster pull the same images."
 note = "Point each Docker host at port 3128 as its HTTPS proxy and trust the certificate it makes in its CA folder."
 maker = "rpardini"
 licence = "Apache-2.0"

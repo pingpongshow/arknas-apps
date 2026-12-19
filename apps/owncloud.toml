@@ -1,6 +1,6 @@
 title = "ownCloud"
 kind = "Files"
-about = "Your own file cloud: sync and share files from the web, computers and phones."
+about = "Your own file cloud: sync and share files from the web, computers and phones. Desktop and phone apps keep folders in step, and files can be shared by link or with other users. It also offers WebDAV and can be extended with apps."
 note = "It is three containers that belong together: ownCloud, its database and Redis. Sign in as admin with the password you set. If you open it by another address than this server's, change Its address."
 maker = "ownCloud"
 licence = "AGPL-3.0"

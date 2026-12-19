@@ -1,6 +1,6 @@
 title = "Kept"
 kind = "Files"
-about = "Notes in the style of Google Keep: text notes and checklists with colours, labels, reminders, images and attachments, sharing, a browser extension, and apps for phones."
+about = "Notes in the style of Google Keep: text notes and checklists with colours, labels, reminders, images and attachments. Notes can be shared with others and reach you in the browser, through a browser extension, and in apps for iPhone and Android. The phone apps work offline first and sync with your server when they can."
 note = "Open its page and make the first admin account."
 maker = "ericerkz"
 licence = "AGPL-3.0"

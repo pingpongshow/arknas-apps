@@ -1,6 +1,6 @@
 title = "Telegraf"
 kind = "Server"
-about = "Collects measurements of this server, its containers and many devices, and sends them to InfluxDB or Prometheus."
+about = "Collects measurements of this server, its containers and many devices, and sends them to InfluxDB or Prometheus. It has over 300 plugins for system data, services, network devices and message queues, and can also process and combine the data before sending. It is usually paired with InfluxDB and Grafana to draw graphs of everything."
 note = "It can control Docker on this server. It does nothing useful before you write its file telegraf.conf into its folder. It reads the server's hardware and Docker, so it could control Docker."
 maker = "InfluxData"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "DaVinci Project Manager Web"
 kind = "Media"
-about = "Manages who may use the project libraries of a DaVinci Resolve project server, from a web page."
+about = "Manages who may use the project libraries of a DaVinci Resolve project server, from a web page. With it you add user accounts and grant or remove access to each library, without working in the database by hand. It suits small studios where several editing stations share one Resolve project library."
 note = "Needs the PostgreSQL database of your Resolve project server and a service account in it."
 show = ["PANEL_ADMIN_PASSWORD"]
 maker = "LukaszOn"

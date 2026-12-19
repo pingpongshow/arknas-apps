@@ -1,6 +1,6 @@
 title = "Patreon Credits"
 kind = "Media"
-about = "Makes scrolling end-credits videos of your Patreon supporters, with 35 fonts, CJK text and your own styling."
+about = "Makes scrolling end-credits videos of your Patreon supporters, with 35 fonts, CJK text and your own styling. It reads the supporter list from your Patreon campaign, so the names stay current. Fonts, colours and layout can be set before each render. It is meant for video makers who thank their patrons at the end of YouTube videos."
 note = "It needs a Patreon creator access token and campaign ID; with dummy data on it makes a sample. Videos land in its folder."
 maker = "mscrnt"
 licence = "MIT"

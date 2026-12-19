@@ -1,6 +1,6 @@
 title = "Multi-Coin Paper Day Trader"
 kind = "Server"
-about = "A paper-only crypto day-trading simulator for several coins: it tests a trend strategy with pretend money on demo data or read-only Bitpanda Fusion market data."
+about = "A paper-only crypto trading simulator for several coins: it tests a trend strategy with pretend money on demo data or read-only Bitpanda Fusion market data. It copies a Bitpanda Fusion spot account with real fees and order-book prices, starting with 1,000 euros of virtual money, and it cannot place real orders. Despite its name, newer versions follow trends instead of trading within a day."
 note = "A public beta. It trades no real money; a Bitpanda key is read-only and optional."
 maker = "2CrAzYTV"
 licence = "MIT"

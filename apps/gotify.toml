@@ -1,6 +1,6 @@
 title = "Gotify"
 kind = "Server"
-about = "Sends messages from your programs and scripts to your phone and browser, without a cloud."
+about = "Sends messages from your programs and scripts to your phone and browser, without a cloud. Programs send messages through a simple API, and the Android app and web page receive them at once. You can manage users, clients and applications, and plugins add more features."
 note = "Sign in as admin with the password below."
 show = ["GOTIFY_DEFAULTUSER_PASS"]
 maker = "Gotify"

@@ -1,6 +1,6 @@
 title = "Wrapperr"
 kind = "Media"
-about = "Makes a yearly summary of what each person watched on your Plex, like Spotify Wrapped, from Tautulli's statistics."
+about = "Makes a yearly summary of what each person watched on your Plex, like Spotify Wrapped, from Tautulli's statistics. Each user signs in and sees their own fun, interactive recap of films, shows and music. The time span can be set, so it can cover a year or any other period."
 note = "The first visit to its page sets the admin password; then connect Tautulli there."
 maker = "Wrapperr"
 licence = "GPL-3.0"

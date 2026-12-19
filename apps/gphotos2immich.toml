@@ -1,6 +1,6 @@
 title = "gPhotos2Immich"
 kind = "Media"
-about = "Syncs Google Photos shared albums into Immich on a schedule, without a Google API key: it reads public shared-album links and keeps dates and places."
+about = "Syncs Google Photos shared albums into Immich on a schedule, without a Google API key: it reads public shared-album links and keeps dates and places. It can also upload new Immich photos back to Google Photos, or import albums from your own account through a connected browser session. Everything is set up on its web page."
 note = "Set the Immich address, API key and album links on its web page. The page has no password, so keep it on your home network."
 maker = "warreth"
 licence = "AGPL-3.0"

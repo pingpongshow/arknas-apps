@@ -1,6 +1,6 @@
 title = "Koito"
 kind = "Media"
-about = "Keeps a record of the music you play, with charts and statistics, and takes scrobbles from anything that speaks ListenBrainz."
+about = "Keeps a record of the music you play, with charts and statistics, and takes scrobbles from anything that speaks ListenBrainz. Its pages can be themed and show your listening habits over time. It can relay scrobbles on to another service, so you can try it beside your current setup. It is still under active development and may change."
 note = "Sign in with the admin name and password below."
 show = ["KOITO_DEFAULT_PASSWORD"]
 maker = "Koito"

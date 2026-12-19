@@ -1,6 +1,6 @@
 title = "Baikal"
 kind = "Home"
-about = "A light CalDAV and CardDAV server for your calendars and contacts, for phones, Thunderbird and other programs."
+about = "A light CalDAV and CardDAV server for your calendars and contacts, for phones, Thunderbird and other programs. Android with DAVx5, iPhones and Macs can all sync with it. A simple admin page manages users, calendars and address books, and nothing else needs to be installed."
 note = "The first visit to its page runs the setup; choose SQLite."
 maker = "Baikal"
 packer = "baikal-docker"

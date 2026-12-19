@@ -1,6 +1,6 @@
 title = "OpenBudgeteer"
 kind = "Home"
-about = "OpenBudgeteer is a budgeting app on the bucket principle: money goes into buckets for each purpose, with bank statement import, rules and monthly reports."
+about = "A budgeting app on the bucket principle: money goes into buckets for each purpose, inspired by YNAB. You import bank statements, sort transactions into buckets with rules and see what is left for each goal. Monthly reports show where the money went over time."
 note = "It is two containers that belong together: OpenBudgeteer and its database. Sign in as admin with the password given at install."
 maker = "TheAxelander"
 licence = "AGPL-3.0"

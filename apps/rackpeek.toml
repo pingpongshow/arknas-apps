@@ -1,6 +1,6 @@
 title = "RackPeek"
 kind = "Server"
-about = "Documents your home lab: servers, network gear, services and how they connect, kept in one YAML file."
+about = "Documents your home lab: servers, network gear, services and how they connect, kept in one YAML file. You can manage the list from its web page or a command line, discover what already runs on your network and export the data for tools such as Ansible. The plain file is easy to back up or keep in git."
 note = "Its page has no password."
 maker = "RackPeek"
 licence = "AGPL-3.0"

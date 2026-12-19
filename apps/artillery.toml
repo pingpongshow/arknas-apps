@@ -1,6 +1,6 @@
 title = "Artillery"
 kind = "Downloads"
-about = "A web page for gallery-dl: make image and gallery download tasks from many sites, schedule them and watch them run."
+about = "A web page for gallery-dl: make image and gallery download tasks from many sites, schedule them and watch them run. A media wall shows what came in lately, and each task keeps its run history and logs. You can also do a one-off download, edit the gallery-dl config in the browser and back up tasks as a zip."
 maker = "ObviousViking"
 licence = "MIT"
 source = "https://github.com/ObviousViking/Artillery"

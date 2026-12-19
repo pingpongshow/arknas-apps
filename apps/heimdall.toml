@@ -1,6 +1,6 @@
 title = "Heimdall"
 kind = "Server"
-about = "A start page with a tile for each of your programs and sites, some showing their state."
+about = "A start page with a tile for each of your programs and sites, some showing their state. Many known programs get their icon and color filled in, and some show live numbers such as download queue and speed. It can also have a search bar and serve as the start page of your browser."
 maker = "LinuxServer.io"
 licence = "MIT"
 source = "https://github.com/linuxserver/Heimdall"

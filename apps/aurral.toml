@@ -1,6 +1,6 @@
 title = "Aurral"
 kind = "Media"
-about = "Discovers, downloads and plays music: artist suggestions from what you play, imported playlists, scheduled playlists that fetch their own tracks, a managed library with tagging, a built-in player and a Subsonic server."
+about = "Discovers, downloads and plays music: artist suggestions from what you play, imported playlists, scheduled playlists that fetch their own tracks, a managed library with tagging, a built-in player and a Subsonic server. Playlists can come from Spotify, YouTube Music, Last.fm, ListenBrainz and M3U files. Any Subsonic app can play the library on the go."
 note = "Open its page and make a local admin account, or sign in with an optional aurral.org account. Download sources such as slskd, Usenet or qBittorrent are added in its settings."
 maker = "lklynet"
 licence = "MIT"

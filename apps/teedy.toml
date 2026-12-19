@@ -1,6 +1,6 @@
 title = "Teedy"
 kind = "Files"
-about = "Keeps scanned papers and documents with text search, tags, versions and sharing."
+about = "Keeps scanned papers and documents with text search, tags, versions and sharing. It recognises text in scans with OCR and searches inside PDFs, office files and images. Documents can carry custom fields, go through simple workflows and be stored encrypted, and it suits a household or small business going paperless."
 note = "Sign in as admin with the password admin, then change it."
 maker = "Sismics"
 licence = "GPL-2.0"

@@ -1,6 +1,6 @@
 title = "Home Assistant"
 kind = "Home"
-about = "Controls lights, heating and other devices at home, of nearly every maker."
+about = "Controls lights, heating and other devices at home, of nearly every maker. It brings thousands of devices and services together in one place, with automations, dashboards and phone apps. Control stays local and private wherever the devices allow, and a large community keeps adding support."
 note = "It uses the server's own network, because it looks for devices at home."
 maker = "Open Home Foundation"
 licence = "Apache-2.0"

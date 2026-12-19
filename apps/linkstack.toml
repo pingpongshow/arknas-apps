@@ -1,6 +1,6 @@
 title = "LinkStack"
 kind = "Server"
-about = "Your own page of links, like Linktree, for one person or many, with themes and statistics."
+about = "Your own page of links, like Linktree, for one person or many, with themes and statistics. It gets around the single link that social media profiles allow by pointing to one page with all your links. Several users can each have a page on the same server, and the look can be changed with themes."
 note = "The first visit to its page runs the setup and makes the administrator."
 maker = "LinkStack"
 licence = "AGPL-3.0"

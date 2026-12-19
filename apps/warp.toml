@@ -1,6 +1,6 @@
 title = "WARP"
 kind = "Server"
-about = "Runs Cloudflare WARP and offers it as a SOCKS5 and HTTP proxy, so chosen programs reach the internet through Cloudflare."
+about = "Runs Cloudflare WARP and offers it as a SOCKS5 and HTTP proxy, so chosen programs reach the internet through Cloudflare. Other containers and devices on your network can point at the proxy instead of each running their own VPN client. A WARP+ key can be added for the paid tier, but the free service works without one."
 note = "It has no page. Point programs at port 1080 of this server as a SOCKS5 or HTTP proxy. A WARP+ key is optional."
 maker = "warp-docker"
 licence = "GPL-3.0"

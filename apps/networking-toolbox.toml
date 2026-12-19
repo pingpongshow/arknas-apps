@@ -1,6 +1,6 @@
 title = "Networking Toolbox"
 kind = "Server"
-about = "Over a hundred network tools on one page: subnet and CIDR calculators, DNS, TLS and HTTP checks, and lookups."
+about = "Over a hundred network tools on one page: subnet and CIDR calculators, DNS, TLS and HTTP checks, and lookups. Most tools work offline in the browser, so it is handy for planning addresses and checking setups. It is made for people who run networks and servers at home or at work."
 note = "Its page has no password."
 maker = "Networking Toolbox"
 licence = "MIT"

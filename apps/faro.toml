@@ -1,6 +1,6 @@
 title = "Faro"
 kind = "Server"
-about = "A DNS server for your network built on CoreDNS, with local records, blocklists, caching, encrypted upstreams and a view of which device asked for what."
+about = "A DNS server for your network built on CoreDNS, with local records, blocklists, caching, encrypted upstreams and a view of which device asked for what. Each device can get its own blocking profile, and upstream servers are checked and switched if one fails. It can keep copies in sync on other machines, and needs no cloud account."
 note = "The first visit makes the administrator and offers recommended settings. Then set your router's DNS server to this server's address. Port 53 must be free."
 maker = "derek-diaz"
 licence = "Apache-2.0"

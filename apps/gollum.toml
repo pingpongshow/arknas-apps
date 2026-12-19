@@ -1,6 +1,6 @@
 title = "Gollum"
 kind = "Files"
-about = "A wiki kept in a Git repository: pages in Markdown and other formats, edited in the browser or with any text editor, with full history."
+about = "A wiki kept in a Git repository: pages in Markdown and other formats, edited in the browser or with any text editor, with full history. Every version can be viewed and reverted, and pages can hold images, PDFs and diagrams made with Mermaid or PlantUML. It is compatible with GitHub and GitLab wikis, so you can clone one and edit it at home."
 note = "It has no sign-in; anyone who can open the page can edit. Its folder becomes a Git repository at the first start."
 maker = "Gollum"
 licence = "MIT"

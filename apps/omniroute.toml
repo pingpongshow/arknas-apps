@@ -1,6 +1,6 @@
 title = "OmniRoute"
 kind = "Server"
-about = "OmniRoute is an AI gateway: one OpenAI- and Anthropic-compatible address that routes requests to many model providers, with fallback to the next one, usage tracking and a dashboard."
+about = "An AI gateway: one OpenAI- and Anthropic-compatible address that routes requests to many model providers. When one provider hits its limit, it moves on to the next, so programs keep working. It mixes free tiers with your paid keys, tracks the quota left at each, and shows usage on a dashboard."
 note = "Sign in to the dashboard with the password given at install, then add provider keys there."
 maker = "diegosouzapw"
 licence = "MIT"

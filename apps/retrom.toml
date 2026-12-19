@@ -1,6 +1,6 @@
 title = "Retrom"
 kind = "Games"
-about = "A game library server with a focus on emulation: it scans your game folders, fetches metadata and art, keeps saves in the cloud and serves a web client, with desktop clients that launch the games."
+about = "A game library server with a focus on emulation: it scans your game folders, fetches metadata and art, keeps saves in the cloud and serves a web client, with desktop clients that launch the games. Think of it as your own Steam for DRM-free games: host them in one place and install and play them on any of your devices."
 note = "Point the library folder at your own games. Set up libraries and the rest from the client, on its page or in the desktop app from its releases."
 maker = "JMBeresford"
 licence = "GPL-3.0"

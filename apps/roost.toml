@@ -1,6 +1,6 @@
 title = "roost"
 kind = "Server"
-about = "A home for remote coding agents: Claude Code, Codex, opencode and others run in this container and you drive them over SSH with herdr, so they keep working when you close the laptop."
+about = "A home for remote coding agents: Claude Code, Codex, opencode and others run in this container and you drive them over SSH with herdr, so they keep working when you close the laptop. Open herdr on another computer or your phone and you are back in the same sessions. The agents have no admin rights and no access to Docker on the host."
 note = "Reach it over SSH on port 2222 as user agent; keep it on your home network or VPN. First start installs the tools."
 maker = "aronjanosch"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Remuxarr"
 kind = "Media"
-about = "Tidies a Sonarr and Radarr library for better playback without re-encoding video: removes unwanted audio and subtitle tracks, sets defaults and fixes containers."
+about = "Tidies a Sonarr and Radarr library for better playback without re-encoding video: removes unwanted audio and subtitle tracks, sets defaults and fixes containers. It can save text subtitles as separate files, correct language tags and repackage files as MP4 so they direct play. Changes can be previewed first, and a processed file can be put back."
 note = "Mount the library at the same paths Sonarr and Radarr use where you can. The recycle folder lets you put removed tracks back."
 maker = "thetvliam"
 licence = "MIT"

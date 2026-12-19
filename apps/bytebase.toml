@@ -1,6 +1,6 @@
 title = "Bytebase"
 kind = "Server"
-about = "Manages changes to databases for teams: reviewed SQL changes, migrations, a SQL editor with access control, and audit logs, for PostgreSQL, MySQL and many more."
+about = "Manages changes to databases for teams: reviewed SQL changes, migrations, a SQL editor with access control, and audit logs, for PostgreSQL, MySQL and many more. Every change and query goes through review and is recorded, instead of being run by hand. It also covers SQL Server, Oracle, MongoDB, Redis, MariaDB, ClickHouse and others. Some features need a paid licence."
 note = "Some features need a paid licence. The first person to open it makes the admin account."
 maker = "Bytebase"
 licence = "Bytebase licence (parts MIT)"

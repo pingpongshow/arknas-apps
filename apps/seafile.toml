@@ -1,6 +1,6 @@
 title = "Seafile"
 kind = "Files"
-about = "Keeps files in step between computers and phones, and shares them, fast also with many files."
+about = "Keeps files in step between computers and phones, and shares them, fast also with many files. Files are kept in libraries that sync on their own, and a library can be encrypted with its own password. Share folders with other users or groups, or send download links with a password; interrupted transfers carry on where they stopped."
 note = "It is three containers that belong together: Seafile, its database and a cache. Sign in with the e-mail address you give and the password from this group's settings (ADMIN_PASSWORD). If you open it by another address than this server's, change Its address."
 show = ["ADMIN_PASSWORD"]
 maker = "Seafile"

@@ -1,6 +1,6 @@
 title = "Reaparr"
 kind = "Downloads"
-about = "Downloads films, shows and music from Plex servers your Plex account can reach into your own library, with a queue, parallel downloads and automatic sorting into folders."
+about = "Downloads films, shows and music from Plex servers your Plex account can reach into your own library, with a queue, parallel downloads and automatic sorting into folders. It was formerly called PlexRipper. It is handy for keeping a copy of what friends share with you, and it is not an official Plex app."
 note = "Open its page, make an account and sign in to Plex there; the servers shared with you appear. Finished files go to the Movies and TV folders."
 maker = "Reaparr"
 licence = "GPL-3.0"

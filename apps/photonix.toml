@@ -1,6 +1,6 @@
 title = "Photonix"
 kind = "Media"
-about = "A photo manager that sorts your library with machine learning: finds objects, faces, colours, styles and places, and lets you search and filter by them."
+about = "A photo manager that sorts your library with machine learning: finds objects, faces, colours, styles and places, and lets you search and filter by them. It works from any device in the browser. The project is still in development and not feature complete, so expect some rough edges."
 note = "It is four containers that belong together: Photonix, its database, a cache and a setup step. Make the administrator at the first visit and add the photo folder as a library at /data/photos. Uses the edge image, which is the one still built; latest is from 2021."
 maker = "Photonix"
 licence = "AGPL-3.0"

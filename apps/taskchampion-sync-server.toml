@@ -1,6 +1,6 @@
 title = "TaskChampion Sync Server"
 kind = "Server"
-about = "The official sync server for Taskwarrior 3: keeps tasks in step across devices, encrypted on each device before they're sent."
+about = "The official sync server for Taskwarrior 3: keeps tasks in step across devices, encrypted on each device before they're sent. Any Taskwarrior install, or another app built on TaskChampion, can sync against it. The server only holds encrypted data, so it cannot read your tasks."
 note = "Set Taskwarrior's sync.server.url to this server's address and port 8058."
 maker = "Gothenburg Bit Factory"
 licence = "MIT"

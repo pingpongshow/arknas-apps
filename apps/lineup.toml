@@ -1,6 +1,6 @@
 title = "Lineup"
 kind = "Media"
-about = "Brings HDHomeRun tuners and TV guides together: watch live TV in the browser, make XMLTV guides, and offer virtual tuners to Jellyfin and Plex."
+about = "Brings HDHomeRun tuners and TV guides together: watch live TV in the browser, make XMLTV guides, and offer virtual tuners to Jellyfin and Plex. Besides HDHomeRun it can take M3U playlists and local UniFi Protect cameras as sources. Several virtual outputs can share one tuner, each with its own channels and guide. It does not supply broadcasts itself."
 note = "The first visit asks for the HDHomeRun under Settings, Physical Devices, and its guide source. Ports 8600 to 8615 are for virtual tuner outputs. It doesn't supply broadcasts."
 maker = "am385"
 licence = "GPL-3.0"

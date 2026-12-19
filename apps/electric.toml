@@ -1,6 +1,6 @@
 title = "Electric"
 kind = "Server"
-about = "Syncs data from a PostgreSQL database to web and mobile apps in real time, over plain HTTP."
+about = "Syncs data from a PostgreSQL database to web and mobile apps in real time, over plain HTTP. Apps subscribe to the parts of the data they need and get changes as they happen. It is a building block for developers who want fast apps with live local data, without writing their own sync."
 note = "No web page. The database needs logical replication on (wal_level = logical). Apps send the secret made up for you."
 maker = "ElectricSQL"
 licence = "Apache-2.0"

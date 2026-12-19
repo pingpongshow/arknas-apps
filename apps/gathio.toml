@@ -1,6 +1,6 @@
 title = "Gathio"
 kind = "Home"
-about = "Simple event pages with no sign-up: make an event or a group of events, share the link, and guests answer, comment and add it to their calendar."
+about = "Simple event pages with no sign-up: make an event or a group of events, share the link, and guests answer, comment and add it to their calendar. It is built for privacy and can federate with other servers on the fediverse. Handy for parties, meetups and small clubs that do not want to use a social network."
 note = "It is two containers that belong together: Gathio and its database. Keep the edit link each event shows after you make it; without a mail server set up in config.toml in its config folder, it isn't emailed to you."
 maker = "lowercasename"
 licence = "GPL-3.0"

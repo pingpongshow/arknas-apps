@@ -1,6 +1,6 @@
 title = "Legejo"
 kind = "Media"
-about = "An e-book library built around EPUB, with a web reader, Kobo and KOReader sync, OPDS, Send to Kindle, audiobooks as private podcasts and shared shelves."
+about = "An e-book library built around EPUB: upload books, put them on shelves and read them in the browser. Your reading place follows you to a Kobo, KOReader or any OPDS app, and books can go out by Send to Kindle. It reads or looks up metadata and repairs EPUBs on upload, and also keeps PDFs, comics and audiobooks, which it can offer as private podcasts. Shelves can be shared."
 note = "The first visit makes the admin account, so open it straight away. Kobo sync and links in mail need its address, set on the Admin page."
 maker = "jularboolean"
 licence = "AGPL-3.0"

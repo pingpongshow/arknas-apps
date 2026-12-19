@@ -1,6 +1,6 @@
 title = "GIMP"
 kind = "Media"
-about = "The GIMP image editor, in a window in the browser, to edit photos and pictures in your shares."
+about = "The GIMP image editor, in a window in the browser, to edit photos and pictures in your shares. GIMP offers layers, masks, selections, filters and retouching tools for photos and graphics. Running it on the server lets you edit files where they are stored, from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "GIMP"
 packer = "LinuxServer.io"

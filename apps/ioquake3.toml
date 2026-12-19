@@ -1,6 +1,6 @@
 title = "ioquake3 server"
 kind = "Games"
-about = "A server for Quake III Arena on the open ioquake3 engine, with a console in the browser."
+about = "A server for Quake III Arena on the open ioquake3 engine, with a console in the browser. It lets friends play fast online deathmatch together on your own server, on the maps you choose. It needs the game files from your own copy of Quake III Arena."
 note = "It needs pak0.pk3 from your own copy of Quake III Arena, copied into .q3a/baseq3 in its folder after the first start; then restart it. Its page is the server console and has no password."
 maker = "ioquake3"
 packer = "ich777"

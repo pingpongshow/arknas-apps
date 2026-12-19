@@ -1,6 +1,6 @@
 title = "Camofox MCP"
 kind = "Server"
-about = "The Camofox (Camoufox) web browser for AI agents with its MCP adapter in one container: one port serves the browser's REST API and a Streamable HTTP /mcp endpoint, each with its own key."
+about = "The Camofox (Camoufox) web browser for AI agents with its MCP adapter in one container: one port serves the browser's REST API and a Streamable HTTP /mcp endpoint, each with its own key. AI tools that speak MCP can then open pages, click and read through a browser that hides its automation. Profiles and cookies are kept between runs. It saves running the browser and the adapter separately."
 note = "It has no page. MCP clients connect to http://this-server:9378/mcp and send the MCP key from its settings as a Bearer token; REST callers use the access key. Browser profiles and cookies stay in its data folder, so keep it private. A noVNC view on port 6084 can be turned on (its password is in its settings). The project states no licence."
 show = ["CAMOFOX_HTTP_API_KEY", "CAMOFOX_ACCESS_KEY", "VNC_PASSWORD"]
 maker = "MircoBlitz (on jo-inc's Camofox Browser)"

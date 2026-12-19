@@ -1,6 +1,6 @@
 title = "Firefox"
 kind = "Server"
-about = "A Firefox browser on the server, shown in your browser, to reach pages from the home network or keep sessions open."
+about = "A Firefox browser on the server, shown in your browser, to reach pages from the home network or keep sessions open. It is the full Firefox program, reachable from any browser or a VNC client. Clipboard sharing, audio and a file manager for its downloads are built in."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "Mozilla"
 packer = "jlesage"

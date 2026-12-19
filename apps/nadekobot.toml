@@ -1,6 +1,6 @@
 title = "NadekoBot"
 kind = "Home"
-about = "A general-purpose Discord bot: moderation, music, games, currency, reminders and custom reactions."
+about = "A general-purpose Discord bot: moderation, music, games, currency, reminders and custom reactions. It can warn, mute, kick and ban members with set punishments and protects servers from raids and spam. It also has XP and levels and an economy with its own flower currency. Running your own copy keeps all its data on your server."
 note = "Needs your own Discord bot token. Its database and settings are in its data folder."
 maker = "nadeko-bot"
 licence = "AGPL-3.0"

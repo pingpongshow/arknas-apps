@@ -1,6 +1,6 @@
 title = "OpenSpeedTest"
 kind = "Server"
-about = "Measures in the browser how fast the network is between a device and this server."
+about = "Measures in the browser how fast the network is between a device and this server. Any phone, tablet or computer with a browser can run the test, with nothing to install. It is handy for checking Wi-Fi coverage, cables and switches inside your home, separate from your internet line."
 maker = "OpenSpeedTest"
 licence = "MIT"
 source = "https://github.com/openspeedtest/Speed-Test"

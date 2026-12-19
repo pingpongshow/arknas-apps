@@ -1,6 +1,6 @@
 title = "Folder2Photos"
 kind = "Files"
-about = "Watches a folder and uploads new photos and videos to Google Photos, each file once and without duplicates, from a web page or an API."
+about = "Watches a folder and uploads new photos and videos to Google Photos, each file once and without duplicates, from a web page or an API. It keeps its own history, so a photo you delete in Google Photos is not sent again, and copies under another name are skipped. Files wait until they stop changing, so half-copied files are never uploaded."
 note = "Google needs your own OAuth client of the Desktop kind with the Photos Library API; its README lists the steps. Set a password below, or anyone on the network can use it."
 maker = "GeorgeAL78"
 licence = "MIT"

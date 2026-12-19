@@ -1,6 +1,6 @@
 title = "Nametag"
 kind = "Home"
-about = "A personal address book for the people in your life: notes, birthdays and dates, groups, a journal, a graph of how people know each other, and reminders."
+about = "A personal address book for the people in your life: notes, birthdays and dates, groups, a journal, a graph of how people know each other, and reminders. Each person can have custom fields and photos, and relationships between people are drawn as an interactive network. It is still in active development, so read the release notes before updates."
 note = "It is two containers that belong together: Nametag and its database. Make your account at the first visit."
 maker = "Matto Godoy"
 licence = "AGPL-3.0"

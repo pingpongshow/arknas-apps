@@ -1,6 +1,6 @@
 title = "tar1090"
 kind = "Home"
-about = "A detailed map of aircraft from your own ADS-B receiver, with history, tracks and graphs."
+about = "A detailed map of aircraft from your own ADS-B receiver, with history, tracks and graphs. Planes picked up by your antenna show on the map with their flight path, height and speed. It can replay past traffic and is useful for anyone who runs a receiver and feeds flight tracking sites."
 note = "It reads from a receiver such as PiAware at port 30005; ADS-B Ultrafeeder already has this map built in."
 maker = "SDR Enthusiasts"
 licence = "GPL-2.0"

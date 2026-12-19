@@ -1,6 +1,6 @@
 title = "GlanceRiff"
 kind = "Server"
-about = "A lightweight system monitor in the style of Glances: a web page and JSON API for processor, memory, disks, network, temperatures and processes, with history graphs."
+about = "A lightweight system monitor in the style of Glances: a web page and JSON API for processor, memory, disks, network, temperatures and processes. History graphs cover the last 10 minutes of processor, memory, network and disk use, with peak rates. Processes can be sorted by processor, memory or name."
 note = "It uses the server's own network and sees all its programs, which its docs need for watching the server; its page is on port 61209. Sign in with the name and password in its settings. The project states no licence."
 show = ["GLANCERIFF_PASSWORD"]
 maker = "SolidProgramming"

@@ -1,6 +1,6 @@
 title = "Birdsong"
 kind = "Home"
-about = "Draws the birds your BirdNET-Go station has heard as one plate of 1800s naturalist illustrations, each bird sized by how often it was heard."
+about = "Draws the birds your BirdNET-Go station has heard as one plate of 1800s naturalist illustrations, each bird sized by how often it was heard. It can also use a public BirdWeather station instead of your own BirdNET-Go. The picture updates for the period you choose and can be shown on a screen or in Home Assistant. It is a decorative way to see who has been singing in your garden."
 note = "Needs BirdNET-Go, or a public BirdWeather station."
 maker = "dopeytree"
 licence = "MIT"

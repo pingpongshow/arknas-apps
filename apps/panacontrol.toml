@@ -1,6 +1,6 @@
 title = "PanaControl"
 kind = "Media"
-about = "Remote control and live view for LUMIX cameras over Wi-Fi: live view in the browser, autofocus, video recording, ISO, shutter, white balance, and downloading what is on the cards."
+about = "Remote control and live view for LUMIX cameras over Wi-Fi: live view in the browser, autofocus, video recording, ISO, shutter, white balance, and downloading what is on the cards. Touch autofocus works on the live picture, and exposure compensation can be set too. It was made with a GH6 and suits filming when you cannot reach the camera."
 note = "Uses host networking, which its docs prefer for smooth live view; its page is on port 8080. Developed against the DC-GH6."
 maker = "Tom-Joad"
 licence = "MIT"

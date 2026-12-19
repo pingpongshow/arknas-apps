@@ -1,6 +1,6 @@
 title = "Traefik GeoIP filter"
 kind = "Server"
-about = "A country allow or block list for Traefik: it turns MaxMind's GeoLite2 data into IP lists that Traefik uses as middleware, updated on a schedule."
+about = "A country allow or block list for Traefik, built on MaxMind's free GeoLite2 data. Traefik asks it about each visitor, and access can be limited by country, state, county or city, with less accuracy for smaller places. The location data is updated on a schedule."
 note = "Needs a free MaxMind account ID and licence key. Point Traefik's forward-auth middleware at this container, as its docs say."
 maker = "mpdcampbell"
 licence = "BSD-2-Clause"

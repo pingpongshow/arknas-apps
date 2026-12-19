@@ -1,6 +1,6 @@
 title = "Dubarr"
 kind = "Media"
-about = "Removes audio and subtitle tracks in languages you don't want from films and TV, without re-encoding. Report-only by default."
+about = "Removes audio and subtitle tracks in languages you don't want from films and TV, without re-encoding. Report-only by default, it first lists what it would change and how much space that saves. Files with no audio in your languages are flagged and left alone, and each cleaned copy is checked before it replaces the original."
 note = "Make your login with the setup code from the app's log."
 maker = "p1zzm1ssile"
 licence = "MIT"

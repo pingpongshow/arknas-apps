@@ -1,6 +1,6 @@
 title = "Camofox Browser"
 kind = "Server"
-about = "A browser server for AI agents built on Camoufox, a Firefox fork that hides automation fingerprints: a REST API for tabs, pages and clicks, with sessions that keep their cookies."
+about = "A browser server for AI agents built on Camoufox, a Firefox fork that hides automation fingerprints: a REST API for tabs, pages and clicks, with sessions that keep their cookies. Agents can browse sites that block ordinary automated browsers such as headless Chrome. Sessions keep their logins between calls. It is for people building their own AI agents."
 note = "No web page. Agents call the API on port 9377 with the access key below. Crash reports to the maker are off here."
 show = ["CAMOFOX_ACCESS_KEY"]
 maker = "Jo"

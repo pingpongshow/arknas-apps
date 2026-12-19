@@ -1,6 +1,6 @@
 title = "MKV Orchestrator"
 kind = "Media"
-about = "A console for MKV and MP4 files: scans them, shows media and track details, renames from TVDB or TMDB, plans remuxes and edits track properties."
+about = "A console for MKV and MP4 files: scans them, shows media and track details, renames from TVDB or TMDB, plans remuxes and edits track properties. Files can be compared against a template file to spot differences in tracks. Renames are previewed before they happen, so library upkeep can be done in one place."
 note = "Turn on login if others can reach it; an empty password is made and kept in its config folder."
 show = ["MKVO_PASSWORD"]
 maker = "bamcel"

@@ -1,6 +1,6 @@
 title = "PairDrop"
 kind = "Files"
-about = "Sends files and text between your phones and computers in the browser, like AirDrop, directly from device to device."
+about = "Sends files and text between your phones and computers in the browser, like AirDrop, directly from device to device. It works on any device with a browser, whatever the system, with nothing to install. Devices can be paired, or join a temporary room, to send files over the internet as well as at home."
 maker = "PairDrop"
 packer = "LinuxServer.io"
 licence = "GPL-3.0"

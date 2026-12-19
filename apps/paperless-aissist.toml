@@ -1,6 +1,6 @@
 title = "Paperless-AIssist"
 kind = "Files"
-about = "AI processing for Paperless-ngx, step by step: titles, correspondents, types, tags, dates, custom fields and vision OCR, run on the documents you tag."
+about = "AI processing for Paperless-ngx, step by step: titles, correspondents, types, tags, dates, custom fields and vision OCR, run on the documents you tag. A tag can start the whole set of steps or only the ones you want. Text and vision models are set separately, so cheap local work can run on Ollama while a paid model reads hard scans."
 note = "Set Paperless and the AI models on its page. Local Ollama works, as do paid providers."
 maker = "nyxtron"
 licence = "MIT"

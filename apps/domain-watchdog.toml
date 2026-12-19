@@ -1,6 +1,6 @@
 title = "Domain Watchdog"
 kind = "Server"
-about = "Watches domain names through RDAP: their history, owners and expiry dates, with alerts by email or webhook and an optional order when a domain becomes free."
+about = "Watches domain names through RDAP: their history, owners and expiry dates, with alerts by email or webhook and an optional order when a domain becomes free. It records how a domain and the companies behind it change over time. When a domain you want is deleted, it can buy it through a registrar's API."
 note = "It is four containers that belong together: Domain Watchdog, its worker, its database and its message queue. Make your account at the first visit."
 maker = "Maël Gangloff"
 licence = "AGPL-3.0"

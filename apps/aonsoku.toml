@@ -1,6 +1,6 @@
 title = "Aonsoku"
 kind = "Media"
-about = "A modern web player for Navidrome and other Subsonic servers: albums, artists, playlists, radios, lyrics and themes, with the same interface as its desktop app."
+about = "A web player for Navidrome and other Subsonic servers: albums, artists, playlists, radios, lyrics and themes, with the same interface as its desktop app. It gives your music collection a clean, easy layout in the browser. You sign in with your music server's address and account; it keeps no music itself."
 note = "Open its page and sign in with your Navidrome or Subsonic server, user name and password. Set Server address to fix the server for everyone."
 maker = "victoralvesf"
 licence = "MIT"

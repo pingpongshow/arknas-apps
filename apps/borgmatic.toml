@@ -1,6 +1,6 @@
 title = "borgmatic"
 kind = "Files"
-about = "Runs Borg backups on a schedule: deduplicated, compressed and encrypted archives of a folder, with pruning, consistency checks and optional remote repositories over SSH."
+about = "Runs Borg backups on a schedule: deduplicated, compressed and encrypted archives of a folder, with pruning, consistency checks and optional remote repositories over SSH. borgmatic drives Borg from one settings file, so backups, retention and checks run without manual commands. Notifications can be sent through Apprise. It suits people who want dependable nightly backups without a web page."
 note = "No web page. It backs up the chosen folder into the repository folder every night at 01:00 and makes the repository at first start. Keep a copy of the passphrase from its settings: the backups can't be read without it. Change what is kept and where in config.yaml in its config folder."
 show = ["BORG_PASSPHRASE"]
 maker = "borgmatic-collective"

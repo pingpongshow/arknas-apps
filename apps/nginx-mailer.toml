@@ -1,6 +1,6 @@
 title = "nginx mailer"
 kind = "Server"
-about = "Serves a static website with nginx, with a built-in contact form that sends its messages by email over SMTP."
+about = "Serves a static website with nginx, with a built-in contact form that sends its messages by email over SMTP. Each form entry goes to one address of your choice, over TLS or STARTTLS. An optional Cloudflare Turnstile check keeps spam bots out. It suits a small personal or business site that only needs a working contact form."
 note = "Put the website's files in the website folder. The contact form posts to /api/contact."
 maker = "GeiserX"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Maintainerr"
 kind = "Media"
-about = "Finds films and series nobody watches by your rules, shows them as a leaving-soon collection in Plex or Jellyfin, then deletes them."
+about = "Finds films and series nobody watches by your rules, shows them as a leaving-soon collection in Plex or Jellyfin, then deletes them. Rules can look at things such as watch history and requests, and everyone gets a grace period to catch up first. It also clears the titles from Sonarr, Radarr and Seerr or Ombi, so your disks stop filling with forgotten media."
 note = "Untested: user override."
 maker = "Maintainerr"
 licence = "MIT"

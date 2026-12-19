@@ -1,6 +1,6 @@
 title = "Stalwart"
 kind = "Server"
-about = "A whole mail server in one program: sending, receiving, IMAP, JMAP, spam filter, calendars and contacts, with an admin page."
+about = "A whole mail server in one program: sending, receiving, IMAP, POP3, JMAP, spam filter, calendars and contacts, with an admin page. It also speaks CalDAV, CardDAV and WebDAV, so phones and desktop programs can sync mail, calendars, contacts and files with it. It is for people who want to run mail for their own domain."
 note = "Its setup page at port 8080 asks for the temporary admin password shown once in its log at Docker. Mail from the internet needs your own domain, its DNS records and port 25 open, which many home providers block."
 maker = "Stalwart"
 licence = "AGPL-3.0, some parts paid"

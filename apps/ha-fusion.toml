@@ -1,6 +1,6 @@
 title = "ha-fusion"
 kind = "Home"
-about = "A fast, easy custom dashboard for Home Assistant, arranged by dragging and dropping on its page."
+about = "A fast, easy custom dashboard for Home Assistant, arranged by dragging and dropping on its page. It has buttons and pop-ups for lights, covers, climate, media players, cameras, vacuums, locks and more. States update live, and the layout is saved as plain YAML."
 note = "This is the maintained fork (knowald/ha-fusion) of matt8707's original. Needs your Home Assistant address."
 maker = "knowald"
 licence = "MIT"

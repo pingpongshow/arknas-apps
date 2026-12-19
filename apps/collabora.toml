@@ -1,6 +1,6 @@
 title = "Collabora Online"
 kind = "Files"
-about = "Edits documents, spreadsheets and presentations in the browser, together with others, inside Nextcloud and similar programs."
+about = "Edits documents, spreadsheets and presentations in the browser, together with others, inside Nextcloud and similar programs. It is the online edition of LibreOffice, so it opens Word, Excel and PowerPoint files as well as OpenDocument formats. Several people can work on the same file at the same time and see each other's changes."
 note = "It has no page of its own; Nextcloud or another program opens it. Its address must be reachable over https by the browsers, usually through a reverse proxy."
 show = ["password"]
 maker = "Collabora"

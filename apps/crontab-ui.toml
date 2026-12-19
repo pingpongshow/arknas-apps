@@ -1,6 +1,6 @@
 title = "Crontab UI"
 kind = "Server"
-about = "Makes, pauses and runs cron jobs on a web page, with logs, backups and e-mail on failure."
+about = "Makes, pauses and runs cron jobs on a web page, with logs, backups and e-mail on failure. It is safer than editing a crontab by hand, where one typo can stop every job. Existing crontabs can be imported and exported, so a set of jobs can also be moved to another machine."
 note = "The jobs run inside its own container, not on the server. Sign in as admin with the password made up for you."
 show = ["BASIC_AUTH_PWD"]
 maker = "alseambusher"

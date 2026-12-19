@@ -1,6 +1,6 @@
 title = "eBookBuddy"
 kind = "Media"
-about = "Suggests new books from those in your Readarr, using Goodreads, and adds the ones you pick."
+about = "Suggests new books from those in your Readarr, using Goodreads, and adds the ones you pick. You choose some books you liked and it lists similar titles, filtered by a minimum rating and number of votes. Picked books go straight into Readarr, which can also start searching for them."
 note = "Its page has no password. Settings can also be changed on its page."
 maker = "eBookBuddy"
 licence = "MIT"

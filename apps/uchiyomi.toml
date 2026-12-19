@@ -1,6 +1,6 @@
 title = "Uchiyomi"
 kind = "Media"
-about = "A comic and manga reader and library for the browser: reads your CBZ and CBR files, follows series from online sources and Mihon/Tachiyomi extensions, downloads new chapters, and keeps reading progress per user."
+about = "A comic and manga reader and library for the browser: reads your CBZ and CBR files, follows series from online sources and Mihon/Tachiyomi extensions, and downloads new chapters. It keeps reading progress for each user. Its reader suits webtoons and installs as an app on phones, tablets and computers."
 note = "It is three containers that belong together: Uchiyomi with its own database, its extension engine, and FlareSolverr for sources behind Cloudflare. Make the administrator at the first visit. Add extension repositories under Admin, Sources."
 maker = "AngeloSha"
 licence = "MPL-2.0"

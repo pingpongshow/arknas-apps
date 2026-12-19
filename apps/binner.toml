@@ -1,6 +1,6 @@
 title = "Binner"
 kind = "Home"
-about = "Keeps track of electronic parts for makers: stock, bins, datasheets, prices, label printing and orders from suppliers."
+about = "Keeps track of electronic parts for makers: stock, bins, datasheets, prices, label printing and orders from suppliers. You can import orders from Digikey, Mouser and Arrow, and look parts up automatically to fill in details and datasheets. Parts sit in nested categories and can be tracked by project. Data can be exported to CSV or Excel. It is for hobbyists and makers with drawers full of components."
 note = "Its page is at https, with its own certificate. The first visit makes the administrator."
 maker = "Binner"
 packer = "devzwf"

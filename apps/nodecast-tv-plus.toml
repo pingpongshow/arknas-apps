@@ -1,6 +1,6 @@
 title = "NodeCast TV Plus"
 kind = "Media"
-about = "An IPTV player in the browser for your own Xtream Codes or M3U sources, a fork of nodecast-tv: live TV with a programme guide, films and series, transcoding, subtitles, two-factor sign-in and single sign-on."
+about = "An IPTV player in the browser for your own Xtream Codes or M3U sources, a fork of nodecast-tv: live TV with a programme guide, films and series, transcoding, subtitles, two-factor sign-in and single sign-on. It is built for very large providers with fast channel changes and server-side search. It is only a player and brings no channels of its own."
 note = "The first visit asks you to make the admin account. Add your IPTV sources in its settings."
 maker = "MikaelKW"
 licence = "GPL-3.0"

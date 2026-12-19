@@ -1,6 +1,6 @@
 title = "SonaShow"
 kind = "Media"
-about = "Suggests new TV shows from those in your Sonarr, using TMDB, and adds the ones you pick."
+about = "Suggests new TV shows from those in your Sonarr, using TMDB, and adds the ones you pick. Choose shows you like, and it finds similar ones to browse. A click sends the new show to Sonarr with your root folder and quality profile."
 note = "Its page has no password. Settings can also be changed on its page."
 maker = "SonaShow"
 licence = "MIT"

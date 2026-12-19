@@ -1,6 +1,6 @@
 title = "Sosse"
 kind = "Server"
-about = "A search engine and crawler for the sites you choose, with a real browser for pages that need JavaScript, archives of pages and Atom feeds for sites without them."
+about = "A search engine and crawler for the sites you choose, with a real browser for pages that need JavaScript, archives of pages and Atom feeds for sites without them. Pages can be crawled again at fixed times or when they change. Tags help sort and filter what it has collected, for research or keeping copies of pages that may vanish."
 note = "Sign in as admin with the password admin, then change it."
 maker = "Laurent Defert"
 licence = "AGPL-3.0"

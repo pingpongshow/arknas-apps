@@ -1,6 +1,6 @@
 title = "pict-rs"
 kind = "Server"
-about = "A small image hosting service for other programs, such as Lemmy: upload, resize, convert and serve images and short videos over an API."
+about = "A small image hosting service for other programs, such as Lemmy: upload, resize, convert and serve images and short videos over an API. Programs get stored images back at the sizes and formats they ask for. It has no pages of its own and is meant to sit behind another app."
 note = "It has no page; programs talk to its API, and the key below guards the admin calls."
 show = ["PICTRS__SERVER__API_KEY"]
 maker = "asonix"

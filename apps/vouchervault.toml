@@ -1,6 +1,6 @@
 title = "VoucherVault"
 kind = "Home"
-about = "Keep track of vouchers, gift cards, coupons and loyalty cards: values, codes and QR codes, transactions, and reminders before they expire."
+about = "Keep track of vouchers, gift cards, coupons and loyalty cards: values, codes and QR codes, transactions, and reminders before they expire. Codes show as QR codes or barcodes at the till, and can be scanned with the camera when adding them. Items can be shared between users, and it works on phones as an app."
 note = "It is three containers that belong together: VoucherVault, a cache and a setup step. Sign in as admin with the password printed in its log at the first start."
 maker = "l4rm4nd"
 licence = "GPL-3.0"

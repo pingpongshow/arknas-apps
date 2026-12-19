@@ -1,6 +1,6 @@
 title = "Threadfin"
 kind = "Media"
-about = "Turns IPTV playlists and guides into a tuner that Plex, Jellyfin and Emby see, with filters and channel mapping."
+about = "Turns IPTV playlists and guides into a tuner that Plex, Jellyfin and Emby see, with filters and channel mapping. You load M3U playlists and XMLTV guide data, choose which channels to keep and match them to guide entries, and the media server then shows them as live TV. It is based on xTeVe and buffers streams in memory."
 note = "Its page is at /web. Add your M3U playlist and XMLTV guide there."
 maker = "Threadfin"
 licence = "MIT"

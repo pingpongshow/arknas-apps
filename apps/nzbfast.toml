@@ -1,6 +1,6 @@
 title = "nzbfast"
 kind = "Downloads"
-about = "A fast Usenet (NZB) downloader in one small program: verifies while it downloads, repairs and unpacks, with a web dashboard, a poster wall of what you got and an API for Sonarr and Radarr."
+about = "A fast Usenet (NZB) downloader in one small program: verifies while it downloads, repairs and unpacks, all without extra tools to install. A web dashboard shows the queue, with a poster wall for browsing what you got and a live preview. Sonarr and Radarr can send it downloads through its API, and an optional built-in indexer is off by default."
 note = "Its API key is on the settings page."
 maker = "nzbfast"
 licence = "GPL-3.0"

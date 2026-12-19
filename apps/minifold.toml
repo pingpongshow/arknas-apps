@@ -1,6 +1,6 @@
 title = "Minifold"
 kind = "Files"
-about = "A small file compressor: drop in images, PDFs, videos or other files, pick a level and download smaller files in the same format."
+about = "A small file compressor: drop in images, PDFs, videos or other files, pick a level and download smaller files in the same format. Everything is done on your server, and files are deleted after a time you choose. A slow job can be stopped and tried again at another level or with a faster setting."
 note = "Sign in with the access token; the admin page at /admin uses the admin token."
 show = ["MINIFOLD_AUTH_TOKEN", "MINIFOLD_ADMIN_TOKEN"]
 maker = "a-mayur"

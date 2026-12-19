@@ -1,6 +1,6 @@
 title = "LibreY"
 kind = "Server"
-about = "A private meta search engine without JavaScript, a fork of LibreX: results from Google, DuckDuckGo and others without tracking, plus torrent and hidden-service search."
+about = "A private meta search engine without JavaScript, a fork of LibreX: results from Google, DuckDuckGo and others without tracking. It also searches for torrents and hidden services. If one copy fails it can fall back to other public LibreY instances, and you can set it as the search engine in your browser."
 maker = "Ahwx"
 licence = "AGPL-3.0"
 source = "https://github.com/ahwxorg/LibreY"

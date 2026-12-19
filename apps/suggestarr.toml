@@ -1,6 +1,6 @@
 title = "SuggestArr"
 kind = "Media"
-about = "SuggestArr requests films and shows similar to what was watched lately on Jellyfin, Plex or Emby, through Jellyseerr or Overseerr, using TMDB's suggestions."
+about = "SuggestArr requests films and shows similar to what was watched lately on Jellyfin, Plex or Emby, using TMDB's suggestions or an AI model. Requests go through Jellyseerr, Overseerr or Seerr, or straight to Radarr and Sonarr. Watch history can also come from Trakt or Simkl, so the library keeps growing with things people are likely to enjoy."
 note = "Set it up at the first visit with your media server, Jellyseerr or Overseerr, and a TMDB API key."
 maker = "giuseppe99barchetta"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "qbit-guard"
 kind = "Downloads"
-about = "Watches qBittorrent and stops TV episodes that appear before they air (checked with Sonarr, TVmaze or TheTVDB), deletes ISO/BDMV-only and blocked-extension torrents, and blocklists the bad releases in Sonarr and Radarr."
+about = "Watches qBittorrent and stops TV episodes that appear before they air (checked with Sonarr, TVmaze or TheTVDB), deletes ISO/BDMV-only and blocked-extension torrents, and blocklists the bad releases in Sonarr and Radarr. It also catches films that are not yet released, and runs on each new torrent so fakes are removed before they waste space."
 note = "It has no page; it polls qBittorrent. Start with dry run on to see in its log what it would do. The project states no licence."
 maker = "GEngines"
 licence = "No licence given"

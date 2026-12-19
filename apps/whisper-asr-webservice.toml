@@ -1,6 +1,6 @@
 title = "Whisper ASR webservice"
 kind = "Media"
-about = "Turns speech in audio and video files into text, or translates it to English, with OpenAI Whisper, over a web API with a test page."
+about = "Turns speech in audio and video files into text, or translates it to English, with OpenAI Whisper, over a web API with a test page. It can detect the language and give text, JSON, SRT, WebVTT or TSV output, with word timestamps and speaker labels. Its API is compatible with OpenAI's, so apps like Bazarr can use it for subtitles."
 note = "Runs on the processor; the first request downloads the model. Larger models need much memory."
 maker = "ahmetoner"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "gonic"
 kind = "Media"
-about = "A light music streaming server that speaks the Subsonic API, so Subsonic apps on phones and computers can play your library, with podcasts and playlists."
+about = "A light music streaming server that speaks the Subsonic API, so Subsonic apps on phones and computers can play your library, with podcasts and playlists. It reads your music from folders and its tags. It uses little memory, which makes it a good fit for small servers."
 note = "Sign in at first as admin with password admin, then change it. Gonic's web page is for settings; listen with a Subsonic app."
 maker = "sentriz"
 packer = "binhex"

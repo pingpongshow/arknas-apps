@@ -1,6 +1,6 @@
 title = "ConvertX"
 kind = "Files"
-about = "Converts files between hundreds of formats on a page: documents, pictures, audio, video and e-books."
+about = "Converts files between hundreds of formats on a page: documents, pictures, audio, video and e-books. It hands each job to a known converter such as LibreOffice, Calibre, Inkscape, Vips or FFmpeg, and can process many files at once. Accounts and a password keep your converted files private."
 note = "The first visit to its page makes the account; nobody else can sign up afterwards."
 maker = "ConvertX"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "JMkvpropedit"
 kind = "Files"
-about = "Changes the properties of many MKV files at once, such as track names, languages and default flags, in a window in the browser."
+about = "Changes the properties of many MKV files at once, such as track names, languages and default flags, in a window in the browser. It edits the header in place, so files are not remuxed and the work is quick. Handy for tidying a film or series library before Jellyfin or Plex reads it."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "JMkvpropedit"
 packer = "jlesage"

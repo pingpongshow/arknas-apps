@@ -1,6 +1,6 @@
 title = "MediKeep"
 kind = "Home"
-about = "Keeps personal and family medical records: medications, conditions, allergies, lab results, vitals, immunizations, procedures, visits and documents, with reports, sharing and links to Paperless-ngx."
+about = "Keeps personal and family medical records: medications, conditions, allergies, lab results, vitals, immunizations, procedures, visits and documents, with reports, sharing and links to Paperless-ngx. A dashboard shows an overview of your health records and recent changes. Records for each family member stay on your own server."
 note = "It is two containers that belong together: MediKeep and its database. Sign in as admin with the password you set here."
 maker = "afairgiant"
 licence = "Apache-2.0"

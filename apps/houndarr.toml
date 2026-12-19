@@ -1,6 +1,6 @@
 title = "Houndarr"
 kind = "Media"
-about = "Searches for missing and upgradable films and episodes in Sonarr, Radarr and Lidarr in small, slow batches, so indexers aren't overloaded."
+about = "Searches for missing and upgradable films and episodes in Sonarr, Radarr and Lidarr in small, slow batches, so indexers aren't overloaded. Those programs only watch for new releases and do not go back for gaps in your library on their own. It works through the backlog with pauses, cooldowns and hourly limits, also for Readarr and Whisparr."
 note = "The first visit to its page makes the administrator."
 maker = "Houndarr"
 licence = "AGPL-3.0"

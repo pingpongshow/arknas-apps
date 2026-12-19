@@ -1,6 +1,6 @@
 title = "Serena"
 kind = "Server"
-about = "An MCP server for coding agents: finds and edits code by symbol with language servers, so an AI agent works on a project like an IDE does."
+about = "An MCP server for coding agents: finds and edits code by symbol with language servers, so an AI agent works on a project like an IDE does. It works with any MCP client and model. Working by symbols instead of line numbers makes the agent faster and more reliable in large projects."
 note = "Connect your MCP client to http://server-address:9121/mcp. Its dashboard shows the log and the tools in use. Only projects in the projects folder can be opened. Anyone on your network who can reach the port can read and change that code."
 maker = "Oraios AI"
 licence = "GPL-3.0 and MIT"

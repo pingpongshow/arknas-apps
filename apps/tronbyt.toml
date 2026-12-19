@@ -1,6 +1,6 @@
 title = "Tronbyt server"
 kind = "Home"
-about = "The server for Tronbyt, a replacement for Tidbyt's cloud: add and set up apps and serve them to Tidbyt and Tronbyt LED displays."
+about = "The server for Tronbyt, a replacement for Tidbyt's cloud: add and set up apps and serve them to Tidbyt and Tronbyt LED displays. Your display keeps working even if Tidbyt's own servers go offline. A web page lets you browse and arrange apps, and some apps blocked by the old cloud work again."
 note = "Make an account at the first visit."
 maker = "tronbyt"
 licence = "Apache-2.0"

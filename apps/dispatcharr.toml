@@ -1,6 +1,6 @@
 title = "Dispatcharr"
 kind = "Media"
-about = "Brings your own TV sources together: sorts channels, adds a programme guide, and passes them on to programs such as Marquee."
+about = "Brings your own TV sources together: sorts channels, adds a programme guide, and passes them on to programs such as Marquee. It manages IPTV streams, guide data and video on demand in one place, and can hand channels to Plex, Jellyfin or Emby as if it were a TV tuner. It suits anyone who wants several stream sources tidied into one channel list."
 note = "For faster conversion of streams, add the device /dev/dri if the server has a graphics chip."
 source = "https://github.com/Dispatcharr/Dispatcharr"
 needs = ["A graphics chip makes the conversion of streams faster. It works without one."]

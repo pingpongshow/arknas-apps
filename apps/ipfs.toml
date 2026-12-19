@@ -1,6 +1,6 @@
 title = "IPFS Kubo"
 kind = "Files"
-about = "A node of IPFS, the network that shares files by their content, between many computers."
+about = "A node of IPFS, the network that shares files by their content, between many computers. Files are found by a fingerprint of their content rather than by where they are stored, so any node that has them can serve them. Your node can add and pin files, and a gateway lets ordinary browsers open them."
 note = "Its web page and interface on port 5001 control the node; only use them at home. Others reach the files through the gateway."
 maker = "IPFS"
 licence = "MIT and Apache-2.0"

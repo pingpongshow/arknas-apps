@@ -1,6 +1,6 @@
 title = "MSF"
 kind = "Server"
-about = "A name server and proxy gateway for the home network: runs MosDNS and Mihomo behind one web page, with rules, subscriptions, connections and logs."
+about = "A name server and proxy gateway for the home network: runs MosDNS and Mihomo behind one web page, with rules, subscriptions, connections and logs. Devices use it as their name server and gateway, and it decides how each request is resolved and routed. It works with subscriptions and rule sources you supply and shows component and system status in the same place."
 note = "It gets an address of its own at home, which devices use as their name server and gateway. Make its sign-in in the six-step wizard on its page right after installing. It brings no proxy servers or subscriptions of its own."
 maker = "scoltzero"
 licence = "GPL-3.0"

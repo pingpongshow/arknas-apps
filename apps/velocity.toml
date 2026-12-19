@@ -1,6 +1,6 @@
 title = "Velocity"
 kind = "Games"
-about = "A Minecraft proxy that joins several Java Edition servers into one network, so players move between them without leaving; BungeeCord and Waterfall too."
+about = "A Minecraft proxy that joins several Java Edition servers into one network, so players move between them without leaving. It can also run BungeeCord or Waterfall instead of Velocity. Useful for linking a lobby, survival and creative server behind one address."
 note = "List your Minecraft servers in velocity.toml in its folder after the first start, and set them to accept the proxy."
 maker = "PaperMC"
 packer = "itzg"

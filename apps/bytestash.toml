@@ -1,6 +1,6 @@
 title = "ByteStash"
 kind = "Files"
-about = "Keeps your code snippets with tags, search and syntax highlighting, and shares them by link."
+about = "Keeps your code snippets with tags, search and syntax highlighting, and shares them by link. You can filter by programming language or by words in the code to find a snippet quickly. Several users can sign up, each with their own collection. AI assistants can also read and save snippets through its MCP connection."
 note = "The first visit to its page lets you sign up. To make an administrator, run node src/scripts/admin.js grant with the user name in its console at Docker."
 maker = "ByteStash"
 licence = "GPL-3.0"

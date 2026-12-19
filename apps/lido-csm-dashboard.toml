@@ -1,6 +1,6 @@
 title = "Lido CSM Dashboard"
 kind = "Server"
-about = "Tracks Lido Community Staking Module operators: validator earnings, bond against required bond, APY, strikes and health, from public chain data."
+about = "Tracks Lido Community Staking Module operators: validator earnings, bond against required bond, APY, strikes and health, from public chain data. Look up an operator by address or ID to see claimable bond, rewards and a history of distributions and withdrawals. It only reads public data and holds no keys."
 note = "Enter an operator's address or ID on its page. It has no sign-in; it only reads public chain data. The API keys are optional (higher limits, more accurate history). The project states no licence."
 maker = "0xdespot"
 licence = "No licence given"

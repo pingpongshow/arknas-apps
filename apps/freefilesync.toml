@@ -1,6 +1,6 @@
 title = "FreeFileSync"
 kind = "Files"
-about = "Compares and syncs folders, one way or both ways, with a clear list of differences before copying, in a window in the browser."
+about = "Compares and syncs folders, one way or both ways, with a clear list of differences before copying, in a window in the browser. Only changed files are copied, which makes repeat backups fast. It suits keeping backup copies of important folders on other disks or shares."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "FreeFileSync"
 packer = "jlesage"

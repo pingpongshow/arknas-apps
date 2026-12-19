@@ -1,6 +1,6 @@
 title = "ArchiSteamFarm"
 kind = "Games"
-about = "Collects Steam trading cards for your accounts by idling games, and redeems keys, with a web page."
+about = "Collects Steam trading cards for your accounts by idling games, and redeems keys, with a web page. It handles many Steam accounts at once and needs no Steam client running. It can also trade cards, accept gifts and run in the background on a server, with plugins for extra features."
 note = "Put ASF.json and one file for each Steam account into its folder; set IPCPassword in ASF.json before you open its page from other devices."
 maker = "JustArchiNET"
 licence = "Apache-2.0"

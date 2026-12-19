@@ -1,6 +1,6 @@
 title = "OxiCloud"
 kind = "Files"
-about = "A light file cloud written in Rust: files and photos in the browser, sharing links, quotas, WebDAV, and calendars and contacts over CalDAV and CardDAV."
+about = "A light file cloud: files and photos in the browser, sharing links, quotas, WebDAV, and calendars and contacts over CalDAV and CardDAV. It has previews, search, favourites, recent items and a trash. Sign-in through OpenID Connect and user roles are built in, and it needs far less memory than heavier cloud suites."
 note = "It is two containers that belong together: OxiCloud and its database. Make the administrator at the first visit."
 maker = "Atalaya Labs"
 licence = "MIT"

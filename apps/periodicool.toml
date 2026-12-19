@@ -1,6 +1,6 @@
 title = "PeriodiCool"
 kind = "Downloads"
-about = "A magazine manager in the style of Sonarr: tracks titles, finds new and back issues through your indexers, sends them to your download client and files them in your library."
+about = "A magazine manager in the style of Sonarr: tracks titles, finds new and back issues through your indexers, sends them to your download client and files them in your library. It works out which issues should exist and watches for each one as it comes out. It works with Prowlarr and SABnzbd among others, and files every issue under a clean name."
 note = "Mount the downloads folder at the same path your download client uses."
 maker = "electrichobo"
 licence = "GPL-3.0"

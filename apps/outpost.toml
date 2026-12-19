@@ -1,6 +1,6 @@
 title = "Outpost"
 kind = "Home"
-about = "A themeable weather dashboard for wall displays, tablets and phones, with a retro terminal look: current conditions, hourly and daily forecasts."
+about = "A themeable weather dashboard for wall displays, tablets and phones, with a retro terminal look. It shows current conditions, an hourly strip, a 5-day forecast, official alerts and air quality, plus a map with rain radar. Weather can come from Open-Meteo, the US National Weather Service, MET Norway and other services."
 maker = "maxtrax04"
 licence = "MIT"
 source = "https://github.com/maxtrax04/outpost"

@@ -1,6 +1,6 @@
 title = "Organizr"
 kind = "Server"
-about = "Puts the pages of your programs behind one sign-in, as tabs on one page."
+about = "Puts the pages of your programs behind one sign-in, as tabs on one page. Instead of remembering addresses and ports, you open each service from the same place. Users and guests can be allowed to see only some tabs, and the look, logo and top bar can be customised."
 note = "The first visit to its page sets it up."
 maker = "Organizr"
 licence = "GPL-3.0"

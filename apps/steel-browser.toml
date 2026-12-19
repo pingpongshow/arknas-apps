@@ -1,6 +1,6 @@
 title = "Steel Browser"
 kind = "Server"
-about = "A browser API for AI agents and automation: starts headless Chrome sessions on request with cookies, proxies and fingerprint controls, and offers scraping, screenshots and PDFs over a REST API, with a session viewer."
+about = "A browser API for AI agents and automation: starts headless Chrome sessions on request with cookies, proxies and fingerprint controls. It offers scraping, screenshots and PDFs over a REST API, and programs can take full control of Chrome through Puppeteer and CDP. A session viewer shows what each browser is doing. It is a tool for developers building web agents."
 note = "Its session viewer is at /ui. Ports 3000 and 9223 have no sign-in; keep them on the home network."
 maker = "steel-dev"
 licence = "Apache-2.0"

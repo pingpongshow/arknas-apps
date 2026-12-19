@@ -1,6 +1,6 @@
 title = "Portainer"
 kind = "Server"
-about = "Manages containers, images and Compose files of this and other servers on a web page."
+about = "Manages containers, images and Compose files of this and other servers on a web page. You can start and stop containers, read their logs, open a console in them and deploy stacks from Compose files. It also manages Docker Swarm, Podman and Kubernetes, and the free edition is meant for home labs and learning."
 note = "It can control Docker on this server. It controls Docker itself, so whoever signs in to its page controls the server. The first visit makes the administrator; do it soon after installing. Its page uses https with a certificate of its own, so the browser warns once."
 maker = "Portainer"
 licence = "Zlib"

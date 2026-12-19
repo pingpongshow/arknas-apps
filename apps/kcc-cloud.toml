@@ -1,6 +1,6 @@
 title = "KCC Cloud"
 kind = "Media"
-about = "A web page for Kindle Comic Converter: turns manga, comics and PDFs into EPUB, MOBI, KFX or CBZ made for Kindle and other e-readers."
+about = "A web page for Kindle Comic Converter: turns manga, comics and PDFs into EPUB, MOBI, KFX or CBZ made for Kindle and other e-readers. Upload files from any device, watch the conversions as they run, and download the results. Several jobs can run side by side, which helps when you convert a whole series."
 note = "Its page has no password. For MOBI it needs Amazon's KindleGen placed in the KindleGen folder, as in its docs."
 maker = "NilsLeo"
 licence = "ISC"

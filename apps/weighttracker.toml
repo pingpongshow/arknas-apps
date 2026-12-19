@@ -1,6 +1,6 @@
 title = "Weight Tracker"
 kind = "Home"
-about = "Logs your weight, water, steps, blood pressure and medication with charts and goals, for several people, made for phones."
+about = "Logs your weight, water, steps, blood pressure and medication with charts and goals, for several people, made for phones. Each weight entry can carry an activity type and sleep quality, and quick buttons make adding water easy. A daily recap and charts show progress toward your goals."
 note = "The first account made becomes the administrator."
 maker = "yusseiin"
 licence = "MIT"

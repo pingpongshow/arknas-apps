@@ -1,6 +1,6 @@
 title = "Arrmada"
 kind = "Downloads"
-about = "Finds, downloads and sorts films, series, books and audiobooks in one app, with household requests, subtitles, converting and Plex or Jellyfin watch statistics."
+about = "Finds, downloads and sorts films, series, books and audiobooks in one app, with household requests, subtitles, converting and Plex or Jellyfin watch statistics. It does the work of Radarr, Sonarr and the rest with one database and one web page. It is still early in development, so keep backups."
 note = "Includes qBittorrent and FlareSolverr; SABnzbd and Prowlarr can be switched on."
 maker = "tristenlammi"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Subtitle Edit"
 kind = "Media"
-about = "The Linux build of Subtitle Edit shown as a window in the browser, with FFmpeg, mpv playback, Tesseract OCR and browser audio, to make, sync and fix subtitles."
+about = "The Linux build of Subtitle Edit shown as a window in the browser, with FFmpeg, mpv playback, Tesseract OCR and browser audio, to make, sync and fix subtitles. You can watch the video while you time lines, convert between subtitle formats and turn image subtitles into text with OCR. Nothing has to be installed on the computer you use."
 note = "Its page is at https, with its own certificate, and asks for the name and password set here."
 maker = "Nikse"
 packer = "pegasbur"

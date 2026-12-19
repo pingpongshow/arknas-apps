@@ -1,6 +1,6 @@
 title = "Scanbutler"
 kind = "Files"
-about = "Turns scanned paper into searchable PDFs, one per document, named by topic and date; splits large scans of a whole pile into separate documents and can hand them to Paperless-ngx."
+about = "Turns scanned paper into searchable PDFs, one per document, named by topic and date; splits large scans of a whole pile into separate documents and can hand them to Paperless-ngx. It finds where each document begins from the content alone, with no separator sheets. A network scanner can save straight to one of its folders, so no computer has to be on."
 note = "Needs an API key from Anthropic, Mistral or an OpenAI-compatible server. Drop scans into the inbox folders it makes in its data folder."
 maker = "Tom-Joad"
 licence = "MIT"

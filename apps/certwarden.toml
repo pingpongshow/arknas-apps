@@ -1,6 +1,6 @@
 title = "Cert Warden"
 kind = "Server"
-about = "Gets and renews Let's Encrypt and other ACME certificates in one place, and hands each server its key and certificate over an API with its own key."
+about = "Gets and renews Let's Encrypt and other ACME certificates in one place, and hands each server its key and certificate over an API with its own key. Instead of every device fetching its own certificate, one place keeps them all current. Each client only reaches the certificate meant for it. It is free for personal use but not open source."
 note = "It isn't open source and is free for personal use only. Sign in as admin with the password password, then change it under Settings."
 maker = "gregtwallace"
 licence = "Free for personal, non-commercial use"

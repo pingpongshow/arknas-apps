@@ -1,6 +1,6 @@
 title = "HandBrake"
 kind = "Media"
-about = "Converts videos to other formats and sizes, the whole HandBrake program shown as a window in the browser, also from a watched folder."
+about = "Converts videos to other formats and sizes, the whole HandBrake program shown as a window in the browser, also from a watched folder. HandBrake reads nearly any video format and turns it into widely supported codecs, with presets for phones, TVs and other devices. Files dropped into the watch folder are converted without any clicks."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "HandBrake"
 packer = "jlesage"

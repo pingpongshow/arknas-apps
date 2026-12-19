@@ -1,6 +1,6 @@
 title = "PdfCraft"
 kind = "Files"
-about = "A PDF reader and editor: annotate, fill and sign forms, organise pages, redact and run OCR, in a window in the browser."
+about = "A PDF reader and editor: annotate, fill and sign forms, organise pages, redact and run OCR, in a window in the browser. It can also combine and split files, add passwords and threaded comments, and work with layers. It runs as a full desktop app, so your PDFs stay on the server while you edit them from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
 maker = "storytold"
 packer = "junkerderprovinz"

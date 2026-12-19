@@ -1,6 +1,6 @@
 title = "Automatic Ripping Machine"
 kind = "Media"
-about = "Rips each disc you put in: films and TV from DVDs and Blu-rays with MakeMKV and HandBrake, music CDs to files, and data discs to images, with a web page."
+about = "Rips each disc you put in: films and TV from DVDs and Blu-rays with MakeMKV and HandBrake, music CDs to files, and data discs to images, with a web page. It looks up the title, names the folder so Plex, Emby or Jellyfin can find it, ejects the disc and queues the transcode. You just feed it discs and the library fills up."
 note = "Needs an optical drive; set the drives below (usually /dev/sr0 and /dev/sg0). Its docs run it privileged for full drive control; this uses only the drives, so eject may not work. Sign in as admin with the password password and change it. MakeMKV needs a licence key or the free beta key."
 maker = "Automatic Ripping Machine"
 licence = "MIT"

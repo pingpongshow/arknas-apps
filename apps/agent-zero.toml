@@ -1,6 +1,6 @@
 title = "Agent Zero"
 kind = "Server"
-about = "An AI agent framework that does tasks for you with its own Linux system: writes and runs code, searches the web, remembers and learns, and works with other agents."
+about = "An AI agent framework that does tasks for you with its own Linux system: writes and runs code, searches the web, remembers and learns, and works with other agents. It can use a terminal, a browser and documents in its workspace to research and build things. You can watch it work and step in at any time. It needs an AI provider account or a local model."
 note = "Sign in with the user name and password set here, then give it the API key of a model provider in its settings. Keep it on your home network: the agent runs commands in its container."
 show = ["AUTH_PASSWORD"]
 maker = "Agent Zero"

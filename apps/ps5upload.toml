@@ -1,6 +1,6 @@
 title = "PS5Upload"
 kind = "Games"
-about = "Sends files, games and packages to a PlayStation 5 running a homebrew payload, with a web page to browse, upload and manage the console's files."
+about = "Sends files, games and packages to a PlayStation 5 running a homebrew payload, with a web page to browse, upload and manage the console's files. Uploads of games, folders, disc images and archives resume after a dropped connection, and you can manage the console from a computer, phone or browser. It is for owners of a jailbroken PS5."
 note = "Uses host networking, which its docs need so the console can reach it; its page is on port 19113. Set the addresses allowed to open the page."
 maker = "phantomptr"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Ordnung!"
 kind = "Files"
-about = "A document archive for homes and small offices that works on your existing folders: indexes and searches your PDFs and files new scans by rules."
+about = "A document archive for homes and small offices that works on your existing folders: indexes and searches your PDFs and files new scans by rules. The folders stay the truth, so documents remain normal PDFs you can open without the app, now and years from now. Each family member, the household or a house can have its own area in one tree."
 maker = "orohde"
 licence = "AGPL-3.0"
 source = "https://github.com/orohde/Ordnung"

@@ -1,6 +1,6 @@
 title = "szurubooru"
 kind = "Media"
-about = "szurubooru is an image board for a small group: pictures and videos with tags, pools, comments, scores and favourites, and a fast tag search."
+about = "szurubooru is an image board for a small group: pictures and videos with tags, pools, comments, scores and favourites, and a fast tag search. Tags have categories and autocomplete, posts can carry notes drawn on the picture, and videos can be fetched from the web with yt-dlp. It is inspired by sites like Danbooru and has a full API for other tools."
 note = "It is three containers that belong together: the page, the server and its database. The first account made becomes the administrator."
 maker = "rr-"
 licence = "GPL-3.0"

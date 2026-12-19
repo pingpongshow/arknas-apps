@@ -1,6 +1,6 @@
 title = "Anchorr"
 kind = "Media"
-about = "A Discord bot for your media server: members search and request films and series through Seerr, and it announces what arrives in Jellyfin."
+about = "A Discord bot for your media server: members search and request films and series through Seerr, and it announces what arrives in Jellyfin. Search and request commands complete as you type, and shows have a season picker. Everything is set up from its web page, with no keys to copy and no Jellyfin plugin."
 note = "Its page walks through Jellyfin, Seerr and the Discord bot token."
 maker = "openVESSL"
 licence = "Unlicense"

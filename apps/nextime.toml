@@ -1,6 +1,6 @@
 title = "nextime"
 kind = "Home"
-about = "A calendar for families and small groups: your own calendars plus iCloud, Google and CalDAV in one place, sharing, invitations, and a CalDAV server for phones."
+about = "A calendar for families and small groups: your own calendars plus iCloud, Google and CalDAV in one place, sharing, invitations, and a CalDAV server for phones. Quick entry understands lines such as tomorrow 3 pm dentist. Day, week and month views show events from shared calendars marked with their owner, and events move by dragging."
 note = "The first account becomes the operator and needs the setup code from its log. Phones connect to its calendar only over HTTPS, so put it behind a reverse proxy for that."
 maker = "DerKezorm"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Google Cloud dynamic DNS"
 kind = "Server"
-about = "Keeps Google Cloud DNS records pointing at this network's public IP address, checking on a schedule."
+about = "Keeps Google Cloud DNS records pointing at this network's public IP address, checking on a schedule. It can find your address through an outside web service, a local network interface or the router by UPnP. Useful for reaching home services by name when your internet provider changes your address."
 note = "Needs a Google Cloud service account with DNS rights; paste its whole JSON key below."
 maker = "b1tsized"
 licence = "Apache-2.0"

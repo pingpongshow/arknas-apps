@@ -1,6 +1,6 @@
 title = "nightcrawler"
 kind = "Home"
-about = "Watches marketplaces and shops for new, used and refurbished products on a schedule, and filters listings by the real specs read from their text with Claude."
+about = "Watches marketplaces and shops for new, used and refurbished products on a schedule, and filters listings by the real specs read from their text with Claude. Watchlists set the search, condition, price range and words to include or exclude. It covers eBay, Shopify stores and other sites, alerts you to new finds and price drops and can judge whether a deal is good."
 note = "Uses Claude through your Claude subscription token or an Anthropic API key (set here or on its page)."
 show = ["NIGHTCRAWLER_PASSWORD"]
 maker = "hoody424"

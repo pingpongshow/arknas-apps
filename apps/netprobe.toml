@@ -1,6 +1,6 @@
 title = "NetProbe"
 kind = "Server"
-about = "NetProbe watches the quality of the internet connection: packet loss, latency, jitter, DNS answer times and speed tests, with a dashboard of the history."
+about = "NetProbe watches the quality of the internet connection: packet loss, latency, jitter, DNS answer times and speed tests, with a dashboard of the history. It sums the results up in a connection quality score and has live diagnostics. Guests can view the dashboard read-only while only the administrator changes targets and settings."
 note = "Its page is at https, with its own certificate. Make the administrator at the first visit. Ookla's speed test needs its terms: write I_ACCEPT below and pick ookla."
 maker = "bmartino1"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Jobify JobSpy"
 kind = "Server"
-about = "Job board search for Jobify: runs JobSpy to search LinkedIn, Indeed, Glassdoor and other boards, so Jobify's Find jobs page can import postings."
+about = "Job board search for Jobify: runs JobSpy to search LinkedIn, Indeed, Glassdoor and other boards, so Jobify's Find jobs page can import postings. It has no page of its own and only answers Jobify. Install it next to Jobify if you want new postings pulled in rather than typed by hand."
 note = "No web page. A companion for Jobify: enter this server's address on port 8000 and the key below in Jobify's Job search settings. Results are scraped from the boards."
 show = ["API_KEYS"]
 maker = "esg450"

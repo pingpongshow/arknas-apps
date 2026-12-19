@@ -1,6 +1,6 @@
 title = "Documenso"
 kind = "Files"
-about = "Sends documents to be signed and signs them: people sign in the browser by link, and each finished PDF is sealed with a digital signature and an audit log."
+about = "Sends documents to be signed and signs them: people sign in the browser by link, and each finished PDF is sealed with a digital signature and an audit log. It is an open alternative to DocuSign that keeps your documents and signatures on your own server. Signing requests and completed copies go out by e-mail."
 note = "It is two containers that belong together: Documenso and its database. Its signing certificate is made for it at install (self-signed, ten years). It sends sign-up checks and signing requests by e-mail, so it needs an SMTP server; sign up at the first visit."
 maker = "Documenso"
 licence = "AGPL-3.0"

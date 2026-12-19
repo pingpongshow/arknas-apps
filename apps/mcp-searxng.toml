@@ -1,6 +1,6 @@
 title = "MCP SearXNG"
 kind = "Server"
-about = "An MCP server that lets AI assistants search the web and read pages through your own SearXNG."
+about = "An MCP server that lets AI assistants search the web and read pages through your own SearXNG. Your searches go through a search engine you run or trust instead of a commercial search service. It works with MCP clients such as Claude and Cursor, and needs a SearXNG with JSON results turned on."
 note = "Clients connect to /mcp with the token below as a bearer token."
 show = ["MCP_HTTP_AUTH_TOKEN"]
 maker = "ihor-sokoliuk"

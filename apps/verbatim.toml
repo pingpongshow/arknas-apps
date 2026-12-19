@@ -1,6 +1,6 @@
 title = "Verbatim"
 kind = "Media"
-about = "Makes English subtitles from the English dub audio of your own films and series, so they match what is spoken rather than a translation."
+about = "Makes English subtitles from the English dub audio of your own films and series, so they match what is spoken rather than a translation. It picks the right audio track on dual-audio releases and uses the existing subtitles to get names and terms right. Especially handy for dubbed anime."
 note = "Needs an Nvidia card and the Nvidia driver plugin. Writes the subtitles next to each video."
 maker = "wastedpadre"
 licence = "MIT"

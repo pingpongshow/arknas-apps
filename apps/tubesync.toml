@@ -1,6 +1,6 @@
 title = "TubeSync"
 kind = "Downloads"
-about = "Keeps YouTube channels and playlists downloaded with yt-dlp, checks for new videos by schedule, and names them for Plex and Jellyfin."
+about = "Keeps YouTube channels and playlists downloaded with yt-dlp, checks for new videos by schedule, and names them for Plex and Jellyfin. It works like Sonarr but for YouTube: pick the quality you want and it tells your media server when new videos arrive. Failed downloads are retried later on their own."
 note = "Its page has no password unless set below."
 maker = "TubeSync"
 licence = "AGPL-3.0"

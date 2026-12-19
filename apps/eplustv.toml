@@ -1,6 +1,6 @@
 title = "EPlusTV"
 kind = "Media"
-about = "Turns sports streaming services you subscribe to into live TV channels, with an M3U channel list and an XMLTV guide for Plex, Jellyfin, Channels DVR and other TV apps."
+about = "Turns sports streaming services you subscribe to into live TV channels, with an M3U channel list and an XMLTV guide for Plex, Jellyfin, Channels DVR and other TV apps. It finds what is on and builds a channel schedule from it. It uses your own accounts and is not for pirated streams."
 note = "Sign in to your providers on its page, then add /channels.m3u and /xmltv.xml to your TV app. Uses your own accounts."
 maker = "m0ngr31"
 licence = "MIT"

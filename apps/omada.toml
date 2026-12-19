@@ -1,6 +1,6 @@
 title = "Omada Controller"
 kind = "Server"
-about = "Sets up and watches TP-Link Omada access points, switches and routers from one page."
+about = "Sets up and watches TP-Link Omada access points, switches and routers from one page. It adopts new devices, handles Wi-Fi networks, VLANs and firmware updates, and shows clients and traffic across the whole network. This is TP-Link's free controller software, packaged by a community member."
 note = "It uses the server's own network, so that the devices find it. Its page is at https port 8043; the first visit sets it up."
 maker = "TP-Link"
 packer = "mbentley"

@@ -1,6 +1,6 @@
 title = "sing-box"
 kind = "Server"
-about = "A universal proxy platform: SOCKS, HTTP, Shadowsocks, VMess, VLESS, Trojan, Hysteria, WireGuard and more, with rule-based routing and its own DNS."
+about = "A universal proxy platform: SOCKS, HTTP, Shadowsocks, VMess, VLESS, Trojan, Hysteria, WireGuard and more, with rule-based routing and its own DNS. Rules decide which traffic goes straight out and which goes through which proxy. It suits people who already know these protocols and want one program for them all."
 note = "No web page. It starts as a plain SOCKS and HTTP proxy on port 1082 that goes straight out; set your own inbounds, outbounds and rules in config.json in its folder, then restart it. Only use it on your home network: the starting proxy has no password."
 maker = "SagerNet"
 licence = "GPL-3.0-or-later"

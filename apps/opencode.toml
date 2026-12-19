@@ -1,6 +1,6 @@
 title = "OpenCode"
 kind = "Server"
-about = "An open-source AI coding agent with a browser interface. Bring your own model provider, or a local one such as Ollama."
+about = "An open-source AI coding agent with a browser interface. You describe a change and it reads, writes and runs code in its workspace folder. Bring your own model provider, or a local one such as Ollama, so you choose where your code goes."
 note = "Sign in with user opencode and the password set here. It can change any file in the workspace folder."
 show = ["OPENCODE_SERVER_PASSWORD"]
 maker = "Anomaly"

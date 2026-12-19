@@ -1,6 +1,6 @@
 title = "TES3MP server"
 kind = "Games"
-about = "A server for TES3MP, the multiplayer version of OpenMW for playing The Elder Scrolls III: Morrowind together."
+about = "A server for TES3MP, the multiplayer version of OpenMW for playing The Elder Scrolls III: Morrowind together. Players, characters, the world and quests are kept in sync between everyone who joins. Much of the behaviour can be changed with server-side Lua scripts, and the game state is saved on the server."
 note = "The game files are downloaded at the first start and can be large; that start takes a while. Each player needs their own copy of Morrowind."
 maker = "TES3MP"
 packer = "ich777"

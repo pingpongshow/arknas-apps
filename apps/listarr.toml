@@ -1,6 +1,6 @@
 title = "Listarr"
 kind = "Media"
-about = "Builds lists of films and series from TMDB, with filters and previews, and imports them into Radarr and Sonarr on a schedule."
+about = "Builds lists of films and series from TMDB, with filters and previews, and imports them into Radarr and Sonarr on a schedule. Browse trending, popular and top rated titles, set filters such as genre or year, and check the results before anything is added. A guided wizard makes the first lists quick to set up."
 note = "Set up Radarr, Sonarr and a TMDB key in its settings."
 maker = "fisherd80"
 licence = "MIT"

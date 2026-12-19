@@ -1,6 +1,6 @@
 title = "Discord Tickets"
 kind = "Home"
-about = "A ticket bot for Discord servers: members open private support tickets, staff answer and close them, with a web page for settings, transcripts and statistics."
+about = "A ticket bot for Discord servers: members open private support tickets, staff answer and close them, with a web page for settings, transcripts and statistics. It uses slash commands, and its features, colours and messages can be changed to suit your community. It is a free stand-in for the paid plans of other ticket bots."
 note = "Make a bot in the Discord developer portal and give its token and client secret here. Add this address with /auth/callback to the portal's OAuth2 redirects. If you change the port, change the address too."
 maker = "Discord Tickets"
 licence = "GPL-3.0"

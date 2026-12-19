@@ -1,6 +1,6 @@
 title = "Blizzbeat"
 kind = "Media"
-about = "A Discord music bot with Lavalink built in: gets its own channel with a live player, queues from YouTube, SoundCloud and other sources, favourites, and optional Spotify links."
+about = "A Discord music bot with Lavalink built in: gets its own channel with a live player, queues from YouTube, SoundCloud and other sources, favourites, and optional Spotify links. Anyone in a voice channel can type a song name or link in the bot's channel to queue it, and the message is tidied away. One player message shows the song, a progress bar, the volume and what comes next. Nothing else needs to be hosted beside it."
 note = "No web page. Needs a Discord bot token. Spotify links need a Spotify app's client ID and secret."
 maker = "CtrlAltSpoods"
 licence = "MIT"

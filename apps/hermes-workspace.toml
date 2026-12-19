@@ -1,6 +1,6 @@
 title = "Hermes Workspace"
 kind = "Server"
-about = "A browser workspace for the Hermes AI agent: chat, files, terminals, tools and the agent's dashboard in one place."
+about = "A browser workspace for the Hermes AI agent: chat, files, terminals, tools and the agent's dashboard in one place. You can browse the agent's memory, manage its skills and jobs, and keep several sessions going. It is for people who run Hermes Agent and want more than a chat window."
 note = "Needs a Hermes Agent; set its API address, and the API key it uses. Keep it on your home network."
 show = ["HERMES_PASSWORD"]
 maker = "outsourc-e"

@@ -1,6 +1,6 @@
 title = "Shelly Manager"
 kind = "Home"
-about = "Manages Shelly smart-home devices on your network: finds them by network scan, updates firmware even for devices without internet, backs up and restores settings on a schedule, applies settings in bulk and controls switches, covers and lights."
+about = "Manages Shelly smart-home devices on your network without the Shelly cloud. It finds them by network scan, updates firmware even for devices without internet, and backs up and restores settings on a schedule. Settings can be applied to many devices at once, and switches, covers and lights can be controlled from its page."
 note = "It is two containers that belong together: its page and its API, which must stay on port 8000 for the page to reach it. It finds devices by scanning an address range; discovery by mDNS is not available here. Set the API token below to require it on every request."
 maker = "jfmlima"
 licence = "MIT"

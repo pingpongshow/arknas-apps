@@ -1,6 +1,6 @@
 title = "justUp!"
 kind = "Server"
-about = "Watches websites and services and shows whether they are up, with traceroute, PDF reports, and email or Signal alerts. It pauses checks when its own connection is poor, to avoid false alarms."
+about = "Watches websites and services and shows whether they are up, with ping, HTTP, TCP and UDP checks and certificate expiry. When something fails you can run a traceroute or a port scan, then share a PDF report; alerts go by email or Signal. It pauses checks when its own connection is poor, to avoid false alarms."
 note = "Sign in as admin with the first password from its log; it asks for a new one at once. Keep a copy of the secret key: stored secrets can't be read without it."
 maker = "Gill-Bates"
 licence = "MIT"

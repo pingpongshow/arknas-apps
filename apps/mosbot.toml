@@ -1,6 +1,6 @@
 title = "MOSBot"
 kind = "Games"
-about = "A Twitch chat bot that joins open Marbles on Stream lobbies across many live channels by sending !play, with a page of plays, channels and statistics."
+about = "A Twitch chat bot that joins open Marbles on Stream lobbies across many live channels by sending !play, with a page of plays, channels and statistics. It looks for live streams in the Marbles on Stream category, joins and leaves their chats as they change and waits between plays in each channel. A blacklist keeps it out of channels whose streamers do not want bots."
 note = "It signs in to your Twitch account (on its page under Accounts, with a code at twitch.tv/activate). Its page signs in as admin with the password made up below. Settings are in config.yaml in its own folder."
 show = ["DASHBOARD_PASSWORD"]
 maker = "patriqcs"

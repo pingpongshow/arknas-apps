@@ -1,6 +1,6 @@
 title = "Multi Theft Auto server"
 kind = "Games"
-about = "A server for Multi Theft Auto, the multiplayer mod for GTA: San Andreas, with its game modes and resources."
+about = "A server for Multi Theft Auto, the multiplayer mod for GTA: San Andreas, with its game modes and resources. It lets a group of players meet in San Andreas for races, deathmatch, role-play and other modes built from resources. The server and its basic resources are downloaded on first start, and every player needs their own copy of the game."
 note = "The first name is Docker MTA Server with password Docker; change them in mtaserver.conf among its game files, then restart it. The server is downloaded at the first start. Players need their own copy of GTA: San Andreas."
 maker = "Multi Theft Auto"
 packer = "ich777"

@@ -1,6 +1,6 @@
 title = "PlexGaps"
 kind = "Media"
-about = "Scans a Plex library and lists the episodes missing from each series and the films missing from each collection, refreshed on a schedule."
+about = "Scans a Plex library and lists the episodes missing from each series and the films missing from each collection, refreshed on a schedule. Series are checked season by season against TMDB, and franchises show which films you lack, such as the rest of a trilogy. Specials and episodes not yet aired are skipped unless you want them."
 note = "Needs a Plex server and a free TMDB API key, entered on its Settings tab."
 maker = "RayMunro"
 licence = "GPL-3.0"

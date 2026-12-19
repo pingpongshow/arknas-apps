@@ -1,6 +1,6 @@
 title = "DeveLanCacheUI"
 kind = "Downloads"
-about = "Shows what Lancache has kept: Steam games by name and picture, other downloads, and statistics per computer and service."
+about = "Shows what Lancache has kept: Steam games by name and picture, other downloads, and statistics per computer and service. It reads Lancache's logs and turns the cached Steam downloads into a list of games with their artwork. A good way to see how much a LAN cache saves and which computer downloaded what."
 note = "It is two containers that belong together: the page and the part that reads Lancache's logs. Its page has no sign-in; keep it on your own network. If its log shows 401 errors for Steam manifests, Lancache DNS isn't used by the server."
 maker = "devedse"
 licence = "MIT"

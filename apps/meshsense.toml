@@ -1,6 +1,6 @@
 title = "MeshSense"
 kind = "Home"
-about = "Monitors and maps a Meshtastic mesh network through a Wi-Fi or TCP node: nodes, signal, messages and a map, in a web page."
+about = "Monitors and maps a Meshtastic mesh network through a Wi-Fi or TCP node: nodes, signal, messages and a map, in a web page. It also shows signal reports and trace routes, so you can judge the health of the mesh in your area. It keeps watching around the clock without a desktop app."
 note = "Needs a Meshtastic node reachable over the network."
 show = ["ACCESS_KEY"]
 maker = "Affirmatech"

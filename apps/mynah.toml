@@ -1,6 +1,6 @@
 title = "Mynah"
 kind = "Media"
-about = "A lighting-desk style command line for Analog Way LivePremier switchers."
+about = "A lighting-desk style command line for Analog Way LivePremier switchers. You type short commands and press Enter to store, recall, label and delete memories and to take changes live, much as on a lighting console. It is aimed at technicians running video for live events."
 note = "Keep it on the show network; the switcher speaks plain HTTP only."
 maker = "Stoatworks Labs"
 licence = "MIT"

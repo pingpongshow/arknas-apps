@@ -1,6 +1,6 @@
 title = "Reubah"
 kind = "Files"
-about = "Converts files in the browser: images between JPG, PNG, WebP, GIF, BMP, HEIC and PDF, documents between PDF, DOCX, ODT, RTF and TXT, with image optimizing and batch jobs."
+about = "Converts files in the browser: images between JPG, PNG, WebP, GIF, BMP, HEIC and PDF, documents between PDF, DOCX, ODT, RTF and TXT, with image optimizing and batch jobs. Files stay on your own server instead of an online converter site, and the page has a dark mode."
 note = "Open its page. It has no sign-in, so keep it on the home network."
 maker = "dendianugerah"
 licence = "MIT"

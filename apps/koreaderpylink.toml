@@ -1,6 +1,6 @@
 title = "KOReader PyLink"
 kind = "Files"
-about = "A light KOReader progress sync server in Python, with a switch to close sign-ups and an optional Discord notice for new accounts."
+about = "A light KOReader progress sync server, so your reading place follows you between KOReader devices. It has a switch to close sign-ups once your accounts exist, and can send a Discord notice when someone makes a new account. It has no web page and only answers KOReader."
 note = "It has no page. In KOReader, under Progress sync, set the custom sync server to http://this-server:8271 and register; then close sign-ups in its settings if you like. The project states no licence."
 maker = "donkevlar"
 licence = "No licence given"

@@ -1,6 +1,6 @@
 title = "4ga Boards"
 kind = "Files"
-about = "Kanban boards for projects: projects hold boards, lists, cards and tasks, with real-time updates, a Markdown editor, shortcuts, dark mode, Trello import and sign-in through Google, GitHub, Microsoft or OIDC."
+about = "Kanban boards for projects: projects hold boards, lists, cards and tasks, with real-time updates, a Markdown editor, shortcuts, dark mode, Trello import and sign-in through Google, GitHub, Microsoft or OIDC. Lists and the sidebar fold away to save room on big projects. Boards can be exported and imported, and the interface comes in many languages."
 note = "It is three containers that belong together: 4ga Boards, its database and a cache. Sign in as demo with password demo, then make your own account and remove that one."
 maker = "RARgames"
 licence = "MIT"

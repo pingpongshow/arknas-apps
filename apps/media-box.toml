@@ -1,6 +1,6 @@
 title = "Media Box"
 kind = "Media"
-about = "An all-in-one series and movie manager in place of Sonarr, Radarr and a request app: it watches your libraries, searches Torznab indexers, sends grabs to your download client, and has a player with transcoding."
+about = "An all-in-one series and movie manager in place of Sonarr, Radarr and a request app: it watches your libraries, searches Torznab indexers, sends grabs to your download client, and has a player with transcoding. It fetches details from TMDB, renames and imports files, and can prefer certain release groups. It is an early work in progress, so keep backups."
 note = "Make the admin account on the first visit to its page. The movies, TV and downloads folders should be the ones your download client uses. The project states no licence."
 maker = "devblaze"
 licence = "No licence given"

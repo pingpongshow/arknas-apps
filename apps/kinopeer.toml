@@ -1,6 +1,6 @@
 title = "Kinopeer"
 kind = "Downloads"
-about = "A qBittorrent web page for films and series: find a title, pick a release found by Prowlarr and follow the download, from phone or computer."
+about = "A qBittorrent web page for films and series: find a title, pick a release found by Prowlarr and follow the download, from phone or computer. Titles come from TMDB, and Kinopeer searches your indexers through Prowlarr for releases of each one. It is a simple way to fetch something to watch without a full Radarr and Sonarr setup."
 show = ["KINOPEER_PASSWORD"]
 maker = "kinopeer"
 licence = "GPL-3.0"

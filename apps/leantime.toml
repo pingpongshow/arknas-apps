@@ -1,6 +1,6 @@
 title = "Leantime"
 kind = "Server"
-about = "Manages projects for teams, with tasks, boards, timesheets, goals and ideas, made to be easy for everyone."
+about = "Manages projects for teams, with tasks, boards, timesheets, goals and ideas, made to be easy for everyone. It aims to be as simple as Trello yet as complete as Jira, joining strategy, planning and daily work in one place. It is designed with ADHD, dyslexia and autism in mind, and suits teams without a trained project manager."
 note = "It is two containers that belong together: Leantime and its database. The first visit to its page sets it up and makes the administrator."
 maker = "Leantime"
 licence = "AGPL-3.0"

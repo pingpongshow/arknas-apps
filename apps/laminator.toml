@@ -1,6 +1,6 @@
 title = "Laminator"
 kind = "Media"
-about = "Draws a rating from MDBList on the posters of Emby and Jellyfin, and corrects titles, content ratings, tags and other details; all of it can be put back."
+about = "Draws a rating from MDBList on the posters of Emby and Jellyfin, and corrects titles, content ratings, tags and other details; all of it can be put back. Badges can show a combined score or IMDb, TMDb, Rotten Tomatoes and others, designed with templates and a live preview. Badges are always drawn on the untouched original, so they update instead of stacking."
 note = "The first visit asks for a password and a setup code, which is in its log. Then add your server and an MDBList key under Settings."
 maker = "cj0r"
 licence = "GPL-3.0"

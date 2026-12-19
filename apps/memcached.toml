@@ -1,6 +1,6 @@
 title = "Memcached"
 kind = "Server"
-about = "Keeps small pieces of data in memory for other programs (database results, pages), so that they are faster."
+about = "Keeps small pieces of data in memory for other programs (database results, pages), so that they are faster. Web apps and sites use it so they don't have to ask the database or rebuild a page every time. Data lives only in memory and is lost on restart, which is fine for a cache."
 note = "It has no password, so only programs at home should reach it."
 maker = "Memcached"
 licence = "BSD-3-Clause"

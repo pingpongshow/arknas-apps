@@ -1,6 +1,6 @@
 title = "LDAP Auth"
 kind = "Server"
-about = "Lets Nginx check visitors' names and passwords against an LDAP server, such as Active Directory or OpenLDAP, before they reach a page."
+about = "Lets Nginx check visitors' names and passwords against an LDAP server, such as Active Directory or OpenLDAP, before they reach a page. That puts one shared sign-in in front of apps that have no login of their own. It has no page itself and only answers Nginx, for example in a SWAG setup."
 note = "No web page of its own; Nginx asks it at port 8895 (SWAG has ready-made settings for it)."
 maker = "NGINX"
 packer = "LinuxServer.io"

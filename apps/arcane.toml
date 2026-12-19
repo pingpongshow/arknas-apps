@@ -1,6 +1,6 @@
 title = "Arcane"
 kind = "Server"
-about = "A Docker manager: containers, compose projects, images, networks and volumes, with updates, logs and terminals, on this and other servers."
+about = "A Docker manager: containers, compose projects, images, networks and volumes, with updates, logs and terminals, on this and other servers. It aims to be easy for people new to Docker as well as for those who know it well. Several machines can be watched and managed from the same page, and the interface is translated into many languages."
 note = "It can control Docker on this server. Sign in first as arcane, with the password set below."
 show = ["ARCANE_DEFAULT_ADMIN_PASSWORD"]
 maker = "Arcane"

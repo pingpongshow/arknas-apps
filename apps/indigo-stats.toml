@@ -1,6 +1,6 @@
 title = "Indigo Stats"
 kind = "Home"
-about = "A private air-quality and weather dashboard for a PurpleAir sensor on your network: reads it every minute and keeps long-term history and snapshots."
+about = "A private air-quality and weather dashboard for a PurpleAir sensor on your network: reads it every minute and keeps long-term history and snapshots. It shows temperature, humidity, fine dust and air quality index estimates, with charts you can zoom and compare. Regional forecasts can be added, and data can be exported as CSV."
 note = "Give the sensor a fixed address on your network."
 maker = "dbulnes"
 licence = "Unlicense"

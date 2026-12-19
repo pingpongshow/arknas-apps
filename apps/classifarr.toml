@@ -1,6 +1,6 @@
 title = "Classifarr"
 kind = "Media"
-about = "Sorts film and series requests into the right Radarr or Sonarr library with rules and optional AI, from Overseerr or Jellyseerr webhooks, with a review queue for unclear cases."
+about = "Sorts film and series requests into the right Radarr or Sonarr library with rules and optional AI, from Overseerr or Jellyseerr webhooks, with a review queue for unclear cases. It learns what belongs in each library from what is already in it, rather than from library names. Confident matches are routed automatically and the rest wait for you to decide. It is still beta software."
 note = "It has its own PostgreSQL inside. Make the administrator at the first visit."
 maker = "cloudbyday90"
 licence = "GPL-3.0"

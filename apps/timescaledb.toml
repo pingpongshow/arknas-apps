@@ -1,6 +1,6 @@
 title = "TimescaleDB"
 kind = "Server"
-about = "A PostgreSQL database made fast for measurements over time, for other programs."
+about = "A PostgreSQL database made fast for measurements over time, for other programs. It is PostgreSQL with the TimescaleDB extension, which stores time-series and event data in a compact way and answers analysis queries quickly. Apps that log sensor readings or metrics can use it like any PostgreSQL server."
 note = "It stays at PostgreSQL 17, because a newer one can't read the files of an older one."
 maker = "Tiger Data"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "UMTK"
 kind = "Media"
-about = "Makes Kometa collections and overlays for upcoming films and series, and series status from Sonarr, so Plex shows what is coming and what has ended."
+about = "Makes Kometa collections and overlays for upcoming films and series, and series status from Sonarr, so Plex shows what is coming and what has ended. For upcoming titles it can download trailers or add placeholder files. Shows are marked as new, returning, ended or cancelled, and trending lists can be added too."
 note = "Set Plex, Sonarr, Radarr and the schedule on its page, then add the files it writes to your Kometa settings."
 maker = "netplexflix"
 licence = "No licence given"

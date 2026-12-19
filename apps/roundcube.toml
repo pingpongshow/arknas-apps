@@ -1,6 +1,6 @@
 title = "Roundcube"
 kind = "Server"
-about = "Reads and writes e-mail in the browser, for any mail account with IMAP."
+about = "Reads and writes e-mail in the browser, for any mail account with IMAP. It has what a mail program needs: an address book, folders, message search and spell checking, in many languages. Plugins add more features and skins change its look."
 note = "Sign in with the name and password of your mail account."
 maker = "Roundcube"
 licence = "GPL-3.0"

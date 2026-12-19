@@ -1,6 +1,6 @@
 title = "degoog"
 kind = "Home"
-about = "A search engine that gathers results from many search engines at once, with a plugin and theme store to add sources, answers and looks."
+about = "A search engine that gathers results from many search engines at once, with a plugin and theme store to add sources, answers and looks. You can add your own engines, bang commands and panels that appear next to the results for certain searches. A community has built many extensions, so it can grow into the search page you want."
 note = "Set a settings password below: without it anyone who can open its page can install extensions, which run code on the server."
 maker = "degoog-org"
 licence = "AGPL-3.0"

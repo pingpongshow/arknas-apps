@@ -1,6 +1,6 @@
 title = "DCCAtlas"
 kind = "Downloads"
-about = "An IRC file-server client with a web page: searches the file servers and search bots in IRC channels you choose, and fetches files over DCC carefully, one at a time."
+about = "An IRC file-server client with a web page: searches the file servers and search bots in IRC channels you choose, and fetches files over DCC carefully, one at a time. File lists are kept so they can be searched offline, and you can browse a server's folders. Downloads go through a queue into a folder you choose, never two from the same server."
 note = "Set its password at the first open."
 maker = "CaptainEpix"
 licence = "MIT"

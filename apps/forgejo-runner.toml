@@ -1,6 +1,6 @@
 title = "Forgejo Runner"
 kind = "Server"
-about = "Forgejo's own runner for Forgejo Actions: picks up the CI jobs of your repositories and runs them in containers on this server."
+about = "Forgejo's own runner for Forgejo Actions: picks up the CI jobs of your repositories and runs them in containers on this server. Workflows are written much like GitHub Actions, so many existing actions work. Add it when you want your Forgejo to build, test or deploy code on each push."
 note = "It can control Docker on this server. It has no page. Jobs can start containers, and so can anyone who can change your workflows. In Forgejo (15 or newer), make a runner in the settings under Actions, Runners, and copy its UUID and token here. Labels and the number of jobs at once are in runner-config.yml in its folder."
 maker = "Forgejo"
 licence = "GPL-3.0"

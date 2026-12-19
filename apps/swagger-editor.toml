@@ -1,6 +1,6 @@
 title = "Swagger Editor"
 kind = "Server"
-about = "Writes descriptions of interfaces (OpenAPI) in the browser, and shows and checks them as you type."
+about = "Writes descriptions of interfaces (OpenAPI) in the browser, and shows and checks them as you type. Errors are pointed out in the editor while a live preview shows the documentation next to it. It is a tool for developers who design or document web APIs and want to see the result at once."
 maker = "SmartBear"
 licence = "Apache-2.0"
 source = "https://github.com/swagger-api/swagger-editor"

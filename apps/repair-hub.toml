@@ -1,6 +1,6 @@
 title = "Repair Hub"
 kind = "Home"
-about = "Repair notes and workshop management: vehicle records with VIN lookup, recalls and fuel data, a fault code lookup, repair guides, estimates and invoices."
+about = "Repair notes and workshop management: vehicle records with VIN lookup, recalls and fuel data, a fault code lookup, repair guides, estimates and invoices. Guides can hold photos and wiring diagrams, and it can search iFixit's open guides. It starts empty for you to fill and suits home mechanics and small shops."
 note = "Sign in as admin with the generated password."
 show = ["DJANGO_SUPERUSER_PASSWORD"]
 maker = "aon082910"

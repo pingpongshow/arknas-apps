@@ -1,6 +1,6 @@
 title = "WeatherNode"
 kind = "Home"
-about = "A weather station site: collects readings from personal weather stations and weather services, keeps them in a database, and shows current values, charts, records and forecasts."
+about = "A weather station site: collects readings from personal weather stations and weather services, keeps them in a database, and shows current values, charts, records and forecasts. It can add alerts, radar, air quality and astronomy data from outside sources. A public dashboard shows the weather, and an admin panel sets up stations, sensors, widgets and themes."
 note = "Make the administrator at the first visit. Its key is made at first start and kept in its storage folder."
 maker = "centauri"
 licence = "AGPL-3.0"

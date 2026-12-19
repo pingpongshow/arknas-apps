@@ -1,6 +1,6 @@
 title = "faster-whisper"
 kind = "Home"
-about = "Speech to text with faster-whisper, a fast take on the Whisper model, served over the Wyoming protocol for Home Assistant's voice assistant."
+about = "Speech to text with faster-whisper, a fast take on the Whisper model, served over the Wyoming protocol for Home Assistant's voice assistant. It turns what you say to the assistant into text on your own server, without the cloud. It is several times faster than the original Whisper at the same accuracy, and uses less memory."
 note = "In Home Assistant, add the Wyoming integration with this server and port 10301. The speech model downloads at first start."
 maker = "SYSTRAN"
 packer = "linuxserver"

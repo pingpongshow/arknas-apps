@@ -1,6 +1,6 @@
 title = "Tessera Screen Manager"
 kind = "Home"
-about = "Designs and flashes ESP32 touch panels (2.8 to 10.1 inch) that show and control Home Assistant, with a drag-and-drop editor and no YAML."
+about = "Designs and flashes ESP32 touch panels (2.8 to 10.1 inch) that show and control Home Assistant, with a drag-and-drop editor and no YAML. Put a screen in every room and design them all in one place. It can also show camera images on the screens. Tessera was formerly called ESP Screens."
 note = "Uses the server's own network, as its docs require. Its page has no sign-in and is only at 127.0.0.1:8099 on the server: reach it through an SSH tunnel (ssh -L 8099:127.0.0.1:8099 you@server) and open http://localhost:8099/. Port 8098 serves camera images to the screens. Signs in to Home Assistant with a long-lived token (your profile, Security). To flash over USB, add the screen's device; or flash from Chrome or Edge on your computer."
 maker = "MaxGramser"
 licence = "AGPL-3.0"

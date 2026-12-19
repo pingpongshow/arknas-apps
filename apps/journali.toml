@@ -1,6 +1,6 @@
 title = "journali"
 kind = "Server"
-about = "A product information management system in the browser: products and variants, attributes, translations, media with derived images, and a journal of every change."
+about = "A product information management system in the browser: products and variants, attributes, translations, media with derived images, and a journal of every change. Every edit is kept as an entry, and each view of the data, such as the data for one sales channel, is built from that journal. It is still in alpha and meant for testing, not for production."
 note = "It is two containers that belong together: journali and Postgres. The first visit creates the administrator. Its pages are in German."
 maker = "journalipim"
 licence = "AGPL-3.0"

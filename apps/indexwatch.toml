@@ -1,6 +1,6 @@
 title = "IndexWatch"
 kind = "Downloads"
-about = "Finds out which Usenet indexers earn their keep: after each Radarr or Sonarr grab it searches again, records what every indexer offered and marks them decisive, redundant or unused."
+about = "Finds out which Usenet indexers earn their keep: after each Radarr or Sonarr grab it searches again, records what every indexer offered and marks them decisive, redundant or unused. Each grab is checked early and again a day later, to tell fast indexers from unique ones. It helps you cancel subscriptions you don't need."
 note = "Needs Radarr or Sonarr; their API keys are kept in plain text in its folder."
 maker = "electrobento"
 licence = "GPL-3.0"

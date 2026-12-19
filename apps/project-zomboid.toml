@@ -1,6 +1,6 @@
 title = "Project Zomboid server"
 kind = "Games"
-about = "A dedicated server for Project Zomboid, the zombie survival game, so that the world goes on without the host player."
+about = "A dedicated server for Project Zomboid, the zombie survival game, so that the world goes on without the host player. Friends join over the internet to survive together in a shared, persistent world. It is a Steam dedicated server, with admin control over RCON, and needs several gigabytes of memory for steady play."
 note = "The game files are downloaded at the first start and can be large; that start takes a while."
 show = ["ADMIN_PASSWORD", "RCON_PASSWORD"]
 maker = "The Indie Stone"

@@ -1,6 +1,6 @@
 title = "Pullarr"
 kind = "Downloads"
-about = "Follows western comic series, downloads missing issues and files them as CBZ or CBR for Komga or Kavita."
+about = "Follows western comic series, downloads missing issues and files them as CBZ or CBR for Komga or Kavita. It works like Sonarr for comics: add series from ComicVine with covers and issue lists, choose which issues to monitor, and it grabs new ones from GetComics with a ComicInfo file. It has no reader of its own; it is the download half of a comic setup."
 note = "Open its page to make the first account, then add /comics as the root folder."
 maker = "KiranTheRam"
 licence = "GPL-3.0"

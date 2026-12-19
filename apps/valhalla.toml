@@ -1,6 +1,6 @@
 title = "Valhalla"
 kind = "Server"
-about = "A routing engine on OpenStreetMap data: routes for car, bike, foot and transit, travel-time areas, map matching and distance tables, through a web API."
+about = "A routing engine on OpenStreetMap data: routes for car, bike, foot and transit, through a web API. It also works out travel-time areas, distance tables, map matching, elevation and the best order to visit several stops. Map apps and other programs call it for directions."
 note = "Give the address of an OpenStreetMap extract (.osm.pbf, such as from download.geofabrik.de); the routing tiles are built from it at the first start, which takes from minutes to many hours. It has no web page of its own, only the API."
 maker = "Valhalla"
 licence = "MIT"

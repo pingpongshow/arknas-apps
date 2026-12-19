@@ -1,6 +1,6 @@
 title = "Activepieces"
 kind = "Server"
-about = "Automates work between hundreds of services, like Zapier, with flows made on a page, and AI steps."
+about = "Automates work between hundreds of services, like Zapier, with flows made on a page, and AI steps. A flow starts on an event in one app and then runs steps in others, with branches, loops and code where needed. Its pieces, the connectors to each service, are open source and many come from the community; they can also be used by AI assistants over MCP."
 note = "The first visit to its page makes the account. Set Its address if you open it by another address."
 maker = "Activepieces"
 licence = "MIT, some parts paid"

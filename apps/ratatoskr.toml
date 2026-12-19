@@ -1,6 +1,6 @@
 title = "Ratatoskr"
 kind = "Server"
-about = "Webmail for any IMAP and SMTP account in one container, with a unified inbox, several accounts per user and a local mail cache."
+about = "Webmail for any IMAP and SMTP account in one container, with a unified inbox, several accounts per user and a local mail cache. Your mail server stays in charge of the mail, while the cache keeps reading quick. It works on phones too, has a dark mode and treats every email as possibly harmful."
 note = "The first account created becomes the admin."
 maker = "magnuspihl"
 licence = "AGPL-3.0"

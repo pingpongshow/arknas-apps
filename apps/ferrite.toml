@@ -1,6 +1,6 @@
 title = "Ferrite"
 kind = "Server"
-about = "A DNS filter and router for the home network: blocks ads, trackers and malware for every device, with profiles per device, schedules and selective routing."
+about = "A DNS filter and router for the home network: blocks ads, trackers and malware for every device, with profiles per device, schedules and selective routing. Stricter rules can apply to a child's tablet or smart home gadgets, and chosen traffic can go through WireGuard, SOCKS5 or Tor. Its panel shows why each name was allowed, blocked or routed."
 note = "Point your router's DNS at this server. Its page and the HTTPS port are moved to 8244 and 8462 here, so selective routing and DNS over HTTPS on 443 need a proxy in front."
 maker = "Korob Labs"
 licence = "MIT"

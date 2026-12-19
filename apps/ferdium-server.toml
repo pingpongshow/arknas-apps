@@ -1,6 +1,6 @@
 title = "Ferdium Server"
 kind = "Server"
-about = "Your own account server for Ferdium, the desktop app that puts all your chat and mail services in one window: it keeps your workspaces and settings in sync."
+about = "Your own account server for Ferdium, the desktop app that puts all your chat and mail services in one window: it keeps your workspaces and settings in sync. You keep the data of all its users yourself and can add your own service recipes. Data can be moved to and from other Ferdium servers."
 note = "Sign up on its page, then point the Ferdium app at this server. Set the address below to how the apps reach it."
 maker = "Ferdium"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Duck DNS"
 kind = "Server"
-about = "Keeps a free name at duckdns.org pointing to your home, also when your provider changes its address."
+about = "Keeps a free name at duckdns.org pointing to your home, also when your provider changes its address. Duck DNS is a free dynamic DNS service, so you can reach your server by a fixed name instead of a changing number. Useful for a VPN, a reverse proxy or remote access to your apps."
 note = "It has no page. It updates the name every five minutes."
 maker = "LinuxServer.io"
 licence = "GPL-3.0"

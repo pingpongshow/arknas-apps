@@ -1,6 +1,6 @@
 title = "rimgo"
 kind = "Home"
-about = "A private, light front end for Imgur: view images, albums and galleries without ads, tracking or sign-up prompts, with JavaScript optional."
+about = "A private, light front end for Imgur: view images, albums and galleries without ads, tracking or sign-up prompts, with JavaScript optional. Images are fetched through your server, so Imgur does not see your browser. Swap the address in any Imgur link to open it here."
 note = "Open its page, or swap imgur.com for its address in any Imgur link."
 maker = "rimgo"
 licence = "AGPL-3.0"

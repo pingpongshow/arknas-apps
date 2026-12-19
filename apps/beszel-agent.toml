@@ -1,6 +1,6 @@
 title = "Beszel agent"
 kind = "Server"
-about = "The agent that reports this server's CPU, memory, disks, network and temperatures to a Beszel hub."
+about = "The agent that reports this server's CPU, memory, disks, network and temperatures to a Beszel hub. Install it on each machine you want to watch, and the hub stores the history and sends alerts. It can also report disk health from S.M.A.R.T. It uses very little memory and needs the hub's key to connect."
 note = "Uses host networking, which its docs need to see the server's own network and disks; it listens on port 45876. Copy the key from the hub's Add system window. Container statistics would need the Docker socket, which it isn't given."
 maker = "henrygd"
 licence = "MIT"

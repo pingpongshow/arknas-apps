@@ -1,6 +1,6 @@
 title = "Splitbon"
 kind = "Home"
-about = "A Splitwise-style app for sharing costs in groups, with AI receipt scanning. Postgres is bundled inside the one container."
+about = "A Splitwise-style app for sharing trip and group costs, with AI receipt scanning. Photograph a receipt, let the AI read and translate it, tap who had what, and see a short list of who pays whom. Expenses can be in any currency and are also shown in the group currency. Postgres is bundled inside the one container."
 note = "Receipt scanning needs an OpenAI, Anthropic or Ollama key or address. Source-available under the Business Source License."
 maker = "cyborcc"
 licence = "BUSL-1.1"

@@ -1,6 +1,6 @@
 title = "Bootimus"
 kind = "Server"
-about = "A PXE and HTTP boot server: start computers on your network from ISOs you upload or download, with tools such as Clonezilla and Memtest ready to add."
+about = "A PXE and HTTP boot server: start computers on your network from ISOs you upload or download, with tools such as Clonezilla and Memtest ready to add. Computers that boot from the network get a menu of the images you have added. Everything, including the boot loaders, is managed from its web page. It is handy for installing systems and running repair tools without USB sticks."
 note = "The admin password is in its log at the first start. Point your router's network-boot settings at this server."
 maker = "garybowers"
 licence = "Apache-2.0"

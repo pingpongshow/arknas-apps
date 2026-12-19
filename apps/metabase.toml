@@ -1,6 +1,6 @@
 title = "Metabase"
 kind = "Server"
-about = "Asks questions of your databases and shows the answers as tables, charts and dashboards, without writing SQL."
+about = "Asks questions of your databases and shows the answers as tables, charts and dashboards, without writing SQL. Those who know SQL can still use its editor for harder questions. Dashboards can be shared, and it connects to common databases such as PostgreSQL, MySQL and MariaDB."
 note = "The first visit to its page makes the administrator. Its own database is fine for a home; for more, give it PostgreSQL."
 maker = "Metabase"
 licence = "AGPL-3.0"

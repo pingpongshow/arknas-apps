@@ -1,6 +1,6 @@
 title = "MKV Muxing Batch GUI"
 kind = "Files"
-about = "Adds subtitles, audio tracks, chapters and attachments to many MKV files at once, in a window in the browser."
+about = "Adds subtitles, audio tracks, chapters and attachments to many MKV files at once, in a window in the browser. It is handy for merging separate subtitle or audio files into a whole season of episodes in one go. Many options control track names, languages and defaults."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "MKV Muxing Batch GUI"
 packer = "jlesage"

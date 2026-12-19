@@ -1,6 +1,6 @@
 title = "MeshCentral"
 kind = "Server"
-about = "Remote management for computers you own: install its agent on Windows, Linux or macOS machines, then use remote desktop, terminal, file transfer, power control and Intel AMT from the browser."
+about = "Remote management for computers you own: install its agent on Windows, Linux or macOS machines, then use remote desktop, terminal, file transfer, power control and Intel AMT from the browser. Machines can be on your home network or anywhere on the internet. Devices are sorted into groups, and new ones appear on its page a minute after the agent is installed."
 note = "Open its page (https, with a certificate of its own, so the browser warns once) and create the first account, which becomes the administrator; then set New accounts to false. Agents connect back to this address, so Server name must be the address they reach it by."
 maker = "Ylian Saint-Hilaire"
 licence = "Apache-2.0"

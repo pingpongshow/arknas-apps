@@ -1,6 +1,6 @@
 title = "Aquilon VPU Map"
 kind = "Media"
-about = "Shows how an Analog Way LivePremier has allocated its VPU mixers across screens, layers and slices, and what is left."
+about = "Shows how an Analog Way LivePremier has allocated its VPU mixers across screens, layers and slices, and what is left. It reads the setup from the processor and draws a map of where each mixer is used. This helps video engineers plan shows without running out of mixers. It is still in field testing."
 note = "Keep it on the show network."
 maker = "Stoatworks Labs"
 licence = "MIT"

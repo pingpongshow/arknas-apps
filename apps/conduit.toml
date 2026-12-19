@@ -1,6 +1,6 @@
 title = "Conduit"
 kind = "Server"
-about = "A light Matrix chat server in Rust, for you and your friends, that can talk to the rest of Matrix."
+about = "A light Matrix chat server for you and your friends, that can talk to the rest of Matrix. People on it can chat with users of every other Matrix server, and bridges can link to networks such as Discord. It is easy to set up and needs few resources, so it fits a family, a group of friends or a small company, with apps like Element on phones and computers."
 note = "The first account made becomes the administrator; turn registration off after making yours. Other Matrix servers reach it at port 8448, which needs a domain and https."
 maker = "Conduit"
 licence = "Apache-2.0"

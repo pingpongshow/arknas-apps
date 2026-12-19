@@ -1,6 +1,6 @@
 title = "OpenObserve"
 kind = "Server"
-about = "Collects and searches logs, metrics and traces in one place, with dashboards, alerts and front-end monitoring, using far less storage than Elasticsearch."
+about = "Collects and searches logs, metrics and traces in one place, with dashboards, alerts and front-end monitoring. It stores data in a compact column format, so it needs far less storage than Elasticsearch. Programs can send data over OpenTelemetry or the ways they already use for Elasticsearch, Loki or Prometheus."
 note = "Sign in with the email and password set below. It takes data over HTTP, OpenTelemetry and the Elasticsearch, Loki and Prometheus ways of sending."
 maker = "OpenObserve"
 licence = "AGPL-3.0"

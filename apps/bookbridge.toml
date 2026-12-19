@@ -1,6 +1,6 @@
 title = "BookBridge"
 kind = "Media"
-about = "Keeps your place between an audiobook and its ebook: aligns the two, then syncs progress, highlights and notes across Audiobookshelf, KOReader, Kindle, Kavita, Storyteller and others, with reading trackers and a library dashboard."
+about = "Keeps your place between an audiobook and its ebook: aligns the two, then syncs progress, highlights and notes across Audiobookshelf, KOReader, Kindle, Kavita, Storyteller and others, with reading trackers and a library dashboard. Listen in the car, then open the ebook and it is already where you stopped. It works with audiobook and EPUB files you already own, without a cloud service. It can also keep two reading apps on the same page."
 note = "Open its page and connect your apps under Settings."
 maker = "cporcellijr"
 licence = "MIT"

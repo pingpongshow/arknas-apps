@@ -1,6 +1,6 @@
 title = "Video Duplicate Finder"
 kind = "Files"
-about = "Finds duplicate and similar videos and pictures by their content, even when resized or re-encoded, in a window in the browser."
+about = "Finds duplicate and similar videos and pictures by their content, even when resized or re-encoded, in a window in the browser. It compares what the files look like rather than names or sizes. Useful for cleaning up a large media collection and freeing space."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "Video Duplicate Finder"
 packer = "jlesage"

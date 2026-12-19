@@ -1,6 +1,6 @@
 title = "Seanime"
 kind = "Media"
-about = "An anime media server and tracker: scans your anime library, matches it with AniList, tracks progress, plays and transcodes in the browser, reads manga, and finds new episodes through torrent and debrid clients you set up."
+about = "An anime media server and tracker: scans your anime library, matches it with AniList, tracks progress, plays and transcodes in the browser, reads manga, and finds new episodes through torrent and debrid clients you set up. There are also desktop and phone companion apps. Watch progress is sent back to AniList as you go."
 note = "Open its page and sign in to AniList from there. Mount your anime library at /anime."
 maker = "5rahim"
 packer = "hawwwwwk"

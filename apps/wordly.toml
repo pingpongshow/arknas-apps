@@ -1,6 +1,6 @@
 title = "Wordly"
 kind = "Games"
-about = "Daily word games with shared leaderboards: guess the five or six letter word, make words from seven letters, chain words around a square, and more."
+about = "Daily word games with shared leaderboards: guess the five or six letter word, make words from seven letters, chain words around a square, and more. Everyone on your server plays the same puzzles each day, so family and friends can compare results, streaks and best times. It needs no accounts and works well on phones."
 maker = "jakeshake"
 licence = "MIT"
 source = "https://github.com/jakeshake/wordly"

@@ -1,6 +1,6 @@
 title = "Vora"
 kind = "Media"
-about = "A media server for movies, TV, music and IPTV with DVR, with clients for Android, Android TV, Fire TV, Roku, Apple TV, iPhone, iPad and the web."
+about = "A media server for movies, TV, music and IPTV with DVR, with clients for Android, Android TV, Fire TV, Roku, Apple TV, iPhone, iPad and the web. It supports profiles, plugins and themed looks that change on a schedule. Recordings can have adverts detected and marked."
 note = "It is two containers that belong together: Vora and Postgres with pgvector. Hardware transcoding is not set up."
 maker = "axufuris"
 licence = "AGPL-3.0"

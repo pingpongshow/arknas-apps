@@ -1,6 +1,6 @@
 title = "Wyoming openWakeWord"
 kind = "Home"
-about = "Listens for wake words such as \"ok nabu\" for Home Assistant's voice assistant, on your own server."
+about = "Listens for wake words such as ok nabu for Home Assistant's voice assistant, on your own server. Satellites and voice devices send their audio to it, and it tells Home Assistant when someone says the wake word. Custom wake word models can be added alongside the built-in ones."
 note = "No web page. In Home Assistant add the Wyoming Protocol integration with the server's address and port 10401."
 maker = "Rhasspy"
 licence = "Apache-2.0"

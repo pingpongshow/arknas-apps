@@ -1,6 +1,6 @@
 title = "Dashy"
 kind = "Server"
-about = "A start page with links to your programs, with their state, widgets and themes, set on the page or in one file."
+about = "A start page with links to your programs, with their state, widgets and themes, set on the page or in one file. Status lights show which apps are up, and widgets can show things like weather or system stats. Search, keyboard shortcuts, several pages and many icons and themes let you shape it as you like."
 maker = "Dashy"
 licence = "MIT"
 source = "https://github.com/lissy93/dashy"

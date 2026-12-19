@@ -1,6 +1,6 @@
 title = "Obsidian Vault MCP"
 kind = "Files"
-about = "Keeps a live copy of your Obsidian vault through Obsidian Sync (obsidian-headless) and offers it to AI assistants and other MCP clients."
+about = "Keeps a live copy of your Obsidian vault through Obsidian Sync (obsidian-headless) and offers it to AI assistants and other MCP clients. Assistants can read and write your notes from any device, and their edits sync back to all your devices. Access is guarded by a token, and it needs an Obsidian Sync subscription."
 note = "Signs in to your Obsidian account; needs an Obsidian Sync subscription. MCP clients connect to port 3104 with the token set here."
 show = ["MCP_TOKEN"]
 maker = "jakergirard"

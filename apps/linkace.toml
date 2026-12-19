@@ -1,6 +1,6 @@
 title = "LinkAce"
 kind = "Files"
-about = "A bookmark archive: saves links with tags and lists, checks them for dead links, keeps copies on the Internet Archive, and has a browser add-on and an API."
+about = "A bookmark archive: saves links with tags and lists, checks them for dead links, and keeps copies on the Internet Archive. It is meant as a long-term store for articles and tools rather than a replacement for browser bookmarks. Lists can be shared with friends, family or coworkers, and a browser add-on and an API make saving quick."
 note = "Finish the setup and make the first user at the first visit. It keeps its links in an SQLite file in its folder."
 maker = "Kevin Woblick"
 licence = "GPL-3.0"

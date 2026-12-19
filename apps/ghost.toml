@@ -1,6 +1,6 @@
 title = "Ghost"
 kind = "Server"
-about = "Writes and publishes a blog or a magazine, with newsletters and paid members if you like."
+about = "Writes and publishes a blog or a magazine, with newsletters and paid members if you like. Ghost has a clean editor for posts and pages, themes for the site and built-in email newsletters. Readers can sign up as free or paying members, so it suits writers who want their own publication."
 note = "It is two containers that belong together: the site and its database. Its admin page is at /ghost; the first visit there makes the owner. The address below must be the one readers use."
 maker = "Ghost Foundation"
 licence = "MIT"

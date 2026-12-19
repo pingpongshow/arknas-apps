@@ -1,6 +1,6 @@
 title = "Talearr"
 kind = "Media"
-about = "An ebook and audiobook collection manager for Usenet and BitTorrent: follows authors, searches indexers, sends downloads to your client and imports and renames them; a fork of Chaptarr."
+about = "An ebook and audiobook collection manager for Usenet and BitTorrent: follows authors, searches indexers, sends downloads to your client and imports and renames them. Ebooks and audiobooks live in one instance, each with its own folders, profiles and monitoring. It is a fork of Chaptarr, itself based on Readarr, and can read the same settings and database."
 note = "Map Downloads to the same path your download client uses."
 maker = "DanCue44"
 licence = "GPL-3.0"

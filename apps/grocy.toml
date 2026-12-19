@@ -1,6 +1,6 @@
 title = "grocy"
 kind = "Home"
-about = "Keeps track of the food and things at home, with best-before dates, shopping lists, recipes and chores."
+about = "Keeps track of the food and things at home, with best-before dates, shopping lists, recipes and chores. It tells you what is running low or about to expire and can add it to the shopping list. Barcode scanning, meal plans and battery tracking help run a household like a small shop."
 note = "Sign in as admin with the password admin, then change it."
 maker = "grocy"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "App Launcher"
 kind = "Server"
-about = "A clean app launcher page for family and friends that signs in through your Pocket ID and shows each person the apps they may use, with Uptime Kuma status."
+about = "A clean app launcher page for family and friends that signs in through your Pocket ID and shows each person the apps they may use, with Uptime Kuma status. The list comes from Pocket ID itself, so there is nothing to keep up to date by hand. It has light and dark modes and fits any screen width."
 note = "Needs a Pocket ID server, an API key and an OIDC client made in it."
 maker = "kc9wwh"
 licence = "MIT"

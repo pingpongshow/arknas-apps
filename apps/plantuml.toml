@@ -1,6 +1,6 @@
 title = "PlantUML"
 kind = "Server"
-about = "Draws diagrams from short text, for wikis and other programs, or on its own page."
+about = "Draws diagrams from short text, for wikis and other programs, or on its own page. Besides UML diagrams such as sequence, class and activity charts, it also makes mind maps, Gantt charts and more. Programs get a picture back from a link that holds the encoded text, as PNG or SVG."
 maker = "PlantUML"
 licence = "GPL-3.0"
 source = "https://github.com/plantuml/plantuml-server"

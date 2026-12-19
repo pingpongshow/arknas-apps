@@ -1,6 +1,6 @@
 title = "MailRules"
 kind = "Home"
-about = "Sorts incoming email over IMAP in real time with rules you write in plain English or as conditions, optionally decided by an AI model."
+about = "Sorts incoming email over IMAP in real time with rules you write in plain English or as conditions, optionally decided by an AI model. It works with mailboxes that sign in with a password or app password, such as iCloud, Gmail, Fastmail or your own server. It starts in dry-run mode, recording what it would do until you let it change your mail."
 note = "Keep it on your home network."
 maker = "turtlebyte-in"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "PlatinVault"
 kind = "Games"
-about = "Brings your Steam achievements and AI-researched 100% guides together, with live achievement pop-ups."
+about = "Brings your Steam achievements and AI-researched 100% guides together, with live achievement pop-ups. Each guide gives a walkthrough in play order, missable items, collectibles and checklists that tick themselves off as you unlock achievements. It also shows your Steam library, statistics per game and a cabinet of finished games, in German or English."
 maker = "sushiflux"
 licence = "AGPL-3.0"
 source = "https://github.com/sushiflux/PlatinVault"

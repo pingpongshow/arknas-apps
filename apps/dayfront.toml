@@ -1,6 +1,6 @@
 title = "DayFront"
 kind = "Home"
-about = "A web front end for calendars and tasks on an existing CalDAV server: several calendars with colours, events, recurring items, dated and undated tasks, and read-only iCal feeds."
+about = "A web front end for calendars and tasks on an existing CalDAV server: several calendars with colours, events, recurring items, dated and undated tasks, and read-only iCal feeds. It has month, week, day and agenda views, and can create, edit and delete calendars on the server. Because the data stays on your CalDAV server, phones and other apps see the same calendars."
 note = "Needs a CalDAV server, such as Radicale, Baikal or Nextcloud. It signs in to it with the account below."
 maker = "Erik Smith"
 licence = "MIT"

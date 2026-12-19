@@ -1,6 +1,6 @@
 title = "Windward server"
 kind = "Games"
-about = "A server for Windward, the sailing, trading and sea battle game, for playing together."
+about = "A server for Windward, the sailing, trading and sea battle game, for playing together. Friends share one ocean world where they trade between towns, take on quests and fight pirates and each other. Players on the same network find it in the game's server list, and an admin can be set by SteamID."
 note = "The game files are downloaded at the first start and can be large; that start takes a while. Players on the same network find it in the game; set your SteamID as admin after your first visit shows it in the log."
 maker = "Tasharen Entertainment"
 packer = "ich777"

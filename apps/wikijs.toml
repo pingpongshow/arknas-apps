@@ -1,6 +1,6 @@
 title = "Wiki.js"
 kind = "Server"
-about = "A wiki for notes, manuals and knowledge, written in the browser, with search and rights for each page."
+about = "A wiki for notes, manuals and knowledge, written in the browser, with search and rights for each page. Pages can be written in Markdown or a visual editor, kept in a tree of folders, and given tags. Groups and page rules decide who can read or edit what, so it suits a household, club or small company."
 note = "It is two containers that belong together: the wiki and its database. Sign in as admin@example.com with the password below, then change both."
 show = ["ADMIN"]
 maker = "Requarks"

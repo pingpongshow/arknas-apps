@@ -1,6 +1,6 @@
 title = "Apache Guacamole"
 kind = "Server"
-about = "Opens remote desktops and terminals in the browser, over RDP, VNC and SSH, without programs on the computer."
+about = "Opens remote desktops and terminals in the browser, over RDP, VNC and SSH, without programs on the computer. Connections are kept in one place, so you reach Windows, Linux and other machines from any browser. It supports several users with their own connections and permissions."
 note = "It is three containers that belong together: the page, the connector guacd and its database, which a fourth fills once. Sign in as guacadmin with the password guacadmin, then change it. Its page is at /guacamole. It has no tag that follows new versions, so a new version means a new image tag here."
 maker = "Apache Software Foundation"
 licence = "Apache-2.0"

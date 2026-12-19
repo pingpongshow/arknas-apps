@@ -1,6 +1,6 @@
 title = "NzbDav"
 kind = "Downloads"
-about = "Mounts NZB files as a WebDAV library that streams from your Usenet provider without downloading first, with a SABnzbd-like API for Sonarr and Radarr."
+about = "Mounts NZB files as a WebDAV library that streams from your Usenet provider without downloading first. Sonarr and Radarr talk to it like SABnzbd, so a Plex or Jellyfin library can grow without using disk space. The original project is no longer maintained by its author."
 note = "Set the Usenet provider and a WebDAV user and password in its settings."
 maker = "nzbdav-dev"
 licence = "MIT"

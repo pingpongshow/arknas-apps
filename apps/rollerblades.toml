@@ -1,6 +1,6 @@
 title = "Rollerblades"
 kind = "Media"
-about = "Rotates the prerolls of your Plex server by schedule: a daily pick, special videos for months and for holidays."
+about = "Rotates the prerolls of your Plex server by schedule: a daily pick, special videos for months and for holidays. Prerolls are the short clips Plex plays before a film. With it you set the rotation once, for example a fun clip on April Fools' Day, instead of changing the Plex setting by hand."
 note = "It has no page. Signs in to your Plex server with its token. List your videos in prerolls.json in its folder; Plex must see them at the same paths (here /prerolls), then restart it. The project states no licence."
 maker = "jcostom"
 licence = "No licence given"

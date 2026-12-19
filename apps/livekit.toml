@@ -1,6 +1,6 @@
 title = "LiveKit"
 kind = "Server"
-about = "A WebRTC media server for live video, audio and data rooms, used as the back end of video-call and streaming apps."
+about = "A WebRTC media server for live video, audio and data rooms, used as the back end of video-call and streaming apps. It moves real-time sound, video and data between people, devices and AI voice agents. Apps built with LiveKit's SDKs connect to it, so your calls run on your own server."
 note = "It has no web page of its own; apps connect to it with the API key and secret in livekit.yaml in its folder. Its media ports must stay the same outside and inside."
 maker = "LiveKit"
 licence = "Apache-2.0"

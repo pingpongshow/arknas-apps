@@ -1,6 +1,6 @@
 title = "Library Cover Maker"
 kind = "Media"
-about = "Makes animated cover art for Jellyfin libraries from up to five videos or pictures, as an animated WebP."
+about = "Makes animated cover art for Jellyfin and Emby libraries from up to six videos or pictures, as an animated WebP or GIF, or a still PNG. It cuts between moments from each file with a rounded frame and the library name in large letters. It can also make portrait posters in the same style for films and series on Jellyfin, Emby and Plex."
 maker = "p1zzm1ssile"
 licence = "MIT"
 source = "https://github.com/p1zzm1ssile/Library-Cover-Maker"

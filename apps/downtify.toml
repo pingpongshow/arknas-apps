@@ -1,6 +1,6 @@
 title = "Downtify"
 kind = "Downloads"
-about = "Downloads Spotify songs, albums and playlists you paste, by finding them on YouTube with spotDL, and tags them."
+about = "Downloads songs, albums and playlists you paste from Spotify, YouTube Music, Deezer or SoundCloud, and tags them. Each file gets its cover art, artists, album, year, track number and lyrics, in MP3, FLAC, M4A, OGG or Opus. It has a player in the browser too, and needs no Spotify account or API keys."
 note = "Its page has no password."
 maker = "Downtify"
 licence = "AGPL-3.0"

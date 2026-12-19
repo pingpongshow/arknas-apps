@@ -1,6 +1,6 @@
 title = "Obsidian Sync Station"
 kind = "Files"
-about = "Keeps an Obsidian vault synced on your server through Obsidian Sync, headless, with scheduled snapshots, an optional mirror and restic off-site backups."
+about = "Keeps an Obsidian vault synced on your server through Obsidian Sync, headless, with Obsidian's official sync client. A small web page shows its state, takes scheduled snapshots of the vault and can keep a plain mirror copy. Restic backups can send the vault off-site. It is an unofficial project and needs an Obsidian Sync subscription."
 note = "Needs an Obsidian Sync subscription. Set a page password on first open, then sign in to Obsidian and pick your vault. Keep it on your home network."
 maker = "benjaminmue"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Monitarr"
 kind = "Downloads"
-about = "A simple page that shows the downloads Sonarr and Radarr are fetching, with their progress."
+about = "A simple page that shows the downloads Sonarr and Radarr are fetching, with their progress. It is meant for people who make requests through Overseerr or Jellyseerr, so they can check progress without access to Sonarr or Radarr. A refresh button asks both for the latest queue. It has no sign-in, so keep it on the home network."
 maker = "nickshanks347"
 licence = "GPL-3.0"
 source = "https://github.com/nickshanks347/monitarr"

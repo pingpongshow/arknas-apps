@@ -1,6 +1,6 @@
 title = "HA Bridge"
 kind = "Home"
-about = "Pretends to be a Philips Hue bridge, so Alexa and other voice assistants can switch devices of other home automation systems by voice."
+about = "Pretends to be a Philips Hue bridge, so Alexa and other voice assistants can switch devices of other home automation systems by voice. It handles on, off, brightness and color commands and can drive most devices that have their own API, also from a Harmony Hub. Keep it on your home network, as it has little protection of its own."
 note = "Alexa looks for Hue bridges on port 80 of the server, which the server keeps; newer Echo devices may not find it."
 maker = "bwssytems"
 packer = "LinuxServer.io"

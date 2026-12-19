@@ -1,6 +1,6 @@
 title = "darktable"
 kind = "Media"
-about = "The darktable photo workflow program, a lighttable and darkroom for raw photos, in a window in the browser."
+about = "The darktable photo workflow program, a lighttable and darkroom for raw photos, in a window in the browser. It keeps your photos in a database, shows them on a zoomable lighttable and develops raw files without touching the originals. Edited pictures can be exported to folders or online services, for photographers who keep their archive on the server."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "darktable"
 packer = "LinuxServer.io"

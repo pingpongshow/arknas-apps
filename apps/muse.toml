@@ -1,6 +1,6 @@
 title = "Muse"
 kind = "Media"
-about = "A self-hosted music bot for Discord that plays from YouTube, and turns Spotify links into songs, in voice channels."
+about = "A self-hosted music bot for Discord that plays from YouTube, and turns Spotify links into songs, in voice channels. It also plays livestreams and SoundCloud tracks and playlists, lets you seek within a song and caches audio for smoother playback. It is meant for small and medium Discord servers, and one bot can serve several servers at once."
 note = "Needs a Discord bot token and a YouTube API key. Spotify keys are only for Spotify links."
 maker = "museofficial"
 licence = "MIT"

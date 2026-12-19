@@ -1,6 +1,6 @@
 title = "Profilarr"
 kind = "Media"
-about = "Manages and syncs quality profiles and custom formats for Radarr and Sonarr, from shared lists or your own."
+about = "Manages and syncs quality profiles and custom formats for Radarr and Sonarr, from shared lists or your own. It can link curated databases such as TRaSH Guides or Dictionarry, or one you build. Naming, quality definitions and delay profiles are included, and the same setup can be pushed to several instances so they do not drift apart."
 note = "The first visit to its page makes the account. Testing custom formats needs its separate parser, which isn't included."
 maker = "Dictionarry"
 licence = "AGPL-3.0"

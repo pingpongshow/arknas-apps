@@ -1,6 +1,6 @@
 title = "Last Oasis server"
 kind = "Games"
-about = "A server for Last Oasis, the nomadic survival game with walking machines."
+about = "A server for Last Oasis, the nomadic survival game with walking machines. It hosts a tile of your own realm, where players gather, craft, build their walkers and fight for resources. The server files come from Steam through SteamCMD, and the server is tied to a realm you set up on the game's own site."
 note = "Make a provider key and customer key at myrealm.lastoasis.gg first; after the first start, add a tile to your realm there. The game files are downloaded at the first start and can be large; that start takes a while."
 maker = "Donkey Crew"
 packer = "docker-steamcmd-server"

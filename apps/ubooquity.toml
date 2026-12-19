@@ -1,6 +1,6 @@
 title = "Ubooquity"
 kind = "Media"
-about = "Shows your comics and books in the browser and to reading apps."
+about = "Shows your comics and books in the browser and to reading apps. It reads your existing folders of comics and ebooks and serves them through a web reader and an OPDS feed that many reading apps understand. Light enough for small servers, with user accounts to share a library with family."
 note = "Its admin page is at port 2203, path /ubooquity/admin; the first visit sets its password."
 maker = "Vaemendis"
 packer = "LinuxServer.io"

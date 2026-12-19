@@ -1,6 +1,6 @@
 title = "Gossa"
 kind = "Files"
-about = "A very small file server for the browser: browse, upload by drag and drop, rename, move, and view pictures, videos and PDFs."
+about = "A very small file server for the browser: browse, upload by drag and drop, rename, move, and view pictures, videos and PDFs. It also has a simple note editor and keyboard navigation. Several accounts and a read-only mode are possible, and its small code is easy to review."
 note = "It has no sign-in of its own; keep it at home or put it behind a proxy with one."
 maker = "pldubouilh"
 licence = "MIT"

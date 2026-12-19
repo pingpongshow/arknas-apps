@@ -1,6 +1,6 @@
 title = "Plex Language Sync"
 kind = "Media"
-about = "Remembers the audio and subtitle languages picked for each show in Plex and sets them on its other episodes, for each user, as soon as one is played."
+about = "Remembers the audio and subtitle languages picked for each show in Plex and sets them on its other episodes, for each user, as soon as one is played. New episodes get the same tracks when Plex adds them. It only chooses among tracks your files already have and downloads nothing, and shows or libraries can be left out."
 note = "Signs in to your Plex server with its token."
 maker = "cplieger"
 licence = "GPL-3.0"

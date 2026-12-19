@@ -1,6 +1,6 @@
 title = "WeeWX"
 kind = "Home"
-about = "Reads your weather station and makes web pages and charts of the weather, and can send the data to weather services and MQTT."
+about = "Reads your weather station and makes web pages and charts of the weather, and can send the data to weather services and MQTT. It works with many station models over USB or serial and keeps every reading in a database. The pages it makes show current conditions, daily, monthly and yearly charts, and records."
 note = "The first start writes weewx.conf to its folder; set your station there and start it again. A station on USB needs its device added below. It runs as user 1000 by default; untested: user override."
 maker = "WeeWX"
 packer = "felddy"

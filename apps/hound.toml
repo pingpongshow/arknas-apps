@@ -1,6 +1,6 @@
 title = "Hound"
 kind = "Media"
-about = "A media server for films and TV: tracks what you watch, streams from your own library or from torrent and debrid sources you add through Stremio add-ons, and keeps watch history and lists per user."
+about = "A media server for films and TV: tracks what you watch, streams from your own library or from torrent and debrid sources you add through Stremio add-ons, and keeps watch history and lists per user. It can also show live TV from IPTV sources. There are apps for desktops and other devices, and it is still young, so back up its data now and then."
 note = "It is two containers that belong together: Hound and its database. Open its page and make the first account."
 maker = "Hound-Media-Server"
 licence = "AGPL-3.0"

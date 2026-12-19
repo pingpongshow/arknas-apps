@@ -1,6 +1,6 @@
 title = "Newsletterr"
 kind = "Media"
-about = "Newsletterr makes newsletters from your Plex statistics in Tautulli, with charts, recently added items and recommendations, and mails them to your users."
+about = "Newsletterr makes newsletters from your Plex statistics in Tautulli, with charts, recently added items and recommendations, and mails them to your users. Pick a time range and it gathers the most watched films and shows, active users and more. It also works with Jellyfin, using Jellywatch for stats and Seerr or Ombi for requests."
 note = "Set up Tautulli and the mail server on its settings page."
 maker = "jma1ice"
 licence = "MIT"

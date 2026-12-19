@@ -1,6 +1,6 @@
 title = "Prusa Print Monitor"
 kind = "Home"
-about = "A PrusaLink status dashboard for your printer, with compact, mobile and across-the-room layouts, optional sound alerts and camera view."
+about = "A PrusaLink status dashboard for your printer, with compact, mobile and across-the-room layouts, optional sound alerts and camera view. It shows the printer state in large colours, the time left and expected finish, a countdown to the next filament change and the health of the connection. Printer passwords are never sent to the browser."
 note = "Set the printer address and its PrusaLink key before starting."
 maker = "jbat66"
 licence = "MIT"

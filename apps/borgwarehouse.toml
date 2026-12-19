@@ -1,6 +1,6 @@
 title = "BorgWarehouse"
 kind = "Files"
-about = "A server for Borg backups with a page: make repositories with their SSH keys and quotas, and see when each was last used."
+about = "A server for Borg backups with a page: make repositories with their SSH keys and quotas, and see when each was last used. It does the tedious work of a central backup server, such as adding users, keys and storage limits, in a few clicks. Each repository comes with a ready command for the client. The page shows the health and size of every repository at a glance."
 note = "Its first visit runs a setup that makes the administrator. Borg clients connect by SSH at port 2222."
 maker = "BorgWarehouse"
 licence = "AGPL-3.0"

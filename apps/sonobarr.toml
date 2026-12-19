@@ -1,6 +1,6 @@
 title = "Sonobarr"
 kind = "Media"
-about = "Finds new artists for a Lidarr library: similar artists from Last.fm and ListenBrainz, an AI helper, previews, and requests from other users that an admin approves before they go to Lidarr."
+about = "Finds new artists for a Lidarr library: similar artists from Last.fm and ListenBrainz, an AI helper, previews, and requests from other users that an admin approves before they go to Lidarr. It reads the artists you already follow in Lidarr and adds new ones straight back. Several people can share one copy safely, each with their own discoveries."
 note = "Sign in as admin with the password set below. Fill in the Lidarr address and key and a Last.fm key here or in its settings."
 maker = "Dodelidoo Labs"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "CubeBackup for Microsoft 365"
 kind = "Files"
-about = "Backs up Microsoft 365 OneDrive, Exchange Online mail and SharePoint Online sites to your own storage, with versioned restores from a web page."
+about = "Backs up Microsoft 365 OneDrive, Exchange Online mail and SharePoint Online sites to your own storage, with versioned restores from a web page. It covers every user in your organization, and backups can go to local disks or cloud storage. It suits small businesses that want their own copy of company data outside Microsoft."
 note = "Needs a paid CubeBackup licence after its trial, and a Microsoft 365 admin to approve it. Open its page to set it up."
 maker = "CubeBackup"
 licence = "Proprietary, paid licence"

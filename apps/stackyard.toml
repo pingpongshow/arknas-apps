@@ -1,6 +1,6 @@
 title = "Stackyard"
 kind = "Home"
-about = "A calm start page: a launcher-style grid of app tiles and folders with a few status widgets, instead of a wall of numbers."
+about = "A calm start page: a launcher-style grid of app tiles and folders with a few status widgets, instead of a wall of numbers. Widgets are small visuals meant to be read at a glance, and health badges only show up when something is wrong. It is built to be looked at many times a day without feeling cluttered."
 note = "Set it up at /admin, which has no sign-in; keep it at home or put a sign-in in front of it."
 maker = "SandObserver"
 licence = "Apache-2.0"

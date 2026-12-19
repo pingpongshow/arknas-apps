@@ -1,6 +1,6 @@
 title = "SUB/WAVE"
 kind = "Media"
-about = "A personal internet radio station: one Icecast stream everyone hears at once, with an AI DJ that picks tracks from your own Navidrome, Jellyfin or other music server."
+about = "A personal internet radio station: one Icecast stream everyone hears at once, with an AI DJ that picks tracks from your own Navidrome, Jellyfin or other music server. The DJ talks between songs with station idents, time checks and the weather, and you can ask for music in plain words. It is radio, not a playlist: no skipping and no per-listener shuffle."
 note = "Sign in as admin with the password in its settings; connect your music server on its page."
 show = ["ADMIN_PASS"]
 maker = "perminder-klair"

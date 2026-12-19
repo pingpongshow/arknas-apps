@@ -1,6 +1,6 @@
 title = "ListSync"
 kind = "Media"
-about = "Syncs watchlists from IMDb, Trakt, Letterboxd, AniList, MDBList and others into Overseerr or Jellyseerr requests, on a schedule, with a web dashboard."
+about = "Syncs watchlists from IMDb, Trakt, Letterboxd, AniList, MDBList and others into Overseerr or Jellyseerr requests, on a schedule, with a web dashboard. Add a film, show or anime to your favourite watchlist and it is requested for your media server without manual work. A setup wizard connects the services, and the dashboard shows each sync."
 note = "Needs Overseerr or Jellyseerr and its API key."
 maker = "Woahai321"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Kokoro FastAPI"
 kind = "Server"
-about = "Text to speech with the small Kokoro model behind an OpenAI-style API: many voices that can be mixed, streaming, word timings, and a web page for trying it. This is the CPU build."
+about = "Text to speech with the small Kokoro model behind an OpenAI-style API: many voices that can be mixed, streaming, word timings, and a web page for trying it. Any app that speaks OpenAI's speech API, such as Open WebUI or Home Assistant add-ons, can use it for natural-sounding voices without a cloud service. This is the CPU build."
 note = "Its web page is at /web; apps use http://this-server:8880/v1 as an OpenAI speech endpoint, with any API key."
 maker = "remsky"
 licence = "Apache-2.0"

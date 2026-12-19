@@ -1,6 +1,6 @@
 title = "Configarr"
 kind = "Downloads"
-about = "Keeps Sonarr and Radarr quality profiles, custom formats and naming in step with the TRaSH Guides and recyclarr templates, from one YAML file; also handles Lidarr, Readarr and Whisparr."
+about = "Keeps Sonarr and Radarr quality profiles, custom formats and naming in step with the TRaSH Guides and recyclarr templates, from one YAML file; also handles Lidarr, Readarr and Whisparr. Your own custom formats and settings can be added next to the guide ones. Running it again after the guides change brings every instance up to date without clicking through each app."
 note = "No web page. It applies the settings once and stops; start it again to apply changes. Put your Sonarr and Radarr addresses in config.yml and their API keys in secrets.yml, in its config folder."
 maker = "raydak-labs"
 licence = "AGPL-3.0"

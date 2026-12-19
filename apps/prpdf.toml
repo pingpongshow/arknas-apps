@@ -1,6 +1,6 @@
 title = "PRPDF"
 kind = "Files"
-about = "A web page to view, rename and file scanned PDFs into your folders, with text recognition and optional AI that suggests names and places."
+about = "A web page to view, rename and file scanned PDFs into your folders, with text recognition and optional AI that suggests names and places. It is a light tool for turning paper letters into tidy digital files, keeping them in a normal folder structure you can open from any computer, without the database of larger document managers."
 note = "Settings, such as the AI service and its key, are in config.json in its settings folder, made at the first start."
 maker = "maschhoff"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "NuviraHub Pro Server"
 kind = "Server"
-about = "The NuviraHub Pro server for teams: the regular remote desktop server plus shared address books, accounts and roles, and a web console."
+about = "The NuviraHub Pro server for teams: the regular remote desktop server plus shared address books, accounts and roles, and a web console. Sessions between devices stay end-to-end encrypted, so the server never sees screens, input or files. It suits a small company or helpdesk that supports many computers."
 note = "Paid; without a licence key only the regular server parts run. It only serves devices on your network or on Tailscale unless you expose it; that is at your own risk. If the admin password is empty, one is written to its log."
 maker = "nuvira-hub"
 licence = "Proprietary"

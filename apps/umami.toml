@@ -1,6 +1,6 @@
 title = "Umami"
 kind = "Server"
-about = "Simple, privacy-friendly website analytics without cookies: visitors, pages, referrers, devices and events on clear dashboards, as an alternative to Google Analytics."
+about = "Simple, privacy-friendly website analytics without cookies: visitors, pages, referrers, devices and events on clear dashboards. It is an alternative to Google Analytics for your own sites. One small script on each page is enough, and several websites can be followed from one place."
 note = "It is two containers that belong together: Umami and its database. Sign in as admin with the password umami, then change it. Add a website and put its tracking script on your pages. Two-factor sign-in needs a key of 64 hex digits, which isn't set here."
 maker = "Umami Software"
 licence = "MIT"

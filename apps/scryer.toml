@@ -1,6 +1,6 @@
 title = "Scryer"
 kind = "Media"
-about = "One media manager for films, TV and anime: library, discovery, requests, downloads, imports and subtitles in one app."
+about = "One media manager for films, TV and anime: library, discovery, requests, downloads, imports and subtitles in one app. It does the work of Sonarr, Radarr, a request app and Bazarr together. It searches indexers, picks releases by your quality rules, names files for media servers and finds missing subtitles."
 maker = "Scryer"
 licence = "GPL-3.0"
 source = "https://github.com/scryer-media/scryer"

@@ -1,6 +1,6 @@
 title = "iGotify Notification Assistant"
 kind = "Server"
-about = "Works with a Gotify server to send its messages to iPhones as push notifications through Apple's service, for the iGotify app."
+about = "Works with a Gotify server to send its messages to iPhones as push notifications through Apple's service, for the iGotify app. Messages are passed on encrypted and are not stored on the servers in between. It supports several users and several Gotify servers."
 note = "Needs a Gotify server and the iGotify app on the iPhone."
 maker = "androidseb25"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "HomeHub"
 kind = "Home"
-about = "A family hub for the home network: shared notes, shopping list, calendar with reminders, chores, recipes, expiry tracker, expenses, file sharing, a media downloader, PDF compressor and QR codes."
+about = "A family hub for the home network: shared notes, shopping list, calendar with reminders, chores, recipes, expiry tracker, expenses, file sharing, a media downloader, PDF compressor and QR codes. It is light enough for a small computer and meant as one private place for the family's daily things. You choose which features to turn on."
 note = "The shared password is in its settings. Set the family members, features and password in config.yml in its folder, then restart it."
 show = ["HOMEHUB_PASSWORD"]
 maker = "Suraj Verma"

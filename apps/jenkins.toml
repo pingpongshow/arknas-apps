@@ -1,6 +1,6 @@
 title = "Jenkins"
 kind = "Server"
-about = "Builds, tests and delivers software by itself, each time its code changes."
+about = "Builds, tests and delivers software by itself, each time its code changes. It is the best-known open automation server, with over 2,000 plugins for nearly any task. Developers use it to build projects, run tests, check code and deploy."
 note = "Its first password is written into its log at the start. Open the container's log and give it on its page, which then sets it up."
 maker = "Jenkins"
 licence = "MIT"

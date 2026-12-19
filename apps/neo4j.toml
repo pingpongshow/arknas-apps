@@ -1,6 +1,6 @@
 title = "Neo4j"
 kind = "Server"
-about = "A database of things and the links between them, with a web page to look at them as a graph."
+about = "A database of things and the links between them, with a web page to look at them as a graph. Instead of tables, data is stored as nodes and relationships and queried with the Cypher language. It suits data that is mostly about connections, such as networks, family trees or recommendations, and many programs use it as their back end."
 note = "Sign in to its page as neo4j with the password below."
 show = ["NEO4J_AUTH"]
 maker = "Neo4j"

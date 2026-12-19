@@ -1,6 +1,6 @@
 title = "mitmproxy"
 kind = "Server"
-about = "A proxy that shows, and lets you change, the web traffic of devices and programs that use it, including HTTPS, on a web page."
+about = "A proxy that shows, and lets you change, the web traffic of devices and programs that use it, including HTTPS, on a web page. It handles HTTP/1, HTTP/2 and WebSockets. Useful for finding out what an app or smart device sends, or for debugging your own web programs."
 note = "Set a device's proxy to port 8171 of the server, then open mitm.it on that device to install the certificate. The web page asks for the password made up for you."
 show = ["WEB_PASSWORD"]
 maker = "mitmproxy"

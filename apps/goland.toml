@@ -1,6 +1,6 @@
 title = "GoLand"
 kind = "Server"
-about = "JetBrains GoLand, the IDE for Go with JavaScript, TypeScript and database tools, shown as its own window in the browser."
+about = "JetBrains GoLand, the IDE for Go with JavaScript, TypeScript and database tools, shown as its own window in the browser. Besides Go it supports Node.js, SQL, Docker, Kubernetes and Terraform. Running it on the server lets you code from any computer with your projects kept in one place."
 note = "Needs a paid JetBrains licence after its trial. Its page has no password; set one below, or only use it at home."
 maker = "JetBrains"
 packer = "binhex"

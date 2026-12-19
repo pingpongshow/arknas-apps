@@ -1,6 +1,6 @@
 title = "nexcrate"
 kind = "Downloads"
-about = "Films, series and music in one app that does the work of Radarr, Sonarr and Lidarr: several versions per title, profiles with TRaSH Guides rules, indexers and download clients."
+about = "Films, series and music in one app that does the work of Radarr, Sonarr and Lidarr: several versions per title, profiles with TRaSH Guides rules, indexers and download clients. A film or show can have a Full HD and a 4K version side by side without a second copy of the app. Profiles can be built from simple questions or read from an existing Radarr or Sonarr."
 note = "Make the account right after the first start: until it exists, whoever reaches the page first can claim it. Mount downloads and media under one folder so hardlinks work."
 maker = "DerKezorm"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "OpenFault"
 kind = "Server"
-about = "A Sentry-compatible error tracker in one small container with SQLite: keep your Sentry SDK and change the DSN; issues, releases, alerts and an MCP server for coding agents."
+about = "A Sentry-compatible error tracker in one small container: keep your Sentry SDK and change the DSN. Errors from your apps show up as live issues, with releases, breadcrumbs and alerts. An MCP server lets coding agents read and sort issues too. It is in early development."
 note = "A setup wizard makes the owner and first project; the setup token is in its log."
 maker = "OpenFault"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "LiftTrace"
 kind = "Home"
-about = "A weightlifting tracker: log workouts, sets and personal records, follow programs and see progress charts, in the browser or its Android app."
+about = "A weightlifting tracker: log workouts, sets and personal records, follow programs and see progress charts, in the browser or its Android app. Everything stays on your own server, with no outside accounts, telemetry or subscriptions. The browser version can be added to a phone's home screen."
 note = "Make the first account on its page."
 maker = "TraceApps"
 licence = "AGPL-3.0"

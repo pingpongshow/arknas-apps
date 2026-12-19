@@ -1,6 +1,6 @@
 title = "RPCS3"
 kind = "Games"
-about = "RPCS3, an emulator for PlayStation 3 games you own, in a window in the browser."
+about = "RPCS3, an emulator for PlayStation 3 games you own, in a window in the browser. It is the free and open PS3 emulator, and many games run well in it; the project keeps a list of which games work. Play from any computer on your network without installing it there."
 note = "Its page is at https, with its own certificate, and has no password unless set below. It needs the PS3 system software from Sony, installed in it at first start."
 maker = "RPCS3"
 packer = "LinuxServer.io"

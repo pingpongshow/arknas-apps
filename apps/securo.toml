@@ -1,6 +1,6 @@
 title = "Securo"
 kind = "Home"
-about = "A personal and small-business finance manager: accounts, budgets, goals, reports and bank sync, with its database inside the same container."
+about = "A personal and small-business finance manager: accounts, budgets, goals, reports and bank sync, with its database inside the same container. Keep track of what comes in and goes out across all your accounts in one place. It is free, with no telemetry, no ads and no paid tier, and your data stays on your server."
 note = "The first start sets up the database and takes about a minute. Make your account, then set Registration to false. Set its address to the one you open it by."
 maker = "Securo"
 packer = "junkerderprovinz"

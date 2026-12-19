@@ -1,6 +1,6 @@
 title = "ChatGPT Community"
 kind = "Server"
-about = "The community Linux build of the ChatGPT desktop app (codex-desktop-linux), shown as a window in the browser."
+about = "The community Linux build of the ChatGPT desktop app (codex-desktop-linux), shown as a window in the browser. It lets you use the desktop app from any computer without a full remote desktop. It is not a local AI model: it needs an internet connection and an eligible ChatGPT account, whose limits still apply. It is an unofficial project, not made by OpenAI."
 note = "Unofficial: not made by OpenAI. Signs in to your ChatGPT account. Its page is at https, with its own certificate."
 maker = "ilysenko"
 packer = "jeffreymooiweer"

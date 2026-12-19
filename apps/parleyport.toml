@@ -1,6 +1,6 @@
 title = "ParleyPort"
 kind = "Server"
-about = "Your own relay for apps that pair their instances, such as its Obsidian plugin: instances on different networks meet there, and it passes on end-to-end encrypted messages and files it cannot read."
+about = "Your own relay for apps that pair their instances, such as its Obsidian plugin: instances on different networks meet there, and it passes on end-to-end encrypted messages and files it cannot read. Both sides dial out to it, so neither needs to be reachable. It keeps no accounts and stores nothing, and it can keep an Obsidian vault in sync across your devices."
 note = "Put it behind a reverse proxy with HTTPS and WebSockets for /relay/connect, /relay/bridge and /relay/ygg, and set its public address below. It keeps no accounts and no database."
 maker = "junkerderprovinz"
 licence = "AGPL-3.0"

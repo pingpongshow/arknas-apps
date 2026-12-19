@@ -1,6 +1,6 @@
 title = "Tube Archivist"
 kind = "Media"
-about = "Downloads YouTube channels and playlists you follow, with their metadata, and lets you search and watch them on its page."
+about = "Downloads YouTube channels and playlists you follow, with their metadata, and lets you search and watch them on its page. It indexes every video so you can find one quickly in a large collection, and it remembers which videos you have watched. Everything plays offline from your server."
 note = "It is three containers that belong together: Tube Archivist, Elasticsearch and a cache. Sign in as tubearchivist with the password from this group's settings (ADMIN_PASSWORD). The first start takes a few minutes."
 show = ["ADMIN_PASSWORD"]
 maker = "Tube Archivist"

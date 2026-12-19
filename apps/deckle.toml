@@ -1,6 +1,6 @@
 title = "Deckle"
 kind = "Media"
-about = "A morning newspaper for your e-reader, made on your server: local news and weather, your RSS feeds and saved articles, set as a real paper with a front page, sections and a puzzle, and emailed to your Kindle."
+about = "A morning newspaper for your e-reader, made on your server: local news and weather, your RSS feeds and saved articles, set as a real paper with a front page, sections and a puzzle, and emailed to your Kindle. It is built fresh every morning and waits on the reader before you get up. Kobo, PocketBook and reMarkable readers can get the paper too."
 note = "Set the web password below; without it the page stays off and only the morning paper runs. A Kindle gets the paper by email; book conversion needs the desktop app."
 maker = "CasaVargas"
 licence = "GPL-3.0"

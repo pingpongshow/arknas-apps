@@ -1,6 +1,6 @@
 title = "nextrmnl"
 kind = "Server"
-about = "SSH and SFTP in the browser: a terminal, file transfer, a password vault per account and host key checks, with OpenID Connect sign-in."
+about = "SSH and SFTP in the browser: a terminal, file transfer, a password vault per account and host key checks, with OpenID Connect sign-in. Sessions keep running when the tab is closed or the network drops, and copy and paste work as in PuTTY. Jump hosts and tabs for several sessions are supported."
 note = "The first visit makes the operator account; the others come by invitation link. It holds the keys to your machines: reach it from outside only through HTTPS, which paste by right click also needs."
 maker = "DerKezorm"
 licence = "AGPL-3.0"

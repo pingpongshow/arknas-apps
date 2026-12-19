@@ -1,6 +1,6 @@
 title = "QuickDrop"
 kind = "Files"
-about = "Shares files and pasted text by link without accounts, with passwords, expiry, encryption at rest and short links, run from an admin page."
+about = "Shares files and pasted text by link without accounts, with passwords, expiry, encryption at rest and short links, run from an admin page. Large uploads are sent in pieces so they survive a weak connection, and settings changed in the admin page apply without a restart. It works as a file drop, a pastebin and a link shortener in one."
 note = "The first visit asks for the admin password."
 maker = "RoastSlav"
 licence = "MIT"

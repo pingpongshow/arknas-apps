@@ -1,6 +1,6 @@
 title = "Backblaze Personal Backup"
 kind = "Files"
-about = "Runs the Windows Backblaze Personal Backup client under Wine, shown in the browser, to back up server folders to Backblaze's cloud."
+about = "Runs the Windows Backblaze Personal Backup client under Wine, shown in the browser, to back up server folders to Backblaze's cloud. Backblaze Personal offers unlimited backup for one computer at a fixed price, and this lets the server use it. It is a community project, not made by Backblaze."
 note = "Needs a Backblaze Personal account. Each folder mounted as /drive_d to /drive_z shows up as a drive letter."
 maker = "Backblaze"
 packer = "JonathanTreffler"

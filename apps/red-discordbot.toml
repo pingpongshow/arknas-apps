@@ -1,6 +1,6 @@
 title = "Red-DiscordBot"
 kind = "Server"
-about = "A Discord bot that does many jobs through cogs: moderation, music, trivia, custom commands and many more from the community."
+about = "A Discord bot that does many jobs through cogs: moderation, music, trivia, custom commands and many more from the community. You add or remove features while it runs, so one bot can fit what your server needs. It updates itself to the newest release at each restart."
 note = "Create a bot account in Discord's developer portal and put its token here."
 maker = "Cog Creators"
 packer = "PhasecoreX"

@@ -1,6 +1,6 @@
 title = "nextasks"
 kind = "Home"
-about = "Tasks for families and small groups: shared spaces, lists and columns, Markdown notes, and reminders by mail or in the browser."
+about = "Tasks for families and small groups: shared spaces, lists and columns, Markdown notes, and reminders by mail or in the browser. Tasks can have due dates, repeats, priorities, tags and subtasks and be given to one or more people. A today view gathers the coming week from every space, and a review shows what got done over the year."
 note = "The first account made is the operator; it needs the setup code below, or the one in its log."
 show = ["NEXTASKS_SETUP_TOKEN"]
 maker = "DerKezorm"

@@ -1,6 +1,6 @@
 title = "CloudGate"
 kind = "Server"
-about = "Puts services on the internet through Cloudflare Tunnels, even with no public IP or open ports (CGNAT, DS-Lite, mobile internet): create tunnels and add hosts from a web page."
+about = "Puts services on the internet through Cloudflare Tunnels, even with no public IP or open ports (CGNAT, DS-Lite, mobile internet): create tunnels and add hosts from a web page. It replaces the command-line steps of a tunnel with a few clicks, for apps such as Immich, Nextcloud, Jellyfin or Home Assistant. It can also use playit.gg tunnels, which suit game servers."
 note = "Needs a Cloudflare account and API token. Make the admin account on its page within 30 minutes of the first start."
 maker = "Elias02345"
 licence = "MIT"

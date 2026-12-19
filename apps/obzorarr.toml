@@ -1,6 +1,6 @@
 title = "Obzorarr"
 kind = "Media"
-about = "A yearly review of Plex viewing, like a music service's year in review: syncs watch history and shows each user's statistics as an animated slideshow."
+about = "A yearly review of Plex viewing, like a music service's year in review. It syncs watch history from your Plex server and shows each user's statistics as an animated slideshow. Owners can share each person's review with them. The project is being rewritten, and older releases stay available."
 note = "Its master key encrypts what it stores; keep it."
 maker = "engels74"
 licence = "AGPL-3.0"

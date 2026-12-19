@@ -1,6 +1,6 @@
 title = "PosterPilot"
 kind = "Media"
-about = "Manages artwork for Plex, Jellyfin and Emby: browse your library, find covers on MediUX, Fanart.tv, TMDB and ThePosterDB, and apply them or export them for Kometa."
+about = "Manages artwork for Plex, Jellyfin and Emby: browse your library, find covers on MediUX, Fanart.tv, TMDB and ThePosterDB, and apply them or export them for Kometa. It matches each title to TMDB and shows details such as backdrops, logos, ratings and cast while you choose. Its pages come in several languages."
 note = "Needs a TMDB key. The Plex token can come from the in-app Plex sign-in."
 maker = "diegopeixoto"
 licence = "MIT"

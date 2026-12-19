@@ -1,6 +1,6 @@
 title = "FlareSolverr"
 kind = "Downloads"
-about = "Opens pages that ask a browser for a check first, on behalf of Prowlarr and others."
+about = "Opens pages that ask a browser for a check first, on behalf of Prowlarr and others. It solves Cloudflare and DDoS-GUARD challenges in a real Chrome browser and hands the page and its cookies back to the asking program. Each request starts a browser, so it uses a fair amount of memory when busy."
 note = "It has no page of its own. In Prowlarr, add it under Settings, Indexers, with the address http://the-server:8191."
 maker = "FlareSolverr"
 licence = "MIT"

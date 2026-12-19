@@ -1,6 +1,6 @@
 title = "24seven"
 kind = "Home"
-about = "A calendar and task planner for a household or team: drag to book, agenda with tasks, shared calendars, email invitations and reminders, CalDAV and an Android app."
+about = "A calendar and task planner for a household or team: drag to book, agenda with tasks, shared calendars, email invitations and reminders, CalDAV and an Android app. Recurring appointments can be moved one at a time or as a series, and each keeps its own time zone. The Android app keeps the agenda with you, even offline."
 note = "Register the first account straight away: it is the admin and activates everyone after it. Set Disable sign-up to true afterwards to close sign-up."
 maker = "Richy1989"
 licence = "MIT"

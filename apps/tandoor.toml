@@ -1,6 +1,6 @@
 title = "Tandoor Recipes"
 kind = "Home"
-about = "Keeps your recipes, plans meals and makes shopping lists, shared with the household."
+about = "Keeps your recipes, plans meals and makes shopping lists, shared with the household. Recipes can be imported from websites, gathered into cookbooks, tagged and found with a full-text search. Meal plans feed the shopping list, and AI can help read recipe images or find nutrition facts. Family and friends can share and work on recipes together."
 note = "It is two containers that belong together: Tandoor and its database. The first visit to its page makes the administrator."
 maker = "Tandoor"
 licence = "AGPL-3.0 with Commons Clause"

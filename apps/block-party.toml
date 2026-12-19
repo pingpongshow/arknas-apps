@@ -1,6 +1,6 @@
 title = "Block Party"
 kind = "Games"
-about = "Runs the family's game servers at home (Minecraft Bedrock, Minecraft Java with Paper, Fabric, Forge or modpacks, and Hytale) from one web panel, with backups, updates and Xbox, PlayStation and Switch joining."
+about = "Runs the family's game servers at home (Minecraft Bedrock, Minecraft Java with Paper, Fabric, Forge or modpacks, and Hytale) from one web panel, with backups, updates and Xbox, PlayStation and Switch joining. From the panel, which also works on phones, you can add a server, start and stop it, watch its live console and see who is online. Servers restart after a crash and come back after a reboot. A small built-in name server lets consoles find the servers without extra apps."
 note = "It gets an address of its own at home, because consoles look for its name server on port 53 and every game server needs its own ports. Its page makes its own certificate, so the browser warns once. Make the owner account with the setup code from its log. Game files download when you add a server."
 maker = "ScottSchneck"
 licence = "GPL-3.0"

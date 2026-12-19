@@ -1,6 +1,6 @@
 title = "Popcorn"
 kind = "Media"
-about = "Turns your Plex film library into old-style cable TV: genre and holiday channels with 24-hour schedules in a TV guide."
+about = "Turns your Plex film library into old-style cable TV: genre and holiday channels with 24-hour schedules in a TV guide. Instead of scrolling long lists you see what is on right now, with an info pop-up for each film. It helps with movie nights and with finding forgotten films, and supports kid-friendly schedules and your own themes."
 note = "Sign in as admin with the password admin and change it at once. The Plex address and token can also be set later under Admin, Settings."
 maker = "netpersona"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Mysterium node"
 kind = "Server"
-about = "A node of the Mysterium decentralised VPN: other people's VPN, scraping and data-transfer traffic goes out through your connection, and you are paid in MYST tokens."
+about = "A node of the Mysterium decentralised VPN: other people's VPN, scraping and data-transfer traffic goes out through your connection, and you are paid in MYST tokens. The node uses WireGuard to carry that traffic and has a page for settings and payouts. Think about what others may do through your connection before you run it."
 note = "Shares your internet connection with the vendor's paying customers. Uses host networking, which its docs need. It runs only after you type --agreed-terms-and-conditions in Accept terms, which accepts Mysterium's terms and conditions. Open its page to set a password and set up payouts."
 maker = "Mysterium Network"
 licence = "GPL-3.0"

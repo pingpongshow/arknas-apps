@@ -1,6 +1,6 @@
 title = "CloudBeaver"
 kind = "Server"
-about = "Looks into and edits databases in the browser: PostgreSQL, MySQL, MariaDB, SQLite and many more."
+about = "Looks into and edits databases in the browser: PostgreSQL, MySQL, MariaDB, SQLite and many more. It is the web edition of the DBeaver database tool, with a table editor, an SQL editor and a view of each database's structure. Several people can use it, each with their own saved connections, which makes it handy when you run databases for other apps."
 note = "The first visit to its page sets it up with an administrator."
 maker = "DBeaver"
 licence = "Apache-2.0"

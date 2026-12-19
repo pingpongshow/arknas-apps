@@ -1,6 +1,6 @@
 title = "Tautulli"
 kind = "Media"
-about = "Shows who watches what on Plex, keeps a history of it, and sends messages about it."
+about = "Shows who watches what on Plex, keeps a history of it, and sends messages about it. Its home page lists top statistics and current streams, and the full watch history can be searched and filtered per user, film or show. Notifications for new streams and recently added media can be shaped as you like and sent to many services."
 maker = "Tautulli"
 packer = "LinuxServer.io"
 licence = "GPL-3.0"

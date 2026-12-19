@@ -1,6 +1,6 @@
 title = "LibreChat"
 kind = "Server"
-about = "A chat page for many AI models in one place: OpenAI, Anthropic, Google, Mistral, OpenRouter, local Ollama and other OpenAI-compatible servers, with agents, files, search over chats, presets and several users."
+about = "A chat page for many AI models in one place: OpenAI, Anthropic, Google, Mistral, OpenRouter, local Ollama and other OpenAI-compatible servers. It has agents with tools and MCP, file uploads, projects with shared instructions, search over past chats and presets. Several users can share it, each with their own chats and settings."
 note = "It is three containers that belong together: LibreChat, its database and its search engine. Make your account at the first visit; each user enters their own API keys, or put shared keys and custom servers into its settings. Turn off sign-ups in ALLOW_REGISTRATION once your accounts are made."
 maker = "Danny Avila"
 licence = "MIT"

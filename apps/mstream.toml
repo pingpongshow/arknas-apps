@@ -1,6 +1,6 @@
 title = "mStream"
 kind = "Media"
-about = "Plays your music collection in the browser and its apps, with playlists, sharing and downloads."
+about = "Plays your music collection in the browser and its apps, with playlists, sharing and downloads. It has a quick-connect option that links the server and apps without port forwarding or certificates. Users can also get music recommendations from other mStream users over a peer-to-peer network."
 note = "Set a user and password on its admin page; until then anyone at home can use it."
 maker = "mStream"
 packer = "LinuxServer.io"

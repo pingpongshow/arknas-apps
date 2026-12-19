@@ -1,6 +1,6 @@
 title = "Chevereto"
 kind = "Media"
-about = "Host and share images and videos: uploads by drag and drop or URL, albums, users, embed codes and direct links, like your own Imgur."
+about = "Host and share images and videos: uploads by drag and drop or URL, albums, users, embed codes and direct links, like your own Imgur. Media can be sorted into albums, categories and tags. It can run as a private gallery or a public sharing site with its own rules. This is the free edition; paid editions add more features."
 note = "It is four containers that belong together: Chevereto, its database, a cache and a setup step. Make the administrator at the first visit. This is the free edition; paid editions add more features."
 maker = "Chevereto"
 licence = "AGPL-3.0"

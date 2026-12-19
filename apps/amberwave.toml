@@ -1,6 +1,6 @@
 title = "Amberwave"
 kind = "Media"
-about = "A music server for people who care about their collection and its sound: MusicBrainz-based library, web player, and Windows and phone clients."
+about = "A music server for people who care about their collection and its sound: MusicBrainz-based library, web player, and Windows and phone clients. Metadata comes from MusicBrainz, with credits down to producers and session musicians. At home it plays the original files bit-perfect, on the go it streams, and every device can remote-control the others."
 note = "Beta. Some pages are in German. Its music folder is read-only until you allow writing in its settings."
 show = ["ADMIN_PASSWORT"]
 maker = "lfrank95"

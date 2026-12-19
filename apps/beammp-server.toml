@@ -1,6 +1,6 @@
 title = "BeamMP server"
 kind = "Games"
-about = "A server for BeamMP, the multiplayer mod for BeamNG.drive, so friends can drive together."
+about = "A server for BeamMP, the multiplayer mod for BeamNG.drive, so friends can drive together. Players with the BeamMP launcher join it to share maps and drive in the same world. The server is downloaded at first start and updated on each restart, and its console is shown on a web page. It needs a free key from the BeamMP site."
 note = "Get an auth key at beammp.com/keymaster and put it in ServerConfig.toml among its game files, then restart it. The server is downloaded at the first start. Its console is on the web page."
 maker = "BeamMP"
 packer = "ich777"

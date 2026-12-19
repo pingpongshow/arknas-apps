@@ -1,6 +1,6 @@
 title = "Reclaimerr"
 kind = "Media"
-about = "Frees disk space on Jellyfin, Plex and Emby: scans libraries against your rules, handles protection and deletion requests with approvals, and deletes or moves through Radarr and Sonarr on a schedule."
+about = "Frees disk space on Jellyfin, Plex and Emby: scans libraries against your rules, handles protection and deletion requests with approvals, and deletes or moves through Radarr and Sonarr on a schedule. Users can ask for items to be kept, and pending requests are respected. Instead of deleting, it can move items elsewhere."
 note = "Open its page and connect a media server. Check the task schedule before turning on deletion. Give it the library at the same path your media server uses."
 maker = "jessielw"
 licence = "GPL-3.0"

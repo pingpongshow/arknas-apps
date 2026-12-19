@@ -1,6 +1,6 @@
 title = "AirVault"
 kind = "Files"
-about = "Backs up iPhones to your server over Wi-Fi or USB, with incremental, versioned backups: pair the phone once over USB, then it backs up by itself."
+about = "Backs up iPhones to your server over Wi-Fi or USB, with incremental, versioned backups: pair the phone once over USB, then it backs up by itself. Backups are kept as deduplicated restore points that can go back to the phone or be downloaded in the format Finder uses. You can browse photos, messages, notes and contacts in a backup without restoring it. It works for iPads too."
 note = "Uses host networking, which its docs need for finding iPhones on Wi-Fi; its page is on port 32298. Sign in as airvault."
 maker = "wizier"
 licence = "GPL-3.0"

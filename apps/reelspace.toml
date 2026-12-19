@@ -1,6 +1,6 @@
 title = "ReelSpace"
 kind = "Media"
-about = "Shows where the space in your media library goes: which movies, shows, libraries, resolutions and codecs take the most, with trends and cleanup ideas."
+about = "Shows where the space in your media library goes: which movies, shows, libraries, resolutions and codecs take the most, with trends and cleanup ideas. It also points out duplicates and can count the space used by your downloads. It only reads your files and never deletes, moves or changes them."
 note = "Its folders are read-only. Sign-in is off unless Built-in sign-in is true."
 maker = "BGriffin63"
 licence = "MIT"

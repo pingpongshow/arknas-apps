@@ -1,6 +1,6 @@
 title = "Monica"
 kind = "Home"
-about = "Remembers the people in your life: birthdays, talks, gifts, family and what you want to ask them next time."
+about = "Remembers the people in your life: birthdays, talks, gifts, family and what you want to ask them next time. It works like a personal address book with notes, a kind of CRM for friends and family instead of customers. Helpful for anyone who finds it hard to keep track of details about the people they care about."
 note = "It is two containers that belong together: Monica and its database. Register the first account at its page."
 maker = "Monica"
 licence = "AGPL-3.0"

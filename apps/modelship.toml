@@ -1,6 +1,6 @@
 title = "Modelship"
 kind = "Server"
-about = "OpenAI-compatible inference for your whole AI stack: language models with tool calling, embeddings, speech-to-text, text-to-speech and images, on CPU."
+about = "OpenAI-compatible inference for your whole AI stack: language models with tool calling, embeddings, speech-to-text, text-to-speech and images, on CPU. Programs and agents that already talk to OpenAI only need a new base address to use it. It keeps conversation state on the server, can call MCP servers for you and has experimental live voice sessions built from your own speech and chat models."
 note = "Put a models.yaml in its config folder to choose models."
 maker = "modelship-ai"
 licence = "Apache-2.0"

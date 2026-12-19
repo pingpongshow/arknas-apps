@@ -1,6 +1,6 @@
 title = "Skyrim Together Reborn server"
 kind = "Games"
-about = "A server for Skyrim Together Reborn, the mod that lets friends play Skyrim Special Edition together."
+about = "A server for Skyrim Together Reborn, the mod that lets friends play Skyrim Special Edition together. Run your own server so your group plays in one shared world. Every player needs the mod, which comes from its Nexus page."
 note = "Change the server in config/STServer.ini, then restart it. Players need the mod."
 maker = "Tilted Phoques"
 licence = "GPL-3.0"

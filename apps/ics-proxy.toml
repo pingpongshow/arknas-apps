@@ -1,6 +1,6 @@
 title = "ics-proxy"
 kind = "Home"
-about = "A calendar proxy: gives a calendar feed a stable address while the address it points to can be changed."
+about = "A calendar proxy: gives a calendar feed a stable address while the address it points to can be changed. You subscribe to it once on every phone and computer, and when the real feed moves, as school timetables often do each term, you change it in one place. Your devices keep the same address and simply get the new calendar."
 maker = "13hannes11"
 licence = "GPL-3.0"
 source = "https://github.com/13hannes11/ics-proxy"

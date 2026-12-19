@@ -1,6 +1,6 @@
 title = "DumbDrop"
 kind = "Files"
-about = "A page to drop files onto: drag them in and they land in a folder on the server, with an optional PIN."
+about = "A page to drop files onto: drag them in and they land in a folder on the server, with an optional PIN. There are no accounts and no extra storage layers, just an easy way to get files from any device onto the server. Good for sharing a quick upload page with family or guests."
 note = "Set a PIN below unless only people at home can reach it."
 maker = "DumbWare"
 licence = "GPL-3.0"

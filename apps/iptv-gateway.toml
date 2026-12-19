@@ -1,6 +1,6 @@
 title = "IPTV Gateway"
 kind = "Media"
-about = "Merges Xtream Codes and M3U IPTV sources into bouquets with their own logins, and serves them as Xtream, M3U, XMLTV and an HDHomeRun tuner for Plex to every box in the house."
+about = "Merges Xtream Codes and M3U IPTV sources into bouquets with their own logins, and serves them as Xtream, M3U, XMLTV and an HDHomeRun tuner for Plex to every box in the house. You rename, group, number and sort channels in the browser, and only guide data for chosen channels is passed on. Video normally goes straight from the provider; an optional proxy can relay it."
 note = "Needs IPTV sources of your own. Set an admin password; without one the admin page is open."
 maker = "IPTV Gateway"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "GoatCounter"
 kind = "Server"
-about = "Web analytics without tracking people: counts visits to your websites, with referrers, browsers, screen sizes and locations."
+about = "Web analytics without tracking people: counts visits to your websites, with referrers, browsers, screen sizes and locations. It uses no unique identifiers, so it does not need a consent banner under GDPR. A light alternative to Google Analytics or Matomo for personal sites and small projects."
 note = "The first visit runs a wizard to make the first site and account."
 maker = "Martin Tournoij"
 licence = "EUPL-1.2 (slightly changed)"

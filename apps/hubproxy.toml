@@ -1,6 +1,6 @@
 title = "HubProxy"
 kind = "Server"
-about = "A proxy and cache for GitHub downloads and Docker image registries, useful where those sites are slow or blocked. Its pages are in Chinese."
+about = "A proxy and cache for GitHub downloads and Docker image registries, useful where those sites are slow or blocked. Its pages are in Chinese. It also speeds up Hugging Face model downloads, can search Docker Hub and pack images into offline files. Rate limits and allow and block lists keep it from being misused."
 note = "Keep it on your home network or behind your own HTTPS proxy."
 maker = "sky22333"
 licence = "MIT"

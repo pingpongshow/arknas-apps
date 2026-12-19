@@ -1,6 +1,6 @@
 title = "InvoiceShelf"
 kind = "Home"
-about = "Invoices, estimates, payments and expenses for a small business or freelancer, with customers, recurring invoices and PDFs."
+about = "Invoices, estimates, payments and expenses for a small business or freelancer, with customers, recurring invoices and PDFs. It shows what each customer still owes and makes tax and business reports. Customers get a portal for their invoices and payment history, and you can run several companies with team members."
 note = "Its first visit runs a setup that makes the administrator; choose SQLite there. The address below must be the one you open it with."
 maker = "InvoiceShelf"
 licence = "AGPL-3.0"

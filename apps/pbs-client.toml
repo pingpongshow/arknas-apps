@@ -1,6 +1,6 @@
 title = "Proxmox Backup client"
 kind = "Server"
-about = "Backs up folders to a Proxmox Backup Server on a schedule, encrypted by default, with the Proxmox Backup client."
+about = "Backs up folders to a Proxmox Backup Server on a schedule, encrypted by default, with the Proxmox Backup client. Each mounted folder becomes its own archive, and the server keeps only the changed chunks, so later backups are quick and small. Helper commands inside the container cover tasks such as listing and restoring backups."
 note = "Each folder under /backups is backed up as its own archive. Keep the encryption keys in its settings folder safe: without them the backups cannot be restored."
 maker = "Proxmox"
 packer = "Aterfax"

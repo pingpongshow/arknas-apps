@@ -1,6 +1,6 @@
 title = "Byparr"
 kind = "Downloads"
-about = "Opens pages behind browser checks with a real browser and hands the result back, with the same requests FlareSolverr takes, for Prowlarr and Jackett."
+about = "Opens pages behind browser checks with a real browser and hands the result back, with the same requests FlareSolverr takes, for Prowlarr and Jackett. Indexers that sit behind Cloudflare or similar checks can then be searched as usual. It is a drop-in replacement for FlareSolverr. It raises the chance of getting through but cannot pass every check."
 note = "It has no page of its own; in Prowlarr add it as a FlareSolverr proxy at port 8191. It doesn't pass every check."
 maker = "Byparr"
 licence = "GPL-3.0"

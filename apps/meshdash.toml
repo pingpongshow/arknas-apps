@@ -1,6 +1,6 @@
 title = "MeshDash"
 kind = "Home"
-about = "A dashboard for Meshtastic mesh radio networks: nodes on a map, messages, telemetry and plugins, connected to your radio over TCP, serial or MQTT."
+about = "A dashboard for Meshtastic mesh radio networks: nodes on a map, messages, telemetry and plugins, connected to your radio over TCP, serial or MQTT. The page updates live as packets arrive. A large REST API lets you build automations and link it with other tools, and everything stays on your network."
 note = "It downloads and installs the newest MeshDash at every start, so it needs the internet. Finish the setup at /setup on its page."
 maker = "ruspea"
 licence = "GPL-3.0"

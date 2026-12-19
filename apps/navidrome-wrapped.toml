@@ -1,6 +1,6 @@
 title = "Navidrome Wrapped"
 kind = "Media"
-about = "A year-in-music recap from your ListenBrainz or Last.fm history and your Navidrome server, built per month and per year with a generated design."
+about = "A year-in-music recap from your ListenBrainz or Last.fm history and your Navidrome server, built per month and per year with a generated design. Animated slides show minutes listened, top artists, songs, albums and genres, new discoveries, streaks and your busiest times. It is like Spotify Wrapped, but made from your own listening."
 note = "Needs a ListenBrainz or Last.fm account."
 maker = "Quinta0"
 licence = "GPL-3.0"

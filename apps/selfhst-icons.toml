@@ -1,6 +1,6 @@
 title = "selfh.st icons"
 kind = "Server"
-about = "Serves the selfh.st collection of app logos and icons over HTTP for dashboards, fetched from its CDN or from your own folders, with colour variants."
+about = "Serves the selfh.st collection of app logos and icons over HTTP for dashboards, fetched from its CDN or from your own folders, with colour variants. Icons can be recoloured by giving a hex colour code. Dashboards can then load the icons for your apps from your own server."
 maker = "selfh.st"
 licence = "MIT"
 source = "https://github.com/selfhst/icons-server"

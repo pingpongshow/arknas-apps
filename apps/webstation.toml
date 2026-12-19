@@ -1,6 +1,6 @@
 title = "Webstation"
 kind = "Games"
-about = "A light LXQt desktop made for running emulators, in the browser."
+about = "A light LXQt desktop made for running emulators, in the browser. It gives you a ready desktop on the server where you can install emulators and play your own games from any browser. Nothing has to be installed on the computer you play from."
 note = "Its page is at https, with its own certificate, and has no password unless set below. Emulators and games are your own to add."
 maker = "LinuxServer.io"
 packer = "LinuxServer.io"

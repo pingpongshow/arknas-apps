@@ -1,6 +1,6 @@
 title = "DDNS Updater"
 kind = "Server"
-about = "Keeps names at more than 50 DNS providers pointing to your home, and shows their state on a page."
+about = "Keeps names at more than 50 DNS providers pointing to your home, and shows their state on a page. It updates the A and AAAA records on a set interval whenever your public address changes. One setup can cover many names at different providers, such as Cloudflare, Duck DNS or Namecheap, which saves running a separate updater for each."
 note = "Write your names into config.json in its folder; its docs show one for each provider."
 maker = "DDNS Updater"
 licence = "MIT"

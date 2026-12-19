@@ -1,6 +1,6 @@
 title = "Deluge"
 kind = "Downloads"
-about = "Loads files with BitTorrent, with a web page and many plugins."
+about = "Loads files with BitTorrent, with a web page and many plugins. It runs as a background service, and the web page, desktop program or console can control it. Plugins add things like labels, scheduling and watching a folder for new torrents, and Sonarr and Radarr can send downloads to it."
 note = "The first password of its page is deluge. Change it in its settings."
 maker = "Deluge"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "DAKOSYS Overlay Only"
 kind = "Media"
-about = "Makes Kometa overlays and Trakt lists for Plex: anime episode types (filler, manga canon, anime canon), the airing status of shows, and file sizes, on a schedule."
+about = "Makes Kometa overlays and Trakt lists for Plex: anime episode types (filler, manga canon, anime canon), the airing status of shows, and file sizes, on a schedule. A dashboard shows the configuration, service state, logs and anime title mappings. It suits Plex owners who use Kometa and want that extra information on their posters."
 note = "Signs in to your Plex server, Trakt and TMDB; set it up once with its setup step (below), which asks for them. Its page has no sign-in and shows those settings, so it is only at 127.0.0.1:3121 on the server: reach it through an SSH tunnel. Add the overlay files it writes to your Kometa config. The project states no licence."
 finish = "Run its setup step \"Setup wizard\" and answer its questions; then add its overlay files to your Kometa config."
 maker = "sahara101 (overlay-only fork by cglatot)"

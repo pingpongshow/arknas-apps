@@ -1,6 +1,6 @@
 title = "Starbase 80"
 kind = "Server"
-about = "A simple, fast start page for your services and links, grouped in categories with icons, that follows the system's dark mode."
+about = "A simple, fast start page for your services and links, grouped in categories with icons, that follows the system's dark mode. It loads instantly and has no link to Docker itself, so any service or website can go on it. Everything is set in one JSON file, which keeps it easy to back up and change."
 note = "Its links are in config.json in its folder; it starts with one link to this server. Restart it after changing the file. Icons can be names from Dashboard Icons or selfh.st."
 maker = "Jordan Roher"
 licence = "MIT"

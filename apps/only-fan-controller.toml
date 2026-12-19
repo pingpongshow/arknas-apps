@@ -1,6 +1,6 @@
 title = "Only Fan Controller"
 kind = "Server"
-about = "Quiet fan control for Dell PowerEdge servers over iDRAC: fans stay low and step up only past temperature thresholds, with a dashboard and Home Assistant support."
+about = "Quiet fan control for Dell PowerEdge servers over iDRAC: fans stay low and step up only past temperature thresholds. It reads processor temperatures, and Nvidia card temperatures too, and waits before slowing down so fans do not keep changing speed. A dashboard shows temperatures and fan speeds, and Home Assistant can follow it."
 note = "Needs IPMI over LAN turned on in iDRAC. The dashboard is at /dashboard/."
 show = ["API_TOKEN"]
 maker = "sethpjohnson"

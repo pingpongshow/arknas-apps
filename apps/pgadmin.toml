@@ -1,6 +1,6 @@
 title = "pgAdmin"
 kind = "Server"
-about = "Manages PostgreSQL databases on a web page: tables, queries, users and backups."
+about = "Manages PostgreSQL databases on a web page: tables, queries, users and backups. A query tool with syntax colouring, a table data editor and graphical views of query plans help with daily work. It can connect to several PostgreSQL servers at once, for developers and anyone who keeps a database."
 show = ["PGADMIN_DEFAULT_PASSWORD"]
 maker = "pgAdmin"
 licence = "PostgreSQL Licence"

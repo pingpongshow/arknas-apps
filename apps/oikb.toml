@@ -1,6 +1,6 @@
 title = "oikb"
 kind = "Server"
-about = "Syncs local folders and other document sources into Open WebUI knowledge bases, with incremental and scheduled updates."
+about = "Syncs local folders and other document sources into Open WebUI knowledge bases, with incremental and scheduled updates. Besides folders it can read from places such as GitHub or Gitea repositories, Confluence, S3 buckets and Zotero. Only new and changed files are uploaded, so large collections stay current without sending everything again."
 note = "Needs Open WebUI and an API key from its account settings."
 maker = "Open WebUI"
 licence = "MIT"

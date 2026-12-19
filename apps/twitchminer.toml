@@ -1,6 +1,6 @@
 title = "TwitchMiner"
 kind = "Media"
-about = "Watches Twitch streams for you in the background to earn channel points, keep watch streaks, follow raids and claim drops."
+about = "Watches Twitch streams for you in the background to earn channel points, keep watch streaks, follow raids and claim drops. It waits for chosen streamers to go live and clicks the bonus button for you. Each drop is claimed only once, and all its data lives in one folder."
 note = "It signs in to your Twitch account; the sign-in is kept in its own folder. It has no page. Watching by a program may be against Twitch's terms."
 finish = "Open its log: it shows a code. Go to twitch.tv/activate, sign in and enter the code. It goes on by itself once that is done."
 maker = "Poag"

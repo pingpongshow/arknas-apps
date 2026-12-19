@@ -1,6 +1,6 @@
 title = "BOINC"
 kind = "Server"
-about = "Gives the server's spare computing time to science projects, such as climate, medicine and astronomy."
+about = "Gives the server's spare computing time to science projects, such as climate, medicine and astronomy. BOINC downloads small work units from the projects you join, crunches them when the processors are idle and sends the results back. You choose projects and limits with BOINC Manager on another computer. It turns an always-on server into a contribution to volunteer research."
 note = "It has no page. Control it with BOINC Manager on a computer, by this server's address and the password below. It can use all processors; limit it in BOINC Manager."
 show = ["BOINC_GUI_RPC_PASSWORD"]
 maker = "BOINC"

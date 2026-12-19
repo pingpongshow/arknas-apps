@@ -1,6 +1,6 @@
 title = "Plex Poster Set Helper"
 kind = "Media"
-about = "Browse the poster sets made by the MediUX and ThePosterDB communities for each film, show or collection in Plex, apply one with a click and keep sets in sync on a schedule."
+about = "Browse the poster sets made by the MediUX and ThePosterDB communities for each film, show or collection in Plex, apply one with a click and keep sets in sync on a schedule. Posters, season posters, episode title cards, backgrounds and collection art each land on the right item. Schedules keep art current as new episodes arrive."
 note = "Sign in with Plex under Settings, Plex, Account."
 maker = "molexxxx"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "defguard"
 kind = "Server"
-about = "A zero-trust WireGuard VPN with multi-factor authentication on every connection, plus an identity provider with OpenID Connect, LDAP sync and hardware keys."
+about = "A zero-trust WireGuard VPN with multi-factor authentication on every connection, plus an identity provider with OpenID Connect, LDAP sync and hardware keys. It brings VPN access, user accounts, sign-in and network access rules together in one place. Users get desktop and phone clients, and other apps can sign people in through it."
 note = "It is two containers that belong together: defguard and Postgres. Sign in as admin with the password chosen here. The VPN itself needs the defguard Gateway app. Its enterprise features have their own licence."
 show = ["ADMIN_PASSWORD"]
 maker = "defguard"

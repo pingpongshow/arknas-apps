@@ -1,6 +1,6 @@
 title = "MKVCleaver"
 kind = "Files"
-about = "Pulls tracks, chapters, attachments and timecodes out of MKV files in batches, in a window in the browser."
+about = "Pulls tracks, chapters, attachments and timecodes out of MKV files, in a window in the browser. MKVCleaver is a front end for the MKVToolNix tools and works on one file or on many at once in batch mode. Handy for getting subtitles or audio tracks out of a large video collection without a desktop computer."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "MKVCleaver"
 packer = "jlesage"

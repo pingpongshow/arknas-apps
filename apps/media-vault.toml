@@ -1,6 +1,6 @@
 title = "media-vault"
 kind = "Media"
-about = "Catalogues a physical media collection (video games, films, vinyl and CDs) with covers, ratings and descriptions, and searches second-hand marketplaces for deals."
+about = "Catalogues a physical media collection (video games, films, vinyl and CDs) with covers, ratings and descriptions, and searches second-hand marketplaces for deals. Details are fetched from IGDB, TMDB, Discogs or MusicBrainz, depending on the kind of item. Everything shows on one shelf you can browse, and the data stays on your server."
 note = "It is two containers that belong together: media-vault and Postgres. Change the login password after first sign-in."
 show = ["LOGIN_PASSWORD"]
 maker = "halvar20000"

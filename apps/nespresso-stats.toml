@@ -1,6 +1,6 @@
 title = "Nespresso Stats"
 kind = "Home"
-about = "Keeps track of your Nespresso capsules, Vertuo or Original: what you have, brew history and coffee stats, with optional counting from photos through a vision model."
+about = "Keeps track of your Nespresso capsules, Vertuo or Original: what you have, brew history and coffee stats, with optional counting from photos through a vision model. It starts with a catalogue of capsules and a stock-take of how many of each you own. It can take one off the count each time the machine brews a coffee."
 note = "Photo counting needs an OpenAI-compatible vision model, such as one in Ollama."
 maker = "avpnusr"
 licence = "GPL-3.0"

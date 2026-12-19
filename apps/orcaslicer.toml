@@ -1,6 +1,6 @@
 title = "OrcaSlicer"
 kind = "Files"
-about = "The OrcaSlicer 3D-printing slicer, in a window in the browser, to prepare models for Bambu, Prusa, Voron and other printers."
+about = "The OrcaSlicer 3D-printing slicer, in a window in the browser, to prepare models for Bambu, Prusa, Voron and other printers. It turns 3D models into print files, with ready printer profiles, smart supports and calibration tools. Models and profiles stay on the server, so you can slice from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "OrcaSlicer"
 packer = "LinuxServer.io"

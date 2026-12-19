@@ -1,6 +1,6 @@
 title = "McPanel"
 kind = "Games"
-about = "Runs Minecraft servers (Paper, Vanilla, Fabric and Bedrock) from one web panel: it downloads the server software and the right Java, with backups."
+about = "Runs Minecraft servers (Paper, Vanilla, Fabric and Bedrock) from one web panel: it downloads the server software and the right Java, with backups. Purpur, Forge and NeoForge are supported too, and Velocity can join servers into one network. Idle servers can sleep to free memory and wake when someone joins, and each server can have a public status page for players."
 note = "The first-time setup code is in the log; enter it on the panel to make your login. Servers use ports 25565-25575 (Java) and 19132-19141 (Bedrock)."
 maker = "Revise0592"
 licence = "MIT"

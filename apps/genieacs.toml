@@ -1,6 +1,6 @@
 title = "GenieACS"
 kind = "Server"
-about = "Manages routers, modems and other CPE devices over TR-069: see their settings, change them in bulk, push firmware, and run provisioning scripts."
+about = "Manages routers, modems and other CPE devices over TR-069: see their settings, change them in bulk, push firmware, and run provisioning scripts. GenieACS is an auto-configuration server, as used by internet providers, with a web console and an API. It runs with a MongoDB database beside it."
 note = "It is two containers that belong together: GenieACS and its database. The first visit runs a setup wizard that makes the admin login with the password admin; change it at once. Point your devices' ACS address at http://this-server:7547/."
 maker = "GenieACS"
 packer = "GeiserX"

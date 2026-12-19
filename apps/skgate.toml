@@ -1,6 +1,6 @@
 title = "skgate"
 kind = "Server"
-about = "An MCP proxy with OAuth: give it a GitHub repo or a remote MCP server and it builds, runs and serves it as an MCP endpoint behind OAuth for AI assistants."
+about = "An MCP proxy with OAuth: give it a GitHub repo or a remote MCP server and it builds, runs and serves it as an MCP endpoint behind OAuth for AI assistants. It runs many MCP servers at once, so you need no container for each. It can also put REST APIs behind OAuth and pass requests on to AI providers through one OpenAI-style API."
 note = "Needs an OpenID Connect provider for admin sign-in and a public HTTPS address."
 maker = "helv-io"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Lidarr"
 kind = "Downloads"
-about = "Keeps track of music and sorts it."
+about = "Keeps track of music and sorts it: follow your favourite artists, and it finds new albums through your Usenet and torrent indexers. It sends them to your download client, then renames and files them in your library. It can also swap files for better quality versions when they appear, and works with players such as Plex, Jellyfin and Navidrome."
 maker = "Lidarr"
 licence = "GPL-3.0"
 source = "https://github.com/Lidarr/Lidarr"

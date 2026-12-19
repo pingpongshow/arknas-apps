@@ -1,6 +1,6 @@
 title = "Marqius Kern"
 kind = "Files"
-about = "A PDF server that answers Gotenberg's API, so Paperless-ngx and other Gotenberg clients can convert HTML, Office files and Markdown to PDF and merge PDFs with it."
+about = "A PDF server that answers Gotenberg's API, so Paperless-ngx and other Gotenberg clients can use it without changes. It turns HTML pages, web addresses, Markdown, Word, Excel and PowerPoint files into PDFs, and can merge, split and stamp PDFs. Free for personal and open-source use with a Community key; business use needs a paid licence."
 note = "Free for personal and open-source use with a free Community key; business use needs a paid licence. No web page; point Gotenberg clients at http://this-server:3000."
 maker = "Marqius"
 licence = "Proprietary, free for personal use"

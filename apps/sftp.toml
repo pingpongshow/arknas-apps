@@ -1,6 +1,6 @@
 title = "SFTP Server"
 kind = "Files"
-about = "A hardened OpenSSH SFTP server: each account is jailed in its own folder, fail2ban bans password guessers, and an admin web page with two-factor sign-in manages accounts, keys and bans, with a file browser."
+about = "A hardened OpenSSH SFTP server: each account is jailed in its own folder, fail2ban bans password guessers, and an admin web page with two-factor sign-in manages accounts, keys and bans, with a file browser. There are no shells and no forwarding, only file transfer. Repeat offenders are banned for longer, and whole countries can be blocked."
 note = "SFTP listens on port 2223, as ArkNAS has port 22. At first start its log prints a one-time link to make the first admin on the web page (HTTPS with its own certificate, so the browser warns once). Make the account sftp (or rename the shared folder's path) so it can use the shared folder; accounts can also be lines in sshd/users.conf in its folder. It needs network admin rights for fail2ban's bans inside the container."
 maker = "MarkusMcNugen"
 licence = "MIT"

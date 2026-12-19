@@ -1,6 +1,6 @@
 title = "Damselfly"
 kind = "Media"
-about = "Manages a big photo collection by keywords: fast search, tagging, face and object recognition, a basket for export, and writing tags back to the files."
+about = "Manages a big photo collection by keywords: fast search, tagging, face and object recognition, a basket for export, and writing tags back to the files. It works on your existing folder structure and is styled loosely after Google Picasa. Tag a person once and it finds other photos in which they appear."
 note = "The first scan of a large library takes a while."
 maker = "Webreaper"
 licence = "GPL-3.0"

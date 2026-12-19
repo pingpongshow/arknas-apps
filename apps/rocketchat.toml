@@ -1,6 +1,6 @@
 title = "Rocket.Chat"
 kind = "Server"
-about = "Chat for teams and families, with channels, direct messages, calls and apps for phones and computers."
+about = "Chat for teams and families, with channels, direct messages, calls and apps for phones and computers. Messages stay on your own server, and it can be fitted to your needs with apps, integrations and bots. It is an open alternative to Slack or Microsoft Teams."
 note = "It is two containers that belong together: Rocket.Chat and its database. The first visit to its page sets it up. If you open it by another address than this server's, change Its address."
 maker = "Rocket.Chat"
 licence = "MIT"

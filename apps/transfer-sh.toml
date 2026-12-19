@@ -1,6 +1,6 @@
 title = "transfer.sh"
 kind = "Files"
-about = "Shares files from the command line or the browser: upload with curl and get a link to pass on."
+about = "Shares files from the command line or the browser: upload with curl and get a link to pass on. It is a simple way to move a file between computers or send it to a friend without a cloud service. Links expire after a set time."
 note = "Uploads are kept 14 days. Anyone who can reach it can upload; keep it on your own network or set a user and password."
 maker = "dutchcoders"
 licence = "MIT"

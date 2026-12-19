@@ -1,6 +1,6 @@
 title = "Prowlarr"
 kind = "Downloads"
-about = "Keeps the search services for Sonarr, Radarr and Lidarr in one place."
+about = "Keeps the search services for Sonarr, Radarr and Lidarr in one place. Add each torrent tracker or Usenet indexer once and it syncs them to Lidarr, Mylar3, Radarr, Readarr and Sonarr for you. Hundreds of trackers and any Newznab or Torznab source are supported, with history, statistics, health alerts, manual searches and per-indexer proxies."
 maker = "Prowlarr"
 licence = "GPL-3.0"
 source = "https://github.com/Prowlarr/Prowlarr"

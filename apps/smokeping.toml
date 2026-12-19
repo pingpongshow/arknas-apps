@@ -1,6 +1,6 @@
 title = "SmokePing"
 kind = "Server"
-about = "Measures over days how fast and how reliably hosts on the internet answer, and draws it."
+about = "Measures over days how fast and how reliably hosts on the internet answer, and draws it. The graphs show not only the delay but how much it varies and how many pings are lost. It can send alerts and copes with home connections whose address changes, so it helps prove a flaky line to your provider."
 maker = "SmokePing"
 packer = "LinuxServer.io"
 licence = "GPL-2.0"

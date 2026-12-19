@@ -1,6 +1,6 @@
 title = "QBDL.Web"
 kind = "Media"
-about = "Downloads music from Qobuz with your own subscription, as MP3 320 or FLAC up to 24-bit/192 kHz, with tags and covers, through a web page with accounts managed by an administrator."
+about = "Downloads music from Qobuz with your own subscription, as MP3 320 or FLAC up to 24-bit/192 kHz, with tags and covers, through a web page with accounts managed by an administrator. Albums, tracks, playlists, artists, labels and favourites can all be fetched. Each user has their own folder, quality and queue, and there is an Android app and an installable web app."
 note = "Signs in to your Qobuz account; needs a paid Qobuz subscription. Open its page to make the administrator."
 maker = "Corrosive35"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "DokuWiki"
 kind = "Server"
-about = "A simple wiki that keeps its pages as text files, with no database, for notes and manuals."
+about = "A simple wiki that keeps its pages as text files, with no database, for notes and manuals. Pages are written in an easy markup, keep a full history of changes, and can be protected with access rules. A large set of plugins and templates adds features and changes its look."
 note = "The first visit to /install.php sets it up."
 maker = "DokuWiki"
 packer = "LinuxServer.io"

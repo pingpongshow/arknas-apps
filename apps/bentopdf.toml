@@ -1,6 +1,6 @@
 title = "BentoPDF"
 kind = "Files"
-about = "Edits PDFs in the browser: merge, split, compress, convert, sign and OCR, without files leaving the browser."
+about = "Edits PDFs in the browser: merge, split, compress, convert, sign and OCR, without files leaving the browser. All processing happens on your own device, so documents are never uploaded to a server. It covers organising pages, editing, converting to and from PDF, and securing or shrinking files. It is a private replacement for online PDF tool sites."
 note = "Its page has no password."
 maker = "BentoPDF"
 licence = "AGPL-3.0"

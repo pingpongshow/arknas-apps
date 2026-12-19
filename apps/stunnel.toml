@@ -1,6 +1,6 @@
 title = "stunnel"
 kind = "Server"
-about = "Adds TLS to a program that has none: takes encrypted connections on one port and passes them on to another address, or the other way round as a client."
+about = "Adds TLS to a program that has none: takes encrypted connections on one port and passes them on to another address, or the other way round as a client. The programs themselves need no changes. It can use your own certificate and key or make a self-signed one, and a custom stunnel.conf can be used for more complex setups."
 note = "By default it takes DNS over TLS on port 853 and passes it to a name server. It makes a self-signed certificate for itself."
 maker = "dockur"
 licence = "MIT"

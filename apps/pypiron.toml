@@ -1,6 +1,6 @@
 title = "Pypiron"
 kind = "Server"
-about = "A PyPI server in one binary: hosts your private packages, mirrors an allowlist of public ones, proxies the rest of PyPI and checks packages for malware."
+about = "A PyPI server in one binary: hosts your private packages, mirrors an allowlist of public ones, proxies the rest of PyPI and checks packages for malware. It caches what you install so later installs are fast, has a web dashboard with package pages and search, and can keep files on local disk or cloud storage. It suits teams and home labs that use Python a lot."
 show = ["PYPIRON_ADMIN_PASS"]
 maker = "Blackthorn Interstellar"
 licence = "MIT"

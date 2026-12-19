@@ -1,6 +1,6 @@
 title = "Household Hub"
 kind = "Home"
-about = "Shared household money and time: bills, budgets, accounts, savings goals and debt payoff, a family calendar with reminders, and members with roles, with a Windows app."
+about = "Shared household money and time: bills, budgets, accounts, savings goals and debt payoff, a family calendar with reminders, and members with roles, with a Windows app. Everyone in the house has their own login. Reminders can come as alerts in the app, browser pop-ups, Windows notices, phone push through ntfy, mail, text message or Discord."
 note = "Open its page and make the first account; it becomes the admin."
 maker = "aon082910"
 licence = "MIT"

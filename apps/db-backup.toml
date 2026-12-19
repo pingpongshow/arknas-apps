@@ -1,6 +1,6 @@
 title = "db-backup"
 kind = "Server"
-about = "Backs up databases on a schedule: MariaDB and MySQL, Postgres, MongoDB, Redis, SQLite, InfluxDB and more, compressed, with old copies cleaned up."
+about = "Backs up databases on a schedule: MariaDB and MySQL, Postgres, MongoDB, Redis, SQLite, InfluxDB and more, compressed, with old copies cleaned up. It can also verify and restore backups, and supports SQL Server and CouchDB. Full, incremental and schema-only backups are possible, with single tables included or left out."
 note = "The values below set up one database; more go in as DB02_ and up variables. Some features need a paid licence key from its maker."
 maker = "nfrastack"
 licence = "AGPL-3.0"

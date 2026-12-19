@@ -1,6 +1,6 @@
 title = "Telegram Files"
 kind = "Downloads"
-about = "Downloads files from Telegram channels and groups, with several accounts, pause and resume, automatic downloads and a web page."
+about = "Downloads files from Telegram channels and groups, with several accounts, pause and resume, automatic downloads and a web page. Finished files can be moved on to folders of your choice, and videos and images can be previewed right away. The page works on phones and can be installed as a web app."
 note = "Signs in to your Telegram account. Needs a Telegram API ID and hash from my.telegram.org."
 maker = "jarvis2f"
 licence = "MIT"

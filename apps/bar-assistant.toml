@@ -1,6 +1,6 @@
 title = "Bar Assistant"
 kind = "Home"
-about = "Keep your home bar: a collection of cocktail recipes with ingredients, your shelf, shopping lists, ratings and notes, and the drinks you can make with what you have."
+about = "Keep your home bar: a collection of cocktail recipes with ingredients, your shelf, shopping lists, ratings and notes, and the drinks you can make with what you have. It is made just for cocktails, with ingredient substitutes, ABV calculations and unit switching. It comes with hundreds of recipes to start from, and you can add your own."
 note = "It is five containers that belong together: the Salt Rim web page, the Bar Assistant server, its search, a cache and a setup step. The browser talks to the server and the search directly, so their ports have to be reachable too. Make your account at the first visit."
 maker = "Karlo Mikus"
 licence = "MIT"

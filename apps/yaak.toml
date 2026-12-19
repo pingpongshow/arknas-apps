@@ -1,6 +1,6 @@
 title = "Yaak"
 kind = "Server"
-about = "Yaak, a client for testing REST, GraphQL, gRPC and WebSocket APIs, in a window in the browser."
+about = "Yaak, a client for testing REST, GraphQL, gRPC and WebSocket APIs, in a window in the browser. Build and send requests, see the replies, and keep them in workspaces with environments. Running it on the server lets you test APIs from any computer without installing the app."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Yaak"
 packer = "LinuxServer.io"

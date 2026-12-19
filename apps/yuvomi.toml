@@ -1,6 +1,6 @@
 title = "Yuvomi"
 kind = "Home"
-about = "A family organizer with twenty modules that work together: calendar, tasks, shopping lists, meal plans and recipes, budget, documents, chores, health and more, for every member with roles and invite links."
+about = "A family organizer with twenty modules that work together: calendar, tasks, shopping lists, meal plans and recipes, budget, documents, chores, health and more. Every member gets an account with a role, and new members join by invite link. It works for a family, a couple or one person, in 27 languages, and keeps everything in one file on your server."
 note = "Open its page and make the admin account, then invite the family. It makes a database encryption key on first start; an admin finds it under Settings, Household, Backup and restore. Write it down."
 maker = "ulsklyc"
 licence = "MIT"

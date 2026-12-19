@@ -1,6 +1,6 @@
 title = "Visual Studio Code"
 kind = "Files"
-about = "The Visual Studio Code editor, in a window in the browser, to work on code kept on the server."
+about = "The Visual Studio Code editor, in a window in the browser, to work on code kept on the server. It has the usual extensions, terminal and Git tools. Handy for editing config files and projects from any computer at home."
 note = "It isn't open source. Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Microsoft"
 packer = "LinuxServer.io"

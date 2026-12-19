@@ -1,6 +1,6 @@
 title = "Audacity"
 kind = "Media"
-about = "The Audacity audio editor, in a window in the browser, to record, cut and clean up sound files."
+about = "The Audacity audio editor, in a window in the browser, to record, cut and clean up sound files. It is an easy multi-track editor with effects such as noise removal, fades and volume changes. Running it on the server lets you edit audio stored there from any computer, without installing anything."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Audacity"
 packer = "LinuxServer.io"

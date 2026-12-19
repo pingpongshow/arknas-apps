@@ -1,6 +1,6 @@
 title = "ChromaCluster"
 kind = "Media"
-about = "Suggests Immich albums by grouping photos into trips and events by place and time, then splitting them by colour tone; you review, rename, merge and split before syncing to Immich."
+about = "Suggests Immich albums by grouping photos into trips and events by place and time, then splitting them by colour tone; you review, rename, merge and split before syncing to Immich. It works out where home is, so trips and local events are told apart. Screenshots, downloads and photos already in albums are skipped. Nothing is changed in Immich until you approve the albums."
 note = "Needs Immich and an API key with asset and album rights."
 maker = "NishantJh"
 licence = "MIT"

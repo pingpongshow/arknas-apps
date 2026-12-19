@@ -1,6 +1,6 @@
 title = "FORGE 90"
 kind = "Home"
-about = "A weight training and meal planner for several users: builds a 90-day programme, plans meals, logs workouts, and has a barcode scanner, pantry, recipes and groceries."
+about = "A weight training and meal planner for several users: builds a 90-day programme, plans meals, logs workouts, and has a barcode scanner, pantry, recipes and groceries. The training plan is Push, Pull and Legs, continuing in 13-week cycles after the first 90 days. Meals are portioned to each person's macros, it tracks weight, body fat and lifts, and recipes can be imported from links or Mealie."
 note = "Sign in with the admin email and password below and change it. Invitations need an email account to send from."
 show = ["ADMIN_PASSWORD"]
 maker = "Oroshi-zz"

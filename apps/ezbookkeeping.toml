@@ -1,6 +1,6 @@
 title = "ezBookkeeping"
 kind = "Home"
-about = "A household money book: accounts, transactions, budgets and charts, with apps-like pages for phones and imports from banks."
+about = "A household money book: accounts, transactions, budgets and charts, with apps-like pages for phones and imports from banks. You can search and filter your bills and look at spending trends with built-in or custom charts. It is light enough for small home servers and a Raspberry Pi, and can be added to a phone's home screen."
 note = "The first visit to its page lets you sign up. Untested: user override."
 maker = "ezBookkeeping"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Carvey"
 kind = "Home"
-about = "A local-first car maintenance tracker: vehicles, repairs, servicing, MOTs, reminders and costs."
+about = "A local-first car maintenance tracker: vehicles, repairs, servicing, MOTs, reminders and costs. Each car keeps its photo, plate, mileage, service and repair history, and renewals such as insurance, road tax and warranty with reminders. A garage overview shows this year's spending, open reminders and MOTs due soon. Receipts and documents can be attached, with no accounts or cloud."
 maker = "Revise0592"
 licence = "MIT"
 source = "https://github.com/Revise0592/Carvey"

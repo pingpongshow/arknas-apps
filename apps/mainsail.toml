@@ -1,6 +1,6 @@
 title = "Mainsail"
 kind = "Home"
-about = "A web page for 3D printers running Klipper: control, print queue, camera, console and config editing."
+about = "A web page for 3D printers running Klipper: control, print queue, camera, console and config editing. It works on desktops, tablets and phones and can manage several printers at once. You can upload and edit G-code and config files, and see print history and statistics on how often jobs succeed."
 note = "Its page asks for the address of the printer's Moonraker."
 maker = "Mainsail"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Everything Presence Zone Configurator"
 kind = "Home"
-about = "Draws detection zones on a live map for Everything Presence mmWave sensors in Home Assistant, and serves firmware updates to the sensors."
+about = "Draws detection zones on a live map for Everything Presence mmWave sensors in Home Assistant, and serves firmware updates to the sensors. It works with the Everything Presence One, Lite and Pro. You see where people are in the room and mark areas that count, or should be ignored, for presence."
 note = "Make a long-lived token in your Home Assistant profile, under Security."
 maker = "EverythingSmartHome"
 licence = "No licence given"

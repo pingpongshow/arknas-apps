@@ -1,6 +1,6 @@
 title = "KeepSift"
 kind = "Files"
-about = "Cleans out a huge Gmail inbox with your own local AI: it groups years of promotions, social and update mails and keeps the ones that matter."
+about = "Cleans out a huge Gmail inbox with your own local AI: it groups years of promotions, social and update mails and keeps the ones that matter. It works to save product keys, activation links and receipts before anything is deleted, and no mail goes to a cloud AI. Small local models can make mistakes, so read its warnings first, since it does delete email."
 note = "Free for non-commercial use. Signs in to your Gmail account. Needs an OpenAI-compatible AI server such as Ollama."
 show = ["WEB_AUTHENTICATION_PASSWORD"]
 maker = "vonhex"

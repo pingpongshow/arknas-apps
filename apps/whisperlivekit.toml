@@ -1,6 +1,6 @@
 title = "WhisperLiveKit"
 kind = "Server"
-about = "Real-time local speech-to-text with streaming recognition, speaker labels and translation, plus OpenAI- and Deepgram-compatible APIs."
+about = "Real-time local speech-to-text with streaming recognition, speaker labels and translation, plus OpenAI- and Deepgram-compatible APIs. Text appears as you speak with very low delay, and it can translate to and from many languages at the same time. A browser page lets you try it with your microphone, and apps that use those APIs can connect to it."
 note = "Needs an Nvidia card and the Nvidia driver plugin. The browser microphone needs HTTPS, so use it through your own HTTPS proxy."
 maker = "QuentinFuxa"
 licence = "Apache-2.0"

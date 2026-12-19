@@ -1,6 +1,6 @@
 title = "ProjectSend"
 kind = "Files"
-about = "Shares files with clients privately: upload files for each client or group, let clients upload too, with expiry dates, download logs and email notices."
+about = "Shares files with clients privately: upload files for each client or group, let clients upload too, with expiry dates, download logs and email notices. Each client signs in to a private page that shows only what was shared with them. It replaces public links sent by mail, and the files stay on your server."
 note = "It is two containers that belong together: ProjectSend and its database. Its first visit runs the installer: the database server is database, and the database name and user are projectsend, with the database password shown below."
 maker = "ProjectSend"
 packer = "LinuxServer.io"

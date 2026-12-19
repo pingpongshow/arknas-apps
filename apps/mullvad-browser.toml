@@ -1,6 +1,6 @@
 title = "Mullvad Browser"
 kind = "Server"
-about = "The Mullvad privacy browser, made with the Tor Project, in a window in the browser."
+about = "The Mullvad privacy browser, made with the Tor Project, in a window in the browser. It is built to cut down on tracking and fingerprinting, much like Tor Browser but meant to be used without the Tor network, for example behind a VPN. Useful for private browsing that runs on the server instead of your own computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Mullvad"
 packer = "LinuxServer.io"

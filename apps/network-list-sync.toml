@@ -1,6 +1,6 @@
 title = "Network List Sync"
 kind = "Server"
-about = "Keeps firewall address groups in sync: combines DNS names, fixed CIDRs and IP feeds from URLs into scheduled sync jobs, with a web page."
+about = "Keeps firewall address groups in sync: combines DNS names, fixed CIDRs and IP feeds from URLs into scheduled sync jobs, with a web page. It updates lists in UniFi and Nginx Proxy Manager, and one job can update several lists at once. You can preview the result before saving a job, run it by hand and look back at the history of each run."
 maker = "mstrhakr"
 licence = "MIT"
 source = "https://github.com/mstrhakr/network-list-sync"

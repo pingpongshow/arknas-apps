@@ -1,6 +1,6 @@
 title = "Open EasyX"
 kind = "Media"
-about = "One app to find, download, organise, browse and play videos and images, with plugins, thumbnails and local subtitle translation."
+about = "One app to find, download, organise, browse and play videos and images, with plugins, thumbnails and local subtitle translation. Downloads run in automatic or manual queues and resume after a restart. The library keeps favourites, history, progress and previews, and sources are added through a built-in plugin store."
 note = "Keep it on your home network."
 maker = "raccommode"
 licence = "MIT"

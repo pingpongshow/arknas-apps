@@ -1,6 +1,6 @@
 title = "Vane"
 kind = "Server"
-about = "An AI search engine, formerly Perplexica: asks your AI model and searches the web with a built-in SearXNG, and answers with sources."
+about = "An AI search engine, formerly Perplexica: asks your AI model and searches the web with a built-in SearXNG, and answers with sources. It works with local models through Ollama and with online providers. Modes range from quick answers to deeper research, and you can search the web, discussions or academic papers."
 note = "The first visit asks for the AI provider, such as Ollama or an API key."
 maker = "ItzCrazyKns"
 licence = "MIT"

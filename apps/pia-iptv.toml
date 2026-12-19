@@ -1,6 +1,6 @@
 title = "m3u-editor with PIA"
 kind = "Media"
-about = "m3u-editor, the IPTV playlist and guide editor and stream proxy, with a built-in Private Internet Access VPN and kill switch, so all its traffic goes through the VPN."
+about = "m3u-editor, the IPTV playlist and guide editor and stream proxy, with a built-in Private Internet Access VPN and kill switch, so all its traffic goes through the VPN. Playlist and guide syncs and proxied streams all use the tunnel, and stop rather than leak if it drops. Players in your home still connect to it as usual over WireGuard or OpenVPN."
 note = "Its default sign-in is admin with the password admin; change it. Each start signs in to PIA once, and PIA limits how often that may happen."
 maker = "GeorgeAL78"
 licence = "GPL-3.0"

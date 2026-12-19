@@ -1,6 +1,6 @@
 title = "KeibiDrop"
 kind = "Files"
-about = "Makes this server the always-on peer of an encrypted peer-to-peer folder mount: your computer mounts the shared folder with the KeibiDrop app and reads only the bytes it touches, end-to-end encrypted, with no account or cloud."
+about = "Makes this server the always-on peer of an encrypted peer-to-peer folder mount. Your computer mounts the shared folder with the KeibiDrop app and opens files in place, reading only the bytes it touches, so big files open at once and edits save back. Everything is end-to-end encrypted, with no account or cloud storing your files."
 note = "Uses host networking, which it needs for direct peer connections. Paste your computer's peer code from the KeibiDrop app below."
 maker = "KeibiSoft"
 licence = "AGPL-3.0"

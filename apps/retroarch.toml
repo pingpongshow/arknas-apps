@@ -1,6 +1,6 @@
 title = "RetroArch"
 kind = "Games"
-about = "RetroArch, the front end for emulators and game engines that plays classic games, in a window in the browser."
+about = "RetroArch, the front end for emulators and game engines that plays classic games, in a window in the browser. It loads cores for many consoles, from old Nintendo and Sega systems to arcade machines, with one menu and one set of controller settings. Save states, shaders and other extras work across all of them."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "libretro"
 packer = "LinuxServer.io"

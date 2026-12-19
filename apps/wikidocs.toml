@@ -1,6 +1,6 @@
 title = "Wiki|Docs"
 kind = "Files"
-about = "A wiki kept as Markdown files in folders, with images, search and a desktop app that syncs with it."
+about = "A wiki kept as Markdown files in folders, with images, search and a desktop app that syncs with it. There is no database, so your pages stay ordinary files you can read, copy and back up with any tool. It suits a personal or family knowledge base that you want to keep in a portable form."
 note = "Set Mode to private to need a sign-in for reading too."
 maker = "Wiki|Docs"
 licence = "MIT"

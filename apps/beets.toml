@@ -1,6 +1,6 @@
 title = "beets"
 kind = "Media"
-about = "Orders a music collection: fixes names and tags from MusicBrainz, adds covers and lyrics, and finds songs on a web page."
+about = "Orders a music collection: fixes names and tags from MusicBrainz, adds covers and lyrics, and finds songs on a web page. When you import music it matches each album against MusicBrainz, corrects the tags and file names, and files it in a tidy folder layout. Many plugins add album art, lyrics, duplicate finding and more. It is for collectors who want their library tagged right once and for all."
 note = "Most of its work is done in its console at Docker, with the command beet import."
 maker = "beets"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "LiveSync CLI"
 kind = "Files"
-about = "A headless Self-hosted LiveSync client: keeps an Obsidian vault folder on the server in step with a LiveSync CouchDB, without running Obsidian."
+about = "A headless Self-hosted LiveSync client: keeps an Obsidian vault folder on the server in step with a LiveSync CouchDB, without running Obsidian. That gives other apps on the server, such as backups, search or publishing tools, a plain copy of your notes that stays current. Changes flow both ways, so edits made on the server reach your devices too."
 note = "No web page. Fill in a Setup URI and its passphrase from a working LiveSync device; at first start it imports them, pulls the remote into the vault folder (which must be empty) and then syncs both ways. Until then it waits."
 maker = "vorotamoroz"
 licence = "MIT"

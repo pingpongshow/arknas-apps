@@ -1,6 +1,6 @@
 title = "Reddit Post Notifier"
 kind = "Home"
-about = "Sends a notification through Apprise (Discord, Slack, Telegram and many more) when new Reddit posts match your search rules."
+about = "Sends a notification through Apprise (Discord, Slack, Telegram and many more) when new Reddit posts match your search rules. You choose the subreddits and the words to watch for, which helps you catch deals, sales threads or news as they are posted. It needs a Reddit API app."
 note = "Fill in config.yaml in its data folder (Reddit app ID and secret, Apprise addresses, subreddits and words), then restart."
 maker = "RafhaanShah"
 licence = "MIT"

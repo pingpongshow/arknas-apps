@@ -1,6 +1,6 @@
 title = "Boltarr"
 kind = "Server"
-about = "Maps and watches your home network: scans subnets with nmap on a schedule, tracks what changes, notices hosts going offline and draws the network."
+about = "Maps and watches your home network: scans subnets with nmap on a schedule, tracks what changes, notices hosts going offline and draws the network. Its home page sums up what is down, new devices and recent changes in plain words. It can also manage VLANs, check service uptime and answer questions about your network through an optional AI assistant. It is for homelab owners who want to know what is on their network."
 note = "Uses the server's own network, as its docs require to scan the network; its page is on port 12100. The first visit asks for an admin password. Scan only networks you own."
 maker = "brq-ae"
 licence = "Apache-2.0"

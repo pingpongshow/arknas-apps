@@ -1,6 +1,6 @@
 title = "Fiefdom"
 kind = "Games"
-about = "An isometric castle-builder in the browser: build a desert settlement, run food, ale and weapon chains, raise an army and defend your keep."
+about = "An isometric castle-builder in the browser: build a desert settlement, run food, ale and weapon chains, raise an army and defend your keep. It is made in the spirit of Stronghold Crusader. You hold land, work it, and defend what it produces."
 maker = "halvar20000"
 licence = "AGPL-3.0"
 source = "https://github.com/halvar20000/fiefdom"

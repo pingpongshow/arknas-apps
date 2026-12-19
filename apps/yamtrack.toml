@@ -1,6 +1,6 @@
 title = "Yamtrack"
 kind = "Media"
-about = "Tracks what you watch, read and play: films, shows by season and episode, anime, manga, games, books, comics and board games, with lists, a calendar, statistics and imports from Trakt, MyAnimeList and others."
+about = "Tracks what you watch, read and play: films, shows by season and episode, anime, manga, games, books, comics and board games. Save scores, status, progress, rewatches and dates, and keep lists, a calendar of releases and statistics. History can be imported from Trakt, MyAnimeList and others, and Jellyfin, Plex and Emby can report what you watch to it."
 note = "It is two containers that belong together: Yamtrack and a cache. Open its page and make an account. Jellyfin, Plex and Emby can report what you watch to it."
 maker = "FuzzyGrim"
 licence = "AGPL-3.0"

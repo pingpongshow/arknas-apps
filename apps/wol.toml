@@ -1,6 +1,6 @@
 title = "Wake-on-LAN"
 kind = "Server"
-about = "A small web page and command-line tool to wake the computers on your network with Wake-on-LAN, showing which ones are already on."
+about = "A small web page and command-line tool to wake the computers on your network with Wake-on-LAN, showing which ones are already on. List your machines by name, then wake them with one click instead of remembering MAC addresses. It can also wake machines on a schedule, and each one can have its own broadcast address and port."
 note = "Uses host networking, which its docs need for sending wake-up packets on the home network; its page is on port 7780. List your machines' names, MAC addresses and IPs in config.yaml in its folder, then restart it."
 maker = "Trugamr"
 licence = "MIT"

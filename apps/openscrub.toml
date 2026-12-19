@@ -1,6 +1,6 @@
 title = "OpenScrub"
 kind = "Media"
-about = "Blurs faces, whole people, licence plates and on-screen text in videos and screen recordings, with a review step before the final render."
+about = "Blurs faces, whole people, licence plates and on-screen text in videos and screen recordings, with a review step before the final render. Text such as names, phone numbers or emails is found anywhere on screen and covered from the frame it first appears, and the blur follows content as it moves. Everything runs on your own machine, so sensitive footage is never uploaded."
 note = "Its page is https with its own certificate. Uses an Intel GPU if one is given below; it works on the processor too."
 maker = "austinmabry"
 licence = "Apache-2.0"

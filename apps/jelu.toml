@@ -1,6 +1,6 @@
 title = "Jelu"
 kind = "Media"
-about = "Keeps track of the books you read, want to read and own, with reviews, statistics and imports from Goodreads."
+about = "Keeps track of the books you read, want to read and own, with reviews, statistics and imports from Goodreads. It works like a personal Goodreads that keeps your data in one file you control. You can export to CSV and use its API with other tools."
 note = "The first visit to its page makes the first user."
 maker = "Jelu"
 licence = "MIT"

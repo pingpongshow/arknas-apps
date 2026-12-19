@@ -1,6 +1,6 @@
 title = "Resilio Sync"
 kind = "Files"
-about = "Keeps folders in step between computers and phones, directly between them, without a cloud."
+about = "Keeps folders in step between computers and phones, directly between them, without a cloud. It is the program formerly known as BitTorrent Sync, and moves files peer to peer, so large folders sync quickly on the home network. Apps exist for Windows, macOS, Linux, Android and iOS."
 note = "The first visit to its page sets a name and password. Resilio Sync Home is free; some functions need a paid licence."
 maker = "Resilio"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "LM Studio"
 kind = "Server"
-about = "LM Studio, which downloads and runs AI language models on your own server and chats with them, in a window in the browser."
+about = "LM Studio, which downloads and runs AI language models on your own server and chats with them, in a window in the browser. You can search for models, download them and switch between them from its program window. It is a desktop app shown through the browser, so you use it as you would on a computer."
 note = "It isn't open source. Its page is at https, with its own certificate, and has no password unless set below. Models are downloaded in it and can be large."
 maker = "LM Studio"
 packer = "LinuxServer.io"

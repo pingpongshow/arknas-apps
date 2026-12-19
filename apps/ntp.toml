@@ -1,6 +1,6 @@
 title = "NTP server"
 kind = "Server"
-about = "A time server (chrony) for the devices on your network, which takes its time from public NTP servers."
+about = "A time server (chrony) for the devices on your network, which takes its time from public NTP servers. Cameras, switches, computers and other gear can then keep their clocks in step from one place inside your home. It has no web page; devices simply ask it for the time."
 note = "No web page. Point devices at the server's address for time."
 maker = "cturra"
 licence = "Apache-2.0"

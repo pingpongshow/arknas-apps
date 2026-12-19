@@ -1,6 +1,6 @@
 title = "DVinyl"
 kind = "Media"
-about = "Catalogues a collection of records, books, films, games, LEGO and other collectibles, with details looked up from online databases and shared collections."
+about = "Catalogues a collection of records, books, films, games, LEGO and other collectibles, with details looked up from online databases and shared collections. Covers and details come from sources such as Discogs, Open Library, TMDB, IGDB, Rebrickable and BoardGameGeek, and it can estimate what records are worth. Items sit on virtual shelves, and you can define item types of your own."
 note = "The first visit makes the administrator account, so open it straight away. Looking up details needs free keys from each source, such as Discogs, TMDB or Hardcover."
 maker = "Kyonew"
 licence = "MIT"

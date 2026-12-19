@@ -1,6 +1,6 @@
 title = "Karakeep"
 kind = "Files"
-about = "A bookmark-everything app: keeps links, notes and images, saves full copies of pages, tags them automatically with AI if you want, and finds them with full-text search; with browser add-ons and phone apps."
+about = "A bookmark-everything app: keeps links, notes, images and PDFs, and saves full copies of pages so they stay readable. It can tag and summarise them with AI if you want, including local models through Ollama, and finds them with full-text search. Lists can be shared, rules sort new items, and browser add-ons and phone apps make saving quick."
 note = "It is three containers that belong together: Karakeep, a headless Chrome that fetches pages, and Meilisearch for search. Sign up at the first visit; the first account is the admin. AI tagging needs an OpenAI key."
 maker = "Karakeep"
 licence = "AGPL-3.0"

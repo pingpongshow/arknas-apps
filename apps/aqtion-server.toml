@@ -1,6 +1,6 @@
 title = "AQtion server"
 kind = "Games"
-about = "A server for AQtion, the free stand-alone Action Quake 2: teamplay, deathmatch and other modes with a map rotation."
+about = "A server for AQtion, the free stand-alone Action Quake 2: teamplay, deathmatch and other modes with a map rotation. It lets friends or a community play fast, realistic shooter matches on a server you control. Maps can be added to its folder, and matches can be recorded as demos."
 note = "The game is free on Steam. Maps, logs and demos are kept in its folders; the admin (rcon) password is in its settings."
 maker = "AQtion"
 licence = "GPL-2.0"

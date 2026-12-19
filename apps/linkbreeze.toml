@@ -1,6 +1,6 @@
 title = "LinkBreeze"
 kind = "Server"
-about = "A link page like Linktree on your own server: several pages, themes, imports from other services and analytics that respect privacy."
+about = "A link page like Linktree on your own server: several pages, each with its own links, theme and statistics. It comes with themes and a full customizer, and can import links from other services. Its analytics count views, clicks, referrers and devices without cookies, to respect visitors' privacy."
 note = "The first visit runs a short setup wizard for the admin."
 maker = "OmniRise"
 licence = "MIT"

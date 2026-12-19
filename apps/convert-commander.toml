@@ -1,6 +1,6 @@
 title = "Convert-Commander"
 kind = "Files"
-about = "Convert-Commander converts documents, pictures, audio and video between many formats on your own server, from a web page, with no upload to outside services."
+about = "Convert-Commander converts documents, pictures, audio and video between many formats on your own server, from a web page, with no upload to outside services. Pick a file, choose the target format and download the result. It suits anyone who wants to convert private files without handing them to an online converter."
 note = "Its page has no password; only use it at home."
 maker = "Benzauber"
 licence = "Apache-2.0"

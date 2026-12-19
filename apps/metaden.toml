@@ -1,6 +1,6 @@
 title = "MetaDen"
 kind = "Media"
-about = "Renames film files and folders from IMDb details with a template of your own, fetches posters from TMDb and can undo every rename."
+about = "Renames film files and folders from IMDb details with a template of your own, fetches posters from TMDb and can undo every rename. It reads the current file names, looks each film up and suggests the new name before anything changes. It helps tidy a film folder so Plex, Jellyfin or Kodi match titles correctly."
 note = "It needs your own TMDb and OMDb API keys. The films folder is read and written."
 maker = "exarkun10"
 licence = "MIT"

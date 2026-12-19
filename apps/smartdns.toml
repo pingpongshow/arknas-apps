@@ -1,6 +1,6 @@
 title = "SmartDNS"
 kind = "Server"
-about = "SmartDNS is a DNS server for the home network that asks several upstream servers at once, over UDP, TCP, TLS, HTTPS or QUIC, and answers with the fastest result, with a page of statistics."
+about = "SmartDNS is a DNS server for the home network that asks several upstream servers at once, over UDP, TCP, TLS, HTTPS or QUIC, and answers with the fastest result, with a page of statistics. It can also pick the fastest address of a site, so pages load sooner. Rules per domain or per device can block ads or give children other settings."
 note = "Point the router's DNS at this server. Sign in to its page as admin with the password below; upstream servers and rules are in smartdns.conf in its own folder."
 show = ["UI_PASSWORD"]
 maker = "pymumu"

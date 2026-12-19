@@ -1,6 +1,6 @@
 title = "Redis"
 kind = "Server"
-about = "Remembers things for other programs in memory, so that they are faster."
+about = "Remembers things for other programs in memory, so that they are faster. Many apps use it as a cache, a message queue or a place to keep sessions, and it can save its data to disk so it survives a restart. It is usually installed because another app needs it."
 note = "It has no password, so only programs at home should reach it."
 maker = "Redis"
 source = "https://github.com/redis/redis"

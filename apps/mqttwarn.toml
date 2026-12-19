@@ -1,6 +1,6 @@
 title = "mqttwarn"
 kind = "Home"
-about = "Watches MQTT topics and passes messages on to over 70 services: email, Pushover, ntfy, Telegram, Slack, files, databases, HTTP calls and more, with filters and message templates."
+about = "Watches MQTT topics and passes messages on to over 70 services: email, Pushover, ntfy, Telegram, Slack, files, databases, HTTP calls and more, with filters and message templates. Use it to turn sensor readings or device events into alerts on your phone or entries in a log. Each topic can go to different services with its own formatting."
 note = "No web page. It starts by logging every message under mqttwarn/# from the broker you give; add your services and topics in mqttwarn.ini in its folder, then restart it."
 maker = "mqtt-tools"
 licence = "EPL-2.0"

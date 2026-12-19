@@ -1,6 +1,6 @@
 title = "Keystone"
 kind = "Media"
-about = "A virtual AI Key and AI Port for UniFi Protect: plain-English search of recordings, event descriptions, speech transcripts, licence plates, Enhance Face and smart detections for other cameras."
+about = "A virtual AI Key and AI Port for UniFi Protect, so Protect's AI features run on hardware you already own. It brings plain-English search of recordings, event descriptions, speech transcripts, licence plates, Enhance Face, and smart detections for other cameras. Open models do the work on your own network instead of paid Ubiquiti devices. It is unofficial and not made by Ubiquiti."
 note = "Unofficial: not made by Ubiquiti. It gets an address of its own at home, because Protect expects its ports, 443 and 8080 among them, at one address; then adopt it in Protect under UniFi Devices. Its own status page stays inside the container. Face recognition uses weights for non-commercial use only and is off."
 maker = "Colin Armstrong"
 licence = "Apache-2.0"

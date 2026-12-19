@@ -1,6 +1,6 @@
 title = "Hypermind"
 kind = "Server"
-about = "A joke peer-to-peer node that does nothing useful: it joins a Hyperswarm network and counts how many other nodes are online, with an optional public chat, a peer map and themes."
+about = "A joke peer-to-peer node that does nothing useful: it joins a Hyperswarm network and counts how many other nodes are online, with an optional public chat, a peer map and themes. It needs no central server; the nodes find each other directly. It is for fun, to see how many others run it."
 note = "Uses host networking, which its docs require so peer-to-peer connections work. The chat is public, between strangers, and off here by default."
 maker = "lklynet"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "TautWeekly"
 kind = "Media"
-about = "Makes weekly newsletters of what was added to Plex and what was watched, from Tautulli's data, to preview and send by e-mail on a schedule."
+about = "Makes weekly newsletters of what was added to Plex and what was watched, from Tautulli's data, to preview and send by e-mail on a schedule. Besides new releases it can send personal recaps, welcome mails, quiet-week notes and milestone messages. Everything can be previewed and sent to a test address before it goes to your viewers."
 note = "Its Manager page is only at 127.0.0.1:8787 on the server, as its makers require (keep port 8787): reach it through an SSH tunnel (ssh -L 8787:127.0.0.1:8787 you@server) and open http://127.0.0.1:8787/. Pair with the one-time token shown at install, then make the administrator. Reads Tautulli and Plex with their keys."
 finish = "Enter the pairing token shown at install on the Manager page. For a new one, in its console run: /opt/tautweekly/bin/run-as-user.sh /opt/tautweekly/bin/tautweekly-manager access-bootstrap --data-dir /data/manager"
 maker = "sparkmoxie"

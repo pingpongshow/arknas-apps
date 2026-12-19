@@ -1,6 +1,6 @@
 title = "S3 Sync"
 kind = "Files"
-about = "Backs up a folder to an Amazon S3 path with aws s3 sync on a schedule."
+about = "Backs up a folder to an Amazon S3 path with aws s3 sync on a schedule. Each folder you give it becomes a prefix in the bucket, with the same file names. It only reads your files, runs every hour unless set otherwise, and copies only what has changed."
 note = "Needs an S3 bucket and an IAM access key and secret key."
 maker = "jterpstra1"
 licence = "MIT"

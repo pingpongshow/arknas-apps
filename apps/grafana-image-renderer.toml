@@ -1,6 +1,6 @@
 title = "Grafana Image Renderer"
 kind = "Server"
-about = "Lets Grafana make pictures and PDF files of its panels and dashboards."
+about = "Lets Grafana make pictures and PDF files of its panels and dashboards. It renders them in a headless browser when Grafana asks. This is needed for image previews in alerts and for saving or sharing dashboards as PNG or PDF."
 note = "It has no page of its own. In Grafana, set GF_RENDERING_SERVER_URL to http://<this server>:8081/render and GF_RENDERING_CALLBACK_URL to Grafana's own address."
 maker = "Grafana Labs"
 licence = "Apache-2.0"

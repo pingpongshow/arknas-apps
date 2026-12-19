@@ -1,6 +1,6 @@
 title = "WatchYourLAN"
 kind = "Server"
-about = "Scans your home network and lists every device, and tells you when a new one appears."
+about = "Scans your home network and lists every device, and tells you when a new one appears. It keeps a list of all hosts with their online and offline history, so you can see what is on your network and when. The data can also be sent to InfluxDB or Prometheus to build Grafana dashboards."
 note = "It uses the server's own network, to scan it. Its page has no password."
 maker = "WatchYourLAN"
 licence = "MIT"

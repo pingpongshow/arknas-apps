@@ -1,6 +1,6 @@
 title = "PPSSPP"
 kind = "Games"
-about = "PPSSPP, an emulator for PSP games, in a window in the browser."
+about = "PPSSPP, an emulator for PSP games, in a window in the browser. It needs no PSP BIOS and runs most games well with its standard settings. Games are your own to add, and you can play from any computer on your network."
 note = "Its page is at https, with its own certificate, and has no password unless set below. Games, and any BIOS or system files they need, are your own to add."
 maker = "PPSSPP"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "Nebula Sync"
 kind = "Server"
-about = "Copies the settings, lists and local DNS of a primary Pi-hole 6 to other Pi-holes on a schedule, through Pi-hole's API."
+about = "Copies the settings, lists and local DNS of a primary Pi-hole 6 to other Pi-holes on a schedule, through Pi-hole's API. It can copy everything through Pi-hole's Teleporter or only the parts you choose. Handy when you run two or more Pi-holes for backup and want them to block the same things."
 note = "Each Pi-hole is given as address|password, such as http://192.168.1.10|secret; several replicas are separated by commas."
 maker = "lovelaze"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "qBittorrent with PIA"
 kind = "Downloads"
-about = "qBittorrent that downloads only through a Private Internet Access VPN, over WireGuard or OpenVPN, with a kill switch, port forwarding and a tunnel that repairs itself."
+about = "qBittorrent that downloads only through a Private Internet Access VPN, over WireGuard or OpenVPN, with a kill switch, port forwarding and a tunnel that repairs itself. The forwarded port is passed on to qBittorrent, which helps with seeding. You can choose any PIA region and your own DNS servers."
 note = "Without the VPN it has no internet. qBittorrent's name is admin; until you set a password, a new one is in the log at each start."
 maker = "GeorgeAL78"
 licence = "GPL-3.0"

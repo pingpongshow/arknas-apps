@@ -1,0 +1,10 @@
+# Which apps come first on the Apps page. Names are app file names without .toml.
+# Older ArkNAS versions ignore this file.
+
+# First in "Good to begin with", in this order. Each needs good = true in its own file.
+# The other good apps follow by title.
+good = ["marquee", "immich", "jellyfin", "home-assistant", "nextcloud", "paperless", "plex"]
+
+# First in each kind's row, in this order. Then that kind's good apps, then the rest by title.
+[kinds]
+Media = ["marquee", "jellyfin", "immich", "plex"]

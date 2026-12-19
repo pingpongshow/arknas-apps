@@ -1,6 +1,6 @@
 title = "Plex Overlay"
 kind = "Media"
-about = "Listens for Plex webhooks and serves a Now Playing poster as a picture, for dashboards such as DAKboard."
+about = "Listens for Plex webhooks and serves a Now Playing poster as a picture, for dashboards such as DAKboard. For TV episodes it shows the show poster, and trailers and preroll clips are ignored. The poster is fitted onto a portrait or landscape canvas without cropping, which suits smart-home displays too."
 note = "Needs Plex Pass for webhooks. In Plex, add the webhook http://this-server:8221/. The poster is at port 8224, /now-playing.png."
 maker = "mbirnbach"
 licence = "GPL-3.0"

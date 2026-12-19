@@ -1,6 +1,6 @@
 title = "Grist"
 kind = "Files"
-about = "Spreadsheets that are also databases, with formulas in Python, forms, charts and sharing."
+about = "Spreadsheets that are also databases, with formulas in Python, forms, charts and sharing. Tables can link to each other like a database while you still work in a familiar grid. It suits tracking projects, inventories or contacts where a plain spreadsheet gets messy."
 note = "It has one user, the e-mail address below, until you set up sign-in; its docs explain how."
 maker = "Grist Labs"
 licence = "Apache-2.0"

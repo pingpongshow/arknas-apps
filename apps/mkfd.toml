@@ -1,6 +1,6 @@
 title = "mkfd"
 kind = "Home"
-about = "Makes RSS feeds from web pages, APIs and email folders, using CSS selectors or a browser for pages that need one, with chains that follow links to detail pages."
+about = "Makes RSS feeds from web pages, APIs and email folders, using CSS selectors or a browser for pages that need one, with chains that follow links to detail pages. This brings sites without their own feed into your usual news reader. Email feeds turn newsletters in an IMAP folder into feed items."
 note = "Sign in with the passkey below. Keep the encryption key the same, or saved email passwords can no longer be read."
 show = ["PASSKEY"]
 maker = "TBosak"

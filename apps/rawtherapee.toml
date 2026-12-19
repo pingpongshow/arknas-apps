@@ -1,6 +1,6 @@
 title = "RawTherapee"
 kind = "Media"
-about = "RawTherapee, a raw photo developer with fine control over colour, exposure and detail, in a window in the browser."
+about = "RawTherapee, a raw photo developer with fine control over colour, exposure and detail, in a window in the browser. It reads raw files from many cameras as well as JPEG, TIFF, PNG and HDR DNG, and gives close control over demosaicing and development. Edits are kept separate, so the original files stay untouched."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "RawTherapee"
 packer = "LinuxServer.io"

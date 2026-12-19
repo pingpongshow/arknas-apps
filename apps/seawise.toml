@@ -1,6 +1,6 @@
 title = "Seawise Agent"
 kind = "Server"
-about = "Shares your apps, such as Jellyfin, Immich or Home Assistant, with family and friends through the Seawise service, without port forwarding."
+about = "Shares your apps, such as Jellyfin, Immich or Home Assistant, with family and friends through the Seawise service, without port forwarding. You pick which apps each person sees, and they sign in with Google, GitHub or an email link. It works behind CGNAT and firewalls, with no VPN, domain or DNS setup, and visitors install nothing."
 note = "Needs a Seawise account. Pair it on its page."
 maker = "Seawise"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "nextDash"
 kind = "Home"
-about = "A keyboard-first start page for your links, services and homelab: bookmarks with pages, tags and search, a clock, weather and service status."
+about = "A keyboard-first start page for your links, services and homelab: bookmarks with pages, tags and search, a clock, weather and service status. It also watches for dead links, uptime and expiring certificates or domains. Widgets cover feeds, media services, Home Assistant and any JSON API, with hundreds of themes, and bookmarks can be imported from browsers."
 note = "It has no sign-in. The write token below only stops changes from tools that lack it; every browser that opens the page gets it, so use it at home."
 show = ["NEXTDASH_WRITE_TOKEN"]
 maker = "jordibrouwer"

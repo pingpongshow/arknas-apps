@@ -1,6 +1,6 @@
 title = "AppRankly"
 kind = "Server"
-about = "Statistics for your apps in the Apple App Store and Google Play: downloads, revenue, ratings and rankings in one dashboard."
+about = "Statistics for your apps in the Apple App Store and Google Play: downloads, revenue, ratings and rankings in one dashboard. It shows iOS and Android side by side, including installs, uninstalls, active devices and retention, so you need not switch between the two stores' consoles. It also helps find store keywords, and keeps your data and store credentials on your own server."
 maker = "zmsp"
 licence = "AGPL-3.0"
 source = "https://github.com/zmsp/AppRankly"

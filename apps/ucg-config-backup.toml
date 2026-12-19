@@ -1,6 +1,6 @@
 title = "UCG config backup"
 kind = "Server"
-about = "Signs in to a UniFi OS console (such as a UCG Ultra) on the local network and downloads its Network and system backups on a schedule, keeping them for a set time."
+about = "Signs in to a UniFi OS console (such as a UCG Ultra) on the local network and downloads its Network and system backups on a schedule, keeping them for a set time. It works without Ubiquiti's cloud, using the same local download the console's own backup buttons use. Also works with UDM, UDM Pro and Cloud Key consoles."
 note = "Make a local admin user on the console for backups, without cloud sign-in or two-factor."
 maker = "Tom-Joad"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Simposter"
 kind = "Media"
-about = "Makes consistent posters for Plex, Jellyfin, Emby and Silo from templates: a live-preview editor for movies, shows, seasons and collections, artwork from TMDb, TVDB, Fanart.tv and MediUX, overlay badges, batch runs, mirroring between servers and Radarr, Sonarr and Tautulli webhooks."
+about = "Makes consistent posters for Plex, Jellyfin, Emby and Silo from templates, with a live-preview editor for movies, shows, seasons and collections. Artwork comes from TMDb, TVDB, Fanart.tv and MediUX, with overlay badges for resolution, codec and more. Batch runs, mirroring between servers and webhooks from Radarr, Sonarr and Tautulli keep posters up to date."
 note = "Open its page and follow the setup wizard to add your media servers and artwork API keys."
 maker = "PJGitHub9"
 licence = "MIT"

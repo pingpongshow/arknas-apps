@@ -1,6 +1,6 @@
 title = "Shlink"
 kind = "Server"
-about = "Makes short links on your own domain and counts their visits."
+about = "Makes short links on your own domain and counts their visits. Each visit is recorded, so you can see how often and from where a link was opened. Manage the links with the Shlink web client, its API or its command line."
 note = "It has no page of its own; use the Shlink web client or its interface with the key below."
 show = ["INITIAL_API_KEY"]
 maker = "Shlink"

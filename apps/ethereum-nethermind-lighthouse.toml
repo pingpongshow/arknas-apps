@@ -1,6 +1,6 @@
 title = "Ethereum node (Nethermind and Lighthouse)"
 kind = "Server"
-about = "A full Ethereum mainnet node of your own: Nethermind as the execution client and Lighthouse as the consensus client, paired by a shared secret, with a JSON-RPC address for wallets and tools on your network."
+about = "A full Ethereum mainnet node of your own: Nethermind as the execution client and Lighthouse as the consensus client, paired by a shared secret, with a JSON-RPC address for wallets and tools on your network. Nethermind uses snap sync to catch up with the chain quickly. Wallets and tools on your network can use your own node instead of a public provider."
 note = "It is two containers that belong together. It needs a fast SSD with at least 2 TB free and takes a day or more to sync; Lighthouse starts from a checkpoint. Works without an open port, with fewer peers. Wallets on your network use port 8547."
 maker = "Nethermind and Sigma Prime"
 licence = "LGPL-3.0 and Apache-2.0"

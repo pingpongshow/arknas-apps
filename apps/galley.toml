@@ -1,6 +1,6 @@
 title = "Galley"
 kind = "Home"
-about = "Runs website projects for clients: write the copy page by page and get it approved through one link, with tasks, a calendar, suppliers and files alongside."
+about = "Runs website projects for clients: write the copy page by page and get it approved through one link, with tasks, a calendar, suppliers and files alongside. Clients need no account; through the link they can approve, suggest wording, comment and send files. A weekly note tells them what changed and what is still waiting on them."
 note = "The first visit makes the admin account; others are invited. Set its address below so links sent to clients work."
 maker = "kevincardwell"
 licence = "MIT"

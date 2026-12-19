@@ -1,6 +1,6 @@
 title = "Tapo REST"
 kind = "Home"
-about = "A small REST API that reads the power use of your Tapo smart plugs and the readings of Tapo hub sensors in one response, for dashboard widgets such as Homepage."
+about = "A small REST API that reads the power use of your Tapo smart plugs and the readings of Tapo hub sensors in one response, for dashboard widgets such as Homepage. It adds up a total and can subtract chained plugs so nothing is counted twice. Temperature, humidity and leak sensors on an H100 hub are included, and single devices can also be switched."
 note = "Signs in with your Tapo account. List your plugs in config.json in its folder, then restart it. The power and sensor readings need no key; the routes that switch devices need the API key in its settings, so keep it on your own network. The project states no licence."
 show = ["TAPO_API_KEYS"]
 maker = "snarkbe"

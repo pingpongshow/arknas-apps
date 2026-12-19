@@ -1,6 +1,6 @@
 title = "Dockhand"
 kind = "Server"
-about = "A Docker manager: containers, compose stacks, images with update tracking and vulnerability scans, logs and terminals, across this and other servers."
+about = "A Docker manager for this and other servers: containers, compose stacks, images with update tracking and vulnerability scans, logs and terminals. It has a visual compose editor, can deploy stacks from Git with webhooks, and lets you browse files inside containers. It can also run scheduled Restic backups with restore."
 note = "It can control Docker on this server. Free for personal and non-profit use; business production use needs a paid licence."
 maker = "Finsys"
 licence = "BUSL-1.1"

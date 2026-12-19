@@ -1,6 +1,6 @@
 title = "OmniTools"
 kind = "Server"
-about = "Many small tools in the browser for pictures, PDF, text, numbers and data, that work without sending files anywhere."
+about = "Many small tools in the browser for pictures, PDF, text, numbers and data, that work without sending files anywhere. There are tools to resize and convert images, trim videos, split and merge PDFs, change text and convert data formats. Everything runs in your own browser, so files never leave your device."
 maker = "OmniTools"
 licence = "MIT"
 source = "https://github.com/iib0011/omni-tools"

@@ -1,6 +1,6 @@
 title = "Transmission Tracker Add"
 kind = "Downloads"
-about = "Adds public trackers from a list to every torrent in Transmission, so torrents with few peers find more."
+about = "Adds public trackers from a list to every torrent in Transmission, so torrents with few peers find more. It checks for new torrents on its own and adds the trackers to them. You can point it at a different tracker list if you prefer."
 note = "The project states no licence."
 maker = "AndrewMarchukov"
 licence = "No licence given"

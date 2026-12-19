@@ -1,6 +1,6 @@
 title = "Way-CMS"
 kind = "Files"
-about = "Edits the HTML and CSS files of a static website in the browser, with syntax highlighting, a live preview, automatic backups and a read-only mode; a web server publishes the same files."
+about = "Edits the HTML and CSS files of a static website in the browser, with syntax highlighting, a live preview, automatic backups and a read-only mode; a web server publishes the same files. A file browser creates, renames, uploads and deletes files or whole ZIP archives, and search and replace works across the site. It suits sites saved from the Wayback Machine and other small static sites."
 note = "It is two containers that belong together: the editor and a web server for the site. Put the site's files in the website folder; sign in to the editor with user admin and the password you choose here."
 maker = "GeiserX"
 licence = "GPL-3.0"

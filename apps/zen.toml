@@ -1,6 +1,6 @@
 title = "Zen Browser"
 kind = "Server"
-about = "The Zen browser, a calm Firefox with vertical tabs, in a window in the browser."
+about = "The Zen browser, a calm Firefox with vertical tabs, in a window in the browser. It is based on Firefox and built around getting work done, with tabs down the side and a clean layout. Running it on the server gives you a separate browser you can open from anywhere."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Zen"
 packer = "LinuxServer.io"

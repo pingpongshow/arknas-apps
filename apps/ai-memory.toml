@@ -1,6 +1,6 @@
 title = "ai-memory"
 kind = "Server"
-about = "Shared memory for AI coding agents (Claude Code, Codex, Cursor, OpenCode and other MCP clients): it records sessions, builds a searchable wiki of what they learned and hands context from one agent to the next."
+about = "Shared memory for AI coding agents (Claude Code, Codex, Cursor, OpenCode and other MCP clients): it records sessions, builds a searchable wiki of what they learned and hands context from one agent to the next. You can stop a task in one agent and continue in another without explaining it again. The memory lives on your server, not on one machine or with one tool."
 note = "Agents connect over MCP with the token below. The web page asks for a name and password: any name, and the token as the password. An AI service (local or online) is optional; it improves summaries and search."
 show = ["AI_MEMORY_AUTH_TOKEN"]
 maker = "Fabio Akita"

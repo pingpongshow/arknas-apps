@@ -1,6 +1,6 @@
 title = "CrowdSec Threat Map"
 kind = "Server"
-about = "Shows local CrowdSec alerts on a world map with a live feed, CSV export and themes, in English or French."
+about = "Shows local CrowdSec alerts on a world map with a live feed, CSV export and themes, in English or French. It reads the alerts straight from your CrowdSec database and marks your own server's place on the map. A quick way to see where attacks on your server come from."
 note = "Reads the data folder of your CrowdSec app."
 maker = "Railline"
 licence = "GPL-3.0"

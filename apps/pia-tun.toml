@@ -1,6 +1,6 @@
 title = "pia-tun"
 kind = "Downloads"
-about = "A WireGuard tunnel to Private Internet Access with a strict kill switch, port forwarding passed on to qBittorrent, Deluge or Transmission, and optional SOCKS5 and web proxies."
+about = "A WireGuard tunnel to Private Internet Access with a strict kill switch, port forwarding passed on to qBittorrent, Deluge or Transmission, and optional SOCKS5 and web proxies. Other containers share its network to send all their traffic through the VPN. It picks the fastest server in your chosen regions, can encrypt DNS and reports its health for monitoring."
 note = "Other containers use it by setting their network to container:pia-tun; their ports are then given here. Without the VPN they have no internet."
 maker = "x0lie"
 licence = "MIT"

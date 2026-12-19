@@ -1,6 +1,6 @@
 title = "vLLM"
 kind = "Server"
-about = "Runs a large language model from Hugging Face fast on NVIDIA cards, with an interface like OpenAI's."
+about = "Runs a large language model from Hugging Face fast on NVIDIA cards, with an interface like OpenAI's. It handles many requests at once and uses graphics memory well, so answers come quickly. Open WebUI and other programs that speak the OpenAI interface can use it."
 note = "It serves the one model named at Command; change it there. Models are fetched at the first start and kept here. Open WebUI and other programs can use it."
 show = ["VLLM_API_KEY"]
 maker = "vLLM"

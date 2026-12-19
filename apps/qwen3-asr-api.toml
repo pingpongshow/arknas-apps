@@ -1,6 +1,6 @@
 title = "Qwen3-ASR API"
 kind = "Server"
-about = "An OpenAI-compatible speech-to-text API with Qwen3-ASR on vLLM: Chinese with 22 dialects, English and over 50 more languages."
+about = "An OpenAI-compatible speech-to-text API with Qwen3-ASR on vLLM: Chinese with 22 dialects, English and over 50 more languages. Programs that can send audio to OpenAI's transcription service can use it instead, so recordings are turned into text on your own graphics card. The model can be changed with a setting, no rebuild needed."
 note = "Needs an Nvidia card and the Nvidia driver plugin. The model downloads at first start."
 maker = "hsiang-han"
 licence = "Apache-2.0"

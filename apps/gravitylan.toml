@@ -1,6 +1,6 @@
 title = "GravityLAN"
 kind = "Server"
-about = "A network radar and device inventory: finds devices, draws the network as an orbit map, plans racks and opens SSH sessions in the browser."
+about = "A network radar and device inventory: finds devices, draws the network as an orbit map, plans racks and opens SSH sessions in the browser. It scans your subnets and keeps every host and service it finds in one list. You can add what a scan cannot see, such as device groups, racks with cabling and which guests run on which host."
 note = "Make the admin account on the first visit. Scan only networks you own."
 maker = "SleeperXr"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Kuvasz"
 kind = "Server"
-about = "Watches websites and services: uptime and response time checks over HTTP, DNS and more, SSL certificate expiry, status pages, and alerts to email, Slack, Discord, Telegram and others."
+about = "Watches websites and services: uptime and response time checks over HTTP, DNS and more, SSL certificate expiry, and status pages to share. Alerts go to email, Slack, Discord, Telegram, Microsoft Teams, Pushover, PagerDuty and webhooks. Maintenance windows silence alerts during planned work, and it can also be driven by its API or MCP."
 note = "It is two containers that belong together: Kuvasz and its database. Sign in as admin with the password from this group's settings (ADMIN_PASSWORD)."
 show = ["ADMIN_PASSWORD"]
 maker = "Kuvasz Uptime"

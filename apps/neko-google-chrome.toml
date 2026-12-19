@@ -1,6 +1,6 @@
 title = "Neko: Google Chrome"
 kind = "Home"
-about = "Google Chrome running on the server and shared over WebRTC: use it from any browser, with sound, and share the session so several people can watch and take turns at the controls."
+about = "Google Chrome running on the server and shared over WebRTC: use it from any browser, with sound, and share the session so several people can watch and take turns at the controls. Because the browser runs on the server, your own device only shows the picture. It suits watching videos together, helping someone through a site, or browsing in a separate, isolated place."
 note = "Sign in with any name and the admin password below (or the user password to watch). The UDP ports carry the video and must be reachable from your devices."
 show = ["USER_PASSWORD", "ADMIN_PASSWORD"]
 maker = "m1k1o"

@@ -1,6 +1,6 @@
 title = "OpenProject"
 kind = "Server"
-about = "Project management for teams: work packages, Gantt charts, boards, time and cost tracking, wikis, meetings and documents."
+about = "Project management for teams: work packages, Gantt charts, boards, time and cost tracking, wikis, meetings and documents. It supports classic plans as well as agile Scrum and Kanban boards and roadmaps. It is an open alternative to Jira or MS Project for teams that want to keep their data themselves."
 note = "The all-in-one image, with its own database. Sign in as admin with the password admin and change it at once. The host name must match how you open it."
 maker = "OpenProject"
 licence = "GPL-3.0"

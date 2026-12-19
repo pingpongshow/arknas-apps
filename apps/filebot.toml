@@ -1,6 +1,6 @@
 title = "FileBot"
 kind = "Media"
-about = "FileBot, the tool for renaming and organising movies, TV shows, anime and music and fetching subtitles and artwork, in a window in the browser, with an optional automatic mode that processes a watch folder."
+about = "FileBot, the tool for renaming and organising movies, TV shows, anime and music and fetching subtitles and artwork, in a window in the browser, with an optional automatic mode that processes a watch folder. It matches your files against online databases to find the right names. Clean, consistent names help Plex, Jellyfin and Emby recognise everything."
 note = "Needs a paid FileBot licence. Its page has no password; set one with the variables below, or only use it at home. Automatic mode moves files from Watch to Output when turned on."
 maker = "FileBot"
 packer = "jlesage"

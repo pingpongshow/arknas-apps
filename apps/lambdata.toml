@@ -1,6 +1,6 @@
 title = "LambData"
 kind = "Server"
-about = "A control plane for MySQL and MariaDB: creates isolated databases and credentials, mirrors external data, and keeps checkpoints and backups. It runs its own MariaDB."
+about = "A control plane for MySQL and MariaDB: creates isolated databases, each with its own user and password, and keeps checkpoints you can roll back to. It can turn an SQLite file or SQL dump into a database, mirror external databases, and keep backups. It runs its own MariaDB and can also give your apps a data API, sign-in, realtime updates, functions and file storage."
 note = "Keep master.key in its data folder backed up."
 maker = "lambdatadb"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "ClipCascade"
 kind = "Server"
-about = "Keeps the clipboard the same on all your computers and phones, end-to-end encrypted, through this server."
+about = "Keeps the clipboard the same on all your computers and phones, end-to-end encrypted, through this server. Copy text on one device and it is ready to paste on the others, with no manual steps. There are apps for Windows, macOS, Linux and Android, so the clipboard follows you between desktop and phone."
 note = "Sign in as admin with the password admin123 and change it. Each device needs the ClipCascade app."
 maker = "Sathvik Rao"
 licence = "GPL-3.0"

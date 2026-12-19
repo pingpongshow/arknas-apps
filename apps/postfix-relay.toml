@@ -1,6 +1,6 @@
 title = "Postfix Relay"
 kind = "Server"
-about = "Passes mail from programs at home on to the internet or to your mail provider, with DKIM signing."
+about = "Passes mail from programs at home on to the internet or to your mail provider, with DKIM signing. Printers, scanners, backup tools and other apps that send alerts can all use it, instead of each needing its own mail login. It can deliver directly or through your provider's mail server."
 note = "Programs send to this server at port 25 without a password, so only devices at home may use it. Set your provider with POSTFIX_relayhost and the variables in its docs."
 maker = "postfix-relay"
 licence = "MIT"

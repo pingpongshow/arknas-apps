@@ -1,6 +1,6 @@
 title = "YouTrack"
 kind = "Server"
-about = "Tracks issues and plans projects with boards, a knowledge base and time tracking."
+about = "Tracks issues and plans projects with boards, a knowledge base and time tracking. Issues can be searched, filtered and moved across agile boards, and reports show how work is going. It is made by JetBrains and is free for up to 10 users."
 note = "The first visit to its page sets it up, with a code from its log, shown at Docker. It is free for up to 10 users. It has no tag that follows new versions, so a new version means a new image tag here."
 maker = "JetBrains"
 licence = "Proprietary, free for up to 10 users"

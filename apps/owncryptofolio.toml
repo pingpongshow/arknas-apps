@@ -1,6 +1,6 @@
 title = "owncryptofolio"
 kind = "Home"
-about = "A crypto portfolio tracker with German tax reports: reads exchanges, 35 blockchains and your own files, merges them into one history, and shows holdings, profit and loss and the yearly tax report."
+about = "A crypto portfolio tracker with German tax reports: reads exchanges, 35 blockchains and your own files, merges them into one history, and shows holdings, profit and loss. For Germany it makes the yearly tax report and a source-of-funds statement for banks. Everything runs at home, so your data never leaves your server."
 note = "It is two containers that belong together: the app and Postgres. Follow the setup on first open. Keep its data folder in your backups; it holds the keys."
 maker = "Vanixxx"
 licence = "AGPL-3.0"

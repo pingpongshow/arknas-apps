@@ -1,6 +1,6 @@
 title = "Chaptarr"
 kind = "Downloads"
-about = "Keeps a collection of audiobooks and e-books in one place, with narrators and editions, and fetches new ones through your download programs."
+about = "Keeps a collection of audiobooks and e-books in one place, with narrators and editions, and fetches new ones through your download programs. It is a fork of Readarr made to handle audiobooks and ebooks in a single instance. It tracks details many media managers skip, such as narrators and editions. It is still beta software, so keep backups of your library."
 note = "Beta software from its makers; keep backups of your library. Set the sign-in on its page."
 maker = "Chaptarr"
 licence = "GPL-3.0"

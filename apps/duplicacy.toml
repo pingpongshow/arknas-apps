@@ -1,6 +1,6 @@
 title = "Duplicacy"
 kind = "Files"
-about = "The Duplicacy web edition: backs up folders to local disks, SFTP and cloud storage with client-side encryption and lock-free deduplication, on a schedule, from a web page."
+about = "The Duplicacy web edition: backs up folders to local disks, SFTP and cloud storage with client-side encryption and lock-free deduplication, on a schedule, from a web page. Several computers can back up to the same storage, and identical data is stored only once. Restores can pick any earlier revision of a folder."
 note = "Needs a paid Duplicacy licence after its trial; restoring is always free."
 maker = "Acrosync"
 packer = "hotio"

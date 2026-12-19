@@ -1,6 +1,6 @@
 title = "Libre Closet"
 kind = "Home"
-about = "A wardrobe organiser: catalogue your clothes with photos, build outfits and plan what to wear, as a phone-friendly web app."
+about = "A wardrobe organiser: catalogue your clothes with photos, build outfits and plan what to wear, as a phone-friendly web app. It can be added to your phone's home screen and works offline. When you plan outfits on the calendar it shows the weather forecast for each day."
 note = "Its page has no password unless accounts are turned on below."
 maker = "lazztech"
 licence = "AGPL-3.0"

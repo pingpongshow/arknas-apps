@@ -1,6 +1,6 @@
 title = "Pullbox Anna's Archive provider"
 kind = "Downloads"
-about = "An optional direct-download provider for Pullbox: searches Anna's Archive metadata and resolves member fast-download links."
+about = "An optional direct-download provider for Pullbox: searches Anna's Archive metadata and resolves member fast-download links. Pullbox calls it like a search source, so books and comics found on Anna's Archive can be fetched without a torrent or Usenet client. The member key is only used when a download link is resolved."
 note = "Needs Pullbox and an Anna's Archive membership. Register it in Pullbox with the same token."
 show = ["PULLBOX_PROVIDER_TOKEN"]
 maker = "pullboxapp"

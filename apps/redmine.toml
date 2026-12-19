@@ -1,6 +1,6 @@
 title = "Redmine"
 kind = "Server"
-about = "Plans projects with issues, time tracking, a wiki and forums, for many projects and people."
+about = "Plans projects with issues, time tracking, a wiki and forums, for many projects and people. It adds Gantt charts, a calendar, news, documents and files per project, with roles that decide who can do what. Email notifications keep everyone informed."
 note = "It is two containers that belong together: Redmine and its database. Sign in as admin with the password admin, which it asks to change."
 maker = "Redmine"
 licence = "GPL-2.0"

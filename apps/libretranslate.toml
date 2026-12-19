@@ -1,6 +1,6 @@
 title = "LibreTranslate"
 kind = "Server"
-about = "Translates text and documents between many languages on your own server, with a page and an interface."
+about = "Translates text and documents between many languages on your own server, with a page and an interface. It uses open translation models rather than Google or Azure, so your text stays at home. Other apps, browser add-ons and scripts can use its API to translate on their own."
 note = "It fetches its language models at the first start, which takes a while."
 maker = "LibreTranslate"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Noisedash"
 kind = "Media"
-about = "Plays ambient noise in the browser: mixes generated noise with filters, timers and uploaded sound samples, and saves the mixes as profiles."
+about = "Plays ambient noise in the browser: mixes generated noise with filters, timers and uploaded sound samples, and saves the mixes as profiles. Samples such as rain, wind or thunder can be added with effects and playback modes. Profiles can be shared, imported and recorded, it works on phones, and several users can have their own."
 note = "Make the first user at the first visit; that user is the administrator."
 maker = "Kay Thomas"
 licence = "AGPL-3.0"

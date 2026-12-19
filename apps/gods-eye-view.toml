@@ -1,6 +1,6 @@
 title = "God's Eye View"
 kind = "Server"
-about = "A 3D globe in the browser for exploring public live data: aircraft, ships, satellites, earthquakes, traffic, cameras, radio, fires and more; extra layers with your own API keys."
+about = "A 3D globe in the browser for exploring public live data: aircraft, ships, satellites, earthquakes, traffic, cameras, radio, fires and more. You can click on a plane, ship or satellite to follow it, and switch to visual modes such as thermal-style views. Extra layers become available with your own API keys."
 note = "Its page has no login."
 maker = "Bilawal Sidhu"
 packer = "MircoBlitz"

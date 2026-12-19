@@ -1,6 +1,6 @@
 title = "SparkyFitness"
 kind = "Home"
-about = "Tracks food, exercise, water, body measurements and goals, with reports, an AI coach if you want, and sync from health apps."
+about = "Tracks food, exercise, water, body measurements and goals, with reports, an AI coach if you want, and sync from health apps. It is an open alternative to MyFitnessPal and similar apps, with phone apps for iPhone and Android. Today's calories, macros and workouts can also show up in Home Assistant."
 note = "It is three containers that belong together: the web page, its server and its database. Sign up at the first visit."
 maker = "CodeWithCJ"
 licence = "AGPL-3.0"

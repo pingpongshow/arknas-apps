@@ -1,6 +1,6 @@
 title = "Komf"
 kind = "Media"
-about = "Fetches details and covers of comics, manga and books for Komga and Kavita from many sources, by itself for new series or on request."
+about = "Fetches details and covers of comics, manga and books for Komga and Kavita from many sources, by itself for new series or on request. You can identify one series by hand or match a whole library at once. A browser extension adds its buttons to the Komga and Kavita pages, so it has no page of its own."
 note = "No web page of its own; it adds buttons to Komga's page through its browser script."
 maker = "Snd-R"
 licence = "MIT"

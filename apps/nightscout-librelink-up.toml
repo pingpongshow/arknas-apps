@@ -1,6 +1,6 @@
 title = "Nightscout LibreLink Up Uploader"
 kind = "Home"
-about = "Copies glucose readings from LibreLink Up into your Nightscout site every few minutes."
+about = "Copies glucose readings from LibreLink Up into your Nightscout site every few minutes. It works with FreeStyle Libre 2 and Libre 3 sensors that are followed through a LibreLink Up account. The readings then show up in Nightscout and in the apps and watches that read from it."
 note = "It has no page of its own. It needs a LibreLink Up account that follows the sensor, and a Nightscout site with an access token; give the SHA1 hash of that token."
 maker = "Timo Schlüter"
 licence = "MIT"

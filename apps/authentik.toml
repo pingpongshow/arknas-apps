@@ -1,6 +1,6 @@
 title = "authentik"
 kind = "Server"
-about = "An identity provider for your own services: single sign-on with OAuth2, OpenID Connect, SAML, LDAP and a forward-auth proxy, with users and groups, multi-factor sign-in, passkeys, flows you design and an admin page."
+about = "An identity provider for your own services: single sign-on with OAuth2, OpenID Connect, SAML, LDAP and a forward-auth proxy, with users and groups, multi-factor sign-in, passkeys, flows you design and an admin page. Family or team members get one account for all your apps. It suits small home labs as well as larger setups."
 note = "It is three containers that belong together: the server, a background worker and its database. Open its page at /if/flow/initial-setup/ to set the admin password. Outposts that it would start itself through Docker are left out."
 maker = "Authentik Security"
 licence = "MIT"

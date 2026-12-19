@@ -1,6 +1,6 @@
 title = "FileRun"
 kind = "Files"
-about = "A self-hosted file sync and share web app in the style of Google Drive: browse, preview and edit files, share links, sync with Nextcloud clients and apps, with users and permissions."
+about = "A file sync and share web app in the style of Google Drive, for your own files. You can browse, preview and edit files and share them by link. Nextcloud clients and phone apps can sync with it, and it has users and permissions for a household or small team."
 note = "Needs a paid FileRun licence; enter it at the first open. It is two containers that belong together: FileRun and MariaDB. The first sign-in name and password are shown at the end of its setup."
 maker = "FileRun"
 licence = "Proprietary, paid licence"

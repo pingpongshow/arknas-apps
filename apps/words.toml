@@ -1,6 +1,6 @@
 title = "Words"
 kind = "Games"
-about = "A real-time letter-grid party game: show it on a shared screen and players join from their phones with the room link or QR code."
+about = "A real-time letter-grid party game: show it on a shared screen and players join from their phones with the room link or QR code. Players find words in the grid on their own phones, and the shared screen shows rounds and results. No accounts are needed, and the first player to join controls the game."
 maker = "kevinatlee"
 licence = "MIT"
 source = "https://github.com/kevinatlee/Words"

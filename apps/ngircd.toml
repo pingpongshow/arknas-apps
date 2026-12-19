@@ -1,6 +1,6 @@
 title = "ngIRCd"
 kind = "Server"
-about = "A small IRC server for your own chat network."
+about = "A small IRC server for your own chat network. It is light, easy to set up and can run alone or linked with other ngIRCd servers. It supports encrypted connections, IPv6 and character set conversion for older clients, and any IRC app can connect to it."
 note = "It has no page. Edit ngircd.conf in its settings folder after the first start, then restart it. Clients connect at port 6667."
 maker = "ngIRCd"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "Pidgin"
 kind = "Server"
-about = "Pidgin, a chat program for XMPP, IRC and other networks with many plugins, in a window in the browser."
+about = "Pidgin, a chat program for XMPP, IRC and other networks with many plugins, in a window in the browser. It keeps several chat accounts in one list of contacts, and plugins add more networks and features. Running it on the server keeps you signed in while you reach it from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Pidgin"
 packer = "LinuxServer.io"

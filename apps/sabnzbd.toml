@@ -1,6 +1,6 @@
 title = "SABnzbd"
 kind = "Downloads"
-about = "Loads files from Usenet."
+about = "Loads files from Usenet. Add an NZB file and it downloads, checks, repairs, unpacks and files the result away by itself. It has a setup wizard and works with Sonarr, Radarr, Lidarr and other apps that send it downloads."
 maker = "SABnzbd"
 licence = "GPL-2.0"
 source = "https://github.com/sabnzbd/sabnzbd"

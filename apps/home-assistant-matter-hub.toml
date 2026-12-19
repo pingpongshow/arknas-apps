@@ -1,6 +1,6 @@
 title = "Home-Assistant-Matter-Hub"
 kind = "Home"
-about = "Publishes Home Assistant devices as Matter bridges, so Apple Home, Google Home, Alexa, SmartThings and other Matter controllers can use them over the local network."
+about = "Publishes Home Assistant devices as Matter bridges, so Apple Home, Google Home, Alexa, SmartThings and other Matter controllers can use them over the local network. You choose which entities each bridge shows, and the controllers talk to them locally with no port forwarding. It is the maintained successor of the original project, and existing pairings keep working."
 note = "Uses the server's own network, as its docs require for Matter's mDNS and IPv6; its page is on port 8482. Needs Home Assistant's address and a long-lived access token. Set the web login below, or its page only answers the server itself."
 maker = "RiDDiX"
 licence = "Apache-2.0"

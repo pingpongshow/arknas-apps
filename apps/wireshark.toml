@@ -1,6 +1,6 @@
 title = "Wireshark"
 kind = "Server"
-about = "Captures and inspects the traffic on the server's network, packet by packet, in a window in the browser."
+about = "Captures and inspects the traffic on the server's network, packet by packet, in a window in the browser. It decodes hundreds of network protocols and shows every field of each packet, with filters to find just what you need. Captures can be saved and opened later, which helps track down network problems or check what a device sends."
 note = "It uses the server's own network, to capture the server's traffic (its docs require this). Its page is at https port 3032, with its own certificate, and has no password unless set below."
 maker = "Wireshark"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "Vikunja"
 kind = "Server"
-about = "Keeps to-do lists and projects, as lists, boards, tables or timelines, alone or shared."
+about = "Keeps to-do lists and projects, as lists, boards, tables or timelines, alone or shared. Tasks can have due dates, reminders, labels and attachments, and lists can be shared with family or a team. It also syncs with calendar apps through CalDAV."
 note = "Register the first account at its page. If you open it by another address than this server's, change Its address."
 maker = "Vikunja"
 licence = "AGPL-3.0"

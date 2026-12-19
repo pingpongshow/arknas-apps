@@ -1,6 +1,6 @@
 title = "Calligra"
 kind = "Files"
-about = "Calligra, an office suite with Words, Sheets, Stage and Karbon, in a window in the browser."
+about = "Calligra, an office suite with Words, Sheets, Stage and Karbon, in a window in the browser. Words is a word processor, Sheets a spreadsheet, Stage a presentation program and Karbon a vector drawing tool. It is free KDE software built around OpenDocument files. Running it on the server lets you edit documents from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "KDE"
 packer = "LinuxServer.io"

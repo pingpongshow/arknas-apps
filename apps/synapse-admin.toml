@@ -1,6 +1,6 @@
 title = "Synapse Admin"
 kind = "Server"
-about = "A page to manage the people, rooms and media of a Synapse Matrix server."
+about = "A page to manage the people, rooms and media of a Synapse Matrix server. From it you can add, change and deactivate user accounts, reset passwords, look at and delete rooms, and remove uploaded media, without typing admin API calls by hand. It needs a recent Synapse version for every function to work."
 note = "Sign in with an administrator of your Synapse server and its address."
 maker = "Synapse Admin"
 licence = "Apache-2.0"

@@ -1,6 +1,6 @@
 title = "PiSyncHub"
 kind = "Server"
-about = "Keeps a cluster of Pi-hole v6 servers in sync, with backups and a combined statistics dashboard."
+about = "Keeps a cluster of Pi-hole v6 servers in sync, with backups and a combined statistics dashboard. It gathers the numbers of every Pi-hole into shared 24-hour charts and can turn blocking off on all of them at once. You choose which lists and settings to sync. It is still early and in testing, so keep backups of your Pi-holes."
 maker = "meminiau"
 licence = "MIT"
 source = "https://github.com/meminiau/pisynchub-dev"

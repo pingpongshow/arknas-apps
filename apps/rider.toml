@@ -1,6 +1,6 @@
 title = "Rider"
 kind = "Server"
-about = "JetBrains Rider, the IDE for .NET and game development in C#, F# and C++ with Unity and Unreal support, shown as its own window in the browser."
+about = "JetBrains Rider, the IDE for .NET and game development with Unity and Unreal support, shown as its own window in the browser. It handles desktop apps, services, libraries and ASP.NET web apps in the common .NET languages and C++. Running it on the server lets you code from any computer, close to your projects."
 note = "Free for non-commercial use; commercial use needs a paid JetBrains licence. Its page has no password; set one below, or only use it at home."
 maker = "JetBrains"
 packer = "binhex"

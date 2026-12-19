@@ -1,6 +1,6 @@
 title = "DVDCompress"
 kind = "Media"
-about = "Authors standard DVD-Video and Blu-ray discs and ISO images from your video files, with hardware transcoding, and burns them to disc."
+about = "Authors standard DVD-Video and Blu-ray discs and ISO images from your video files, with hardware transcoding, and burns them to disc. It takes MP4, MKV, AVI, MOV and other files and works out the bitrate so everything fits. It can make DVD menus, keeps several audio and subtitle tracks, and tone-maps HDR video for disc."
 note = "Needs an Nvidia card and the Nvidia driver plugin. Burning needs an optical drive."
 maker = "hoveeman"
 licence = "MIT"

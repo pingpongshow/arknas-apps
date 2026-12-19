@@ -1,6 +1,6 @@
 title = "MicroBin"
 kind = "Files"
-about = "Shares text, code, files and short links by link, with expiry, passwords and QR codes."
+about = "Shares text, code, files and short links by link, with expiry, passwords and QR codes. Pastes can be encrypted, and raw text can be served for scripts. It is small and light, a handy way to pass a snippet or file between devices or to friends."
 note = "Anyone who reaches it can upload, unless Uploader password is set. Its admin page is at /admin."
 show = ["MICROBIN_ADMIN_PASSWORD", "MICROBIN_UPLOADER_PASSWORD"]
 maker = "MicroBin"

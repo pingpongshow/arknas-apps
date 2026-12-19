@@ -1,6 +1,6 @@
 title = "Gramps Web MCP"
 kind = "Home"
-about = "An MCP server that gives AI assistants structured access to a Gramps Web family tree: search people, families and events, and create or change records with confirmation."
+about = "An MCP server that gives AI assistants structured access to a Gramps Web family tree: search people, families and events, and create or change records with confirmation. It runs beside an existing Gramps Web, where your users, trees and permissions stay. It is not a genealogy interface itself, only a bridge for AI tools."
 note = "Needs a Gramps Web server. Clients connect to /mcp on port 8080 with the API key."
 show = ["MCP_API_KEY"]
 maker = "Scormave"

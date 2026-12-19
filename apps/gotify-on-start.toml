@@ -1,6 +1,6 @@
 title = "Gotify on Start"
 kind = "Server"
-about = "Sends a Gotify message when it starts, so you know a headless server has finished booting."
+about = "Sends a Gotify message when it starts, so you know a headless server has finished booting. You set the title, text and priority of the message. It can put the server's address into the text, which helps when you want to connect or wake other machines once it is up."
 note = "It sends one message and stops; it runs again at each server start. The project states no licence."
 maker = "ich777"
 licence = "No licence given"

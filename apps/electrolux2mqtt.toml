@@ -1,6 +1,6 @@
 title = "electrolux2mqtt"
 kind = "Home"
-about = "Bridges connected Electrolux, AEG and Frigidaire appliances to your MQTT broker with Home Assistant discovery."
+about = "Bridges connected Electrolux, AEG and Frigidaire appliances to your MQTT broker with Home Assistant discovery. It uses Electrolux's official developer API and gets changes in real time instead of polling the cloud. It also works with Jeedom and anything else that reads MQTT discovery."
 note = "Needs an API key and refresh token from the Electrolux developer portal."
 maker = "ripleyXLR8"
 licence = "MIT"

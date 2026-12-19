@@ -1,6 +1,6 @@
 title = "AriaNg"
 kind = "Downloads"
-about = "The aria2 download tool with AriaNg, a web page to run it: HTTP, FTP, BitTorrent and Metalink downloads, split across connections."
+about = "The aria2 download tool with AriaNg, a web page to run it: HTTP, FTP, BitTorrent and Metalink downloads, split across connections. The page works on desktop and phone screens. You can add, pause and watch downloads, and change aria2's settings from the browser."
 note = "Enter the secret below in AriaNg's settings, under the RPC connection."
 maker = "mayswind"
 packer = "binhex"

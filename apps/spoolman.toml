@@ -1,6 +1,6 @@
 title = "Spoolman"
 kind = "Home"
-about = "Keeps track of your 3D-printer filament spools: what is left, where it is and what it cost, and links with Klipper and OctoPrint."
+about = "Keeps track of your 3D-printer filament spools: what is left, where it is and what it cost. It keeps records of filament types, makers and single spools. When linked with Klipper (Moonraker) or OctoPrint it updates spool weights as a print runs, so you see live how much filament is used. Other tools can read and change its data through its API."
 note = "Its page has no password. Untested: user override."
 maker = "Spoolman"
 licence = "MIT"

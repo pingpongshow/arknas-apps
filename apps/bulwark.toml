@@ -1,6 +1,6 @@
 title = "Bulwark"
 kind = "Server"
-about = "A webmail client for JMAP mail servers such as Stalwart, with filters, encrypted settings that follow you between devices, and extensions."
+about = "A webmail client for JMAP mail servers such as Stalwart, with filters, encrypted settings that follow you between devices, and extensions. It puts mail, calendar, contacts and files behind one sign-in. Mail features include threading, a unified inbox across accounts, full-text search, Sieve filters and S/MIME. It needs a JMAP mail server such as Stalwart."
 note = "Needs a JMAP mail server such as Stalwart."
 show = ["ADMIN_PASSWORD"]
 maker = "Bulwark"

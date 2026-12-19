@@ -1,6 +1,6 @@
 title = "RIPE Atlas probe"
 kind = "Server"
-about = "Lends your internet line to RIPE Atlas, which measures the reach and speed of the internet from many places, and earns credits for your own tests."
+about = "Lends your internet line to RIPE Atlas, which measures the reach and speed of the internet from many places, and earns credits for your own tests. Your probe runs small checks such as pings and traceroutes for researchers and network operators. It needs very little memory and disk."
 note = "After the first start, register the key in probe_key.pub in its etc folder at atlas.ripe.net. It uses little traffic and memory."
 maker = "RIPE NCC"
 packer = "docker-ripe-atlas"

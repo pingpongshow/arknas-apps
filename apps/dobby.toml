@@ -1,6 +1,6 @@
 title = "Dobby"
 kind = "Media"
-about = "Merges a Dolby Vision video with the HDR version of the same title into one BL+RPU MKV that plays as Dolby Vision or HDR."
+about = "Merges a Dolby Vision video with the HDR version of the same title into one BL+RPU MKV that plays as Dolby Vision or HDR. It finds matching Dolby Vision and HDR files of the same content and pairs them. That adds Dolby Vision to your library at little extra disk space, without keeping two versions of each title."
 note = "It has no page and runs once each time it's started: put the pairs of files in its workspace folder, start it, and the merged files land in dobbyResults there (the log is dobby.log). It needs about three times the space of the files. The project states no licence."
 maker = "Zggis"
 licence = "No licence given"

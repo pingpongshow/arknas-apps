@@ -1,6 +1,6 @@
 title = "Scrypted"
 kind = "Home"
-about = "Brings cameras and doorbells of many makers into Apple Home, Google Home and Alexa, with fast video and detection."
+about = "Brings cameras and doorbells of many makers into Apple Home, Google Home and Alexa, with fast video and detection. Video starts almost at once, and it can also record as an NVR with smart detection of people and things. It supports most cameras, and plugins add more makers and features."
 note = "It uses the server's own network, so that the home apps find it. The first visit to its https page at port 10443 makes the administrator."
 maker = "Scrypted"
 licence = "Apache-2.0 and others"

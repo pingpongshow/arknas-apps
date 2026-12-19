@@ -1,6 +1,6 @@
 title = "StarMade server"
 kind = "Games"
-about = "A server for StarMade, the space sandbox game of building ships and stations from blocks, exploring and fighting."
+about = "A server for StarMade, the space sandbox game of building ships and stations from blocks, exploring and fighting. Your friends join your own universe, where their ships, stations and progress stay saved. The server downloads itself at the first start and checks for a newer StarMade version on every restart."
 note = "The game files are downloaded at the first start and can be large; that start takes a while. Its settings are in server.cfg in its folder."
 maker = "Schine"
 packer = "ich777"

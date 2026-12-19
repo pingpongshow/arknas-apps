@@ -1,6 +1,6 @@
 title = "StrawDroid"
 kind = "Server"
-about = "A real Android emulator on a desktop in the browser, to install, drive and test apps without a phone, with adb for Android Studio."
+about = "A real Android emulator on a desktop in the browser, to install, drive and test apps without a phone, with adb for Android Studio. An app can be tried and broken without its APK ever touching a real device. It is meant for developers and for anyone who wants to look at an Android app safely from any computer."
 note = "Its page is https with its own certificate and has no sign-in, and adb on port 5555 is open to anyone on the network: keep both inside it. It needs KVM; a graphics card makes it fast."
 maker = "junkerderprovinz"
 licence = "AGPL-3.0"

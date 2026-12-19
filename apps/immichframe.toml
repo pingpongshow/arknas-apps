@@ -1,6 +1,6 @@
 title = "ImmichFrame"
 kind = "Media"
-about = "Turns any screen into a digital photo frame showing pictures from your Immich library: albums, people, memories or favourites, with clock, weather and calendar overlays."
+about = "Turns any screen into a digital photo frame showing pictures from your Immich library: albums, people, memories or favourites, with clock, weather and calendar overlays. You open its page on the screen you want, such as a tablet, a TV or a small computer. It is a separate project that works with Immich."
 note = "Open /admin on its page with the admin password below, then connect it to Immich with its address and an API key. Open the page on the screen you want as a frame."
 maker = "ImmichFrame"
 licence = "GPL-3.0"

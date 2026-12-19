@@ -1,6 +1,6 @@
 title = "Shelfmark"
 kind = "Downloads"
-about = "Searches for books and audiobooks in the sources that you choose, and loads them into your library."
+about = "Searches for books and audiobooks in the sources that you choose, and loads them into your library. It has several users and a request system, so others can browse and ask for books on their own. Downloads can be imported into Calibre, Calibre-Web, Calibre-Web-Automated or Audiobookshelf."
 source = "https://github.com/calibrain/shelfmark"
 
 [app]

@@ -1,6 +1,6 @@
 title = "PodFetch"
 kind = "Media"
-about = "Downloads and plays your podcasts, finds new ones, and syncs with gPodder apps."
+about = "Downloads and plays your podcasts, finds new ones, and syncs with gPodder apps. It reads the transcripts that feeds publish and can make missing ones with a Whisper service, so a search finds the very second a word was said. Your listening progress follows you between the web player, your phone and other podcast apps."
 note = "Its page has no password unless you set one in its variables. Untested: user override."
 maker = "PodFetch"
 licence = "Apache-2.0"

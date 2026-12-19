@@ -1,6 +1,6 @@
 title = "GridCraft"
 kind = "Files"
-about = "A spreadsheet with formulas, charts and Excel workbooks, in a window in the browser."
+about = "A spreadsheet with formulas, charts and Excel workbooks, in a window in the browser. It supports tables with totals, conditional formatting and sparklines for dashboards. Useful for working on spreadsheets stored on the server without installing an office suite."
 note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
 maker = "storytold"
 packer = "junkerderprovinz"

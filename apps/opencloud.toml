@@ -1,6 +1,6 @@
 title = "OpenCloud"
 kind = "Files"
-about = "File sync and share from the ownCloud Infinite Scale family: desktop and phone apps, shared spaces, links and versions, with web office if you add one."
+about = "File sync and share from the ownCloud Infinite Scale family: desktop and phone apps keep your files in step with the server. Shared spaces let a family or team work on folders together, and files can be passed on by link. Older versions are kept, and documents can be edited in the browser if you add a web office."
 note = "Sign in as admin with the password below. Its address is https with its own certificate, which the browser asks you to accept once. If you change the port, change the address too."
 show = ["IDM_ADMIN_PASSWORD"]
 maker = "OpenCloud"

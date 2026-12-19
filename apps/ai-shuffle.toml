@@ -1,6 +1,6 @@
 title = "AI Shuffle"
 kind = "Server"
-about = "A workspace for running AI agents on your server with the AI accounts you already have: Claude, ChatGPT, Grok and others by subscription or API key, mixing models, with your projects as ordinary files."
+about = "A workspace for running AI agents on your server with the AI accounts you already have: Claude, ChatGPT, Grok and others by subscription or API key, mixing models, with your projects as ordinary files. Agents can write code, run scheduled jobs and handle chores across your machines. You can check in on them from your phone."
 note = "Signs in to your AI accounts. Agents can run commands in its workspace. Set the owner password on the first start."
 maker = "HobbyCoders"
 licence = "AGPL-3.0"

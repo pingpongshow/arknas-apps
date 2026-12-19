@@ -1,6 +1,6 @@
 title = "Photon"
 kind = "Server"
-about = "Finds places and addresses from OpenStreetMap as you type, and the address of a point, for apps like Dawarich, on your own server."
+about = "Finds places and addresses from OpenStreetMap as you type, and the address of a point, for apps like Dawarich, on your own server. Location lookups then stay at home instead of going to a public map service. It can hold the whole world or only one region, which needs much less disk space."
 note = "It has no page; apps ask it at port 2322. The index is downloaded at the first start and is large: about 60 GB for the whole world, less for a region. Unpacking can take hours."
 maker = "Photon"
 packer = "photon-docker"

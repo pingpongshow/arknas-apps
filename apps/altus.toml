@@ -1,6 +1,6 @@
 title = "Altus"
 kind = "Server"
-about = "Altus, a WhatsApp Web client with tabs for several accounts and themes, in a window in the browser."
+about = "Altus, a WhatsApp Web client with tabs for several accounts and themes, in a window in the browser. Each account sits in its own tab, so a personal and a work number can be open side by side. It is the Altus desktop app, run on the server and shown through a web page."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "Altus"
 packer = "LinuxServer.io"

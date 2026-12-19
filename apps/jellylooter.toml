@@ -1,6 +1,6 @@
 title = "JellyLooter"
 kind = "Media"
-about = "Copies films and shows from remote Jellyfin or Emby servers you have accounts on into your own storage: browse their libraries, queue downloads, and sync on a schedule."
+about = "Copies films and shows from remote Jellyfin or Emby servers you have accounts on into your own storage: browse their libraries, queue downloads, and sync on a schedule. It shows what you already have, down to missing episodes, and can fetch only what you lack or a better copy. Some extras, such as the built-in VPN, belong to a paid Pro version."
 note = "Open its page, then add the remote servers and your sign-in for each. Downloads go inside your media folder."
 maker = "jlightner86"
 licence = "MIT"

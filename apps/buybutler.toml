@@ -1,6 +1,6 @@
 title = "Buybutler"
 kind = "Home"
-about = "Remembers which groceries to buy again and which not: a reason, 1 to 5 stars, the shop, the date, a photo and the price, with names and pictures by barcode from Open Food Facts, and shared shopping lists."
+about = "Remembers which groceries to buy again and which not: a reason, 1 to 5 stars, the shop, the date, a photo and the price, with names and pictures by barcode from Open Food Facts, and shared shopping lists. Scan a barcode in the shop and it shows your verdict at once. Products without a barcode, such as bakery items, can be added by hand. Price history shows the price per kilo or litre over time."
 note = "Make the first user in its console (below); it becomes the administrator. Everything works over plain http at home except the phone camera for barcodes, which needs HTTPS."
 finish = "In its console run: buybutler user add yourname, and type a password of 10 characters or more twice."
 maker = "Tom-Joad"

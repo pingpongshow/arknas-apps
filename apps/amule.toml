@@ -1,6 +1,6 @@
 title = "aMule"
 kind = "Downloads"
-about = "Downloads and shares files over the eD2k and Kad networks, with a web page and a remote control port."
+about = "Downloads and shares files over the eD2k and Kad networks, with a web page and a remote control port. aMule is based on the Windows client eMule. You can search, queue and watch downloads from the browser, or connect with the aMule remote GUI."
 note = "Sign in to its page with the web password set below."
 show = ["WEBUI_PWD", "GUI_PWD"]
 maker = "aMule"

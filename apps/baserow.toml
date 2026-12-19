@@ -1,6 +1,6 @@
 title = "Baserow"
 kind = "Files"
-about = "Databases that work like spreadsheets, with forms, views, automations and an interface, made without code."
+about = "Databases that work like spreadsheets, with forms, views, automations and an interface, made without code. Tables can link to each other, and the same data can be shown as grids, forms or dashboards. You can also build small applications and automated workflows on top of your data. It suits teams and households that outgrow a spreadsheet but do not want to write software."
 note = "The first visit to its page makes the administrator. Set Its address if you open it by another address."
 maker = "Baserow"
 licence = "MIT, some parts paid"

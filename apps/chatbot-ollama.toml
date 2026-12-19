@@ -1,6 +1,6 @@
 title = "Chatbot Ollama"
 kind = "Server"
-about = "An open-source chat page for Ollama, based on Chatbot UI."
+about = "An open-source chat page for Ollama, based on Chatbot UI. It lets you talk to the models on your own Ollama server from the browser, with conversations kept in a sidebar. PDF, text and Markdown files can be attached, and images can be sent to models that understand them. It has light and dark themes."
 note = "Needs an Ollama server; set its address below."
 maker = "ivanfioravanti"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Posterizarr"
 kind = "Media"
-about = "Makes matching artwork for Plex, Jellyfin and Emby: posters, season art, backgrounds and title cards from TMDb, TheTVDB and Fanart.tv, with dynamic overlays and cleanup of unused Plex images."
+about = "Makes matching artwork for Plex, Jellyfin and Emby: posters, season art, backgrounds and title cards from TMDb, TheTVDB and Fanart.tv, with dynamic overlays and cleanup of unused Plex images. Its overlays can replace those of Kometa and read Kometa-style settings. Your clean source art stays untouched on disk while overlays are added on top."
 note = "Open its page and fill in the media server and artwork-source settings there. Set its schedule in the page's Scheduler."
 maker = "fscorrupt"
 licence = "GPL-3.0"

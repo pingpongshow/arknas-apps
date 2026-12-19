@@ -1,6 +1,6 @@
 title = "FlexGet"
 kind = "Downloads"
-about = "Fetches torrents, NZBs and files by rules from feeds and sites, and passes them to your download program."
+about = "Fetches torrents, NZBs and files by rules from feeds and sites, and passes them to your download program. You write tasks that read RSS feeds, sites and lists, filter what you want, and send the result on. It is a flexible automation tool for people who like to set rules by hand rather than click through a library manager."
 note = "Write its tasks in config.yml on its page, then sign in with the password below."
 show = ["FG_WEBUI_PASSWORD"]
 maker = "FlexGet"

@@ -1,6 +1,6 @@
 title = "Keycloak"
 kind = "Server"
-about = "One sign-in for your programs, with OpenID Connect and SAML, users, groups, second factors and sign-in by other accounts."
+about = "One sign-in for your programs, with OpenID Connect and SAML, users, groups, second factors and sign-in by other accounts. Apps hand their logins to it, so you manage people and passwords in one place. It can also link to LDAP or Active Directory and set fine-grained rights, and suits anyone running many web apps at home or at work."
 note = "It is two containers that belong together: Keycloak and its database. Sign in to its admin page as admin with the password from this group's settings (ADMIN_PASSWORD). For use from outside, put it behind a reverse proxy with https."
 show = ["ADMIN_PASSWORD"]
 maker = "Keycloak"

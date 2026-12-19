@@ -1,6 +1,6 @@
 title = "WebSSH"
 kind = "Server"
-about = "An SSH and SFTP workspace in the browser: saved connections, jump hosts and keys, split panes and tmux sessions, file transfers, commands and notes per server, scheduled automation, audit records and two-factor sign-in."
+about = "An SSH and SFTP workspace in the browser: saved connections, jump hosts and keys, split panes and tmux sessions, and file transfers. It keeps commands and notes per server, runs commands on many hosts now or on a schedule, and keeps audit records. Two-factor sign-in protects it, and it suits a home lab or a small team."
 note = "Open its page by the server's IP address and make the first account; it becomes the administrator. Saved passwords and automation need HTTPS through a reverse proxy."
 maker = "bifrost0x"
 licence = "Apache-2.0"

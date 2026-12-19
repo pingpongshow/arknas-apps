@@ -1,6 +1,6 @@
 title = "MediaInfo"
 kind = "Media"
-about = "MediaInfo shows the technical and tag details of video and audio files, in a window in the browser."
+about = "MediaInfo shows the technical and tag details of video and audio files, in a window in the browser. It lists codecs, bitrates, resolution, audio and subtitle tracks and more in one view. Handy for checking why a file won't play on a device or what quality a download really is."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "MediaArea"
 packer = "jlesage"

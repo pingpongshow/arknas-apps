@@ -1,6 +1,6 @@
 title = "Mularr"
 kind = "Downloads"
-about = "aMule with a retro-styled web page, plus an API that lets Sonarr and Radarr search and download over eD2k and Kad, with Telegram notices."
+about = "aMule with a retro-styled web page, plus an API that lets Sonarr and Radarr search and download over eD2k and Kad, with Telegram notices. It looks like qBittorrent and a Torznab indexer to those apps, so classic file sharing networks fit into the same automation. With a real Telegram account it can also search and download files shared in Telegram groups and channels."
 note = "Sign in with the name and password set here. Works without an open port, with a low ID."
 show = ["AUTH_PASSWORD", "API_KEY"]
 maker = "joecarl"

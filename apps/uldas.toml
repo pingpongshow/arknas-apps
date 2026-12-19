@@ -1,6 +1,6 @@
 title = "ULDAS"
 kind = "Media"
-about = "Finds audio and subtitle tracks labelled as undefined in your films and series, detects their language with speech recognition, and sets the right label."
+about = "Finds audio and subtitle tracks labelled as undefined in your films and series, detects their language with speech recognition, and sets the right label. Subtitles are checked too, including whether they are forced or for the hard of hearing. It works with MKV and MP4 files and runs on a schedule."
 note = "Mount each media folder; the schedule set here is only the first default and can be changed on its page."
 maker = "netplexflix"
 licence = "No licence given"

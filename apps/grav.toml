@@ -1,6 +1,6 @@
 title = "Grav"
 kind = "Server"
-about = "A website builder that keeps pages in Markdown files, without a database, with themes, plugins and an admin page."
+about = "A website builder that keeps pages in Markdown files, without a database, with themes, plugins and an admin page. Settings are kept in YAML files and pages use Twig templates. A package manager installs and updates themes and plugins, which makes it a good fit for small sites and blogs."
 note = "The first visit to its page makes the administrator."
 maker = "Grav"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "Servas"
 kind = "Files"
-about = "A bookmark manager: saves links with tags and groups, smart groups from rules, search, a browser add-on, and import and export."
+about = "A bookmark manager: saves links with tags and groups, smart groups from rules, search, a browser add-on, and import and export. Groups can be nested, and the add-on works in Firefox and Chrome. It has several user accounts, two-factor sign-in, and a dark theme."
 note = "Make your account at the first visit, then turn sign-up off with SERVAS_ENABLE_REGISTRATION=false in .env in its folder."
 maker = "beromir"
 licence = "GPL-3.0"

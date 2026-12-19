@@ -1,6 +1,6 @@
 title = "Cardano node"
 kind = "Server"
-about = "A Cardano blockchain node with the Guild Operators' tools (gLiveView, CNTools), for running a relay or a stake pool."
+about = "A Cardano blockchain node with the Guild Operators' tools (gLiveView, CNTools), for running a relay or a stake pool. gLiveView shows the node's status at a glance, and CNTools helps manage wallets, pools and keys. The chain is large, but it can start from a verified Mithril snapshot instead of syncing from the beginning. It is for people who take part in the Cardano network."
 note = "The chain is large (well over 200 GB on mainnet); with Mithril on it starts from a verified snapshot instead of syncing from the start."
 maker = "Cardano Community Guild Operators"
 licence = "MIT"

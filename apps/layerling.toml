@@ -1,6 +1,6 @@
 title = "layerling"
 kind = "Home"
-about = "Easy 3D CAD in the browser for 3D printing: build parts from shapes, holes and text, and export STL or 3MF."
+about = "Easy 3D CAD in the browser for 3D printing: build parts from shapes, holes and text, and export STL or 3MF. It works like Tinkercad but goes further, with rounded edges, threads, sketches, hollowing and splitting, and can also export STEP files. Made for printer owners who want a part that fits without learning a full CAD program."
 note = "Its page has no password. Designs are kept in each browser unless a shared folder is set up as in its docs."
 maker = "henmedia"
 licence = "AGPL-3.0"

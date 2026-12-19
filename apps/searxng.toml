@@ -1,6 +1,6 @@
 title = "SearXNG"
 kind = "Server"
-about = "Searches the web through many search engines at once, without them following you."
+about = "Searches the web through many search engines at once, without them following you. It is a metasearch engine: results from the engines it asks are put together on one page, and you are neither tracked nor profiled. Set it as the search engine in your browser to use it everywhere."
 maker = "SearXNG"
 licence = "AGPL-3.0"
 source = "https://github.com/searxng/searxng"

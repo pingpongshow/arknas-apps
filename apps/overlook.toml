@@ -1,6 +1,6 @@
 title = "Overlook"
 kind = "Server"
-about = "One status page for the homelab: gathers problems and health from Gatus, Uptime Kuma, Prometheus, Grafana, Proxmox, Immich, Syncthing, the arr apps and many more into a single view."
+about = "One status page for the homelab: gathers problems and health from Gatus, Uptime Kuma, Prometheus, Grafana, Proxmox, Immich, Syncthing, the arr apps and many more into a single view. It shows what is wrong now and what each area did today and this week. It only changes things you explicitly allow, and an AI agent can ask it about the page if you turn that on."
 note = "The first visit shows a setup page that asks for a code from its log. It builds overlook.yaml and .env; save both into its folder and restart it."
 maker = "bnlqn"
 licence = "MIT"

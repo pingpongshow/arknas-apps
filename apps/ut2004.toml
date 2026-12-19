@@ -1,6 +1,6 @@
 title = "Unreal Tournament 2004 server"
 kind = "Games"
-about = "A server for Unreal Tournament 2004, the classic arena shooter, with your own maps and mutators."
+about = "A server for Unreal Tournament 2004, the classic arena shooter, with your own maps and mutators. It downloads the latest server version along with the bonus and megapack maps. Updates never overwrite your settings files."
 note = "The game files are downloaded at the first start and can be large; that start takes a while. It needs a UT2004 server CD key, given below at the first start. Add maps and mutators in addons in its folder."
 maker = "Epic Games"
 packer = "PhasecoreX"

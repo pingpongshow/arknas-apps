@@ -1,6 +1,6 @@
 title = "iSponsorBlockTV"
 kind = "Media"
-about = "Skips sponsor segments and intros in YouTube videos played on TVs and streaming sticks with the YouTube TV app, using SponsorBlock, and can mute or skip ads."
+about = "Skips sponsor segments and intros in YouTube videos played on TVs and streaming sticks with the YouTube TV app, using SponsorBlock, and can mute or skip ads. It works with Apple TV, Android and Google TV, Fire TV, Roku, Chromecast, Samsung and LG TVs and game consoles. It runs quietly in the background, with nothing to install on the TV."
 note = "It has no page. Set it up once with its setup step (below): pair each TV with the code under Settings, Link with TV code, of its YouTube app. It stops until it has a device."
 finish = "Run its setup step \"Pair TVs\" and add your TVs with their YouTube TV codes."
 maker = "dmunozv04"

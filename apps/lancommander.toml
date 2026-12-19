@@ -1,6 +1,6 @@
 title = "LANCommander"
 kind = "Games"
-about = "Hands out DRM-free and freeware games to the PCs at a LAN party or at home, with installs, saves and keys, through its own launcher."
+about = "Hands out DRM-free and freeware games to the PCs at a LAN party or at home, with installs, saves and keys, through its own launcher. Players browse the library by genre and popularity and install with one click, with no internet needed. Admins manage games, users and servers from its page."
 note = "The first visit to its page runs the setup. Game uploads are kept in its folder and can be large."
 maker = "LANCommander"
 licence = "MIT"

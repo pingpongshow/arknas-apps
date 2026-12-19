@@ -1,6 +1,6 @@
 title = "NewsNest"
 kind = "Home"
-about = "A news feed that learns what you care about: it groups stories from many outlets and can rank and summarise them with Claude."
+about = "A news feed that learns what you care about: it groups stories from many outlets and can rank and summarise them with Claude. It gathers your RSS feeds into one stream and folds the same story from different sources into a single card. You choose the sources, and another model, even a local one, can be used instead of Claude."
 note = "Sign in with the password below, then set up your profile. Ranking and summaries need an Anthropic API key."
 show = ["NEWSNEST_PASSWORD"]
 maker = "Lucifix"

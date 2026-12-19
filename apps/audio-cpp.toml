@@ -1,6 +1,6 @@
 title = "audio.cpp"
 kind = "Server"
-about = "Runs speech, voice and audio models locally (text-to-speech, speech-to-text and more) on the processor, with a web page to manage models and an audio API."
+about = "Runs speech, voice and audio models locally (text-to-speech, speech-to-text and more) on the processor, with a web page to manage models and an audio API. It handles many different audio models with one runtime, with no pile of Python packages to install. Other programs can use the API for speech and transcription without sending audio to an online service."
 note = "This is the processor-only build. Models download from its page."
 maker = "ShugoAI"
 licence = "Apache-2.0"

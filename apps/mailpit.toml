@@ -1,6 +1,6 @@
 title = "Mailpit"
 kind = "Server"
-about = "Catches mail that programs send and shows it on a web page, instead of sending it out. For trying programs."
+about = "Catches mail that programs send and shows it on a web page, instead of sending it out. For trying programs. You can search the caught mail and view each message as HTML, text, headers or raw source, with attachments and image previews. New mail appears at once, and an API lets automated tests check what was sent. It is a maintained successor to MailHog."
 maker = "Mailpit"
 licence = "MIT"
 source = "https://github.com/axllent/mailpit"

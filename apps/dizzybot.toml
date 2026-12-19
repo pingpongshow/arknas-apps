@@ -1,6 +1,6 @@
 title = "DizzyBot"
 kind = "Media"
-about = "A Discord music bot that plays from YouTube, SoundCloud, Bandcamp and internet radio, with Spotify, Apple Music and TIDAL links matched to playable tracks."
+about = "A Discord music bot that plays from YouTube, SoundCloud, Bandcamp and internet radio, with Spotify, Apple Music and TIDAL links matched to playable tracks. It handles playlists, with pause, seek, volume, shuffle and repeat. Each Discord server gets its own queue, so friends in a voice channel can listen together."
 note = "Needs a Discord bot token; Spotify and TIDAL are optional."
 maker = "john-9474"
 licence = "GPL-3.0"

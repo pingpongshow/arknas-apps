@@ -1,6 +1,6 @@
 title = "Sheafly"
 kind = "Files"
-about = "A Notion-style notes app with sync across your devices and instant full-text search, working offline on each device."
+about = "A Notion-style notes app with sync across your devices and instant full-text search, working offline on each device. Its block editor has headings, lists, to-dos, quotes, code blocks and links. Type a slash for the command menu, and Markdown shortcuts work as you type."
 note = "Its page is https with its own certificate authority: install tls-ca.crt from its folder on each device as a trusted root. Open it by the address set below. Close sign-ups once your accounts exist."
 maker = "AlexSwensen"
 licence = "Apache-2.0"

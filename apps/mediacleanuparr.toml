@@ -1,6 +1,6 @@
 title = "Mediacleanuparr"
 kind = "Media"
-about = "Finds low-rated, oversized and empty films and series and removes them from the disk and from Radarr and Sonarr, to win back space."
+about = "Finds low-rated, oversized and empty films and series and removes them from the disk and from Radarr and Sonarr, to win back space. It scores titles by rating and size so you can see what takes room for little reason. It also clears empty monitored entries and leftover folders, and shows everything in a dry run before deleting."
 note = "It only reports what it would delete until dry run is turned off in its Setup tab. The media folder must be the same path Radarr and Sonarr use. Ratings come from TMDb, which needs your own API key."
 maker = "tophat17"
 licence = "MIT"

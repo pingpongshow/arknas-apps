@@ -1,6 +1,6 @@
 title = "nexlore"
 kind = "Files"
-about = "Notes as Markdown files in the browser with a graph you can zoom into, friendly to Obsidian vaults."
+about = "Notes as Markdown files in the browser with a graph you can zoom into, friendly to Obsidian vaults. The files on disk stay the source of truth, so Obsidian, Syncthing or any editor can work on the same folder at once. It shows backlinks, embeds, callouts, tasks, comments and versions, and suits one person or a small team."
 note = "The first account made is the operator; it needs the setup code below, or the one in its log."
 show = ["NEXLORE_SETUP_TOKEN"]
 maker = "DerKezorm"

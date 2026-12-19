@@ -1,6 +1,6 @@
 title = "SFTPGo"
 kind = "Files"
-about = "Shares folders over SFTP, FTP and WebDAV and on a web page, with its own users, rights and limits."
+about = "Shares folders over SFTP, FTP and WebDAV and on a web page, with its own users, rights and limits. Files can live on local disks, in encrypted folders, or in S3, Google Cloud or Azure storage. Use it to exchange files with family or business partners with the tools they already know."
 note = "The first visit to its admin page at /web/admin makes the administrator. The server keeps port 22, so SFTP uses 2022."
 maker = "SFTPGo"
 licence = "AGPL-3.0"

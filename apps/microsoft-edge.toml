@@ -1,6 +1,6 @@
 title = "Microsoft Edge"
 kind = "Home"
-about = "The Microsoft Edge browser, in a window in the browser, with its profile kept between starts."
+about = "The Microsoft Edge browser, in a window in the browser, with its profile kept between starts. It gives you a full desktop browser that runs on the server, handy for sites that only work well in Edge or for keeping a session open from any device. The screen size can be set to suit your display."
 note = "Its page has no password; keep it on the home network. It updates Edge at each start when the version is latest."
 maker = "Microsoft"
 packer = "ich777"

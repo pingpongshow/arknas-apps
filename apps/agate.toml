@@ -1,6 +1,6 @@
 title = "Agate"
 kind = "Server"
-about = "A small server for the Gemini protocol, the plain-text alternative to the web: it serves the .gmi pages and files of one folder."
+about = "A small server for the Gemini protocol, the plain-text alternative to the web: it serves the .gmi pages and files of one folder. It has very few features on purpose and only serves static files. It runs well on low-end hardware, even with many visitors at once, and suits a personal Gemini capsule."
 note = "It makes its own certificate for this server's address at first start, as Gemini clients expect. For a name of your own, change --hostname in its command and remove the certs folder."
 maker = "Matt Brubeck"
 licence = "Apache-2.0"

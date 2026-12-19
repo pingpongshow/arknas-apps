@@ -1,6 +1,6 @@
 title = "Valheim Kartograph"
 kind = "Games"
-about = "A shared map for Valheim played without the in-game map: draw biomes, paths, markers and notes together, with live updates for everyone."
+about = "A shared map for Valheim played without the in-game map: draw biomes, paths, markers and notes together, with live updates for everyone. It does not read your world, so you build the map as you explore. Several maps can be kept, using Valheim's own coordinates."
 note = "Selling it is not allowed (Commons Clause)."
 maker = "auchotter"
 licence = "Commons Clause"

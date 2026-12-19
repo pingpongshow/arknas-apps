@@ -1,6 +1,6 @@
 title = "SilverBullet"
 kind = "Files"
-about = "A note-taking space of Markdown pages you can program: links and backlinks, queries over your notes, Lua scripting, templates, several spaces and accounts, and offline use in the browser."
+about = "A note-taking space of Markdown pages you can program: links and backlinks, queries over your notes, Lua scripting, templates, several spaces and accounts, and offline use in the browser. It grows from a few personal notes to a full wiki. Notes stay plain Markdown files in a folder, under your own control."
 note = "The first visit runs the setup: make the admin account and the first space. Notes are plain Markdown files in its folder."
 maker = "silverbulletmd"
 licence = "MIT"

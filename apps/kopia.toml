@@ -1,6 +1,6 @@
 title = "Kopia"
 kind = "Files"
-about = "Backs up folders, encrypted and without duplicates, to disks, S3, B2, SFTP and other places, by schedule, with a web page."
+about = "Backs up folders, encrypted and without duplicates, to disks, S3, B2, SFTP and other places, by schedule, with a web page. It takes snapshots of the files and folders you choose rather than imaging the whole machine. Data is compressed and only changed parts are stored, and you can browse and restore any snapshot from its page."
 note = "Sign in to its page as admin with the server password below. The first visit makes or connects a repository, with its own password; keep that one safe."
 show = ["KOPIA_SERVER_PASSWORD"]
 maker = "Kopia"

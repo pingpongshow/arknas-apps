@@ -1,6 +1,6 @@
 title = "Capture"
 kind = "Server"
-about = "The hardware monitoring agent for Checkmate: reports CPU, memory, disk, temperature and drive SMART data from this server to a Checkmate install."
+about = "The hardware monitoring agent for Checkmate: reports CPU, memory, disk, temperature and drive SMART data from this server to a Checkmate install. It collects details such as load, frequency and usage and offers them through a small API. Checkmate then draws the graphs and sends alerts. It is light and has nothing to look at on its own."
 note = "No web page. In Checkmate, add this server's address on port 59232 with the secret below."
 maker = "Bluewave Labs"
 licence = "AGPL-3.0"

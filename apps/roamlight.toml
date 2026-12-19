@@ -1,6 +1,6 @@
 title = "Roamlight"
 kind = "Media"
-about = "A family photo album on your own server: reads your photo folder without changing it, sorts pictures into albums on a map, and lets you choose who in the family sees each album."
+about = "A family photo album on your own server: reads your photo folder without changing it, sorts pictures into albums on a map, and lets you choose who in the family sees each album. It reads the date, camera and place from each file and makes web copies for quick viewing. Nothing is shared outside the house unless you hand someone a link."
 show = ["FAMILY_SETUP_TOKEN"]
 maker = "Racoon80"
 licence = "AGPL-3.0"

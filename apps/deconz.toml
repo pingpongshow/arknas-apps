@@ -1,6 +1,6 @@
 title = "deCONZ"
 kind = "Home"
-about = "Runs a Zigbee network with a ConBee or RaspBee stick, with the Phoscon app to pair lights, sensors and switches, for Home Assistant and others."
+about = "Runs a Zigbee network with a ConBee or RaspBee stick, with the Phoscon app to pair lights, sensors and switches, for Home Assistant and others. Other programs reach the devices through its REST and WebSocket interfaces. An optional remote desktop view shows the Zigbee mesh, which helps when you place repeaters or hunt for weak links."
 note = "The stick is expected at /dev/ttyACM0; change it under devices and in the variable if yours differs."
 maker = "dresden elektronik"
 packer = "deconz-community"

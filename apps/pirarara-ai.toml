@@ -1,6 +1,6 @@
 title = "Pirarara AI"
 kind = "Server"
-about = "A page for local AI models through Ollama: chat, agents that read and write code, and a code workspace in the browser; Anthropic and OpenAI keys are optional."
+about = "A page for local AI models through Ollama: chat, agents that read and write code, and a code workspace in the browser; Anthropic and OpenAI keys are optional. You can download and load models from its page. The workspace has a file tree, a viewer with changes, and a terminal, so your code and chats stay on your own hardware."
 note = "Sign in as admin with the password pirarara, and change it. It needs an Ollama server; give its address."
 maker = "caiquebrito"
 licence = "MIT"

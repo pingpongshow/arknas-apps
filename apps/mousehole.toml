@@ -1,6 +1,6 @@
 title = "Mousehole"
 kind = "Downloads"
-about = "Keeps a MyAnonamouse seedbox session pointed at the server's current IP address, checking on a schedule and updating it when the address changes, with a small status page."
+about = "Keeps a MyAnonamouse seedbox session pointed at the server's current IP address, checking on a schedule and updating it when the address changes, with a small status page. Useful when you seed through a VPN or host whose address changes often. It can run next to Gluetun and qBittorrent so it sees the same address they use."
 note = "Open its page and paste in your MAM session cookie. Set the password below; add this server's name or address to allowed hosts if you open it by name."
 show = ["MOUSEHOLE_AUTH_PASSWORD"]
 maker = "t-mart"

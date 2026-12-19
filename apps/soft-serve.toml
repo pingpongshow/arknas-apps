@@ -1,6 +1,6 @@
 title = "Soft Serve"
 kind = "Server"
-about = "A small git server you use from the terminal: push and clone over SSH, HTTP or git, and browse repositories in a text interface over SSH."
+about = "A small git server you use from the terminal: push and clone over SSH, HTTP or git, and browse repositories in a text interface over SSH. New repositories are made just by pushing to them, and Git LFS works. Its makers no longer develop it or ship security fixes, so keep it on your own network."
 note = "It has no web page; connect with ssh -p 23231 to this server. Put your SSH public key below to be its administrator."
 maker = "Charm"
 licence = "MIT"

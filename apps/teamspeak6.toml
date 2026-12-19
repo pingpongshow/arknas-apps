@@ -1,6 +1,6 @@
 title = "TeamSpeak 6 server"
 kind = "Games"
-about = "A voice chat server for gaming groups and teams, with channels, rights and file transfer."
+about = "A voice chat server for gaming groups and teams, with channels, rights and file transfer. TeamSpeak has been used for voice chat for about 25 years, for gaming, training, work and keeping in touch with friends. This is the new TeamSpeak 6 server, still a beta, so some features are unfinished."
 note = "The admin key is printed once in its log at Docker after the first start."
 maker = "TeamSpeak"
 licence = "TeamSpeak's own licence"

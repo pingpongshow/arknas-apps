@@ -1,6 +1,6 @@
 title = "HyperHDR"
 kind = "Home"
-about = "Ambient lighting with HDR tone mapping: captures video from a USB capture card and drives LED strips through USB or network controllers, with a web page to set it up."
+about = "Ambient lighting with HDR tone mapping: captures video from a USB capture card and drives LED strips through USB or network controllers, with a web page to set it up. The LEDs behind the TV follow the colors on screen, and tone mapping keeps colors right for HDR sources. It works with many LED controllers."
 note = "Needs a USB capture card at /dev/video0; without one it doesn't start. The packer's repo states no licence."
 maker = "awawa-dev"
 packer = "ccmpbll"

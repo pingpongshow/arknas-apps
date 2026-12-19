@@ -1,6 +1,6 @@
 title = "Koillection"
 kind = "Home"
-about = "Keeps track of your collections of any kind, such as books, records, figures or stamps, with pictures, custom fields, tags and statistics."
+about = "Keeps track of your collections of any kind, such as books, records, figures or stamps, with pictures, custom fields, tags and statistics. It does not come with a fixed metadata source, so you add details yourself or set up your own scraper for a site you like. Good for collectors who want one catalogue for everything they own."
 note = "It is two containers that belong together: Koillection and its database. Make the administrator at the first visit."
 maker = "Benjamin Jonard"
 licence = "MIT"

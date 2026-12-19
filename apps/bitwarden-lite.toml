@@ -1,6 +1,6 @@
 title = "Bitwarden Lite"
 kind = "Server"
-about = "Bitwarden's own single-container password manager server, with the web vault, apps and browser extensions, using SQLite by default."
+about = "Bitwarden's own single-container password manager server, with the web vault, apps and browser extensions, using SQLite by default. The regular Bitwarden apps for phones, desktops and browsers can be pointed at it, so passwords stay on your own server. It stores logins, cards, notes and shared items. It is the official way to run Bitwarden at home on a small scale."
 note = "Needs a free installation ID and key from bitwarden.com/host. It makes a self-signed certificate on first start. Turn off registration after creating your account."
 maker = "Bitwarden"
 licence = "AGPL-3.0 and Bitwarden License"

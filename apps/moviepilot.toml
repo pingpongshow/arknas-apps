@@ -1,6 +1,6 @@
 title = "MoviePilot"
 kind = "Media"
-about = "An automation hub for a film and TV library: follows your subscriptions, searches your indexers and sites, hands releases to your torrent client, then renames, hardlinks and adds metadata to the finished files, with a large plugin store."
+about = "An automation hub for a film and TV library: follows your subscriptions, searches your indexers and sites, hands releases to your torrent client, then renames, hardlinks and adds metadata to the finished files, with a large plugin store. It refreshes your media server and can send notifications when things arrive. It also has a built-in assistant that can manage tasks from plain-language requests once an AI model is set up."
 note = "Open its page; the first start shows a setup page to make the administrator and save the API key. Mount the folder that holds both downloads and library at /media so hardlinks work. Its pages are mostly in Chinese. It downloads a browser engine into its core folder on first use."
 maker = "jxxghp"
 licence = "GPL-3.0"

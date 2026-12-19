@@ -1,6 +1,6 @@
 title = "Tapeory"
 kind = "Home"
-about = "Designs, keeps and prints labels for Brother P-touch and QL printers from the browser: templates with fields filled in at print time, barcodes and QR codes, and a print history."
+about = "Designs, keeps and prints labels for Brother P-touch and QL printers from the browser: templates with fields filled in at print time, barcodes and QR codes, and a print history. Labels are drawn in its editor, and existing P-touch Editor files can be imported. It is still an early release, so expect some rough edges."
 note = "It is two containers that belong together: Tapeory and its MySQL database. Make the first account at the first visit; it is the admin. Printers are added by network address or print server."
 maker = "Tunefish92"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "ImageMaid"
 kind = "Media"
-about = "Cleans out old posters and backgrounds that Plex keeps but no longer uses, and can empty its photo transcoder cache."
+about = "Cleans out old posters and backgrounds that Plex keeps but no longer uses, and can empty its photo transcoder cache. It keeps the poster that is selected and removes the rest, which can free many gigabytes after using overlays or lots of custom art. It can also run Plex's Empty Trash, Clean Bundles and Optimize DB tasks."
 note = "It has no page. Start with mode report, which only lists; stop Plex tools such as Kometa while it runs. The Plex folder is the one with Metadata in it."
 maker = "Kometa"
 licence = "MIT"

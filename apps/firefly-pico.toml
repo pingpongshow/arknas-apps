@@ -1,6 +1,6 @@
 title = "Firefly Pico"
 kind = "Home"
-about = "A quick, phone-friendly page for adding and finding transactions in Firefly III, with templates, tags and icons."
+about = "A quick, phone-friendly page for adding and finding transactions in Firefly III, with templates, tags and icons. It adds sub-tags, custom icons and templates that fill in the transaction form. A small assistant matches what you type to speed up entering expenses, and there is a dark theme."
 note = "Needs Firefly III. Sign in with a personal access token from Firefly III."
 maker = "cioraneanu"
 licence = "AGPL-3.0"

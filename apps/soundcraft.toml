@@ -1,6 +1,6 @@
 title = "SoundCraft"
 kind = "Media"
-about = "Multitrack audio recording, editing and mixing, in a window in the browser."
+about = "Multitrack audio recording, editing and mixing, in a window in the browser. It is a full digital audio workstation with a mixer, plugins, sends, automation and MIDI. Record, edit tracks and waveforms, then bounce the finished mix to a file from any computer."
 note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
 maker = "storytold"
 packer = "junkerderprovinz"

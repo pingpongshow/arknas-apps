@@ -1,6 +1,6 @@
 title = "Kapacitor"
 kind = "Server"
-about = "Watches what InfluxDB keeps, and warns or works the data over when values pass limits."
+about = "Watches what InfluxDB keeps, and warns or works the data over when values pass limits. It processes time series data as it arrives or in batches, can compute new values and write them back, and sends alerts to many services such as email, Slack or PagerDuty. It has no page of its own; Chronograf shows and edits its rules."
 note = "It has no page; Chronograf shows and edits its rules."
 maker = "InfluxData"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Hytale server"
 kind = "Games"
-about = "A dedicated server for Hytale, with backups, so that the world goes on without the host player."
+about = "A dedicated server for Hytale, with backups, so that the world goes on without the host player. It downloads and updates the game server with the official Hytale tool. Friends can join at any time, and it needs a good amount of memory, more with many players or a long view distance."
 note = "At the first start the log shows a link; sign in there with your Hytale account, then once more with the next link. The game files are downloaded at the first start."
 maker = "Hypixel Studios"
 packer = "indifferentbroccoli"

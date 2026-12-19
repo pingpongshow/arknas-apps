@@ -1,6 +1,6 @@
 title = "aura"
 kind = "Media"
-about = "Browses, previews and applies MediUX poster and backdrop sets to your Plex, Emby or Jellyfin libraries, and keeps them up to date."
+about = "Browses, previews and applies MediUX poster and backdrop sets to your Plex, Emby or Jellyfin libraries, and keeps them up to date. You see each set for a movie, show or collection next to what your server has now, and pick the images you want. Saved sets are checked for new images and new episodes, and one server's choices can be applied to others too."
 note = "The first visit connects it to your media server, which needs that server's API token. A MediUX account is optional. Mount the media at the same paths your media server uses."
 maker = "MediUX"
 licence = "MIT"

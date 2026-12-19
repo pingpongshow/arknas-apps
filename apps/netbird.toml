@@ -1,6 +1,6 @@
 title = "NetBird"
 kind = "Server"
-about = "Joins this server to your NetBird network, a private WireGuard network between your devices."
+about = "Joins this server to your NetBird network, a private WireGuard network between your devices. Devices find each other and connect over encrypted tunnels without opening ports or setting firewall rules. Access rules on the NetBird side decide which devices may reach which, so you can reach the server safely from away."
 note = "It has no page. It uses the server's own network, as its docs require for routing to it. Make a setup key in the NetBird admin page. ArkNAS has Tailscale built in for the same."
 maker = "NetBird"
 licence = "BSD-3-Clause"

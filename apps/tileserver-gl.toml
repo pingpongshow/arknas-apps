@@ -1,6 +1,6 @@
 title = "TileServer GL"
 kind = "Server"
-about = "Serves your own vector and raster map tiles, with map styles, for web maps, apps and GIS programs."
+about = "Serves your own vector and raster map tiles, with map styles, for web maps, apps and GIS programs. It can render vector maps into images on the server, so even simple viewers such as Leaflet get finished map pictures. It works with MapLibre on web, Android and iOS, OpenLayers and GIS programs through WMTS."
 note = "Put .mbtiles files in its folder; without one it downloads a small sample map at the first start."
 maker = "MapTiler"
 licence = "BSD-2-Clause"

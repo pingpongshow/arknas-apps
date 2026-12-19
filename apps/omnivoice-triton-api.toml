@@ -1,6 +1,6 @@
 title = "OmniVoice Triton API"
 kind = "Server"
-about = "An OpenAI-compatible text-to-speech API with OmniVoice, sped up with Triton kernels and CUDA graphs: hundreds of languages, voice cloning and voice design."
+about = "An OpenAI-compatible text-to-speech API with OmniVoice, sped up with Triton kernels and CUDA graphs: hundreds of languages, voice cloning and voice design. A voice can be cloned from a few seconds of audio or described in words, and there are ready presets. Programs that speak OpenAI's speech API can use it directly, on a modest Nvidia card."
 note = "Needs an Nvidia card and the Nvidia driver plugin. It has no page and no key; programs use its OpenAI-style API on port 8276, so keep it on your own network. The model downloads at first start. Unofficial: not made by the model's makers. The project states no licence."
 maker = "hsiang-han"
 licence = "No licence given"

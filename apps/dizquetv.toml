@@ -1,6 +1,6 @@
 title = "dizqueTV"
 kind = "Media"
-about = "Makes your own live TV channels from films and shows on your Plex server, which Plex, Jellyfin or Emby can watch as a tuner."
+about = "Makes your own live TV channels from films and shows on your Plex server, which Plex, Jellyfin or Emby can watch as a tuner. Set up channels, the programmes on them and even commercials in its web page. It brings back the feel of channel surfing, with your own collection playing on a schedule."
 maker = "vexorian"
 licence = "Zlib"
 source = "https://github.com/vexorian/dizquetv"

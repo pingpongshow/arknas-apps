@@ -1,6 +1,6 @@
 title = "Jellyfin Auto Collections"
 kind = "Media"
-about = "Makes and updates Jellyfin collections on a schedule from lists such as IMDb charts, Letterboxd, Trakt, TMDb and MDBList."
+about = "Makes and updates Jellyfin collections on a schedule from lists such as IMDb charts, Letterboxd, Trakt, TMDb and MDBList. Collections fill with the titles from those lists that you already own. It can also build collections from your own Jellyfin filters, and Letterboxd watchlists and liked films work too."
 note = "Choose the lists in config.yaml in its data folder, then restart."
 maker = "ghomasHudson"
 licence = "MIT"

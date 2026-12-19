@@ -1,6 +1,6 @@
 title = "Thunderbird"
 kind = "Home"
-about = "The Thunderbird mail, calendar and contacts program, in a window in the browser."
+about = "The Thunderbird mail, calendar and contacts program, in a window in the browser. You can read and send mail from several accounts, manage calendars and contacts, and use add-ons, from any computer without installing anything. The page also offers clipboard sharing, audio and desktop notifications."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "Mozilla"
 packer = "jlesage"

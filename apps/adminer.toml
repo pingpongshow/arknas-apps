@@ -1,6 +1,6 @@
 title = "Adminer"
 kind = "Server"
-about = "Manages databases on a single web page: MySQL, MariaDB, PostgreSQL, SQLite and others."
+about = "Manages databases on a single web page: MySQL, MariaDB, PostgreSQL, SQLite and others. You can browse and edit tables, run SQL queries, change the structure, and import or export data. It also handles MS SQL and Oracle, and plugins add more, such as MongoDB, Redis and Elasticsearch."
 note = "Anyone who reaches its page can try to sign in to your databases. Only use it at home."
 maker = "Adminer"
 licence = "Apache-2.0"

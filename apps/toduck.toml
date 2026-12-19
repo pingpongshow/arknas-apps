@@ -1,6 +1,6 @@
 title = "Toduck"
 kind = "Home"
-about = "A local-first task inbox where every task has a date, colored by how soon it is due. Installs as a web app and syncs between devices through this server."
+about = "A local-first task inbox where every task has a date, colored by how soon it is due. Installs as a web app and syncs between devices through this server. Tasks can be typed in plain words such as tomorrow at 3pm or every Monday, and sorted with tags and projects. Views show today, upcoming, overdue and repeating tasks, and an Android app can sync too."
 note = "Clients sign in to sync with the auth token."
 show = ["TODUCK_TOKEN"]
 maker = "catduckgnaf"

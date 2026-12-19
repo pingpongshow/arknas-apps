@@ -1,6 +1,6 @@
 title = "Odoo"
 kind = "Server"
-about = "Runs a business: accounts, sales, stock, shop, projects and more, as apps in the browser."
+about = "Runs a business: accounts, sales, stock, shop, projects and more, as apps in the browser. Each app, such as CRM, invoicing, point of sale, website builder, HR or manufacturing, can be used alone or together with the others. Small companies use it as a full ERP, adding apps as they grow."
 note = "It is two containers that belong together: Odoo and its database. The first visit to its page makes the first database; give it the master password below. The free Community edition is used."
 maker = "Odoo"
 licence = "LGPL-3.0"

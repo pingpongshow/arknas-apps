@@ -1,6 +1,6 @@
 title = "bawksync"
 kind = "Server"
-about = "An end-to-end encrypted sync server for bawkterm, an SSH, SFTP and remote desktop client. It stores only data your devices encrypted."
+about = "An end-to-end encrypted sync server for bawkterm, an SSH, SFTP and remote desktop client. It stores only data your devices encrypted. Saved hosts, keys and settings are encrypted on each device before upload, so the server never sees hostnames, user names, passwords or private keys. It keeps your bawkterm setup in step across your computers without trusting an outside service."
 note = "Leave the token empty to have one made on first start; it is in the data folder."
 maker = "juddisjudd"
 licence = "AGPL-3.0"

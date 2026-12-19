@@ -1,6 +1,6 @@
 title = "Plex Information Bot"
 kind = "Media"
-about = "A Discord bot that shows what a Plex server is doing: viewers in its status, a live streams message, and optionally the Radarr and Sonarr queue."
+about = "A Discord bot that shows what a Plex server is doing: viewers in its status, a live streams message, and optionally the Radarr and Sonarr queue. It can also post a role message that people react to. Everything, including Tautulli, is set up on its own small web page."
 note = "Set it up on its web page with a Discord bot token and your Plex server. The project states no licence."
 maker = "JZomDev"
 source = "https://github.com/JZomDev/PlexInformationBot"

@@ -1,6 +1,6 @@
 title = "Chitra Frame"
 kind = "Home"
-about = "Shows art from chitra.art on a Samsung The Frame TV, around the clock, optionally mixed with your own photos."
+about = "Shows art from chitra.art on a Samsung The Frame TV, around the clock, optionally mixed with your own photos. Each work is prepared for the screen, cropped or fitted the way you framed it, turned for a TV hung in portrait and optionally captioned. It changes the picture on the schedule you choose. Your own photos are read from a folder and never leave your server."
 note = "Needs a Samsung The Frame on the same network and a chitra.art account. Uses host networking, which it needs to find the TV. Its setup page is on port 8099."
 show = ["CHITRA_FRAME_WEB_PASSWORD"]
 maker = "233 Solutions"

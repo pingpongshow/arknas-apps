@@ -1,6 +1,6 @@
 title = "ManicTime Server"
 kind = "Server"
-about = "Collects the time records of ManicTime programs on the computers at home or in a team, and shows shared reports and timesheets on its page."
+about = "Collects the time records of ManicTime programs on the computers at home or in a team, and shows shared reports and timesheets on its page. Each ManicTime client tracks which apps and documents were used and when. The server brings these together so time spent on projects can be reviewed and billed."
 note = "Proprietary; needs a paid licence after its free trial. The administrator is made at install with the address and password below."
 show = ["ADMIN_PASSWORD"]
 maker = "Finkit"

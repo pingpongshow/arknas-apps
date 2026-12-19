@@ -1,6 +1,6 @@
 title = "Jembex Dedupe"
 kind = "Media"
-about = "Finds duplicate movies and TV episodes on Jellyfin, Emby and Plex: pick libraries to scan, compare the copies side by side and keep an ignore list."
+about = "Finds duplicate movies and TV episodes on Jellyfin, Emby and Plex: pick libraries to scan, compare the copies side by side and keep an ignore list. It shows size, resolution, codecs and path of each copy so you can decide which to keep. It only reads and never deletes anything, and lists can be exported as text, CSV or JSON."
 note = "Open its page to add your servers with their API keys."
 maker = "Aerowinder"
 licence = "MIT"

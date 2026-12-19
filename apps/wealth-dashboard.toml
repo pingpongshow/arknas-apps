@@ -1,6 +1,6 @@
 title = "Wealth Dashboard"
 kind = "Home"
-about = "Net-worth tracking in one SQLite file on your own server: accounts, assets and debts over time, with optional bank sync and no cloud part."
+about = "Net-worth tracking in one SQLite file on your own server: accounts, assets and debts over time, with optional bank sync and no cloud part. Where a European bank offers an open banking API, it connects directly with your own credentials and pulls balances and transactions. It is an early project, so expect a basic tool that grows over time."
 note = "Keep the data folder in your backups; it holds the encryption key."
 maker = "halvar20000"
 licence = "AGPL-3.0"

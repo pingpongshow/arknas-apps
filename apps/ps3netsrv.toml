@@ -1,6 +1,6 @@
 title = "ps3netsrv"
 kind = "Games"
-about = "Serves game backups from a folder to a PlayStation 3 running webMAN MOD or multiMAN over the network."
+about = "Serves game backups from a folder to a PlayStation 3 running webMAN MOD or multiMAN over the network. The console loads games, disc images and other files straight from your server, so they do not need to fit on its own hard drive. It is for owners of a modded PS3 who keep their collection on a NAS."
 note = "No web page. Set the server's address in webMAN MOD's settings."
 maker = "aldostools"
 packer = "shawly"

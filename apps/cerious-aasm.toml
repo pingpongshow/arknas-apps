@@ -1,6 +1,6 @@
 title = "Cerious AASM"
 kind = "Games"
-about = "A server manager for ARK: Survival Ascended with a web page: installs and runs dedicated ARK servers through SteamCMD and Proton."
+about = "A server manager for ARK: Survival Ascended with a web page: installs and runs dedicated ARK servers through SteamCMD and Proton. It can run several servers, including clusters, with live player counts, RCON commands and scheduled backups. Mods can be browsed and installed from CurseForge. Crashed servers are restarted, and players are warned before a shutdown."
 note = "Uses host networking, as its docs say for Linux servers. Page on port 3000."
 show = ["AASM_PASSWORD"]
 maker = "ryoucerious"

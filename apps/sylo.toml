@@ -1,6 +1,6 @@
 title = "Sylo"
 kind = "Home"
-about = "A Discord bot with a web dashboard: moderation, tickets, appeals, applications, welcome messages, roles, birthdays, suggestions and more, set up per server."
+about = "A Discord bot with a web dashboard: moderation, tickets, appeals, applications, welcome messages, roles, birthdays, suggestions and more, set up per server. A setup wizard proposes settings from the goals you pick, and a health check tells you what the bot cannot do and how to fix it. It also has an economy and alerts, and an iOS app for managing the server."
 note = "Make a bot in the Discord Developer Portal, give its token, client id and client secret, and add the dashboard address plus /auth/discord/callback as a redirect there."
 maker = "Ferdinand99"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Media Watchdog"
 kind = "Media"
-about = "Shows each Emby user what they asked for in Overseerr or Jellyseerr and whether they watched it, and lets them flag it for removal; an admin deletes it from Radarr and Sonarr in one go."
+about = "Shows each Emby user what they asked for in Overseerr or Jellyseerr and whether they watched it, and lets them flag it for removal; an admin deletes it from Radarr and Sonarr in one go. Users can tidy up their own requests without being given delete rights. Admins see every flag on one dashboard and can keep anything worth saving."
 note = "The first start asks for the Emby and Seerr addresses and API keys, then for an Emby admin sign-in. It reads watch history from Emby's own settings folder, given below read-only. Radarr and Sonarr need file deletion turned on."
 maker = "overboardkiller"
 licence = "MIT"

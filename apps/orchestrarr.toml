@@ -1,6 +1,6 @@
 title = "Orchestrarr"
 kind = "Media"
-about = "A control centre for Plex and arr media stacks: playback, requests, download queues and service health in one place, with approvals and actions."
+about = "A control centre for Plex and arr media stacks: playback, requests, download queues and service health in one place. It brings Plex, Sonarr, Radarr, Jellyseerr and related services into one dashboard that shows what needs attention. You can approve requests and take actions there without jumping between apps. It is an early beta."
 show = ["ORCHESTRARR_API_KEY"]
 maker = "xSpylon"
 licence = "AGPL-3.0"

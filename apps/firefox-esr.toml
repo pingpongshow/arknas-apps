@@ -1,6 +1,6 @@
 title = "Firefox ESR"
 kind = "Server"
-about = "The extended-support Firefox, in a window in the browser, to reach pages from the home network."
+about = "The extended-support Firefox, in a window in the browser, to reach pages from the home network. ESR is the Firefox release made for organizations, with security fixes but fewer feature changes. It can be opened from any browser or a VNC client, with clipboard sharing and audio."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "Mozilla"
 packer = "jlesage"

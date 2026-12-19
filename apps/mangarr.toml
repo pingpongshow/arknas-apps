@@ -1,6 +1,6 @@
 title = "Mangarr"
 kind = "Downloads"
-about = "Follows manga series, finds and downloads missing chapters from built-in sources or through your torrent client, and files them as CBZ for Komga or Kavita."
+about = "Follows manga series, finds and downloads missing chapters from built-in sources or through your torrent client, and files them as CBZ for Komga or Kavita. Series are added from MangaUpdates, with covers, status and chapter lists, and you can choose which chapters to watch. Sources are tried in your order of priority. It has no reader of its own."
 note = "Open its page to make the first account. In its settings, add /media/manga as the library folder and /media/torrents for downloads."
 maker = "KiranTheRam"
 licence = "GPL-3.0"

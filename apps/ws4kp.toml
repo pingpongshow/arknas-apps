@@ -1,6 +1,6 @@
 title = "WeatherStar 4000+"
 kind = "Home"
-about = "A weather forecast in the look of The Weather Channel's 1990s WeatherStar 4000: current conditions, forecasts, radar and more, with music and a kiosk mode for a spare screen."
+about = "A weather forecast in the look of The Weather Channel's 1990s WeatherStar 4000: current conditions, forecasts, radar and more, with music and a kiosk mode for a spare screen. Screens cycle through local observations, regional maps, extended forecasts and forecast radar. It uses the US weather service, so it works for places in the United States only."
 note = "Works for places in the United States only, as it uses the NOAA weather service. Open its page and pick a place; the variables below set defaults."
 maker = "netbymatt"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Issuarr"
 kind = "Downloads"
-about = "Finds, downloads, renames, tags and organises comic books from Usenet, torrents and GetComics. A successor to Mylar3 that can take over its settings and database."
+about = "Finds, downloads, renames, tags and organises comic books from Usenet, torrents and GetComics. A successor to Mylar3 that can take over its settings and database. You follow series, and it watches for new and missing issues using ComicVine data. Its files work in comic readers and servers such as Komga and Kavita, next to Sonarr, Radarr and Prowlarr."
 maker = "issuarr"
 licence = "GPL-3.0"
 source = "https://github.com/issuarr/issuarr"

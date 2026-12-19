@@ -1,6 +1,6 @@
 title = "VerneMQ"
 kind = "Home"
-about = "An MQTT broker built for many devices and messages, which can grow to a cluster."
+about = "An MQTT broker built for many devices and messages, which can grow to a cluster. Sensors, smart home devices and programs send and receive messages through it. Home Assistant and other automation tools can connect to it like to any MQTT broker."
 note = "Its packages are under VerneMQ's EULA: type yes in Accept terms after reading it at vernemq.com. Devices sign in as admin with the password made up for you."
 show = ["DOCKER_VERNEMQ_USER_admin"]
 maker = "Octavo Labs"

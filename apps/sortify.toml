@@ -1,6 +1,6 @@
 title = "Sortify"
 kind = "Media"
-about = "A playlist assistant for Navidrome: scans your library, keeps its metadata locally and makes recommended playlists from Last.fm data and local audio analysis."
+about = "A playlist assistant for Navidrome: scans your library, keeps its metadata locally and makes recommended playlists from Last.fm data and local audio analysis. It never changes the tags in your music files. All settings can be changed on its page."
 note = "Needs Navidrome or another Subsonic server, and a Last.fm API key."
 maker = "lklynet"
 licence = "AGPL-3.0"

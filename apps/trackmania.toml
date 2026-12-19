@@ -1,6 +1,6 @@
 title = "Trackmania server"
 kind = "Games"
-about = "A dedicated server for Trackmania (2020)."
+about = "A dedicated server for Trackmania (2020), where players race together on your own server. It keeps its settings and data across restarts and can report statistics for monitoring. A server controller can connect to it to manage maps and rules."
 note = "Needs a dedicated server login and password, made at players.trackmania.com/server/dedicated."
 show = ["TM_AUTHORIZATION_SUPERADMIN_PASSWORD"]
 maker = "EvoEsports"

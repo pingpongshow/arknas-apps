@@ -1,6 +1,6 @@
 title = "Soularr"
 kind = "Downloads"
-about = "Connects Lidarr with Soulseek: reads the albums Lidarr wants, searches and downloads them through slskd, then has Lidarr import them, on a schedule, with a web page for logs and settings."
+about = "Connects Lidarr with Soulseek: reads the albums Lidarr wants, searches and downloads them through slskd, then has Lidarr import them, on a schedule, with a web page for logs and settings. Once set up it runs with no hands needed. It suits music collectors who already use Lidarr and slskd."
 note = "Needs Lidarr and slskd. Fill in config.ini on its page (addresses, API keys, download folders), then it runs every few minutes. Mount slskd's download folder at /downloads."
 maker = "mrusse"
 licence = "GPL-3.0"

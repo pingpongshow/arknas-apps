@@ -1,6 +1,6 @@
 title = "DBackup"
 kind = "Server"
-about = "Backs up databases (MySQL, MariaDB, PostgreSQL, MongoDB, SQLite and more) and folders on a schedule, encrypted and compressed, to local disks or the cloud, and restores them."
+about = "Backs up databases (MySQL, MariaDB, PostgreSQL, MongoDB, SQLite and more) and folders on a schedule, encrypted and compressed, to local disks or the cloud, and restores them. A restore takes a few clicks on its page. Backups are standard dumps and plain archives with open encryption, so you are never locked in, and old copies are thinned out by retention rules."
 note = "The page uses its own certificate. The first visit makes the admin account."
 maker = "Skyfay"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "Checkrr"
 kind = "Media"
-about = "Checkrr scans media folders on a schedule for broken or unplayable files with ffprobe, and can have Sonarr, Radarr or Lidarr fetch them again."
+about = "Checkrr scans media folders on a schedule for broken or unplayable files with ffprobe, and can have Sonarr, Radarr or Lidarr fetch them again. Besides ffprobe it checks file types and signatures, and remembers files that passed, so later scans are much faster. Bad files can be removed and searched for again automatically. It helps keep a large library healthy after disk failures or moves."
 note = "Its starting checkrr.yaml scans the media folder daily; Sonarr, Radarr and Lidarr go under arr: in that file, as in its example config."
 maker = "aetaric"
 licence = "MIT"

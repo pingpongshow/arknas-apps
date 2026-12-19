@@ -1,6 +1,6 @@
 title = "ReadMeABook"
 kind = "Media"
-about = "Audiobook requests and automation in one container: users request a book, it searches your indexers, sends it to your download client, then files and tags it for Audiobookshelf or Plex."
+about = "Audiobook requests and automation in one container: users request a book, it searches your indexers, sends it to your download client, then files and tags it for Audiobookshelf or Plex. Users pick books from an Audible-based catalogue with popular and new titles, and the request is marked available once your server has the book. It works like Overseerr and Radarr combined, but for audiobooks."
 note = "Includes its own database. Open its page and follow the setup wizard. The download client and ReadMeABook must see finished files at the same /downloads path."
 maker = "kikootwo"
 licence = "AGPL-3.0"

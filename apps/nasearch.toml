@@ -1,6 +1,6 @@
 title = "NASearch"
 kind = "Files"
-about = "Fast file search for a NAS from the browser, using a plocate index: filters and sorting, previews of images, video, audio, PDF, Markdown, text and ZIP contents, a folder browser, folder downloads as ZIP and scheduled re-indexing."
+about = "Fast file search for a NAS from the browser, using a plocate index: filters and sorting, previews of images, video, audio, PDF, Markdown, text and ZIP contents, a folder browser, folder downloads as ZIP and scheduled re-indexing. Results come back in milliseconds however large the storage is. It only reads your files, and it offers several colour themes."
 note = "Sign in with the name and password below. The first index is built on first start and takes a few minutes. It only reads the shared folder."
 maker = "dewgenenny"
 licence = "MIT"

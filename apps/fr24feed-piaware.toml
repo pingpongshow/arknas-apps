@@ -1,6 +1,6 @@
 title = "FR24 and FlightAware Feeder"
 kind = "Home"
-about = "Receives aircraft positions with an RTL-SDR USB stick, shows them on a map, and shares them with Flightradar24, FlightAware and other trackers."
+about = "Receives aircraft positions with an RTL-SDR USB stick, shows them on a map, and shares them with Flightradar24, FlightAware and other trackers. It bundles dump1090 for decoding with the Flightradar24 and FlightAware feeders in one app. Sharing your data usually earns free premium accounts on those services."
 note = "It needs an RTL-SDR USB stick. Sharing needs each site's key; switch off the ones you don't use below. Feeder settings are at port 8754."
 maker = "docker-fr24feed-piaware-dump1090"
 licence = "MIT"

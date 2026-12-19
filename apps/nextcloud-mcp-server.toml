@@ -1,6 +1,6 @@
 title = "Nextcloud MCP Server"
 kind = "Files"
-about = "A Model Context Protocol server that lets AI assistants work with your Nextcloud: files, notes, calendar, contacts, Deck, tables and more."
+about = "A Model Context Protocol server that lets AI assistants work with your Nextcloud: files, notes, calendar, contacts, Deck, tables and more. Assistants such as Claude or tools like Claude Code can then create notes, manage events or sort files through plain-language requests. It runs apart from Nextcloud, and Nextcloud's own Assistant can also use it."
 note = "It stores no Nextcloud password: each MCP client signs in with its own Nextcloud name and app password (HTTP Basic). Clients that only sign in with OAuth can't use this mode."
 maker = "cbcoutinho"
 licence = "AGPL-3.0"

@@ -1,6 +1,6 @@
 title = "Taskwarrior Web Portal"
 kind = "Home"
-about = "A web page for Taskwarrior 3: browse, create, edit and complete tasks in the browser, with optional TaskChampion sync to your other devices."
+about = "A web page for Taskwarrior 3: browse, create, edit and complete tasks in the browser, with optional TaskChampion sync to your other devices. The list refreshes on its own and waits while you are editing so nothing is lost. It suits Taskwarrior users who want a simple view of their tasks away from the command line."
 note = "Keep the sync client ID once set; changing it starts a new task database on the sync server."
 maker = "furan917"
 licence = "Apache-2.0"

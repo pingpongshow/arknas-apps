@@ -1,6 +1,6 @@
 title = "CastSponsorSkip"
 kind = "Media"
-about = "Watches the Google Cast devices on your network and, when one plays a YouTube video, skips sponsored segments listed in SponsorBlock and presses skip on skippable ads."
+about = "Watches the Google Cast devices on your network and, when one plays a YouTube video, skips sponsored segments listed in SponsorBlock and presses skip on skippable ads. It works for every Chromecast and Cast-enabled TV or speaker at home without any app on them. Segment data comes from the community-run SponsorBlock list. It runs quietly in the background."
 note = "Uses the server's own network, as its docs require to find Cast devices. It has no page; it works on its own once started."
 maker = "gabe565"
 licence = "Apache-2.0"

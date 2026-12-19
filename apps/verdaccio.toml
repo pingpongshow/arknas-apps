@@ -1,6 +1,6 @@
 title = "Verdaccio"
 kind = "Server"
-about = "Keeps npm packages of your own, and copies of public ones, for faster and private installs."
+about = "Keeps npm packages of your own, and copies of public ones, for faster and private installs. Publish private packages for your projects, and every public package you install is cached for next time. It needs no separate database to start."
 maker = "Verdaccio"
 licence = "MIT"
 source = "https://github.com/verdaccio/verdaccio"

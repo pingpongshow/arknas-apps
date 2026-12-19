@@ -1,6 +1,6 @@
 title = "Streamystats"
 kind = "Media"
-about = "Statistics for Jellyfin: watch history, users, libraries and playback, with charts and AI-assisted recommendations. This all-in-one image includes its database."
+about = "Statistics for Jellyfin: watch history, users, libraries and playback, with charts and AI-assisted recommendations. Its dashboard shows live sessions, watch time graphs with filters, and which clients people use. It handles several servers and users, and you can chat with an AI about your library to get ideas of what to watch. This all-in-one image includes its database."
 note = "Sign in with a Jellyfin administrator account on the first visit and give your Jellyfin address. The project states no licence."
 maker = "fredrikburmester"
 licence = "No licence given"

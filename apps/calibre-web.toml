@@ -1,6 +1,6 @@
 title = "Calibre-Web"
 kind = "Media"
-about = "Shows an e-book library of Calibre in the browser, to read, download, or send to an e-reader."
+about = "Shows an e-book library of Calibre in the browser, to read, download, or send to an e-reader. It has users with their own permissions, shelves, and an OPDS feed for reading apps. Books can be sent to a Kindle by email, and details and covers can be edited. Its interface is available in more than 20 languages."
 note = "Its first user is admin with the password admin123. Change it at once."
 maker = "Calibre-Web"
 packer = "LinuxServer.io"

@@ -1,6 +1,6 @@
 title = "Pumpkin"
 kind = "Games"
-about = "A fast, light Minecraft server written in Rust, for Java Edition players and, through its own support, Bedrock players too. It is under heavy development and does not yet have every vanilla feature."
+about = "A fast, light Minecraft server for Java Edition players and, through its own support, Bedrock players too. It is under heavy development and does not yet have every vanilla feature. It aims to follow the normal game rules while using little memory and processor, and suits players who like to try new server software."
 note = "Players connect to this server on port 25565 (Java) or 19132 (Bedrock). Settings are in pumpkin.toml in its data folder. Its Docker image is marked experimental."
 maker = "Pumpkin-MC"
 licence = "GPL-3.0"

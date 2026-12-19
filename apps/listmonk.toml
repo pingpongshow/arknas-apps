@@ -1,6 +1,6 @@
 title = "listmonk"
 kind = "Server"
-about = "Sends newsletters and mailings to large lists, with templates, campaigns and statistics."
+about = "Sends newsletters and mailings to large lists, with templates, campaigns and statistics. Subscribers can be grouped into lists and picked by queries, and campaigns can be tested and scheduled. It is fast enough for millions of subscribers and also sends one-off messages such as notifications through its API."
 note = "It is two containers that belong together: listmonk and its database. Sign in as admin with the password from this group's settings (ADMIN_PASSWORD). Sending needs a mail server or provider, set at Settings, SMTP."
 show = ["ADMIN_PASSWORD"]
 maker = "listmonk"

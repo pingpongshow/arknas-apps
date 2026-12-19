@@ -1,6 +1,6 @@
 title = "STL Quest"
 kind = "Home"
-about = "A private 3D-print request and production queue for resin and filament printers: take STL requests, order the work fairly and assign jobs to printers."
+about = "A private 3D-print request and production queue for resin and filament printers: take STL requests, order the work fairly and assign jobs to printers. Each copy is tracked from queue through printing and finishing to ready. It suits hobbyists printing for friends as well as small print farms, with private workspaces and invites for the people who send requests."
 note = "Create the super-admin account on its page on first open."
 maker = "richardsolomou"
 licence = "AGPL-3.0"

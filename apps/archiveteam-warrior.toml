@@ -1,6 +1,6 @@
 title = "Archive Team Warrior"
 kind = "Downloads"
-about = "Helps Archive Team save websites before they disappear: it downloads parts of the sites in its current projects and uploads them to Archive Team's archive."
+about = "Helps Archive Team save websites before they disappear: it downloads parts of the sites in its current projects and uploads them to Archive Team's archive. You lend some of your bandwidth to a volunteer effort that preserves sites that are about to close. On auto, it works on whichever project needs help most."
 note = "It uses your internet connection to download and upload for Archive Team. Pick a project or leave it on auto on its page. Its page has no password. The project states no licence."
 maker = "ArchiveTeam"
 licence = "No licence given"

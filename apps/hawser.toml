@@ -1,6 +1,6 @@
 title = "Hawser"
 kind = "Server"
-about = "Lets Dockhand on another server manage the containers and stacks of this one, either by listening for it or by connecting out to it."
+about = "Lets Dockhand on another server manage the containers and stacks of this one, either by listening for it or by connecting out to it. Listening suits servers on your home network; connecting out suits servers behind a router or with a changing address. Anyone who has its token can control Docker here, so guard it well."
 note = "It can control Docker on this server. Anyone with its token who reaches its port can control the server. For edge mode, set the Dockhand address and close the port."
 show = ["TOKEN"]
 maker = "Finsys"

@@ -1,6 +1,6 @@
 title = "Pad"
 kind = "Server"
-about = "Local-first project management for developers and AI coding agents: workspaces, items and boards in one Go program with SQLite, ready for MCP clients such as Claude Code and Cursor."
+about = "Local-first project management for developers and AI coding agents: workspaces, items and boards in one small program. It offers a web page, a command line and an agent skill, so people and agents work on the same tasks. MCP clients such as Claude Code and Cursor can read and update it directly."
 note = "The first-run setup link with its one-time token is in its log."
 maker = "Perpetual Software"
 licence = "Apache-2.0"

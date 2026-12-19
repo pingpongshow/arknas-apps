@@ -1,6 +1,6 @@
 title = "HomelabDash"
 kind = "Home"
-about = "A homelab dashboard set up in one YAML file: live tiles that can graph their values, alerts, scheduled jobs and plugins you can write and test yourself."
+about = "A homelab dashboard set up in one YAML file: live tiles that can graph their values, alerts, scheduled jobs and plugins you can write and test yourself. Tiles can show what Plex is playing, what your media apps are missing or how full your disks are, and update without a reload. Keys and passwords stay on the server, and buttons can trigger actions such as pausing downloads."
 note = "The first start writes a starter homelabdash.yaml in its folder; edit it and the page follows every save."
 maker = "xiaodoudou"
 licence = "Apache-2.0"

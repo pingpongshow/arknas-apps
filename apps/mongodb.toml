@@ -1,6 +1,6 @@
 title = "MongoDB"
 kind = "Server"
-about = "A database of documents, for other programs."
+about = "A database of documents, for other programs. MongoDB stores data as flexible JSON-like records instead of fixed tables, and many apps need it as their back end. It has no page of its own; programs connect to it, and tools such as the mongosh shell or Compass can browse the data."
 note = "It stays at version 8.0, because a newer one has to be reached one step at a time. It needs a processor with AVX."
 maker = "MongoDB"
 licence = "SSPL-1.0"

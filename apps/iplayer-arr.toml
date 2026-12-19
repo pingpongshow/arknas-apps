@@ -1,6 +1,6 @@
 title = "iplayer-arr"
 kind = "Downloads"
-about = "A BBC iPlayer indexer and download client for Sonarr: Sonarr finds and grabs iPlayer programmes through its Newznab and SABnzbd-style APIs."
+about = "A BBC iPlayer indexer and download client for Sonarr: Sonarr finds and grabs iPlayer programmes through its Newznab and SABnzbd-style APIs. Its main strength is matching BBC programmes to the season and episode numbers Sonarr expects, falling back to air dates when there are none. A built-in WireGuard VPN can be turned on when needed."
 note = "iPlayer needs a UK internet address and a valid UK TV Licence. The built-in WireGuard VPN is off by default; its config goes in the wireguard folder of its data."
 maker = "Will-Luck"
 licence = "GPL-3.0"

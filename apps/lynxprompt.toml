@@ -1,6 +1,6 @@
 title = "LynxPrompt"
 kind = "Server"
-about = "Keeps the configuration files of AI coding assistants (AGENTS.md, CLAUDE.md, Cursor rules and 30 more) as shareable blueprints, with a setup wizard, teams and a command-line tool."
+about = "Keeps the configuration files of AI coding assistants (AGENTS.md, CLAUDE.md, Cursor rules and 30 more) as shareable blueprints, with a setup wizard, teams and a command-line tool. One set of rules is turned into the file each tool reads, so Codex, Cursor, Copilot, Claude Code and others follow the same guidance. A VS Code extension and the CLI put the files into every repository."
 note = "It is two containers that belong together: LynxPrompt and its database. Sign-in is by links sent by email, so it needs a mail server; the administrator is the email address given here."
 maker = "GeiserX"
 licence = "AGPL-3.0"

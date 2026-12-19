@@ -1,6 +1,6 @@
 title = "FreshRSS"
 kind = "Server"
-about = "Reads news from many web sites (RSS) in one place, in the browser and in reading apps."
+about = "Reads news from many web sites (RSS) in one place, in the browser and in reading apps. FreshRSS has several users, tags and an anonymous reading mode, and gets instant updates from sites that support WebSub. It can also pull articles from pages without a feed, and phone apps connect through its API."
 note = "The first visit to its page sets it up."
 maker = "FreshRSS"
 packer = "LinuxServer.io"

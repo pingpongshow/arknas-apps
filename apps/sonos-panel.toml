@@ -1,6 +1,6 @@
 title = "Sonos Panel"
 kind = "Media"
-about = "A touch-screen page for controlling every Sonos speaker in the house, made for cheap tablets on the wall: rooms, groups, favourites, playlists, the queue and a music library of your own files."
+about = "A touch-screen page for controlling every Sonos speaker in the house, made for cheap tablets on the wall: rooms, groups, favourites, playlists, the queue and a music library of your own files. It installs as a full-screen app on Android and iPhone home screens. It works with S2 or older S1 systems, one generation per copy."
 note = "Unofficial: not made by Sonos. It gets an address of its own at home, because it finds the speakers by multicast. Without a passcode its page is open to everyone at home; keep it on your own network."
 maker = "almulder"
 licence = "MIT"

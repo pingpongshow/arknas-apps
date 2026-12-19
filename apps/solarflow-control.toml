@@ -1,6 +1,6 @@
 title = "Solarflow Control"
 kind = "Home"
-about = "Controls a Zendure Solarflow hub and the inverter over MQTT so that feed-in follows your home's demand from a smart meter, without the vendor's app or cloud."
+about = "Controls a Zendure Solarflow hub and the inverter over MQTT so that feed-in follows your home's demand from a smart meter, without the vendor's app or cloud. It reads meters such as Shelly 3EM, Tasmota or Hichi readers, and inverters through OpenDTU or AhoyDTU. Panels on the inverter feed the home first, while panels on the hub charge the battery."
 note = "It has no page. The hub must be taken off the Zendure cloud and report to your own MQTT server first. Set the meter, inverter and limits in config.ini in its data folder, then restart it. The project states no licence."
 maker = "reinhard-brandstaedter"
 licence = "No licence given"

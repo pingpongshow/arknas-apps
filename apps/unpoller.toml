@@ -1,6 +1,6 @@
 title = "UniPoller"
 kind = "Server"
-about = "Collects the measurements of UniFi networks, clients and devices, for Prometheus or InfluxDB and Grafana."
+about = "Collects the measurements of UniFi networks, clients and devices, for Prometheus or InfluxDB and Grafana. Ready-made Grafana dashboards show traffic, signal strength, client counts and device health over time. Handy for spotting trends that the UniFi page itself does not keep."
 note = "It has no page. Make a read-only local account on the UniFi controller for it. Prometheus reads it at port 9130."
 maker = "UniPoller"
 licence = "MIT"

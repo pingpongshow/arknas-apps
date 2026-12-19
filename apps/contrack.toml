@@ -1,6 +1,6 @@
 title = "Contrack"
 kind = "Home"
-about = "A personal contacts manager: imports contacts from your apps, merges duplicates, fills in details and tracks relationships, with a daily briefing of follow-ups and birthdays, a map, notes and optional AI questions over your own contacts."
+about = "A personal contacts manager: imports contacts from your apps, merges duplicates, fills in details and tracks relationships, with a daily briefing of follow-ups and birthdays, a map, notes and optional AI questions over your own contacts. It brings people from Apple, Google and other sources into one list that you own. Several people can use it, each with their own profile."
 note = "Open its page; the first visit makes the admin profile, then invite others under Settings, Administration, Accounts. AI features are optional and set under Settings."
 maker = "arvarik"
 licence = "AGPL-3.0"

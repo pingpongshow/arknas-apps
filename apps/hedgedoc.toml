@@ -1,6 +1,6 @@
 title = "HedgeDoc"
 kind = "Files"
-about = "Write Markdown notes together in real time in the browser, with diagrams, math, slides and sharing by link."
+about = "Write Markdown notes together in real time in the browser, with diagrams, math, slides and sharing by link. Several people can type in the same note at once and see each change as it happens. It suits meeting notes, documentation and shared drafts in a family, club or team."
 note = "It is two containers that belong together: HedgeDoc and its database. Make your account at the first visit."
 maker = "HedgeDoc"
 packer = "linuxserver"

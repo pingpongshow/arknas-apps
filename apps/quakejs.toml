@@ -1,6 +1,6 @@
 title = "QuakeJS"
 kind = "Games"
-about = "A Quake III Arena server that people play in the browser, with a lobby page and a console for maps, bots, kicks and bans."
+about = "A Quake III Arena server that people play in the browser, with a lobby page and a console for maps, bots, kicks and bans. Nothing needs to be installed on the players' computers, and all game files are served from your server, so it does not rely on outside sites. It suits quick LAN parties and casual games with friends."
 note = "The console is at /admin/, with the password below. Upload your own pak0.pk3 in the console for the full game."
 show = ["ADMIN_PASSWORD"]
 maker = "treyyoder"

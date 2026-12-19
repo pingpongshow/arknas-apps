@@ -1,6 +1,6 @@
 title = "Plex Auto Remover"
 kind = "Media"
-about = "Checks your Plex server on a schedule for films and shows never watched or not watched for a long time and removes them after review."
+about = "Checks your Plex server on a schedule for films and shows never watched or not watched for a long time and removes them after review. It looks at the watch history of every Plex profile, so things the family watched are not flagged. You review candidates as a list or posters, can protect favourites and try a dry run first."
 maker = "sushiflux"
 licence = "MIT"
 source = "https://github.com/sushiflux/Plex_Auto_Remover"

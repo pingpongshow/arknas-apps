@@ -1,6 +1,6 @@
 title = "Jotist"
 kind = "Media"
-about = "Turns audio and video into searchable transcripts with speaker labels and notes, plus optional summaries and chat, using local speech models."
+about = "Turns audio and video into searchable transcripts with speaker labels and notes, using speech models that run on your own server. Optional summaries and a chat about a recording help you find what was said. You can keep several transcription attempts side by side and pick the model and settings that suit your hardware."
 note = "Create the first account on first open. Models need several GB of space."
 maker = "jaysqvl"
 licence = "MIT"

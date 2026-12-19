@@ -1,6 +1,6 @@
 title = "Krusader"
 kind = "Files"
-about = "A file manager with two panels, shown as its own window in the browser, to copy, compare and pack files."
+about = "A file manager with two panels, shown as its own window in the browser, to copy, compare and pack files. In the style of Total Commander or Midnight Commander, it handles archives, FTP, advanced search, folder sync, file comparison and batch renaming. Useful for moving and tidying files on the server without a command line."
 note = "Its page has no password; set one below, or only use it at home."
 maker = "KDE"
 packer = "binhex"

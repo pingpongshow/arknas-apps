@@ -1,6 +1,6 @@
 title = "Immaculaterr"
 kind = "Media"
-about = "A Plex autopilot: watches what each viewer watches and builds curated collections and recommendations for them, refreshed on a schedule."
+about = "A Plex autopilot: watches what each viewer watches and builds curated collections and recommendations for them, refreshed on a schedule. A finished film or episode leads to fresh rows on that viewer's Plex home screen, and you can review suggestions first. It can ask Radarr, Sonarr or Seerr for missing titles and find media nobody will watch, with a dry run."
 note = "The first visit makes the admin login; then add your Plex and TMDb keys and turn on Auto-Run in Task Manager. Free for personal use."
 maker = "ohmzi"
 licence = "Personal-use terms"

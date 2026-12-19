@@ -1,6 +1,6 @@
 title = "netboot.xyz"
 kind = "Server"
-about = "Starts computers on your network from the network, with a menu of many Linux installers and tools, and keeps installer files close."
+about = "Starts computers on your network from the network, with a menu of many Linux installers and tools, and keeps installer files close. A web page lets you edit the boot menus and fetch the latest menu release. It can also keep local copies of the downloads for faster booting, which helps with machines that have no optical drive and cannot start from USB."
 note = "Point your router's DHCP network boot setting at this server, with the file netboot.xyz.kpxe or netboot.xyz.efi."
 maker = "netboot.xyz"
 licence = "Apache-2.0"

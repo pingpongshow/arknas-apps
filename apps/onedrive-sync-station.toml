@@ -1,6 +1,6 @@
 title = "OneDrive Sync Station"
 kind = "Files"
-about = "Syncs OneDrive Personal, Business and SharePoint libraries to your server, with a web page to add accounts, pick folders and watch the sync."
+about = "Syncs OneDrive Personal, Business and SharePoint libraries to your server, with a web page to add accounts, pick folders and watch the sync. Several accounts can run side by side in one container. It is built on the OneDrive Client for Linux and is still early software."
 note = "Signs in to your Microsoft account. Sign in to its page with the password set here."
 maker = "benjaminmue"
 licence = "MIT"

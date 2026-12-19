@@ -1,6 +1,6 @@
 title = "PostgREST"
 kind = "Server"
-about = "Turns a PostgreSQL database into a REST web API by itself, from its tables, views and permissions."
+about = "Turns a PostgreSQL database into a REST web API by itself, from its tables, views and permissions. Who may read or change what is decided by the database's own roles and rules. It is quick and saves writing a separate back end, for developers building web or phone apps."
 note = "It needs a PostgreSQL database that is already set up, with a role for visitors who aren't signed in."
 maker = "PostgREST"
 licence = "MIT"

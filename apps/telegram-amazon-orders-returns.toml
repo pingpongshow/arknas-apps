@@ -1,6 +1,6 @@
 title = "Telegram Amazon Orders and Returns"
 kind = "Home"
-about = "Checks your own Amazon account for orders, deliveries, returns and transactions, through the unofficial amazon-orders library, and sends updates to Telegram and MQTT."
+about = "Checks your own Amazon account for orders, deliveries, returns and transactions, through the unofficial amazon-orders library, and sends updates to Telegram and MQTT. Return tracking and return QR codes are sent to your chat as well, optionally to a chat of their own. Amazon has no official API for buyers, so some parts are best effort."
 note = "Signs in to your Amazon account (amazon.com). Needs a Telegram bot token and chat ID."
 maker = "BigWebstas"
 licence = "GPL-3.0"

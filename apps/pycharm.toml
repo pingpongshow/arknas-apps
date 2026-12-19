@@ -1,6 +1,6 @@
 title = "PyCharm"
 kind = "Server"
-about = "JetBrains PyCharm, the IDE for Python with debugging, testing, notebooks and database tools, shown as its own window in the browser."
+about = "JetBrains PyCharm, the IDE for Python with debugging, testing, notebooks and database tools, shown as its own window in the browser. Code analysis, version control and web development with Django are built in. Running it on the server lets you write and run Python projects from any computer, close to your files."
 note = "Free to use; Pro features need a paid JetBrains licence. Its page has no password; set one below, or only use it at home."
 maker = "JetBrains"
 packer = "binhex"

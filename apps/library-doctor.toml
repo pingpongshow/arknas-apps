@@ -1,6 +1,6 @@
 title = "Library Doctor"
 kind = "Media"
-about = "Finds broken, missing and duplicate files in Plex, Jellyfin or Emby and fixes them through Radarr, Sonarr and Lidarr, checking every night."
+about = "Finds broken, missing and duplicate files in Plex, Jellyfin or Emby and fixes them through Radarr, Sonarr and Lidarr, checking every night. It compares what the media server shows with what is really on disk and what the download managers think they have. Each morning one page lists what needs fixing, with a button to fix most of it, and it learns what you choose to ignore."
 maker = "spikey1965"
 licence = "AGPL-3.0"
 source = "https://github.com/spikey1965/library-doctor"

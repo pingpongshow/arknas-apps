@@ -1,6 +1,6 @@
 title = "bitmagnet"
 kind = "Downloads"
-about = "A BitTorrent DHT crawler and search engine: finds torrents on the DHT network, classifies them as films, shows, music and more, and offers a web search, a GraphQL API and a Torznab feed for Sonarr and Radarr."
+about = "A BitTorrent DHT crawler and search engine: finds torrents on the DHT network, classifies them as films, shows, music and more, and offers a web search, a GraphQL API and a Torznab feed for Sonarr and Radarr. It builds its own index over time, without relying on public torrent sites. Through the Torznab feed it can be added to Prowlarr or the arr apps like any indexer. Crawling uses a fair amount of network and disk."
 note = "Includes its own Postgres. Crawling uses a lot of network and disk. Works without an open port, with fewer peers."
 maker = "bitmagnet-io"
 packer = "binhex"

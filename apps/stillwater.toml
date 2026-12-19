@@ -1,6 +1,6 @@
 title = "Stillwater"
 kind = "Media"
-about = "Curates artist and composer metadata for your music library and writes it to the artist.nfo files your media servers read."
+about = "Curates artist and composer metadata for your music library and writes it to the artist.nfo files your media servers read, or pushes it to Emby and Jellyfin directly. It draws on ten sources, including MusicBrainz, Discogs, Last.fm and Wikidata, so indie, classical and non-Latin artists also get filled in. Manual edits can be locked so a server refresh does not undo them."
 maker = "sydlexius"
 licence = "GPL-3.0"
 source = "https://github.com/sydlexius/stillwater"

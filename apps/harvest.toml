@@ -1,6 +1,6 @@
 title = "Harvest"
 kind = "Downloads"
-about = "Pulls finished downloads from a seedbox over SFTP, FTP or FTPS into local folders on a schedule, checks them, and keeps a ledger so a file you delete locally is never fetched again."
+about = "Pulls finished downloads from a seedbox over SFTP, FTP or FTPS into local folders on a schedule, checks them, and keeps a ledger so a file you delete locally is never fetched again. Files are only taken once they stop changing and appear in place when complete, so Sonarr, Radarr and Plex never see half-written files. Stopped downloads resume where they left off."
 maker = "Pross"
 licence = "MIT"
 source = "https://github.com/Pross/harvest"

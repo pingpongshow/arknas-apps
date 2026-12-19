@@ -1,6 +1,6 @@
 title = "SFTPad"
 kind = "Files"
-about = "A touch-friendly web SFTP client in the style of FileZilla: local and remote panes, a server-side transfer queue with resume, and a site manager with encrypted logins and SSH keys."
+about = "A touch-friendly web SFTP client in the style of FileZilla: local and remote panes, a server-side transfer queue with resume, and a site manager with encrypted logins and SSH keys. Transfers run on the server, so they go on when you close the tab or lock your phone. It installs as an app and works with swipes on phones and drag and drop on computers."
 note = "The local side is the folder you give it on this server. Choose the password on first open."
 maker = "Yogui26"
 licence = "GPL-3.0"

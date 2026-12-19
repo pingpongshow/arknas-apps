@@ -1,6 +1,6 @@
 title = "WonderMoney"
 kind = "Home"
-about = "Personal finance for you and your household: accounts and bank sync, budgets, investments and net worth, in one container with its own database."
+about = "Personal finance for you and your household: accounts and bank sync, budgets, investments and net worth, in one container with its own database. It also tracks goals and loans, and a household can share its finances. Phone apps for iOS and Android can connect to your own server."
 maker = "WonderMoney"
 licence = "AGPL-3.0"
 source = "https://github.com/wondermoney/wondermoney"

@@ -1,6 +1,6 @@
 title = "Shimmie2"
 kind = "Media"
-about = "A tag-based image board (booru) for collecting and sorting large numbers of images and videos, with tags, comments, ratings, pools and many extensions."
+about = "A tag-based image board (booru) for collecting and sorting large numbers of images and videos, with tags, comments, ratings, pools and many extensions. Search by tags to find any picture again in a big collection. Several users can upload and tag, so it suits a group sharing one archive."
 note = "At the first visit, pick SQLite in the installer and make the administrator."
 maker = "Shish"
 licence = "GPL-2.0"

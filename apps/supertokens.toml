@@ -1,6 +1,6 @@
 title = "SuperTokens"
 kind = "Server"
-about = "An open-source login and session service for your own apps, an alternative to Auth0 or Firebase Auth. This is the core API that your app's backend talks to."
+about = "An open-source login and session service for your own apps, an alternative to Auth0 or Firebase Auth. This is the core API that your app's backend talks to. It offers email and password, passwordless and social login, multi-factor sign-in, user roles and session handling, with SDKs for Node.js, Python, Go, React and more. It is a tool for developers."
 note = "It is two containers that belong together: SuperTokens and MySQL. It has no page; your app's backend connects on port 3567."
 show = ["API_KEY"]
 maker = "SuperTokens"

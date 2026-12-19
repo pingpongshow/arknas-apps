@@ -1,6 +1,6 @@
 title = "ScummVM"
 kind = "Games"
-about = "ScummVM, which runs classic point-and-click adventure games, in a window in the browser."
+about = "ScummVM, which runs classic point-and-click adventure games, in a window in the browser. It started with the LucasArts games such as Monkey Island and Maniac Mansion and now plays many more, like Broken Sword, Myst and Blade Runner. Text adventures and some RPGs work too, as long as you have the game's own data files."
 note = "Its page is at https, with its own certificate, and has no password unless set below. Games, and any BIOS or system files they need, are your own to add."
 maker = "ScummVM"
 packer = "LinuxServer.io"

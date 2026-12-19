@@ -1,6 +1,6 @@
 title = "CrowdSec Blocklist Mirror"
 kind = "Server"
-about = "Serves the ban decisions of a CrowdSec engine as a block list that firewalls and routers can fetch, as plain text or in MikroTik form."
+about = "Serves the ban decisions of a CrowdSec engine as a block list that firewalls and routers can fetch, as plain text or in MikroTik form. Devices that can load block lists over the web then drop the same attackers CrowdSec has spotted. The list stays up to date as CrowdSec adds and removes decisions."
 note = "Needs a CrowdSec engine; make a bouncer key there with cscli bouncers add. The list is at /security/blocklist; more lists and sign-in rules are in its settings file."
 maker = "CrowdSec"
 licence = "MIT"

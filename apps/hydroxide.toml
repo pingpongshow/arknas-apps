@@ -1,6 +1,6 @@
 title = "Hydroxide"
 kind = "Server"
-about = "An open-source bridge for Proton Mail without a graphical program: mail programs read and send through IMAP and SMTP, and contacts sync through CardDAV."
+about = "An open-source bridge for Proton Mail without a graphical program: mail programs read and send through IMAP and SMTP, and contacts sync through CardDAV. It turns these standard protocols into Proton's own requests, so ordinary mail programs work with your Proton account. It is unofficial and suits people who want Proton Mail on a server."
 note = "Unofficial: not made by Proton. It signs in to your Proton account once in its console (below), which prints the bridge password that mail programs use. Keep its ports on your own network."
 finish = "In its console run: hydroxide auth yourname (your Proton name), type your password and two-factor code, and keep the bridge password it prints."
 maker = "emersion"

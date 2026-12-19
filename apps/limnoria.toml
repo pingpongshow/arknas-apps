@@ -1,6 +1,6 @@
 title = "Limnoria"
 kind = "Server"
-about = "A friendly IRC bot with many plugins: channel tools, news feeds, games, search and more."
+about = "A friendly IRC bot with many plugins: channel tools, news feeds, games, search and more. It ships with over 60 plugins and around 400 commands, and fine-grained access rules decide who may use which. Dozens of extra plugins exist, and it is the successor of the well-known Supybot."
 note = "Set it up once in its console at Docker with limnoria-wizard, run in /config as user abc. Port 8080 serves its optional web plugins."
 maker = "Limnoria"
 packer = "LinuxServer.io"

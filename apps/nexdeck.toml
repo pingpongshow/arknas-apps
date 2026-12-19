@@ -1,6 +1,6 @@
 title = "nexdeck"
 kind = "Server"
-about = "A live dashboard for your homelab with 240 integrations, Home Assistant controls, actions on the cards, and boards laid out for desk, phone and wall display."
+about = "A live dashboard for your homelab with 240 integrations, Home Assistant controls, actions on the cards, and boards laid out for desk, phone and wall display. The server checks each service and pushes changes to every open page, so many tabs do not add load. Cards also cover weather, calendars, notes and bookmarks, and a page can show a live map of a UniFi network."
 note = "The first start makes the administrator and offers a demo board. Cards for this server's own containers need the Docker socket, which isn't given here."
 maker = "DerKezorm"
 licence = "AGPL-3.0"

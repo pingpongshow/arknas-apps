@@ -1,6 +1,6 @@
 title = "Ungoogled Chromium"
 kind = "Files"
-about = "Ungoogled Chromium, the Chromium browser without Google's web services, in a window in the browser."
+about = "Ungoogled Chromium, the Chromium browser without Google's web services, in a window in the browser. It stays as close to normal Chromium as possible while adding optional privacy settings. Handy for browsing from your server on any device without Google's background connections."
 note = "Its page is at https, with its own certificate, and has no password unless set below."
 maker = "ungoogled-software"
 packer = "LinuxServer.io"

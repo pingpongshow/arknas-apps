@@ -1,6 +1,6 @@
 title = "Lansweeper Network Discovery"
 kind = "Server"
-about = "Runs a Lansweeper Hub and IT Sensor together: the sensor scans your network for devices and the Hub sends what it finds to your Lansweeper site."
+about = "Runs a Lansweeper Hub and IT Sensor together: the sensor scans your network for devices and the Hub sends what it finds to your Lansweeper site. That gives you an inventory of computers, phones and other devices in your Lansweeper account. It is unofficial and not made by Lansweeper, and is only useful with a Lansweeper account."
 note = "Unofficial: not made by Lansweeper. Signs in to your Lansweeper account with a linking code from your site. Uses host networking, which its docs need for scanning. Set the admin password once at https://this-server:59526/ (it closes afterwards), then use https://this-server:59525/ (self-signed certificate). The project states no licence."
 maker = "007darkmatter5"
 licence = "No licence given"

@@ -1,6 +1,6 @@
 title = "ThinkDashboard"
 kind = "Home"
-about = "A light, text-based bookmark dashboard with keyboard shortcuts for each bookmark, categories, and dark and light themes you can customise."
+about = "A light, text-based bookmark dashboard with keyboard shortcuts for each bookmark, categories, and dark and light themes you can customise. Pressing a bookmark's key opens it at once, which makes it quick to use as a browser start page. It works on desktop and phone."
 note = "Its page has no sign-in, so keep it on the home network."
 maker = "MatiasDesuu"
 licence = "MIT"

@@ -1,6 +1,6 @@
 title = "Subs"
 kind = "Home"
-about = "A simple subscription cost tracker: list what you pay for, with billing cycles, currencies and totals per month and year."
+about = "A simple subscription cost tracker: list what you pay for, with billing cycles, currencies and totals per month and year. Presets for common services make adding them quick, and a calendar shows when the next renewals are due. Insights, search, filters and sorting help you see where the money goes, and the page works well on phones."
 note = "Make your six-digit PIN with the setup token in its settings. The project states no licence."
 show = ["SUBS_SETUP_TOKEN"]
 maker = "ajnart"

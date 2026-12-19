@@ -1,6 +1,6 @@
 title = "Questarr"
 kind = "Downloads"
-about = "Tracks your game backlog and collection with IGDB details, and searches the Torznab or Newznab indexers you set up, sending releases to your download client."
+about = "Tracks your game backlog and collection with IGDB details, and searches the Torznab or Newznab indexers you set up, sending releases to your download client. It works in the style of Sonarr and Radarr, with play status, ratings, notes, collections and tags for every game, and can find new games through IGDB and RSS feeds."
 note = "The first visit makes your account and runs a setup wizard."
 maker = "Doezer"
 licence = "GPL-3.0"

@@ -1,6 +1,6 @@
 title = "MeshVault"
 kind = "Files"
-about = "A catalogue for a 3D printing model collection: indexes your model folders where they are, with search, tags, previews and print notes."
+about = "A catalogue for a 3D printing model collection: indexes your model folders where they are, with search, tags, previews and print notes. Models can be turned in a 3D preview in the browser and grouped by collection or designer. It recognises supported, unsupported and other copies of one sculpt as variants, so large packs stay easy to read."
 note = "Files are never moved or renamed unless you allow it."
 maker = "007darkmatter5"
 licence = "MIT"

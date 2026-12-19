@@ -1,6 +1,6 @@
 title = "Ganymede"
 kind = "Media"
-about = "Archives Twitch streams: past broadcasts and live streams with replayable chat and a rendered chat video, watched channels with filters, playlists and playback progress, saved as plain files."
+about = "Archives Twitch streams: past broadcasts and live streams with replayable chat and a rendered chat video. You can watch channels with filters so new broadcasts are saved on their own, and keep playlists and playback progress. Files are saved in plain folders, so they can be watched even without Ganymede."
 note = "It is two containers that belong together: Ganymede and its database. Sign in as admin with the password ganymede, then change it. Needs a Twitch app's client ID and secret."
 maker = "Zibbp"
 licence = "GPL-3.0"

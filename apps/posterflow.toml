@@ -1,6 +1,6 @@
 title = "PosterFlow"
 kind = "Media"
-about = "Collects, renames and organises posters for Plex, Jellyfin or Emby from Google Drive sets into Kometa's asset folder, with overlays and schedules."
+about = "Collects, renames and organises posters for Plex, Jellyfin or Emby from Google Drive sets into Kometa's asset folder, with overlays and schedules. You can follow the poster drives shared by the community or add your own, for posters as well as logos and backgrounds. Downloaded art is renamed to match your library so Kometa can use it."
 note = "The first visit runs a setup wizard for the media server and Google Drive. Only a develop version is published so far."
 maker = "dweagle"
 licence = "MIT"

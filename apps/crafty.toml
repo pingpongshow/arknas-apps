@@ -1,6 +1,6 @@
 title = "Crafty Controller"
 kind = "Games"
-about = "Makes and runs Minecraft servers, Java and Bedrock, from a web page, with backups, schedules and a console."
+about = "Makes and runs Minecraft servers, Java and Bedrock, from a web page, with backups, schedules and a console. It starts the servers in the background and lets you watch and control each one from the browser. Several servers can run side by side, and other people can be given their own access, which suits families and groups of friends."
 note = "Its page is at https port 8443; the first password is in default-creds.txt in its config folder. Minecraft servers use port 25565; more can be added."
 maker = "Crafty Controller"
 licence = "GPL-3.0"

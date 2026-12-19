@@ -1,6 +1,6 @@
 title = "VectorCraft"
 kind = "Media"
-about = "Vector illustration with paths, type and SVG and PDF in and out, in a window in the browser."
+about = "Vector illustration with paths, type and SVG and PDF in and out, in a window in the browser. It has pen and selection tools, layers, blends, clipping masks and live effects such as outer glow. A free, open tool for logos, posters and other drawings that scale to any size."
 note = "Its page is at https, with its own certificate, and has no password unless set below. In open and save dialogs, pick /storage for your files. It updates the app itself every six hours unless turned off below."
 maker = "storytold"
 packer = "junkerderprovinz"

@@ -1,6 +1,6 @@
 title = "Hikvision UniFi Fire Bridge"
 kind = "Home"
-about = "Passes a Hikvision thermal camera's fire and temperature alarms to a UniFi Protect Alarm Manager webhook, so a camera fire alarm can set off Protect's alarms."
+about = "Passes a Hikvision thermal camera's fire and temperature alarms to a UniFi Protect Alarm Manager webhook, so a camera fire alarm can set off Protect's alarms. That way a fire seen by the camera can sound a Protect siren or send a priority push message. It repeats the alert while the fire lasts rather than risk a missed one, but it is an extra, not a replacement for real smoke alarms."
 note = "Needs the camera's address and login, and a Protect webhook ID and API key."
 maker = "Pacman-Clyde"
 licence = "AGPL-3.0"

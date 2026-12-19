@@ -1,6 +1,6 @@
 title = "NZBGet"
 kind = "Downloads"
-about = "Loads files from Usenet, quickly and with little memory."
+about = "Loads files from Usenet, quickly and with little memory. You give it NZB files, by hand or from Sonarr, Radarr and similar programs, and it downloads, checks, repairs and unpacks them. A web page shows the queue and history. This is the maintained continuation of the original NZBGet project."
 show = ["NZBGET_PASS"]
 maker = "NZBGet"
 packer = "LinuxServer.io"

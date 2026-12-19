@@ -1,6 +1,6 @@
 title = "Suwayomi"
 kind = "Media"
-about = "A manga reader server compatible with Mihon and Tachiyomi extensions: browse and follow series from extension sources or your local library, download chapters and read in the browser or in apps that connect to it."
+about = "A manga reader server compatible with Mihon and Tachiyomi extensions: browse and follow series from extension sources or your local library, download chapters and read in the browser. Other reader apps can connect to it too, so one library serves all your devices."
 note = "Install extensions from its Extensions page. Downloads go to the library folder."
 maker = "Suwayomi"
 licence = "MPL-2.0"

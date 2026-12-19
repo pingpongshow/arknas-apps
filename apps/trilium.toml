@@ -1,6 +1,6 @@
 title = "Trilium Notes"
 kind = "Server"
-about = "Keeps notes in a deep tree, with links between them, scripts, maps and encryption, in the browser and the desktop app."
+about = "Keeps notes in a deep tree, with links between them, scripts, maps and encryption, in the browser and the desktop app. It is made for building a large personal knowledge base. A note can sit in several places in the tree at once, and private notes can be protected with a password."
 note = "The first visit to its page sets its password."
 maker = "TriliumNext"
 licence = "AGPL-3.0"

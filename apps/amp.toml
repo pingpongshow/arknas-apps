@@ -1,6 +1,6 @@
 title = "AMP"
 kind = "Games"
-about = "CubeCoders' Application Management Panel in a container: runs and manages game servers such as Minecraft, Valheim and TF2 from one web page."
+about = "CubeCoders' Application Management Panel in a container: runs and manages game servers such as Minecraft, Valheim and TF2 from one web page. Each game runs as its own instance, with start and stop, updates, backups, schedules and a console in the browser. This is an unofficial image, not supported by CubeCoders."
 note = "Needs a paid licence from CubeCoders, entered on its page. Sign in with the admin name and password set here. A Minecraft instance uses port 25565; other games need ports you add."
 show = ["PASSWORD"]
 maker = "CubeCoders"

@@ -1,6 +1,6 @@
 title = "meshsimple"
 kind = "Home"
-about = "Monitors a Meshtastic mesh: a live map of nodes, a node list and channel 0 messages you can send and receive, over a TCP or Wi-Fi connection to your device."
+about = "Monitors a Meshtastic mesh: a live map of nodes, a node list and channel 0 messages you can send and receive, over a TCP or Wi-Fi connection to your device. The node list shows battery, signal, hops, hardware and firmware for each node. Messages are kept across restarts, with an unread count in the browser tab."
 note = "Needs a Meshtastic device reachable over the network."
 maker = "Pross"
 licence = "MIT"

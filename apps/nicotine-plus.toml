@@ -1,6 +1,6 @@
 title = "Nicotine+"
 kind = "Downloads"
-about = "The Nicotine+ client for the Soulseek file-sharing network, for music, in a window in the browser."
+about = "The Nicotine+ client for the Soulseek file-sharing network, for music, in a window in the browser. Nicotine+ is a free alternative to the official Soulseek client with extra features. You can search other users' shared music, download it to the server and share your own collection."
 note = "Its page is at port 6080, or https at 6081. Soulseek needs an account, made in the program."
 maker = "Nicotine+"
 packer = "nicotine-plus-docker"

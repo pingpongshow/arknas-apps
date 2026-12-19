@@ -1,6 +1,6 @@
 title = "KitchenOwl"
 kind = "Home"
-about = "A shared shopping list and recipe book for a household, with meal plans and expenses, and apps for phones."
+about = "A shared shopping list and recipe book for a household, with meal plans and expenses, and apps for phones. Items sync live between everyone and stay readable with no signal. Recipes can be added to the list in one step, and expense tracking shows how much the household has spent."
 note = "The first visit to its page makes the administrator."
 maker = "KitchenOwl"
 licence = "AGPL-3.0"

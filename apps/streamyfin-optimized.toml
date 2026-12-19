@@ -1,6 +1,6 @@
 title = "Streamyfin Optimized Versions"
 kind = "Media"
-about = "A transcoding server for the Streamyfin app: converts Jellyfin videos into single files that the app can download for watching offline."
+about = "A transcoding server for the Streamyfin app: converts Jellyfin videos into single files that the app can download for watching offline. It sits between Jellyfin and the app and lets downloads continue in the background. The project is deprecated, since Streamyfin 0.30.2 and later no longer need it and it may not work with them."
 note = "Works best on the same server as Jellyfin. Set its address in Streamyfin's settings."
 maker = "Streamyfin"
 licence = "No licence given"

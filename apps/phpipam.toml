@@ -1,6 +1,6 @@
 title = "phpIPAM"
 kind = "Server"
-about = "IP address management: subnets, addresses, VLANs, VRFs, devices and racks of your networks, with scans for which addresses are in use."
+about = "IP address management: subnets, addresses, VLANs, VRFs, devices and racks of your networks, with scans for which addresses are in use. It replaces the spreadsheet many people keep for their addresses, and offers an API for other tools. It suits home labs as well as larger networks."
 note = "It is three containers that belong together: the web page, a scheduler for scans and a database. At the first visit choose the automatic database installation and give root with the database root password you chose; then sign in as admin with the password ipamadmin and change it at once."
 maker = "phpIPAM"
 licence = "GPL-3.0"

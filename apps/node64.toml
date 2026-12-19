@@ -1,6 +1,6 @@
 title = "Node64"
 kind = "Server"
-about = "A small homelab container from ipv64.net: health checks and status pages, an ipv64 DynDNS updater, a filtering DNS resolver, and reverse proxy and CDN through the ipv64 servers."
+about = "A small homelab container from ipv64.net: health checks and status pages, an ipv64 DynDNS updater, a filtering DNS resolver, and reverse proxy and CDN through the ipv64 servers. The health checks can stand in for Uptime Kuma, with maintenance windows and notifications. It works on its own or linked to an ipv64 account and has two-factor sign-in and backups."
 note = "Opens over HTTPS with its own certificate. A first-start wizard sets the language and admin account. Its docs are in German."
 maker = "ipv64.net"
 licence = "Apache-2.0"

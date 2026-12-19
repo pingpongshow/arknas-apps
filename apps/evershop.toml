@@ -1,6 +1,6 @@
 title = "EverShop"
 kind = "Server"
-about = "An online shop: products, categories, cart, checkout, orders, customers and coupons, with an admin page and themes and extensions in React."
+about = "An online shop: products, categories, cart, checkout, orders, customers and coupons, with an admin page and themes and extensions in React. It is built for people who want to shape their shop's look and features in code. Extensions add new features without changing the core."
 note = "It is two containers that belong together: EverShop and its database. The administrator is made at install; sign in at /admin with the address and password below."
 show = ["ADMIN_PASSWORD"]
 maker = "EverShop"

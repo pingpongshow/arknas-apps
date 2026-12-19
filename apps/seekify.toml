@@ -1,6 +1,6 @@
 title = "Seekify"
 kind = "Media"
-about = "A music server: scans your library, streams audio, fetches tags and cover art from MusicBrainz, and downloads from YouTube or Soulseek."
+about = "A music server: scans your library, streams audio, fetches tags and cover art from MusicBrainz, and downloads from YouTube or Soulseek. It plays any format in any browser, converting files the browser cannot play on the fly. On a phone it installs as an app with lock-screen controls, and it has playlists, favorites and a play history."
 maker = "sadoway7"
 licence = "MIT"
 source = "https://github.com/sadoway7/seekify-musicplayer"

@@ -1,6 +1,6 @@
 title = "CrushFTP"
 kind = "Files"
-about = "A file transfer server for FTP, FTPS, SFTP, HTTPS and WebDAV, with a web file manager, user and group rights, sharing links, jobs and an admin page."
+about = "A file transfer server for FTP, FTPS, SFTP, HTTPS and WebDAV, with a web file manager, user and group rights, sharing links, jobs and an admin page. It runs CrushFTP 10 or 11 or CrushMFT and moves to the vendor's newest build of that version at each start. It suits sharing files with clients or partners who use many kinds of transfer programs."
 note = "Needs a paid CrushFTP licence after its trial. It downloads the CrushFTP version chosen below at its first start. The admin page is on the web port; the first admin password is in its log unless set below. FTP needs the passive ports reachable too."
 show = ["ADMIN_PASSWORD"]
 maker = "CrushFTP"

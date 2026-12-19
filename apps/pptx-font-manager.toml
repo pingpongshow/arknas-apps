@@ -1,6 +1,6 @@
 title = "PPTX Font Manager"
 kind = "Files"
-about = "Reports which fonts a PowerPoint file uses, which are installed, and what to do about the rest, all in the browser."
+about = "Reports which fonts a PowerPoint file uses, which are installed, and what to do about the rest, all in the browser. It finds the fonts a deck really uses, even when the file names few of them. This helps before presenting on another computer, where missing fonts would change how slides look."
 maker = "Stoatworks Labs"
 licence = "MIT"
 source = "https://github.com/stoatworks-labs/pptx-font-manager"

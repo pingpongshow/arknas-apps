@@ -1,6 +1,6 @@
 title = "OpenTubeX"
 kind = "Media"
-about = "A private YouTube client in the browser: subscriptions, history and playlists stay in each browser, not on the server, and can be synced between devices with OpenTubeX sync."
+about = "A private YouTube client in the browser: subscriptions, history and playlists stay in each browser, not on the server. It started as a fork of FreeTube and avoids YouTube's tracking while you watch. Devices can be kept in step with OpenTubeX sync, and there are also apps for computers and Android. It is still in beta."
 note = "Open it over HTTPS on port 8443; it uses its own certificate, so the browser warns once."
 maker = "OpenTubeX"
 licence = "AGPL-3.0"

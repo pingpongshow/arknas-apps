@@ -1,6 +1,6 @@
 title = "Tixati"
 kind = "Files"
-about = "A BitTorrent client with detailed views of peers, bandwidth and files, in a window in the browser."
+about = "A BitTorrent client with detailed views of peers, bandwidth and files, in a window in the browser. It supports magnet links and gives fine control over speed limits and which files to download. Running on the server, downloads keep going when your own computer is off."
 note = "Its page has no password; set one with the variables below, or only use it at home."
 maker = "Tixati"
 packer = "jlesage"

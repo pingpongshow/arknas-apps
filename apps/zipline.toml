@@ -1,6 +1,6 @@
 title = "Zipline"
 kind = "Files"
-about = "Share files, screenshots and short links: upload from ShareX, Flameshot or the browser, with embeds, expiring files, folders, quotas and per-user settings."
+about = "Share files, screenshots and short links: upload from ShareX, Flameshot or the browser, with embeds, expiring files, folders, quotas and per-user settings. Uploads can have passwords, tags and video thumbnails, and webhooks can tell Discord or other services about new files. Sign-in supports two-factor, passkeys and outside login providers."
 note = "It is two containers that belong together: Zipline and its database. Make the administrator at the first visit."
 maker = "diced"
 licence = "MIT"

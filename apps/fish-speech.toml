@@ -1,6 +1,6 @@
 title = "Fish Speech"
 kind = "Server"
-about = "Text to speech that can copy a voice: give it a 10 to 30 second recording and its words, and it reads anything in that voice. Has a web page and an API."
+about = "Text to speech that can copy a voice: give it a 10 to 30 second recording and its words, and it reads anything in that voice. It speaks many languages and has a web page and an API for other programs. The model is released under its own community licence, so check it before any commercial use."
 note = "The model is not included: put fishaudio/s2-pro from Hugging Face in checkpoints/s2-pro before the first start. Its own licence limits commercial use."
 maker = "Fish Audio"
 licence = "Fish Audio Community License"

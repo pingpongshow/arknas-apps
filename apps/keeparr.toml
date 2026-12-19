@@ -1,6 +1,6 @@
 title = "Keeparr"
 kind = "Media"
-about = "Lets everyone on your Plex, Jellyfin or Emby server vote on what is worth keeping, and reports what can safely be deleted to reclaim space, largest first."
+about = "Lets everyone on your Plex, Jellyfin or Emby server vote on what is worth keeping, and reports what can safely be deleted to reclaim space, largest first. Users sign in with their media server account and tap the posters of what they want to keep. An item stays safe if anyone keeps it, so a household can tidy the library without arguments."
 note = "Users sign in with their media server account. Set it up on first open."
 maker = "drohack"
 licence = "MIT"
