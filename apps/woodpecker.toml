@@ -1,0 +1,89 @@
+title = "Woodpecker CI"
+kind = "Server"
+about = "Builds, tests and deploys the code in your Gitea or Forgejo repositories each time you push. Each pipeline is a short YAML file in the repository, and every step runs in a container of its choice. It is light, starts quickly, and shows logs and results on its own page, for anyone who keeps code on their own forge."
+note = "It is two containers that belong together: the server with its page, and an agent that runs the pipelines. It works with Gitea or Forgejo: make an OAuth2 app there first, with the redirect address /authorize below Its address, and fill in its client ID and secret when you install it. The agent controls Docker on this server, so pipelines can start containers, and so can anyone who can change a pipeline file in a repository it builds. Only the forge user named as administrator can sign in at first; more users are added on its page."
+maker = "Woodpecker CI"
+licence = "Apache-2.0"
+source = "https://github.com/woodpecker-ci/woodpecker"
+docs = "https://woodpecker-ci.org/docs/intro"
+help = "https://github.com/woodpecker-ci/woodpecker/discussions"
+needs = ["Gitea or Forgejo, with an OAuth2 app for Woodpecker."]
+
+[group]
+icons = { agent = "woodpecker" }
+project = "https://woodpecker-ci.org"
+env = '''
+PORT=3332
+DATA={data}
+URL=http://{host}:3332
+FORGE_URL=http://{host}:3000
+CLIENT=
+CLIENT_SECRET=
+ADMIN=
+AGENT_SECRET={secret:hex64}
+TZ={zone}
+'''
+compose = '''
+services:
+  server:
+    image: woodpeckerci/woodpecker-server:v3
+    ports: ["${PORT}:8000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8000]/"
+    volumes:
+      - ${DATA}/server:/var/lib/woodpecker
+    environment:
+      TZ: ${TZ}
+      WOODPECKER_HOST: ${URL}
+      WOODPECKER_OPEN: "false"
+      WOODPECKER_ADMIN: ${ADMIN}
+      WOODPECKER_GITEA: "true"
+      WOODPECKER_GITEA_URL: ${FORGE_URL}
+      WOODPECKER_GITEA_CLIENT: ${CLIENT}
+      WOODPECKER_GITEA_SECRET: ${CLIENT_SECRET}
+      WOODPECKER_AGENT_SECRET: ${AGENT_SECRET}
+    restart: unless-stopped
+  agent:
+    image: woodpeckerci/woodpecker-agent:v3
+    command: agent
+    volumes:
+      - ${DATA}/agent:/etc/woodpecker
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      TZ: ${TZ}
+      WOODPECKER_SERVER: server:9000
+      WOODPECKER_AGENT_SECRET: ${AGENT_SECRET}
+      WOODPECKER_MAX_WORKFLOWS: "1"
+    depends_on:
+      - server
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port. The forge sends you back to it after signing in."
+kind = "text"
+
+[[group.asks]]
+name = "FORGE_URL"
+title = "Address of Gitea or Forgejo"
+help = "With http:// or https:// and the port."
+kind = "text"
+
+[[group.asks]]
+name = "CLIENT"
+title = "OAuth2 client ID"
+help = "Of the app you made for Woodpecker in Gitea or Forgejo."
+kind = "text"
+
+[[group.asks]]
+name = "CLIENT_SECRET"
+title = "OAuth2 client secret"
+kind = "secret"
+
+[[group.asks]]
+name = "ADMIN"
+title = "Administrator"
+help = "Your user name on the forge. Only this user can sign in at first."
+kind = "text"

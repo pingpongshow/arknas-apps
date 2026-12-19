@@ -1,0 +1,105 @@
+title = "PotatoMesh"
+kind = "Home"
+about = "A community dashboard for off-grid mesh radio networks: Meshtastic, MeshCore and Reticulum. It shows the nodes your radio hears on a map, with their messages, telemetry, signal and neighbours, and charts of the mesh over time. Several instances can find each other and share what they hear, for local mesh groups that want one shared view."
+note = "It is two containers that belong together: the dashboard and a collector that reads your radio. The collector reaches the radio over the network, such as 192.168.1.50:4403 for Meshtastic; set Protocol to meshcore for a MeshCore companion radio. For a radio on USB instead, add its device, such as /dev/ttyACM0, to the collector container in Docker and give that path as Radio address. Sharing with other instances is off unless you turn it on. Its images are for 64-bit PCs."
+maker = "l5yth"
+licence = "Apache-2.0"
+source = "https://github.com/l5yth/potato-mesh"
+docs = "https://github.com/l5yth/potato-mesh/blob/main/DOCKER.md"
+needs = ["A Meshtastic or MeshCore radio reachable over the network."]
+
+[group]
+icons = { ingestor = "potato-mesh" }
+project = "https://github.com/l5yth/potato-mesh"
+env = '''
+PORT=41447
+DATA={data}
+SITE_NAME=PotatoMesh
+CONNECTION=
+PROTOCOL=meshtastic
+CHANNEL=LongFast
+FREQUENCY=915MHz
+MAP_CENTER=38.761944,-27.090833
+FEDERATION=0
+API_TOKEN={secret:len32}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: ghcr.io/l5yth/potato-mesh-web-linux-amd64:latest
+    command: ["ruby", "app.rb", "-p", "41447", "-o", "0.0.0.0"]
+    ports: ["${PORT}:41447"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:41447]/"
+    volumes:
+      - ${DATA}/data:/app/.local/share/potato-mesh
+      - ${DATA}/config:/app/.config/potato-mesh
+      - ${DATA}/logs:/app/logs
+    environment:
+      TZ: ${TZ}
+      APP_ENV: production
+      RACK_ENV: production
+      SITE_NAME: ${SITE_NAME}
+      CHANNEL: ${CHANNEL}
+      FREQUENCY: ${FREQUENCY}
+      MAP_CENTER: ${MAP_CENTER}
+      FEDERATION: ${FEDERATION}
+      PRIVATE: "0"
+      API_TOKEN: ${API_TOKEN}
+    restart: unless-stopped
+  ingestor:
+    image: ghcr.io/l5yth/potato-mesh-ingestor-linux-amd64:latest
+    environment:
+      TZ: ${TZ}
+      CONNECTION: ${CONNECTION}
+      PROTOCOL: ${PROTOCOL}
+      INSTANCE_DOMAIN: http://web:41447
+      API_TOKEN: ${API_TOKEN}
+      FEDERATION: ${FEDERATION}
+      PRIVATE: "0"
+      TRANSPORT: api
+    depends_on:
+      - web
+    restart: unless-stopped
+'''
+
+[owners]
+"data" = "1000:1000"
+"config" = "1000:1000"
+"logs" = "1000:1000"
+
+[[group.asks]]
+name = "CONNECTION"
+title = "Radio address"
+help = "The radio's network address and port, such as 192.168.1.50:4403 for Meshtastic or 192.168.1.50:5000 for MeshCore."
+kind = "text"
+
+[[group.asks]]
+name = "PROTOCOL"
+title = "Protocol"
+help = "meshtastic or meshcore."
+kind = "text"
+
+[[group.asks]]
+name = "SITE_NAME"
+title = "Name of the dashboard"
+kind = "text"
+
+[[group.asks]]
+name = "MAP_CENTER"
+title = "Centre of the map"
+help = "Latitude and longitude, such as 47.37,8.54."
+kind = "text"
+
+[[group.asks]]
+name = "FREQUENCY"
+title = "Frequency shown"
+help = "Such as 915MHz or 868MHz; only shown on the page."
+kind = "text"
+
+[[group.asks]]
+name = "FEDERATION"
+title = "Share with other instances"
+help = "1 announces this dashboard to other PotatoMesh instances and reads theirs; 0 keeps it to itself."
+kind = "text"

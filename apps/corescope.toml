@@ -1,0 +1,51 @@
+title = "CoreScope"
+kind = "Home"
+about = "Analyses a MeshCore mesh network from the packets its observers hear. It decodes each packet and shows nodes on a live map, the paths packets take, channel messages, signal and the health of repeaters. Charts show traffic, hops and coverage over time, for people who build and look after a regional MeshCore mesh."
+note = "MeshCore observers send it what they hear over MQTT: it has its own MQTT broker at the second port, open to anyone in your network without a password. Point your observers, such as a repeater with an MQTT uplink, at this server and that port. To read from a broker you already have instead, fill in Another MQTT broker. Further settings go into config.json in its folder."
+maker = "Kpa-clawbot"
+licence = "GPL-3.0"
+source = "https://github.com/Kpa-clawbot/CoreScope"
+docs = "https://github.com/Kpa-clawbot/CoreScope/blob/master/DEPLOY.md"
+needs = ["MeshCore observers that report over MQTT."]
+
+[app]
+image = "ghcr.io/kpa-clawbot/corescope:latest"
+web = "http://[IP]:[PORT:3000]/"
+[app.pages]
+project = "https://github.com/Kpa-clawbot/CoreScope"
+[[app.ports]]
+outside = 5052
+inside = 3000
+protocol = "tcp"
+title = "Web page"
+[[app.ports]]
+outside = 1883
+inside = 1883
+protocol = "tcp"
+title = "MQTT for observers"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database and settings"
+advanced = true
+[[app.variables]]
+name = "DISABLE_CADDY"
+value = "true"
+title = "Without its own web proxy"
+advanced = true
+[[app.variables]]
+name = "DISABLE_MOSQUITTO"
+value = "false"
+title = "Without its own MQTT broker (true or false)"
+advanced = true
+[[app.variables]]
+name = "MQTT_BROKER"
+value = ""
+title = "Another MQTT broker"
+help = "Only to read from a broker you already have, such as mqtt://192.168.1.20:1883; then also switch its own broker off."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

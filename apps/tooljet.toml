@@ -1,0 +1,89 @@
+title = "ToolJet"
+kind = "Server"
+about = "Builds internal tools, dashboards and forms by dragging parts onto a page, with little code. It connects to databases, spreadsheets and web services, and has tables, charts, forms and buttons that read and change that data. It also has its own database, workflows and access rights, for teams that want admin panels without writing them by hand."
+note = "It is three containers that belong together: ToolJet, its database and a helper for its built-in tables. The first visit to its page makes the administrator and the first workspace. If you open it by another address than this server's, change Its address."
+maker = "ToolJet"
+licence = "AGPL-3.0"
+source = "https://github.com/ToolJet/ToolJet"
+docs = "https://docs.tooljet.com/docs/setup/docker/"
+help = "https://github.com/ToolJet/ToolJet/discussions"
+needs = ["At least 2 GB of memory."]
+
+[group]
+icons = { postgres = "postgres" }
+project = "https://www.tooljet.com"
+env = '''
+PORT=8293
+DATA={data}
+URL=http://{host}:8293
+PASSWORD={secret}
+LOCKBOX_MASTER_KEY={secret:hex64}
+SECRET_KEY_BASE={secret:hex128}
+PGRST_JWT_SECRET={secret:hex64}
+TZ={zone}
+'''
+compose = '''
+services:
+  tooljet:
+    image: tooljet/tooljet-ce:ce-lts-latest
+    tty: true
+    stdin_open: true
+    command: npm run start:prod
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      TZ: ${TZ}
+      SERVE_CLIENT: "true"
+      PORT: "80"
+      TOOLJET_HOST: ${URL}
+      LOCKBOX_MASTER_KEY: ${LOCKBOX_MASTER_KEY}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      PG_DB: tooljet_production
+      PG_USER: postgres
+      PG_HOST: postgres
+      PG_PASS: ${PASSWORD}
+      TOOLJET_DB: tooljet_db
+      TOOLJET_DB_USER: postgres
+      TOOLJET_DB_HOST: postgres
+      TOOLJET_DB_PASS: ${PASSWORD}
+      PGRST_HOST: postgrest:3000
+      PGRST_JWT_SECRET: ${PGRST_JWT_SECRET}
+      PGRST_DB_URI: postgres://postgres:${PASSWORD}@postgres/tooljet_db
+      CHECK_FOR_UPDATES: "true"
+      DEPLOYMENT_PLATFORM: docker
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  postgres:
+    image: postgres:16
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      TZ: ${TZ}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+  postgrest:
+    image: postgrest/postgrest:v12.0.2
+    environment:
+      PGRST_SERVER_PORT: "3000"
+      PGRST_DB_URI: postgres://postgres:${PASSWORD}@postgres/tooljet_db
+      PGRST_JWT_SECRET: ${PGRST_JWT_SECRET}
+      PGRST_DB_PRE_CONFIG: postgrest.pre_config
+    depends_on:
+      - tooljet
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

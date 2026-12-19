@@ -1,0 +1,94 @@
+title = "AFFiNE"
+kind = "Server"
+about = "One workspace for notes, documents and whiteboards, edited together in real time. A page can switch between a document and an endless canvas, with tables, databases, mind maps and drawings. Its apps for desktop and phones can sync with this server, as a private replacement for Notion and Miro."
+note = "It is four containers that belong together: AFFiNE, a setup step that prepares its database, the database and a cache. The first visit to its page makes the administrator. If you open it by another address than this server's, change Its address."
+maker = "Toeverything"
+licence = "MIT, open core (some paid features are closed)"
+source = "https://github.com/toeverything/AFFiNE"
+docs = "https://docs.affine.pro/self-host-affine"
+help = "https://github.com/toeverything/AFFiNE/discussions"
+needs = ["At least 2 GB of memory."]
+
+[group]
+icons = { database = "postgres", redis = "redis" }
+project = "https://affine.pro"
+env = '''
+PORT=3010
+DATA={data}
+URL=http://{host}:3010
+PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  affine:
+    image: ghcr.io/toeverything/affine:stable
+    ports: ["${PORT}:3010"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3010]/"
+    volumes:
+      - ${DATA}/storage:/root/.affine/storage
+      - ${DATA}/config:/root/.affine/config
+    environment:
+      TZ: ${TZ}
+      REDIS_SERVER_HOST: redis
+      DATABASE_URL: postgresql://affine:${PASSWORD}@database:5432/affine
+      DEPLOYMENT_TYPE: selfhosted
+      AFFINE_SERVER_EXTERNAL_URL: ${URL}
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migration:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  migration:
+    image: ghcr.io/toeverything/affine:stable
+    command: ["sh", "-c", "node ./scripts/self-host-predeploy.js"]
+    volumes:
+      - ${DATA}/storage:/root/.affine/storage
+      - ${DATA}/config:/root/.affine/config
+    environment:
+      TZ: ${TZ}
+      REDIS_SERVER_HOST: redis
+      DATABASE_URL: postgresql://affine:${PASSWORD}@database:5432/affine
+      DEPLOYMENT_TYPE: selfhosted
+      AFFINE_SERVER_EXTERNAL_URL: ${URL}
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: "no"
+  redis:
+    image: redis:7
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  database:
+    image: pgvector/pgvector:pg16
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      TZ: ${TZ}
+      POSTGRES_USER: affine
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: affine
+      POSTGRES_INITDB_ARGS: --data-checksums
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "affine", "-d", "affine"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port. Links and the apps use it."
+kind = "text"

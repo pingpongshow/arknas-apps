@@ -1,0 +1,105 @@
+title = "Twenty"
+kind = "Server"
+about = "A CRM that keeps your contacts, companies and deals, with a quick page that feels like a spreadsheet. You can add your own objects and fields, see deals on boards, and keep notes, tasks and files with each record. It can sync mail and calendars, and has workflows and an API, as an open alternative to Salesforce and HubSpot."
+note = "It is four containers that belong together: Twenty, its worker, a database and a cache. The first visit to its page makes your account and workspace. If you open it by another address than this server's, change Its address."
+maker = "Twenty"
+licence = "AGPL-3.0, open core (some paid features are commercial)"
+source = "https://github.com/twentyhq/twenty"
+docs = "https://docs.twenty.com/developers/self-hosting/docker-compose"
+help = "https://github.com/twentyhq/twenty/discussions"
+needs = ["At least 2 GB of memory."]
+
+[group]
+icons = { db = "postgres", redis = "redis" }
+project = "https://twenty.com"
+env = '''
+PORT=3331
+DATA={data}
+URL=http://{host}:3331
+PASSWORD={secret}
+ENCRYPTION_KEY={secret:base64:32}
+TZ={zone}
+'''
+compose = '''
+services:
+  server:
+    image: twentycrm/twenty:latest
+    stop_grace_period: 120s
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    volumes:
+      - ${DATA}/storage:/app/packages/twenty-server/.local-storage
+    environment:
+      TZ: ${TZ}
+      NODE_PORT: "3000"
+      PG_DATABASE_URL: postgres://twenty:${PASSWORD}@db:5432/twenty
+      SERVER_URL: ${URL}
+      REDIS_URL: redis://redis:6379
+      STORAGE_TYPE: local
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: curl --fail http://localhost:3000/healthz
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  worker:
+    image: twentycrm/twenty:latest
+    command: ["yarn", "worker:prod"]
+    volumes:
+      - ${DATA}/storage:/app/packages/twenty-server/.local-storage
+    environment:
+      TZ: ${TZ}
+      PG_DATABASE_URL: postgres://twenty:${PASSWORD}@db:5432/twenty
+      SERVER_URL: ${URL}
+      REDIS_URL: redis://redis:6379
+      DISABLE_DB_MIGRATIONS: "true"
+      DISABLE_CRON_JOBS_REGISTRATION: "true"
+      STORAGE_TYPE: local
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+      server:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:16
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: twenty
+      POSTGRES_USER: twenty
+      POSTGRES_PASSWORD: ${PASSWORD}
+    healthcheck:
+      test: pg_isready -U twenty -h localhost -d twenty
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  redis:
+    image: redis:8
+    command: ["--maxmemory-policy", "noeviction"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+'''
+
+[owners]
+"storage" = "1000:1000"
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

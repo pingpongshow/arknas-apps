@@ -1,0 +1,58 @@
+title = "ArchiveBox"
+kind = "Files"
+about = "Saves copies of web pages, so they stay readable after they change or disappear. Give it links, bookmarks, browser history or feeds, and it keeps each page as HTML, PDF, a screenshot, its text and any media, in plain files. It is for anyone who wants a private, searchable archive of the parts of the web that matter to them."
+note = "Its page is at /admin/. Sign in as admin with the password shown after it's installed. By default it also asks Archive.org to save each link; switch that off in its settings to keep your archive private."
+maker = "ArchiveBox"
+licence = "MIT"
+source = "https://github.com/ArchiveBox/ArchiveBox"
+docs = "https://github.com/ArchiveBox/ArchiveBox/wiki/Docker"
+help = "https://github.com/ArchiveBox/ArchiveBox/discussions"
+show = ["ADMIN_PASSWORD"]
+
+[app]
+image = "archivebox/archivebox:latest"
+web = "http://[IP]:[PORT:5797]/admin/"
+options = "--shm-size 1g"
+[app.pages]
+project = "https://archivebox.io"
+[[app.ports]]
+outside = 5797
+inside = 5797
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/data"
+title = "Its archive, settings and database"
+help = "Every saved page is kept here, so it grows. A fast disk is best."
+advanced = true
+[[app.variables]]
+name = "ADMIN_USERNAME"
+value = "admin"
+title = "Name of the administrator"
+advanced = true
+[[app.variables]]
+name = "ADMIN_PASSWORD"
+value = "{secret}"
+title = "Password of the administrator"
+secret = true
+[[app.variables]]
+name = "PUBLIC_ADD_VIEW"
+value = "False"
+title = "Anybody may add links (True or False)"
+advanced = true
+[[app.variables]]
+name = "PUID"
+value = "99"
+title = "User"
+advanced = true
+[[app.variables]]
+name = "PGID"
+value = "100"
+title = "Group"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

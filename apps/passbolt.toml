@@ -1,0 +1,98 @@
+title = "Passbolt CE"
+kind = "Server"
+about = "A password manager made for teams, to keep shared passwords safe and share them with the right people. Every secret is encrypted with OpenPGP in the browser, so the server never sees it in plain text. It has folders, groups, rights for each entry, an audit of who did what, and extensions for browsers and apps for phones."
+note = "It is two containers that belong together: Passbolt and its database. It only works with its browser extension, over https: its page uses a certificate of its own, so accept the browser's warning once. After it's installed, the link to make the administrator account is shown; open it in a browser with the extension. Inviting more people needs an e-mail server, set in its settings."
+maker = "Passbolt"
+licence = "AGPL-3.0"
+source = "https://github.com/passbolt/passbolt_api"
+docs = "https://www.passbolt.com/docs/hosting/install/ce/docker/"
+help = "https://community.passbolt.com"
+
+[group]
+icons = { db = "mariadb" }
+project = "https://www.passbolt.com"
+env = '''
+PORT=4433
+DATA={data}
+URL=https://{host}:4433
+PASSWORD={secret}
+ADMIN_EMAIL=
+ADMIN_FIRST=Admin
+ADMIN_LAST=Passbolt
+TZ={zone}
+'''
+compose = '''
+services:
+  passbolt:
+    image: passbolt/passbolt:latest-ce
+    command: ["/usr/bin/wait-for.sh", "-t", "0", "db:3306", "--", "/docker-entrypoint.sh"]
+    ports: ["${PORT}:443"]
+    labels:
+      org.arknas.webui: "https://[IP]:[PORT:443]/"
+    volumes:
+      - ${DATA}/gpg:/etc/passbolt/gpg
+      - ${DATA}/jwt:/etc/passbolt/jwt
+    environment:
+      TZ: ${TZ}
+      APP_FULL_BASE_URL: ${URL}
+      DATASOURCES_DEFAULT_HOST: db
+      DATASOURCES_DEFAULT_USERNAME: passbolt
+      DATASOURCES_DEFAULT_PASSWORD: ${PASSWORD}
+      DATASOURCES_DEFAULT_DATABASE: passbolt
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: mariadb:10.11
+    volumes:
+      - ${DATA}/database:/var/lib/mysql
+    environment:
+      TZ: ${TZ}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: passbolt
+      MARIADB_USER: passbolt
+      MARIADB_PASSWORD: ${PASSWORD}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+'''
+
+[owners]
+"gpg" = "33:33"
+"jwt" = "33:33"
+
+[[setup]]
+title = "Make the administrator"
+service = "passbolt"
+command = ["su", "-m", "-c", "/usr/share/php/passbolt/bin/cake passbolt register_user -u {env:ADMIN_EMAIL} -f {env:ADMIN_FIRST} -l {env:ADMIN_LAST} -r admin", "-s", "/bin/sh", "www-data"]
+wait_port = 80
+wait_path = "/healthcheck/status.json"
+wait_time = 600
+timeout = 300
+show = "Link to make the administrator account"
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with https:// and the port."
+kind = "text"
+
+[[group.asks]]
+name = "ADMIN_EMAIL"
+title = "E-mail of the administrator"
+help = "Your e-mail address; it is the administrator's name."
+kind = "text"
+
+[[group.asks]]
+name = "ADMIN_FIRST"
+title = "First name of the administrator"
+kind = "text"
+
+[[group.asks]]
+name = "ADMIN_LAST"
+title = "Last name of the administrator"
+kind = "text"

@@ -1,0 +1,224 @@
+title = "Plane"
+kind = "Server"
+about = "Plans and tracks the work of a team: tasks, sprints, roadmaps and documents in one place. Work items have states, priorities, labels and owners, and can be shown as lists, boards, calendars, tables or timelines. It also has cycles, modules, pages for notes and views of progress, as an open alternative to Jira and Linear."
+note = "It is thirteen containers that belong together: Plane's pages, its back end with its workers, a setup step, a database, a cache, a message queue, a file store and a proxy in front. The first visit to its page leads you through making the administrator and the first workspace; the instance settings are at /god-mode/. If you open it by another address than this server's, change Its address."
+maker = "Plane Software"
+licence = "AGPL-3.0"
+source = "https://github.com/makeplane/plane"
+docs = "https://developers.plane.so/self-hosting/methods/docker-compose"
+help = "https://github.com/makeplane/plane/discussions"
+needs = ["At least 4 GB of memory."]
+
+[group]
+icons = { plane-db = "postgres", plane-redis = "valkey", plane-mq = "rabbitmq" }
+project = "https://plane.so"
+env = '''
+PORT=8292
+DATA={data}
+URL=http://{host}:8292
+HOST={host}
+PASSWORD={secret}
+MQ_PASSWORD={secret}
+S3_KEY={secret:len20}
+S3_SECRET={secret:len40}
+SECRET_KEY={secret:len50}
+LIVE_SECRET={secret:len32}
+TZ={zone}
+'''
+compose = '''
+x-db-env: &db-env
+  PGHOST: plane-db
+  PGDATABASE: plane
+  POSTGRES_USER: plane
+  POSTGRES_PASSWORD: ${PASSWORD}
+  POSTGRES_DB: plane
+  POSTGRES_PORT: "5432"
+  PGDATA: /var/lib/postgresql/data
+x-redis-env: &redis-env
+  REDIS_HOST: plane-redis
+  REDIS_PORT: "6379"
+  REDIS_URL: redis://plane-redis:6379/
+x-minio-env: &minio-env
+  MINIO_ROOT_USER: ${S3_KEY}
+  MINIO_ROOT_PASSWORD: ${S3_SECRET}
+x-aws-s3-env: &aws-s3-env
+  AWS_REGION: ""
+  AWS_ACCESS_KEY_ID: ${S3_KEY}
+  AWS_SECRET_ACCESS_KEY: ${S3_SECRET}
+  AWS_S3_ENDPOINT_URL: http://plane-minio:9000
+  AWS_S3_BUCKET_NAME: uploads
+x-proxy-env: &proxy-env
+  APP_DOMAIN: ${HOST}
+  FILE_SIZE_LIMIT: "5242880"
+  LISTEN_HTTP_PORT: "80"
+  LISTEN_HTTPS_PORT: "443"
+  BUCKET_NAME: uploads
+  SITE_ADDRESS: ":80"
+  TRUSTED_PROXIES: 0.0.0.0/0
+x-mq-env: &mq-env
+  RABBITMQ_HOST: plane-mq
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_DEFAULT_USER: plane
+  RABBITMQ_DEFAULT_PASS: ${MQ_PASSWORD}
+  RABBITMQ_DEFAULT_VHOST: plane
+  RABBITMQ_VHOST: plane
+x-live-env: &live-env
+  API_BASE_URL: http://api:8000
+  LIVE_SERVER_SECRET_KEY: ${LIVE_SECRET}
+x-app-env: &app-env
+  TZ: ${TZ}
+  WEB_URL: ${URL}
+  DEBUG: "0"
+  CORS_ALLOWED_ORIGINS: ${URL}
+  GUNICORN_WORKERS: "1"
+  USE_MINIO: "1"
+  DATABASE_URL: postgresql://plane:${PASSWORD}@plane-db:5432/plane
+  SECRET_KEY: ${SECRET_KEY}
+  AMQP_URL: amqp://plane:${MQ_PASSWORD}@plane-mq:5672/plane
+  API_KEY_RATE_LIMIT: 60/minute
+  AUTHENTICATION_RATE_LIMIT: 10/minute
+  MINIO_ENDPOINT_SSL: "0"
+  LIVE_SERVER_SECRET_KEY: ${LIVE_SECRET}
+services:
+  web:
+    image: makeplane/plane-frontend:stable
+    environment:
+      WEB_ASSET_RATE_LIMIT: "3000"
+    depends_on:
+      - api
+      - worker
+    restart: unless-stopped
+  space:
+    image: makeplane/plane-space:stable
+    depends_on:
+      - api
+      - worker
+      - web
+    restart: unless-stopped
+  admin:
+    image: makeplane/plane-admin:stable
+    environment:
+      ADMIN_ASSET_RATE_LIMIT: "3000"
+    depends_on:
+      - api
+      - web
+    restart: unless-stopped
+  live:
+    image: makeplane/plane-live:stable
+    stop_grace_period: 30s
+    environment:
+      <<: [*live-env, *redis-env]
+    depends_on:
+      - api
+      - web
+    restart: unless-stopped
+  api:
+    image: makeplane/plane-backend:stable
+    command: ./bin/docker-entrypoint-api.sh
+    environment:
+      <<: [*app-env, *db-env, *redis-env, *minio-env, *aws-s3-env, *proxy-env]
+    depends_on:
+      plane-db:
+        condition: service_healthy
+      plane-redis:
+        condition: service_healthy
+      plane-mq:
+        condition: service_healthy
+      migrator:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  worker:
+    image: makeplane/plane-backend:stable
+    command: ./bin/docker-entrypoint-worker.sh
+    environment:
+      <<: [*app-env, *db-env, *redis-env, *minio-env, *aws-s3-env, *proxy-env]
+    depends_on:
+      - api
+    restart: unless-stopped
+  beat-worker:
+    image: makeplane/plane-backend:stable
+    command: ./bin/docker-entrypoint-beat.sh
+    environment:
+      <<: [*app-env, *db-env, *redis-env, *minio-env, *aws-s3-env, *proxy-env]
+    depends_on:
+      - api
+    restart: unless-stopped
+  migrator:
+    image: makeplane/plane-backend:stable
+    command: ./bin/docker-entrypoint-migrator.sh
+    environment:
+      <<: [*app-env, *db-env, *redis-env, *minio-env, *aws-s3-env, *proxy-env]
+    depends_on:
+      plane-db:
+        condition: service_healthy
+      plane-redis:
+        condition: service_healthy
+    restart: "no"
+  plane-db:
+    image: postgres:15.7-alpine
+    command: postgres -c 'max_connections=1000'
+    environment:
+      <<: *db-env
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U plane -d plane"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+  plane-redis:
+    image: valkey/valkey:7.2.11-alpine
+    volumes:
+      - ${DATA}/redis:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  plane-mq:
+    image: rabbitmq:3.13.6-management-alpine
+    environment:
+      <<: *mq-env
+    volumes:
+      - ${DATA}/rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+  plane-minio:
+    image: docker.io/pgsty/silo:RELEASE.2026-09-16T00-00-00Z
+    command: server /export --console-address ":9090"
+    environment:
+      <<: *minio-env
+    volumes:
+      - ${DATA}/uploads:/export
+    restart: unless-stopped
+  proxy:
+    image: makeplane/plane-proxy:stable
+    ports: ["${PORT}:80"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:80]/"
+    environment:
+      <<: *proxy-env
+    volumes:
+      - ${DATA}/proxy/config:/config
+      - ${DATA}/proxy/data:/data
+    depends_on:
+      - web
+      - api
+      - space
+      - admin
+      - live
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

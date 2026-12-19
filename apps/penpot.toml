@@ -1,0 +1,139 @@
+title = "Penpot"
+kind = "Server"
+about = "Design and prototyping in the browser, for designers and developers working together. It draws interfaces, icons and illustrations with components, shared libraries, flexible layouts and clickable prototypes. Designs are kept in open formats such as SVG and CSS, so developers can inspect them and take the code, as an open alternative to Figma."
+note = "It is seven containers that belong together: Penpot's page, its back end, an exporter, an admin console, a helper for AI tools, a database and a cache. Anyone who can open its page can register, and no e-mails are sent. If you open it by another address than this server's, change Its address."
+maker = "Kaleidos"
+licence = "MPL-2.0"
+source = "https://github.com/penpot/penpot"
+docs = "https://help.penpot.app/technical-guide/getting-started/docker/"
+help = "https://community.penpot.app"
+needs = ["At least 4 GB of memory."]
+
+[group]
+icons = { penpot-postgres = "postgres", penpot-valkey = "valkey" }
+project = "https://penpot.app"
+env = '''
+PORT=9013
+DATA={data}
+URL=http://{host}:9013
+PASSWORD={secret}
+SECRET_KEY={secret:len64}
+FLAGS=disable-email-verification enable-prepl-server disable-secure-session-cookies enable-mcp
+TZ={zone}
+'''
+compose = '''
+services:
+  penpot-frontend:
+    image: penpotapp/frontend:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    volumes:
+      - ${DATA}/assets:/opt/data/assets
+    environment:
+      TZ: ${TZ}
+      PENPOT_FLAGS: ${FLAGS}
+      PENPOT_PUBLIC_URI: ${URL}
+      PENPOT_HTTP_SERVER_MAX_BODY_SIZE: "367001600"
+      PENPOT_HTTP_SERVER_MAX_MULTIPART_BODY_SIZE: "367001600"
+      PENPOT_ADMIN_CONSOLE_URI: http://penpot-admin-console:3000
+    depends_on:
+      - penpot-backend
+      - penpot-admin-console
+      - penpot-mcp
+      - penpot-exporter
+    restart: unless-stopped
+  penpot-backend:
+    image: penpotapp/backend:latest
+    volumes:
+      - ${DATA}/assets:/opt/data/assets
+    environment:
+      TZ: ${TZ}
+      PENPOT_FLAGS: ${FLAGS}
+      PENPOT_PUBLIC_URI: ${URL}
+      PENPOT_HTTP_SERVER_MAX_BODY_SIZE: "367001600"
+      PENPOT_HTTP_SERVER_MAX_MULTIPART_BODY_SIZE: "367001600"
+      PENPOT_SECRET_KEY: ${SECRET_KEY}
+      PENPOT_DATABASE_URI: postgresql://penpot-postgres/penpot
+      PENPOT_DATABASE_USERNAME: penpot
+      PENPOT_DATABASE_PASSWORD: ${PASSWORD}
+      PENPOT_ADMIN_CONSOLE_URI: http://penpot-admin-console:3000
+      PENPOT_REDIS_URI: redis://penpot-valkey/0
+      PENPOT_OBJECTS_STORAGE_BACKEND: fs
+      PENPOT_OBJECTS_STORAGE_FS_DIRECTORY: /opt/data/assets
+      PENPOT_TELEMETRY_ENABLED: "false"
+    depends_on:
+      penpot-postgres:
+        condition: service_healthy
+      penpot-valkey:
+        condition: service_healthy
+    restart: unless-stopped
+  penpot-admin-console:
+    image: penpotapp/admin-console:latest
+    environment:
+      TZ: ${TZ}
+      PENPOT_PUBLIC_URI: ${URL}
+      PENPOT_SECRET_KEY: ${SECRET_KEY}
+      PENPOT_DATABASE_URI: postgresql://penpot-postgres/penpot
+      PENPOT_DATABASE_USERNAME: penpot
+      PENPOT_DATABASE_PASSWORD: ${PASSWORD}
+      PENPOT_INTERNAL_URI: http://penpot-frontend:8080
+    depends_on:
+      penpot-postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  penpot-mcp:
+    image: penpotapp/mcp:latest
+    restart: unless-stopped
+  penpot-exporter:
+    image: penpotapp/exporter:latest
+    environment:
+      TZ: ${TZ}
+      PENPOT_FLAGS: ${FLAGS}
+      PENPOT_SECRET_KEY: ${SECRET_KEY}
+      PENPOT_PUBLIC_URI: ${URL}
+      PENPOT_INTERNAL_URI: http://penpot-frontend:8080
+      PENPOT_REDIS_URI: redis://penpot-valkey/0
+    depends_on:
+      penpot-valkey:
+        condition: service_healthy
+    restart: unless-stopped
+  penpot-postgres:
+    image: postgres:15
+    stop_signal: SIGINT
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      TZ: ${TZ}
+      POSTGRES_INITDB_ARGS: --data-checksums
+      POSTGRES_DB: penpot
+      POSTGRES_USER: penpot
+      POSTGRES_PASSWORD: ${PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U penpot"]
+      interval: 5s
+      timeout: 10s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+  penpot-valkey:
+    image: valkey/valkey:8.1
+    environment:
+      VALKEY_EXTRA_FLAGS: --maxmemory 128mb --maxmemory-policy volatile-lfu
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 3s
+    restart: unless-stopped
+'''
+
+[owners]
+"assets" = "1001:1001"
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

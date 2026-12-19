@@ -276,6 +276,8 @@ their makers and have licences of their own.
 The pictures come from [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons), under
 the Apache License 2.0 (see `LICENSES/Apache-2.0.txt`), made smaller: 256 × 256, clear behind
 them. `marquee.png` comes from [Marquee](https://github.com/pingpongshow/marquee) itself.
+`twenty.png`, `appsmith.png`, `potato-mesh.png`, `remoteterm-meshcore.png`, `corescope.png` and
+`meshcore-bot.png` come from the repositories of those programs.
 `ollama.png`, `nzbhydra2.png`, `vaultwarden.png`, `ghost.png`, `jackett.png`,
 `kong.png`, `victoriametrics.png`, `medusa.png`,
 `github-runner.png`, `synapse.png`, `wallabag.png`, `miniflux.png`, `xwiki.png`,
@@ -298,7 +300,7 @@ them. `marquee.png` comes from [Marquee](https://github.com/pingpongshow/marquee
 `tubesync.png`,
 `wifi-card.png`,
 `scratch-map.png`, `calligra.png`,
-`nightscout-librelink-up.png`, `versitygw.png`, `textpod.png`, `corvus.png`, `lore-server.png`, `llama-cpp.png`, `llama-cpp-cuda.png`, `wondermoney.png`, `whisperlivekit.png`, `hermes-agent.png`, `ngrok.png`, `cups.png`, `ryot.png`, `koillection.png`, `onedev.png`, `slash.png`, `adbtuner.png`, `domain-watchdog.png`, `ferretdb.png`, `mail-archiver.png`, `gameyfin.png`, `whisper-secrets.png`, `ergo.png`, `borgmatic.png`, `radiance.png`, `thunderhub.png`, `prusa-connect.png`, `pirarara-ai.png`, `karakeep.png`, `tika.png`, `cops.png`, `chirpstack-gateway-bridge.png`, `magicmirror.png`, `miniserve.png`, `retroarch.png` and `kikiri-tts-german-wyoming.png` got a white square behind them, so that they
+`nightscout-librelink-up.png`, `versitygw.png`, `textpod.png`, `corvus.png`, `lore-server.png`, `llama-cpp.png`, `llama-cpp-cuda.png`, `wondermoney.png`, `whisperlivekit.png`, `hermes-agent.png`, `ngrok.png`, `cups.png`, `ryot.png`, `koillection.png`, `onedev.png`, `slash.png`, `adbtuner.png`, `domain-watchdog.png`, `ferretdb.png`, `mail-archiver.png`, `gameyfin.png`, `whisper-secrets.png`, `ergo.png`, `borgmatic.png`, `radiance.png`, `thunderhub.png`, `prusa-connect.png`, `pirarara-ai.png`, `karakeep.png`, `tika.png`, `cops.png`, `chirpstack-gateway-bridge.png`, `magicmirror.png`, `miniserve.png`, `retroarch.png`, `kikiri-tts-german-wyoming.png`, `affine.png`, `penpot.png`, `plane.png` and `woodpecker.png` got a white square behind them, so that they
 can be seen on dark pages. Names and logos belong to the projects they stand for, and only say which program
 is meant.
 Pictures that show only a letter or two on a coloured square were made for this list.

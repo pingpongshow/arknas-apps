@@ -1,0 +1,129 @@
+title = "Outline"
+kind = "Server"
+about = "A knowledge base and wiki for teams, with fast pages edited together in real time. Documents sit in collections, link to each other and can be found by full-text search, with comments, history and public sharing. Its editor understands Markdown, so writing stays quick for anyone who likes the keyboard."
+note = "It is three containers that belong together: Outline, its database and a cache. It has no passwords of its own: people sign in through an outside sign-in service that speaks OpenID Connect, such as Authentik, Authelia, Keycloak or Pocket ID. Make an app there with the address /auth/oidc.callback below Its address, and fill in the sign-in values when you install it. Its licence, the BSL 1.1, lets you run it for yourself and your team, but it is source-available, not open source."
+maker = "General Outline"
+licence = "BUSL-1.1 (source-available)"
+source = "https://github.com/outline/outline"
+docs = "https://docs.getoutline.com/s/hosting"
+help = "https://github.com/outline/outline/discussions"
+needs = ["A sign-in service that speaks OpenID Connect."]
+
+[group]
+icons = { database = "postgres", redis = "redis" }
+project = "https://www.getoutline.com"
+env = '''
+PORT=3330
+DATA={data}
+URL=http://{host}:3330
+PASSWORD={secret}
+SECRET_KEY={secret:hex64}
+UTILS_SECRET={secret:hex64}
+OIDC_CLIENT_ID=
+OIDC_CLIENT_SECRET=
+OIDC_AUTH_URI=
+OIDC_TOKEN_URI=
+OIDC_USERINFO_URI=
+TZ={zone}
+'''
+compose = '''
+services:
+  outline:
+    image: outlinewiki/outline:latest
+    ports: ["${PORT}:3000"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:3000]/"
+    volumes:
+      - ${DATA}/storage:/var/lib/outline/data
+    environment:
+      TZ: ${TZ}
+      NODE_ENV: production
+      URL: ${URL}
+      PORT: "3000"
+      SECRET_KEY: ${SECRET_KEY}
+      UTILS_SECRET: ${UTILS_SECRET}
+      DATABASE_URL: postgres://outline:${PASSWORD}@database:5432/outline
+      PGSSLMODE: disable
+      REDIS_URL: redis://redis:6379
+      FILE_STORAGE: local
+      FILE_STORAGE_LOCAL_ROOT_DIR: /var/lib/outline/data
+      FORCE_HTTPS: "false"
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
+      OIDC_AUTH_URI: ${OIDC_AUTH_URI}
+      OIDC_TOKEN_URI: ${OIDC_TOKEN_URI}
+      OIDC_USERINFO_URI: ${OIDC_USERINFO_URI}
+      OIDC_USERNAME_CLAIM: preferred_username
+      OIDC_DISPLAY_NAME: OpenID Connect
+      OIDC_SCOPES: openid profile email
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+  database:
+    image: postgres:16
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: outline
+      POSTGRES_USER: outline
+      POSTGRES_PASSWORD: ${PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U outline -d outline"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+  redis:
+    image: redis:7
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+'''
+
+[owners]
+"storage" = "1001:1001"
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port. The sign-in service sends people back to it."
+kind = "text"
+
+[[group.asks]]
+name = "OIDC_CLIENT_ID"
+title = "Sign-in: client ID"
+help = "From the app you made for Outline in your sign-in service."
+kind = "text"
+optional = true
+
+[[group.asks]]
+name = "OIDC_CLIENT_SECRET"
+title = "Sign-in: client secret"
+kind = "secret"
+optional = true
+
+[[group.asks]]
+name = "OIDC_AUTH_URI"
+title = "Sign-in: authorization address"
+help = "Such as https://auth.example.org/application/o/authorize/"
+kind = "text"
+optional = true
+
+[[group.asks]]
+name = "OIDC_TOKEN_URI"
+title = "Sign-in: token address"
+kind = "text"
+optional = true
+
+[[group.asks]]
+name = "OIDC_USERINFO_URI"
+title = "Sign-in: user info address"
+kind = "text"
+optional = true

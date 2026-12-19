@@ -1,0 +1,74 @@
+title = "Etherpad"
+kind = "Server"
+about = "Lets several people write the same text at once in the browser, and see each other type. Each author has a colour, and a time slider plays back how a pad grew. Pads can be shared by link, exported to Word, PDF or HTML, and extended with many plugins, such as comments, headings and tables."
+note = "It is two containers that belong together: Etherpad and its database. Anyone who can open its page can make and edit pads. Its admin page is at /admin, with the name admin and the password shown after it's installed."
+maker = "The Etherpad Foundation"
+licence = "Apache-2.0"
+source = "https://github.com/ether/etherpad-lite"
+docs = "https://docs.etherpad.org"
+help = "https://github.com/ether/etherpad-lite/discussions"
+show = ["ADMIN_PASSWORD"]
+
+[group]
+icons = { postgres = "postgres" }
+project = "https://etherpad.org"
+env = '''
+PORT=9001
+DATA={data}
+PASSWORD={secret}
+ADMIN_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  app:
+    image: etherpad/etherpad:latest
+    user: "5001:0"
+    tty: true
+    stdin_open: true
+    ports: ["${PORT}:9001"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:9001]/"
+    volumes:
+      - ${DATA}/plugins:/opt/etherpad-lite/src/plugin_packages
+      - ${DATA}/var:/opt/etherpad-lite/var
+    environment:
+      TZ: ${TZ}
+      NODE_ENV: production
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DB_CHARSET: utf8mb4
+      DB_HOST: postgres
+      DB_NAME: etherpad
+      DB_PASS: ${PASSWORD}
+      DB_PORT: "5432"
+      DB_TYPE: postgres
+      DB_USER: etherpad
+      DEFAULT_PAD_TEXT: " "
+      DISABLE_IP_LOGGING: "false"
+      SOFFICE: "null"
+      TRUST_PROXY: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  postgres:
+    image: postgres:15-alpine
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      TZ: ${TZ}
+      POSTGRES_DB: etherpad
+      POSTGRES_USER: etherpad
+      POSTGRES_PASSWORD: ${PASSWORD}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U etherpad -d etherpad"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+'''
+
+[owners]
+"plugins" = "5001:0"
+"var" = "5001:0"

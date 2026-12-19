@@ -1,0 +1,62 @@
+title = "Remote Terminal for MeshCore"
+kind = "Home"
+about = "Runs a MeshCore companion radio from the browser, so it can stay on the server while you chat from anywhere at home. It keeps all contacts, channels and messages in its own database, shows a map and the paths packets take, and can manage repeaters. It also has web push notices, an API and optional bots."
+note = "It takes full charge of the radio: contacts and channels are kept here, not on the radio. It reaches the radio over the network at Radio address and port 5000. For a radio on USB instead, leave Radio address empty and add its device, such as /dev/ttyUSB0 or /dev/ttyACM0, to the container in Docker. Sign in with the name admin and the password shown after it's installed. Its makers say it is for trusted networks only. Its bots, which run Python code, are off."
+maker = "Jack Kingsman"
+licence = "MIT"
+source = "https://github.com/jkingsman/Remote-Terminal-for-MeshCore"
+docs = "https://github.com/jkingsman/Remote-Terminal-for-MeshCore#readme"
+needs = ["A MeshCore companion radio reachable over the network."]
+show = ["MESHCORE_BASIC_AUTH_PASSWORD"]
+
+[app]
+image = "jkingsman/remoteterm-meshcore:latest"
+web = "http://[IP]:[PORT:8000]/"
+[app.pages]
+project = "https://github.com/jkingsman/Remote-Terminal-for-MeshCore"
+[[app.ports]]
+outside = 3336
+inside = 8000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/app/data"
+title = "Its database"
+advanced = true
+[[app.variables]]
+name = "MESHCORE_DATABASE_PATH"
+value = "data/meshcore.db"
+title = "Database file"
+advanced = true
+[[app.variables]]
+name = "MESHCORE_TCP_HOST"
+value = ""
+title = "Radio address"
+help = "The network address of the MeshCore radio, such as 192.168.1.50. Leave empty for a radio on USB."
+[[app.variables]]
+name = "MESHCORE_TCP_PORT"
+value = "5000"
+title = "Radio port"
+advanced = true
+[[app.variables]]
+name = "MESHCORE_BASIC_AUTH_USERNAME"
+value = "admin"
+title = "Name to sign in"
+advanced = true
+[[app.variables]]
+name = "MESHCORE_BASIC_AUTH_PASSWORD"
+value = "{secret}"
+title = "Password to sign in"
+secret = true
+[[app.variables]]
+name = "MESHCORE_DISABLE_BOTS"
+value = "true"
+title = "Bots off (true or false)"
+help = "Bots run Python code; anyone who can open its page could run code with them."
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

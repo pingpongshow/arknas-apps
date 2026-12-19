@@ -1,0 +1,50 @@
+title = "Meshing Around"
+kind = "Home"
+about = "A feature-rich bot for Meshtastic mesh networks that answers messages sent to it over the radio. It has a bulletin board, mail between nodes, weather and emergency alerts, tide, sun and moon, games, check-ins and a store-and-forward of missed messages. Each feature is switched on in its settings, for groups that want a helpful node on their mesh."
+note = "It has no page of its own. It reaches a Meshtastic radio over the network at Radio address, port 4403. Its settings are in config.ini in its folder: turn features on there, then restart it. For a radio on USB instead, add its device, such as /dev/ttyACM0, to the container in Docker and set type = serial and port in the [interface] part of that file. Some features fetch data from outside services, such as weather and alerts."
+maker = "SpudGunMan"
+licence = "GPL-3.0"
+source = "https://github.com/SpudGunMan/meshing-around"
+docs = "https://github.com/SpudGunMan/meshing-around#readme"
+needs = ["A Meshtastic radio reachable over the network."]
+
+[app]
+image = "ghcr.io/spudgunman/meshing-around:latest"
+[app.pages]
+project = "https://github.com/SpudGunMan/meshing-around"
+[[app.folders]]
+outside = "{data}/config.ini"
+inside = "/app/config.ini"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = "{data}/data"
+inside = "/app/data"
+title = "Its data"
+advanced = true
+[[app.variables]]
+name = "RADIO_HOST"
+value = ""
+title = "Radio address"
+help = "The network address of the Meshtastic radio, such as 192.168.1.50."
+required = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.ini"
+text = """
+[interface]
+type = tcp
+hostname = {env:RADIO_HOST}
+
+[interface2]
+enabled = False
+
+[general]
+respond_by_dm_only = True
+defaultChannel = 0
+"""

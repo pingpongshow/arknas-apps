@@ -1,0 +1,106 @@
+title = "MeshCore Bot"
+kind = "Home"
+about = "A bot for MeshCore mesh radio networks that answers commands sent on channels or as direct messages. It replies to test and ping, tells the weather, sun, moon and solar conditions, finds paths and repeaters, and can greet new nodes and send scheduled messages. Its many commands can each be turned on or off, for groups that run a shared mesh."
+note = "It has no page of its own. It reaches a MeshCore companion radio over the network at Radio address and port 5000. Its settings are in config/config.ini in its folder: choose channels, commands and your location there, then restart it. For a radio on USB instead, add its device, such as /dev/ttyUSB0, to the container in Docker and set connection_type = serial and serial_port in that file. Some commands fetch data from outside services, such as weather."
+maker = "agessaman"
+licence = "MIT"
+source = "https://github.com/agessaman/meshcore-bot"
+docs = "https://github.com/agessaman/meshcore-bot/blob/main/docs/docker.md"
+needs = ["A MeshCore companion radio reachable over the network."]
+
+[app]
+image = "ghcr.io/agessaman/meshcore-bot:latest"
+[app.pages]
+project = "https://github.com/agessaman/meshcore-bot"
+[[app.folders]]
+outside = "{data}/config"
+inside = "/data/config"
+title = "Its settings"
+advanced = true
+[[app.folders]]
+outside = "{data}/databases"
+inside = "/data/databases"
+title = "Its database"
+advanced = true
+[[app.folders]]
+outside = "{data}/logs"
+inside = "/data/logs"
+title = "Logs"
+advanced = true
+[[app.folders]]
+outside = "{data}/backups"
+inside = "/data/backups"
+title = "Backups"
+advanced = true
+[[app.variables]]
+name = "RADIO_HOST"
+value = ""
+title = "Radio address"
+help = "The network address of the MeshCore companion radio, such as 192.168.1.50."
+required = true
+[[app.variables]]
+name = "RADIO_PORT"
+value = "5000"
+title = "Radio port"
+advanced = true
+[[app.variables]]
+name = "BOT_NAME"
+value = "MeshCoreBot"
+title = "Name of the bot"
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config/config.ini"
+owner = "1000:1000"
+text = """
+[Connection]
+connection_type = tcp
+hostname = {env:RADIO_HOST}
+tcp_port = {env:RADIO_PORT}
+timeout = 30
+
+[Bot]
+bot_name = {env:BOT_NAME}
+enabled = true
+db_path = /data/databases/meshcore_bot.db
+rate_limit_seconds = 10
+bot_tx_rate_limit_seconds = 1.0
+per_user_rate_limit_seconds = 30
+per_user_rate_limit_enabled = true
+
+[Admin]
+enabled = false
+
+[Channels]
+monitor_channels = general,test
+respond_to_dms = true
+max_response_hops = 7
+
+[Banned_Users]
+banned_users =
+
+[Admin_ACL]
+admin_pubkeys =
+
+[Keywords]
+ping = "Pong!"
+help = "Bot Help: test (or t), ping, version, help, hello, cmd, wx, sun, moon, solar, path, dice, roll, stats | More: 'help <command>'"
+
+[Logging]
+log_level = INFO
+log_file = /data/logs/meshcore_bot.log
+
+[Web_Viewer]
+enabled = false
+db_path = /data/databases/meshcore_bot.db
+"""
+
+[owners]
+"config" = "1000:1000"
+"databases" = "1000:1000"
+"logs" = "1000:1000"
+"backups" = "1000:1000"

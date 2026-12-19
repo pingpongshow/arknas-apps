@@ -1,0 +1,76 @@
+title = "Infisical"
+kind = "Server"
+about = "Keeps the secrets of your programs in one place: passwords, API keys, certificates and settings for each project and stage. Programs, scripts and containers fetch them through its command line, SDKs or API instead of keeping them in files. It has versions, rights for each person and machine, audit logs and secret rotation, for developers and homelabs alike."
+note = "It is three containers that belong together: Infisical, its database and a cache. The first visit to its page makes the administrator. Keep a copy of its folder: without the encryption key in its settings, the secrets can't be read. Some features, such as single sign-on and longer audit logs, are paid. If you open it by another address than this server's, change Its address."
+maker = "Infisical"
+licence = "MIT, open core (paid features under ee/ are commercial)"
+source = "https://github.com/Infisical/infisical"
+docs = "https://infisical.com/docs/self-hosting/deployment-options/docker-compose"
+help = "https://infisical.com/slack"
+
+[group]
+icons = { db = "postgres", redis = "redis" }
+project = "https://infisical.com"
+env = '''
+PORT=6681
+DATA={data}
+URL=http://{host}:6681
+PASSWORD={secret}
+ENCRYPTION_KEY={secret:hex32}
+AUTH_SECRET={secret:base64:32}
+TZ={zone}
+'''
+compose = '''
+services:
+  backend:
+    image: infisical/infisical:latest
+    ports: ["${PORT}:8080"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:8080]/"
+    environment:
+      TZ: ${TZ}
+      NODE_ENV: production
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      AUTH_SECRET: ${AUTH_SECRET}
+      DB_CONNECTION_URI: postgres://infisical:${PASSWORD}@db:5432/infisical
+      REDIS_URL: redis://redis:6379
+      SITE_URL: ${URL}
+      TELEMETRY_ENABLED: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+  redis:
+    image: redis:7
+    volumes:
+      - ${DATA}/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  db:
+    image: postgres:14-alpine
+    volumes:
+      - ${DATA}/database:/var/lib/postgresql/data
+    environment:
+      TZ: ${TZ}
+      POSTGRES_USER: infisical
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_DB: infisical
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U infisical && psql -U infisical --list"]
+      interval: 5s
+      timeout: 10s
+      retries: 10
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address you open it by, with http:// and the port."
+kind = "text"

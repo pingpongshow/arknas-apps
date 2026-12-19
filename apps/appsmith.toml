@@ -1,0 +1,31 @@
+title = "Appsmith"
+kind = "Server"
+about = "Builds internal tools such as admin panels, dashboards and forms, by dragging widgets onto a page and wiring them to your data. It connects to databases, spreadsheets and any web API, and JavaScript can be written wherever logic is needed. Apps can be kept in Git and shared with users and roles, for teams that want their own tools quickly."
+note = "The first visit to its page makes the administrator. It keeps its own database inside its folder, and needs a few minutes to start the first time."
+maker = "Appsmith"
+licence = "Apache-2.0"
+source = "https://github.com/appsmithorg/appsmith"
+docs = "https://docs.appsmith.com/getting-started/setup/installation-guides/docker"
+help = "https://community.appsmith.com"
+needs = ["At least 4 GB of memory."]
+
+[app]
+image = "appsmith/appsmith-ce:release"
+web = "http://[IP]:[PORT:80]/"
+[app.pages]
+project = "https://www.appsmith.com"
+[[app.ports]]
+outside = 8294
+inside = 80
+protocol = "tcp"
+title = "Web page, instead of 80"
+[[app.folders]]
+outside = "{data}"
+inside = "/appsmith-stacks"
+title = "Its own settings, database and apps"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

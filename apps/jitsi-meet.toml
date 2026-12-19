@@ -1,0 +1,109 @@
+title = "Jitsi Meet"
+kind = "Server"
+about = "Video meetings in the browser, with no accounts and nothing to install. Anyone with the link joins a room, and can share a screen, chat, raise a hand and blur the background. Its apps for phones and desktops work with your own server too, as a private alternative to Zoom and Google Meet."
+note = "It is four containers that belong together: the web page, the chat server, the meeting director and the video bridge. Browsers only give a page the camera and microphone over https, so its page uses a certificate of its own: accept the browser's warning once. Video goes over UDP port 10000. People outside your home can only join if they can reach this server, for example through its VPN; Its address and Addresses for video then have to hold an address they can reach. Anyone who can open its page can start a meeting."
+maker = "8x8"
+licence = "Apache-2.0"
+source = "https://github.com/jitsi/docker-jitsi-meet"
+docs = "https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker"
+help = "https://community.jitsi.org"
+
+[group]
+project = "https://jitsi.org/jitsi-meet/"
+env = '''
+PORT=8295
+JVB_PORT=10000
+DATA={data}
+URL=https://{host}:8295
+ADVERTISE={host}
+JICOFO_PASSWORD={secret}
+JVB_PASSWORD={secret}
+TZ={zone}
+'''
+compose = '''
+services:
+  web:
+    image: jitsi/web:stable
+    read_only: true
+    tmpfs:
+      - /run:size=16M,mode=1750,exec
+      - /tmp:size=16M,mode=1777,noexec
+    ports: ["${PORT}:8443"]
+    labels:
+      org.arknas.webui: "https://[IP]:[PORT:8443]/"
+    volumes:
+      - ${DATA}/web:/config
+      - ${DATA}/storage/web:/storage
+    environment:
+      TZ: ${TZ}
+      PUBLIC_URL: ${URL}
+      XMPP_BOSH_URL_BASE: http://prosody:5280
+      ENABLE_LETSENCRYPT: "0"
+      ENABLE_HTTP_REDIRECT: "0"
+    depends_on:
+      - jvb
+    restart: unless-stopped
+  prosody:
+    image: jitsi/prosody:stable
+    read_only: true
+    tmpfs:
+      - /run:size=16M,mode=1750,exec
+      - /tmp:size=16M,mode=1777,noexec
+    volumes:
+      - ${DATA}/prosody/config:/config
+      - ${DATA}/prosody/prosody-plugins-custom:/prosody-plugins-custom
+      - ${DATA}/storage/prosody:/var/lib/prosody
+    environment:
+      TZ: ${TZ}
+      PUBLIC_URL: ${URL}
+      XMPP_SERVER: prosody
+      JICOFO_AUTH_PASSWORD: ${JICOFO_PASSWORD}
+      JVB_AUTH_PASSWORD: ${JVB_PASSWORD}
+    restart: unless-stopped
+  jicofo:
+    image: jitsi/jicofo:stable
+    read_only: true
+    tmpfs:
+      - /run:size=32M,mode=1750,exec
+      - /tmp:size=16M,mode=1777,noexec
+    volumes:
+      - ${DATA}/jicofo:/config
+    environment:
+      TZ: ${TZ}
+      XMPP_SERVER: prosody
+      JICOFO_AUTH_PASSWORD: ${JICOFO_PASSWORD}
+    depends_on:
+      - prosody
+    restart: unless-stopped
+  jvb:
+    image: jitsi/jvb:stable
+    read_only: true
+    tmpfs:
+      - /run:size=32M,mode=1750,exec
+      - /tmp:size=16M,mode=1777,noexec
+    ports: ["${JVB_PORT}:${JVB_PORT}/udp"]
+    volumes:
+      - ${DATA}/jvb:/config
+    environment:
+      TZ: ${TZ}
+      PUBLIC_URL: ${URL}
+      XMPP_SERVER: prosody
+      JVB_PORT: ${JVB_PORT}
+      JVB_ADVERTISE_IPS: ${ADVERTISE}
+      JVB_AUTH_PASSWORD: ${JVB_PASSWORD}
+    depends_on:
+      - prosody
+    restart: unless-stopped
+'''
+
+[[group.asks]]
+name = "URL"
+title = "Its address"
+help = "The address people open it by, with https:// and the port. Use an address that everybody in the meetings can reach."
+kind = "text"
+
+[[group.asks]]
+name = "ADVERTISE"
+title = "Addresses for video"
+help = "The addresses where phones and browsers send video, with commas between them: this server's address, and any other address by which people reach it."
+kind = "text"

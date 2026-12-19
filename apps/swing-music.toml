@@ -1,0 +1,42 @@
+title = "Swing Music"
+kind = "Media"
+about = "Plays your own music collection in a polished player in the browser and on phones. It sorts songs into albums, artists and folders, groups versions of the same album, and makes mixes and daily playlists from what you listen to. It supports several users and has apps for Android."
+note = "Sign in as admin with the password admin, and change it at once under Settings. A few extra features are paid; the player itself is free."
+maker = "Swing Music"
+licence = "AGPL-3.0"
+source = "https://github.com/swingmx/swingmusic"
+docs = "https://swingmx.com/guide/introduction"
+needs = ["A folder with music."]
+
+[app]
+image = "ghcr.io/swingmx/swingmusic:latest"
+web = "http://[IP]:[PORT:1970]/"
+[app.pages]
+project = "https://swingmx.com"
+[[app.ports]]
+outside = 1970
+inside = 1970
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}"
+inside = "/config"
+title = "Its own settings and database"
+advanced = true
+[[app.folders]]
+outside = ""
+inside = "/music"
+title = "Music"
+help = "It only reads it."
+read_only = true
+required = true
+[[app.variables]]
+name = "SWINGMUSIC_PORT"
+value = "1970"
+title = "Port inside the container"
+advanced = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true

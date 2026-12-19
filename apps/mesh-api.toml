@@ -1,0 +1,94 @@
+title = "MESH-API"
+kind = "Home"
+about = "Connects Meshtastic and MeshCore mesh radios to AI chat services and other online services. People on the mesh can ask an AI questions by radio, and messages can be passed on to and from Discord, Home Assistant, e-mail, text messages and webhooks. A web dashboard shows the nodes and messages, and lets you send messages and change its settings."
+note = "It sends messages from the mesh to outside AI and API services that you set up, such as OpenAI, Claude, Gemini or Discord: what people send over the radio then leaves your home, and those services may charge for it. A local AI, such as Ollama on this server, keeps it at home. It reaches a Meshtastic radio over the network at Radio address, port 4403; MeshCore radios and the AI are set up on its dashboard under Config. For a radio on USB instead, add its device, such as /dev/ttyUSB0, to the container in Docker and choose it there. Sign in with the name admin and the password shown after it's installed."
+maker = "mr-tbot"
+licence = "GPL-3.0"
+source = "https://github.com/mr-tbot/mesh-api"
+docs = "https://github.com/mr-tbot/mesh-api#readme"
+needs = ["A Meshtastic or MeshCore radio reachable over the network."]
+show = ["WEB_PASSWORD"]
+
+[app]
+image = "mrtbot/mesh-api:latest"
+web = "http://[IP]:[PORT:5000]/dashboard"
+[app.pages]
+project = "https://github.com/mr-tbot/mesh-api"
+[[app.ports]]
+outside = 5053
+inside = 5000
+protocol = "tcp"
+title = "Web page"
+[[app.folders]]
+outside = "{data}/config.json"
+inside = "/app/config.json"
+title = "Settings file"
+advanced = true
+[[app.folders]]
+outside = "{data}/messages_archive.json"
+inside = "/app/messages_archive.json"
+title = "Message archive"
+advanced = true
+[[app.folders]]
+outside = "{data}/extensions"
+inside = "/app/extensions"
+title = "Extensions and their settings"
+advanced = true
+[[app.variables]]
+name = "RADIO_HOST"
+value = ""
+title = "Radio address"
+help = "The network address of the Meshtastic radio, such as 192.168.1.50."
+required = true
+[[app.variables]]
+name = "WEB_PASSWORD"
+value = "{secret}"
+title = "Password of its dashboard"
+secret = true
+[[app.variables]]
+name = "TZ"
+value = "{zone}"
+title = "Time zone"
+advanced = true
+
+[[files]]
+path = "config.json"
+mode = "0600"
+text = """
+{
+  "debug": false,
+  "use_mesh_interface": false,
+  "use_wifi": true,
+  "wifi_host": "{env:RADIO_HOST}",
+  "wifi_port": 4403,
+  "use_bluetooth": false,
+  "extensions_path": "./extensions",
+  "meshtastic_enabled": true,
+  "default_send_network": "auto",
+  "meshcore": { "enabled": false },
+  "mcp": { "enabled": false },
+  "webui": {
+    "host": "0.0.0.0",
+    "auth": {
+      "enabled": true,
+      "username": "admin",
+      "password": "{hash:pbkdf2:WEB_PASSWORD}",
+      "protect_api": true
+    },
+    "redact_secrets": true
+  },
+  "firmware": { "auto_check": true, "allow_flashing": false, "auto_update": false },
+  "channel_agents": {},
+  "ai_command": "",
+  "ai_respond_on_longfast": false,
+  "respond_to_mqtt_messages": false,
+  "reply_in_channels": true,
+  "reply_in_directs": true,
+  "enable_twilio": false,
+  "enable_smtp": false
+}
+"""
+
+[[files]]
+path = "messages_archive.json"
+text = "[]"
