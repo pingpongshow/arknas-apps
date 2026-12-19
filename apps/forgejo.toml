@@ -1,7 +1,7 @@
 title = "Forgejo"
 kind = "Server"
 about = "Keeps Git repositories, with issues, pull requests, wikis, packages, Actions and a web page: a community-run forge, like a small GitHub of your own. It is light enough for a home server and can mirror repositories from other sites. Good for keeping your code, scripts and configs under version control at home."
-note = "The first visit to its page sets it up. SQLite is enough for a home. Major versions (17 to 18) need a manual upgrade step, so the image follows version 17."
+note = "The first visit to its page sets it up: there, give the server's address with the outside web port as the base URL, and the outside SSH port (222). SQLite is enough for a home. Major versions (17 to 18) need a manual upgrade step, so the image follows version 17."
 maker = "Forgejo"
 licence = "GPL-3.0"
 source = "https://codeberg.org/forgejo/forgejo"
@@ -36,6 +36,11 @@ advanced = true
 name = "USER_GID"
 value = "100"
 title = "Group of its files"
+advanced = true
+[[app.variables]]
+name = "FORGEJO__server__HTTP_PORT"
+value = "3000"
+title = "Its web port inside the container"
 advanced = true
 [[app.variables]]
 name = "TZ"
