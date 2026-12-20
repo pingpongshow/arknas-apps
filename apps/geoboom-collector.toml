@@ -4,8 +4,8 @@ about = "Gathers the readings of your GeoBoom stations and locates earthquakes, 
 note = "Stations are the GeoBoom Raspberry Pi HAT. Point them at this server's address and port. Set an enrolment code so that only your stations can register, and a view token to keep the page and its data private. Forwarding to a worldwide aggregator stays off until you join one on its page. By default it fetches public quake, volcano, lightning, buoy and wave data; each can be switched off. Keep the network code XX unless you have a real one from the FDSN."
 maker = "GeoBoom"
 licence = "All rights reserved"
-source = "https://github.com/pingpongshow/geoboom"
-docs = "https://github.com/pingpongshow/geoboom/tree/main/server"
+source = "https://github.com/pingpongshow/geoboom-releases"
+docs = "https://github.com/pingpongshow/geoboom-releases/tree/main/docs/collector"
 
 [app]
 image = "ghcr.io/pingpongshow/geoboom-collector:latest"
