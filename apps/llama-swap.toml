@@ -1,7 +1,7 @@
 title = "llama-swap (Nvidia)"
 kind = "Server"
 about = "One OpenAI-compatible address for many local models: starts the right llama.cpp server for each request and swaps models in and out of the graphics card, with a page of models, logs and activity. It also works with other model servers such as vLLM and stable-diffusion.cpp. Chat apps and tools see a single list of models and never need to know which one is loaded."
-note = "Needs an Nvidia card and the Nvidia driver plugin. It starts with two small example models that download at first use; list your own models and their commands in config.yaml in its config folder (it reloads by itself)."
+note = "Needs a graphics card. It starts with two small example models that download at first use; list your own models and their commands in config.yaml in its config folder (it reloads by itself)."
 maker = "mostlygeek"
 licence = "MIT"
 source = "https://github.com/mostlygeek/llama-swap"

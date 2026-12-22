@@ -1,7 +1,7 @@
 title = "LocalAI"
 kind = "Server"
 about = "Runs language, picture and speech models on your own server, with an interface like OpenAI's and a page to add models. It handles chat, image making, speech to text, text to speech, embeddings and more through one API that also speaks Anthropic's format. It works without a graphics card, though one makes it much faster, and apps built for OpenAI can use it instead."
-note = "Add models at its page. Without a graphics card it is slow; for NVIDIA cards use an image tag ending in -gpu-nvidia-cuda-12."
+note = "Add models at its page. Without a graphics card it is slow."
 show = ["LOCALAI_API_KEY"]
 maker = "LocalAI"
 licence = "MIT"

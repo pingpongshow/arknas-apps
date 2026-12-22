@@ -220,6 +220,43 @@ An ask has a `name`, a `title`, a `kind` (`text`, `folder`, or `secret`, which i
 typed), an optional `help`, and `optional = true` if it may stay empty. Each needs a line
 `NAME=` in `env`.
 
+## Graphics cards
+
+`gpu.toml` says which programs can use a graphics card, and what each needs for one. ArkNAS shows
+the choice when the program is installed, with the card that the server has chosen already, and
+on the program's page afterwards, where it can be changed. ArkNAS before 1.1.0 doesn't read this
+file; the program itself then stays as its own description says.
+
+```toml
+[[ollama]]
+card = "nvidia"                   # the usual image can use it already
+
+[[ollama]]
+card = "amd"
+image = "ollama/ollama:rocm"      # instead of the usual one
+compute = true                    # it also needs ROCm (/dev/kfd). Only for AMD
+values = { SOME_VALUE = "1" }     # variables that win over those of the program
+note = "What one should know before choosing it."
+```
+
+A group names the containers that use the card, each with its own `image`, `compute` and `values`:
+
+```toml
+[[marquee]]
+card = "amd"
+[marquee.containers.web]
+[marquee.containers.soundprint]
+image = "ghcr.io/pingpongshow/marquee-soundprint:rocm"
+compute = true
+```
+
+- `card` is `nvidia`, `amd` or `intel`. The first one in the file that works on a server is chosen
+  for a new installation, and otherwise the processor.
+- A program that doesn't work without a card is also in `needs_card`, at the top.
+- Don't write devices, groups or `--gpus` here. The server knows its own, and gives a container only
+  the cards of the chosen maker. What the program's own description says about them gives way.
+- Take an image only if its makers publish it, under a tag that moves with their releases.
+
 ## A plugin
 
 ```toml

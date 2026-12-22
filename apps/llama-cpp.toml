@@ -1,7 +1,7 @@
 title = "llama.cpp"
 kind = "Server"
 about = "Runs large language models in plain C/C++: llama-server gives an OpenAI-compatible API and a chat page, downloading GGUF models from Hugging Face. This version runs on the processor, so it needs no graphics card, though smaller models suit it best. Other apps that speak the OpenAI API, such as chat front ends and coding tools, can point to it."
-note = "Set the Hugging Face model to run; it is downloaded on first start. Runs on the CPU."
+note = "Set the Hugging Face model to run; it is downloaded on first start."
 maker = "ggml"
 licence = "MIT"
 source = "https://github.com/ggml-org/llama.cpp"

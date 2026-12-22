@@ -1,7 +1,7 @@
 title = "Tdarr"
 kind = "Media"
 about = "Converts a whole video library by your rules, such as to H.265, in many steps at once, also on other computers. You set which codecs, containers and languages files should have, and it transcodes or remuxes what does not match with FFmpeg or HandBrake. It also checks files for damage, which keeps a large library tidy and plays well on more devices."
-note = "It has a node of its own inside. A graphics card can be added at Devices. Some functions need a paid licence."
+note = "It has a node of its own inside. Some functions need a paid licence."
 maker = "Tdarr"
 licence = "Proprietary, free to use"
 source = "https://github.com/HaveAGitGat/Tdarr"

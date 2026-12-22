@@ -1,7 +1,7 @@
 title = "Frigate"
 kind = "Home"
 about = "Records your IP cameras and finds people, cars and animals in them with AI, for Home Assistant and on its own page. Detection runs locally and only where motion is seen, so a GPU or AI accelerator such as a Coral helps a lot. It keeps recordings and snapshots of events and sends them over MQTT for automations."
-note = "Its page at https port 8971 asks for the admin password shown once in its log at Docker. Add cameras in its settings. A Coral stick or graphics card can be added at Devices."
+note = "Its page at https port 8971 asks for the admin password shown once in its log at Docker. Add cameras in its settings. A Coral stick can be added at Devices."
 maker = "Frigate"
 licence = "MIT"
 source = "https://github.com/blakeblackshear/frigate"

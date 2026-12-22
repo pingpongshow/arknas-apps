@@ -1,0 +1,301 @@
+# Which programs can use a graphics card, and what each needs for one. ArkNAS shows the choice
+# when a program is installed and on its page later, puts the card that the server has first, and
+# gives the container its devices, groups and driver by itself: they don't belong in here.
+# README.md explains the format. ArkNAS before 1.1.0 doesn't read this file.
+
+# These don't work without a card.
+needs_card = [
+  "cosyvoice3-api", "faster-qwen3-tts", "fish-speech", "fun-asr-nano-api", "gpu-hot", "inferzero",
+  "llama-cpp-cuda", "llama-swap", "magnitude", "microwakeword", "moss-tts-nano-api",
+  "nvidia-smi-exporter", "ollamaui", "omnivoice-triton-api", "qwen3-asr-api", "qwen3-tts-api",
+  "radiance", "sensevoice-api", "unsloth", "vellichor", "verbatim", "vllm", "whisperlivekit",
+]
+
+# ---- Films, television and photos
+
+[[marquee]]
+card = "nvidia"
+[marquee.containers.web]
+[marquee.containers.soundprint]
+[[marquee]]
+card = "amd"
+note = "Soundprint uses a Radeon RX 6800 or 6900, RX 7000, RX 9000, or the graphics of newer Ryzen processors, such as the 780M, 890M and 8060S. With others it works on the processor. Its image for AMD is larger."
+[marquee.containers.web]
+[marquee.containers.soundprint]
+image = "ghcr.io/pingpongshow/marquee-soundprint:rocm"
+compute = true
+[[marquee]]
+card = "intel"
+note = "Marquee converts films with it. Soundprint works on the processor."
+[marquee.containers.web]
+
+[[immich]]
+card = "nvidia"
+note = "It's used to recognise faces and things. For videos, also choose it in Immich's own settings."
+[immich.containers.server]
+[immich.containers.machine-learning]
+image = "ghcr.io/immich-app/immich-machine-learning:release-cuda"
+[[immich]]
+card = "amd"
+note = "It's used to recognise faces and things. For videos, also choose it in Immich's own settings. The image for AMD is very large."
+[immich.containers.server]
+[immich.containers.machine-learning]
+image = "ghcr.io/immich-app/immich-machine-learning:release-rocm"
+compute = true
+[[immich]]
+card = "intel"
+note = "It's used to recognise faces and things. For videos, also choose it in Immich's own settings."
+[immich.containers.server]
+[immich.containers.machine-learning]
+image = "ghcr.io/immich-app/immich-machine-learning:release-openvino"
+
+[[vora]]
+card = "nvidia"
+[vora.containers.vora]
+[[vora]]
+card = "intel"
+[vora.containers.vora]
+[[vora]]
+card = "amd"
+[vora.containers.vora]
+
+[[jellyfin]]
+card = "nvidia"
+note = "Also switch it on in Jellyfin: Dashboard, Playback, Transcoding."
+[[jellyfin]]
+card = "intel"
+note = "Also switch it on in Jellyfin: Dashboard, Playback, Transcoding."
+[[jellyfin]]
+card = "amd"
+note = "Also switch it on in Jellyfin: Dashboard, Playback, Transcoding."
+
+[[plex]]
+card = "nvidia"
+note = "It needs a Plex Pass."
+[[plex]]
+card = "intel"
+note = "It needs a Plex Pass."
+
+[[emby]]
+card = "nvidia"
+note = "It needs Emby Premiere."
+[[emby]]
+card = "intel"
+note = "It needs Emby Premiere."
+[[emby]]
+card = "amd"
+note = "It needs Emby Premiere."
+
+[[ersatztv]]
+card = "nvidia"
+note = "Also choose it in ErsatzTV's FFmpeg profile."
+[[ersatztv]]
+card = "intel"
+note = "Also choose it in ErsatzTV's FFmpeg profile."
+[[ersatztv]]
+card = "amd"
+note = "Also choose it in ErsatzTV's FFmpeg profile."
+
+[[tdarr]]
+card = "nvidia"
+[[tdarr]]
+card = "intel"
+[[tdarr]]
+card = "amd"
+
+[[handbrake]]
+card = "intel"
+note = "It converts with Quick Sync."
+
+[[frigate]]
+card = "nvidia"
+image = "ghcr.io/blakeblackshear/frigate:stable-tensorrt"
+note = "Also set the detector and the video decoding in Frigate's configuration."
+[[frigate]]
+card = "intel"
+note = "Also set the detector and the video decoding in Frigate's configuration."
+[[frigate]]
+card = "amd"
+image = "ghcr.io/blakeblackshear/frigate:stable-rocm"
+compute = true
+note = "Also set the detector and the video decoding in Frigate's configuration."
+
+[[openscrub]]
+card = "nvidia"
+image = "pharmhero/openscrub:cuda"
+[[openscrub]]
+card = "intel"
+
+# ---- Language models and pictures
+
+[[ollama]]
+card = "nvidia"
+[[ollama]]
+card = "amd"
+image = "ollama/ollama:rocm"
+compute = true
+
+[[open-webui]]
+card = "nvidia"
+image = "ghcr.io/open-webui/open-webui:cuda"
+note = "Only for searching documents and for speech. The language models run in Ollama, which has a choice of its own."
+
+[[localai]]
+card = "nvidia"
+image = "localai/localai:latest-gpu-nvidia-cuda-12"
+[[localai]]
+card = "amd"
+image = "localai/localai:latest-gpu-hipblas"
+compute = true
+[[localai]]
+card = "intel"
+image = "localai/localai:latest-gpu-intel"
+
+[[llama-cpp]]
+card = "nvidia"
+image = "ghcr.io/ggml-org/llama.cpp:server-cuda"
+values = { LLAMA_ARG_N_GPU_LAYERS = "99" }
+[[llama-cpp]]
+card = "amd"
+image = "ghcr.io/ggml-org/llama.cpp:server-rocm"
+compute = true
+values = { LLAMA_ARG_N_GPU_LAYERS = "99" }
+[[llama-cpp]]
+card = "intel"
+image = "ghcr.io/ggml-org/llama.cpp:server-intel"
+values = { LLAMA_ARG_N_GPU_LAYERS = "99" }
+
+[[llama-swap]]
+card = "nvidia"
+[[llama-swap]]
+card = "amd"
+image = "ghcr.io/mostlygeek/llama-swap:vulkan"
+[[llama-swap]]
+card = "intel"
+image = "ghcr.io/mostlygeek/llama-swap:intel"
+
+[[invokeai]]
+card = "nvidia"
+
+# ---- Speech and text
+
+[[subgen]]
+card = "nvidia"
+image = "mccloud/subgen:latest"
+[[subgen]]
+card = "intel"
+image = "mccloud/subgen:vulkan"
+[[subgen]]
+card = "amd"
+image = "mccloud/subgen:vulkan"
+
+[[subarr]]
+card = "nvidia"
+image = "ghcr.io/jetring1992/subarr:cuda"
+
+[[speaches]]
+card = "nvidia"
+image = "ghcr.io/speaches-ai/speaches:latest-cuda"
+
+[[faster-whisper]]
+card = "nvidia"
+image = "lscr.io/linuxserver/faster-whisper:gpu"
+
+[[piper]]
+card = "nvidia"
+image = "lscr.io/linuxserver/piper:gpu"
+
+[[kokoro-fastapi]]
+card = "nvidia"
+image = "ghcr.io/remsky/kokoro-fastapi-gpu:latest"
+[[kokoro-fastapi]]
+card = "amd"
+image = "ghcr.io/remsky/kokoro-fastapi-rocm:latest"
+compute = true
+note = "Its makers call this experimental."
+
+[[whisper-asr-webservice]]
+card = "nvidia"
+image = "onerahmet/openai-whisper-asr-webservice:latest-gpu"
+
+[[whisperlive]]
+card = "nvidia"
+image = "ghcr.io/collabora/whisperlive-gpu:latest"
+[[whisperlive]]
+card = "intel"
+image = "ghcr.io/collabora/whisperlive-openvino:latest"
+
+[[libretranslate]]
+card = "nvidia"
+image = "libretranslate/libretranslate:latest-cuda"
+
+# ---- Those that are made for one kind of card
+
+[[radiance]]
+card = "amd"
+compute = true
+note = "It needs an RX 7000, an RX 9000 or a Ryzen AI Max."
+
+[[inferzero]]
+card = "intel"
+note = "It needs an Intel Arc."
+
+[[cosyvoice3-api]]
+card = "nvidia"
+
+[[faster-qwen3-tts]]
+card = "nvidia"
+
+[[fish-speech]]
+card = "nvidia"
+
+[[fun-asr-nano-api]]
+card = "nvidia"
+
+[[gpu-hot]]
+card = "nvidia"
+
+[[llama-cpp-cuda]]
+card = "nvidia"
+
+[[magnitude]]
+card = "nvidia"
+
+[[microwakeword]]
+card = "nvidia"
+
+[[moss-tts-nano-api]]
+card = "nvidia"
+
+[[nvidia-smi-exporter]]
+card = "nvidia"
+
+[[ollamaui]]
+card = "nvidia"
+
+[[omnivoice-triton-api]]
+card = "nvidia"
+
+[[qwen3-asr-api]]
+card = "nvidia"
+
+[[qwen3-tts-api]]
+card = "nvidia"
+
+[[sensevoice-api]]
+card = "nvidia"
+
+[[unsloth]]
+card = "nvidia"
+
+[[vellichor]]
+card = "nvidia"
+
+[[verbatim]]
+card = "nvidia"
+
+[[vllm]]
+card = "nvidia"
+
+[[whisperlivekit]]
+card = "nvidia"

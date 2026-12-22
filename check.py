@@ -445,6 +445,50 @@ for f in sorted((ROOT / "apps").glob("*.toml")):
         if not (ROOT / "apps/icons" / f"{n}.png").is_file():
             bad(f, f"apps/icons/{n}.png is missing", "picture")
 
+# gpu.toml: which programs can use a graphics card, and what each needs for one.
+GPU_CARDS = ["nvidia", "amd", "intel"]
+IMAGE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9._:/@-]{0,254}$")
+f = ROOT / "gpu.toml"
+gpus = read(f) if f.is_file() else None
+for name, options in (gpus or {}).items():
+    def no(why):
+        bad(f, f"{name}: {why}" if name != "needs_card" else why, "gpu", name)
+    if name == "needs_card":
+        for n in options:
+            if n not in gpus:
+                bad(f, f"{n} needs a card, but there is no [[{n}]]", "gpu", n)
+        continue
+    at = ROOT / "apps" / f"{name}.toml"
+    if not at.is_file():
+        no("there is no such program")
+        continue
+    x, seen = read(at) or {}, set()
+    many = bool(x.get("group", {}).get("compose"))
+    if not isinstance(options, list):
+        no(f"it's written as [[{name}]]")
+        continue
+    for o in options:
+        card, parts = o.get("card"), o.get("containers", {})
+        if card not in GPU_CARDS or card in seen:
+            no(f"card is one of {', '.join(GPU_CARDS)}, each only once")
+        seen.add(card)
+        if set(o) - {"card", "note", "image", "compute", "values", "containers"} or any(set(p) - {"image", "compute", "values"} for p in parts.values()):
+            no("it has keys that aren't known")
+        if many and (not parts or {"image", "compute", "values"} & set(o)):
+            no("it's a group, so each choice names its containers")
+        if not many and parts:
+            no("it's a single container, so it has no containers to name")
+        for n in parts if many else []:
+            if n not in services(x["group"]["compose"]):
+                no(f"{n} isn't a container of its Compose file")
+        for p in [o, *parts.values()]:
+            if "image" in p and not IMAGE.match(p["image"]):
+                no(f"{p['image']} isn't the name of an image")
+            if p.get("compute") and card != "amd":
+                no("compute is only for cards of AMD")
+            if any(not isinstance(v, str) for v in p.get("values", {}).values()):
+                no("values are texts, in quotes")
+
 PLUGIN = {"schema", "id", "name", "version", "author", "about", "home", "image", "command", "needs", "page", "tile", "settings", "memory_mb"}
 for f in sorted((ROOT / "plugins").glob("*.toml")):
     x = read(f)
