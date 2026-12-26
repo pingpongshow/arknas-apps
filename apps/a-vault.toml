@@ -1,0 +1,93 @@
+title = "A-Vault"
+kind = "Files"
+about = "An archive for your home that works without the internet. It searches your PDFs, captured websites, ready-made collections such as Wikipedia, and offline maps from one box, and opens the matching page. Scans are read as text. It also keeps emergency cards, supplies with expiry dates, notes and printable binders, for preppers and anyone who wants knowledge at hand when the network is down."
+note = "The first person to open its page becomes the administrator, so open it right after installing. No collections are included: add them under Add content, Datasets, where each shows its size first (3.6 to 358 GB for the starter packs). It is four containers that belong together: its page, a worker, the Kiwix reader and a browser that captures websites. That browser is large: about 1.2 GB are loaded. Archived pages come from the second port, so your devices must reach both."
+maker = "pingpongshow"
+licence = "GPL-3.0"
+source = "https://github.com/pingpongshow/A-Vault"
+docs = "https://github.com/pingpongshow/A-Vault#readme"
+help = "https://github.com/pingpongshow/A-Vault/issues"
+needs = ["About 3 GB for its images, and room for what you archive.", "The internet while you add collections, maps and websites. Not afterwards."]
+
+[group]
+icons = { kiwix = "kiwix-serve" }
+project = "https://github.com/pingpongshow/A-Vault"
+env = '''
+PORT=8490
+CONTENT_PORT=8491
+LIBRARY=/mnt/user/A-Vault
+DATA={data}
+TZ={zone}
+'''
+compose = '''
+services:
+  app:
+    image: ghcr.io/pingpongshow/a-vault:latest
+    ports: ["${PORT}:8480", "${CONTENT_PORT}:8481"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+      CONTENT_PORT: ${CONTENT_PORT}
+    volumes:
+      - ${LIBRARY}:/data
+      - ${DATA}/db:/db
+    networks: [inside, outside]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8480/api/ping', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+    restart: unless-stopped
+  worker:
+    image: ghcr.io/pingpongshow/a-vault:latest
+    command: ["worker"]
+    environment:
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+      CONTENT_PORT: ${CONTENT_PORT}
+    volumes:
+      - ${LIBRARY}:/data
+      - ${DATA}/db:/db
+    depends_on:
+      app:
+        condition: service_healthy
+    networks: [outside]
+    stop_grace_period: 15s
+    restart: unless-stopped
+  kiwix:
+    image: ghcr.io/kiwix/kiwix-serve:latest
+    command: ["--library", "--monitorLibrary", "--skipInvalid", "--nosearchbar", "--threads=8", "/library/library.xml"]
+    volumes:
+      - ${LIBRARY}/library:/library:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    networks: [inside]
+    restart: unless-stopped
+  crawler:
+    image: ghcr.io/pingpongshow/a-vault-crawler:latest
+    init: true
+    shm_size: 1gb
+    volumes:
+      - ${LIBRARY}/crawl:/crawl
+    depends_on:
+      app:
+        condition: service_healthy
+    networks: [crawl]
+    restart: unless-stopped
+networks:
+  inside:
+    internal: true
+  outside: {}
+  crawl: {}
+'''
+
+[[group.asks]]
+name = "LIBRARY"
+title = "Folder for the archive"
+help = "PDFs, collections, maps and backups go here. Collections are large, so choose a big disk. Files dropped into its import folder are added by themselves."
+kind = "folder"
