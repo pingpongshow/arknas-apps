@@ -261,24 +261,24 @@ compute = true
 
 ```toml
 schema = 1
-id = "site-watch"         # the same as the file's name
-name = "Site watch"
+id = "room-climate"       # the same as the file's name
+name = "Room climate"
 version = "1.0.0"
-author = "ArkNAS"
-about = "Looks every few minutes whether your web sites answer."
-home = "https://github.com/pingpongshow/arknas-apps/tree/main/plugins"
-image = "docker.io/curlimages/curl:8.24.0"
-tile = "Sites"            # its tile on the dashboard
+author = "Sam Example"
+about = "Shows the temperature of the room where the server is."
+home = "https://example.org/room-climate"
+image = "ghcr.io/example/room-climate:1.0.0"
+tile = "Room"             # its tile on the dashboard
 
 [needs]
 network = true            # without it, the container has no network
 notices = true            # it may send messages to the owner
 
 [[settings]]
-key = "SITES"
-title = "Web sites, with commas between them"
-kind = "text"             # text, number, yes, secret or choice
-usual = "https://example.org"
+key = "TOO_HOT"
+title = "Warn above this temperature"
+kind = "number"           # text, number, yes, secret or choice
+usual = "35"
 ```
 
 A plugin runs in a container of its own, without any of the server's rights, and gets only
