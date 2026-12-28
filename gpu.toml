@@ -126,6 +126,24 @@ image = "pharmhero/openscrub:cuda"
 [[openscrub]]
 card = "intel"
 
+[[stitchmap]]
+card = "nvidia"
+note = "It makes maps faster, and trains Gaussian splats with 8 GB or more of its own memory. The engine's image for it is larger."
+[stitchmap.containers.app]
+values = { STITCHMAP_ACCELERATION = "nvidia" }
+[stitchmap.containers.engine]
+image = "webodm/nodeodx:gpu"
+values = { STITCHMAP_ACCELERATION = "nvidia" }
+[stitchmap.containers.splats]
+[[stitchmap]]
+card = "amd"
+note = "Only for Gaussian splats, and not tried on a card of AMD yet. Maps are made on the processor."
+[stitchmap.containers.splats]
+[[stitchmap]]
+card = "intel"
+note = "Only for Gaussian splats, and not tried on a card of Intel yet. Maps are made on the processor."
+[stitchmap.containers.splats]
+
 # ---- Language models and pictures
 
 [[ollama]]

@@ -1,0 +1,119 @@
+title = "StitchMap"
+kind = "Files"
+about = "Makes maps, elevation and 3D models from drone photos. Drop in a folder of photos and it finds out whether they are colour, thermal or multispectral. Measure distances, areas and volumes, compare flights of different dates, read temperatures, find hot spots and warm solar panels, and share results with a link. For surveys, building sites, farms and roof inspections."
+note = "It is three containers that belong together: its page, the ODX engine that makes the maps, and a trainer for Gaussian splats, which only works with a graphics card. The engine is large: several gigabytes are loaded, and more for an NVIDIA card. Without a password, everyone in your network can open it; accounts can be set up later under System."
+maker = "pingpongshow"
+licence = "AGPL-3.0"
+source = "https://github.com/pingpongshow/StitchMap-Web"
+docs = "https://github.com/pingpongshow/StitchMap-Web#readme"
+help = "https://github.com/pingpongshow/StitchMap-Web/issues"
+needs = ["16 GB of memory for a few hundred photos, and more for larger sets.", "Room for photos and results: several times the size of the photos while a map is made.", "An NVIDIA card makes maps faster. It works without one."]
+
+[group]
+icons = { engine = "stitchmap", splats = "stitchmap" }
+project = "https://github.com/pingpongshow/StitchMap-Web"
+env = '''
+PORT=8670
+PROJECTS=/mnt/user/StitchMap
+PHOTOS=/mnt/user/Photos
+PASSWORD=
+ENGINE_MEMORY=16g
+DATA={data}
+TZ={zone}
+'''
+compose = '''
+services:
+  app:
+    image: ghcr.io/pingpongshow/stitchmap:latest
+    ports: ["${PORT}:8670"]
+    labels:
+      org.arknas.webui: "http://[IP]:[PORT:${PORT}]/"
+    environment:
+      TZ: ${TZ}
+      PUID: "99"
+      PGID: "100"
+      STITCHMAP_ENGINE_URL: http://engine:3000
+      STITCHMAP_ACCELERATION: cpu
+      STITCHMAP_PASSWORD: ${PASSWORD}
+      STITCHMAP_SPLATS_DIR: /splats
+    volumes:
+      - ${PROJECTS}/app:/data
+      - ${PROJECTS}/splats:/splats
+      - ${PHOTOS}:/import:ro
+    networks: [stitchmap]
+    depends_on: [engine]
+    restart: unless-stopped
+  engine:
+    image: webodm/nodeodx:latest
+    entrypoint: ["/bin/sh", "/stitchmap/start.sh", "--parallel_queue_processing", "1"]
+    environment:
+      TZ: ${TZ}
+      STITCHMAP_ACCELERATION: cpu
+    volumes:
+      - ${PROJECTS}/engine:/var/www/data
+      - ${DATA}/start.sh:/stitchmap/start.sh:ro
+    networks: [stitchmap]
+    mem_limit: ${ENGINE_MEMORY}
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 20s
+    restart: unless-stopped
+  splats:
+    image: ghcr.io/pingpongshow/stitchmap-splats:latest
+    network_mode: none
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ${PROJECTS}/splats:/splats
+    mem_limit: 16g
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 20s
+    restart: unless-stopped
+networks:
+  stitchmap: {}
+'''
+
+[[group.asks]]
+name = "PROJECTS"
+title = "Folder for projects"
+help = "Photos you upload, maps and models go here. They get large, so choose a big disk."
+kind = "folder"
+[[group.asks]]
+name = "PHOTOS"
+title = "Folder with photos to import"
+help = "StitchMap offers its folders for import. It only reads them."
+kind = "folder"
+[[group.asks]]
+name = "PASSWORD"
+title = "Password for the page"
+help = "Empty for none. You can set up accounts later instead."
+kind = "secret"
+optional = true
+[[group.asks]]
+name = "ENGINE_MEMORY"
+title = "Most memory the engine may use"
+help = "Such as 16g. Large sets of photos need more. Stay below what the server has."
+kind = "text"
+
+# Starts the engine, and tells StitchMap which hardware it can use.
+[[files]]
+path = "start.sh"
+text = '''
+#!/bin/sh
+out=/var/www/public/hardware.json
+say() {
+  python3 -c 'import json,sys; print(json.dumps(dict(zip(("kind", "device", "note"), sys.argv[1:4]))))' "$1" "$2" "$3" > "$out"
+}
+if [ "$STITCHMAP_ACCELERATION" = nvidia ]; then
+  device=$(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null | head -n 1)
+  if [ -n "$device" ]; then
+    say nvidia "$device" ""
+  else
+    say cpu "" "No NVIDIA card can be reached from the container. Jobs run on the processor."
+  fi
+else
+  say cpu "" ""
+fi
+exec /usr/bin/node /var/www/index.js "$@"
+'''

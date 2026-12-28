@@ -314,6 +314,7 @@ The pictures come from [Dashboard Icons](https://github.com/homarr-labs/dashboar
 the Apache License 2.0 (see `LICENSES/Apache-2.0.txt`), made smaller: 256 × 256, clear behind
 them. `marquee.png` comes from [Marquee](https://github.com/pingpongshow/marquee) itself.
 `a-vault.png` comes from [A-Vault](https://github.com/pingpongshow/A-Vault) itself.
+`stitchmap.png` comes from [StitchMap](https://github.com/pingpongshow/StitchMap-Web) itself.
 `twenty.png`, `appsmith.png`, `potato-mesh.png`, `remoteterm-meshcore.png`, `corescope.png` and
 `meshcore-bot.png` come from the repositories of those programs.
 `ollama.png`, `nzbhydra2.png`, `vaultwarden.png`, `ghost.png`, `jackett.png`,
