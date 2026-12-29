@@ -26,8 +26,10 @@ image = "ghcr.io/pingpongshow/marquee-soundprint:rocm"
 compute = true
 [[marquee]]
 card = "intel"
-note = "Marquee converts films with it. Soundprint works on the processor."
+note = "Soundprint uses an Arc card, or the Arc graphics of Core Ultra processors; this is new. With others it works on the processor. Films are converted with any of them."
 [marquee.containers.web]
+[marquee.containers.soundprint]
+image = "ghcr.io/pingpongshow/marquee-soundprint:intel"
 
 [[immich]]
 card = "nvidia"
