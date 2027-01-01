@@ -257,6 +257,26 @@ compute = true
   the cards of the chosen maker. What the program's own description says about them gives way.
 - Take an image only if its makers publish it, under a tag that moves with their releases.
 
+ArkNAS 1.4.4 also shows the choice for a container that wasn't installed from this list, if it has
+the image of a program in `gpu.toml`. `gpu-images.toml` adds images that aren't in the list, such as
+those that others make of the same program:
+
+```toml
+[[image]]
+names = ["linuxserver/jellyfin", "binhex/arch-jellyfin"]   # without a version
+like = "jellyfin"                 # the same choices as this program
+
+[[image]]
+names = ["ghcr.io/imagegenius/immich"]
+image = "ghcr.io/imagegenius/immich:latest"   # the one without a card
+[[image.gpu]]                     # written as in gpu.toml
+card = "intel"
+image = "ghcr.io/imagegenius/immich:openvino"
+```
+
+- `like` is for single containers whose image is the same for every card.
+- `linuxserver/…` also stands for `lscr.io/linuxserver/…` and `ghcr.io/linuxserver/…`.
+
 ## A plugin
 
 ```toml

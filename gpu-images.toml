@@ -1,0 +1,48 @@
+# Other images of programs that can use a graphics card, such as those that others make of them.
+# They aren't in this list as programs of their own. ArkNAS knows a container by its image here, or
+# by that of a program in gpu.toml, and shows the choice of a card on its page, also if it wasn't
+# installed from this list. README.md explains the format. ArkNAS before 1.4.4 doesn't read it.
+
+[[image]]
+names = ["ghcr.io/imagegenius/immich"]
+image = "ghcr.io/imagegenius/immich:latest"
+[[image.gpu]]
+card = "nvidia"
+image = "ghcr.io/imagegenius/immich:cuda"
+note = "It's used to recognise faces and things. For videos, also choose NVENC in Immich's own settings."
+[[image.gpu]]
+card = "intel"
+image = "ghcr.io/imagegenius/immich:openvino"
+note = "It's used to recognise faces and things. For videos, also choose Quick Sync in Immich's own settings."
+
+[[image]]
+names = ["linuxserver/jellyfin", "ghcr.io/jellyfin/jellyfin", "ghcr.io/hotio/jellyfin", "binhex/arch-jellyfin"]
+like = "jellyfin"
+
+[[image]]
+names = ["linuxserver/plex", "ghcr.io/hotio/plex", "binhex/arch-plex", "binhex/arch-plexpass"]
+like = "plex"
+
+[[image]]
+names = ["emby/embyserver", "binhex/arch-emby"]
+like = "emby"
+
+[[image]]
+names = ["haveagitgat/tdarr_node", "ghcr.io/haveagitgat/tdarr", "ghcr.io/haveagitgat/tdarr_node"]
+like = "tdarr"
+
+[[image]]
+names = ["jasongdove/ersatztv"]
+like = "ersatztv"
+
+[[image]]
+names = ["josh5/unmanic"]
+[[image.gpu]]
+card = "nvidia"
+note = "Also choose the encoder in Unmanic's library."
+[[image.gpu]]
+card = "intel"
+note = "Also choose the encoder in Unmanic's library."
+[[image.gpu]]
+card = "amd"
+note = "Also choose the encoder in Unmanic's library."

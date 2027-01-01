@@ -489,6 +489,37 @@ for name, options in (gpus or {}).items():
             if any(not isinstance(v, str) for v in p.get("values", {}).values()):
                 no("values are texts, in quotes")
 
+# gpu-images.toml: other images of such programs.
+f = ROOT / "gpu-images.toml"
+others, seen = (read(f) or {}) if f.is_file() else {}, set()
+if set(others) - {"image"}:
+    bad(f, f"{sorted(set(others) - {'image'})} isn't known", "gpu")
+for x in others.get("image", []):
+    names, own, like = x.get("names", []), x.get("gpu", []), x.get("like")
+    def no(why):
+        bad(f, f"{', '.join(names)}: {why}", "gpu", (names or ["gpu-images"])[0])
+    if set(x) - {"names", "like", "image", "gpu"}:
+        no("it has keys that aren't known")
+    if not names or any(not IMAGE.match(n) or ":" in n.rsplit("/", 1)[-1] or "@" in n for n in names):
+        no("names are images without a version")
+    if seen & set(names) or len(set(names)) < len(names):
+        no("an image is in the file twice")
+    seen |= set(names)
+    if like and (own or "image" in x) or not like and not own:
+        no("it's like a program of gpu.toml, or has choices of its own")
+    if like and (like not in (gpus or {}) or any("image" in o or "containers" in o for o in gpus[like])):
+        no(f"{like} isn't in gpu.toml, or needs images of its own")
+    if any("image" in o for o in own) and not x.get("image"):
+        no("it needs image, the one without a card")
+    cards = [o.get("card") for o in own]
+    if len(set(cards)) < len(cards) or set(cards) - set(GPU_CARDS):
+        no(f"card is one of {', '.join(GPU_CARDS)}, each only once")
+    for o in [x, *own]:
+        if "image" in o and not IMAGE.match(o["image"]):
+            no(f"{o['image']} isn't the name of an image")
+    if any(set(o) - {"card", "note", "image", "compute", "values"} or o.get("compute") and o.get("card") != "amd" for o in own):
+        no("a choice has keys that aren't known, or compute for a card that isn't AMD's")
+
 PLUGIN = {"schema", "id", "name", "version", "author", "about", "home", "image", "command", "needs", "page", "tile", "settings", "memory_mb"}
 for f in sorted((ROOT / "plugins").glob("*.toml")):
     x = read(f)
